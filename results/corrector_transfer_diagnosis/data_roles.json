@@ -1,0 +1,36 @@
+{
+  "base": "1177129ac205264e0f5366ec3cfda2dd34037198",
+  "archived_studies": [
+    "anchored_history",
+    "conditional_history",
+    "remaining_residual_transfer",
+    "history_free_refinement",
+    "incremental_factorial",
+    "incremental_structure"
+  ],
+  "train": {
+    "windows": 822,
+    "tracks": 46
+  },
+  "development": {
+    "windows": 24,
+    "tracks": 12,
+    "additional": 468
+  },
+  "historical": {
+    "historical_test": 24,
+    "period": 96,
+    "period_new": 48,
+    "period_extended": 168
+  },
+  "pressure": {
+    "upper": 25482,
+    "lower": 8863,
+    "archived_other": [
+      17812,
+      12698
+    ]
+  },
+  "independent_tracks": 0,
+  "repeated_holdouts": true
+}

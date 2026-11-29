@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "steps": [
+    0,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000
+  ],
+  "beta": 0.23775375660910453,
+  "batch": 8,
+  "reference_heads": [
+    "A0_EN_ref0",
+    "AE0_EN_ref0",
+    "A0_EN_ref1",
+    "AE0_EN_ref1"
+  ],
+  "fixed_head_updates": 6000,
+  "shared_updates": 1000,
+  "reference_training": 0,
+  "full_head_budget": 8,
+  "prefix_budget": 8,
+  "exploration": {
+    "max_full_heads": 4,
+    "boundary": "Require repeated train and development lead-2 loss with a verified temporal boundary mechanism",
+    "energy": "Require lead-2 loss in both train and development, positive alignment and repairable excessive energy in both",
+    "reference": "Require matching preference for incremental gains in both folds when switched to deployment, with a legal paired intervention",
+    "stopping": "No tuning after freeze. Prefer no extension when diagnostics do not jointly pass a gate."
+  }
+}

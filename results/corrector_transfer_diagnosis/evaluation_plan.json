@@ -1,0 +1,63 @@
+{
+  "focal": [
+    "B",
+    "A0_EN",
+    "AE0_EN",
+    "AE1_EN",
+    "ID_EN",
+    "ID_TM2"
+  ],
+  "trajectory_weighting": "equal",
+  "seed": 42,
+  "bootstrap": 10000,
+  "rules": {
+    "old": "original development fixed 6000",
+    "extended": "expanded development fixed 6000",
+    "early": "expanded development registered checkpoints",
+    "ties": "simpler then earlier"
+  },
+  "references": [
+    "ref0",
+    "ref1",
+    "full"
+  ],
+  "reference_comparison": "switch both current and previous fields",
+  "observable_bins": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "lead": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "native_denoising_labels": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "no_new_held_analysis_before_freeze": true,
+  "latency": {
+    "seed": 42,
+    "warmup": 5,
+    "repeats": 25
+  }
+}
