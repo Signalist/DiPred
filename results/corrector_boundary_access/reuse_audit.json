@@ -1,0 +1,130 @@
+{
+  "previous_freeze": "a101200e0cd13b98f6ace3d0b7d8b15fa464f5823c6501bedf3d80e7c93de98c",
+  "reused": {
+    "main": {
+      "R-local_MSE": {
+        "archive_arm": "CR-R-F0000",
+        "fits_manifest_sha256": "4694396cc8d925effbf87093167ce733f8dc3d407405f03e8a427780abdd0383",
+        "final_sha256": "0cce35b345dbee0c69a6e6e7bdd122df11e0c3c9bb59e2f903f417d8aece0355",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      },
+      "CR0_J4": {
+        "archive_arm": "CR0-J4-in",
+        "fits_manifest_sha256": "4694396cc8d925effbf87093167ce733f8dc3d407405f03e8a427780abdd0383",
+        "final_sha256": "d3fe8658c913dd2b32dd425596ec6e9af8e1955fbcf0f02ef65666588fd8e44a",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      },
+      "R-local_J4": {
+        "archive_arm": "CR-R-F1111",
+        "fits_manifest_sha256": "4694396cc8d925effbf87093167ce733f8dc3d407405f03e8a427780abdd0383",
+        "final_sha256": "e98178ae1b79d3f372370067436720c1fece6a370987ca72670e7cf751e6b73b",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      },
+      "R-local_legacy": {
+        "archive_arm": "CR-R-J4-cross-add",
+        "fits_manifest_sha256": "4694396cc8d925effbf87093167ce733f8dc3d407405f03e8a427780abdd0383",
+        "final_sha256": "52630ee2587cbfdd96e702df9b62eaa0031e6f27001c12abb9b8f9d233ab91d9",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      }
+    },
+    "upper": {
+      "R-local_MSE": {
+        "archive_arm": "CR-R-F0000",
+        "fits_manifest_sha256": "57aafc78ffe22551600fc6af3f15d98303da85606e3f0b96f8e73dd88fe4e4ac",
+        "final_sha256": "a6434caec2b5668feb3c59adb22e8a7878f0316ce62ee1c24c3e5f877b445bb2",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      },
+      "R-local_J4": {
+        "archive_arm": "CR-R-F1111",
+        "fits_manifest_sha256": "57aafc78ffe22551600fc6af3f15d98303da85606e3f0b96f8e73dd88fe4e4ac",
+        "final_sha256": "1b2d9ac7a39744250e0cca78ddb067c243d4dc2e5704be6af30011f894a1b833",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      }
+    },
+    "lower": {
+      "R-local_MSE": {
+        "archive_arm": "CR-R-F0000",
+        "fits_manifest_sha256": "ab51c512900cdab7f259ae4300718d50c466f5d3b1d5b25b05e15707535f612d",
+        "final_sha256": "5edeaa9471fc1271d5abd050e9914632dc89c81441d240f49414293bfd4b6d23",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      },
+      "R-local_J4": {
+        "archive_arm": "CR-R-F1111",
+        "fits_manifest_sha256": "ab51c512900cdab7f259ae4300718d50c466f5d3b1d5b25b05e15707535f612d",
+        "final_sha256": "20c2c73e6c1aa14593df54bcea1f2e8aa75adead597aaac5bd4c5ba02196befc",
+        "checked": [
+          "feature hash",
+          "schedule",
+          "weights",
+          "scale",
+          "seed",
+          "checkpoint digests"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "reused_main": 4,
+    "new_main": 18,
+    "reused_pressure": 4,
+    "new_pressure": 6,
+    "optional": 0,
+    "technical_recovery": 0,
+    "additional_prefixes": 0,
+    "failed_fits": 0,
+    "new_teachers": 0
+  },
+  "direct_references": {
+    "CR-RP_old_J4": "5fef708d6eb1eb1a5c9059e3e740ac17208c9b0b4e4bc824838c4b6f5a6ec36a",
+    "CR0_MSE": "d0737f148fd1be47f19ce13ff6fa64d178524c0b86ae1ed6b518870b7d78f7d6"
+  }
+}

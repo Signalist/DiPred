@@ -1,0 +1,338 @@
+{
+  "training": [
+    {
+      "step": 0,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_0.pt",
+      "sha256": "7d43ee27c1dfbfcc39d8e0fee2231bddc5bdc0d17ddde3116d2e4faf0767f661",
+      "lr": 0.001,
+      "total": null,
+      "mse": null,
+      "gradient_norm": null,
+      "gradient_after_clip": null,
+      "clip_frequency": null
+    },
+    {
+      "step": 50,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_50.pt",
+      "sha256": "54cbd8f2bd7ab5eb45b386203e735799428c45895429301ab8fbffd455e35c88",
+      "lr": 0.0009998287767588932,
+      "total": 1.0620989799499512,
+      "mse": 1.0620989799499512,
+      "gradient_norm": 0.19674964249134064,
+      "gradient_after_clip": 0.19674964249134064,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 100,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_100.pt",
+      "sha256": "d4db2231b0e11e3f2d1acd8c5ae7f4eb033c4e8423d249e2253bead9c0f70c62",
+      "lr": 0.0009993152244225523,
+      "total": 1.1023805141448975,
+      "mse": 1.1023805141448975,
+      "gradient_norm": 0.16465289890766144,
+      "gradient_after_clip": 0.16465289890766144,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 250,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_250.pt",
+      "sha256": "fbdd0fcf52870e06f2cdfe384728517ee23b3bb210e427281d65a76c0a204d18",
+      "lr": 0.0009957252855051556,
+      "total": 0.9720176458358765,
+      "mse": 0.9720176458358765,
+      "gradient_norm": 0.17799238860607147,
+      "gradient_after_clip": 0.17799238860607147,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 500,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_500.pt",
+      "sha256": "5c0d283e359dbc038bca4f6c48a92afbf29ff857cc4f3db39a4d90182087b3a6",
+      "lr": 0.0009829743079225696,
+      "total": 1.0057133436203003,
+      "mse": 1.0057133436203003,
+      "gradient_norm": 0.2540307343006134,
+      "gradient_after_clip": 0.2540307343006134,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 750,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_750.pt",
+      "sha256": "15d6f0baec4288cf9b7be686c53d95383bbb4419f7eaa71e3595f04f36247704",
+      "lr": 0.0009619653126524268,
+      "total": 0.9457215666770935,
+      "mse": 0.9457215666770935,
+      "gradient_norm": 0.2715178430080414,
+      "gradient_after_clip": 0.2715178430080414,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 1000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_1000.pt",
+      "sha256": "66f88777da731da37cb39077a12a9bef3dad1111d279f4f937c871a279887346",
+      "lr": 0.0009330578891105579,
+      "total": 1.0200096368789673,
+      "mse": 1.0200096368789673,
+      "gradient_norm": 0.32161128520965576,
+      "gradient_after_clip": 0.32159188389778137,
+      "clip_frequency": 0.004000000189989805
+    },
+    {
+      "step": 1500,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_1500.pt",
+      "sha256": "8a2be4caa54e74cd3806556d22d88c064d92a5bf923b66b3615c76c95cd94275",
+      "lr": 0.0008536535927183266,
+      "total": 1.0103724002838135,
+      "mse": 1.0047084093093872,
+      "magnitude": 0.002062179148197174,
+      "direction": 0.14340521395206451,
+      "velocity": 0.0006628917763009667,
+      "acceleration": 0.0003911708772648126,
+      "flow_acceleration": 0.42236360907554626,
+      "gradient_norm": 0.31908339262008667,
+      "gradient_after_clip": 0.31908339262008667,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_2000.pt",
+      "sha256": "8d095230c655084401992c29879fdcfa512ac1a46e85b3eb973cfa2922f90336",
+      "lr": 0.0007501744842113372,
+      "total": 1.00892972946167,
+      "mse": 1.0020164251327515,
+      "magnitude": 0.00292185228317976,
+      "direction": 0.15005391836166382,
+      "velocity": 0.0008880008244886994,
+      "acceleration": 0.0004917994956485927,
+      "flow_acceleration": 0.4213687479496002,
+      "gradient_norm": 0.37752261757850647,
+      "gradient_after_clip": 0.37723955512046814,
+      "clip_frequency": 0.0020000000949949026
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_3000.pt",
+      "sha256": "070602cd4550e4a0f7b975c382ae9ad7ee20586c74598baf681cd4e45eead33f",
+      "lr": 0.0005003692094088563,
+      "total": 1.0036953687667847,
+      "mse": 0.9944046139717102,
+      "magnitude": 0.00443048682063818,
+      "direction": 0.16743500530719757,
+      "velocity": 0.001346541685052216,
+      "acceleration": 0.0007293091039173305,
+      "flow_acceleration": 0.42099329829216003,
+      "gradient_norm": 0.43399864435195923,
+      "gradient_after_clip": 0.43378686904907227,
+      "clip_frequency": 0.005000000353902578
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_4000.pt",
+      "sha256": "6d87939e80204a09bf7b695e6d188f437c978b2b7c7649c04ef5a73c73bd37f8",
+      "lr": 0.0002505989912560463,
+      "total": 0.99288409948349,
+      "mse": 0.9812053442001343,
+      "magnitude": 0.00608742143958807,
+      "direction": 0.16332852840423584,
+      "velocity": 0.001855023787356913,
+      "acceleration": 0.0010036536259576678,
+      "flow_acceleration": 0.41689953207969666,
+      "gradient_norm": 0.510347306728363,
+      "gradient_after_clip": 0.5082409381866455,
+      "clip_frequency": 0.013000000268220901
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_5000.pt",
+      "sha256": "d462c1672dc549b11d8dd5c6a91b4ebc1a4e3818efbdc15c50158a9db7bdebd2",
+      "lr": 6.781135984486375e-05,
+      "total": 0.9752351641654968,
+      "mse": 0.9618123173713684,
+      "magnitude": 0.007202009670436382,
+      "direction": 0.16601987183094025,
+      "velocity": 0.0022553629241883755,
+      "acceleration": 0.001223700470291078,
+      "flow_acceleration": 0.4101812541484833,
+      "gradient_norm": 0.5659001469612122,
+      "gradient_after_clip": 0.5605449080467224,
+      "clip_frequency": 0.04500000178813934
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_boundary_access/checkpoints/main_CR0_FLOW-A_6000.pt",
+      "sha256": "ea92328f90643f78aa8b1f3c70b09c71cb01f8b47102b14a3663480ce5e68d01",
+      "lr": 1.000068493208158e-06,
+      "total": 0.9573858380317688,
+      "mse": 0.9433539509773254,
+      "magnitude": 0.007618780247867107,
+      "direction": 0.16590140759944916,
+      "velocity": 0.0023717156145721674,
+      "acceleration": 0.001311915460973978,
+      "flow_acceleration": 0.4059620499610901,
+      "gradient_norm": 0.5866992473602295,
+      "gradient_after_clip": 0.5780328512191772,
+      "clip_frequency": 0.05400000140070915
+    }
+  ],
+  "states": [
+    {
+      "step": 1500,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_1500.pt",
+      "sha256": "8e885ad31260199383887f8334a03af4a5cc4e7dfbe82a6b124c45e10db0fb94"
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_2000.pt",
+      "sha256": "4f90db31f52cadb5ff8a536e7a5774fd8fb442f68e456335097f063fd588ea56"
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_3000.pt",
+      "sha256": "442235f84f94a082ca7b8406a1117d3681ffc66321974365eee30eee25abea96"
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_4000.pt",
+      "sha256": "aa673160e07af7e8b31f4c7f48d1392e1306f66a31e0c3a91f8680a6cad6b727"
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_5000.pt",
+      "sha256": "1776bd336c061071174cb228ba201cd5145a2091914ef302c0a07b45b50f3948"
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_boundary_access/training_states/main_CR0_FLOW-A_6000.pt",
+      "sha256": "e8eb7590fe54905842d9b4bd1a41c8aff89a901eecb47c15b7e8c78b2de47b2e"
+    }
+  ],
+  "config": {
+    "name": "main_CR0_FLOW-A",
+    "scope": "main",
+    "specification": {
+      "branch": "CR0",
+      "objective": "FLOW-A"
+    },
+    "weights": {
+      "magnitude": 1.0,
+      "direction": 0.01,
+      "velocity": 1.0,
+      "acceleration": 1.0,
+      "flow_acceleration": 0.002636846166762433
+    },
+    "first": 1000,
+    "terminal": 6000,
+    "scale": 0.012604449511191594,
+    "updates": 6000,
+    "seed": 42,
+    "width": 32,
+    "clip": 1.0,
+    "lr": 0.001,
+    "lr_end": 1e-06,
+    "weight_decay": 1e-05,
+    "batch": 8,
+    "layout": "NCDHW",
+    "shared": {
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-MSE_1000.pt",
+      "sha256": "eb8a72b93758c91291905095f43fa58a2391093458e957cd86441c429e827bf2",
+      "step": 1000,
+      "training": [
+        {
+          "step": 0,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_0.pt",
+          "sha256": "7d43ee27c1dfbfcc39d8e0fee2231bddc5bdc0d17ddde3116d2e4faf0767f661",
+          "lr": 0.001,
+          "total": null,
+          "mse": null,
+          "gradient_norm": null,
+          "gradient_after_clip": null,
+          "clip_frequency": null
+        },
+        {
+          "step": 50,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_50.pt",
+          "sha256": "54cbd8f2bd7ab5eb45b386203e735799428c45895429301ab8fbffd455e35c88",
+          "lr": 0.0009998287767588932,
+          "total": 1.0620989799499512,
+          "mse": 1.0620989799499512,
+          "gradient_norm": 0.19674964249134064,
+          "gradient_after_clip": 0.19674964249134064,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 100,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_100.pt",
+          "sha256": "d4db2231b0e11e3f2d1acd8c5ae7f4eb033c4e8423d249e2253bead9c0f70c62",
+          "lr": 0.0009993152244225523,
+          "total": 1.1023805141448975,
+          "mse": 1.1023805141448975,
+          "gradient_norm": 0.16465289890766144,
+          "gradient_after_clip": 0.16465289890766144,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 250,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_250.pt",
+          "sha256": "fbdd0fcf52870e06f2cdfe384728517ee23b3bb210e427281d65a76c0a204d18",
+          "lr": 0.0009957252855051556,
+          "total": 0.9720176458358765,
+          "mse": 0.9720176458358765,
+          "gradient_norm": 0.17799238860607147,
+          "gradient_after_clip": 0.17799238860607147,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 500,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_500.pt",
+          "sha256": "5c0d283e359dbc038bca4f6c48a92afbf29ff857cc4f3db39a4d90182087b3a6",
+          "lr": 0.0009829743079225696,
+          "total": 1.0057133436203003,
+          "mse": 1.0057133436203003,
+          "gradient_norm": 0.2540307343006134,
+          "gradient_after_clip": 0.2540307343006134,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 750,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_750.pt",
+          "sha256": "15d6f0baec4288cf9b7be686c53d95383bbb4419f7eaa71e3595f04f36247704",
+          "lr": 0.0009619653126524268,
+          "total": 0.9457215666770935,
+          "mse": 0.9457215666770935,
+          "gradient_norm": 0.2715178430080414,
+          "gradient_after_clip": 0.2715178430080414,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 1000,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_1000.pt",
+          "sha256": "66f88777da731da37cb39077a12a9bef3dad1111d279f4f937c871a279887346",
+          "lr": 0.0009330578891105579,
+          "total": 1.0200096368789673,
+          "mse": 1.0200096368789673,
+          "gradient_norm": 0.32161128520965576,
+          "gradient_after_clip": 0.32159188389778137,
+          "clip_frequency": 0.004000000189989805
+        }
+      ]
+    },
+    "input": "02ad662c511383a8366ccd227757b079002e77420588f474de856a462e07fe20",
+    "target": "6c43fe5eb6f0ca8aa1865ad6c56bf294442385189bad1782a4d1c994a812800c",
+    "history": "72c09729bb67b0fd3d2137d2fa8c56a88aecc21e2ff5f3f92b4a3f29a66ed00f",
+    "schedule": "da3d59a77904c0209e26630a297b846f53cb0bcdee85c6005c6890da939a2d56",
+    "initialization": {
+      "0.weight": "7c580f562e916582e6ba029287d4d16e8c1e3d2233b57ddfb169f72a4532c7f0",
+      "0.bias": "63fc090dd0ed1e4155836ed2d251c5041242ea7af26ad2a7e7ea496a3bd61f67",
+      "2.weight": "5173865da76e43ada27426ee518bfbbc5fda9bc2fdf03caa4419eddf8aae3094",
+      "2.bias": "e9f32c89b0efbaf44866baf106fa933943d6408097501436bc002bb1aef892c1",
+      "4.weight": "71c642b31e5890a15ef92f3cbeba34edfb6e2e9f63079ecbda13a89d426f7d8b",
+      "4.bias": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "native": "f8f3d98ea0c958e4df0579b06c8ca47c741dcda51d1227d9adada949efb9c639",
+    "observed": "662819243bfec337c894eab31cf1969dc4b38c5bb22705a5ff79ed310ab83cdd",
+    "flow": "2047df04c66c28213b9101e9cff3fde5bcf65ccf46b74daa4190885606bc9f70"
+  },
+  "config_hash": "035969ac011def55e89899e6fa4cae9379f6342a9c1d9c1028e1cf640974b91c",
+  "reused": false,
+  "elapsed_seconds": 303.1164601929486
+}

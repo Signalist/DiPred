@@ -1,0 +1,39 @@
+{
+  "normalized_base": [
+    "observed",
+    "last_observed_repeat",
+    "native"
+  ],
+  "local_extras": [
+    "full_history",
+    "zero",
+    "zero"
+  ],
+  "endpoint_extras": [
+    "full_history",
+    "last_history_repeat",
+    "history_trend_repeat"
+  ],
+  "no_history_extras": [
+    "zero",
+    "zero",
+    "zero"
+  ],
+  "channels": 12,
+  "width": 32,
+  "kernels": [
+    3,
+    3,
+    3
+  ],
+  "temporal_support": 7,
+  "scale": "same legal s_R",
+  "correction_strength": 1,
+  "future_inputs": false,
+  "denoising": [
+    99,
+    66,
+    33,
+    0
+  ]
+}

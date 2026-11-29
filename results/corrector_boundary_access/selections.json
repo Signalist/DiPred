@@ -1,0 +1,66 @@
+{
+  "extended": {
+    "arm": "R-endpoint_drop-direction",
+    "scope": "extended",
+    "step": 6000,
+    "mse": 0.0001561811702326563,
+    "history_slots": 2,
+    "active_terms": 3,
+    "checkpoint_sha256": "3203c42d858fe9ab9612a3105e451999294e6e5c15660d449d8c594f9e0c1b8c",
+    "mse_prefix": false
+  },
+  "early_checkpoint": {
+    "arm": "R-endpoint_only-velocity",
+    "scope": "extended",
+    "step": 4000,
+    "mse": 0.00015617222786611535,
+    "history_slots": 2,
+    "active_terms": 1,
+    "checkpoint_sha256": "594f51143bf051b456a0f4631552afcb6b50ba1f7b5bb940615f3fab080b874e",
+    "mse_prefix": false
+  },
+  "original": {
+    "arm": "R-endpoint_only-velocity",
+    "scope": "original",
+    "step": 6000,
+    "mse": 0.00014444415520596665,
+    "history_slots": 2,
+    "active_terms": 1,
+    "checkpoint_sha256": "f7d791db65557eb8626871e5bfb1f924e0fc5982813e66fc809bfa70299dc8b9",
+    "mse_prefix": false
+  },
+  "pressure": {
+    "arm": "R-endpoint_FLOW-A",
+    "scope": "extended",
+    "step": 6000,
+    "mse": 0.00015650566216793797,
+    "history_slots": 2,
+    "active_terms": 5,
+    "checkpoint_sha256": "07ad7854ca02126b068fe451073f006ffbff9825037487c7f602351f5c9301b6",
+    "mse_prefix": false
+  },
+  "model_checkpoint": {
+    "R-local_MSE": 6000,
+    "CR0_J4": 6000,
+    "R-local_J4": 6000,
+    "R-local_legacy": 6000,
+    "R-endpoint_MSE": 6000,
+    "R-local_weak-RV": 6000,
+    "R-local_weak-RA": 6000,
+    "R-local_FLOW-A": 6000,
+    "R-endpoint_J4": 6000,
+    "R-endpoint_legacy": 750,
+    "R-endpoint_weak-RV": 6000,
+    "R-endpoint_weak-RA": 6000,
+    "R-endpoint_FLOW-A": 6000,
+    "R-endpoint_only-magnitude": 6000,
+    "R-endpoint_only-direction": 6000,
+    "R-endpoint_only-velocity": 4000,
+    "R-endpoint_only-acceleration": 6000,
+    "R-endpoint_drop-magnitude": 4000,
+    "R-endpoint_drop-direction": 6000,
+    "R-endpoint_drop-velocity": 6000,
+    "R-endpoint_drop-acceleration": 6000,
+    "CR0_FLOW-A": 6000
+  }
+}

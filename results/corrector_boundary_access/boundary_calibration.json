@@ -1,0 +1,44 @@
+{
+  "scope": "train",
+  "step": 1000,
+  "rho": 0.1,
+  "probes": [
+    0,
+    127,
+    479,
+    937,
+    1487,
+    1987,
+    3187,
+    5587
+  ],
+  "terms": {
+    "RV": {
+      "mu": 0.04756972799821351,
+      "raw": 0.04756972799821351,
+      "bounded": false,
+      "output_mse_first2": 0.00031360613866127096,
+      "output_boundary_first2": 0.0006592556892428547,
+      "legacy_ratio": 2.102177247094398,
+      "calibrated_ratio": 0.0999999998483138
+    },
+    "RA": {
+      "mu": 0.014034780461872974,
+      "raw": 0.014034780461872974,
+      "bounded": false,
+      "output_mse_first2": 0.00031360613866127096,
+      "output_boundary_first2": 0.002234492654679343,
+      "legacy_ratio": 7.125155981378414,
+      "calibrated_ratio": 0.09999999995524712
+    },
+    "FLOW-A": {
+      "mu": 0.04746323100172379,
+      "raw": 0.04746323100172379,
+      "bounded": false,
+      "output_mse_first2": 0.00031360613866127096,
+      "output_boundary_first2": 0.000660734913253691,
+      "legacy_ratio": 2.106894068063372,
+      "calibrated_ratio": 0.09999999984865339
+    }
+  }
+}

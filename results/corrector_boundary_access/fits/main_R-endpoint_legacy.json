@@ -1,0 +1,345 @@
+{
+  "training": [
+    {
+      "step": 0,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_0.pt",
+      "sha256": "077b8f2cd56295266e6f1af03890ff2585b8af88b26a27f737897f7ead1d7287",
+      "lr": 0.001,
+      "total": null,
+      "mse": null,
+      "gradient_norm": null,
+      "gradient_after_clip": null,
+      "clip_frequency": null
+    },
+    {
+      "step": 50,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_50.pt",
+      "sha256": "2c980c8fe0e74a418c41717f4ba02bb89e4de5d8b5a80574582e346b5168c21a",
+      "lr": 0.0009998287767588932,
+      "total": 1.0579403638839722,
+      "mse": 1.0579403638839722,
+      "gradient_norm": 0.4756822884082794,
+      "gradient_after_clip": 0.4479324221611023,
+      "clip_frequency": 0.019999999552965164
+    },
+    {
+      "step": 100,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_100.pt",
+      "sha256": "d55479a0fe8b25fbf71b2aca322db6791bad10db883e8d437d590ccedbd84bb3",
+      "lr": 0.0009993152244225523,
+      "total": 1.0999298095703125,
+      "mse": 1.0999298095703125,
+      "gradient_norm": 0.396280437707901,
+      "gradient_after_clip": 0.396280437707901,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 250,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_250.pt",
+      "sha256": "2c1a0247624d5c57f118c9e8d279b0ecfb552b83a4dd2cc542bc4dec4ecb466a",
+      "lr": 0.0009957252855051556,
+      "total": 0.9664310812950134,
+      "mse": 0.9664310812950134,
+      "gradient_norm": 0.3571166396141052,
+      "gradient_after_clip": 0.35413479804992676,
+      "clip_frequency": 0.013333333656191826
+    },
+    {
+      "step": 500,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_500.pt",
+      "sha256": "96a2d59c9564d8e6afd1e0f02ea45de40aac0644c4f503b6c3126dbb7cddc6d9",
+      "lr": 0.0009829743079225696,
+      "total": 0.9968098402023315,
+      "mse": 0.9968098402023315,
+      "gradient_norm": 0.43216103315353394,
+      "gradient_after_clip": 0.4226563572883606,
+      "clip_frequency": 0.024000000208616257
+    },
+    {
+      "step": 750,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_750.pt",
+      "sha256": "630e15a9d4bdb1238a1c5c3c0b7051bfae9ccd07cf1428fba71417d5bc8eef07",
+      "lr": 0.0009619653126524268,
+      "total": 0.935853898525238,
+      "mse": 0.935853898525238,
+      "gradient_norm": 0.43399423360824585,
+      "gradient_after_clip": 0.4296155571937561,
+      "clip_frequency": 0.020000001415610313
+    },
+    {
+      "step": 1000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_1000.pt",
+      "sha256": "3fe92ea37accc1ec323f970be046255ae33418e01a32b89e179a4a60a032549b",
+      "lr": 0.0009330578891105579,
+      "total": 1.0075201988220215,
+      "mse": 1.0075201988220215,
+      "gradient_norm": 0.49442264437675476,
+      "gradient_after_clip": 0.48901671171188354,
+      "clip_frequency": 0.03200000151991844
+    },
+    {
+      "step": 1500,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_1500.pt",
+      "sha256": "dbe416465ce369ff145f2720cbe7b45f5b0bbf5f22e5805c61b468bf90dbf0e2",
+      "lr": 0.0008536535927183266,
+      "total": 1.1254334449768066,
+      "mse": 1.015753984451294,
+      "magnitude": 0.013518396764993668,
+      "direction": 0.20001071691513062,
+      "velocity": 0.012674931436777115,
+      "acceleration": 0.005789198447018862,
+      "boundary_velocity": 0.43637603521347046,
+      "boundary_acceleration": 0.9491336941719055,
+      "gradient_norm": 0.5296007394790649,
+      "gradient_after_clip": 0.5144184827804565,
+      "clip_frequency": 0.04400000348687172
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_2000.pt",
+      "sha256": "0ea05a8c5d0ec37be8a23d19baf71a839e338660b9049437594b495647595ab3",
+      "lr": 0.0007501744842113372,
+      "total": 1.109741449356079,
+      "mse": 1.0146105289459229,
+      "magnitude": 0.01564125530421734,
+      "direction": 0.19793657958507538,
+      "velocity": 0.013190554454922676,
+      "acceleration": 0.00525314174592495,
+      "boundary_velocity": 0.3433102071285248,
+      "boundary_acceleration": 0.7379574179649353,
+      "gradient_norm": 0.5000224113464355,
+      "gradient_after_clip": 0.49520015716552734,
+      "clip_frequency": 0.024000000208616257
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_3000.pt",
+      "sha256": "0aa5748378626b9bcf13c9b0665436e337f6ecfef3f7d4505a297ad1d50b3958",
+      "lr": 0.0005003692094088563,
+      "total": 1.1021394729614258,
+      "mse": 1.0074540376663208,
+      "magnitude": 0.017141126096248627,
+      "direction": 0.19724716246128082,
+      "velocity": 0.013553330674767494,
+      "acceleration": 0.0052059669978916645,
+      "boundary_velocity": 0.3282848000526428,
+      "boundary_acceleration": 0.7116196751594543,
+      "gradient_norm": 0.5486754179000854,
+      "gradient_after_clip": 0.5457649230957031,
+      "clip_frequency": 0.030000001192092896
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_4000.pt",
+      "sha256": "c0a5cfb9bb70999f9807bf9702e2eb41552d2ddebe66c6eaeb41a96041452cbc",
+      "lr": 0.0002505989912560463,
+      "total": 1.0891600847244263,
+      "mse": 0.9934138059616089,
+      "magnitude": 0.01893204264342785,
+      "direction": 0.19794471561908722,
+      "velocity": 0.013991555199027061,
+      "acceleration": 0.005317026749253273,
+      "boundary_velocity": 0.3212229013442993,
+      "boundary_acceleration": 0.6951561570167542,
+      "gradient_norm": 0.6430822014808655,
+      "gradient_after_clip": 0.629831075668335,
+      "clip_frequency": 0.08500000089406967
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_5000.pt",
+      "sha256": "af4629c327d10aef3ca489cfbba5f952ab839ac4d84f43f0f0d012588306f94a",
+      "lr": 6.781135984486375e-05,
+      "total": 1.066773772239685,
+      "mse": 0.9699872732162476,
+      "magnitude": 0.020441658794879913,
+      "direction": 0.1969899833202362,
+      "velocity": 0.014369894750416279,
+      "acceleration": 0.005483326502144337,
+      "boundary_velocity": 0.31566083431243896,
+      "boundary_acceleration": 0.682341456413269,
+      "gradient_norm": 0.7282726764678955,
+      "gradient_after_clip": 0.6922749280929565,
+      "clip_frequency": 0.17800000309944153
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_legacy_6000.pt",
+      "sha256": "12627330ca35a6c6345ce4b4f6c8fe07d6bbcadb2e068079acfae75ae69b5dc7",
+      "lr": 1.000068493208158e-06,
+      "total": 1.0469133853912354,
+      "mse": 0.9504490494728088,
+      "magnitude": 0.02084266021847725,
+      "direction": 0.20654158294200897,
+      "velocity": 0.014358662068843842,
+      "acceleration": 0.005481906700879335,
+      "boundary_velocity": 0.31039074063301086,
+      "boundary_acceleration": 0.6728273034095764,
+      "gradient_norm": 0.7540287971496582,
+      "gradient_after_clip": 0.7121290564537048,
+      "clip_frequency": 0.203000009059906
+    }
+  ],
+  "states": [
+    {
+      "step": 1500,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_1500.pt",
+      "sha256": "bf31913fe38de4ad8e3e91db95e8ebe9e214834b6d5454d96cfcc742635bca22"
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_2000.pt",
+      "sha256": "4e3176fd66c235c3bc44ad6b12a3aad97aa9be41772204357dfb349fc901517e"
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_3000.pt",
+      "sha256": "236937ff4b8d2a158b8f98221189402ea6f24b9bda628db9af7d81adce635fd9"
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_4000.pt",
+      "sha256": "e7905b16e02373a78af76afa48aaadd1cdde67375fe68ac83a03ee48b4a1d13c"
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_5000.pt",
+      "sha256": "f41280f0cf4d39a2fa6b15e42af53ff4f28565b7e76e3af9ed63e7a372442e64"
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_legacy_6000.pt",
+      "sha256": "3087c3aa66bb08281aba5a0415c2871e466150d3f0f85253943c8ddda22ddf6c"
+    }
+  ],
+  "config": {
+    "name": "main_R-endpoint_legacy",
+    "scope": "main",
+    "specification": {
+      "branch": "R-endpoint",
+      "objective": "legacy"
+    },
+    "weights": {
+      "magnitude": 1.0,
+      "direction": 0.01,
+      "velocity": 1.0,
+      "acceleration": 1.0,
+      "boundary_velocity": 0.05263157894736842,
+      "boundary_acceleration": 0.05555555555555555
+    },
+    "first": 1000,
+    "terminal": 6000,
+    "scale": 0.012604449511191594,
+    "updates": 6000,
+    "seed": 42,
+    "width": 32,
+    "clip": 1.0,
+    "lr": 0.001,
+    "lr_end": 1e-06,
+    "weight_decay": 1e-05,
+    "batch": 8,
+    "layout": "NCDHW",
+    "shared": {
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_MSE_1000.pt",
+      "sha256": "d5a2c1c8e0ffad9d1e29075aba379bbc8faa59f4ed5abf8abe609e1f7d626537",
+      "step": 1000,
+      "training": [
+        {
+          "step": 0,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_0.pt",
+          "sha256": "077b8f2cd56295266e6f1af03890ff2585b8af88b26a27f737897f7ead1d7287",
+          "lr": 0.001,
+          "total": null,
+          "mse": null,
+          "gradient_norm": null,
+          "gradient_after_clip": null,
+          "clip_frequency": null
+        },
+        {
+          "step": 50,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_50.pt",
+          "sha256": "2c980c8fe0e74a418c41717f4ba02bb89e4de5d8b5a80574582e346b5168c21a",
+          "lr": 0.0009998287767588932,
+          "total": 1.0579403638839722,
+          "mse": 1.0579403638839722,
+          "gradient_norm": 0.4756822884082794,
+          "gradient_after_clip": 0.4479324221611023,
+          "clip_frequency": 0.019999999552965164
+        },
+        {
+          "step": 100,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_100.pt",
+          "sha256": "d55479a0fe8b25fbf71b2aca322db6791bad10db883e8d437d590ccedbd84bb3",
+          "lr": 0.0009993152244225523,
+          "total": 1.0999298095703125,
+          "mse": 1.0999298095703125,
+          "gradient_norm": 0.396280437707901,
+          "gradient_after_clip": 0.396280437707901,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 250,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_250.pt",
+          "sha256": "2c1a0247624d5c57f118c9e8d279b0ecfb552b83a4dd2cc542bc4dec4ecb466a",
+          "lr": 0.0009957252855051556,
+          "total": 0.9664310812950134,
+          "mse": 0.9664310812950134,
+          "gradient_norm": 0.3571166396141052,
+          "gradient_after_clip": 0.35413479804992676,
+          "clip_frequency": 0.013333333656191826
+        },
+        {
+          "step": 500,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_500.pt",
+          "sha256": "96a2d59c9564d8e6afd1e0f02ea45de40aac0644c4f503b6c3126dbb7cddc6d9",
+          "lr": 0.0009829743079225696,
+          "total": 0.9968098402023315,
+          "mse": 0.9968098402023315,
+          "gradient_norm": 0.43216103315353394,
+          "gradient_after_clip": 0.4226563572883606,
+          "clip_frequency": 0.024000000208616257
+        },
+        {
+          "step": 750,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_750.pt",
+          "sha256": "630e15a9d4bdb1238a1c5c3c0b7051bfae9ccd07cf1428fba71417d5bc8eef07",
+          "lr": 0.0009619653126524268,
+          "total": 0.935853898525238,
+          "mse": 0.935853898525238,
+          "gradient_norm": 0.43399423360824585,
+          "gradient_after_clip": 0.4296155571937561,
+          "clip_frequency": 0.020000001415610313
+        },
+        {
+          "step": 1000,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_1000.pt",
+          "sha256": "3fe92ea37accc1ec323f970be046255ae33418e01a32b89e179a4a60a032549b",
+          "lr": 0.0009330578891105579,
+          "total": 1.0075201988220215,
+          "mse": 1.0075201988220215,
+          "gradient_norm": 0.49442264437675476,
+          "gradient_after_clip": 0.48901671171188354,
+          "clip_frequency": 0.03200000151991844
+        }
+      ]
+    },
+    "input": "275e2a7dee1c038169ce59b6d885b7e16d5288a20174d1e495d60f09fce309b4",
+    "target": "6c43fe5eb6f0ca8aa1865ad6c56bf294442385189bad1782a4d1c994a812800c",
+    "history": "72c09729bb67b0fd3d2137d2fa8c56a88aecc21e2ff5f3f92b4a3f29a66ed00f",
+    "schedule": "da3d59a77904c0209e26630a297b846f53cb0bcdee85c6005c6890da939a2d56",
+    "initialization": {
+      "0.weight": "7c580f562e916582e6ba029287d4d16e8c1e3d2233b57ddfb169f72a4532c7f0",
+      "0.bias": "63fc090dd0ed1e4155836ed2d251c5041242ea7af26ad2a7e7ea496a3bd61f67",
+      "2.weight": "5173865da76e43ada27426ee518bfbbc5fda9bc2fdf03caa4419eddf8aae3094",
+      "2.bias": "e9f32c89b0efbaf44866baf106fa933943d6408097501436bc002bb1aef892c1",
+      "4.weight": "71c642b31e5890a15ef92f3cbeba34edfb6e2e9f63079ecbda13a89d426f7d8b",
+      "4.bias": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "native": "f8f3d98ea0c958e4df0579b06c8ca47c741dcda51d1227d9adada949efb9c639",
+    "observed": "662819243bfec337c894eab31cf1969dc4b38c5bb22705a5ff79ed310ab83cdd",
+    "flow": "2047df04c66c28213b9101e9cff3fde5bcf65ccf46b74daa4190885606bc9f70"
+  },
+  "config_hash": "1f901a7203491b1f1b1533d075433856291db1898f2d933dd4337021cf037531",
+  "reused": false,
+  "elapsed_seconds": 305.08958494849503
+}

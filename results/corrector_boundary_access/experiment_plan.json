@@ -1,0 +1,156 @@
+{
+  "seed": 42,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "eta_min": 1e-06,
+  "batch": 8,
+  "clip": 1.0,
+  "primary_step": 6000,
+  "prefix_step": 1000,
+  "steps": [
+    0,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000
+  ],
+  "main": {
+    "R-local_MSE": {
+      "branch": "R-local",
+      "objective": "MSE"
+    },
+    "R-local_J4": {
+      "branch": "R-local",
+      "objective": "J4"
+    },
+    "R-local_legacy": {
+      "branch": "R-local",
+      "objective": "legacy"
+    },
+    "R-local_weak-RV": {
+      "branch": "R-local",
+      "objective": "weak-RV"
+    },
+    "R-local_weak-RA": {
+      "branch": "R-local",
+      "objective": "weak-RA"
+    },
+    "R-local_FLOW-A": {
+      "branch": "R-local",
+      "objective": "FLOW-A"
+    },
+    "R-endpoint_MSE": {
+      "branch": "R-endpoint",
+      "objective": "MSE"
+    },
+    "R-endpoint_J4": {
+      "branch": "R-endpoint",
+      "objective": "J4"
+    },
+    "R-endpoint_legacy": {
+      "branch": "R-endpoint",
+      "objective": "legacy"
+    },
+    "R-endpoint_weak-RV": {
+      "branch": "R-endpoint",
+      "objective": "weak-RV"
+    },
+    "R-endpoint_weak-RA": {
+      "branch": "R-endpoint",
+      "objective": "weak-RA"
+    },
+    "R-endpoint_FLOW-A": {
+      "branch": "R-endpoint",
+      "objective": "FLOW-A"
+    },
+    "R-endpoint_only-magnitude": {
+      "branch": "R-endpoint",
+      "objective": "only",
+      "term": "magnitude"
+    },
+    "R-endpoint_only-direction": {
+      "branch": "R-endpoint",
+      "objective": "only",
+      "term": "direction"
+    },
+    "R-endpoint_only-velocity": {
+      "branch": "R-endpoint",
+      "objective": "only",
+      "term": "velocity"
+    },
+    "R-endpoint_only-acceleration": {
+      "branch": "R-endpoint",
+      "objective": "only",
+      "term": "acceleration"
+    },
+    "R-endpoint_drop-magnitude": {
+      "branch": "R-endpoint",
+      "objective": "drop",
+      "term": "magnitude"
+    },
+    "R-endpoint_drop-direction": {
+      "branch": "R-endpoint",
+      "objective": "drop",
+      "term": "direction"
+    },
+    "R-endpoint_drop-velocity": {
+      "branch": "R-endpoint",
+      "objective": "drop",
+      "term": "velocity"
+    },
+    "R-endpoint_drop-acceleration": {
+      "branch": "R-endpoint",
+      "objective": "drop",
+      "term": "acceleration"
+    },
+    "CR0_J4": {
+      "branch": "CR0",
+      "objective": "J4"
+    },
+    "CR0_FLOW-A": {
+      "branch": "CR0",
+      "objective": "FLOW-A"
+    }
+  },
+  "pressures": {
+    "upper": 25482,
+    "lower": 8863
+  },
+  "pressure_rule": "best nonzero endpoint boundary by fixed expanded-development 20-lead MSE",
+  "selection": "trajectory mean physical MSE, structural then loss complexity then earliest step",
+  "calibration": {
+    "rho": 0.1,
+    "limits": [
+      1e-06,
+      1
+    ],
+    "epsilon": 1e-12,
+    "batches": [
+      0,
+      127,
+      479,
+      937,
+      1487,
+      1987,
+      3187,
+      5587
+    ],
+    "failure": "reject nonfinite probe; bounded minimum for vanishing boundary gradient"
+  },
+  "budget": {
+    "expected_full": 24,
+    "optional_max": 6,
+    "recovery_max": 2,
+    "full_limit": 32,
+    "prefix_limit": 4,
+    "total_limit": 36
+  }
+}

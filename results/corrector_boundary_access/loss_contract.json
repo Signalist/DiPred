@@ -1,0 +1,18 @@
+{
+  "original_weights": {
+    "magnitude": 1.0,
+    "direction": 0.01,
+    "velocity": 1.0,
+    "acceleration": 1.0
+  },
+  "direction_truth_threshold": 0.05,
+  "direction_norm_floor": 0.01,
+  "velocity_in": 19,
+  "acceleration_in": 18,
+  "boundary_RV": 19,
+  "boundary_RA": 18,
+  "boundary_FLOWA": 18,
+  "auxiliary_start": 1000,
+  "flow": "forecast P + s_R*r with observed boundary anchor",
+  "history_detached": true
+}
