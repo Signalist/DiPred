@@ -1,0 +1,338 @@
+{
+  "training": [
+    {
+      "step": 0,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_0.pt",
+      "sha256": "7d43ee27c1dfbfcc39d8e0fee2231bddc5bdc0d17ddde3116d2e4faf0767f661",
+      "lr": 0.001,
+      "total": null,
+      "mse": null,
+      "gradient_norm": null,
+      "gradient_after_clip": null,
+      "clip_frequency": null
+    },
+    {
+      "step": 50,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_50.pt",
+      "sha256": "54cbd8f2bd7ab5eb45b386203e735799428c45895429301ab8fbffd455e35c88",
+      "lr": 0.0009998287767588932,
+      "total": 1.0620989799499512,
+      "mse": 1.0620989799499512,
+      "gradient_norm": 0.19674964249134064,
+      "gradient_after_clip": 0.19674964249134064,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 100,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_100.pt",
+      "sha256": "d4db2231b0e11e3f2d1acd8c5ae7f4eb033c4e8423d249e2253bead9c0f70c62",
+      "lr": 0.0009993152244225523,
+      "total": 1.1023805141448975,
+      "mse": 1.1023805141448975,
+      "gradient_norm": 0.16465289890766144,
+      "gradient_after_clip": 0.16465289890766144,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 250,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_250.pt",
+      "sha256": "fbdd0fcf52870e06f2cdfe384728517ee23b3bb210e427281d65a76c0a204d18",
+      "lr": 0.0009957252855051556,
+      "total": 0.9720176458358765,
+      "mse": 0.9720176458358765,
+      "gradient_norm": 0.17799238860607147,
+      "gradient_after_clip": 0.17799238860607147,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 500,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_500.pt",
+      "sha256": "5c0d283e359dbc038bca4f6c48a92afbf29ff857cc4f3db39a4d90182087b3a6",
+      "lr": 0.0009829743079225696,
+      "total": 1.0057133436203003,
+      "mse": 1.0057133436203003,
+      "gradient_norm": 0.2540307343006134,
+      "gradient_after_clip": 0.2540307343006134,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 750,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_750.pt",
+      "sha256": "15d6f0baec4288cf9b7be686c53d95383bbb4419f7eaa71e3595f04f36247704",
+      "lr": 0.0009619653126524268,
+      "total": 0.9457215666770935,
+      "mse": 0.9457215666770935,
+      "gradient_norm": 0.2715178430080414,
+      "gradient_after_clip": 0.2715178430080414,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 1000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_1000.pt",
+      "sha256": "66f88777da731da37cb39077a12a9bef3dad1111d279f4f937c871a279887346",
+      "lr": 0.0009330578891105579,
+      "total": 1.0200096368789673,
+      "mse": 1.0200096368789673,
+      "gradient_norm": 0.32161128520965576,
+      "gradient_after_clip": 0.32159188389778137,
+      "clip_frequency": 0.004000000189989805
+    },
+    {
+      "step": 1500,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_1500.pt",
+      "sha256": "74d8e8bd5492edec510620c3e3236608ce77733915868e8429aa121507b2c41f",
+      "lr": 0.0008536535927183266,
+      "total": 1.0092592239379883,
+      "mse": 1.0047022104263306,
+      "magnitude": 0.002067892113700509,
+      "direction": 0.1425677090883255,
+      "velocity": 0.0006684259278699756,
+      "acceleration": 0.00039506593020632863,
+      "gradient_norm": 0.320482075214386,
+      "gradient_after_clip": 0.320482075214386,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_2000.pt",
+      "sha256": "d8a1e02133c91384a7f907d3544fc4082e12e34bedf880332c90fc149743b4f4",
+      "lr": 0.0007501744842113372,
+      "total": 1.0079028606414795,
+      "mse": 1.0021016597747803,
+      "magnitude": 0.0029201428405940533,
+      "direction": 0.14984829723834991,
+      "velocity": 0.0008897081133909523,
+      "acceleration": 0.0004928157432004809,
+      "gradient_norm": 0.3792323172092438,
+      "gradient_after_clip": 0.37891215085983276,
+      "clip_frequency": 0.004000000189989805
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_3000.pt",
+      "sha256": "c1a8b594abbd6b09fab0e4f11d7d72ab4f4f62947c893304e3f4a6239720ddce",
+      "lr": 0.0005003692094088563,
+      "total": 1.0026326179504395,
+      "mse": 0.9944759011268616,
+      "magnitude": 0.004429678898304701,
+      "direction": 0.16639000177383423,
+      "velocity": 0.0013390377862378955,
+      "acceleration": 0.0007241762359626591,
+      "gradient_norm": 0.43562448024749756,
+      "gradient_after_clip": 0.43534180521965027,
+      "clip_frequency": 0.006000000052154064
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_4000.pt",
+      "sha256": "71f90f18a6fde9be2e3fdf1fc83c674f6ef58d294e369ae8b4b0e2d7544c6330",
+      "lr": 0.0002505989912560463,
+      "total": 0.9918376803398132,
+      "mse": 0.9812461733818054,
+      "magnitude": 0.00609306525439024,
+      "direction": 0.16600623726844788,
+      "velocity": 0.0018438633996993303,
+      "acceleration": 0.0009945094352588058,
+      "gradient_norm": 0.510505735874176,
+      "gradient_after_clip": 0.508662223815918,
+      "clip_frequency": 0.018000001087784767
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_5000.pt",
+      "sha256": "a1cce0ccfe8cb5e0278ad19f5f2ff360d06da8a6d0b2022dc79229c71431abbd",
+      "lr": 6.781135984486375e-05,
+      "total": 0.9741634726524353,
+      "mse": 0.961821973323822,
+      "magnitude": 0.007207067683339119,
+      "direction": 0.16715671122074127,
+      "velocity": 0.0022474094294011593,
+      "acceleration": 0.0012155516305938363,
+      "gradient_norm": 0.5677661895751953,
+      "gradient_after_clip": 0.5625451803207397,
+      "clip_frequency": 0.04500000178813934
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-J4-in_6000.pt",
+      "sha256": "d3fe8658c913dd2b32dd425596ec6e9af8e1955fbcf0f02ef65666588fd8e44a",
+      "lr": 1.000068493208158e-06,
+      "total": 0.9562597274780273,
+      "mse": 0.9432779550552368,
+      "magnitude": 0.007637497503310442,
+      "direction": 0.16733205318450928,
+      "velocity": 0.0023694855626672506,
+      "acceleration": 0.0013015399454161525,
+      "gradient_norm": 0.5882784724235535,
+      "gradient_after_clip": 0.5798029899597168,
+      "clip_frequency": 0.05700000375509262
+    }
+  ],
+  "states": [
+    {
+      "step": 1500,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_1500.pt",
+      "sha256": "85f0a5bf72cabb39b791c1e6c918e97a69682789f9189aee33a77cf6833adfc2"
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_2000.pt",
+      "sha256": "94bd4b158e68f0be485b7f26236a85a65d516ba849fcbe481a1bf3741644dad9"
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_3000.pt",
+      "sha256": "5579ae5743e4f81fd924ed8339fb960016d3c1a4dcc73dbe89fe935a951aca22"
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_4000.pt",
+      "sha256": "26e9b69573e1e76e50288f504c051dc5d5726c2f28daa854a0df23db8d19fefb"
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_5000.pt",
+      "sha256": "580296773976a7a43548f0360c633d2bdcbac0047f32fccf74f0102fe94312ce"
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-J4-in_6000.pt",
+      "sha256": "a287e909f5ed0438fc6e42acf51a5be5dc4d9b332b4e7a9e2558d6575b8ce0dd"
+    }
+  ],
+  "config": {
+    "name": "main_CR0-J4-in",
+    "scope": "main",
+    "specification": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "weights": {
+      "magnitude": 1.0,
+      "direction": 0.01,
+      "velocity": 1.0,
+      "acceleration": 1.0
+    },
+    "first": 1000,
+    "terminal": 6000,
+    "scale": 0.012604449511191594,
+    "updates": 6000,
+    "seed": 42,
+    "width": 32,
+    "clip": 1.0,
+    "lr": 0.001,
+    "lr_end": 1e-06,
+    "weight_decay": 1e-05,
+    "batch": 8,
+    "layout": "NCDHW",
+    "shared": {
+      "path": "results/corrector_cross_window_spacetime/training_states/main_CR0-MSE_1000.pt",
+      "sha256": "eb8a72b93758c91291905095f43fa58a2391093458e957cd86441c429e827bf2",
+      "step": 1000,
+      "training": [
+        {
+          "step": 0,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_0.pt",
+          "sha256": "7d43ee27c1dfbfcc39d8e0fee2231bddc5bdc0d17ddde3116d2e4faf0767f661",
+          "lr": 0.001,
+          "total": null,
+          "mse": null,
+          "gradient_norm": null,
+          "gradient_after_clip": null,
+          "clip_frequency": null
+        },
+        {
+          "step": 50,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_50.pt",
+          "sha256": "54cbd8f2bd7ab5eb45b386203e735799428c45895429301ab8fbffd455e35c88",
+          "lr": 0.0009998287767588932,
+          "total": 1.0620989799499512,
+          "mse": 1.0620989799499512,
+          "gradient_norm": 0.19674964249134064,
+          "gradient_after_clip": 0.19674964249134064,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 100,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_100.pt",
+          "sha256": "d4db2231b0e11e3f2d1acd8c5ae7f4eb033c4e8423d249e2253bead9c0f70c62",
+          "lr": 0.0009993152244225523,
+          "total": 1.1023805141448975,
+          "mse": 1.1023805141448975,
+          "gradient_norm": 0.16465289890766144,
+          "gradient_after_clip": 0.16465289890766144,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 250,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_250.pt",
+          "sha256": "fbdd0fcf52870e06f2cdfe384728517ee23b3bb210e427281d65a76c0a204d18",
+          "lr": 0.0009957252855051556,
+          "total": 0.9720176458358765,
+          "mse": 0.9720176458358765,
+          "gradient_norm": 0.17799238860607147,
+          "gradient_after_clip": 0.17799238860607147,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 500,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_500.pt",
+          "sha256": "5c0d283e359dbc038bca4f6c48a92afbf29ff857cc4f3db39a4d90182087b3a6",
+          "lr": 0.0009829743079225696,
+          "total": 1.0057133436203003,
+          "mse": 1.0057133436203003,
+          "gradient_norm": 0.2540307343006134,
+          "gradient_after_clip": 0.2540307343006134,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 750,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_750.pt",
+          "sha256": "15d6f0baec4288cf9b7be686c53d95383bbb4419f7eaa71e3595f04f36247704",
+          "lr": 0.0009619653126524268,
+          "total": 0.9457215666770935,
+          "mse": 0.9457215666770935,
+          "gradient_norm": 0.2715178430080414,
+          "gradient_after_clip": 0.2715178430080414,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 1000,
+          "path": "results/corrector_cross_window_spacetime/checkpoints/main_CR0-MSE_1000.pt",
+          "sha256": "66f88777da731da37cb39077a12a9bef3dad1111d279f4f937c871a279887346",
+          "lr": 0.0009330578891105579,
+          "total": 1.0200096368789673,
+          "mse": 1.0200096368789673,
+          "gradient_norm": 0.32161128520965576,
+          "gradient_after_clip": 0.32159188389778137,
+          "clip_frequency": 0.004000000189989805
+        }
+      ]
+    },
+    "input": "02ad662c511383a8366ccd227757b079002e77420588f474de856a462e07fe20",
+    "target": "6c43fe5eb6f0ca8aa1865ad6c56bf294442385189bad1782a4d1c994a812800c",
+    "history": "72c09729bb67b0fd3d2137d2fa8c56a88aecc21e2ff5f3f92b4a3f29a66ed00f",
+    "schedule": "da3d59a77904c0209e26630a297b846f53cb0bcdee85c6005c6890da939a2d56",
+    "initialization": {
+      "0.weight": "7c580f562e916582e6ba029287d4d16e8c1e3d2233b57ddfb169f72a4532c7f0",
+      "0.bias": "63fc090dd0ed1e4155836ed2d251c5041242ea7af26ad2a7e7ea496a3bd61f67",
+      "2.weight": "5173865da76e43ada27426ee518bfbbc5fda9bc2fdf03caa4419eddf8aae3094",
+      "2.bias": "e9f32c89b0efbaf44866baf106fa933943d6408097501436bc002bb1aef892c1",
+      "4.weight": "71c642b31e5890a15ef92f3cbeba34edfb6e2e9f63079ecbda13a89d426f7d8b",
+      "4.bias": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "native": "f8f3d98ea0c958e4df0579b06c8ca47c741dcda51d1227d9adada949efb9c639",
+    "observed": "662819243bfec337c894eab31cf1969dc4b38c5bb22705a5ff79ed310ab83cdd"
+  },
+  "config_hash": "71a42272bd371b4305e3fba2aaa65213b4dd825bb2c646091e2473d39fcf80a5",
+  "reused": false,
+  "elapsed_seconds": 302.5240843910724
+}

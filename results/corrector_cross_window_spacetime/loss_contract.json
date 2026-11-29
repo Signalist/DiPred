@@ -1,0 +1,33 @@
+{
+  "interior_terms": [
+    "magnitude",
+    "direction",
+    "velocity",
+    "acceleration"
+  ],
+  "boundary_terms": [
+    "boundary_velocity",
+    "boundary_acceleration"
+  ],
+  "magnitude_mask": false,
+  "directional_truth_threshold": 0.05,
+  "directional_prediction_norm_floor": 0.01,
+  "spatial_edges": "unordered full 8-neighborhood",
+  "weights_add": {
+    "velocity": "VEL-in + BV/19",
+    "acceleration": "ACC-in + (BA1+BA2)/18"
+  },
+  "weights_mean": {
+    "velocity": "(19*VEL-in+BV)/20",
+    "acceleration": "(18*ACC-in+BA1+BA2)/20"
+  },
+  "history": "detached last two physical previous true residual frames normalized by the training scale",
+  "internal_difference_counts": [
+    19,
+    18
+  ],
+  "cross_difference_counts": [
+    20,
+    20
+  ]
+}

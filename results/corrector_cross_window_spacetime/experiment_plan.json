@@ -1,0 +1,905 @@
+{
+  "main": {
+    "CR-R-F0000": {
+      "branch": "CR-R",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-R-F0001": {
+      "branch": "CR-R",
+      "interior": [
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "CR-R-F0010": {
+      "branch": "CR-R",
+      "interior": [
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "CR-R-F0011": {
+      "branch": "CR-R",
+      "interior": [
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "CR-R-F0100": {
+      "branch": "CR-R",
+      "interior": [
+        "direction"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "CR-R-F0101": {
+      "branch": "CR-R",
+      "interior": [
+        "direction",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "CR-R-F0110": {
+      "branch": "CR-R",
+      "interior": [
+        "direction",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "CR-R-F0111": {
+      "branch": "CR-R",
+      "interior": [
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-R-F1000": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-R-F1001": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "CR-R-F1010": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "CR-R-F1011": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "CR-R-F1100": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "CR-R-F1101": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    "CR-R-F1110": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "CR-R-F1111": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-R-S-BV": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_velocity"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-S-BA": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-S-BOTH": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-J4-BV": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-J4-BA": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-J4-cross-add": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-J4-cross-mean": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "cross_mean",
+      "mask": null
+    },
+    "CR-RP-F0000": {
+      "branch": "CR-RP",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-RP-F0001": {
+      "branch": "CR-RP",
+      "interior": [
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "CR-RP-F0010": {
+      "branch": "CR-RP",
+      "interior": [
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "CR-RP-F0011": {
+      "branch": "CR-RP",
+      "interior": [
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "CR-RP-F0100": {
+      "branch": "CR-RP",
+      "interior": [
+        "direction"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "CR-RP-F0101": {
+      "branch": "CR-RP",
+      "interior": [
+        "direction",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "CR-RP-F0110": {
+      "branch": "CR-RP",
+      "interior": [
+        "direction",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "CR-RP-F0111": {
+      "branch": "CR-RP",
+      "interior": [
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-RP-F1000": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-RP-F1001": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "CR-RP-F1010": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "CR-RP-F1011": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "CR-RP-F1100": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "CR-RP-F1101": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    "CR-RP-F1110": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "CR-RP-F1111": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-RP-S-BV": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_velocity"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-S-BA": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-S-BOTH": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-J4-BV": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-J4-BA": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-J4-cross-add": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-J4-cross-mean": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "cross_mean",
+      "mask": null
+    },
+    "CR0-MSE": {
+      "branch": "CR0",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-Spatial": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-Temporal-in": {
+      "branch": "CR0",
+      "interior": [
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-J4-in": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-J4-cross-add": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    }
+  },
+  "pressure": {
+    "CR0-MSE": {
+      "branch": "CR0",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-J4-in": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR0-J4-cross-add": {
+      "branch": "CR0",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-R-F0000": {
+      "branch": "CR-R",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-R-F1111": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-R-J4-cross-add": {
+      "branch": "CR-R",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    },
+    "CR-RP-F0000": {
+      "branch": "CR-RP",
+      "interior": [],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "CR-RP-F1111": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [],
+      "normalization": "add",
+      "mask": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "CR-RP-J4-cross-add": {
+      "branch": "CR-RP",
+      "interior": [
+        "magnitude",
+        "direction",
+        "velocity",
+        "acceleration"
+      ],
+      "boundary": [
+        "boundary_velocity",
+        "boundary_acceleration"
+      ],
+      "normalization": "add",
+      "mask": null
+    }
+  },
+  "regimes": {
+    "upper": 25482,
+    "lower": 8863
+  },
+  "seed": 42,
+  "steps": [
+    0,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000
+  ],
+  "layout": "NCDHW",
+  "precision": "FP32",
+  "width": 32,
+  "batch": 8,
+  "updates": 6000,
+  "lr": 0.001,
+  "lr_end": 1e-06,
+  "weight_decay": 1e-05,
+  "clip": 1,
+  "auxiliary_from": 1000,
+  "min_development_step": 1,
+  "budgets": {
+    "main_configurations": 51,
+    "pressure_configurations": 18,
+    "optional": 8,
+    "technical_recovery": 3,
+    "absolute_new_projects": 80
+  },
+  "weights": {
+    "search": "prior signed pure-MSE and single-loss checkpoints only",
+    "candidates": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "checkpoint": 6000,
+    "rule": "Choose the positive value with smallest mean expanded-development MSE ratio to own MSE over CR-R and CR-RP per original term. Tie goes to lower weight. Discard an individual setting only for nonfinite gradients or established state/input mismatch."
+  },
+  "freeze_order": [
+    "training-only true-boundary diagnostics",
+    "weight selection from development and training gradients",
+    "complete main/pressure training and allowed development exploration",
+    "freeze",
+    "held scoring"
+  ]
+}

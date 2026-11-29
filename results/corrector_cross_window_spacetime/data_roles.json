@@ -1,0 +1,30 @@
+{
+  "base": "eb937c9a638b0be489b1677394a654f42a934c79",
+  "indexing": "zero-based, half-open, issue_frame exclusive observed end, score_frame exclusive target end",
+  "windows": {
+    "train": 822,
+    "development": 24,
+    "test": 24,
+    "development_extended": 492,
+    "period": 96,
+    "period_extended": 168
+  },
+  "time_step_relative_tolerance": 0.0001,
+  "train_tracks": 46,
+  "development_tracks": 12,
+  "historical_tracks": 12,
+  "independent_confirmations": [],
+  "inventory_sha256": "f7a580995a067be334de7dfc15e4d781145a6797fcc379cc7e97b713ba32dfdc",
+  "pressures": {
+    "upper": 25482,
+    "lower": 8863
+  },
+  "archives": {
+    "results/corrector_residual_feedback/artifact_audit.json": "d1e6c92dff43aaa40be43aba57d41931bcdf3ed1a337db0419b465f296e5ce14",
+    "results/corrector_spacetime_optimization/artifact_audit.json": "4852b29c7a3b6fff9fd4c88550502e27c63bdd060d33563e219753a85312423c",
+    "results/corrector_spacetime_validation/artifact_audit.json": "0f6e258c28124f94a303c9c4302118df05ea7657f2a8d07f432d0165a244a036",
+    "results/corrector_conditional_history/artifact_audit.json": "02a8693536dec1cb50e11a9f3b96fb56169e2c4b8003b2d77f4cc30a21e1627c",
+    "results/corrector_anchored_history/artifact_audit.json": "1f73619f1aa2349e81f40682cb2693aa22f85a13fac2b092139d37dc6131f13b",
+    "results/corrector_transfer_diagnosis/artifact_audit.json": "43b2b24c6a01b3abb6ce9e11d721806abd1bfc7c3e045d8ead8cf8efa1507d13"
+  }
+}

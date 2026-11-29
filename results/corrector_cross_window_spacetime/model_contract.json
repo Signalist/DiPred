@@ -1,0 +1,36 @@
+{
+  "branches": {
+    "CR0": "A",
+    "CR-R": "B",
+    "CR-RP": "E",
+    "CR-E": "D",
+    "CR-RE": "F"
+  },
+  "input_slots": [
+    "observed",
+    "observed_last_repeated",
+    "current_native",
+    "previous_true_residual",
+    "previous_S3_residual",
+    "previous_remaining"
+  ],
+  "unused_slots": "zero",
+  "output": "complete current physical residual after multiplying by s_R",
+  "inference": [
+    "read previous release",
+    "read fully observed previous window",
+    "issue current Native",
+    "predict residual once",
+    "add residual once"
+  ],
+  "correction_strength": 1,
+  "uses_current_target": false,
+  "frozen_denoising": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "initial_noise": "all zeros",
+  "reference": "OOF on training; complete frozen S3 on deployment; pressure isolation"
+}
