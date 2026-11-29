@@ -38,7 +38,17 @@ class Head(nn.Module):
     def __init__(self,cfg,basis,device):
         super().__init__()
         self.cfg=cfg
-        self.cnn=model(8+2*cfg["history"]+int(cfg.get("paired_history",False)),device)
+        if cfg.get("anchored_stage"):
+            self.cnn=model(10,device)
+            if cfg["history"]:
+                common=self.cnn[0]
+                augmented=nn.Conv3d(12,32,3,padding=1).to(device)
+                with torch.no_grad():
+                    augmented.weight[:,:10].copy_(common.weight)
+                    augmented.bias.copy_(common.bias)
+                self.cnn[0]=augmented
+        else:
+            self.cnn=model(8+2*cfg["history"]+int(cfg.get("paired_history",False)),device)
         nn.init.zeros_(self.cnn[-1].weight)
         nn.init.zeros_(self.cnn[-1].bias)
         mix=cfg["mix"]
@@ -76,12 +86,34 @@ class Head(nn.Module):
             mixed=torch.einsum("ji,bcixy->bcjxy",self.mapping(),z[:,8:10])
             z=torch.cat((z[:,:8],mixed,z[:,10:]),dim=1)
         r=self.cnn(z.contiguous())
+        if self.cfg.get("zero_anchor"):
+            assert self.cfg.get("anchored_stage") and z.shape[1]==12
+            blank=torch.cat((z[:,:10],torch.zeros_like(z[:,10:])),dim=1)
+            r=r-self.cnn(blank.contiguous())
         if self.cfg["rank"]<20:
             r=torch.einsum("ji,bcixy->bcjxy",self.projector,r)
         return r
 
 
 def inputs(view,ix,cfg,feedback=None,intervened=None,history_ix=None,history_available=True):
+    if cfg.get("anchored_stage"):
+        s3=view.s3[ix]
+        fields=[view.base[ix],(s3/view.scale).float(),((view.current[ix]-s3)/view.scale).float()]
+        kind=cfg.get("history_repr")
+        if kind is not None:
+            if not history_available:
+                history=torch.zeros_like(s3)
+            elif intervened is not None:
+                history=intervened
+            else:
+                selected=ix if history_ix is None else history_ix
+                history=view.true[selected]
+                if kind in ("E0","E1"):
+                    history=history-view.historical[selected]
+                if kind=="E1":
+                    history=history-view.past_i0[selected]
+            fields.append((history/view.scale).float())
+        return torch.cat(fields,dim=1)
     fields=[view.base[ix],(view.current[ix]/view.scale).float()]
     paired=cfg.get("paired_history",False)
     if paired:

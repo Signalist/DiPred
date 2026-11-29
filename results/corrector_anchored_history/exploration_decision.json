@@ -1,0 +1,32 @@
+{
+  "arm": "AE0_shuffle_matched_MSE",
+  "do_fit": true,
+  "development": {
+    "MSE": {
+      "versus_A0": 0.027378277532547846,
+      "versus_shuffled": 0.0366255263428068
+    },
+    "EN": {
+      "versus_A0": 0.026934830941011123,
+      "versus_shuffled": 0.031552998556660605
+    }
+  },
+  "rule": "Chosen history stage improves both same-loss A0 and ordinary shuffle by at least 1% in both loss controls",
+  "hypothesis": "A closer observed state may explain some of the correct-pairing advantage",
+  "predictors": [
+    "observed field RMS",
+    "Native change from the last observed frame",
+    "S3 correction RMS",
+    "I0 correction RMS"
+  ],
+  "standardization": "trajectory-equal training moments per feature",
+  "matching": "Same reference fold, Re and near time as the original plan, then draw from candidates with weights proportional to exp(-squared standardized distance)",
+  "quality_gate": "The matched assignments must reduce mean squared state distance versus the frozen ordinary shuffle",
+  "use": "Exploratory comparison with correct and ordinary shuffled MSE on locked evaluation cohorts",
+  "scope": "main",
+  "budget": 1,
+  "seed": 42,
+  "stop": 6000,
+  "selectable": false,
+  "main_freeze_sha256": "62dc7c0acca1dd095025fca32d34ea7ce7625bfc3ec6fdbf2c31522171e6e749"
+}

@@ -49,6 +49,10 @@ class Fits:
                            current=tensor_sha(train.current),previous=tensor_sha(train.historical),
                            observed=tensor_sha(train.true),target=tensor_sha(train.target),
                            development=dev.identity if dev else None)
+        if hasattr(train,"past_i0"):
+            self.identity.update(s3=tensor_sha(train.s3),past_i0=tensor_sha(train.past_i0),lineage=train.identity)
+        if getattr(train,"identity",{}).get("nested_i0"):
+            self.identity["nested_reference"]=train.identity
         for path in (out/"checkpoints",out/"structured_fits",out/"training_states",cache):
             path.mkdir(parents=True,exist_ok=True)
 
@@ -68,6 +72,7 @@ class Fits:
         if terminal!=UPDATES:
             job["end_step"]=terminal
         architecture = {k:cfg[k] for k in ("history","rank","mix","family")}
+        architecture.update({k:cfg[k] for k in ("anchored_stage","history_repr","zero_anchor") if k in cfg})
         if "history_fields" in cfg:
             architecture["history_fields"] = cfg["history_fields"]
         if cfg.get("paired_history",False):
@@ -120,6 +125,7 @@ class Fits:
                     row.update(replayed_prefix["metrics"][str(row["step"])])
         ix=schedule.to(self.device)
         donor_ids=donor_plan.to(self.device) if donor_plan is not None else None
+        base_loss=dict(cfg,weights={}) if cfg.get("aux_after") else cfg
         for step in range(start,terminal+1):
             mark=step in STEPS
             if mark and not (rows and rows[-1]["step"]==step):
@@ -136,6 +142,8 @@ class Fits:
                 row=dict(run=name,step=step,checkpoint=str(dest.relative_to(self.out)),sha256=sha(dest),
                          phase="sequence" if cfg["sequence"] else "paired",lr=opt.param_groups[0]["lr"],
                          **dict(zip(("loss","grad","postclip","clip_frequency"),values)))
+                if cfg.get("aux_after"):
+                    row["phase"]="MSE" if step<=cfg["aux_after"] else "TM1"
                 for label,view,weight in zip(("train","dev"),(self.train,self.dev),self.w):
                     if view is None:
                         continue
@@ -177,7 +185,8 @@ class Fits:
             net.train()
             opt.zero_grad(set_to_none=True)
             donor=None if donor_ids is None else donor_ids[step]
-            value=train_loss(net,self.train,ix[step],cfg,history_ix=donor)
+            loss_config=base_loss if step<cfg.get("aux_after",0) else cfg
+            value=train_loss(net,self.train,ix[step],loss_config,history_ix=donor)
             value.backward()
             grad=torch.nn.utils.clip_grad_norm_(net.parameters(),1.)
             opt.step()
@@ -185,7 +194,7 @@ class Fits:
             stats.append(torch.stack((value.detach(),grad.detach(),grad.detach().clamp_max(1.),(grad>1.).float())))
         selected=min(rows,key=lambda r:(r["dev_mse"],r["step"])) if self.dev else rows[-1]
         tail=terminal-shared_step if shared else terminal
-        sequence=3 if sequence_plan is not None else 1+int(cfg.get("paired_history",False))
+        sequence=3 if sequence_plan is not None else 1+int(cfg.get("paired_history",False) or cfg.get("zero_anchor",False))
         snapshots=[]
         for r in rows:
             checkpoint=self.out/"training_states"/r["checkpoint"].split("/")[-1]

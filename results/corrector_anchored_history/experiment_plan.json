@@ -1,0 +1,51 @@
+{
+  "seed": 42,
+  "candidates": [
+    "A0_MSE",
+    "A0_EN",
+    "AR_MSE",
+    "AR_EN",
+    "AE0_MSE",
+    "AE0_EN",
+    "AE1_MSE",
+    "AE1_EN",
+    "AE0_shuffle_MSE",
+    "AE0_shuffle_EN",
+    "AE1_shuffle_MSE",
+    "AE1_shuffle_EN",
+    "AE0_anchor_MSE",
+    "AE0_anchor_EN",
+    "AE1_anchor_MSE",
+    "AE1_anchor_EN"
+  ],
+  "outer": {
+    "upper": 25482,
+    "lower": 8863
+  },
+  "rho": 0.3,
+  "beta_fallback": 0.1,
+  "branch_step": 1000,
+  "steps": [
+    0,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000
+  ],
+  "max_training": 72,
+  "reference_budget": 26,
+  "main_budget": 16,
+  "outer_scored_budget": 12,
+  "extension_budget": 6,
+  "extension_rule": "No optional fits unless an ambiguity in the completed development controls has a discriminating registered test",
+  "donor_seed": 42,
+  "donor_slack": 20
+}

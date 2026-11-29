@@ -1,0 +1,47 @@
+{
+  "policies": [
+    "final",
+    "selected"
+  ],
+  "cohorts": {
+    "development": 24,
+    "historical_test": 24,
+    "period": 96,
+    "period_new": 48,
+    "period_extended": 168,
+    "holdout_upper": null,
+    "holdout_lower": null
+  },
+  "bootstrap": {
+    "unit": "trajectory",
+    "draws": 10000,
+    "seed": 42
+  },
+  "movie_fields": [
+    "R",
+    "E0",
+    "E1",
+    "q",
+    "final_error"
+  ],
+  "case": {
+    "file": "26700_0.h5",
+    "start": 400,
+    "lead": 10
+  },
+  "interventions": [
+    "correct",
+    "wrong",
+    "zero",
+    "reverse",
+    "half",
+    "one_and_half"
+  ],
+  "search_alpha": false,
+  "historical_cohorts_share_tracks": true,
+  "prior_historical_manifests": {
+    "period_plan.json": "2424607545a84f387e56c8961cc751202b56322553f36ac25d1428620cbd2393",
+    "later_plan.json": "f23f0000c75621aa1db16b862bd475c7fd639a0a81b847a6269f6affbd7a5390"
+  },
+  "criteria": "Promote only with improvement versus both B and A0 on historical and both pressure regimes, and positive intervals for both historical contrasts. Otherwise retain a tested frozen runtime."
+}
