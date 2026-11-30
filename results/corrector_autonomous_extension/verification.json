@@ -1,0 +1,203 @@
+{
+  "numpy": [
+    {
+      "split": "development",
+      "arm": "Motion",
+      "numpy_mse": 0.00014466085293071885,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "MotionPhase",
+      "numpy_mse": 0.00014964489234379992,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "Phase",
+      "numpy_mse": 0.00014994696533544329,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TimeChannels1",
+      "numpy_mse": 0.00015289099954803652,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TimeChannels2",
+      "numpy_mse": 0.00015777431883629066,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TimeChannelsWide",
+      "numpy_mse": 0.00016121910790303694,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TileReduced",
+      "numpy_mse": 0.00015446802448714208,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TileCenter",
+      "numpy_mse": 0.00015375697955448395,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "TileNoHistory",
+      "numpy_mse": 0.000154999907435583,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "WaveFrame",
+      "numpy_mse": 0.0001510283249856831,
+      "mse_difference": 5.421010862427522e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "WaveEuler",
+      "numpy_mse": 0.00015027962398866991,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development",
+      "arm": "WaveNoHistory",
+      "numpy_mse": 0.0001516710138456983,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "Motion",
+      "numpy_mse": 0.00015558714139127288,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "MotionPhase",
+      "numpy_mse": 0.00015732360042333137,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "Phase",
+      "numpy_mse": 0.00015979503074858118,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TimeChannels1",
+      "numpy_mse": 0.00015823744877001175,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TimeChannels2",
+      "numpy_mse": 0.0001604665261436857,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TimeChannelsWide",
+      "numpy_mse": 0.00016031504562113614,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TileReduced",
+      "numpy_mse": 0.00015882951602777623,
+      "mse_difference": 5.421010862427522e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TileCenter",
+      "numpy_mse": 0.0001596969756069461,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "TileNoHistory",
+      "numpy_mse": 0.00016071445124501082,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "WaveFrame",
+      "numpy_mse": 0.0001591766935316154,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "WaveEuler",
+      "numpy_mse": 0.00015693492713736752,
+      "mse_difference": 2.710505431213761e-20,
+      "future_invariant": true
+    },
+    {
+      "split": "development_extended",
+      "arm": "WaveNoHistory",
+      "numpy_mse": 0.0001599552683806691,
+      "mse_difference": 0.0,
+      "future_invariant": true
+    }
+  ],
+  "zero_is_native": true,
+  "oracle_error": 9.757819293875598e-20,
+  "development_baseline_replay_max": 0.0,
+  "development_baseline_cells": 18,
+  "backbone_frozen": true,
+  "denoising": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "source_guards": {
+    "train": {
+      "prior_native": "2f1e56cb417cc1702c372428ee827960d9ddc78d9b6a2c1731ef6bd3e94a50e2",
+      "feedback_cache": "d4e095a84eefe299d0e8fca0e7515d94063b5f4987127106b02a139b9afce2fa",
+      "current_native": "f8f3d98ea0c958e4df0579b06c8ca47c741dcda51d1227d9adada949efb9c639",
+      "previous_native": "e3c65d4b1fcef2c1560a77179bf7545b3158079f2e59b566a14b08a961a4e169"
+    },
+    "development": {
+      "prior_native": "b2154ecc384ef3173e328c443d66a4343c35d37ad7008381029c722124b9145e",
+      "feedback_cache": "c171670745c3779162cbee5f4231049c2110be730b223f1d61e605fe331862dd",
+      "current_native": "7cbb0467869bc062103ad0b00433df92ac79122e8a262c19d1f501b7636120b8",
+      "previous_native": "9334b95b967ab80de4aff5c39c8626e6881a05f3463d3479e3ee445e60fb80cf"
+    }
+  },
+  "data_restore_seconds": 57.91788352839649,
+  "train_windows": 822,
+  "train_tracks": 46,
+  "quick_windows": 72,
+  "development_windows": 492,
+  "historical_opened": false
+}

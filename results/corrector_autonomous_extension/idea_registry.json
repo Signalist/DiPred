@@ -1,0 +1,428 @@
+[
+  {
+    "idea_id": "H1",
+    "arms": [
+      "Motion"
+    ],
+    "formula": "Fθ(Z,H,transport(W;v)−P)",
+    "rationale": "局部 CNN 看不到随时间移动的上游扰动。",
+    "prior_evidence_or_equivalence": "用观测配对估计块相关；图像坐标未使用物理输运假设。",
+    "expected_benefit": "局部 CNN 看不到随时间移动的上游扰动。",
+    "controls": "同一步局部头、正/反/零位移、合法错配。",
+    "falsification": "相同结构对照与方向干预都缺乏收益时否决。",
+    "decision": "真实位移特征及历史通道值得保留；未达到历史门槛。",
+    "complexity": {
+      "Motion": "39810"
+    },
+    "optimizer_updates": 2000,
+    "screening": [
+      {
+        "arm": "Motion",
+        "step": "250",
+        "mse": "0.00017003786137718724",
+        "stage": "72窗短训练",
+        "gain_pct": "1.3009771237073586",
+        "mark": "★ 保留·开发整窗"
+      },
+      {
+        "arm": "Motion",
+        "step": "500",
+        "mse": "0.00017021393986851413",
+        "stage": "72窗短训练",
+        "gain_pct": "1.418885204565834",
+        "mark": "★ 保留·开发整窗"
+      },
+      {
+        "arm": "Motion",
+        "step": "1000",
+        "mse": "0.00016937403726604962",
+        "stage": "72窗短训练",
+        "gain_pct": "0.9683468345990986",
+        "mark": "★ 保留·开发整窗"
+      },
+      {
+        "arm": "Motion",
+        "step": "1500",
+        "mse": "0.00017159932891772458",
+        "stage": "72窗短训练",
+        "gain_pct": "0.2775100429715516",
+        "mark": "★ 保留·开发整窗"
+      },
+      {
+        "arm": "Motion",
+        "step": "2000",
+        "mse": "0.00017006637598911776",
+        "stage": "72窗短训练",
+        "gain_pct": "0.550749423522845",
+        "mark": "★ 保留·开发整窗"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  },
+  {
+    "idea_id": "H2",
+    "arms": [
+      "Phase",
+      "MotionPhase"
+    ],
+    "formula": "Fθ(Z,H,J_current·b_previous)",
+    "rationale": "历史空间偏位可能跨发布持续。",
+    "prior_evidence_or_equivalence": "与末帧/趋势不同，拟合历史已观测误差及上一份预测的梯度。",
+    "expected_benefit": "历史空间偏位可能跨发布持续。",
+    "controls": "独立 Phase、与 Motion 合并、标签辅助偏位诊断。",
+    "falsification": "能用真值拟合方向但历史系数效果弱时停止。",
+    "decision": "独立训练与联合均无大提升。",
+    "complexity": {
+      "Phase": "39810",
+      "MotionPhase": "39810"
+    },
+    "optimizer_updates": 2000,
+    "screening": [
+      {
+        "arm": "MotionPhase",
+        "step": "250",
+        "mse": "0.00017059655348838752",
+        "stage": "72窗短训练",
+        "gain_pct": "0.9766824929848483",
+        "mark": "存档"
+      },
+      {
+        "arm": "MotionPhase",
+        "step": "500",
+        "mse": "0.00017072701560793033",
+        "stage": "72窗短训练",
+        "gain_pct": "1.121732231047845",
+        "mark": "存档"
+      },
+      {
+        "arm": "MotionPhase",
+        "step": "1000",
+        "mse": "0.00016945338959052764",
+        "stage": "72窗短训练",
+        "gain_pct": "0.9219501612811487",
+        "mark": "存档"
+      },
+      {
+        "arm": "Phase",
+        "step": "250",
+        "mse": "0.0001718405835007522",
+        "stage": "72窗短训练",
+        "gain_pct": "0.25458127591055923",
+        "mark": "存档"
+      },
+      {
+        "arm": "Phase",
+        "step": "500",
+        "mse": "0.0001727619928871076",
+        "stage": "72窗短训练",
+        "gain_pct": "-0.05684532211638338",
+        "mark": "存档"
+      },
+      {
+        "arm": "Phase",
+        "step": "1000",
+        "mse": "0.00017076635131075887",
+        "stage": "72窗短训练",
+        "gain_pct": "0.15427188073602327",
+        "mark": "存档"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  },
+  {
+    "idea_id": "H3",
+    "arms": [
+      "TimeChannels1",
+      "TimeChannels2"
+    ],
+    "formula": "pixel_shuffle(Fθ(pixel_unshuffle([H,W−W20,P−W20,W20])))",
+    "rationale": "全历史和当前全 Native 可直接交互。",
+    "prior_evidence_or_equivalence": "打包可逆；新增建模能力来自全窗连接与空间邻域。",
+    "expected_benefit": "全历史和当前全 Native 可直接交互。",
+    "controls": "一倍与两倍分块、相同步数局部 MSE。",
+    "falsification": "快筛改善不能迁移到全开发则限制证据。",
+    "decision": "保留早期结果，不提升为正式候选。",
+    "complexity": {
+      "TimeChannels1": "30888",
+      "TimeChannels2": "46560"
+    },
+    "optimizer_updates": 3000,
+    "screening": [
+      {
+        "arm": "TimeChannels1",
+        "step": "250",
+        "mse": "0.00017182055574689384",
+        "stage": "72窗短训练",
+        "gain_pct": "0.26620644997601417",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels1",
+        "step": "500",
+        "mse": "0.0001699311681672523",
+        "stage": "72窗短训练",
+        "gain_pct": "1.5826552786533332",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels1",
+        "step": "1000",
+        "mse": "0.0001682950630617808",
+        "stage": "72窗短训练",
+        "gain_pct": "1.5992144746242554",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels1",
+        "step": "1500",
+        "mse": "0.0001703031957390611",
+        "stage": "72窗短训练",
+        "gain_pct": "1.0307392584203767",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels1",
+        "step": "2000",
+        "mse": "0.00016967599899279722",
+        "stage": "72窗短训练",
+        "gain_pct": "0.7790291143234485",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels2",
+        "step": "250",
+        "mse": "0.00017243318705178502",
+        "stage": "72窗短训练",
+        "gain_pct": "-0.08939735900190815",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels2",
+        "step": "500",
+        "mse": "0.00017049366678669988",
+        "stage": "72窗短训练",
+        "gain_pct": "1.256878547212481",
+        "mark": "存档"
+      },
+      {
+        "arm": "TimeChannels2",
+        "step": "1000",
+        "mse": "0.00016914965426660555",
+        "stage": "72窗短训练",
+        "gain_pct": "1.0995417906610738",
+        "mark": "存档"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  },
+  {
+    "idea_id": "H4",
+    "arms": [
+      "TileReduced",
+      "TileCenter",
+      "TileNoHistory"
+    ],
+    "formula": "R̂_tile=Z L Vᵀ，rank=12",
+    "rationale": "单纯同位置混合可能错过远邻与跨通道预测。",
+    "prior_evidence_or_equivalence": "白化交叉协方差的截断解，一次线性输出。",
+    "expected_benefit": "单纯同位置混合可能错过远邻与跨通道预测。",
+    "controls": "同一首折训练补集，去邻块与去历史重拟合。",
+    "falsification": "低秩解即使有历史依赖却不改善整窗，则限于机制。",
+    "decision": "保留历史依赖，跨空间收益不确定。",
+    "complexity": {
+      "TileReduced": "33024",
+      "TileCenter": "30720",
+      "TileNoHistory": "24576"
+    },
+    "optimizer_updates": 0,
+    "screening": [
+      {
+        "arm": "TileReduced",
+        "step": "0",
+        "mse": "0.0001910401428371671",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "★ 保留·历史机制"
+      },
+      {
+        "arm": "TileReduced",
+        "step": "0",
+        "mse": "0.0001717212975862206",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "★ 保留·历史机制"
+      },
+      {
+        "arm": "TileCenter",
+        "step": "0",
+        "mse": "0.00019112205195580978",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "TileCenter",
+        "step": "0",
+        "mse": "0.00017224969958037193",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "TileNoHistory",
+        "step": "0",
+        "mse": "0.00019298994545607695",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "TileNoHistory",
+        "step": "0",
+        "mse": "0.00017296778771771782",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  },
+  {
+    "idea_id": "H5",
+    "arms": [
+      "WaveFrame",
+      "WaveEuler",
+      "WaveNoHistory"
+    ],
+    "formula": "R̂_l=IFFT(q^l B_band [q^(−t) Z_t])",
+    "rationale": "波相位因窗而异，共享时间坐标可能损失相干。",
+    "prior_evidence_or_equivalence": "q=1 精确退化；零项不是新增信息。",
+    "expected_benefit": "波相位因窗而异，共享时间坐标可能损失相干。",
+    "controls": "固定坐标及去历史版本，用相同训练折。",
+    "falsification": "相位旋转并不优于固定坐标时否决相位优越假设。",
+    "decision": "支持有历史版本相对无历史，未支持引入波相位。",
+    "complexity": {
+      "WaveFrame": "11960",
+      "WaveEuler": "11960",
+      "WaveNoHistory": "6760"
+    },
+    "optimizer_updates": 0,
+    "screening": [
+      {
+        "arm": "WaveFrame",
+        "step": "0",
+        "mse": "0.00019090634327453867",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "★ 保留·历史机制"
+      },
+      {
+        "arm": "WaveFrame",
+        "step": "0",
+        "mse": "0.00017122347583782663",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "★ 保留·历史机制"
+      },
+      {
+        "arm": "WaveEuler",
+        "step": "0",
+        "mse": "0.0001878508037799573",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "WaveEuler",
+        "step": "0",
+        "mse": "0.000169638810824131",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "WaveNoHistory",
+        "step": "0",
+        "mse": "0.0001913715636749713",
+        "stage": "train_fold0 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      },
+      {
+        "arm": "WaveNoHistory",
+        "step": "0",
+        "mse": "0.00017222600901395914",
+        "stage": "quick_dev72 闭式训练首折补集",
+        "gain_pct": "",
+        "mark": "存档"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  },
+  {
+    "idea_id": "H6",
+    "arms": [
+      "TimeChannelsWide"
+    ],
+    "formula": "Fθ with dilations {1,2,4,8}",
+    "rationale": "普通全时间头在早期显示信号，扩大空间范围。",
+    "prior_evidence_or_equivalence": "空间权重数量及初始化全部与 TimeChannels1 相同。",
+    "expected_benefit": "普通全时间头在早期显示信号，扩大空间范围。",
+    "controls": "同权重形状不同 dilation 与全 492 窗复核。",
+    "falsification": "整窗或轨迹覆盖不能保持时停止。",
+    "decision": "早期较好，误差在完整开发回升，保留作限制证据。",
+    "complexity": {
+      "TimeChannelsWide": "30888"
+    },
+    "optimizer_updates": 2000,
+    "screening": [
+      {
+        "arm": "TimeChannelsWide",
+        "step": "250",
+        "mse": "0.00017215048055485175",
+        "stage": "72窗短训练",
+        "gain_pct": "0.07470053532644405",
+        "mark": "★ 保留·快筛与负对照"
+      },
+      {
+        "arm": "TimeChannelsWide",
+        "step": "500",
+        "mse": "0.00017001532976176954",
+        "stage": "72窗短训练",
+        "gain_pct": "1.5339122449342435",
+        "mark": "★ 保留·快筛与负对照"
+      },
+      {
+        "arm": "TimeChannelsWide",
+        "step": "1000",
+        "mse": "0.0001661286713540656",
+        "stage": "72窗短训练",
+        "gain_pct": "2.86588648458439",
+        "mark": "★ 保留·快筛与负对照"
+      },
+      {
+        "arm": "TimeChannelsWide",
+        "step": "1500",
+        "mse": "0.00016894077461893043",
+        "stage": "72窗短训练",
+        "gain_pct": "1.822490760750639",
+        "mark": "★ 保留·快筛与负对照"
+      },
+      {
+        "arm": "TimeChannelsWide",
+        "step": "2000",
+        "mse": "0.00016914829582090097",
+        "stage": "72窗短训练",
+        "gain_pct": "1.0876126580526946",
+        "mark": "★ 保留·快筛与负对照"
+      }
+    ],
+    "outcome": "未通过正式历史门槛",
+    "one_final_addition": true
+  }
+]

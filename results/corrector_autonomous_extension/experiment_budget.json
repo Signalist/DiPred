@@ -1,0 +1,57 @@
+{
+  "start_utc": "2026-11-30T04:27:53+00:00",
+  "report_utc": "2026-11-30T05:04:54.420369+00:00",
+  "seconds_to_report": 2221.420369,
+  "time_limit": null,
+  "inherited_updates": 15000,
+  "additional_updates": 9000,
+  "cumulative_updates": 24000,
+  "update_cap": 24000,
+  "inherited_optimizer_configs": 7,
+  "new_optimizer_configs": 6,
+  "total_optimizer_configs": 13,
+  "closed_form_diagnostic_variants": 6,
+  "full_candidates_from_parent": [
+    "DelayTransfer",
+    "WindowModes"
+  ],
+  "new_full_training_candidates": 0,
+  "teacher_fits": 0,
+  "training_loop_seconds": 320.8569438531995,
+  "previous_training_seconds": 1020.6497965026647,
+  "training_by_arm": {
+    "Motion": {
+      "updates": 2000,
+      "seconds": 130.6221461277455
+    },
+    "MotionPhase": {
+      "updates": 1000,
+      "seconds": 61.368421448394656
+    },
+    "Phase": {
+      "updates": 1000,
+      "seconds": 70.74981649406254
+    },
+    "TimeChannels1": {
+      "updates": 2000,
+      "seconds": 7.637755999341607
+    },
+    "TimeChannels2": {
+      "updates": 1000,
+      "seconds": 4.003977498039603
+    },
+    "TimeChannelsWide": {
+      "updates": 2000,
+      "seconds": 46.47482628561556
+    }
+  },
+  "development_cache_restore_seconds": 57.91788352839649,
+  "folded_probe_seconds": {
+    "probe_timing": 44.57004351168871,
+    "tile_screening": 62.470152623951435,
+    "wave_screening": 71.94079884700477
+  },
+  "training_precision": "FP32, seed42",
+  "historical_scoring": false,
+  "period": "Elapsed wall time can overlap CPU checks, data reconstruction and separate GPU processes."
+}
