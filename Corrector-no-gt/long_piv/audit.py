@@ -75,13 +75,27 @@ def audit():
             if domain=='shang':
                 assert q.low95.isna().all()
     assert arch_relative<.001,arch_relative
+    primary_crosscheck={}
+    primary_data=pd.concat([pd.read_csv(RESULTS/f'windows_cylinder_fno_cylinder_{seed}.csv.gz') for seed in SEEDS])
+    for label,left,right in [('mean200',1,200),('tail200',161,200)]:
+        selected=primary_data[primary_data['first'].between(left,right)]
+        for arm,ref in [('plus','minus'),('center','native')]:
+            a,b=[selected[selected.arm==k].groupby('re').mse.mean().sort_index().to_numpy() for k in (arm,ref)]
+            assert len(a)==len(b)==20
+            effect=100*(1-a.sum()/b.sum())
+            leave=100*(1-(a.sum()-a)/(b.sum()-b))
+            q=p[(p.domain=='cylinder')&(p.system=='fno_cylinder')&(p.scope=='average')&
+                (p.span==label)&(p.arm==arm)&(p.reference==ref)&(p.metric=='mse')].iloc[0]
+            assert abs(q.effect-effect)<1e-5
+            primary_crosscheck[f'{label}:{arm}/{ref}']=dict(effect=effect,number_favorable=int((a<b).sum()),
+                leave_one_re_out_min=leave.min(),leave_one_re_out_max=leave.max())
     hs=pd.read_csv(RESULTS/'precision_summary.csv')
     assert len(hs)==len(COHORTS)*2*len(PERIODS)
     assert hs.max_normalized_mean.max()<1e-10 and hs.max_normalized_energy.max()<1e-10
     assert (hs.identifiable_windows<=hs.windows).all()
     assert all(f'cylinder_fno_cylinder_{s}' in regression_before_amendment for s in SEEDS)
     result=dict(cohorts=details,frozen_common_windows=checked_windows,over_frozen_tolerance=failed_windows,
-                original_scorer_crosscheck=regression_before_amendment,window_rows=windows_total,frame_rows=frames_total,
+                primary_direct_crosscheck=primary_crosscheck,original_scorer_crosscheck=regression_before_amendment,window_rows=windows_total,frame_rows=frames_total,
                 max_common_mean_gap_normalized=worst_mean,max_common_energy_gap_normalized=worst_energy,
                 max_equal_energy_control_gap_normalized=worst_matched,archived_dipred_max_absolute_window_mse_delta=arch_delta,
                 archived_dipred_max_relative_window_mse_delta=arch_relative,old_test_used=False)

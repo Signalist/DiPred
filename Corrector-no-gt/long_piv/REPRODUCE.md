@@ -2,6 +2,8 @@
 
 从 DiPred 仓库的 `Corrector-no-gt/` 运行。预评分模型和实验清单已在 `a754fbe211276cdacc4c95991208920ee0eb1fe2` 发布。完整复现使用单张 A100 80 GB、Python 3.8.10、CUDA PyTorch 1.14.0a0+44dac51、NumPy 1.22.2、pandas 1.5.2、pyarrow 9.0.0、h5py 3.11.0、SciPy 1.6.3 和 requests 2.28.2。绘图另需 matplotlib。旧模型依赖的 `reliability/` 随同仓库提供。下载的原测量文件与本机缓存均不进入版本库。
 
+完整发布清单可从 `Corrector-no-gt/` 通过 `sha256sum --quiet -c long_piv/SHA256SUMS` 核对。
+
 ## 用发布的预测表复核
 
 在有上述 Python 依赖与数据索引的环境中运行以下命令。汇总器直接读取发布的逐帧和逐窗记录。最终审计还检查封存和训练/确认文件身份，需有圆柱官方索引及仓库内的模型文件。无需重新下载水槽 MAT 或重训即可重算主表。
@@ -65,4 +67,18 @@ python -m long_piv.replay --reference /path/to/release/long_piv/results \
 
 ## 表中各行
 
-`frames` 以文件、起点、策略、预测 lead 为键，`windows` 以每 20 帧窗口首个 lead 为键。模型和种子写入文件名。`common_audit` 给出同一中心历史上逐窗原始数值偏差及误差分解。`precision` 保留两个训练来源的 FNO 在原中心轨迹上的补充双精度结果。`sources` 的哈希分开覆盖每个起点的初始化和评分目标。`tracks` 在文件内部合并起点。`comparisons` 按 Re 配对，并保留逐种子结果、等权 Re 相对效应及按初始能量标准化的 MSE。`by_condition` 保留每个 Re。`common_attribution` 和 `rollout_attribution` 分别对共同输入和独立闭环做分解。以上百分比均在各自的目标域内计算。
+`frames` 以文件、起点、策略、预测 lead 为键，`windows` 以每 20 帧窗口首个 lead 为键。模型和种子写入文件名。`common_audit` 给出同一中心历史上逐窗原始数值偏差及误差分解。`precision` 保留两个训练来源的 FNO 在原中心轨迹上的补充双精度结果。`sources` 的哈希分开覆盖每个起点的初始化和评分目标。`tracks` 在文件内部合并起点。`comparisons` 按 Re 配对，并保留逐种子结果、等权 Re 相对效应及按初始能量标准化的 MSE。`by_condition` 保留每个 Re。`common_attribution` 和 `rollout_attribution` 分别对共同输入和独立闭环做分解。以上百分比均在各自的目标域内计算。逐任务 JSON 中的批次墙钟时间包含共享 GPU 调度及暂停。比较推理成本请用单独同步测得的 [timing.json](results/timing.json)。
+
+## 将方向检验用于自己的模型
+
+`long_piv.equal_energy` 仅依赖 PyTorch。输入是相同历史上的中心预测和候选方向，形状均为（样本、通道、时间、高、宽）。函数使用 float64 构造三种预测。真值只在离线评分时出现。若中心完全静态但方向能量非零，等范数缩放对照在该通道没有定义，使用返回的有效性标记。
+
+```python
+from long_piv.equal_energy import pair
+forward, reversed_sign, matched_energy, valid = pair(center, signed_increment)
+axes = (1, 2, 3, 4)
+loss_forward = (forward - target).square().mean(axes)
+loss_reversed = (reversed_sign - target).square().mean(axes)
+```
+
+对同一条轨迹内的窗口先汇总，再在独立轨迹或工况之间配对。检验长期部署性能时，还需让各方向策略从同一初始化出发、沿自己的发布值独立滚动。

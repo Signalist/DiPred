@@ -1,0 +1,89 @@
+{
+  "cohorts": {
+    "naca": {
+      "tracks": 12,
+      "regimes": 3,
+      "starts": 12,
+      "native_steps": 800,
+      "system_seed_runs": 12
+    },
+    "cylinder": {
+      "tracks": 20,
+      "regimes": 20,
+      "starts": 60,
+      "native_steps": 800,
+      "system_seed_runs": 12
+    },
+    "controlled_cylinder": {
+      "tracks": 20,
+      "regimes": 9,
+      "starts": 60,
+      "native_steps": 800,
+      "system_seed_runs": 12
+    },
+    "foil": {
+      "tracks": 20,
+      "regimes": 14,
+      "starts": 60,
+      "native_steps": 800,
+      "system_seed_runs": 12
+    },
+    "shang": {
+      "tracks": 1,
+      "regimes": 1,
+      "starts": 8,
+      "native_steps": 800,
+      "system_seed_runs": 12
+    }
+  },
+  "frozen_common_windows": 96000,
+  "over_frozen_tolerance": 1627,
+  "primary_direct_crosscheck": {
+    "mean200:plus/minus": {
+      "effect": 0.3269812412240891,
+      "number_favorable": 8,
+      "leave_one_re_out_min": 0.1841084557866135,
+      "leave_one_re_out_max": 0.4275505366514998
+    },
+    "mean200:center/native": {
+      "effect": -19.828126723434192,
+      "number_favorable": 4,
+      "leave_one_re_out_min": -22.704085344344584,
+      "leave_one_re_out_max": -17.496216835611932
+    },
+    "tail200:plus/minus": {
+      "effect": 0.3333575533165267,
+      "number_favorable": 9,
+      "leave_one_re_out_min": 0.21822816663827904,
+      "leave_one_re_out_max": 0.44874034414174035
+    },
+    "tail200:center/native": {
+      "effect": -39.04754463069913,
+      "number_favorable": 3,
+      "leave_one_re_out_min": -43.038127958500525,
+      "leave_one_re_out_max": -35.44662934067988
+    }
+  },
+  "original_scorer_crosscheck": {
+    "cylinder_fno_cylinder_7": {
+      "frames": 9.140157693210416e-10,
+      "windows": 4.649395937694756e-10
+    },
+    "cylinder_fno_cylinder_42": {
+      "frames": 1.8392276729395363e-09,
+      "windows": 1.8358802811313524e-09
+    },
+    "cylinder_fno_cylinder_109": {
+      "frames": 1.86140060309814e-09,
+      "windows": 1.6220188109317135e-09
+    }
+  },
+  "window_rows": 1216000,
+  "frame_rows": 24320000,
+  "max_common_mean_gap_normalized": 0.0003538039341699716,
+  "max_common_energy_gap_normalized": 1.2351806059250165e-07,
+  "max_equal_energy_control_gap_normalized": 0.0002978115353158817,
+  "archived_dipred_max_absolute_window_mse_delta": 0.0,
+  "archived_dipred_max_relative_window_mse_delta": 0.0,
+  "old_test_used": false
+}
