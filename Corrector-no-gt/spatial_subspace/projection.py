@@ -40,8 +40,8 @@ def objects(r,c,a):
             'remaining':(r-c,a-c)}
 
 
-def training(axis='coordinate'):
-    net=load_head('A')
+def training(axis='coordinate', *, net=None, target_objects=None, output_path=None):
+    net=load_head('A') if net is None else net
     native,bg=Native(),Background()
     stats={}
     for rows,i in batches('train',[20,240],200):
@@ -53,6 +53,8 @@ def training(axis='coordinate'):
                 f=signals(i,h,b,c,a,mu,axis).double()
                 flat=f.reshape(-1,f.size(-1))
                 for obj,(r,_) in objects(y[:,:,t:t+20]-b,c,a).items():
+                    if target_objects is not None and obj not in target_objects:
+                        continue
                     ev,q=truthspace(frame_matrix(r,axis),axis)
                     target=(q@q.transpose(-1,-2)).double()
                     valid=diagnostics(ev,K)[0]
@@ -75,7 +77,7 @@ def training(axis='coordinate'):
         ridge=xx.diagonal().mean()*.005
         w=torch.linalg.solve(xx+ridge*torch.eye(k,device=xx.device),xy).flatten()
         fitted[key]=dict(w=w.float().cpu(),bias=(meany-meanx@w).float().cpu(),prior=meany.float().cpu(),n=n.cpu())
-    torch.save(fitted,fitfile(axis))
+    torch.save(fitted,output_path or fitfile(axis))
 
 
 def fitfile(axis):

@@ -82,7 +82,7 @@ def update(loss,net,opt,step):
         group['lr']=.0001+.0009*(1+math.cos(math.pi*(step+1)/(WARM+2*PER_PHASE)))/2
 
 
-def train(arms,seeds):
+def train(arms,seeds,*, penalty=auxiliary, gradient_fractions=None, weights=WEIGHTS, out=OUT):
     native,bg=Native(),Background()
     data=[]
     for rows,x in batches('train',[20,240],200):
@@ -102,7 +102,7 @@ def train(arms,seeds):
         for step in range(WARM):
             c,r=draw(strong if step%2 else plain,batchlist[step],initial,mem,warm)
             update(((c-r)/SCALE).square().mean(),warm,opt,step)
-        torch.save(warm.state_dict(),WEIGHTS/f'warm_{seed}.pt')
+        torch.save(warm.state_dict(),weights/f'warm_{seed}.pt')
         initial_opt=copy.deepcopy(opt.state_dict())
         warm_cache=make_bank(native,bg,data,warm)
         for arm in arms:
@@ -114,9 +114,9 @@ def train(arms,seeds):
                 for j,ids in enumerate(batchlist[-6:]):
                     c,r=draw(warm_cache,ids,initial,mem,net)
                     sup=((c-r)/SCALE).square().mean()
-                    aux,_=auxiliary(c,arm,fixed,seed+j)
+                    aux,_=penalty(c,arm,fixed,seed+j)
                     ratios.append(grad_norm(sup,net)/max(grad_norm(aux,net),1e-12))
-            strength=.1*np.median(ratios) if ratios else 0.
+            strength=(gradient_fractions or {}).get(arm,.1)*np.median(ratios) if ratios else 0.
             log=[]
             for phase in range(2):
                 own=warm_cache if phase==0 else make_bank(native,bg,data,net)
@@ -126,15 +126,15 @@ def train(arms,seeds):
                     bank=own if j%2==0 else (plain if j%4==1 else strong)
                     c,r=draw(bank,batchlist[step],initial,mem,net)
                     sup=((c-r)/SCALE).square().mean()
-                    term,stats=(auxiliary(c,arm,fixed,seed*2000+step) if arm!='A' else (c.new_tensor(0.),{}))
+                    term,stats=(penalty(c,arm,fixed,seed*2000+step) if arm!='A' else (c.new_tensor(0.),{}))
                     if j%50==0 and arm!='A':
                         stats['gradient_ratio']=strength*grad_norm(term,net)/max(grad_norm(sup,net),1e-12)
                     update(sup+strength*term,net,opt,step)
                     log.append(dict(step=step,phase=phase,mse=float(sup.detach()),aux=float(term.detach()),
                                strength=strength,**stats))
                 del own
-            torch.save(net.state_dict(),WEIGHTS/f'{arm}_{seed}.pt')
-            pd.DataFrame(log).to_csv(OUT/f'training_{arm}_{seed}.csv',index=False)
+            torch.save(net.state_dict(),weights/f'{arm}_{seed}.pt')
+            pd.DataFrame(log).to_csv(out/f'training_{arm}_{seed}.csv',index=False)
             print(arm,seed,'lambda',strength,flush=True)
 
 

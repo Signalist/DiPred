@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import h5py
@@ -12,9 +13,10 @@ from reliability.backbone import configure
 from reliability.networks import DynamicsDiffusion20
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT.parent / 'Corrector'
+_bundled_source = ROOT.parent if (ROOT.parent / 'reliability' / 'networks.py').is_file() else ROOT.parent / 'Corrector'
+SOURCE = Path(os.environ.get('DIPRED_SOURCE_ROOT', _bundled_source)).expanduser()
 RESULTS = ROOT / 'results'
-RAW = ROOT.parents[1] / 'OLD/REALPDE/realpdebench-competition/data/train_real'
+RAW = Path(os.environ.get('DIPRED_DATA_ROOT', ROOT.parents[1] / 'OLD/REALPDE/realpdebench-competition/data/train_real')).expanduser()
 PROTOCOL = SOURCE / 'results/residual_dynamics/protocol.json'
 CHECKPOINT = SOURCE / 'reliability/checkpoints/current.pt'
 
