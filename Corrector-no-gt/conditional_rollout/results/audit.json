@@ -1,0 +1,64 @@
+{
+  "runs": 18,
+  "frame_rows": 23860800,
+  "window_rows": 1193040,
+  "cohorts": {
+    "new_cylinder": {
+      "files": 26,
+      "regimes": 26,
+      "starts": 52,
+      "models": [
+        "fno",
+        "dipred",
+        "naca_fno"
+      ]
+    },
+    "new_foil": {
+      "files": 12,
+      "regimes": 6,
+      "starts": 24,
+      "models": [
+        "fno"
+      ]
+    },
+    "new_fsi": {
+      "files": 4,
+      "regimes": 2,
+      "starts": 8,
+      "models": [
+        "fno"
+      ]
+    },
+    "new_controlled_cylinder": {
+      "files": 2,
+      "regimes": 1,
+      "starts": 4,
+      "models": [
+        "fno"
+      ]
+    }
+  },
+  "max_relative_decomposition_residual": 2.9364334916622386e-07,
+  "primary_from_frames": {
+    "mean200": 20.953672963328085,
+    "tail200": 34.76728776180911
+  },
+  "independent_replay": {
+    "new_cylinder": {
+      "raw_normalized_delta": 9.783088472659074e-08,
+      "max_frame_delta_over_peak_mse": {
+        "native": 2.4719935457910587e-07,
+        "adaptblend": 1.1147805797370385e-07
+      },
+      "frame_scores": 2400
+    },
+    "new_foil": {
+      "raw_normalized_delta": 3.1852624715611455e-07,
+      "max_frame_delta_over_peak_mse": {
+        "native": 1.9257352763969839e-07,
+        "adaptblend": 1.518454395153408e-07
+      },
+      "frame_scores": 2400
+    }
+  }
+}

@@ -2,6 +2,17 @@
 
 从仓库的 `Corrector-no-gt/` 运行。使用与上轮相同的 Python、CUDA 和数据版本。A100 上运行的模型与逐工况结果都已发布。数据源为 RealPDEBench 修订 `0ae4426085d250787f96d5456bc0d30ce5f277d2` 的 real Arrow 字段。重新评分需要圆柱、受迫圆柱、翼型、FSI 的原文件和索引。旧 DiPred 使用仓库内现有检查点和原来源的归一化。[原数据版本](https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench/tree/0ae4426085d250787f96d5456bc0d30ce5f277d2) · [上轮环境](../long_piv/REPRODUCE.md)
 
+## 仅从初始化生成预测
+
+输入 NumPy 数组的形状为 (样本数, 2, 20, 32, 64)，两通道依次为 u、v。输出形状为 (样本数, 2, 预测帧数, 32, 64)，单位与输入一致。提供 7、42、109 三个训练种子，默认使用圆柱训练 FNO 的种子 42。本次实测覆盖至 1,200 帧。
+
+```bash
+source env.sh
+python -m conditional_rollout.deploy observed.npy forecast.npy --horizon 200
+```
+
+Python 入口为 `conditional_rollout.deploy.forecast(initial, horizon=200)`。推理只读取初始化、离线模型及模板，无需真实未来或原始训练数据目录。
+
 ## 核对发布表
 
 ```bash
@@ -58,3 +69,7 @@ python -m conditional_rollout.seal create
 ```
 
 源内 FNO 是上轮冻结的三个独立种子；未以新确认数据再拟合。模型中的近邻库只用 34 个来源工况。源拟合和开发由固定 ID 规则决定，各算法的随机数在代码内显式设定。对于初始物理参考的残差响应，时序斜率指 20 帧真实初始化相对于该参考的变化。每次发布都根据当前已发历史重新调用冻结主干。
+
+## 补充诊断与报告
+
+`python -m conditional_rollout.gate` 只在既有源拟合和开发工况上重新训练同标量形式的固定/仅提前量对照，并做单窗干预后恢复反馈的 100 帧分叉实验。它写入 results/，不会改变已封存模型。用独立源码副本从原 Arrow 重建源缓存，依次重跑 memory、policy、rate、source 和 `adapt --seeds 42 --names adaptblend` 后，在发布副本调用 `python -m conditional_rollout.reproduction /path/to/clean/Corrector-no-gt <commit>` 对账。完成分析、计时与独立复现后运行 `python -m conditional_rollout.report` 重建报告与图片。完整发布清单覆盖这次研究目录中的源码、权重与结果。
