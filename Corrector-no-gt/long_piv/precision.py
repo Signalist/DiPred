@@ -35,7 +35,9 @@ def run(domain,source,seed):
             releases.append((f.cpu(),r.cpu(),e.cpu(),valid.all(1).cpu()))
             h=p.contiguous()
         y=arrays(folder,batch,'y')
-        unit=x.cpu().double().square().mean((2,3,4)).clamp_min(1e-18)
+        init=x.cpu().double()
+        unit=init.square().mean((2,3,4)).clamp_min(1e-18)
+        init_fluct=(init-init.mean(2,keepdim=True)).square().mean((1,2,3,4)).sqrt()
         for j,(f,r,e,valid) in enumerate(releases):
             target=y[:,:,20*j:20*j+20].double()
             axes=(1,2,3,4)
@@ -47,10 +49,28 @@ def run(domain,source,seed):
             matched_gap=((en(f)-en(e)).abs()/unit).amax(1)
             assert mean_gap.max()<1e-10 and energy_gap.max()<1e-10
             assert not valid.any() or matched_gap[valid].max()<1e-9
+            # Post-freeze scale check: normalize the same direction to 1/4 of prefix fluctuation RMS.
+            # The common history stays fixed and the target is used only for scoring and alignment.
+            delta=(f-r)*.5
+            mag=delta.square().mean(axes).sqrt()
+            yc=target-target.mean(2,keepdim=True)
+            ymagnitude=yc.square().mean(axes).sqrt()
+            active=(mag>1e-10*unit.mean(1).sqrt()) & (ymagnitude>0)
+            dot=(delta*yc).mean(axes)
+            cosine=dot/(mag*ymagnitude).clamp_min(1e-30)
+            gain=.25*init_fluct/mag.clamp_min(1e-30)
+            centered_base=((f+r)*.5-target).square().mean(axes)
+            # Orthogonality to the prediction and zero temporal mean make the cross term -2<d,y'>.
+            fixed_pos=centered_base+(.25*init_fluct).square()-2*gain*dot
+            fixed_neg=centered_base+(.25*init_fluct).square()+2*gain*dot
             yp,ym,ye=[(v-target).square().mean(axes).numpy() for v in (f,r,e)]
             for k,row in enumerate(batch):
                 allrows.append(dict(file=row['file'],re=row['re'],start=row['start'],first=20*j+1,
                                     plus=yp[k],minus=ym[k],energy=ye[k] if valid[k] else np.nan,
+                                    direction_rms_over_truth=(mag[k]/ymagnitude[k].clamp_min(1e-30)).item(),
+                                    direction_cosine=cosine[k].item() if active[k] else np.nan,
+                                    normalized_plus=fixed_pos[k].item() if active[k] else np.nan,
+                                    normalized_minus=fixed_neg[k].item() if active[k] else np.nan,
                                     mean_gap=mean_gap[k].item(),energy_gap=energy_gap[k].item(),
                                     matched_gap=matched_gap[k].item() if valid[k] else np.nan))
     df=pd.DataFrame(allrows)

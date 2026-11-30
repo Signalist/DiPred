@@ -12,8 +12,10 @@ source env.sh
 python -m long_piv.portable check
 python -m long_piv.analyze
 python -m long_piv.mechanism
+python -m long_piv.precision_summary
 python -m long_piv.audit
 python -m long_piv.figures
+python -m long_piv.render
 ```
 
 `portable check` 先验证公开盲测清单自身的 SHA-256，再逐项校验代码与模型。旧工作目录把原 DiPred 检查点写为 `../Corrector/reliability/checkpoints/current.pt`，独立源码根目录会产生另一个显示名。校验器仅统一这一项的路径名称，要求检查点字节指纹完全一致。
@@ -35,8 +37,10 @@ python -m long_piv.observe
 python -m long_piv.precision
 python -m long_piv.analyze
 python -m long_piv.mechanism
+python -m long_piv.precision_summary
 python -m long_piv.audit
 python -m long_piv.figures
+python -m long_piv.render
 ```
 
 `observe` 可按 `--domains cylinder`、`--systems fno_cylinder`、`--seeds 42` 缩小为单次重放。它直接使用封存的 `evaluate.predict`。原评分程序遇等均值/等能量阈值越界时会中断。发布的观察程序保留每个越界窗口，继续计算同一定义的 MSE 和可精确核对的归因。双精度的 `precision` 是补充性的共同历史实验。[数值评分补记](SCORING_AMENDMENT.md)

@@ -16,6 +16,8 @@ def audit():
     details={}
     worst_mean=worst_energy=worst_matched=arch_delta=arch_relative=0.
     windows_total=frames_total=0
+    checked_windows=failed_windows=0
+    regression_before_amendment={}
     for domain in COHORTS:
         records=seal['cohorts'][domain]
         meta=json.loads((RESULTS/f'sources_{domain}.json').read_text())
@@ -31,6 +33,14 @@ def audit():
                 worst_mean=max(worst_mean,report['max_normalized_common_mean_rms'])
                 worst_energy=max(worst_energy,report['max_normalized_common_energy_gap'])
                 worst_matched=max(worst_matched,report['max_normalized_matched_energy_gap'])
+                ac=pd.read_csv(RESULTS/f'common_audit_{tag}.csv.gz')
+                assert len(ac)==len(keys)*40 and not ac.duplicated(['file','start','first']).any()
+                flags=ac[['normalized_mean_gap','normalized_energy_gap','normalized_matched_gap']].max(axis=1)<1e-4
+                assert (flags==ac.original_threshold_pass).all()
+                assert int((~flags).sum())==report['windows_over_frozen_tolerance']
+                failed_windows+=int((~flags).sum());checked_windows+=len(ac)
+                if report['comparison_to_pre_amendment_scores']:
+                    regression_before_amendment[tag]=report['comparison_to_pre_amendment_scores']
                 expected=set((LEGACY if s.startswith('legacy') else ARMS)+COMMON)
                 if s=='fno_cylinder' and seed==7:
                     expected.update(['persistence','prefix_mean'])
@@ -65,7 +75,13 @@ def audit():
             if domain=='shang':
                 assert q.low95.isna().all()
     assert arch_relative<.001,arch_relative
-    result=dict(cohorts=details,window_rows=windows_total,frame_rows=frames_total,
+    hs=pd.read_csv(RESULTS/'precision_summary.csv')
+    assert len(hs)==len(COHORTS)*2*len(PERIODS)
+    assert hs.max_normalized_mean.max()<1e-10 and hs.max_normalized_energy.max()<1e-10
+    assert (hs.identifiable_windows<=hs.windows).all()
+    assert all(f'cylinder_fno_cylinder_{s}' in regression_before_amendment for s in SEEDS)
+    result=dict(cohorts=details,frozen_common_windows=checked_windows,over_frozen_tolerance=failed_windows,
+                original_scorer_crosscheck=regression_before_amendment,window_rows=windows_total,frame_rows=frames_total,
                 max_common_mean_gap_normalized=worst_mean,max_common_energy_gap_normalized=worst_energy,
                 max_equal_energy_control_gap_normalized=worst_matched,archived_dipred_max_absolute_window_mse_delta=arch_delta,
                 archived_dipred_max_relative_window_mse_delta=arch_relative,old_test_used=False)
