@@ -1,0 +1,113 @@
+{
+  "starts": [
+    400,
+    40
+  ],
+  "horizon": 400,
+  "primary_horizon": 200,
+  "tail": 40,
+  "physical_stride": 1,
+  "point": [
+    "native",
+    "oldA",
+    "oldG",
+    "frame",
+    "nnfree",
+    "analogmean",
+    "analogdiagonal",
+    "analogmiddle",
+    "analogsplit",
+    "equilibrium",
+    "bridgeon",
+    "bridgeoff",
+    "bridgeperm"
+  ],
+  "distribution": [
+    "native",
+    "analogsplit",
+    "rescenter",
+    "resordered",
+    "resperm",
+    "bridgeon",
+    "bridgeoff",
+    "bridgeperm"
+  ],
+  "draw_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "main_seed": 42,
+  "alternate_seeds": [
+    7,
+    109
+  ],
+  "primary_point": "analogsplit",
+  "primary_path": "bridgeon",
+  "paired_controls": [
+    "analogdiagonal",
+    "bridgeoff",
+    "bridgeperm"
+  ],
+  "short_stride_methods": [
+    "native",
+    "analogsplit",
+    "analogdiagonal"
+  ],
+  "short_strides": [
+    5,
+    10
+  ],
+  "protocol": "Forecasts see only initial twenty frames. Historical test labels are used only by frozen scores.",
+  "scope": "Exploratory method development on the 12 development files. Historical test cohort has a prior research-use history.",
+  "endpoints": "trajectory-mean physical MSE at 1-200, 161-200, 1-400, 361-400; temporal variogram lags 1,5,10; block-boundary jump MSE; ensemble energy score, CRPS, and within-block variance.",
+  "files": {
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/reliability/checkpoints/current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/results/residual_dynamics/protocol.json": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/research/corrector_consistency/model.py": "e603735ab89348b8fffef6072a34a0d6faaee8435242e8a842859073ccdfc07c",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/results/corrector_consistency/config.json": "a86787015bc8c2c7a3d5deb17e91805cc0fe20ebf9f8c59b7f8876dfcc5aa83c",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/results/corrector_consistency/checkpoints/A_1000.pt": "5437f13ff5b92384183c48b8d08d8abe62908acc6cdca45501679c11885c934a",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/results/corrector_consistency/checkpoints/G_1000.pt": "90098accca886c126e51cab6652de0a201004861600dd6dc200c571f88ddae8b",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/flow.py": "8af5e598932b8bb4ccefe4b191470d491c761e73765f4734d3ca15c87c1ed2c7",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/correct.py": "75d756e27c999cb8f335adb7865177cc3b90dcc9870dfd2a5841b731ed4ad0a3",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/atlas.py": "b8f0a0e07929040eb454c1fb0ab3451c5a78b5a0305aa14de3dd0b460d1beb3e",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/reduced.py": "623f3b2d72ea88e71939b3ffc5e9c06d97586220d1e6a696f149f62270987506",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/analog.py": "358635808e8a3d6efd5e6f57ed9c113787266cd03e0344b32216579b8aade306",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/neural.py": "c734d0125db4419ba4287a1c3d75310177741d2346e3bc5ae9681011b1651ed3",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/score.py": "a85e8d4873d28f40e5b59b318f5fedeb4ebc28d853f5feddee11a3a0733d783d",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/equilibrium.py": "499a919d549e21cc493d76bdb74fab99ac8c59ceac3244d272d76bb0f9301f5a",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/motion_bank.py": "aa3343ad02ec62be14a54d04084f576b0aa1a2f379d923ace281e5d25d875290",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/bridge.py": "94247eb199553e50e6f2d2573410d72da80e20f1816b790a7ee365b0a10a80c4",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/distribution.py": "2df50ef5591c708c00dcdc607481ee422611abf973a256dad93f4e393e3adf32",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/final_score.py": "1d6d310d10197ccd669cf6df638501e84bd79944b100afc0462ade1ad2a24e47",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/predict.py": "b1a780b9eb9b040716db86902e46bc3a83b5aa37a4ad39de8b47b8ffdbe72307",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/flow_templates.pt": "549b116bf5e487974913da4ffdd2867b24f42921a59b66d4d5ccb5cfb091d106",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/boundary_gain.pt": "c861336212d4face9608376c650613f59f62c2c800854cc78b0f77374d0682cc",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/motion_bank.pt": "a86289bd8984cab34ef267a7a37fb8ccaddf9b9c968bd7912fd291603702d6db",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/motion_center.pt": "d3dcbac4651e0cd0e764af9032203a6a514c998263b283ba5aaa2bfa06e0c5da",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/bridge_center.pt": "f939b0471947565911e3fb313ca42af198fa3017ea0803d48c7f1faddd15c27b",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/equilibrium.pt": "aa404879fd980e8101e7f1adebbd7ba598532e5af40870f0623d59adf68e5cfe",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/frame_s20_seed42_r1.pt": "ceae1cd3df05def94909f685b3e58ca78aa99184ac88726337160036883fb45d",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/nnfree_s20_seed42_r1.pt": "428e990ddf082aec1a0860cb4cf2b65d377d50c5f71008830b80dfa57317536b",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogmean_s20_seed42_r1.pt": "4b8e9a861a91774fc82df0995e1a001ec4ab0ac8f2dcc41e55abba39335f38e0",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogmiddle_s20_seed42_r1.pt": "03b48934a849076be7e7b08754e52441be2eb7a6cea80023dd7f9fbb8f19064d",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogdiagonal_s5_seed42_r1.pt": "0fba69c8223b9ea7f36cc8d171146639312f17591ac5a0a8fa980a303e27965f",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogdiagonal_s10_seed42_r1.pt": "1b644948efedb0bfe1675d0a41137ee1b77d49b2b1ada6dbbd0a2d190dcedba5",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogdiagonal_s20_seed42_r1.pt": "f51541d2e8af066d0faac9ccd53bbcd15bb91f8d7d234aa238612b479d5f1822",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogdiagonal_s20_seed7_r1.pt": "e60ee47a6c1c0de94338dce79f4f63f073b38cdfa5979f875cfef081a2a77eb9",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogdiagonal_s20_seed109_r1.pt": "cc95f12b7a16439cc56523dc4f7078e3648831bd618ccfea35d9312025afd87f",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogsplit_s5_seed42_r1.pt": "0e55e673ba954996579e3753ad58cf4d0c8ed137e029ecc007dae31afdff109e",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogsplit_s10_seed42_r1.pt": "3ebb4dc4d0dfd1c2e64505b3725ece4f120c184758fb41016bf8a069ca43f044",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogsplit_s20_seed42_r1.pt": "01d50c50e737056da1d2e045af4c501046054e5b5da6899a8ca9286323f298d9",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogsplit_s20_seed7_r1.pt": "d783e5c29d8055247819788ca40bbbd3478c294777add5869828f86a1b18cbf0",
+    "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/models/analogsplit_s20_seed109_r1.pt": "e33b12eb94a76c48e0fd6283a84608df00e8f98aa8e8b7c9c18ea7ac8282de1e"
+  },
+  "utc": "2026-11-30T08:38:20.954189+00:00"
+}
