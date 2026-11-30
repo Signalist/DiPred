@@ -1,0 +1,18 @@
+{
+  "patch_shape": [
+    32,
+    128
+  ],
+  "patch_inversion_exact": true,
+  "rank4_left_right_reconstruction_max_error": 3.552713678800501e-15,
+  "capture_identity_max_error": 8.326672684688674e-16,
+  "tied_within_space_gradcheck": true,
+  "zero_energy_and_cutoff_tie_excluded": true,
+  "shuffled_paths_have_no_adjacent_edges": true,
+  "closed_loop_history_exact": true,
+  "reissued_baseline_max_change": 0.0364580973982811,
+  "supervised_target_rebased": true,
+  "train_files": 46,
+  "development_files": 12,
+  "historical_test_used": false
+}

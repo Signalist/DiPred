@@ -92,6 +92,8 @@ def rollout_scores():
                         method=f'{prefix}_{obj}'
                         comparisons_now += [(f'{method}_estimated', q) for q in
                                             ['A','analogsplit',f'{method}_prior',f'{method}_pooled',f'{method}_shrink']]
+                    comparisons_now += [('location_remaining_shrink', q) for q in
+                                        ['A','analogsplit','location_remaining_shrinkprior','location_remaining_shrinkpooled']]
                 for a,b in comparisons_now:
                     if a in pv and b in pv:
                         comparisons.append(dict(span=span,scope=scope,metric=metric,method=a,base=b,

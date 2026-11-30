@@ -8,7 +8,7 @@ from .common import OUT,Background,batches,issue,load_head
 from .projection import Estimated
 
 
-def evaluate(name,seed,native,bg):
+def make_policy(name,seed,bg):
     net=None if name in ['native','analogsplit','analogdiagonal'] else load_head(name[0] if name[0] in 'ABCDE' else 'A',seed)
     projected=name.startswith(('project_', 'location_'))
     axis='location' if name.startswith('location_') else 'coordinate'
@@ -20,8 +20,9 @@ def evaluate(name,seed,native,bg):
         a=net(x,h,b,t,m,c)
         if projected:
             _,obj,which=name.split('_')
-            candidate=est.correct(x,h,b,t,m,c,a,obj,'estimated' if which=='shrink' else which)
-            if which=='shrink':
+            scale_controls={'shrink':'estimated', 'shrinkprior':'prior', 'shrinkpooled':'pooled'}
+            candidate=est.correct(x,h,b,t,m,c,a,obj,scale_controls.get(which,which))
+            if which in scale_controls:
                 anchor=c if obj=='remaining' else 0.
                 norm=lambda z:z.square().mean((1,3,4),keepdim=True).sqrt()
                 a=anchor+(a-anchor)*norm(candidate-anchor)/norm(a-anchor).clamp_min(1e-12)
@@ -30,6 +31,11 @@ def evaluate(name,seed,native,bg):
         if name.endswith('_lock'):
             a=c.mean(2,keepdim=True)+(a-a.mean(2,keepdim=True))
         return a
+    return policy
+
+
+def evaluate(name,seed,native,bg):
+    policy=make_policy(name,seed,bg)
     byframe=[]
     bywindow=[]
     elapsed=0
