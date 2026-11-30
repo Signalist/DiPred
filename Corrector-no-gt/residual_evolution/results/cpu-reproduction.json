@@ -1,0 +1,30 @@
+{
+  "python": "3.8.10",
+  "torch": "2.2.2+cpu",
+  "numpy": "1.24.4",
+  "pandas": "1.5.3",
+  "isolated_sys_prefix": true,
+  "external_pythonpath": [],
+  "controlled": {
+    "rows": 15680,
+    "max_abs_mse": 0.0,
+    "max_relative_mse": 0.0,
+    "median_relative_mse": 0.0,
+    "max_relative_excluding_reencoding": 0.0,
+    "averages": {
+      "even": 0.00012907443001323473,
+      "ordered": 9.270397205323661e-08
+    }
+  },
+  "deformation": {
+    "rows": 2688,
+    "max_abs_mse": 1.9753643097880462e-10,
+    "max_relative_mse": 0.0004135606497957999,
+    "median_relative_mse": 1.2432506649703024e-08,
+    "max_relative_excluding_reencoding": 0.0004135606497957999,
+    "averages": {
+      "even": 5.3668286299151075e-05,
+      "ordered": 5.156647704279681e-06
+    }
+  }
+}

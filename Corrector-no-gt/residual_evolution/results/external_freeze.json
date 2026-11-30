@@ -1,0 +1,72 @@
+{
+  "source": "10.22002/g2z1f-nex65",
+  "reynolds": [
+    240,
+    650,
+    910,
+    1280,
+    1890,
+    2520
+  ],
+  "burst_indices": [
+    "0",
+    "floor(number_of_bursts/2)"
+  ],
+  "within_burst_start": 0,
+  "steps": 80,
+  "resize": "area from native array order to 32x64",
+  "scale": "median NACA train-template RMS / prefix RMS",
+  "seeds": [
+    42,
+    109,
+    7
+  ],
+  "arms": [
+    "native",
+    "analogsplit",
+    "analogdiagonal",
+    "A",
+    "distill",
+    "direction_plus",
+    "direction_minus",
+    "direction_energy",
+    "direction_shuffle",
+    "direction_fixed",
+    "direction_shared",
+    "frame_norm",
+    "flat"
+  ],
+  "primary": "first20 MSE of direction_plus versus minus, energy and distill; secondary frames 1-80",
+  "clustering": "average two bursts and training seeds within Reynolds number; n=6",
+  "files": {
+    "residual_evolution/external.py": "510b48859e60f302572b5c9c258d8d6eef28900be5bb86086683ef10807384dd",
+    "residual_evolution/score.py": "62d6a1cfe8058f4004181ffc95eedfd3c848e649fa61884aeb2c8e5191d28c29",
+    "residual_evolution/intervention.py": "d7f64761c258cf813fcbb62091aed3b57cb1a14a333e0ce25cecdb9566de46c8",
+    "residual_evolution/position.py": "8679b2a2345a6777fe2dcf89f60ca1e2d233baf3256195b043a9fa9da99ed252",
+    "residual_evolution/propagate.py": "864e486c957888371034d68d82858bd9da54a4f953722ffa108fe0f7d3572d45",
+    "residual_evolution/core.py": "dcb8629fa689fb6866d7ffaab603270f96396ba6ab0536f8569a277e753181e5",
+    "spatial_subspace/projection.py": "53da692a775d1952d156821a8249bc0e050c47d1490fa2fc4b7e17c1d1caa716",
+    "spatial_subspace/common.py": "1540c99656a4e77edb53ab2c9050fe0fa91565e9d38b9096ec24d1cf56dd8e5e",
+    "spatial_subspace/patches.py": "a615e1c194a322c9af44cee96edf1b1a6cab1a588e4ae0e5a3f736ad9abc199f",
+    "flow.py": "ad4f1e5635a1b51dfd578d7ac85f9df334a4044e84e6dd9fd81905a7d2f42f96",
+    "analog.py": "358635808e8a3d6efd5e6f57ed9c113787266cd03e0344b32216579b8aade306",
+    "correct.py": "75d756e27c999cb8f335adb7865177cc3b90dcc9870dfd2a5841b731ed4ad0a3",
+    "neural.py": "c734d0125db4419ba4287a1c3d75310177741d2346e3bc5ae9681011b1651ed3",
+    "models/flow_templates.pt": "549b116bf5e487974913da4ffdd2867b24f42921a59b66d4d5ccb5cfb091d106",
+    "models/analogsplit_s20_seed42_r1.pt": "01d50c50e737056da1d2e045af4c501046054e5b5da6899a8ca9286323f298d9",
+    "models/analogdiagonal_s20_seed42_r1.pt": "f51541d2e8af066d0faac9ccd53bbcd15bb91f8d7d234aa238612b479d5f1822",
+    "../Corrector/reliability/checkpoints/current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "spatial_subspace/weights/projector_location.pt": "9a83a387db5a03733f05855120a11131ca2cfe21600001b0338576c0f3e37adc",
+    "spatial_subspace/weights/A_42.pt": "4b0d5558e92bf56633de4fb7dff7bb8c97f23e938ed3acbde2c34ff9648e510d",
+    "residual_evolution/weights/distill_42.json": "c40cb9b73834dfc7bf8b775420900f6a7d66c4284309e7ba38b06fc5e2f998d1",
+    "residual_evolution/weights/directional_42.pt": "e6f32c74b28637545280c1fa3d9468693819697e0c36eb59b6b3fa94587aa5f1",
+    "spatial_subspace/weights/A_109.pt": "c6c93fa57593715b6657011e5675daf8645846d73b7c3c9b5bf85fb510882034",
+    "residual_evolution/weights/distill_109.json": "9c6888cee4e73c0388803cb8e5d1f94118e9d7395d8f8a7e207b38bfc07d3b08",
+    "residual_evolution/weights/directional_109.pt": "07b68db56413929ecbab03fda8f877af16ca31ba15667a5bbce1093bdcde194c",
+    "residual_evolution/weights/location_109.pt": "38b18c231ed98014bae2cb9f8a68404e496363f496e0ab2ed2dbcae662287ba0",
+    "residual_evolution/weights/A_7.pt": "52043cc06051bb35f8dc9b0aabd2343a8ffece6f3a9c76bf102aa58347c0f308",
+    "residual_evolution/weights/distill_7.json": "c8d2e99b9da52682d55660b47ee1318ed3fa4800c58bbf9b98e4d1328229ca0c",
+    "residual_evolution/weights/directional_7.pt": "88292276d64b9d710cfa73d444c33bea89bd3b14bce3271cd8ae7d40a8fd6172",
+    "residual_evolution/weights/location_7.pt": "048510a07b9e3f77be10ba6a5aba0aafed9ae53e105265f37b3632d50146cb68"
+  }
+}

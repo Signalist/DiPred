@@ -122,6 +122,32 @@ def files():
             frozen_transfer_shear=24,moving_coordinate_shear=24)),indent=2)+'\n')
 
 
+def external():
+    from . import external as study
+    assert json.loads(study.SEAL.read_text())['files']==study.dependencies()
+    sources=json.loads((OUT/'external_sources.json').read_text())
+    assert len(sources)==6
+    for src in sources:
+        assert src['bursts']==[0,src['shape'][0]//2]
+        assert src['shape'][1]==100 and len(src['slice_sha256'])==4
+    windows=pd.read_csv(OUT/'external_windows.csv.gz')
+    frames=pd.read_csv(OUT/'external_frames.csv.gz')
+    expected={(arm,seed) for arm in study.ARMS for seed in study.SEEDS
+              if seed==42 or arm not in ('native','analogsplit','analogdiagonal')}
+    assert set(zip(windows.method,windows.seed))==expected
+    assert len(windows)==len(expected)*6*2*4 and len(frames)==len(expected)*6*2*80
+    keys=['re','burst','method','seed']
+    assert not frames.duplicated(keys+['lead']).any()
+    assert np.isfinite(windows.select_dtypes('number')).all().all() and np.isfinite(frames.mse).all()
+    frames['first']=1+20*((frames.lead-1)//20)
+    v=frames.groupby(keys+['first']).mse.mean()
+    assert np.allclose(v,windows.set_index(keys+['first']).mse.reindex(v.index),rtol=4e-6)
+    assert np.allclose(windows.mse,windows.mean_error+windows.fluct_error,rtol=4e-6)
+    (OUT/'external_audit.json').write_text(json.dumps(dict(frozen_assets_verified=True,regimes=6,
+        bursts_per_regime=2,contiguous_forecast_length=80,policy_seed_runs=len(expected),
+        rows_frame=len(frames),rows_window=len(windows),paired_unit='Reynolds condition'),indent=2)+'\n')
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['provenance','algebra','files'])
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['provenance','algebra','files','external'])
     globals()[p.parse_args().action]()

@@ -19,7 +19,7 @@ COMPARISONS={
     'prop_reencode':['analogsplit','prop_ordered','prop_diagonal'],
     'ar_rebased':['analogsplit','ar_direct','ar_within','ar_smooth','ar_scrambled'],
     'ar_locked':['analogsplit','ar_rebased'],
-    'direction_plus':['distill','analogsplit','analogdiagonal','direction_minus','direction_energy','direction_shuffle','direction_fixed','direction_shared','direction_early','direction_late'],
+    'direction_plus':['distill','flat','analogsplit','analogdiagonal','direction_minus','direction_energy','direction_shuffle','direction_fixed','direction_shared','direction_early','direction_late'],
     'direction_early':['distill','direction_late','analogsplit'],
 }
 METS=('mse','mean_error','fluct_error','phase','jump_mse','loc_tv','pred_energy','lag1_pred')

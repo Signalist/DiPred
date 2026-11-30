@@ -1,0 +1,36 @@
+{
+  "base_commit": "f2daceda39cc5fc3f14ac080a76500935aee5cc3",
+  "dependency_hashes": {
+    "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "templates": "549b116bf5e487974913da4ffdd2867b24f42921a59b66d4d5ccb5cfb091d106",
+    "background": "01d50c50e737056da1d2e045af4c501046054e5b5da6899a8ca9286323f298d9",
+    "diagonal": "f51541d2e8af066d0faac9ccd53bbcd15bb91f8d7d234aa238612b479d5f1822"
+  },
+  "outside_70_records": [
+    "19050_0.h5",
+    "19050_10.h5",
+    "19050_15.h5",
+    "19050_20.h5",
+    "19050_5.h5",
+    "24150_20.h5",
+    "5025_0.h5",
+    "5025_10.h5",
+    "5025_15.h5",
+    "5025_20.h5",
+    "5025_5.h5",
+    "7575_0.h5"
+  ],
+  "upstream_calibration": [
+    "5025",
+    "19050"
+  ],
+  "upstream_duplicates": [
+    {
+      "excluded": "7575_0.h5",
+      "retained": "6300_0.h5",
+      "sha256_first200": "3cb43ed86be46a3de4a354226e6dc17e72d55d9269428750dd4679440f1f9785"
+    }
+  ],
+  "no_historical_test_truth_read": true
+}
