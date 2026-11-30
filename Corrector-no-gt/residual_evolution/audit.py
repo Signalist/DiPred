@@ -143,9 +143,22 @@ def external():
     v=frames.groupby(keys+['first']).mse.mean()
     assert np.allclose(v,windows.set_index(keys+['first']).mse.reindex(v.index),rtol=4e-6)
     assert np.allclose(windows.mse,windows.mean_error+windows.fluct_error,rtol=4e-6)
+    first = windows[windows['first'] == 1].set_index(['re', 'burst', 'seed', 'method'])
+    plus = first.xs('direction_plus', level='method')
+    minus = first.xs('direction_minus', level='method').reindex(plus.index)
+    difference = plus - minus
+    mean_gap = (difference.mean_error.abs() / minus.mse).max()
+    energy_gap = (difference.pred_energy.abs() / minus.pred_energy).max()
+    assert len(difference) == 36 and mean_gap < 1e-6 and energy_gap < 1e-6
+    first_window = dict(max_mean_error_gap_relative_to_mse=mean_gap,
+                        max_relative_fluctuation_energy_gap=energy_gap,
+                        average_centered_correlation_difference=difference.phase.mean(),
+                        bursts_with_lower_forward_mse=int((difference.groupby(['re', 'burst']).mse.mean() < 0).sum()),
+                        burst_seed_pairs_with_lower_forward_mse=int((difference.mse < 0).sum()))
     (OUT/'external_audit.json').write_text(json.dumps(dict(frozen_assets_verified=True,regimes=6,
         bursts_per_regime=2,contiguous_forecast_length=80,policy_seed_runs=len(expected),
-        rows_frame=len(frames),rows_window=len(windows),paired_unit='Reynolds condition'),indent=2)+'\n')
+        rows_frame=len(frames),rows_window=len(windows),paired_unit='Reynolds condition',
+        first_window_sign_comparison=first_window),indent=2)+'\n')
 
 
 if __name__=='__main__':
