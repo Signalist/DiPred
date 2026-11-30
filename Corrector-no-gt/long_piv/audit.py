@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from .freeze import verified
+from .portable import verified
 from .io_data import RESULTS,ROOT,SEEDS,role_ids
 from .targets import COHORTS
 from .evaluate import SYSTEMS,COMMON,LEGACY

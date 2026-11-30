@@ -1,0 +1,76 @@
+{
+  "source_export": "a754fbe211276cdacc4c95991208920ee0eb1fe2",
+  "separate_source_and_cache": true,
+  "cuda_torch": "1.14.0a0+44dac51 (host binary)",
+  "refit_seed": 42,
+  "regenerated_weights": {
+    "cylinder": {
+      "tensors": 25,
+      "max_abs_weight_delta": 0.0
+    },
+    "naca": {
+      "tensors": 25,
+      "max_abs_weight_delta": 0.0
+    }
+  },
+  "independent_raw_replay": {
+    "cylinder": {
+      "native": {
+        "windows": 40,
+        "max_abs_delta": 4.896766916647269e-11,
+        "max_relative_delta": 2.1253806617124234e-07
+      },
+      "center": {
+        "windows": 40,
+        "max_abs_delta": 3.359520542073509e-11,
+        "max_relative_delta": 2.0451866554401806e-07
+      },
+      "plus": {
+        "windows": 40,
+        "max_abs_delta": 4.4102649646420716e-11,
+        "max_relative_delta": 2.4906472016165487e-07
+      },
+      "minus": {
+        "windows": 40,
+        "max_abs_delta": 4.33869204127281e-11,
+        "max_relative_delta": 2.1744569730286601e-07
+      },
+      "energy": {
+        "windows": 40,
+        "max_abs_delta": 2.967237260477311e-11,
+        "max_relative_delta": 1.732034790753045e-07
+      }
+    },
+    "shang": {
+      "native": {
+        "windows": 40,
+        "max_abs_delta": 1.3604786215778639e-11,
+        "max_relative_delta": 1.348640401946334e-07
+      },
+      "center": {
+        "windows": 40,
+        "max_abs_delta": 8.35264786481181e-12,
+        "max_relative_delta": 1.625230909519896e-07
+      },
+      "plus": {
+        "windows": 40,
+        "max_abs_delta": 1.0837305499614841e-11,
+        "max_relative_delta": 1.5131051742753484e-07
+      },
+      "minus": {
+        "windows": 40,
+        "max_abs_delta": 8.206144097577805e-12,
+        "max_relative_delta": 1.1983841571395773e-07
+      },
+      "energy": {
+        "windows": 40,
+        "max_abs_delta": 7.322287782075658e-12,
+        "max_relative_delta": 1.2489455774464743e-07
+      }
+    }
+  },
+  "complete_train_caches_match": [
+    "naca",
+    "cylinder"
+  ]
+}

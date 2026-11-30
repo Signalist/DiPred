@@ -8,7 +8,7 @@ import torch
 from reliability.backbone import configure
 from residual_evolution.score import window_stats
 from . import evaluate as frozen
-from .freeze import verified
+from .portable import verified
 from .io_data import CACHE, RESULTS, SEEDS
 from .targets import COHORTS
 

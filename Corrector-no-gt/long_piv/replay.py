@@ -9,7 +9,7 @@ import torch
 from scipy.io import loadmat
 from reliability.backbone import configure
 from .evaluate import System,predict
-from .freeze import verified
+from .portable import verified
 from .io_data import REAL,RESULTS
 from .acquire import checksum,MD5
 
