@@ -1,0 +1,39 @@
+{
+  "start_utc": "2026-11-30T02:30:23+00:00",
+  "report_utc": "2026-11-30T03:24:42.162588+00:00",
+  "wall_to_report_seconds": 3259.162588,
+  "limit_seconds": 3600,
+  "max_updates": 24000,
+  "actual_updates": 15000,
+  "training_loop_seconds": 1020.6497965026647,
+  "loop_definition": "GPU training loop wall time, includes synchronized evaluations and saves; overlapping components are not additive wall-clock time",
+  "optimizer_configs": 7,
+  "formal_candidates": [
+    "DelayTransfer",
+    "WindowModes"
+  ],
+  "formal_cnn_fits": 1,
+  "full_cnn_mechanism_controls": 1,
+  "loss_screening_configs": 4,
+  "analytic_optim_updates": 0,
+  "external_teacher_fits": 0,
+  "repeated_pure_control_updates": 500,
+  "technical_recovery_updates": 0,
+  "saved_cache_restore_seconds": {
+    "Transfer": 70.75643699429929,
+    "DelayTransfer": 61.26474926806986,
+    "Delay": 59.21842463314533
+  },
+  "data_time_definition": "train/dev loading, Native identity checks and dev assembly on the fitting invocation; some costs shared across arms",
+  "analytic_seconds": {
+    "spectral_screening": 3.9893382005393505,
+    "modes_screening": 12.489164505153894,
+    "modes_main": 10.588746612891555,
+    "patch_screening": 17.868734523653984,
+    "development_analytic": 87.38219300843775
+  },
+  "probe_seconds": 50.60489283874631,
+  "technical_recovery": "GPU eigen failure in patch probe before any optimizer updates; CPU LAPACK on identical matrices. Re-solved BandRidge from identical training inputs to archive rapid weights.",
+  "pressure": "Neither pre-registered stress condition triggered: 492-window gain vs A-simple <=1%; no pressure fits.",
+  "actual_last_new_experiment_utc": "2026-11-30T02:57:00+00:00"
+}

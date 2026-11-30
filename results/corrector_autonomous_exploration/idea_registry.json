@@ -1,0 +1,310 @@
+[
+  {
+    "idea_id": "Transfer",
+    "definition": "F(Z,H,KH), K=C_RH(C_HH+λI)^−1",
+    "reason": "局部 CNN 无法读取远端历史。用训练数据估计全部有符号跨 lead 关联。",
+    "existing_evidence": "旧 Last/Reverse 替换或重排索引；K 是固定全窗训练统计，H 原样保留。",
+    "expected_benefit": "局部 CNN 无法读取远端历史。用训练数据估计全部有符号跨 lead 关联。",
+    "necessary_control_and_falsification": "同一步局部 MSE、四折留轨。若多数轨迹及整窗不改善，停止。",
+    "complexity": "400 个固定系数；CNN 参数不增。",
+    "updates": 1000,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "Transfer",
+        "step": 250,
+        "stage": "72窗匹配步数",
+        "gain_pct": -0.11583657512981294,
+        "tracks_won": 4,
+        "mark": "存档"
+      },
+      {
+        "arm": "Transfer",
+        "step": 500,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.6375766388072024,
+        "tracks_won": 11,
+        "mark": "存档"
+      },
+      {
+        "arm": "Transfer",
+        "step": 1000,
+        "stage": "72窗匹配步数",
+        "gain_pct": -0.19901153540267114,
+        "tracks_won": 10,
+        "mark": "存档"
+      }
+    ],
+    "promotion": "独立时间映射早期收益未保持"
+  },
+  {
+    "idea_id": "Delay",
+    "definition": "F(Z,H,D), D=W20−P+累积的观测增量延拓",
+    "reason": "重启后当前预测的速度变化可用发布前观测建模。",
+    "existing_evidence": "原端点显式取末帧及趋势，未从窗口估计稳定递推。",
+    "expected_benefit": "重启后当前预测的速度变化可用发布前观测建模。",
+    "necessary_control_and_falsification": "与同一步局部及 DelayTransfer 比较。若收益集中个别轨迹，限制结论。",
+    "complexity": "每窗六阶小解；单个 CNN 输出。",
+    "updates": 6000,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "Delay",
+        "step": 250,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.16864450210222204,
+        "tracks_won": 10,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 500,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.8365376026932769,
+        "tracks_won": 7,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 1000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.6756870224402634,
+        "tracks_won": 11,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 1500,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.6707159917430983,
+        "tracks_won": 11,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 2000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.7611007152015459,
+        "tracks_won": 12,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 4000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.888353582164958,
+        "tracks_won": 12,
+        "mark": "★ 保留·匹配对照"
+      },
+      {
+        "arm": "Delay",
+        "step": 6000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.11103473034720368,
+        "tracks_won": 11,
+        "mark": "★ 保留·匹配对照"
+      }
+    ],
+    "promotion": "纯 MSE 机制对照，完整匹配"
+  },
+  {
+    "idea_id": "DelayTransfer",
+    "definition": "F(Z,H,KH,D)",
+    "reason": "试验观测运动与跨 lead 历史误差是否互补。",
+    "existing_evidence": "前两方向与原时序槽互补。",
+    "expected_benefit": "试验观测运动与跨 lead 历史误差是否互补。",
+    "necessary_control_and_falsification": "相同权重预算的 Delay、局部模型、正确和错配历史。",
+    "complexity": "三层 width32，不增加 CNN 宽度，另有固定 K。",
+    "updates": 6000,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "DelayTransfer",
+        "step": 250,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.9034221532314257,
+        "tracks_won": 9,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 500,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.6248802887670379,
+        "tracks_won": 7,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 1000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 1.5088605362395868,
+        "tracks_won": 11,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 1500,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.9463985356124804,
+        "tracks_won": 10,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 2000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.6391453055134333,
+        "tracks_won": 11,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 4000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 1.5682573632208818,
+        "tracks_won": 12,
+        "mark": "★ 保留·正式候选"
+      },
+      {
+        "arm": "DelayTransfer",
+        "step": 6000,
+        "stage": "72窗匹配步数",
+        "gain_pct": 0.7856778723594027,
+        "tracks_won": 12,
+        "mark": "★ 保留·正式候选"
+      }
+    ],
+    "promotion": "完整开发选定，进入冻结历史"
+  },
+  {
+    "idea_id": "BandRidge",
+    "definition": "R̂=irFFT[A_band FFT(H,P−W20,DCT6(W−W20))]",
+    "reason": "全域频带与速度场关系可能不同。",
+    "existing_evidence": "单一训练核或局部时间卷积在空间上受限。",
+    "expected_benefit": "全域频带与速度场关系可能不同。",
+    "necessary_control_and_falsification": "单频带、去历史重拟合、固定 72 窗。",
+    "complexity": "7 组共享复矩阵，两个速度分量共享；无 CNN。",
+    "updates": 0,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "BandRidge",
+        "stage": "72窗闭式筛选（训练算法不同）",
+        "gain_pct": 0.08741716695451762,
+        "tracks_won": 6,
+        "mark": "★ 保留·快速筛选"
+      }
+    ],
+    "promotion": "保留闭式权重；快筛由 WindowModes 胜出"
+  },
+  {
+    "idea_id": "WindowModes",
+    "definition": "R̂=Σ A_g ZV_gV_gᵀ, Z=USVᵀ",
+    "reason": "固定 Fourier 分组不能适应每窗流场与历史误差子空间。",
+    "existing_evidence": "BandRidge 快筛带历史优于不带历史，提示条件化分组值得检验。",
+    "expected_benefit": "固定 Fourier 分组不能适应每窗流场与历史误差子空间。",
+    "necessary_control_and_falsification": "单组、去历史重拟合、错配历史，完整开发与冻结历史。",
+    "complexity": "4×60×20 个实数；直接输出整窗。",
+    "updates": 0,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "WindowModes",
+        "stage": "72窗闭式筛选（训练算法不同）",
+        "gain_pct": 0.15518257099584876,
+        "tracks_won": 7,
+        "mark": "★ 保留·历史机制"
+      }
+    ],
+    "promotion": "正式第二候选，闭式收敛并进入历史"
+  },
+  {
+    "idea_id": "PatchModes",
+    "definition": "在 8×8 网格块上共享 WindowModes 读出",
+    "reason": "检查全域空间张成对可预测能量的限制。",
+    "existing_evidence": "训练 oracle 只约覆盖全局残差能量的 46%。",
+    "expected_benefit": "检查全域空间张成对可预测能量的限制。",
+    "necessary_control_and_falsification": "训练首折轨迹、相同开发 72 窗；训练样本量与主模型不同。",
+    "complexity": "4800 个实数，共享局部矩阵。",
+    "updates": 0,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "PatchModes",
+        "stage": "72窗机制检查（只用训练首折补集）",
+        "gain_pct": -0.3392882951455789,
+        "tracks_won": 4,
+        "mark": "存档"
+      }
+    ],
+    "promotion": "保留诊断权重，只用部分训练轨迹"
+  },
+  {
+    "idea_id": "Structure",
+    "definition": "MSE+Σ λ_j mean(||φ_j(r)−φ_j(y)||²/(s_j²+||φ_j(y)||²))",
+    "reason": "无条件压制真实变化会移动监督目标，四项应比较真实结构。",
+    "existing_evidence": "旧 DIR 关系、TM1/TM2 已有；新增部分是统一的标签能量归一化及固定梯度标定。",
+    "expected_benefit": "无条件压制真实变化会移动监督目标，四项应比较真实结构。",
+    "necessary_control_and_falsification": "MSE、空间、时间和联合，同一前缀、步数和样本。",
+    "complexity": "训练专用；预测代码相同。",
+    "updates": 2000,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [
+      {
+        "arm": "Structure-MSE",
+        "step": 1500,
+        "stage": "72窗共同1000步后加500步",
+        "gain_pct": 0.0,
+        "tracks_won": 0,
+        "mark": "存档"
+      },
+      {
+        "arm": "Structure-Spatial",
+        "step": 1500,
+        "stage": "72窗共同1000步后加500步",
+        "gain_pct": 0.2768074459067793,
+        "tracks_won": 3,
+        "mark": "存档"
+      },
+      {
+        "arm": "Structure-Time",
+        "step": 1500,
+        "stage": "72窗共同1000步后加500步",
+        "gain_pct": 0.20519109140445524,
+        "tracks_won": 3,
+        "mark": "存档"
+      },
+      {
+        "arm": "Structure-Joint",
+        "step": 1500,
+        "stage": "72窗共同1000步后加500步",
+        "gain_pct": 0.2283056491492519,
+        "tracks_won": 4,
+        "mark": "存档"
+      }
+    ],
+    "promotion": "四组短分支，未晋级"
+  },
+  {
+    "idea_id": "AnchorCancel",
+    "definition": "Δ([h,r̂])−Δ([h,r])=Δ([0,r̂−r])",
+    "reason": "检查共享历史锚点是否真的监督传导。",
+    "existing_evidence": "相同锚点线性抵消；一阶边界只重加权首帧，二阶涉及首两帧。",
+    "expected_benefit": "检查共享历史锚点是否真的监督传导。",
+    "necessary_control_and_falsification": "解析恒等式与全张量数值梯度。",
+    "complexity": "零更新，否决为历史传导创新。",
+    "updates": 0,
+    "direct_full_residual": true,
+    "history_input": "原始 H 保留，机制对照除外",
+    "evidence": [],
+    "promotion": "解析否决，零更新"
+  }
+]

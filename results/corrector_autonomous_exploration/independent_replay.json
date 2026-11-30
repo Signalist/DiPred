@@ -1,0 +1,222 @@
+{
+  "freeze_sha256": "e289980441e042a9fa55907ad92974c2c8f8423911646b9294842dfb8ab5ddb0",
+  "elapsed_seconds": 177.09851225838065,
+  "aggregate_replay_errors": {
+    "scores": 0.0,
+    "leads": 0.0,
+    "trajectories": 0.0,
+    "contrasts": 0.0,
+    "history_interventions": 0.0
+  },
+  "training_kernel_max_error": 3.141931159689193e-14,
+  "double_ridge_sensitivity": 2.65957250666915e-09,
+  "cpu_forward": [
+    {
+      "split": "development_extended",
+      "file": "26700_0.h5",
+      "start": 420,
+      "max_field_difference": 6.178412050028559e-08,
+      "independent_cpu_mse": 0.00015334500282149032,
+      "gpu_mse": 0.00015334500175661166
+    },
+    {
+      "split": "development_extended",
+      "file": "26700_10.h5",
+      "start": 420,
+      "max_field_difference": 1.0221241874414089e-07,
+      "independent_cpu_mse": 0.0005241188385871744,
+      "gpu_mse": 0.0005241188397410922
+    },
+    {
+      "split": "development_extended",
+      "file": "26700_15.h5",
+      "start": 420,
+      "max_field_difference": 8.93460685704936e-08,
+      "independent_cpu_mse": 0.000723751840116181,
+      "gpu_mse": 0.0007237518361026601
+    },
+    {
+      "split": "development_extended",
+      "file": "6300_0.h5",
+      "start": 420,
+      "max_field_difference": 1.859044381185681e-08,
+      "independent_cpu_mse": 1.491042463334183e-05,
+      "gpu_mse": 1.4910424344306712e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "6300_10.h5",
+      "start": 420,
+      "max_field_difference": 1.9063447686748503e-08,
+      "independent_cpu_mse": 2.562093974074993e-05,
+      "gpu_mse": 2.5620938993745564e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "6300_15.h5",
+      "start": 420,
+      "max_field_difference": 3.353374688867816e-08,
+      "independent_cpu_mse": 3.1500780371154734e-05,
+      "gpu_mse": 3.1500780336220025e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "6300_20.h5",
+      "start": 420,
+      "max_field_difference": 2.720867940848859e-08,
+      "independent_cpu_mse": 4.774561653734036e-05,
+      "gpu_mse": 4.774561677239352e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "6300_5.h5",
+      "start": 420,
+      "max_field_difference": 2.078085059240009e-08,
+      "independent_cpu_mse": 1.753901431157073e-05,
+      "gpu_mse": 1.7539014034596584e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "7575_10.h5",
+      "start": 420,
+      "max_field_difference": 2.6158713653523513e-08,
+      "independent_cpu_mse": 3.0004542213811677e-05,
+      "gpu_mse": 3.0004542170807357e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "7575_15.h5",
+      "start": 420,
+      "max_field_difference": 2.802089455605783e-08,
+      "independent_cpu_mse": 4.363779981394827e-05,
+      "gpu_mse": 4.3637799385026193e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "7575_20.h5",
+      "start": 420,
+      "max_field_difference": 4.393221739520947e-08,
+      "independent_cpu_mse": 6.580673981904092e-05,
+      "gpu_mse": 6.580674029434061e-05
+    },
+    {
+      "split": "development_extended",
+      "file": "7575_5.h5",
+      "start": 420,
+      "max_field_difference": 1.9831870666509044e-08,
+      "independent_cpu_mse": 1.3145266174834209e-05,
+      "gpu_mse": 1.3145266023104871e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "13950_0.h5",
+      "start": 620,
+      "max_field_difference": 2.1637432140279855e-08,
+      "independent_cpu_mse": 2.8150851630327555e-05,
+      "gpu_mse": 2.815085188373278e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "13950_10.h5",
+      "start": 620,
+      "max_field_difference": 4.956399352398777e-08,
+      "independent_cpu_mse": 7.217346858279255e-05,
+      "gpu_mse": 7.21734691210713e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "13950_15.h5",
+      "start": 620,
+      "max_field_difference": 3.471179168060279e-08,
+      "independent_cpu_mse": 9.561517496753459e-05,
+      "gpu_mse": 9.561517558738595e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "13950_20.h5",
+      "start": 620,
+      "max_field_difference": 5.581284762828931e-08,
+      "independent_cpu_mse": 0.00017188276724619279,
+      "gpu_mse": 0.0001718827667361068
+    },
+    {
+      "split": "historical_unique",
+      "file": "13950_5.h5",
+      "start": 620,
+      "max_field_difference": 2.4093917057668723e-08,
+      "independent_cpu_mse": 3.354056635681897e-05,
+      "gpu_mse": 3.354056606529914e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "22875_0.h5",
+      "start": 620,
+      "max_field_difference": 3.908260801793739e-08,
+      "independent_cpu_mse": 7.48091409954874e-05,
+      "gpu_mse": 7.480914091215116e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "22875_10.h5",
+      "start": 620,
+      "max_field_difference": 1.1860968447859055e-07,
+      "independent_cpu_mse": 0.0004200682713866316,
+      "gpu_mse": 0.0004200682712655042
+    },
+    {
+      "split": "historical_unique",
+      "file": "22875_15.h5",
+      "start": 620,
+      "max_field_difference": 6.91192619250991e-08,
+      "independent_cpu_mse": 0.00032977548558409434,
+      "gpu_mse": 0.00032977548529173375
+    },
+    {
+      "split": "historical_unique",
+      "file": "3750_0.h5",
+      "start": 620,
+      "max_field_difference": 1.8924904230013982e-08,
+      "independent_cpu_mse": 1.3314888205382626e-05,
+      "gpu_mse": 1.331488723179159e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "3750_10.h5",
+      "start": 620,
+      "max_field_difference": 2.0369042984854507e-08,
+      "independent_cpu_mse": 2.219869093279588e-05,
+      "gpu_mse": 2.2198689880669657e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "3750_20.h5",
+      "start": 620,
+      "max_field_difference": 1.994490847131991e-08,
+      "independent_cpu_mse": 3.0420141602666292e-05,
+      "gpu_mse": 3.0420140708465272e-05
+    },
+    {
+      "split": "historical_unique",
+      "file": "3750_5.h5",
+      "start": 620,
+      "max_field_difference": 1.7879853181791e-08,
+      "independent_cpu_mse": 1.435568157761254e-05,
+      "gpu_mse": 1.4355680953938284e-05
+    }
+  ],
+  "actual_denoising": [
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0
+  ],
+  "zero_initial_each_path": true,
+  "recomputed_native_max_difference": [
+    0.0,
+    0.0
+  ]
+}
