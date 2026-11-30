@@ -1,0 +1,289 @@
+{
+  "config": {
+    "name": "Field-J4",
+    "weights": {
+      "magnitude": 1.0,
+      "direction": 0.01,
+      "velocity": 1.0,
+      "acceleration": 1.0
+    },
+    "shared": {
+      "path": "results/corrector_boundary_access/training_states/main_R-endpoint_MSE_1000.pt",
+      "sha256": "d5a2c1c8e0ffad9d1e29075aba379bbc8faa59f4ed5abf8abe609e1f7d626537",
+      "step": 1000,
+      "training": [
+        {
+          "step": 0,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_0.pt",
+          "sha256": "077b8f2cd56295266e6f1af03890ff2585b8af88b26a27f737897f7ead1d7287",
+          "lr": 0.001,
+          "total": null,
+          "mse": null,
+          "gradient_norm": null,
+          "gradient_after_clip": null,
+          "clip_frequency": null
+        },
+        {
+          "step": 50,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_50.pt",
+          "sha256": "2c980c8fe0e74a418c41717f4ba02bb89e4de5d8b5a80574582e346b5168c21a",
+          "lr": 0.0009998287767588932,
+          "total": 1.0579403638839722,
+          "mse": 1.0579403638839722,
+          "gradient_norm": 0.4756822884082794,
+          "gradient_after_clip": 0.4479324221611023,
+          "clip_frequency": 0.019999999552965164
+        },
+        {
+          "step": 100,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_100.pt",
+          "sha256": "d55479a0fe8b25fbf71b2aca322db6791bad10db883e8d437d590ccedbd84bb3",
+          "lr": 0.0009993152244225523,
+          "total": 1.0999298095703125,
+          "mse": 1.0999298095703125,
+          "gradient_norm": 0.396280437707901,
+          "gradient_after_clip": 0.396280437707901,
+          "clip_frequency": 0.0
+        },
+        {
+          "step": 250,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_250.pt",
+          "sha256": "2c1a0247624d5c57f118c9e8d279b0ecfb552b83a4dd2cc542bc4dec4ecb466a",
+          "lr": 0.0009957252855051556,
+          "total": 0.9664310812950134,
+          "mse": 0.9664310812950134,
+          "gradient_norm": 0.3571166396141052,
+          "gradient_after_clip": 0.35413479804992676,
+          "clip_frequency": 0.013333333656191826
+        },
+        {
+          "step": 500,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_500.pt",
+          "sha256": "96a2d59c9564d8e6afd1e0f02ea45de40aac0644c4f503b6c3126dbb7cddc6d9",
+          "lr": 0.0009829743079225696,
+          "total": 0.9968098402023315,
+          "mse": 0.9968098402023315,
+          "gradient_norm": 0.43216103315353394,
+          "gradient_after_clip": 0.4226563572883606,
+          "clip_frequency": 0.024000000208616257
+        },
+        {
+          "step": 750,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_750.pt",
+          "sha256": "630e15a9d4bdb1238a1c5c3c0b7051bfae9ccd07cf1428fba71417d5bc8eef07",
+          "lr": 0.0009619653126524268,
+          "total": 0.935853898525238,
+          "mse": 0.935853898525238,
+          "gradient_norm": 0.43399423360824585,
+          "gradient_after_clip": 0.4296155571937561,
+          "clip_frequency": 0.020000001415610313
+        },
+        {
+          "step": 1000,
+          "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_1000.pt",
+          "sha256": "3fe92ea37accc1ec323f970be046255ae33418e01a32b89e179a4a60a032549b",
+          "lr": 0.0009330578891105579,
+          "total": 1.0075201988220215,
+          "mse": 1.0075201988220215,
+          "gradient_norm": 0.49442264437675476,
+          "gradient_after_clip": 0.48901671171188354,
+          "clip_frequency": 0.03200000151991844
+        }
+      ]
+    },
+    "input": "275e2a7dee1c038169ce59b6d885b7e16d5288a20174d1e495d60f09fce309b4",
+    "target": "6c43fe5eb6f0ca8aa1865ad6c56bf294442385189bad1782a4d1c994a812800c",
+    "schedule": "da3d59a77904c0209e26630a297b846f53cb0bcdee85c6005c6890da939a2d56"
+  },
+  "config_hash": "0c02eea2ef4234dd935f09732d693951a6a8525ae45f27f384a34055c2000caa",
+  "training": [
+    {
+      "step": 0,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_0.pt",
+      "sha256": "077b8f2cd56295266e6f1af03890ff2585b8af88b26a27f737897f7ead1d7287",
+      "lr": 0.001,
+      "total": null,
+      "mse": null,
+      "gradient_norm": null,
+      "gradient_after_clip": null,
+      "clip_frequency": null
+    },
+    {
+      "step": 50,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_50.pt",
+      "sha256": "2c980c8fe0e74a418c41717f4ba02bb89e4de5d8b5a80574582e346b5168c21a",
+      "lr": 0.0009998287767588932,
+      "total": 1.0579403638839722,
+      "mse": 1.0579403638839722,
+      "gradient_norm": 0.4756822884082794,
+      "gradient_after_clip": 0.4479324221611023,
+      "clip_frequency": 0.019999999552965164
+    },
+    {
+      "step": 100,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_100.pt",
+      "sha256": "d55479a0fe8b25fbf71b2aca322db6791bad10db883e8d437d590ccedbd84bb3",
+      "lr": 0.0009993152244225523,
+      "total": 1.0999298095703125,
+      "mse": 1.0999298095703125,
+      "gradient_norm": 0.396280437707901,
+      "gradient_after_clip": 0.396280437707901,
+      "clip_frequency": 0.0
+    },
+    {
+      "step": 250,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_250.pt",
+      "sha256": "2c1a0247624d5c57f118c9e8d279b0ecfb552b83a4dd2cc542bc4dec4ecb466a",
+      "lr": 0.0009957252855051556,
+      "total": 0.9664310812950134,
+      "mse": 0.9664310812950134,
+      "gradient_norm": 0.3571166396141052,
+      "gradient_after_clip": 0.35413479804992676,
+      "clip_frequency": 0.013333333656191826
+    },
+    {
+      "step": 500,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_500.pt",
+      "sha256": "96a2d59c9564d8e6afd1e0f02ea45de40aac0644c4f503b6c3126dbb7cddc6d9",
+      "lr": 0.0009829743079225696,
+      "total": 0.9968098402023315,
+      "mse": 0.9968098402023315,
+      "gradient_norm": 0.43216103315353394,
+      "gradient_after_clip": 0.4226563572883606,
+      "clip_frequency": 0.024000000208616257
+    },
+    {
+      "step": 750,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_750.pt",
+      "sha256": "630e15a9d4bdb1238a1c5c3c0b7051bfae9ccd07cf1428fba71417d5bc8eef07",
+      "lr": 0.0009619653126524268,
+      "total": 0.935853898525238,
+      "mse": 0.935853898525238,
+      "gradient_norm": 0.43399423360824585,
+      "gradient_after_clip": 0.4296155571937561,
+      "clip_frequency": 0.020000001415610313
+    },
+    {
+      "step": 1000,
+      "path": "results/corrector_boundary_access/checkpoints/main_R-endpoint_MSE_1000.pt",
+      "sha256": "3fe92ea37accc1ec323f970be046255ae33418e01a32b89e179a4a60a032549b",
+      "lr": 0.0009330578891105579,
+      "total": 1.0075201988220215,
+      "mse": 1.0075201988220215,
+      "gradient_norm": 0.49442264437675476,
+      "gradient_after_clip": 0.48901671171188354,
+      "clip_frequency": 0.03200000151991844
+    },
+    {
+      "step": 1500,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_1500.pt",
+      "sha256": "74c78b32f78293264a8609076493249241fa17c5b373652c3448900d4cba40a3",
+      "lr": 0.0008536535927183266,
+      "mse": 1.6771423816680908,
+      "magnitude": 2.0483627319335938,
+      "direction": 0.007685525342822075,
+      "velocity": 0.06824807822704315,
+      "acceleration": 0.046840764582157135,
+      "gradient_norm": 1.555408000946045,
+      "clip_frequency": 0.7720000147819519
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_2000.pt",
+      "sha256": "14b516e42ea4253204b9d4c5fcf4ec69cf06bc598b2aff66868e5b641e319565",
+      "lr": 0.0007501744842113372,
+      "mse": 1.6931138038635254,
+      "magnitude": 1.9557652473449707,
+      "direction": 0.007780163083225489,
+      "velocity": 0.0660434439778328,
+      "acceleration": 0.04718108847737312,
+      "gradient_norm": 1.2735333442687988,
+      "clip_frequency": 0.6800000071525574
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_3000.pt",
+      "sha256": "f0913e82055e82e757c3c6fa6b86d2ceb64200dd09d987a49073a65f6e49030c",
+      "lr": 0.0005003692094088563,
+      "mse": 1.6966274976730347,
+      "magnitude": 1.9539177417755127,
+      "direction": 0.007447264157235622,
+      "velocity": 0.06415439397096634,
+      "acceleration": 0.0465768538415432,
+      "gradient_norm": 1.2448619604110718,
+      "clip_frequency": 0.6580000519752502
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_4000.pt",
+      "sha256": "b82780c49a0d9355a30eeff156478065bcf6c983c5f7a28b622677026321229f",
+      "lr": 0.0002505989912560463,
+      "mse": 1.6808868646621704,
+      "magnitude": 1.9348700046539307,
+      "direction": 0.007845130749046803,
+      "velocity": 0.06287672370672226,
+      "acceleration": 0.04553710296750069,
+      "gradient_norm": 1.231281042098999,
+      "clip_frequency": 0.6650000214576721
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_5000.pt",
+      "sha256": "2dc848d40eae8caddcab1c6e4e780b2461f6efe250153091da863d28d3a97b5d",
+      "lr": 6.781135984486375e-05,
+      "mse": 1.6684961318969727,
+      "magnitude": 1.929273247718811,
+      "direction": 0.007677109912037849,
+      "velocity": 0.062183842062950134,
+      "acceleration": 0.04499657824635506,
+      "gradient_norm": 1.2318542003631592,
+      "clip_frequency": 0.6320000290870667
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_final_field/checkpoints/Field-J4_6000.pt",
+      "sha256": "74a1033efcf01daa2d32c2c33a0ff438942123d57c7451ca98206bcc73ee05e6",
+      "lr": 1.000068493208158e-06,
+      "mse": 1.6426125764846802,
+      "magnitude": 1.9058247804641724,
+      "direction": 0.007501367945224047,
+      "velocity": 0.061488036066293716,
+      "acceleration": 0.04434460029006004,
+      "gradient_norm": 1.1977003812789917,
+      "clip_frequency": 0.6270000338554382
+    }
+  ],
+  "states": [
+    {
+      "step": 1500,
+      "path": "results/corrector_final_field/training_states/Field-J4_1500.pt",
+      "sha256": "0a63dd655e1dbbbfda10d04f1a79d867bd2e9de0a29d8d53e5b208be62e090e0"
+    },
+    {
+      "step": 2000,
+      "path": "results/corrector_final_field/training_states/Field-J4_2000.pt",
+      "sha256": "2ff2555e0d8b561c59a918adbc446647259ab3a9244b7e869c5ee0deafafd45a"
+    },
+    {
+      "step": 3000,
+      "path": "results/corrector_final_field/training_states/Field-J4_3000.pt",
+      "sha256": "059df26e2dae0e030cd2a50e3f76340594a743f9c3b18d37b46396152b539703"
+    },
+    {
+      "step": 4000,
+      "path": "results/corrector_final_field/training_states/Field-J4_4000.pt",
+      "sha256": "e1af6bc983c4d2621a53911c5a7f59586b7cdbad69cafa131848ffdd11bc4b2c"
+    },
+    {
+      "step": 5000,
+      "path": "results/corrector_final_field/training_states/Field-J4_5000.pt",
+      "sha256": "70fadd250e6fd0ce42a88053e123bd33d1bc0bad88396ade5395e55330281f7a"
+    },
+    {
+      "step": 6000,
+      "path": "results/corrector_final_field/training_states/Field-J4_6000.pt",
+      "sha256": "e74d41dae3fbd34b488709d7c453463d622b78fb7f32fa1b03df2c42ebff2206"
+    }
+  ],
+  "elapsed_seconds": 306.8874829169363
+}

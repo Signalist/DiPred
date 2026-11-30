@@ -1,0 +1,56 @@
+{
+  "start_commit": "339d622ede0b4aed2c14aff24bd582463664d782",
+  "prior_freeze": "04d7e6199fbd98e30188ee7047df7b75f222c0c168940de11a465781fd015bce",
+  "losses": {
+    "Field-J4": {
+      "magnitude": 1.0,
+      "direction": 0.01,
+      "velocity": 1.0,
+      "acceleration": 1.0
+    },
+    "Field-J4-0.1": {
+      "magnitude": 0.1,
+      "direction": 0.001,
+      "velocity": 0.1,
+      "acceleration": 0.1
+    }
+  },
+  "threshold_scale": "physical velocity divided by archived residual RMS, no centering",
+  "anchor": "last two observed frames, fixed; last observed frame immediately precedes current lead 1",
+  "temporal_counts": [
+    20,
+    20
+  ],
+  "seed": 42,
+  "inherited_prefix": 1000,
+  "terminal": 6000,
+  "batch": 8,
+  "architecture": "archived R-endpoint",
+  "optional": "single joint tenth-strength setting",
+  "comparisons": [
+    "Native",
+    "A-simple",
+    "S3",
+    "B",
+    "E",
+    "R-endpoint_MSE",
+    "R-endpoint_J4",
+    "R-endpoint_FLOW-A"
+  ],
+  "selection": "minimum trajectory-equal physical MSE on 492 dev windows at step 6000",
+  "evaluation": [
+    "development",
+    "development_extended",
+    "historical_test",
+    "period",
+    "period_new",
+    "period_extended",
+    "historical_unique"
+  ],
+  "fit_source": {
+    "research/corrector_final_field/protocol.py": "891cd96f886edaf05052fb0c45f30d2f609568e116ab4cb5c91b5267319e882f",
+    "research/corrector_final_field/loss.py": "cc14b5fbc31d77091bcafa51623ea1d62e9cd4f3db4563663e6c4ad4cd458272",
+    "research/corrector_final_field/train.py": "446086f7ed99a3edf67b8196ec6be58a66f6c13c62d094ca9240b26d06a95573"
+  },
+  "prior_test_manifest_blob": "11b0e51bae4c7e4c25e30b64be78503a34797260"
+}
