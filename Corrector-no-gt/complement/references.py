@@ -13,7 +13,6 @@ def forced_backbones():
     # Same architecture, data normalization, seed, update count and BPTT curriculum as the original FNO.
     rows=[dict(r,start=s) for r in records('forced_fit') for s in np.linspace(0,3730,6,dtype=int)]
     data=read(rows,0,260)
-    import copy
     from types import FunctionType
     scope=dict(backbone.train.__globals__,RESULTS=OUT,path=lambda d,s:WEIGHTS/f'fno_{d}_{s}.pt')
     train=FunctionType(backbone.train.__code__,scope)
@@ -72,7 +71,11 @@ class Reference:
         ds=(s[:,None].log()-lib['scale'].log()[None]).abs()
         if names:
             for i,key in enumerate(names):
-                if key in lib['files']:ds[i,lib['files'].index(key)]=100.
+                if key in lib['files']:
+                    # A query on a forced source Reynolds number must also exclude its other frequencies.
+                    group=key.split('_')[0] if self.domain=='forced' else key
+                    excluded=[j for j,nm in enumerate(lib['files']) if (nm.split('_')[0] if self.domain=='forced' else nm)==group]
+                    ds[i,excluded]=100.
         distances=torch.cdist(query,desc.flatten(0,1)).square().reshape(n,len(hist),len(starts))/(4*4096)+1.8*ds[:,:,None].square()
         dist,ids=distances.flatten(1).topk(24,largest=False)
         ti=ids//len(starts);si=starts[ids%len(starts)];w=torch.softmax(-(dist-dist[:,:1])/(dist[:,-1:]-dist[:,:1]).clamp_min(.0001)*2,1)
