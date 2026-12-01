@@ -35,7 +35,9 @@ def process(path, case):
     if ti.shape != (1000,) or not np.isfinite(ti).all():
         raise ValueError('incomplete timestamps')
     dt = np.diff(ti)
-    if dt.min() <= 0 or not np.allclose(dt, np.median(dt), rtol=1e-3):
+    nominal_dt = float(np.median(dt))
+    frame_numbers = np.rint((ti-ti[0])/nominal_dt) if nominal_dt > 0 else np.full(len(ti), -1)
+    if dt.min() <= 0 or not np.array_equal(frame_numbers, np.arange(len(ti))):
         raise ValueError(f'not a contiguous regular series, delta range {dt.min()}..{dt.max()}')
     ix = np.flatnonzero((x >= 50) & (x <= 400))
     iy = np.flatnonzero((y >= -100) & (y <= 100))

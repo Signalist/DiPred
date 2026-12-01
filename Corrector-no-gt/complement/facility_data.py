@@ -3,7 +3,8 @@ import argparse
 import hashlib
 import os
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import local
 from pathlib import Path
 
 import requests
@@ -15,7 +16,7 @@ CASES = {
     '0803': (718724, '96823ddbf8a9b4524a9f353278a55aa0'),
     '1359': (718727, '8eca16624895b6ceb3caae6a006f723b'),
 }
-SIZE = 1003412536
+SIZES = {case: (1003412544 if case == '1359' else 1003412536) for case in CASES}
 CHUNK = 16 * 1024 * 1024
 
 
@@ -29,54 +30,96 @@ def digest(path):
 
 def fetch(folder, workers):
     folder.mkdir(parents=True, exist_ok=True)
-    jobs = []
     selected = []
-    for case, (file_id, checksum) in CASES.items():
+    urls = {}
+    local_state = local()
+
+    def session():
+        if not hasattr(local_state, 'http'):
+            local_state.http = requests.Session()
+        return local_state.http
+
+    def locate(case):
+        file_id = CASES[case][0]
+        endpoint = f'https://entrepot.recherche.data.gouv.fr/api/access/datafile/{file_id}'
+        for attempt in range(8):
+            try:
+                with session().get(endpoint, allow_redirects=False, stream=True, timeout=(25, 40)) as r:
+                    if r.is_redirect:
+                        return r.headers['Location']
+                    r.raise_for_status()
+                    return endpoint
+            except requests.RequestException:
+                if attempt == 7:
+                    raise
+                time.sleep(2)
+
+    for case, (_, checksum) in CASES.items():
         target = folder / (case + '.npz')
         if target.exists() and digest(target) == checksum:
             continue
         selected.append(case)
-        parts = folder / (case + '.parts')
-        parts.mkdir(exist_ok=True)
-        for offset in range(0, SIZE, CHUNK):
-            end = min(SIZE, offset + CHUNK) - 1
-            part = parts / str(offset)
-            if not part.exists() or part.stat().st_size != end - offset + 1:
-                jobs.append((file_id, offset, end, part))
+        (folder / (case + '.parts')).mkdir(exist_ok=True)
+    with ThreadPoolExecutor(max(1, len(selected))) as pool:
+        urls.update(zip(selected, pool.map(locate, selected)))
 
-    def get(job):
-        file_id, offset, end, part = job
-        url = f'https://entrepot.recherche.data.gouv.fr/api/access/datafile/{file_id}'
-        for attempt in range(4):
+    def materialize_part(case, start):
+        end = min(SIZES[case], start + CHUNK) - 1
+        size = end - start + 1
+        part = folder / (case + '.parts') / str(start)
+        if part.is_file() and part.stat().st_size == size:
+            return
+        tmp = part.with_suffix('.tmp')
+        # A prior interrupted full download may cover the start of this range.
+        stream = folder / (case + '.stream')
+        available = min(size, max(0, stream.stat().st_size-start)) if stream.is_file() else 0
+        if available > (tmp.stat().st_size if tmp.exists() else 0):
+            with stream.open('rb') as source:
+                source.seek(start)
+                tmp.write_bytes(source.read(available))
+        for attempt in range(35):
+            written = tmp.stat().st_size if tmp.exists() else 0
+            if written == size:
+                os.replace(tmp, part)
+                return
+            if written > size:
+                raise ValueError(f'invalid cached length in {tmp}')
+            first = start + written
             try:
-                with requests.get(url, params={'range_start': offset}, headers={'Range': f'bytes={offset}-{end}'},
-                                  timeout=(20, 75), stream=True) as r:
-                    expected = f'bytes {offset}-{end}/{SIZE}'
+                if attempt and attempt % 5 == 0:
+                    urls[case] = locate(case)
+                with session().get(urls[case], headers={'Range': f'bytes={first}-{end}'},
+                                   timeout=(30, 80), stream=True) as r:
+                    expected = f'bytes {first}-{end}/{SIZES[case]}'
                     if r.status_code != 206 or r.headers.get('Content-Range') != expected:
                         raise IOError((r.status_code, r.headers.get('Content-Range'), expected))
-                    tmp = part.with_suffix('.tmp')
-                    with tmp.open('wb') as f:
-                        for chunk in r.iter_content(1024 * 1024):
+                    with tmp.open('ab') as f:
+                        for chunk in r.iter_content(256 * 1024):
                             f.write(chunk)
-                    if tmp.stat().st_size != end-offset+1:
-                        raise IOError('partial response')
-                    os.replace(tmp, part)
-                    return
+                    if tmp.stat().st_size == size:
+                        os.replace(tmp, part)
+                        return
+                    raise IOError('partial response')
             except (requests.RequestException, OSError) as e:
-                print('retry', file_id, offset, attempt+1, str(e)[:160], flush=True)
-                if attempt == 3:
-                    raise
-                time.sleep(1+attempt)
+                # Signed download URLs are transient and should stay out of logs.
+                print('retry', case, first, attempt+1, type(e).__name__, flush=True)
+                if attempt == 34:
+                    raise RuntimeError(f'could not fetch {case} bytes {first}-{end}') from None
+                time.sleep(min(2+attempt, 8))
 
+    jobs = [(case, offset) for offset in range(0, max(SIZES.values()), CHUNK)
+            for case in selected if offset < SIZES[case]]
     with ThreadPoolExecutor(workers) as pool:
-        for i, _ in enumerate(pool.map(get, jobs), start=1):
+        futures = [pool.submit(materialize_part, *job) for job in jobs]
+        for i, future in enumerate(as_completed(futures), start=1):
+            future.result()
             if i == 1 or i % 10 == 0:
                 print('verified ranges', i, '/', len(jobs), flush=True)
     for case in selected:
         parts = folder / (case + '.parts')
         tmp = folder / (case + '.npz.tmp')
         with tmp.open('wb') as f:
-            for offset in range(0, SIZE, CHUNK):
+            for offset in range(0, SIZES[case], CHUNK):
                 f.write((parts / str(offset)).read_bytes())
         if digest(tmp) != CASES[case][1]:
             raise ValueError(f'publisher checksum mismatch for {case}')
