@@ -32,3 +32,36 @@ python -m error_transfer.summary error_transfer/results/forced_dev_400_42.csv.gz
 ```
 
 翼型将域名换为 `dipred`，首项基线只使用 `native strong mean`。固定半幅比较用 `paired score dipred --arms base`。局部残差库需保存与训练来源配套的 POD 和轨迹，辅助信息及其检索开销属于模型成本。
+
+## 受迫圆柱上的后续判别
+
+初始窗的宽频时空修正确实能改善之后的自由推进。在相同条件轨迹估计器上，仅改变最初一次发布，正确顺序、重新训练的无序、反转修正序列及零增量的 1–200 帧 MSE 分别为 0.0010861、0.0010940、0.0011486、0.0011156。第 361–400 帧四者收敛到约 0.0022525。在当前实现中，后期中心更依赖固定的源参考，不能将这项初始化收益解释为远期仍能识别瞬时相位。
+
+- 峰值频率与三阶谐波拟合解释受迫训练记录的 44%–94% 的 16 模态速度波动能量。利用初始观测及第一次神经预报匹配源相位后，沿径向和切向投影整窗的参考差。开发 400 帧 MSE 为 0.001574，简单交接为 0.001721，重训无序为 0.001555。长期收益尚无法归因于切向修正。
+- 对短时间的源轨迹延续，比较 4 个连续五帧区间的联合误差回归及逐区间拟合。受迫圆柱 200 帧分别为 0.001111 与 0.001096，完整的时间协方差在这个读出中没有独立净收益。
+- 给每个训练文件拟合从初始观测和首个模型预报到各未来提前量的条件均值。仅拟合 12 个输入坐标，未来场使用 16 个空间模态。将只使用初始条件的路径与每窗重估的增量分开测量。前者在按 Re 留一的四个训练主干副本上校准后，开发 1–200、161–200、1–400 帧 MSE 分别为 0.001087、0.001467、0.001533。每窗重估在相同训练条件下使 200 帧 MSE 升至 0.001257。模型副本只在离线校准时使用。主干种子 42，训练副本仍按原 750 步课程。
+- 按多个源轨迹对预测修正的方向一致程度给每个模态赋权，与仅幅值和仅提前量的同宽回归比较。三者的 1–200 帧 MSE 分别为 0.001220、0.001164、0.001192。这一规则尚无独立价值。
+- 初始修正的跨时传递直接从训练记录估计。将源记录首窗实测和其条件均值之差投影到十个方向，拟合后续各提前量的剩余量。在应用中传入首窗**预测**与条件均值之差。加入该项后，受迫开发 1–200 帧的配对点估计只从 0.001135 降到 0.001134。当前重估的主干分歧反而稀释了初始化收益。
+
+时滞条件估计沿用湍流条件速度场估计与线性逆模型中的二阶统计思想。本轮的待检验部分是已发布窗口及后续主干重算如何改变这些关系。[Adrian，Conditional eddies](https://asu.elsevierpure.com/en/publications/conditional-eddies-in-isotropic-turbulence/) · [Penland 与 Sardeshmukh](https://journals.ametsoc.org/abstract/journals/clim/8/8/1520-0442_1995_008_1999_togots_2_0_co_2.xml)
+
+```bash
+source env.sh
+python -m error_transfer.trajectory_gain bank forced
+python -m error_transfer.trajectory_gain fit forced
+python -m error_transfer.trajectory_gain score forced --arms joint separate shared misordered independent
+python -m error_transfer.phase_transport bank forced
+python -m error_transfer.phase_transport fit forced
+python -m error_transfer.phase_transport score forced --arms joint diagonal unordered amplitude no_preview reverse no_phase independent
+python -m error_transfer.conditional_path prototypes forced
+python -m error_transfer.conditional_path bank forced
+python -m error_transfer.conditional_path fit forced --arms ordered unordered no_preview anchor agreement magnitude stage_only flat_agreement
+python -m error_transfer.conditional_path score forced --arms ordered unordered no_preview anchor agreement magnitude stage_only flat_agreement independent reverse
+python -m error_transfer.crossfit
+python -m error_transfer.conditional_path fit forced --arms ordered unordered anchor --crossfit
+python -m error_transfer.conditional_path score forced --arms ordered unordered anchor reverse --crossfit
+python -m error_transfer.pulse_probe forced
+python -m error_transfer.innovation bank forced
+python -m error_transfer.innovation fit forced --crossfit --arms ordered unordered no_carry no_pulse no_current
+python -m error_transfer.innovation score forced --crossfit --arms ordered unordered no_carry no_pulse no_current reverse
+```
