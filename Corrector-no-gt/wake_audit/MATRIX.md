@@ -12,3 +12,16 @@ Starting evidence refers to corr at a52f412. Each row specifies what would chang
 | The contribution generalizes as an evaluation | Real and simulated wakes, two PIV facilities, known history | Shared geometries, small numbers of Re and facilities | Include controlled known dynamics and a prospective same-facility record-level replication. Publish input, alignment, baseline and cost procedures for reuse |
 
 Applicable official type, page budget and disclosures are documented in the submission audit. Historical evidence: [main results](../complement/REPORT.md), [additional decisions](../complement/STOPPING_TABLES.md), [external PIV](../complement/FACILITY_RESULTS.md), [provenance correction](../complement/PROVENANCE.md).
+
+
+## Disposition after the prospective test
+
+| Question | Observed outcome | Scope after scoring |
+|---|---|---|
+| Does beating the native operator imply a benefit over a cheap forecast? | On all 12 new conditions the handoff beats full FNO and loses to mean over 200 frames. Aggregate skills +11.7% and −107.4%. | Contradicted in this tank, matching the preregistered joint direction. One facility limits transfer. |
+| What do early neural calls add with handoff and reference fixed? | Replacing only the early neural path cuts error by 54.4% on the twelve (12/12). On the historical source it increases error by 193.5%. | Choice of early expert depends on operating population. All comparisons respect the 20-observation limit. |
+| Is the matched-clock finding portable? | Source historical stride 4 improves by 30.6% at common instants. New tank mean improves by 4.3%, paired interval [−0.4, +9.2]%, 7/12 wins. | Reproduces direction on average with considerable uncertainty. The experiment does not establish a general timing-based fix. |
+| Does nominal stopping save computation at the requested horizon? | The default wide handoff still makes all ten calls for 200 frames. At 1,200 it uses twenty of sixty. The conditional comparator's p95 is twenty with 148.8 ms end-to-end. | Report cost at the requested horizon, including tail, transfers, reference and full output. |
+| Is a learned moving residual basis necessary? | Earlier causal estimates nearly matched the fixed-prior overlap and fixed/refitted controls showed little extra accuracy. | No evidence of necessity. The paper makes an evaluation contribution. |
+
+[Condition estimates](results/by_condition.csv.gz) · [Paired effects and intervals](results/comparisons.csv.gz) · [Clock factorial](results/clock_contrasts.csv) · [Cost curve](paper/cost.pdf)

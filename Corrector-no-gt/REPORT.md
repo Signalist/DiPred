@@ -86,6 +86,10 @@ Jiang 等用多尺度未来状态指导近期预测；这里检验未来**残差
 
 [研究日志与原论文](RESEARCH_LOG.md) · [推理入口](predict.py) · [复现命令](REPRODUCE.md) · [点预测配对表](results/test_contrasts.csv) · [动态路径配对表](results/test_distribution_contrasts.csv) · [冻结清单](results/final_freeze.json) · [结果审计](results/result_audit.json)
 
+## 最新冻结评测
+
+在同一外部水槽预注册的全部 12 个新工况，前 200 帧神经交接优于原始 FNO，却都落后于前缀均值。只替换早期神经轨迹的廉价对照降低平均 MSE 54.4%。将两个时钟同时对齐的外部收益为 4.3%，工况区间跨零。[逐工况结果](wake_audit/REPORT.md) · [双盲稿](wake_audit/paper/main.pdf) · [匿名复现包](wake_audit/submission/supplement.zip)
+
 ## 后续跨项目使用史核查
 
 TransPDE 的完整实测验证和测试都覆盖了 96 条受迫圆柱轨迹，两个清单各含 5,067 个窗口。当前模型按雷诺数留出的记录此前已被相邻项目评分。相邻项目的数值训练池还包含本账本中的 26 条稳态和 30 条受迫圆柱数值记录。逐文件身份、权重和归一化来源见[后续审计](wake_audit/HISTORY.md)。

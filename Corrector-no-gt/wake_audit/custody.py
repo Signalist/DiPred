@@ -52,15 +52,25 @@ def main():
                                     semantics="eligible optimizer pool" if split=="train" else "completed full evaluation",
                                     starts=" ".join(map(str, sorted(times))), length=40))
     for row in ids:
+        if row["domain"]=="original_NACA4418":
+            row["preprocessing"]="u/v, spatial stride 2, 32x64, original frame order"
+            row["normalization"]="mean/std stored in original frozen diffusion checkpoint"
         if row["domain"]=="VIV":
             old = row["prior_roles"]=="historic five-case confirmation"
             row["reference_fit"] = "auxiliary clock donors only" if old else ""
             row["scored_windows"] = "primary origin 0, 20 observed then 980 future"
             if not old:
                 row["scored_windows"] += " | auxiliary release 99/159, 20 observed at strides 1/2/4 then 200 future"
-                raw = HERE.parent / ".cache/wake-audit/sealed" / (row["condition"]+".npz")
-                if raw.exists():
+            folder = "complement/independent-viv" if old else "wake-audit/sealed"
+            raw = HERE.parent / ".cache" / folder / (row["condition"]+".npz")
+            if raw.exists():
+                import numpy as np
+                if not row.get("payload_sha256"):
                     row["payload_sha256"] = digest(raw)
+                with np.load(raw,allow_pickle=False) as data:
+                    t = data["time"].ravel()
+                row["time_range"] = f"{t[0]:.8g}..{t[-1]:.8g} seconds"
+                row["dt"] = str(float(np.median(np.diff(t))))
     fields = sorted(set().union(*(set(r) for r in ids)))
     with (OUT/"record_history.csv").open("w") as f:
         writer = csv.DictWriter(f, fields, lineterminator="\n")

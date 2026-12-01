@@ -47,7 +47,9 @@ def assess(include_sealed):
     perf=lat.groupby(['arm','horizon']).agg(p50_ms=('seconds',lambda a:1000*np.median(a)),p95_ms=('seconds',lambda a:1000*np.quantile(a,.95)),
         mean_calls=('calls','mean'),p95_calls=('calls',lambda a:np.quantile(a,.95)),assets_bytes=('weights_bytes','first'),
         cold_ms=('cold_seconds',lambda a:1000*np.median(a)),host_output_bytes=('output_bytes','first')).reset_index()
-    agg.merge(perf,on='arm',validate='many_to_many').to_csv(OUT/'accuracy_cost_curve.csv',index=False)
+    combined=agg.rename(columns={'calls':'calls_for_1200_frame_accuracy_run'}).merge(perf,on='arm',validate='many_to_many')
+    combined['mse_at_measured_horizon']=np.where(combined.horizon==200,combined.mse200,combined.mse1200)
+    combined.to_csv(OUT/'accuracy_cost_curve.csv',index=False)
     return comp
 
 if __name__=='__main__':
