@@ -83,7 +83,11 @@ class Reference:
         codes=lib['codes'][ti[:,:,None],si[:,:,None]+20+lead].float()
         seq=(codes*w[:,:,None,None]).sum(1)
         analog=unflatten((lib['mu']+seq@lib['basis'].T)*s[:,None,None])
-        near=ti[:,0];alt=lib['planes'][ti[:,-1]];basis=lib['planes'][near];mean=lib['mu'][None]*s[:,None]
+        near=ti[:,0]
+        per_file=distances.min(2).values.clone()
+        per_file.scatter_(1,near[:,None],float('inf'))
+        alt=lib['planes'][per_file.argmin(1)]
+        basis=lib['planes'][near];mean=lib['mu'][None]*s[:,None]
         freq=torch.tensor(lib['freq'],device=device)[ti];rate=(freq*w).sum(1)
         spread=(w*(freq-rate[:,None]).square()).sum(1).sqrt()/rate.clamp_min(.003)
         misfit=dist[:,0].sqrt();support=torch.ones_like(misfit)

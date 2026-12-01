@@ -17,13 +17,28 @@ CHANCES=(20,100)
 
 def source(kind,role):
     if kind in ('airfoil','dipred'):
-        from flow import records as naca,fields
+        from flow import records as naca
         rows=naca('train' if role=='fit' else 'development')
         span=400
-        return [dict(row,start=s) for row in rows for s in sorted({0,row['frames']-420})],span,fields,'station'
+        return [dict(row,start=s) for row in rows for s in sorted({0,row['frames']-420})],span,naca_read,'station'
     rows=records(kind+'_'+role)
     origins=(0,1100,2200) if role=='fit' else (0,2770)
     return [dict(row,start=s) for row in rows for s in origins],1200,read,kind
+
+def naca_read(rows,offset,count):
+    """Cache the same source windows for all three Fourier seeds and the original DiPred."""
+    from flow import fields
+    import uuid
+    target=CACHE/'naca_source';target.mkdir(parents=True,exist_ok=True)
+    chunks=[]
+    for row in rows:
+        p=target/(row['file']+'_'+str(row['start'])+'.npy')
+        if not p.exists():
+            a=fields([row],0,420)[0].cpu().numpy()
+            temp=p.with_name(p.stem+'_'+uuid.uuid4().hex+'.tmp.npy')
+            np.save(temp,a);temp.replace(p)
+        chunks.append(np.load(p,mmap_mode='r')[:,offset:offset+count])
+    return torch.from_numpy(np.stack(chunks)).cuda()
 
 def default_gain(kind,ctx,b,r,t,k):
     if kind=='forced':
@@ -44,8 +59,13 @@ def feats(x):
     return x[:,[0,1,6,7]]
 
 @torch.inference_mode()
-def collect(kind,role,seed):
-    rows,H,load,domain=source(kind,role)
+def collect(kind,role,seed,target=None,reference_domain=None):
+    if target:
+        from .seal import verify
+        from .data import cases
+        verify()
+        rows,H,load,domain=cases(target),1200,read,reference_domain or kind
+    else:rows,H,load,domain=source(kind,role)
     net=Native(kind,seed);reference=Reference(domain);k=old_weights(seed)
     samples=[];open_rows=[];closed_rows=[];start=time.monotonic()
     for j in range(0,len(rows),6):
@@ -54,27 +74,27 @@ def collect(kind,role,seed):
         ctx=reference.build(x,H,names);sc=net.scale(x)
         h=x;ind=x
         for t in range(0,H,20):
-            r=ctx['R'][:,:,t:t+20];target=y[:,:,t:t+20]
+            r=ctx['R'][:,:,t:t+20];truth=y[:,:,t:t+20]
             if t:
                 pred=net(torch.cat([h,ind]),sc.repeat(2,1,1,1,1))
                 b,ind_b=pred.chunk(2)
             else:b=ind_b=net(x,sc)
             z=risk_features(ctx,h,b,r,t);iz=risk_features(ctx,ind,ind_b,r,t)
-            g=default_gain(kind,ctx,b,r,t,k)
+            g=default_gain(domain,ctx,b,r,t,k)
             for container,values,bb in ((open_rows,iz,ind_b),(closed_rows,z,b)):
-                st=direct_stat(bb,r,target,values,ctx['unit'])
+                st=direct_stat(bb,r,truth,values,ctx['unit'])
                 tensor=torch.cat((feats(values),st),1).cpu().numpy()
                 container.extend((p['re'],t,*row) for p,row in zip(part,tensor))
             if t in ANCHORS and t+100<=H:
                 acts=torch.stack([torch.zeros_like(g),torch.full_like(g,.5),g,torch.ones_like(g)])
                 path=b[None]+acts[:,:,None,None,None,None]*(r-b)[None]
-                immediate=(path-target[None]).square().mean((2,3,4,5))
+                immediate=(path-truth[None]).square().mean((2,3,4,5))
                 total=immediate.clone()
                 for s in range(t+20,t+100,20):
                     bb=net(path.flatten(0,1).contiguous(),sc.repeat(4,1,1,1,1))
                     rr=ctx['R'][:,:,s:s+20]
                     future=rr.repeat(4,1,1,1,1)
-                    if kind=='forced':
+                    if domain=='forced':
                         gg=torch.full_like(bb[:,0,0,0,0],min(.85,(s/20+.5)/8))
                     else:
                         repeated={name:ctx[name].repeat(4) for name in ('unit','misfit','spread','support')}
@@ -87,7 +107,7 @@ def collect(kind,role,seed):
     cols=['file','re','start','t']+['x'+str(i) for i in range(10)]+['g','unit']+[f'e{h}_{a}' for h in CHANCES for a in ACTIONS]
     table=pd.DataFrame(samples,columns=cols)
     if not np.isfinite(table.select_dtypes('number')).all().all():raise ValueError('nonfinite fork measurements')
-    table.to_csv(OUT/f'fork_{kind}_{role}_{seed}.csv.gz',index=False)
+    table.to_csv(OUT/f'fork_{kind}_{target or role}_{seed}.csv.gz',index=False)
     if role=='fit':
         np.savez_compressed(CACHE/f'mixture_{kind}_{seed}.npz',open=np.array(open_rows),closed=np.array(closed_rows))
     print(kind,role,seed,'forks',len(table),round(time.monotonic()-start,1),flush=True)

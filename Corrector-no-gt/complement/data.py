@@ -67,29 +67,48 @@ def prepare(domain,kind):
                     meta[name]=dict(shard=p.name,batch=b,row=i,dt=float(np.median(dt)),shape=shape)
     save(dest,meta);return meta
 
-def materialize(tag):
-    if tag in ('station_middle','forced_test','forced_transfer','paired_sim'):
-        from .seal import verify
-        verify()
-    rows=records(tag);info=[]
-    for r in rows:
-        d,kind,n=r['domain'],r['kind'],r['file'];meta=prepare(d,kind)[n];p=storage(r)
-        p.parent.mkdir(exist_ok=True,parents=True)
-        if not p.exists():
-            src=REAL/d/'hf_dataset'/kind/meta['shard'];opts=pa.ipc.IpcReadOptions(included_fields=[0,1,2])
-            with pa.memory_map(str(src)) as s:
+def write_record(item):
+    """Stage one contiguous Arrow shard on local scratch, limit resident memory, then atomically publish."""
+    import shutil
+    import tempfile
+    import uuid
+    r,meta=item
+    d,kind,n=r['domain'],r['kind'],r['file']
+    p=storage(r);p.parent.mkdir(exist_ok=True,parents=True)
+    if not p.exists():
+        src=REAL/d/'hf_dataset'/kind/meta['shard']
+        opts=pa.ipc.IpcReadOptions(included_fields=[0,1,2])
+        with tempfile.TemporaryDirectory(prefix='dipred-complement-') as scratch:
+            local=Path(scratch)/'record.arrow'
+            shutil.copyfile(src,local)
+            with pa.memory_map(str(local)) as s:
                 reader=pa.ipc.open_stream(s,options=opts)
                 for _ in range(meta['batch']+1):b=reader.read_next_batch()
-                i=meta['row'];assert b['sim_id'][i].as_py()==n
-                t,h,w=meta['shape'];tmp=p.with_suffix('.part.npy')
-                out=np.lib.format.open_memmap(tmp,mode='w+',dtype='f4',shape=(2,t,32,64))
+                i=meta['row']
+                if b['sim_id'][i].as_py()!=n:raise ValueError(n)
+                t,h,w=meta['shape']
+                out=np.empty((2,t,32,64),dtype='f4')
                 for j,k in enumerate(('u','v')):
                     v=np.frombuffer(b[k][i].as_buffer(),'<f4').reshape(t,h,w)
                     for start in range(0,t,100):
                         fields=torch.from_numpy(v[start:start+100].copy())[None]
                         out[j,start:start+100]=torch.nn.functional.interpolate(fields,size=(32,64),mode='area')[0].numpy()
-                assert np.isfinite(out).all();out.flush();del out;tmp.replace(p)
-        info.append(dict(**r,**meta,sha256=digest(p)))
+                if not np.isfinite(out).all():raise ValueError(n)
+                tmp=p.with_name(p.stem+'.'+uuid.uuid4().hex+'.part.npy')
+                try:
+                    np.save(tmp,out);tmp.replace(p)
+                finally:
+                    if tmp.exists():tmp.unlink()
+    return dict(**r,**meta,sha256=digest(p))
+
+def materialize(tag):
+    if tag in ('station_known','station_middle','forced_test','forced_transfer','paired_sim'):
+        from .seal import verify
+        verify()
+    from concurrent.futures import ThreadPoolExecutor
+    rows=records(tag);metadata=prepare(rows[0]['domain'],rows[0]['kind'])
+    with ThreadPoolExecutor(max_workers=int(os.environ.get('COMPLEMENT_IO_WORKERS',3))) as pool:
+        info=list(pool.map(write_record,[(r,metadata[r['file']]) for r in rows]))
     save(OUT/f'data_{tag}.json',info);print(tag,len(info),flush=True)
 
 def cases(tag,turn='eval'):

@@ -49,6 +49,9 @@ def schedule(domain):
 @torch.inference_mode()
 def collect(kind,role,seed):
     from .rollout import transition
+    tag=kind
+    independent=kind.endswith('_open')
+    kind=kind.split('_')[0]
     if kind in ('airfoil','dipred'):
         rows,H,loader,domain=source(kind,role)
     else:
@@ -67,8 +70,9 @@ def collect(kind,role,seed):
             r=ctx['R'][:,:,20*j:20*j+20]
             b=native(h,sc)
             seq.append(projected(b-r,ctx,U))
-            h=b+transition(j,plan)*(r-b)
-            ls.append((h-y[:,:,20*j:20*j+20]).square().mean((1,2,3,4)))
+            release=b+transition(j,plan)*(r-b)
+            h=b if independent else release
+            ls.append((release-y[:,:,20*j:20*j+20]).square().mean((1,2,3,4)))
         f=features(x,ctx,U,seq)
         e=y-ctx['R']
         coords=projected(e,ctx,U).reshape(len(x),H//20,20,WIDTH)
@@ -81,7 +85,7 @@ def collect(kind,role,seed):
         val.update(re=np.array([r['re'] for r in part]),files=np.array([r['file'] for r in part]),start=np.array([r['start'] for r in part]))
         chunks.append(val)
     data={k:np.concatenate([c[k] for c in chunks]) for k in chunks[0]}
-    np.savez_compressed(CACHE/f'preview_{kind}_{role}_{seed}.npz',**data)
+    np.savez_compressed(CACHE/f'preview_{tag}_{role}_{seed}.npz',**data)
     return data
 
 def fit(x,y,group,alpha):
@@ -101,17 +105,23 @@ def predict(x,mu,s,beta,limit):
     return np.einsum('ni,itk->ntk',X,beta,optimize=True).clip(-limit,limit)
 
 def train(kind,seed):
-    domain=kind if kind in ('station','forced') else 'station'
+    domain=kind.split('_')[0] if kind.split('_')[0] in ('station','forced') else 'station'
     cut=sum(schedule(domain));data={}
     for role in ('fit','dev'):
         p=CACHE/f'preview_{kind}_{role}_{seed}.npz'
         data[role]=dict(np.load(p)) if p.exists() else collect(kind,role,seed)
     src,dev=data['fit'],data['dev'];stats=[];mout={};options={}
-    for mode in MODES:
-        if mode=='observed' or mode=='unordered' or mode=='ordered':
+    for d in (src,dev):
+        for mode in MODES:
+            d['compact_'+mode]=np.column_stack([np.log(d['unit']),d[mode][:,5:]])
+    all_modes=(*MODES,*('compact_'+k for k in MODES))
+    for mode in all_modes:
+        if mode in all_modes:
             for alpha in RIDGE:
                 values=fit(src[mode],src['y'],src['re'],alpha)
                 p=predict(dev[mode],*values)
+                if mode.startswith('compact_'):
+                    p[:,:,WIDTH:]=0.
                 for shrink in (.25,.5,1.):
                     pred=shrink*p
                     delta=(pred*(pred-2*dev['y'])).sum(2)*dev['unit'][:,None]**2
@@ -123,10 +133,12 @@ def train(kind,seed):
                                       gain_tail=float(1-err[:,8:10].mean()/np.average(dev['loss'][:,8:10].mean(1),weights=weights(dev['re'])))))
                 options[(mode,alpha)]=values
         cfg=min([r for r in stats if r['mode']==mode],key=lambda r:r['risk']);mu,s,beta,lim=options[(mode,cfg['alpha'])]
+        if mode.startswith('compact_'):
+            beta=beta[:,:,:WIDTH];lim=lim[:,:WIDTH]
         for k,v in zip(('mu','std','coef','limit','shrink'),(mu,s,beta,lim,cfg['shrink'])):mout[mode+'_'+k]=np.asarray(v,dtype='f4')
     np.savez_compressed(WEIGHTS/f'preview_{kind}_{seed}.npz',**mout)
     save(OUT/f'preview_dev_{kind}_{seed}.json',stats)
-    print('preview',kind,seed,[(m,round(100*min([r for r in stats if r['mode']==m],key=lambda r:r['risk'])['gain200'],2)) for m in MODES],flush=True)
+    print('preview',kind,seed,[(m,round(100*min([r for r in stats if r['mode']==m],key=lambda r:r['risk'])['gain200'],2)) for m in all_modes],flush=True)
 
 def deploy(feature,model,mode,j,U,ctx):
     get=lambda k:model[mode+'_'+k]
@@ -137,8 +149,11 @@ def deploy(feature,model,mode,j,U,ctx):
     decay=max(0.,1-(j-idx)/4)
     limit=get('limit')[idx]
     coef=torch.minimum(torch.maximum(xx@get('coef')[:,idx],-limit),limit)*get('shrink')*decay
-    a,b=coef.chunk(2,1)
-    vec=a[:,None]+temporal(f)[None,:,None]*b[:,None]
+    if coef.shape[1]==WIDTH:
+        vec=coef[:,None].expand(-1,20,-1)
+    else:
+        a,b=coef.chunk(2,1)
+        vec=a[:,None]+temporal(f)[None,:,None]*b[:,None]
     return unflatten((vec@U.T)*(ctx['unit'][:,None,None]*64))
 
 if __name__=='__main__':

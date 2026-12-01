@@ -8,11 +8,11 @@ from long_piv.equal_energy import pair
 from .rollout import Runner
 from .data import OUT,SEEDS,cases,read
 ARMS=('native','reference','cheap','analog','climate','legacy','fixed','lead','state','hard','smooth','smoothopen','open','oldopen',
-      'prefix','mean','ordered','readout','reversed','shuffled','value20','value100','valuelead','support','prefix_smooth','withinshuffle','reset','orderless','pod_ordered','pod_observed','pod_unordered','pod_flip','pod_meanfield','pod_permute')
-TRANSFER=('native','reference','legacy','smooth','open','own_open','state','own_state','value100','own_value','ordered','pod_ordered','ownpod_ordered','ownpod_observed','ownpod_unordered')
+      'prefix','mean','ordered','readout','reversed','shuffled','value20','value100','valuelead','support','prefix_smooth','withinshuffle','reset','orderless','pod_ordered','pod_observed','pod_unordered','pod_flip','pod_meanfield','pod_permute','pod_compact_ordered','pod_compact_observed','pod_compact_unordered','opod_compact_ordered','opod_ordered','oscillator','initialmean','pod_compact_gfixed','pod_compact_glead','pod_compact_gstate','pod_compact_frozen','pod_compact_forget','pod_compact_reverse','refit_state','refit_lead','refit_fixed','published_gate','widehard','widesmooth')
+TRANSFER=('native','reference','legacy','smooth','open','own_open','state','own_state','value100','own_value','ordered','pod_ordered','ownpod_ordered','ownpod_observed','ownpod_unordered','refit_state','refit_lead','oldopen','pod_compact_ordered','ownpod_compact_ordered','ownpod_compact_observed','ownpod_compact_unordered','ownopod_compact_ordered')
 GEOMETRY=('angle','radius','outside','cos')
 METRIC=('mse','temporal_mean','temporal_fluct','g','disagreement','call')
-DEEP={'native','reference','smooth','ordered','mean','legacy','own_state','open','pod_ordered','pod_observed','pod_unordered'}
+DEEP={'native','reference','smooth','ordered','mean','legacy','own_state','open','pod_ordered','pod_observed','pod_unordered','pod_compact_ordered','opod_compact_ordered'}
 PROBES=('plus','minus','energy','valid','mean_gap','energy_gap')
 def geometry(v,y,ref,plane):
     U=ref[plane]

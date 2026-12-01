@@ -1,0 +1,1022 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "1.14.0a0+44dac51",
+  "rows": [
+    {
+      "arm": "initialmean",
+      "batch": 1,
+      "H": 200,
+      "load_s": 8.288584649562836e-05,
+      "seconds": [
+        0.0003471672534942627,
+        0.0007287133485078812,
+        0.00033490173518657684,
+        0.0006355531513690948,
+        0.0007883012294769287
+      ],
+      "bytes": 0,
+      "assets": [],
+      "finite": true
+    },
+    {
+      "arm": "initialmean",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 8.288584649562836e-05,
+      "seconds": [
+        0.00042893365025520325,
+        0.0004206094890832901,
+        0.0004978552460670471,
+        0.00038494542241096497,
+        0.0004196036607027054
+      ],
+      "bytes": 0,
+      "assets": [],
+      "finite": true
+    },
+    {
+      "arm": "initialmean",
+      "batch": 4,
+      "H": 200,
+      "load_s": 8.288584649562836e-05,
+      "seconds": [
+        0.000324886292219162,
+        0.0007198136299848557,
+        0.0003188047558069229,
+        0.0007333047688007355,
+        0.00031682103872299194
+      ],
+      "bytes": 0,
+      "assets": [],
+      "finite": true
+    },
+    {
+      "arm": "initialmean",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 8.288584649562836e-05,
+      "seconds": [
+        0.0003261137753725052,
+        0.0007216483354568481,
+        0.00033999793231487274,
+        0.0007223207503557205,
+        0.0003359578549861908
+      ],
+      "bytes": 0,
+      "assets": [],
+      "finite": true
+    },
+    {
+      "arm": "native",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.019873809069395065,
+      "seconds": [
+        0.0186166875064373,
+        0.01847437396645546,
+        0.018250491470098495,
+        0.018880000337958336,
+        0.018364151939749718
+      ],
+      "bytes": 2413426,
+      "assets": [
+        "fno_cylinder_42.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "native",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.019873809069395065,
+      "seconds": [
+        0.10907830856740475,
+        0.10857604071497917,
+        0.10840716026723385,
+        0.11129882000386715,
+        0.10808985121548176
+      ],
+      "bytes": 2413426,
+      "assets": [
+        "fno_cylinder_42.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "native",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.019873809069395065,
+      "seconds": [
+        0.017346499487757683,
+        0.016884827986359596,
+        0.01701909676194191,
+        0.016856661066412926,
+        0.01705380342900753
+      ],
+      "bytes": 2413426,
+      "assets": [
+        "fno_cylinder_42.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "native",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.019873809069395065,
+      "seconds": [
+        0.10069345496594906,
+        0.10347291640937328,
+        0.10020683333277702,
+        0.10027937963604927,
+        0.10184167698025703
+      ],
+      "bytes": 2413426,
+      "assets": [
+        "fno_cylinder_42.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "reference",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.010125931352376938,
+      "seconds": [
+        0.012389276176691055,
+        0.013536358252167702,
+        0.013382751494646072,
+        0.012565452605485916,
+        0.013970678672194481
+      ],
+      "bytes": 5128431,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "reference",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.010125931352376938,
+      "seconds": [
+        0.035991961136460304,
+        0.03699239157140255,
+        0.0355409812182188,
+        0.03601769357919693,
+        0.036077240481972694
+      ],
+      "bytes": 5128431,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "reference",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.010125931352376938,
+      "seconds": [
+        0.014157643541693687,
+        0.012693103402853012,
+        0.012075867503881454,
+        0.013943864032626152,
+        0.013000322505831718
+      ],
+      "bytes": 5128431,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "reference",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.010125931352376938,
+      "seconds": [
+        0.03566865064203739,
+        0.03514692932367325,
+        0.03702992759644985,
+        0.037484606727957726,
+        0.03627021610736847
+      ],
+      "bytes": 5128431,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oscillator",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.004098612815141678,
+      "seconds": [
+        0.0006327461451292038,
+        0.0008788444101810455,
+        0.000850209966301918,
+        0.0008323397487401962,
+        0.0007568914443254471
+      ],
+      "bytes": 1673512,
+      "assets": [
+        "oscillator_station.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oscillator",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.004098612815141678,
+      "seconds": [
+        0.0008666124194860458,
+        0.0011565722525119781,
+        0.0008263308554887772,
+        0.0006689373403787613,
+        0.0009681731462478638
+      ],
+      "bytes": 1673512,
+      "assets": [
+        "oscillator_station.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oscillator",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.004098612815141678,
+      "seconds": [
+        0.0016200114041566849,
+        0.0016039181500673294,
+        0.0017603859305381775,
+        0.0016295034438371658,
+        0.0017353706061840057
+      ],
+      "bytes": 1673512,
+      "assets": [
+        "oscillator_station.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oscillator",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.004098612815141678,
+      "seconds": [
+        0.0019255783408880234,
+        0.0018613915890455246,
+        0.002309925854206085,
+        0.002707419916987419,
+        0.0023131873458623886
+      ],
+      "bytes": 1673512,
+      "assets": [
+        "oscillator_station.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "hard",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.027998683974146843,
+      "seconds": [
+        0.016152137890458107,
+        0.0181567445397377,
+        0.01580096408724785,
+        0.017878253012895584,
+        0.017337989062070847
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "hard",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.027998683974146843,
+      "seconds": [
+        0.03829856775701046,
+        0.03972936421632767,
+        0.039573678746819496,
+        0.0410311222076416,
+        0.040376415476202965
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "hard",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.027998683974146843,
+      "seconds": [
+        0.017889337614178658,
+        0.016100313514471054,
+        0.018276475369930267,
+        0.01621484011411667,
+        0.018803372979164124
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "hard",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.027998683974146843,
+      "seconds": [
+        0.04202633537352085,
+        0.04207158833742142,
+        0.040492478758096695,
+        0.042278654873371124,
+        0.041751911863684654
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smooth",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.027769720181822777,
+      "seconds": [
+        0.021899711340665817,
+        0.02322383224964142,
+        0.023495472967624664,
+        0.021743781864643097,
+        0.025174768641591072
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smooth",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.027769720181822777,
+      "seconds": [
+        0.0460446085780859,
+        0.045969678089022636,
+        0.04509732685983181,
+        0.045838382095098495,
+        0.04617786407470703
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smooth",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.027769720181822777,
+      "seconds": [
+        0.0236189104616642,
+        0.021080106496810913,
+        0.02214767038822174,
+        0.021705813705921173,
+        0.021575387567281723
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smooth",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.027769720181822777,
+      "seconds": [
+        0.044475704431533813,
+        0.046472515910863876,
+        0.04572940617799759,
+        0.0443999357521534,
+        0.04947679862380028
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smoothopen",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.022311868146061897,
+      "seconds": [
+        0.02296711504459381,
+        0.022076332941651344,
+        0.02398923598229885,
+        0.02224714867770672,
+        0.022292984649538994
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smoothopen",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.022311868146061897,
+      "seconds": [
+        0.046309471130371094,
+        0.04521425813436508,
+        0.034497033804655075,
+        0.04557074420154095,
+        0.046637630090117455
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smoothopen",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.022311868146061897,
+      "seconds": [
+        0.022717580199241638,
+        0.021881839260458946,
+        0.02161169983446598,
+        0.02230129949748516,
+        0.021328771486878395
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "smoothopen",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.022311868146061897,
+      "seconds": [
+        0.0451214499771595,
+        0.04479697719216347,
+        0.044527675956487656,
+        0.044511571526527405,
+        0.04689227230846882
+      ],
+      "bytes": 7542005,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oldopen",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.028473511338233948,
+      "seconds": [
+        0.03546764701604843,
+        0.03533824160695076,
+        0.0350837018340826,
+        0.03458981029689312,
+        0.0372312068939209
+      ],
+      "bytes": 7544657,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "openfit_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oldopen",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.028473511338233948,
+      "seconds": [
+        0.16969526000320911,
+        0.16767652332782745,
+        0.1686002891510725,
+        0.1705948431044817,
+        0.17030505649745464
+      ],
+      "bytes": 7544657,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "openfit_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oldopen",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.028473511338233948,
+      "seconds": [
+        0.039759835228323936,
+        0.038543108850717545,
+        0.04000211879611015,
+        0.03982776403427124,
+        0.03865300863981247
+      ],
+      "bytes": 7544657,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "openfit_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "oldopen",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.028473511338233948,
+      "seconds": [
+        0.19074558652937412,
+        0.19257071055471897,
+        0.1904309168457985,
+        0.195730647072196,
+        0.19262115098536015
+      ],
+      "bytes": 7544657,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "openfit_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "legacy",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.030597858130931854,
+      "seconds": [
+        0.03317009657621384,
+        0.03373072110116482,
+        0.031982289627194405,
+        0.03338746912777424,
+        0.033645978197455406
+      ],
+      "bytes": 7543946,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "adaptblend_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "legacy",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.030597858130931854,
+      "seconds": [
+        0.15540346316993237,
+        0.15418118424713612,
+        0.15549994446337223,
+        0.15860223956406116,
+        0.15579469874501228
+      ],
+      "bytes": 7543946,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "adaptblend_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "legacy",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.030597858130931854,
+      "seconds": [
+        0.03152274899184704,
+        0.03226433880627155,
+        0.03216496668756008,
+        0.032616639509797096,
+        0.03328222408890724
+      ],
+      "bytes": 7543946,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "adaptblend_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "legacy",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.030597858130931854,
+      "seconds": [
+        0.1478219199925661,
+        0.14824027754366398,
+        0.1477266401052475,
+        0.14723377488553524,
+        0.1477923020720482
+      ],
+      "bytes": 7543946,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "adaptblend_42.json"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "pod_compact_ordered",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.0291084386408329,
+      "seconds": [
+        0.02353922836482525,
+        0.024896668270230293,
+        0.025261836126446724,
+        0.023054666817188263,
+        0.023763328790664673
+      ],
+      "bytes": 8310973,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_closed_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "pod_compact_ordered",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.0291084386408329,
+      "seconds": [
+        0.05396253615617752,
+        0.055267633870244026,
+        0.05477971024811268,
+        0.05688860826194286,
+        0.05725238472223282
+      ],
+      "bytes": 8310973,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_closed_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "pod_compact_ordered",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.0291084386408329,
+      "seconds": [
+        0.028625044971704483,
+        0.025944601744413376,
+        0.028757162392139435,
+        0.026585029438138008,
+        0.026136545464396477
+      ],
+      "bytes": 8310973,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_closed_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "pod_compact_ordered",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.0291084386408329,
+      "seconds": [
+        0.057767998427152634,
+        0.05748558230698109,
+        0.0568410512059927,
+        0.056135786697268486,
+        0.05743424966931343
+      ],
+      "bytes": 8310973,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_closed_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "opod_compact_ordered",
+      "batch": 1,
+      "H": 200,
+      "load_s": 0.030312664806842804,
+      "seconds": [
+        0.024485355243086815,
+        0.02422037534415722,
+        0.024934422224760056,
+        0.025561729446053505,
+        0.025139058008790016
+      ],
+      "bytes": 8310959,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_open_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "opod_compact_ordered",
+      "batch": 1,
+      "H": 1200,
+      "load_s": 0.030312664806842804,
+      "seconds": [
+        0.05588710680603981,
+        0.05585884116590023,
+        0.05668133497238159,
+        0.055218152701854706,
+        0.05602126009762287
+      ],
+      "bytes": 8310959,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_open_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "opod_compact_ordered",
+      "batch": 4,
+      "H": 200,
+      "load_s": 0.030312664806842804,
+      "seconds": [
+        0.028881656005978584,
+        0.02538246288895607,
+        0.027359502390027046,
+        0.02776859700679779,
+        0.026467327028512955
+      ],
+      "bytes": 8310959,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_open_ordered.pt"
+      ],
+      "finite": true
+    },
+    {
+      "arm": "opod_compact_ordered",
+      "batch": 4,
+      "H": 1200,
+      "load_s": 0.030312664806842804,
+      "seconds": [
+        0.05599678494036198,
+        0.05695593170821667,
+        0.056919604539871216,
+        0.05580914579331875,
+        0.05625295639038086
+      ],
+      "bytes": 8310959,
+      "assets": [
+        "planes.pt",
+        "harmonics.pt",
+        "rate.json",
+        "clock.json",
+        "prefix_response.json",
+        "damping.json",
+        "fno_cylinder_42.pt",
+        "station_handoff.json",
+        "pod_station.pt",
+        "release_station_42_open_ordered.pt"
+      ],
+      "finite": true
+    }
+  ]
+}
