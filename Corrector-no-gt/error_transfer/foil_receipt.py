@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from flow import CHECKPOINT, PROTOCOL, SOURCE, fields, records
+from flow import CHECKPOINT, PROTOCOL, RAW, SOURCE, fields, records
 from long_piv import backbone, correction
 from .data import ROOT
 from .paired_results import summarize
@@ -53,9 +53,20 @@ def modes(primary):
     return core, comparator
 
 
+def source_hashes():
+    result = {role:{r['file']:digest(RAW/r['file']) for r in records(role)}
+              for role in ('train','development')}
+    dest = ROOT/'results/airfoil_source_hashes.json'
+    dest.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
+    print('Hashed full training and development HDF5 files.',flush=True)
+
+
 def make(primary):
     if SEAL.exists():
         raise FileExistsError(SEAL)
+    choice=json.loads((ROOT/'results/airfoil_development_choice.json').read_text())
+    if primary!=choice['primary']:
+        raise ValueError('selected primary differs from development decision')
     role_rows = json.loads(PROTOCOL.read_text())['records']
     roles = {r: [{k:v[k] for k in ('file','re','frames')} for v in role_rows[s]]
              for r,s in [('fit','train'),('dev','development'),('test','test')]}
@@ -68,7 +79,7 @@ def make(primary):
     plans = []
     for h, layout in [(400,'original'),(840,'grid')]:
         for operator in ['dipred','foil_fno']:
-            arms = core + ['native','flat','background','mean']
+            arms = core + ['native','flat','background','mean','naca_direction','gain_separate']
             if operator == 'foil_fno':
                 arms = arms + ['previous_plus','previous_center']
             plans.append(dict(operator=operator,seed=42,b=42,h=h,layout=layout,arms=arms))
@@ -76,10 +87,14 @@ def make(primary):
         plans.append(dict(operator='dipred',seed=s,b=42,h=400,layout='original',arms=[primary,comparator]))
         plans.append(dict(operator='foil_fno',seed=42,b=s,h=400,layout='original',
                           arms=[primary,comparator,'native','flat','previous_plus']))
-    paths = {Path(__file__), ROOT/'forecast.py', ROOT/'paired_results.py', ROOT/'foil_archive.py', ROOT/'results/foil_archive_records.json', HOME/'env.sh', CHECKPOINT, PROTOCOL,
+    paths = {Path(__file__), ROOT/'forecast.py', ROOT/'paired_results.py', ROOT/'foil_archive.py', ROOT/'results/foil_archive_records.json', ROOT/'select_airfoil.py',
+             ROOT/'results/airfoil_development_choice.json', ROOT/'results/airfoil_source_hashes.json',
+             ROOT/'check_foil.py', ROOT/'results/selected_airfoil_invariants.json',
+             HOME/'long_piv/results/freeze.json', HOME/'conditional_rollout/results/roles.json', HOME/'env.sh', CHECKPOINT, PROTOCOL,
+             HOME/'residual_evolution/weights/directional_42.pt', HOME/'residual_evolution/weights/distill_42.json',
              HOME/'models/flow_templates.pt', HOME/'models/analogsplit_s20_seed42_r1.pt',
              HOME/'models/analogdiagonal_s20_seed42_r1.pt', ROOT/'weights/local_lags_dipred_ordered.pt',
-             ROOT/'weights/gain_bank_dipred.pt', HOME/'long_piv/results/train_naca_sources.json'}
+             ROOT/'weights/gain_bank_dipred.pt', ROOT/'weights/gain_dipred_separate_42_b42.pt', HOME/'long_piv/results/train_naca_sources.json'}
     if 'coherent' in primary:
         paths.add(ROOT/'weights/prefix_global_gain.pt')
     head = HOME/'residual_evolution/weights/A_42.pt'
@@ -140,7 +155,7 @@ def run():
                     if j+20+h<=r['frames'] for t in range(0,h,20)}
         todo = []
         for arm in plan['arms']:
-            name = arm if arm in ('native','flat','background','mean','previous_plus','previous_center') else 'posterior_'+arm
+            name = arm if arm in ('native','flat','background','mean','previous_plus','previous_center','naca_direction','gain_separate') else 'posterior_'+arm
             file = ROOT/'results/matched'/f'{tag}_{name}.csv.gz'
             if not file.exists():
                 todo.append(arm)
@@ -151,7 +166,7 @@ def run():
         if todo:
             score(todo,s,'test',h,layout,op,b)
         for arm in plan['arms']:
-            name = arm if arm in ('native','flat','background','mean','previous_plus','previous_center') else 'posterior_'+arm
+            name = arm if arm in ('native','flat','background','mean','previous_plus','previous_center','naca_direction','gain_separate') else 'posterior_'+arm
             q = pd.read_csv(ROOT/'results/matched'/f'{tag}_{name}.csv.gz',usecols=['file','origin','t'])
             assert len(q)==len(expected) and set(q.itertuples(index=False,name=None))==expected
         summarize(op,'test',h,layout,s,b,42,'posterior_'+obj['primary'])
@@ -160,11 +175,13 @@ def run():
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('task',choices=['seal','verify','run'])
+    p.add_argument('task',choices=['source-hashes','seal','verify','run'])
     p.add_argument('--primary',choices=['ordered','region_ordered','coherent','region_coherent','wave_coherent_fixed','wave_region_coherent_fixed'])
     a = p.parse_args()
     configure('cuda')
-    if a.task=='seal':
+    if a.task=='source-hashes':
+        source_hashes()
+    elif a.task=='seal':
         if not a.primary:
             p.error('select the primary from development before sealing')
         make(a.primary)

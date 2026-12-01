@@ -14,8 +14,10 @@ from long_piv import backbone as fourier, correction as historical
 from .lag_filter import FieldPath
 from spatial_subspace.common import Background
 from residual_evolution.position import Policy
+from residual_evolution.intervention import Intervention
 from .metrics import record
 from .model import phase
+from .trajectory_gain import Gain, Library, wpath
 from .prefix_posterior import Posterior, inputs
 from .short_response import ShortResponse, asset as pulse_file
 from wake_audit.evaluate import configure
@@ -250,10 +252,22 @@ class FourierBase:
 
 @torch.inference_mode()
 def baseline(base, x, horizon, mode, legacy=None):
+    if mode == 'gain_separate':
+        gain, previous_weights = legacy
+        ref = gain.field.system.reference(x,horizon)
+        scale = x.square().mean((1,2,3,4)).sqrt().clamp_min(1.e-8)
+        h=x
+        parts=[]
+        for t in range(0,horizon,20):
+            h,_=gain.step(x,h,ref[:,:,t:t+20],t,scale,None,previous_weights)
+            parts.append(h)
+        return torch.cat(parts,dim=2)
     if mode == 'mean':
         return x.mean(2,keepdim=True).expand(-1,-1,horizon,-1,-1)
     h = x
-    ref = base.system.bg.memory(x) if mode in ('flat', 'background') else None
+    ref = base.system.bg.memory(x) if mode in ('flat', 'background', 'naca_direction') else None
+    if mode=='naca_direction':
+        legacy.initialize(x,ref,horizon)
     if mode in ('previous_plus', 'previous_center'):
         legacy.begin(x, horizon)
     blocks = []
@@ -261,6 +275,9 @@ def baseline(base, x, horizon, mode, legacy=None):
         b = base.system.base(h.contiguous())
         if mode in ('previous_plus', 'previous_center'):
             v = legacy.issue(b, h, t, mode.split('_')[1])
+        elif mode=='naca_direction':
+            c=base.system.bg.correction(x,h,b,t,ref)
+            v=b+legacy(x,h,b,t,ref,c)
         elif ref is not None:
             v = base.system.center(x, h, b, ref, t)
             if mode == 'flat':
@@ -280,10 +297,16 @@ def score(modes, seed, role, horizon, layout, operator, backbone_seed):
         raise ValueError('no full-length releases')
     base = FieldPath('dipred') if operator == 'dipred' else FourierBase(backbone_seed)
     legacy = historical.load('naca', backbone_seed) if operator == 'foil_fno' else None
+    old_direction = Intervention('plus',42) if 'naca_direction' in modes else None
+    old_gain = None
+    if 'gain_separate' in modes:
+        gain = Gain('dipred','separate',42,Library('dipred'))
+        gain.field.system.base = base.system.base
+        old_gain = (gain,torch.load(wpath('dipred','separate',42,42),map_location='cuda')['moments'])
     sources = inputs()
     basis = torch.load(ROOT/'weights/gain_bank_dipred.pt', map_location='cuda')['basis'][:, :2].contiguous()
     for mode in modes:
-        standard = mode in ('native', 'flat', 'background', 'mean', 'previous_plus', 'previous_center')
+        standard = mode in ('native', 'flat', 'background', 'mean', 'previous_plus', 'previous_center','naca_direction','gain_separate')
         label = mode if standard else 'posterior_'+mode
         if mode.startswith('previous_') and legacy is None:
             raise ValueError('this historical control is defined for the NACA FNO')
@@ -293,7 +316,11 @@ def score(modes, seed, role, horizon, layout, operator, backbone_seed):
         out = []
         for batch in groups(samples, 4):
             x = data.load(batch, 0).contiguous()
-            v = baseline(base, x, horizon, mode, legacy) if standard else model.forecast(x, horizon, weight)
+            if standard:
+                resource = {'naca_direction':old_direction,'gain_separate':old_gain}.get(mode,legacy)
+                v = baseline(base, x, horizon, mode, resource)
+            else:
+                v = model.forecast(x, horizon, weight)
             if not torch.isfinite(v).all():
                 raise ValueError('nonfinite forecast')
             future = data.load(batch, horizon)[:, :, 20:]
@@ -330,7 +357,7 @@ if __name__ == '__main__':
     mechanisms = tuple(mechanisms) + tuple('wave_'+m for m in mechanisms if m != 'static')
     primary_modes = primary_modes + tuple('wave_'+m for m in primary_modes)
     interventions = [a+'__'+m for m in primary_modes for a in ('open','static','reverse','prior','prior_after_first','minus','energy','drop')]
-    standards = ['native','flat','background','mean','previous_plus','previous_center']
+    standards = ['native','flat','background','mean','previous_plus','previous_center','naca_direction','gain_separate']
     parser.add_argument('--arms', nargs='+', choices=list(mechanisms)+interventions+standards,
                         default=['ordered','exchangeable','simple'])
     parser.add_argument('--seed', type=int, default=42)

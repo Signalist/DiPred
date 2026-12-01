@@ -1,0 +1,28 @@
+{
+  "primary": "wave_region_coherent_fixed",
+  "data": {
+    "wave_coherent_fixed": {
+      "dipred": {
+        "mean": 0.0002861925873625,
+        "tail": 0.00030807078516527776
+      },
+      "foil_fno": {
+        "mean": 0.00029457875417805555,
+        "tail": 0.00030700472131249995
+      },
+      "extended": 0.00030448420224179893
+    },
+    "wave_region_coherent_fixed": {
+      "dipred": {
+        "mean": 0.0002815751640783334,
+        "tail": 0.00030705780392222226
+      },
+      "foil_fno": {
+        "mean": 0.00029060259265166667,
+        "tail": 0.0003075205857041667
+      },
+      "extended": 0.00029562378282632277
+    }
+  },
+  "rule": "Prefer 16 scalar gains. Choose 192 spatial coefficients if the DiPred 200-frame mean improves by at least 0.5%, the DiPred terminal and 840-frame mean do not degrade, and the transferred NACA FNO 200-frame mean does not degrade."
+}
