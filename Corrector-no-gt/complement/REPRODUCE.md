@@ -110,10 +110,12 @@ supplemental_cache 在调用共享 Arrow 加载器前核对记录身份、长度
 python -m complement.workspace_usage --forecast-runtime ../Forecast/Runtime
 python -m complement.facility_data .cache/complement/independent-viv
 python -m complement.facility .cache/complement/independent-viv
+python -m complement.facility_report
+python -m complement.mean_baseline .cache/complement/independent-viv
 ```
 
 从独立 Git 快照导出所需依赖，并逐窗比较两种生产配置和追加调用策略，可运行下列命令。原始流场缓存用于制作验证前缀与真值。
 
 ```bash
-python -m complement.export_check --repo "$(git rev-parse --show-toplevel)" --commit HEAD
+python -m complement.export_check --repo "$(git rev-parse --show-toplevel)" --commit HEAD --facility-data .cache/complement/independent-viv
 ```

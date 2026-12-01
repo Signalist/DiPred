@@ -40,7 +40,31 @@ def replay(fixtures,outfile):
         rows.append(dict(**case,max_relative_window_mse_difference=peak))
     outfile.write_text(json.dumps(rows,indent=2)+'\n')
 
-def check(repo,commit):
+def replay_facility(source, folder, env):
+    cwd = source/'Corrector-no-gt'
+    study = cwd/'complement'
+    scores = study/'results/facility_windows.csv.gz'
+    keys = ['case','domain','seed','arm','first']
+    def window_scores():
+        table = pd.read_csv(scores, dtype={'case': str}).set_index(keys).sort_index()
+        if table.index.has_duplicates:
+            raise AssertionError('duplicate archived facility windows')
+        return table.mse
+    expected = window_scores()
+    subprocess.run([sys.executable,'-m','complement.facility',str(folder.resolve())],
+                   cwd=cwd, env=env, check=True)
+    subprocess.run([sys.executable,'-m','complement.facility_report'], cwd=cwd, env=env, check=True)
+    actual = window_scores()
+    if not actual.index.equals(expected.index):
+        raise AssertionError('facility identity or window differs')
+    relative = np.abs(actual-expected)/np.maximum(expected,1e-12)
+    if not np.isfinite(relative).all() or relative.max() > 0.001:
+        raise AssertionError('external rerun exceeds window tolerance')
+    return dict(windows=len(actual), forecasts=len(actual.index.droplevel('first').unique()),
+                max_relative_window_mse_difference=float(relative.max()))
+
+
+def check(repo,commit,facility_data=None):
     from .data import OUT,ROOT,cases,read,save
     from .followup import rows
     def git(*args):
@@ -76,11 +100,13 @@ def check(repo,commit):
         subprocess.run([sys.executable,'-m','complement.export_check','--fixtures',str(fix),'--out',str(log)],
                        cwd=source/'Corrector-no-gt',env=env,check=True)
         result=json.loads(log.read_text())
-        save(OUT/'export_check.json',dict(commit=full,repo_tree_entries=len(tree),exported_files=sum(p.is_file() for p in source.rglob('*')),dependency_files=len(required),primary_and_followup_manifests_verified=True,
+        external = replay_facility(source, facility_data, env) if facility_data else None
+        save(OUT/'export_check.json',dict(commit=full,facility=external,repo_tree_entries=len(tree),exported_files=sum(p.is_file() for p in source.rglob('*')),dependency_files=len(required),primary_and_followup_manifests_verified=True,
                                           outputs=result,max_relative_window_mse_difference=max(r['max_relative_window_mse_difference'] for r in result)))
         print('clean export',full,len(result),'forecasts',max(r['max_relative_window_mse_difference'] for r in result),flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--repo',type=Path);p.add_argument('--commit');p.add_argument('--fixtures',type=Path);p.add_argument('--out',type=Path)
+    p.add_argument('--facility-data',type=Path)
     a=p.parse_args()
     if a.fixtures:replay(a.fixtures,a.out)
-    else:check(a.repo,a.commit)
+    else:check(a.repo,a.commit,a.facility_data)
