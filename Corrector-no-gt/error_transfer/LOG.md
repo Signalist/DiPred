@@ -149,3 +149,26 @@ python -m error_transfer.posterior_rollout score
 python -m error_transfer.posterior_rollout score --horizon 840 --layout grid
 python -m error_transfer.posterior_rollout score --operator foil_fno --arms native flat previous_plus previous_center ordered exchangeable simple
 ```
+
+## 翼型的持续偏差与首窗波动
+
+初始观测匹配到三个训练模板后，将模板之间的速度场差作为可解释的持续偏差方向。在基于源时滞协方差的度量中，用初始四段观测估计这些方向的系数，再对剩余的局部偏差按有限采样方差收缩。训练模板、谱系数和四段观测由速度场直接获得。匹配源的时滞按观测与源的速度比换算。未使用目标文件名、迎角或 Re 作为输入。
+
+在低、中、高三个开发 Re，单用该估计预测未来 200 帧平均场，其误差分别约为 0.000012、0.000015、0.000077。仅用原模板时为 0.000015、0.000013、0.000303。这是平均场诊断。把估计用于自主闭环时，8 个空间节点的区域校准得到以下 1–200 帧 MSE：条件化全局收缩 0.00028472、仅幅值 0.00028643、关闭全局收缩 0.00028423、使用训练前缀的每通道平均系数 0.00028219。后者的 161–200 和 1–400 帧分别为 0.00030706、0.00028937。训练源的全局系数约为 0.256 和 0.138。局部频带内的方差收缩继续使用。
+
+在独立于闭环的偏差分量诊断中，使用原始条件化系数优于只看幅值；但基于训练源拟合幅值、速度、提前量与通道后，加入条件化系数使开发均方误差从 0.00005248 变为 0.00005280。闭环和分量诊断都不足以支持额外条件化全局系数的独立价值。
+
+另外在 46 个源文件各抽 40 个前缀，直接学习首个真实未来与原固定半幅输出之间的波动残差。输入为末端 1、2、4、8 帧尺度的有符号差分及原主干修正后预测的四个非恒定时间系数。采用相同局部空间频带、时间预算与正则化重训抹去新增模块输入帧序的对照。读出只发布 7 个非恒定时间系数；最后再移除沿原发布波动的投影。24 个开发起点的首窗 MSE 为原固定半幅 0.00019951、有序 0.00019613、无序 0.00019944。去掉振幅方向后，等能量的正负修正为 0.00019611 和 0.00020767，二者首窗均值误差都为 0.00006735。三个 Re 分别比较也都是正向更好。这个结果只支持首窗波动方向，后续收益由可滚动模型检验。
+
+```bash
+source env.sh
+python -m error_transfer.prefix_posterior screen --role fit --arms coherent
+python -m error_transfer.gain_quality
+python -m error_transfer.posterior_rollout fit --arms region_coherent region_coherent_exchangeable region_coherent_plain region_coherent_amplitude region_coherent_fixed
+python -m error_transfer.short_response fit
+python -m error_transfer.short_response screen
+python -m error_transfer.short_response fit --seed 7
+python -m error_transfer.short_response fit --seed 109
+```
+
+另按元数据登记了 16 条 RealPDEBench 翼型外部记录，每个名义 Re 一条，文件未出现在两个既有翼型确认列表中；相关 Re 仍有历史使用记录。预定每四帧取一帧以匹配原任务 0.02 秒间隔，采用 32×64 面积平均及 960 帧自由预报。登记仅访问文件标识、网格尺寸和时间坐标。[外部记录与选择规则](results/foil_archive_records.json)

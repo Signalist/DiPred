@@ -1,5 +1,7 @@
 """Calibrate a prefix posterior against current autonomous DiPred forecasts."""
 import argparse
+import os
+import tempfile
 import time
 
 import pandas as pd
@@ -15,6 +17,7 @@ from residual_evolution.position import Policy
 from .metrics import record
 from .model import phase
 from .prefix_posterior import Posterior, inputs
+from .short_response import ShortResponse, asset as pulse_file
 from wake_audit.evaluate import configure
 
 
@@ -65,24 +68,35 @@ class RegionalMoments:
 
 
 class Airfoil:
-    def __init__(self, base, sources, mode):
+    def __init__(self, base, sources, mode, seed=42):
         self.base = base
+        self.action, delimiter, mechanism = mode.partition('__')
+        if not delimiter:
+            self.action, mechanism = 'feedback', mode
+        self.wave = mechanism.startswith('wave_')
+        mode = mechanism[len('wave_'):] if self.wave else mechanism
+        if self.wave:
+            self.short = ShortResponse()
+            self.short_mode = 'unordered' if 'exchangeable' in mode or mode.endswith('simple') else 'ordered'
+            self.short_weights = torch.load(pulse_file(self.short_mode,seed),map_location='cuda')['w']
         self.regional = mode.startswith('region_')
         self.mode = mode[len('region_'):] if self.regional else mode
         if self.regional:
             self.spatial = spatial_basis()
         tiles, bank = sources
-        covariance = self.mode if self.mode in ('exchangeable','transport','estimated_noise','coherent','coherent_exchangeable','coherent_plain') else 'ordered'
+        covariance = self.mode if self.mode in ('exchangeable','transport','estimated_noise','coherent','coherent_exchangeable','coherent_plain','coherent_amplitude','coherent_fixed','coherent_fixed_exchangeable') else 'ordered'
         self.state = Posterior(covariance, tiles, bank['cov'])
 
     def initialize(self, x, match, horizon):
         self.x = self.h = x
         self.ref = match[3]
+        self.donors = match[:2]
         if self.mode == 'simple':
             prefix = x.mean(2, keepdim=True)
             self.background = prefix if self.regional else (self.ref + prefix) / 2
         else:
-            self.state.initialize(x, match, horizon)
+            history = x.flip(2) if self.action == 'reverse' else x
+            self.state.initialize(history, match, horizon)
             self.background = self.state.background
         return self
 
@@ -91,7 +105,7 @@ class Airfoil:
             p = self.base.system.center(self.x, self.h, b, self.ref, t)
             center = b + self.base.flat(self.x, self.h, b, t, self.ref, p-b)
         mean = center.mean(2, keepdim=True)
-        transient = 0 if self.mode in ('simple', 'static') else self.state.transient(t, 20)
+        transient = 0 if self.action == 'static' or self.mode in ('simple', 'static') else self.state.transient(t, 20)
         fields = self.background-mean, transient-(center-mean)
         g = gains[phase(t)]
         if self.regional:
@@ -100,19 +114,40 @@ class Airfoil:
             v = center + sum(weights[:, i][None, :, None] * f for i, f in enumerate(fields))
         else:
             v = center + sum(g[:, i].reshape(1, 2, 1, 1, 1) * f for i, f in enumerate(fields))
-        self.h = v.contiguous()
-        return self.h, fields
+        self.applied_pulse = None
+        if t == 0 and self.wave and self.action != 'drop':
+            correction = self.short.adjustment(self.x, center, self.donors, self.short_weights, self.short_mode)
+            fluct = v - v.mean(2, keepdim=True)
+            axes = (2,3,4)
+            norm = fluct.square().sum(axes,keepdim=True).clamp_min(1.e-16)
+            orthogonal = correction - fluct*((correction*fluct).sum(axes,keepdim=True)/norm)
+            initial_v = v
+            if self.action == 'energy':
+                v = v + fluct*(torch.sqrt(1+orthogonal.square().sum(axes,keepdim=True)/norm)-1)
+            elif self.action == 'minus':
+                v = v - orthogonal
+            else:
+                v = v + orthogonal
+            self.applied_pulse = v - initial_v
+        self.h = (b if self.action == 'open' else v).contiguous()
+        return v.contiguous(), fields
 
     @torch.inference_mode()
     def forecast(self, x, horizon, gains):
-        if x.ndim != 5 or tuple(x.shape[1:]) != (2, 20, 32, 64) or horizon % 20 or not 20 <= horizon <= 840:
-            raise ValueError('expected [batch,2,20,32,64] and a multiple of 20 up to 840')
+        if x.ndim != 5 or tuple(x.shape[1:]) != (2, 20, 32, 64) or horizon % 20 or not 20 <= horizon <= 960:
+            raise ValueError('expected [batch,2,20,32,64] and a multiple of 20 up to 960')
         match = self.base.system.bg.templates.context(x)
         self.initialize(x, match, horizon)
+        if self.action == 'prior':
+            return self.background + self.state.transient(0, horizon)
         out = []
         for t in range(0, horizon, 20):
             b = self.base.system.base(self.h.contiguous())
             out.append(self.step(t, b, gains)[0])
+            if self.action == 'prior_after_first':
+                if horizon > 20:
+                    out.append(self.background + self.state.transient(20, horizon-20))
+                break
         return torch.cat(out, dim=2)
 
 
@@ -123,7 +158,7 @@ def fit(modes, seed):
     data = Episodes('dipred', 'fit')
     base = FieldPath('dipred')
     sources = inputs()
-    models = [Airfoil(base, sources, m) for m in modes]
+    models = [Airfoil(base, sources, m, seed) for m in modes]
     tensors = torch.zeros(len(modes), 4, 2, 2, device='cuda')
     normal = tensors.double().clone()
     rhs = normal.clone()
@@ -144,22 +179,24 @@ def fit(modes, seed):
             model.initialize(x, match, horizon)
             curve = None if model.mode == 'simple' else model.state.trajectory.cpu()
             states.append((model.background, curve))
-        cache.append((batch, match[3], states))
+        cache.append((batch, match[3], match[:2], states))
     for epoch in range(3):
-        for batch, ref, states in cache:
+        for batch, ref, donors, states in cache:
             fields = data.load(batch, horizon)
             x = fields[:, :, :20].contiguous()
             sample_weight = x.square().mean((1, 2, 3, 4), keepdim=True).clamp_min(1.e-10).reciprocal()
             for model, (background, curve) in zip(models, states):
                 model.x = model.h = x
                 model.ref = ref
+                model.donors = donors
                 model.background = background
                 if curve is not None:
                     model.state.trajectory = curve.cuda()
             for t in range(0, horizon, 20):
                 truth = fields[:, :, 20+t:40+t]
                 # At zero gains every arm follows exactly the unmodified half-amplitude policy.
-                active = models[:1] if epoch == 0 else models
+                shared = epoch == 0 and all(m.action != 'open' and not m.wave for m in models)
+                active = models[:1] if shared else models
                 h = torch.cat([m.h for m in active]).contiguous()
                 xx = x.repeat(len(active), 1, 1, 1, 1)
                 rr = ref.repeat(len(active), 1, 1, 1, 1)
@@ -167,11 +204,13 @@ def fit(modes, seed):
                 p = base.system.center(xx, h, b, rr, t)
                 p = b + base.flat(xx, h, b, t, rr, p-b)
                 candidates = list(zip(b.split(len(x)), p.split(len(x))))
-                if epoch == 0:
+                if shared:
                     candidates *= len(models)
                 for i, (model, (bi, center)) in enumerate(zip(models, candidates)):
                     _, features = model.step(t, bi, tensors[i], center)
                     error = truth - center
+                    if model.applied_pulse is not None:
+                        error = error - model.applied_pulse
                     if regional:
                         moments.add(i, phase(t), features, error, sample_weight)
                         continue
@@ -193,7 +232,7 @@ def fit(modes, seed):
             tensors = torch.linalg.solve(gram + torch.diag_embed(ridge), rhs.unsqueeze(-1)).squeeze(-1).float().clamp(-.5, 1.)
         for i, mode in enumerate(modes):
             torch.save(dict(w=tensors[i].cpu(), epoch=epoch, seed=seed, mode=mode, modes=modes,
-                            origins=sum(len(b) for b, _, _ in cache), seconds=time.perf_counter()-start),
+                            origins=sum(len(b) for b, _, _, _ in cache), seconds=time.perf_counter()-start),
                        checkpoint(mode, seed))
         print('airfoil prefix posterior', modes, 'fit', epoch, round(time.perf_counter()-start, 1), flush=True)
 
@@ -211,6 +250,8 @@ class FourierBase:
 
 @torch.inference_mode()
 def baseline(base, x, horizon, mode, legacy=None):
+    if mode == 'mean':
+        return x.mean(2,keepdim=True).expand(-1,-1,horizon,-1,-1)
     h = x
     ref = base.system.bg.memory(x) if mode in ('flat', 'background') else None
     if mode in ('previous_plus', 'previous_center'):
@@ -242,12 +283,13 @@ def score(modes, seed, role, horizon, layout, operator, backbone_seed):
     sources = inputs()
     basis = torch.load(ROOT/'weights/gain_bank_dipred.pt', map_location='cuda')['basis'][:, :2].contiguous()
     for mode in modes:
-        standard = mode in ('native', 'flat', 'background', 'previous_plus', 'previous_center')
+        standard = mode in ('native', 'flat', 'background', 'mean', 'previous_plus', 'previous_center')
         label = mode if standard else 'posterior_'+mode
         if mode.startswith('previous_') and legacy is None:
             raise ValueError('this historical control is defined for the NACA FNO')
-        model = None if standard else Airfoil(base, sources, mode)
-        weight = None if standard else torch.load(checkpoint(mode, seed), map_location='cuda')['w']
+        model = None if standard else Airfoil(base, sources, mode, seed)
+        weight_mode = mode.split('__',1)[-1] if model is not None and model.action in ('reverse','minus','drop','energy','prior_after_first') else mode
+        weight = None if standard or model.action == 'prior' else torch.load(checkpoint(weight_mode, seed), map_location='cuda')['w']
         out = []
         for batch in groups(samples, 4):
             x = data.load(batch, 0).contiguous()
@@ -266,14 +308,31 @@ def score(modes, seed, role, horizon, layout, operator, backbone_seed):
         table = pd.DataFrame(out)
         table['backbone_seed'] = backbone_seed
         table['calibration_backbone'] = 'dipred'
-        table.to_csv(ROOT/'results/matched'/f'{operator}_{role}_{horizon}_{layout}_b{backbone_seed}_c42_s{seed}_{label}.csv.gz', index=False)
+        dest = ROOT/'results/matched'/f'{operator}_{role}_{horizon}_{layout}_b{backbone_seed}_c42_s{seed}_{label}.csv.gz'
+        with tempfile.NamedTemporaryFile(dir=dest.parent, suffix='.csv.gz', delete=False) as temp:
+            pending = temp.name
+        try:
+            table.to_csv(pending, index=False)
+            os.replace(pending, dest)
+        finally:
+            if os.path.exists(pending):
+                os.remove(pending)
         print('prefix posterior', mode, role, horizon, len(samples), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('task', choices=['fit', 'score'])
-    parser.add_argument('--arms', nargs='+', choices=['ordered','exchangeable','simple','static','region_ordered','region_exchangeable','region_simple','region_static','region_transport','coherent','coherent_exchangeable','coherent_plain','native','flat','background','previous_plus','previous_center'], default=['ordered','exchangeable','simple'])
+    mechanisms = ('ordered','exchangeable','simple','static','region_ordered','region_exchangeable','region_simple',
+                  'region_static','region_transport','coherent','coherent_exchangeable','coherent_plain','coherent_amplitude','coherent_fixed','region_coherent','region_coherent_exchangeable',
+                  'region_coherent_plain','region_coherent_amplitude','region_coherent_fixed','coherent_fixed_exchangeable','region_coherent_fixed_exchangeable')
+    primary_modes = ('ordered','region_ordered','coherent','region_coherent','coherent_fixed','region_coherent_fixed')
+    mechanisms = tuple(mechanisms) + tuple('wave_'+m for m in mechanisms if m != 'static')
+    primary_modes = primary_modes + tuple('wave_'+m for m in primary_modes)
+    interventions = [a+'__'+m for m in primary_modes for a in ('open','static','reverse','prior','prior_after_first','minus','energy','drop')]
+    standards = ['native','flat','background','mean','previous_plus','previous_center']
+    parser.add_argument('--arms', nargs='+', choices=list(mechanisms)+interventions+standards,
+                        default=['ordered','exchangeable','simple'])
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--role', choices=['dev','test'], default='dev')
     parser.add_argument('--layout', choices=['original','grid'], default='original')
@@ -285,7 +344,8 @@ if __name__ == '__main__':
         parser.error('DiPred uses its single packaged checkpoint')
     configure('cuda')
     if args.task == 'fit':
-        if args.operator != 'dipred' or any(m not in ('ordered','exchangeable','simple','static','region_ordered','region_exchangeable','region_simple','region_static','region_transport','coherent','coherent_exchangeable','coherent_plain') for m in args.arms):
+        trainable = list(mechanisms) + [a+'__'+m for m in primary_modes for a in ('open','static')]
+        if args.operator != 'dipred' or any(m not in trainable for m in args.arms):
             parser.error('calibration uses the original DiPred and previously defined correction modes')
         fit(args.arms, args.seed)
     else:

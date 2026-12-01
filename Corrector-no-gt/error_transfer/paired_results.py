@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from .data import ROOT
 
-SPANS=((1,20),(1,200),(161,200),(1,400),(361,400),(1,800),(761,800),(1,840),(801,840),(1,1200),(1161,1200))
+SPANS=((1,20),(1,200),(161,200),(1,400),(361,400),(1,800),(761,800),(1,840),(801,840),(1,960),(921,960),(1,1200),(1161,1200))
 COLS=['mse','dc','pred_ac','truth_ac','cross_ac','plane_radius','plane_angle','outside_plane','jump_mse','high_k_mse']
 
 
@@ -35,7 +35,7 @@ def summarize(d,role,H,layout,seed,b,cb,main):
         frame=df.groupby(['condition','file','t'])[frame_cols].mean().groupby(level=['condition','t']).mean().groupby(level='t').mean()
         frames.extend(dict(arm=arm,lead=int(t)+1+i,mse=v) for t,row in frame.iterrows() for i,v in enumerate(row))
         for lo,hi in SPANS:
-            if hi>H or ((hi in (840,)) and H!=840):continue
+            if hi>H or (hi in (840,960) and H!=hi):continue
             a=df[(df.t>=lo-1)&(df.t<hi)]
             columns=[k for k in COLS if k in a]
             file=a.groupby(['condition','file','origin'])[columns].mean().groupby(level=['condition','file']).mean().reset_index()
@@ -51,8 +51,10 @@ def summarize(d,role,H,layout,seed,b,cb,main):
         fp=all_files[(all_files.lo==lo)&(all_files.hi==hi)].pivot(index=['condition','file'],columns='arm',values='mse')
         if pivot.isna().any().any() or fp.isna().any().any():raise ValueError((lo,hi,'unpaired'))
         a=pivot[main].to_numpy()
-        if len(a)>6:raise ValueError('exact condition bootstrap only configured for small cohorts')
-        picks=np.array(list(itertools.product(range(len(a)),repeat=len(a))))
+        if len(a)<=6:
+            picks=np.array(list(itertools.product(range(len(a)),repeat=len(a))))
+        else:
+            picks=np.random.default_rng(46021).integers(len(a),size=(20000,len(a)))
         for arm in pivot:
             other=pivot[arm].to_numpy()
             gains=100*(1-a[picks].mean(1)/other[picks].mean(1))

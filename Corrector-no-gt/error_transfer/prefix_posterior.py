@@ -21,9 +21,13 @@ class Posterior:
     """Four observed five-frame blocks, a source mean and offline source lag covariances."""
     def __init__(self, mode, tiles, bank):
         self.mode = mode
+        self.capture = False
         self.tiles = tiles
         self.bank = bank
         self.donor_means = None
+        self.fixed_gain = None
+        if self.mode.startswith('coherent_fixed'):
+            self.fixed_gain = torch.load(ROOT/'weights/prefix_global_gain.pt', map_location='cuda')['gain']
         if self.mode.startswith(('span_', 'coherent')):
             self.donor_means = torch.load(TEMPLATES, map_location='cuda')['means']
 
@@ -52,7 +56,7 @@ class Posterior:
         gram = kernel[..., lag.abs()]
         gram = torch.where(lag >= 0, gram, gram.conj())
         eye = torch.eye(4, device=x.device)
-        if self.mode in ('exchangeable', 'span_exchangeable', 'coherent_exchangeable'):
+        if self.mode.endswith('exchangeable'):
             # Averaging the covariance over all permutations preserves the variance of the sample mean.
             shared = (gram.real * (1 - eye)).sum((-1, -2)) / 12
             gram = eye + shared[..., None, None] * (1 - eye)
@@ -88,20 +92,35 @@ class Posterior:
         remainder = gls - coherent
         observed = pool(remainder.abs().square(), tiles)
         gain = (1 - variance / observed.clamp_min(1.e-12)).clamp(0, 1)
+        if self.capture:
+            if self.donor_means is None:
+                raise ValueError('this diagnostic needs a source disagreement subspace')
+            self.projected_mean = self.reference + tiles.field(coherent).unsqueeze(2)
+            self.local_increment = tiles.field(gain[:, :, tiles.group] * remainder).unsqueeze(2)
         if self.mode.startswith('coherent') and self.mode != 'coherent_plain':
             # A deviation unsupported in the full channel is shrunk further before local adjustment.
             # Use the identical covariance spectra and coefficient counts in both temporal controls.
             global_signal = (observed * tiles.count).sum(-1, keepdim=True)
             global_variance = (variance * tiles.count).sum(-1, keepdim=True)
-            gain = gain * (1 - global_variance / global_signal.clamp_min(1.e-12)).clamp(0, 1)
+            if self.mode == 'coherent_amplitude':
+                # For this control the noise scale is a single source constant per velocity channel.
+                # Its only query-dependent input in normalized units is the discrepancy magnitude.
+                pooled = self.bank[:, :, :4].real.mean(0)
+                arithmetic = (4.8 * pooled[:, 0] + 6 * pooled[:, 1] + 4 * pooled[:, 2] + 2 * pooled[:, 3]) / 16
+                total = (arithmetic.clamp_min(0) * tiles.count).sum(-1)
+                global_variance = (speed.square()[:, None] / 2 * total).unsqueeze(-1)
+            self.global_gain = (1 - global_variance / global_signal.clamp_min(1.e-12)).clamp(0, 1)
+            if self.fixed_gain is not None:
+                self.global_gain = self.fixed_gain[None, :, None].expand_as(self.global_gain)
+            gain = gain * self.global_gain
         offset = coherent if self.mode == 'span_only' else coherent + gain[:, :, tiles.group] * remainder
         self.background = self.reference + tiles.field(offset).unsqueeze(2)
         innovation = torch.einsum('bcfij,bcfj->bcfi', inverse[:, :, tiles.group], data - offset.unsqueeze(-1))
         # Only five-frame physical fields are kept in memory. Interpolation uses physical lead times.
         centers = (horizon + 4) // 5 + 1
-        lags = (torch.arange(centers, device=x.device)[:, None] + 4 - tap).clamp_max(MAX_LAG)
-        cross = kernel[..., lags]
-        if self.mode in ('exchangeable', 'span_exchangeable', 'coherent_exchangeable'):
+        lags = torch.arange(centers, device=x.device)[:, None] + 4 - tap
+        cross = kernel[..., lags.clamp_max(MAX_LAG)] * (lags <= MAX_LAG)
+        if self.mode.endswith('exchangeable'):
             cross = cross.mean(-1, keepdim=True).expand_as(cross)
         out = []
         for i in range(0, centers, 12):
@@ -130,12 +149,15 @@ def screen(role, modes):
     tiles, bank = inputs()
     states = [Posterior(name, tiles, bank['cov']) for name in modes]
     rows = []
+    gain_rows = []
     for batch in groups(data.cases(400, role), 4):
         a = data.load(batch, 400)
         x = a[:, :, :20].contiguous()
         ref = templates.context(x, [r['group'] for r in batch] if role == 'fit' else None)
         for model in states:
             model.initialize(x, ref, 400)
+            if model.mode == 'coherent' and role == 'fit':
+                gain_rows.append(model.global_gain.squeeze(-1).cpu())
         for t0, t1 in ((0, 20), (0, 200), (160, 200), (200, 400)):
             y = a[:, :, 20+t0:20+t1].mean(2, keepdim=True)
             prefix = x.mean(2, keepdim=True)
@@ -147,6 +169,9 @@ def screen(role, modes):
                 mse = (v-y).square().mean((1, 2, 3, 4)).cpu().tolist()
                 rows.extend(dict(file=r['file'], re=r['re'], start=r['start'], lo=t0+1, hi=t1, arm=arm, mse=v)
                             for r, v in zip(batch, mse))
+    if gain_rows:
+        gain = torch.cat(gain_rows, dim=0)
+        torch.save(dict(gain=gain.mean(0), count=len(gain), origin_seed=42), ROOT/'weights/prefix_global_gain.pt')
     df = pd.DataFrame(rows)
     df.to_csv(ROOT/'results'/f"posterior_background_{role}_{'_'.join(modes)}.csv.gz", index=False)
     z = df.query('lo == 1 and hi == 200').groupby(['re', 'file', 'arm']).mse.mean().groupby(level=['re','arm']).mean()
@@ -157,7 +182,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('task', choices=['screen'])
     parser.add_argument('--role', choices=['fit', 'dev'], default='dev')
-    parser.add_argument('--arms', nargs='+', choices=['ordered','exchangeable','transport','estimated_noise','span_ordered','span_exchangeable','span_only','coherent','coherent_exchangeable','coherent_plain'], default=['ordered','exchangeable'])
+    parser.add_argument('--arms', nargs='+', choices=['ordered','exchangeable','transport','estimated_noise','span_ordered','span_exchangeable','span_only','coherent','coherent_exchangeable','coherent_plain','coherent_amplitude','coherent_fixed'], default=['ordered','exchangeable'])
     args = parser.parse_args()
     configure('cuda')
     screen(args.role, args.arms)
