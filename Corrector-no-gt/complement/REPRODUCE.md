@@ -75,3 +75,29 @@ python -m complement.reporting
 ```
 
 同一份受迫实测文件使用两套来源模型重复评分。数据构建用 pyarrow 读取源文件，用 area pooling 转为 32×64，并对缓存数组计算 SHA-256。COMPLEMENT_IO_WORKERS 控制并行读取的记录数，默认 3。可通过 .git 提交 950897b 验证冻结内容早于确认结果。推理入口返回实际发布的预测，额外诊断代码单独读取未来真值评分。
+
+默认的简化部署入口按来源选择的渐进交接运行。若要复现确认时按源排名选择的算法，加 `--profile source_selected`。
+
+```bash
+python -m complement.predict --domain station --input prefix.npy --output prediction.npy --horizon 1200
+python -m complement.predict --domain forced --profile source_selected --input prefix.npy --output prediction.npy
+python -m complement.decision_audit
+python -m complement.checks
+```
+
+追加试验的模型、阈值和新的目标身份封存在 3c67dd1。生产的可变调用路径是 complement.followup.ConditionalHandoff。源估计、校验、加载、评分和汇总命令如下。
+
+```bash
+python -m complement.stopping station
+python -m complement.stopping forced
+python -m complement.hindcast
+python -m complement.followup verify
+for tag in known_driven_ends known_driven_middle fresh_driven_sim fresh_deforming; do
+  python -m complement.supplemental_cache "$tag"
+  python -m complement.followup score "$tag"
+done
+python -m complement.stopping_report
+python -m complement.stopping_cost
+```
+
+supplemental_cache 在调用共享 Arrow 加载器前核对记录身份、长度与采样间隔。首次运行冻结脚本的 data 子命令时，记录清单和元数据同时提供 dt，导致登记缓存哈希时报重复参数；保留冻结代码，另提供这个加载适配器。实际预测、选择器、阈值和队列身份均按原冻结字节校验。
