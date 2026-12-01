@@ -1,0 +1,1533 @@
+{
+  "primary_freeze": "950897bc516354a63bb35af20aa5a9f998f6b21b",
+  "assets": {
+    "stopping.py": "87eee40f28812f744508c3430c2c0ad174efe18f62419a267c50346d2e0adcd3",
+    "hindcast.py": "99e14e622a5b7543f7aac986680e5d398ed30c0a76fad5f4be207f00895cf844",
+    "followup.py": "8b644ce60147ec07656a127acc21633a2e4b4e8bf8adfb0280c0debbd9d23f08",
+    "results/stopping_station_7.json": "e2fe191ab43002773da7963c9e8ed1d6145fb90e5a711ae660f16b89fbe56b16",
+    "results/stopping_station_42.json": "1a789f4da66928f5c546d09410d8fd617434f4a9a9543e12ecb45421b420704f",
+    "results/stopping_station_109.json": "33af50438c413a837d9fc1b21eeac01fd885a04909bf08d2127de9070528b6bc",
+    "results/stopping_forced_7.json": "cc34d2856409a513a3d55fe35536580a8b082c86c3853b2b7405d2b96d139f24",
+    "results/stopping_forced_42.json": "c762b882f42ba2173a8db04eee9079a05272b3a01a201494672dc54cbe25e901",
+    "results/stopping_forced_109.json": "54a3c60a81047f6f36734197e82d3485ff0fd41305cb701637dd9501c7e41801",
+    "results/hindcast_model_7.json": "2e0d040d84ab9c70d46b0b1bd9dc812181b6861f2b2ce3f3f62a6aad8f7bcd0d",
+    "results/hindcast_model_42.json": "7898d2ca8cc4710c54c1719ceda73648a813a348054c64c5249594af957924a0",
+    "results/hindcast_model_109.json": "eefff4d9c7850745634621a0c02e18271fcda990d185c2a67ab76d48ff1dce77",
+    "results/freeze.json": "bff1a8b8c32d7ac5049e4ebafbe07d0e8fa2c76b75400efff3a2a2c3bcfa4ac7",
+    "FOLLOWUP_PROTOCOL.md": "2286cf2614494077e218a775f086daebefa13dd47de37d46230b8a3557bd6fe2"
+  },
+  "roles": {
+    "fresh_driven_sim": [
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_0.5.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_0.6.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_0.7.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_0.8.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_0.9.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_1.1.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_1.2.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_1.3.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "2625_1.4.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_0.6.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_0.7.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_0.8.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_0.9.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_1.0.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_1.2.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "5343_1.3.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_0.5.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_0.6.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_0.8.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_0.9.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_1.1.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_1.2.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_1.3.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "7125_1.4.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_0.6.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_0.7.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_0.8.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_0.9.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_1.0.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "numerical",
+        "file": "9843_1.3.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      }
+    ],
+    "fresh_deforming": [
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_18.2_0.8_1.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_18.2_0.8_2.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_18.2_0.8_3.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_20.8_0.8_1.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_20.8_0.8_2.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3272_20.8_0.8_3.h5",
+        "re": 3272.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3545_18.2_0.8_1.h5",
+        "re": 3545.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3545_18.2_0.8_2.h5",
+        "re": 3545.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3545_18.2_0.8_3.h5",
+        "re": 3545.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3955_20.8_0.8_1.h5",
+        "re": 3955.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3955_20.8_0.8_2.h5",
+        "re": 3955.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "3955_20.8_0.8_3.h5",
+        "re": 3955.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "4636_18.2_0.8_1.h5",
+        "re": 4636.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "4636_18.2_0.8_2.h5",
+        "re": 4636.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "4636_18.2_0.8_3.h5",
+        "re": 4636.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_18.2_0.8_1.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_18.2_0.8_2.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_18.2_0.8_3.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_20.8_0.8_1.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_20.8_0.8_2.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "5318_20.8_0.8_3.h5",
+        "re": 5318.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_18.2_0.8_1.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_18.2_0.8_2.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_18.2_0.8_3.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_20.8_0.8_1.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_20.8_0.8_2.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "6682_20.8_0.8_3.h5",
+        "re": 6682.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_18.2_0.8_1.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_18.2_0.8_2.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_18.2_0.8_3.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_20.8_0.8_1.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_20.8_0.8_2.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      },
+      {
+        "domain": "fsi",
+        "kind": "real",
+        "file": "9068_20.8_0.8_3.h5",
+        "re": 9068.0,
+        "starts": [
+          0,
+          3126
+        ],
+        "frames": 4346,
+        "dt": 1.0
+      }
+    ],
+    "known_driven_middle": [
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.5.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.6.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.7.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.8.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.9.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.1.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.2.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.3.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.4.h5",
+        "re": 2625.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.6.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.7.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.8.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.9.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.0.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.2.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.3.h5",
+        "re": 5343.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.5.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.6.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.8.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.9.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.1.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.2.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.3.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.4.h5",
+        "re": 7125.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.6.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.7.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.8.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.9.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_1.0.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_1.3.h5",
+        "re": 9843.0,
+        "starts": [
+          1380
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      }
+    ],
+    "known_driven_ends": [
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.5.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.6.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.7.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.8.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_0.9.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.1.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.2.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.3.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "2625_1.4.h5",
+        "re": 2625.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.6.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.7.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.8.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_0.9.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.0.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.2.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "5343_1.3.h5",
+        "re": 5343.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.5.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.6.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.8.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_0.9.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.1.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.2.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.3.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "7125_1.4.h5",
+        "re": 7125.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.6.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.7.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.8.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_0.9.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_1.0.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      },
+      {
+        "domain": "controlled_cylinder",
+        "kind": "real",
+        "file": "9843_1.3.h5",
+        "re": 9843.0,
+        "starts": [
+          0,
+          2770
+        ],
+        "frames": 3990,
+        "dt": 0.004999999999999893
+      }
+    ]
+  },
+  "plans": {
+    "station": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        12
+      ]
+    ],
+    "forced": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        16
+      ]
+    ]
+  },
+  "stopping_domain": "forced",
+  "hindcast_domain": "station",
+  "main": "average of 1\u2013200 and 161\u2013200 squared error",
+  "comparisons": [
+    "source-best fixed closed and open",
+    "always short or long",
+    "fixed schedules randomized to match average calls",
+    "hindsight best equal-cost convex hull of five fixed closed schedules",
+    "native",
+    "reference"
+  ],
+  "inference": "Mean starts and seeds per file, then files per Re. Record all independent Re. Paired Re bootstrap descriptive in small cohorts. Stress-test by frame index, with no interpretation of FSI dt=1 as seconds."
+}

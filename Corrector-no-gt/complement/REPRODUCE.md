@@ -44,3 +44,34 @@ python -m complement.deploy bench station
 ```
 
 生产入口对静止域只载入相位参考、主干、提前量规则、16 维投影及所选单个读出，运行到交接结束后停止主干。完整研究入口 complement.rollout.Runner 另外载入各竞争方法，用于消融和联合评分。两者都只把真实观测作为初始 20 帧。时间从前缀最后一帧向前连续，物理场以两个速度分量的原尺度计算 MSE。
+
+## 冻结确认
+
+来源评估的原始分组、方法与运行命令如下。各方法的三种子按同一组来源 Re 排名。
+
+```bash
+python -m complement.trial station_dev station station --full --arms native reference cheap analog climate legacy fixed lead state hard smooth smoothopen open oldopen prefix mean ordered readout reversed shuffled value20 value100 valuelead support prefix_smooth withinshuffle reset
+python -m complement.trial station_dev station station --label preview_dev --full --arms pod_observed pod_unordered pod_ordered pod_flip pod_meanfield pod_permute
+python -m complement.trial station_dev station station --label orderless_dev --arms orderless
+python -m complement.trial station_dev station station --label compact_dev --full --arms pod_compact_ordered pod_compact_observed pod_compact_unordered opod_compact_ordered opod_ordered
+python -m complement.trial station_dev station station --label gated_dev --arms pod_compact_gfixed pod_compact_glead pod_compact_gstate pod_compact_frozen pod_compact_forget pod_compact_reverse
+python -m complement.trial station_dev station station --label wide_dev --arms widehard widesmooth refit_fixed refit_lead refit_state published_gate
+python -m complement.trial station_dev station station --label cheap_dev --arms oscillator initialmean
+python -m complement.trial forced_dev forced forced --full
+```
+
+读取已发布权重、分数与清单后可直接校验和运行确认：
+
+```bash
+python -m complement.seal verify
+for tag in station_middle paired_sim forced_test forced_transfer; do
+  python -m complement.data "$tag"
+  python -m complement.external "$tag" main
+  python -m complement.external "$tag" fork
+done
+for tag in station_middle paired_sim; do python -m complement.external "$tag" cross; done
+python -m complement.analyze
+python -m complement.reporting
+```
+
+同一份受迫实测文件使用两套来源模型重复评分。数据构建用 pyarrow 读取源文件，用 area pooling 转为 32×64，并对缓存数组计算 SHA-256。COMPLEMENT_IO_WORKERS 控制并行读取的记录数，默认 3。可通过 .git 提交 950897b 验证冻结内容早于确认结果。推理入口返回实际发布的预测，额外诊断代码单独读取未来真值评分。
