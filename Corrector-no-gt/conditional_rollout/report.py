@@ -1,4 +1,4 @@
-"""Generate the manuscript-facing tables from measured condition-paired effects."""
+"""Generate the experiment report from condition-paired measurements."""
 import json
 import numpy as np
 import pandas as pd
@@ -84,11 +84,10 @@ def main():
     doc.append(table(['源开发门控值区间','分叉次数','平均 g','下一窗收益','后五窗累计收益','五窗受益分叉比例'],parts))
     doc.append('同一轨迹上多个分叉相互关联，表中次数用于描述门控行为。')
     doc.append('外部翼型仅少数前缀部分启用，翼型的初始均值仍强于所选预测器。受迫圆柱与流固耦合新队列上的支持门控关闭。受迫圆柱上强制开启反而有益，表明门控也会错过机会。换到另一训练域 FNO 或 DiPred 后分别列出对原主干与对独立参考的结果；相对较弱主干的大幅改善不能直接视作胜过强参照。')
-    doc.append('## 工况、可复现性与论文边界')
+    doc.append('## 工况、时间尺度与可复现性')
     doc.append('主要圆柱为不同于旧训练、旧确认的 26 个完整 Re。受迫圆柱的 2 条记录只有 1 个新 Re，翼型 12 条涉及 6 个新 Re，流固耦合 4 条涉及 2 个 Re，各文件均为连续首尾两段。本轮隔离不排除其他项目研究过同一公版。圆柱、受迫圆柱和翼型文件相邻帧时间差为 0.005 s，200、400、800、1200 帧分别为 1、2、4、6 s。FSI 文件的坐标以 1 递增且有 4346 帧。发布者概览给的是 2173 帧版本、间隔 0.002 s；该名义间隔下四个时域为 0.4、0.8、1.6、2.4 s，本次文件到物理秒的换算仍不确定。按工况内配对报告，不跨域合并物理误差。[数据版本](https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench/tree/0ae4426085d250787f96d5456bc0d30ce5f277d2) · [FSI 原说明](https://realpdebench.github.io/datasets/fsi/) · [记录身份](results/roles.json)')
     times=pd.DataFrame(cost['rows']);tp=times[(times.model=='fno')&(times.horizon==200)].set_index('arm').median_ms
     doc.append(f'完整确认共有 {audit["runs"]} 次模型/种子/数据组合，{audit["frame_rows"]:,} 个逐帧值、{audit["window_rows"]:,} 个逐窗记录。A100 单样本的 200 帧中位时延，原 FNO 为 {tp.native:.1f} ms，独立参考 {tp.adapt_alone:.1f} ms，闭环方法 {tp[win]:.1f} ms。干净提交档案重建源数据与种子 42，数值对账和原始测量上的独立重放列于复现表。封存时的远端提交发布了全部指纹，仓库忽略规则漏掉的权重字节随后按原指纹补齐。[封存说明](PUBLICATION.md) · [独立复现](results/reproduction.json) · [逐帧与记录审计](results/audit.json) · [复现命令](REPRODUCE.md)')
-    doc.append('论文可主张的结果是，冻结一个已经优于持续预测的神经算子后，利用初始化定位的相位参考、可观测的历史偏差及选择性反馈，可以在未参与选模的周期尾迹上改善长滚动，并量化哪些时间关系在起作用。单窗再拟合、自主训练与可微展开已有 Solver-in-the-Loop 等先例；相位表示、谐波和背景误差相减也分别有成熟工作。已知数值背景上的误差相减与本实验使用不确定的实测参考不同，但本实验未证明额外分开两项能稳定胜过简单混合。最可信的创新空间是可复核的选择性残差预测及其相位/误差传播证据。开放问题包括跨设施正收益、任意非周期动力学、显著优于同信息的所有强集成，以及残差斜率本身具有大幅长期效果。[Um 等，Solver-in-the-Loop](https://arxiv.org/abs/2007.00016) · [相位自编码器](https://doi.org/10.1063/5.0205718) · [East 与 Pretorius，背景误差相减](https://arxiv.org/abs/1303.1540) · [Berberich 等，良平衡离散](https://arxiv.org/abs/1903.05154)')
     (ROOT/'REPORT.md').write_text('\n\n'.join(doc)+'\n')
     figure(win,part)
 

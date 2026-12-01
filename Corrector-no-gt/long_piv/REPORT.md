@@ -98,14 +98,6 @@ RealPDEBench 的公开时间窗索引在训练和测试间重复使用轨迹名�
 
 独立水槽中，圆柱训练模型的有符号增量 RMS 仅约为真波动 RMS 的 1.2%，其方向与真波动的平均余弦约为 −0.164。将幅度固定到同一参考值后，该方向仍输给反号。因此在这条记录上，训练缩幅过小不足以单独解释符号失配。
 
-## 可用于投稿的论点
-
-总 MSE、空间能谱和时间相关各自描述不同的预报性质。受迫圆柱给出的实证支持一个可复用的审查步骤：在相同输入、块均值和波动能量下改变残差方向，再与各方法的长期自主预测核对。聚合误差降低可以与时间方向无益甚至有害同时发生。静止圆柱的主要结果也约束了这条结论的适用范围，当前数据仍允许小幅方向收益。此前的双未来与剪切流研究解释了可辨识性和表示覆盖的区别，实测提供不同骨干与不同设施上的具体验证。
-
-已有 PDE-Refiner 从不同空间频率的误差解释长滚动失效，APEBench 用跨架构的多种滚动指标评估神经模拟器。本研究额外比较固定均值和能量的一对有符号预测，明确量化其当窗对齐如何与累计闭环损失分离。正交模态拟合与平方损失分解本身已有先例。适用范围仍是双通道 PIV、两类骨干及受测读出；各跨域差异同时包含几何、时间尺度或背景误差的改变。水槽单一 Re 无法给出设施总体的置信区间。[PDE-Refiner](https://papers.neurips.cc/paper_files/paper/2023/hash/d529b943af3dba734f8a7d49efcb6d09-Abstract-Conference.html) · [APEBench](https://proceedings.neurips.cc/paper_files/paper/2024/hash/d9875ebcf74bccdc5076acab0dbee62c-Abstract-Datasets_and_Benchmarks_Track.html) · [前轮反事实与剪切流对照](../residual_evolution/REPORT.md)
-
-**Manuscript abstract.** Does lower rollout error establish that a residual corrector has learned the direction of temporal evolution? We intervene on a signed residual while matching the forecast mean and fluctuation energy. We evaluate two backbone families, three training seeds, and continuous 800-frame rollouts on experimental velocity fields. On 20 held-out stationary-cylinder conditions, the uncorrected Fourier neural operator substantially outperforms the initial mean. Its calibrated center nevertheless increases 200-frame error by 19.83%, while the forward-versus-reversed effect is inconclusive. On forced cylinders the same center reduces error by 5.28%, although the source-trained sign performs slightly worse than reversal. In a separate water channel the center reduces error by 14.68%, while the signed correction loses 5.55% to its reversal. The initial time mean remains stronger than either calibrated model on the external water-channel record. These comparisons identify where closed-loop gains can coexist with poor directional alignment. Their interpretation depends on forecast horizon, calibration domain, and the strength of the underlying predictor.
-
 ## 复现与运行成本
 
 完整发布计 1,216,000 个窗口行、24,320,000 个逐帧行。A100、batch 1 的 200 帧中位耗时，静止圆柱 FNO 为 20.5 ms，中心为 22.8 ms，方向修正为 31.8 ms。从公开封存另行导出源码，在不同路径由原文件重建两套训练数据，并以种子 42 重训两种来源 FNO，模型张量逐项一致。独立载入两设施的原始网格与另一套重采样/NumPy 评分实现，在 400 个窗口分数上最大相对偏差为 2.5e-07。重训使用宿主已有的 CUDA PyTorch。其他重复按同一封存实施，并提供逐帧数据。[完整性与归档回归](results/release_audit.json) · [源码重建与独立评分](results/reproduction.json) · [复现命令](REPRODUCE.md)
