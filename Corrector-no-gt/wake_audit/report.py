@@ -19,7 +19,7 @@ def render():
     def row(values):return "| "+" | ".join(map(str,values))+" |"
     def table(header,rows):return "\n".join([row(header),row(["---"]*len(header))]+[row(v) for v in rows])
     doc=["# 早期神经计算在无后续观测的尾流预测中值多少？",
-         "本文评估在相同的初始 20 帧、最终参考和交接权重下，用神经轨迹替换廉价局部轨迹带来的误差与成本。在时钟干预中，同一次真实流动、发布时刻、可用观测数和物理验证时刻相同。源端和外部设施分别分析。[匿名论文](paper/main.pdf) · [复现说明](REPRODUCE.md) · [数据使用史](HISTORY.md)",
+         "本次实验比较在相同的初始 20 帧、最终参考和交接权重下，用神经轨迹替换廉价局部轨迹带来的误差与成本。在时钟干预中，同一次真实流动、发布时刻、可用观测数和物理验证时刻相同。源端和外部设施分别分析。[复现说明](REPRODUCE.md) · [数据使用史](HISTORY.md)",
          "## 主比较",
          "MSE 按种子与起点、文件、物理工况逐级聚合。收益为 100 × (1 − 方法平均 MSE / 对照平均 MSE)。最后一列分别给出胜出的工况数和配对工况重采样区间。区间描述同设施工况间变异。"]
     rows=[]
@@ -54,7 +54,7 @@ def render():
             q=vals[-1]
             rows.append([lbl,s]+[f"{v.gain:+.1f}%" for v in vals]+[f"{q.wins}/{q.conditions}，[{q.low:+.1f}, {q.high:+.1f}]%"])
     doc.append(table(["队列","步长","仅检索","仅读出","两个时钟","两者胜数与区间"],rows))
-    doc.append("源端每格 1,769 个端点，验证到 4 秒。外部辅助比较单独使用既有五工况拟合的库，共 155 个端点，验证到 20 秒。主要跨设施预测仅用原源端资料。[每一格及配对对照](results/clock_contrasts.csv) · [主图](paper/clocks.pdf)")
+    doc.append("源端每格 1,769 个端点，验证到 4 秒。外部辅助比较单独使用既有五工况拟合的库，共 155 个端点，验证到 20 秒。主要跨设施预测仅用原源端资料。[每一格及配对对照](results/clock_contrasts.csv)")
     doc.extend(["## 部署成本","每次一条轨迹，从 CPU 上的输入到完整连续 CPU 输出。8 个前缀，每个重复 3 次。下表为源评测的种子 42，精度主表另外平均了训练种子。"])
     rows=[]
     for h in (200,1200):
@@ -64,7 +64,7 @@ def render():
     doc.append(table(["帧","方案","MSE","平均/p95 调用","p50/p95 毫秒","权重及库 MB"],rows))
     doc.append("全部预算、冷启动、传输字节和原始计时分别见[精度与成本](results/accuracy_cost_curve.csv)、[逐次测量](results/latency_samples.csv.gz)。")
     doc.extend(["## 适用范围","在既有源工况，神经路径相对外部替换路径有收益。在既有水槽工况，局部谐波替换改善平均点预测。源端跨时钟干预表明，同一个冻结模型仅改变帧索引和物理时刻的对应，就足以改变它与前缀均值的优劣。采样、视野、支撑和未知驱动同时变化的自然实验不能唯一识别跨设施失效原因。没有用水槽真值重新选择交接时机、符号或预测器。"])
-    doc.append("完整场点预测、历次负结果、按工况统计的绝对误差和训练数据使用史均保留。[旧水槽结果](../complement/FACILITY_RESULTS.md) · [最近工作对照](RELATED.md) · [提交与披露](SUBMISSION.md)")
+    doc.append("完整场点预测、历次负结果、按工况统计的绝对误差和训练数据使用史均保留。[旧水槽结果](../complement/FACILITY_RESULTS.md) · [最近工作对照](RELATED.md)")
     (ROOT/"REPORT.md").write_text("\n\n".join(doc)+"\n")
 
 

@@ -1,4 +1,4 @@
-# Claim, evidence, counterevidence and required test
+# Research questions and experimental evidence
 
 Starting evidence refers to corr at a52f412. Each row specifies what would change the interpretation.
 
@@ -9,9 +9,9 @@ Starting evidence refers to corr at a52f412. Each row specifies what would chang
 | Acquisition cadence contributes to loss of alignment | Old forced-source change cosine 0.84 vs external 0.08 | Cadence, field of view, actuation and facility all changed | Within-file fixed release and common physical endpoints, separate spatial, temporal, support and initialization interventions |
 | A signed neural residual or feedback is necessary | Reverse an existing readout and MSE rises | Refit order-invariant model and effect nearly disappears; fitted open model near tied | Retain fixed-weight and refitted controls as historical evidence; no necessity claim |
 | A deployable state gate beats a fixed budget | Some source decisions improve | Equal-cost fixed hull intervals span zero on paired simulation and FSI | Retain frozen regrets and call tails. No post-hoc target gate |
-| The contribution generalizes as an evaluation | Real and simulated wakes, two PIV facilities, known history | Shared geometries, small numbers of Re and facilities | Include controlled known dynamics and a prospective same-facility record-level replication. Publish input, alignment, baseline and cost procedures for reuse |
+| The evaluation transfers across operating conditions | Real and simulated wakes, two PIV facilities, known history | Shared geometries, small numbers of Re and facilities | Include controlled known dynamics and a prospective same-facility record-level replication. Record the input, alignment, baseline and cost procedures |
 
-Applicable official type, page budget and disclosures are documented in the submission audit. Historical evidence: [main results](../complement/REPORT.md), [additional decisions](../complement/STOPPING_TABLES.md), [external PIV](../complement/FACILITY_RESULTS.md), [provenance correction](../complement/PROVENANCE.md).
+Historical evidence: [main results](../complement/REPORT.md), [additional decisions](../complement/STOPPING_TABLES.md), [external PIV](../complement/FACILITY_RESULTS.md), [provenance correction](../complement/PROVENANCE.md).
 
 
 ## Disposition after the prospective test
@@ -22,6 +22,6 @@ Applicable official type, page budget and disclosures are documented in the subm
 | What do early neural calls add with handoff and reference fixed? | Replacing only the early neural path cuts error by 54.4% on the twelve (12/12). On the historical source it increases error by 193.5%. | Choice of early expert depends on operating population. All comparisons respect the 20-observation limit. |
 | Is the matched-clock finding portable? | Source historical stride 4 improves by 30.6% at common instants. New tank mean improves by 4.3%, paired interval [−0.4, +9.2]%, 7/12 wins. | Reproduces direction on average with considerable uncertainty. The experiment does not establish a general timing-based fix. |
 | Does nominal stopping save computation at the requested horizon? | The default wide handoff still makes all ten calls for 200 frames. At 1,200 it uses twenty of sixty. The conditional comparator's p95 is twenty with 148.8 ms end-to-end. | Report cost at the requested horizon, including tail, transfers, reference and full output. |
-| Is a learned moving residual basis necessary? | Earlier causal estimates nearly matched the fixed-prior overlap and fixed/refitted controls showed little extra accuracy. | No evidence of necessity. The paper makes an evaluation contribution. |
+| Is a learned moving residual basis necessary? | Earlier causal estimates nearly matched the fixed-prior overlap and fixed/refitted controls showed little extra accuracy. | No evidence of necessity. |
 
-[Condition estimates](results/by_condition.csv.gz) · [Paired effects and intervals](results/comparisons.csv.gz) · [Clock factorial](results/clock_contrasts.csv) · [Cost curve](paper/cost.pdf)
+[Condition estimates](results/by_condition.csv.gz) · [Paired effects and intervals](results/comparisons.csv.gz) · [Clock factorial](results/clock_contrasts.csv) · [Measured accuracy and costs](results/accuracy_cost_curve.csv)

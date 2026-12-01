@@ -1,27 +1,33 @@
-# Reproduce the measured-wake evaluation
+# 尾流实验复现
 
-For a clean environment, use the anonymous supplement and its top-level README. It contains the public source-data manifest, provider acquisition script, exact weights, ablation and scoring programs, and machine-readable results. See [portable instructions](portable/README.md). On the original scientific worktree, source the study environment and run the modules from the parent of wake_audit.
+从 `Corrector-no-gt` 目录运行。已有评分表时，以下命令可以校验冻结权重、核对逐工况统计并重新生成实验记录。
 
 ```sh
 source env.sh
 python -m wake_audit.lock verify
+python -m wake_audit.verify_release
+python -m wake_audit.report
+```
+
+## 从原始速度场重跑
+
+源数据使用 RealPDEBench 的固定版本。准备工具核对 Arrow 分片和降采样数组的 SHA-256。已有原始分片时，可用 `--shards` 指定本地数据根目录；默认路径是 `shards/`。外部水槽数据按两组登记清单获取，并核对发布者 MD5。
+
+```sh
+source env.sh
+python -m wake_audit.prepare_source forced_fit forced_dev forced_test
+python -m complement.facility_data .cache/complement/independent-viv
+python -m wake_audit.acquire .cache/wake-audit/sealed
+python -m wake_audit.evaluate forced_dev
 python -m wake_audit.evaluate forced_test
 python -m wake_audit.evaluate historical --folder .cache/complement/independent-viv
-python -m wake_audit.acquire .cache/wake-audit/sealed
 python -m wake_audit.evaluate sealed --folder .cache/wake-audit/sealed
 python -m wake_audit.tank_clock evaluate .cache/wake-audit/sealed
 python -m wake_audit.analysis --sealed
-python -m wake_audit.figures
-python -m wake_audit.paper_numbers
-python -m wake_audit.package wake_audit/submission/supplement.zip
+python -m wake_audit.verify_release
+python -m wake_audit.report
 ```
 
-To build the paper put the official 2027 author kit on the LaTeX search path, enter paper/, and run pdflatex on main.tex twice. The rendered paper uses the anonymous conference style. The official author-kit ZIP used for this build has SHA-256 52384a2a4f32e562755e44ced55a58f857f8706425f2f04904190f613531801e. The clock interventions and manufactured study use the commands in the portable README. The historical cost benchmark reads eight already available input arrays and measures warm and cold inference for 200 and 1,200 frames. Thresholds and condition labels are never selected on the prospective outcomes. The source SHA-256s and acquisition catalogs bind the inputs to a specific version. The public registration is recoverable from corr commits 26d4f71, 14c37f5 and ff10a0b. All 26 scientific assets were retrieved from ff10a0b and independently hashed against the manifest.
+12 个登记工况的独立复跑对齐了 2,100 行预测评分和 864 行时钟对照。按工况聚合后，3,744 行配对比较也在相对容差 1e-6、绝对容差 2e-10 内一致。训练、选模和历史使用情况见[数据账本](HISTORY.md)，检验条件见[实验登记](REGISTRATION.md)。
 
-The review package was tested outside the study source tree with only runtime dependencies on PYTHONPATH. Replaying source historical assessment (13,500 rows), the five historical tank measurements (875 rows) and manufactured transport (972 rows) reproduced the archived tables within relative tolerance 1e-6 and absolute tolerance 2e-10. A single source array rebuilt independently from the publisher Arrow shard matched the archived file SHA-256 byte-for-byte. A clean load also evaluated the historical state-dependent policy. Replay checks shared scientific assumptions with the study. They do not supply independent human review.
-
-The complete paper and associated derived material should credit Hu et al., RealPDEBench (ICLR 2026), and Franck Kerherve, Recherche Data Gouv V1 (2026). Preserve provider conditions when redistributing derived data. The upstream Fourier operator retains its Apache license, commit attribution and notice. [RealPDEBench paper](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aed13d8a5ee83a9c6880285b69d0ba81-Abstract-Conference.html) · [French VIV record](https://doi.org/10.57745/HPA87O)
-
-## Final anonymous replay
-
-The final review ZIP has SHA-256 `2c9a5d804fea189fc6cefe1c2ae03fbfc5c117936dd9795e6870eab7525a2cdf`. A separate extraction verified its file manifest and frozen scientific assets, then replayed all twelve unseen records from the provider archives. All 2,100 primary rows and 864 crossed-clock rows matched the public results within the same tolerances. Reaggregation matched 3,744 paired comparisons, 2,249 condition-level scores, 195 clock contrasts and 120 matched accuracy/cost rows. All 493 records in the consolidated history have a payload SHA-256. None of these checks constitutes human scientific sign-off.
+RealPDEBench 数据使用 CC BY-NC 4.0 许可，法国水槽数据使用 Etalab Open Licence 2.0。使用数据时保留原作者署名及相应许可。仓库中的 Fourier 算子附带上游 Apache 2.0 许可和来源说明。[RealPDEBench 数据](https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench/tree/0ae4426085d250787f96d5456bc0d30ce5f277d2) · [水槽数据](https://doi.org/10.57745/HPA87O)

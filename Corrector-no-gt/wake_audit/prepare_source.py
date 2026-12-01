@@ -1,5 +1,6 @@
 """Rebuild the source arrays from original, content-addressed public Arrow shards."""
 import argparse
+import csv
 import hashlib
 import json
 import tempfile
@@ -8,7 +9,7 @@ import numpy as np
 import pyarrow as pa
 import requests
 import torch
-from complement.data import ROOT, records, storage
+from complement.data import OUT as SOURCE_MANIFESTS, storage
 
 REV = "0ae4426085d250787f96d5456bc0d30ce5f277d2"
 BASE = "https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDEBench/resolve/" + REV + "/"
@@ -60,10 +61,15 @@ if __name__=="__main__":
     a=p.parse_args()
     torch.set_num_threads(2)
     groups={}
+    history = Path(__file__).parent / "results" / "record_history.csv"
+    with history.open() as stream:
+        objects = {(r["domain"], r["kind"], r["file"]): r for r in csv.DictReader(stream)}
     for tag in a.roles:
-        for row in records(tag):
+        for row in json.loads((SOURCE_MANIFESTS / f"data_{tag}.json").read_text()):
             if a.file is None or a.file==row["file"]:
-                groups.setdefault(row["object"],[]).append(row)
+                entry = objects[row["domain"], row["kind"], row["file"]]
+                row["object_sha256"] = entry["object_sha256"]
+                groups.setdefault(entry["object"], []).append(row)
     if not groups: p.error("no matching records")
     for name,rows in groups.items():
         obj=a.shards/name
