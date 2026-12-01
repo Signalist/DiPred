@@ -172,3 +172,24 @@ python -m error_transfer.short_response fit --seed 109
 ```
 
 另按元数据登记了 16 条 RealPDEBench 翼型外部记录，每个名义 Re 一条，文件未出现在两个既有翼型确认列表中；相关 Re 仍有历史使用记录。预定每四帧取一帧以匹配原任务 0.02 秒间隔，采用 32×64 面积平均及 960 帧自由预报。登记仅访问文件标识、网格尺寸和时间坐标。[外部记录与选择规则](results/foil_archive_records.json)
+
+## 翼型候选选定
+
+候选在相同区域内融合三个物理量：源模板相对本窗主干修正均值的差、从观测估计的持续模板偏差、条件瞬态相对当前预测波动的差。八节点双线性插值、两个速度通道、四个阶段，共 192 个校准系数。首窗另从初始细时间尺度与当前模型预报估计有符号误差，发布与当前波动正交的增量。长时背景的全局系数固定为源训练均值。
+
+在翼型 DiPred 开发 24 次发布上，主候选、重训可交换、固定半幅、旧方向修正和较强的逐区间增益方法，前 200 帧 MSE 分别为 0.00028158、0.00028226、0.00028943、0.00028921、0.00028851。主候选与固定半幅在 161–200 帧为 0.00030706 和 0.00031588；可交换对照为 0.00030684。故正确帧序的可分辨增益主要在初期。逐区间增益的独立入口重放与原轨迹的单窗 MSE 最大差为 1.5×10⁻¹⁰。
+
+在同一候选上，反号、仅能量匹配、移除首窗波动修正的 1–200 帧 MSE 分别为 0.00028355、0.00028231、0.00028225。仅换成未经修正的历史连续驱动主干并在训练源重拟合，其 200 帧 MSE 为 0.00028153，几乎相同；延至 400 帧，反馈和开环的 MSE 分别为 0.00028906 和 0.00029354。12 个完整 840 帧开发起点上，主候选 MSE 为 0.00029562。将同一组权重移用到翼型 FNO，200 帧为 0.00029060，配套固定半幅为 0.00029874。仅根据开发数据选择区域版；16 个全局标量的版本在两个主要时间区间都更弱。确认集和外部队列另行评分。[开发选择](results/airfoil_development_choice.json)
+
+单轨迹、200 帧、A100 的开发实测中，翼型 DiPred 固定半幅与主候选的中位延时分别为 155.25 和 161.23 毫秒。主候选在该主干上的完整部署文件约 25.40 MB。连续 200 帧实际发起 10 次主干调用，进入下一窗的历史与此前发布场逐元素一致。只在首窗使用主干的对照实际调用一次。正负波动干预的首窗均值和能量在单精度误差内匹配。[执行检查](results/selected_airfoil_invariants.json) · [计时与资产](results/cost)
+
+```bash
+source env.sh
+python -m error_transfer.posterior_rollout fit --arms wave_coherent_fixed wave_coherent_fixed_exchangeable
+python -m error_transfer.posterior_rollout fit --arms wave_region_coherent_fixed wave_region_coherent_fixed_exchangeable
+python -m error_transfer.posterior_rollout score --arms wave_region_coherent_fixed wave_region_coherent_fixed_exchangeable
+python -m error_transfer.check_foil
+python -m error_transfer.select_airfoil calibrate
+```
+
+选择命令读取两种规模的原始 400 帧 DiPred 与 FNO 开发成绩及 840 帧 DiPred 成绩。相同的评分命令按需更换 `--arms`、`--operator foil_fno` 或 `--horizon 840 --layout grid`。种子复核重新拟合相应种子的首窗响应与闭环系数，固定背景模板、时滞协方差库、全局收缩常数与主干。
