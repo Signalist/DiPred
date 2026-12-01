@@ -76,7 +76,7 @@ def check(repo,commit):
         subprocess.run([sys.executable,'-m','complement.export_check','--fixtures',str(fix),'--out',str(log)],
                        cwd=source/'Corrector-no-gt',env=env,check=True)
         result=json.loads(log.read_text())
-        save(OUT/'export_check.json',dict(commit=full,exported_entries=len(tree),dependency_files=len(required),primary_and_followup_manifests_verified=True,
+        save(OUT/'export_check.json',dict(commit=full,repo_tree_entries=len(tree),exported_files=sum(p.is_file() for p in source.rglob('*')),dependency_files=len(required),primary_and_followup_manifests_verified=True,
                                           outputs=result,max_relative_window_mse_difference=max(r['max_relative_window_mse_difference'] for r in result)))
         print('clean export',full,len(result),'forecasts',max(r['max_relative_window_mse_difference'] for r in result),flush=True)
 if __name__=='__main__':

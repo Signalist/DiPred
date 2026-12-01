@@ -1,0 +1,109 @@
+{
+  "commit": "2ec50521d31b97cc173b56ca1c5b39eb823a774b",
+  "exported_entries": 12309,
+  "dependency_files": 236,
+  "primary_and_followup_manifests_verified": true,
+  "outputs": [
+    {
+      "name": "station_middle_handoff",
+      "tag": "station_middle",
+      "file": "2250.h5",
+      "start": 1380,
+      "domain": "station",
+      "profile": "handoff",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 2.3014536054688506e-07
+    },
+    {
+      "name": "station_middle_source_selected",
+      "tag": "station_middle",
+      "file": "2250.h5",
+      "start": 1380,
+      "domain": "station",
+      "profile": "source_selected",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 3.411795432839426e-07
+    },
+    {
+      "name": "paired_sim_handoff",
+      "tag": "paired_sim",
+      "file": "2250.h5",
+      "start": 0,
+      "domain": "station",
+      "profile": "handoff",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 1.8399786938516627e-07
+    },
+    {
+      "name": "paired_sim_source_selected",
+      "tag": "paired_sim",
+      "file": "2250.h5",
+      "start": 0,
+      "domain": "station",
+      "profile": "source_selected",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 2.2618874595536909e-07
+    },
+    {
+      "name": "forced_test_handoff",
+      "tag": "forced_test",
+      "file": "2625_0.5.h5",
+      "start": 0,
+      "domain": "forced",
+      "profile": "handoff",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 3.251371936130454e-07
+    },
+    {
+      "name": "forced_test_source_selected",
+      "tag": "forced_test",
+      "file": "2625_0.5.h5",
+      "start": 0,
+      "domain": "forced",
+      "profile": "source_selected",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 3.251371936130454e-07
+    },
+    {
+      "name": "forced_transfer_handoff",
+      "tag": "forced_transfer",
+      "file": "2625_0.5.h5",
+      "start": 0,
+      "domain": "station",
+      "profile": "handoff",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 1.2529902448932262e-07
+    },
+    {
+      "name": "forced_transfer_source_selected",
+      "tag": "forced_transfer",
+      "file": "2625_0.5.h5",
+      "start": 0,
+      "domain": "station",
+      "profile": "source_selected",
+      "kind": "primary",
+      "max_relative_window_mse_difference": 2.1185987009175733e-07
+    },
+    {
+      "name": "fresh_deforming_threshold",
+      "tag": "fresh_deforming",
+      "file": "9068_20.8_0.8_3.h5",
+      "start": 3126,
+      "domain": "forced",
+      "profile": "threshold",
+      "kind": "supplement",
+      "max_relative_window_mse_difference": 1.8476496654668746e-07
+    },
+    {
+      "name": "fresh_driven_sim_threshold",
+      "tag": "fresh_driven_sim",
+      "file": "9843_1.3.h5",
+      "start": 2770,
+      "domain": "forced",
+      "profile": "threshold",
+      "kind": "supplement",
+      "max_relative_window_mse_difference": 2.23385185662518e-07
+    }
+  ],
+  "max_relative_window_mse_difference": 3.411795432839426e-07
+}

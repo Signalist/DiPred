@@ -101,3 +101,19 @@ python -m complement.stopping_cost
 ```
 
 supplemental_cache 在调用共享 Arrow 加载器前核对记录身份、长度与采样间隔。首次运行冻结脚本的 data 子命令时，记录清单和元数据同时提供 dt，导致登记缓存哈希时报重复参数；保留冻结代码，另提供这个加载适配器。实际预测、选择器、阈值和队列身份均按原冻结字节校验。
+
+## 跨项目角色与外部水槽
+
+冻结中的 fresh 名称沿用原始配置。关于文件的较早工作区使用史，以 PROVENANCE.md 和逐记录表为准。检查相邻归档、抓取外部实验室的五个登记文件并复核结果可使用以下入口。下载器验证范围与出版者的完整 MD5，目标速度场只在登记后评分。
+
+```bash
+python -m complement.workspace_usage --forecast-runtime ../Forecast/Runtime
+python -m complement.facility_data .cache/complement/independent-viv
+python -m complement.facility .cache/complement/independent-viv
+```
+
+从独立 Git 快照导出所需依赖，并逐窗比较两种生产配置和追加调用策略，可运行下列命令。原始流场缓存用于制作验证前缀与真值。
+
+```bash
+python -m complement.export_check --repo "$(git rev-parse --show-toplevel)" --commit HEAD
+```

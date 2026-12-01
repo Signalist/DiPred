@@ -1,0 +1,151 @@
+{
+  "data_kind": "real",
+  "dataset_revision": "0ae4426085d250787f96d5456bc0d30ce5f277d2",
+  "evidence_sha256": {
+    "five_pde_reliability/evaluate.py": "d0496a373cd307adc659cfbea3f488392c0d306a6c73054bfa7a14251be02513",
+    "five_pde_reliability/prepare_data.py": "3cfef7bed105be48d0a3721377da62d2a8683b357b7570879f3fe973e8512d02",
+    "five_pde_reliability/train_backbone.py": "78f3e9bf058a329ffc34160add2601951ee03aeca0f63a055902a92a1b3ab0c0",
+    "runs/five_pde_reliability_20261114/backbones/controlled_cylinder/model.pt": "0af5d1e2b7800049c2ac8dba71894558c0327cef35997758cfbc450de04dff99",
+    "runs/five_pde_reliability_20261114/backbones/cylinder/model.pt": "3a7bca2dd2b31b6503e4cf4ab22179b293674f0f868bb0d9d143ef99f55f6f06",
+    "runs/five_pde_reliability_20261114/backbones/foil/model.pt": "4f64a15e291c858802733b2a5abe180b23d10914cf010af35342cdbe42a74023",
+    "runs/five_pde_reliability_20261114/backbones/fsi/model.pt": "18fef64f25bcac3e391e4bd9e96b43dbd8dbdf5b6f7b0398fd5cc83161837e6b",
+    "runs/five_pde_reliability_20261114/calibration/controlled_cylinder/X_42.pt": "f551d79ea464b910b552a2c2d67aeacf3bf29026fa4a941301b2da3a22077f17",
+    "runs/five_pde_reliability_20261114/calibration/cylinder/X_42.pt": "4f085bb84d4391139d3999fcbb00a35d1c1a4be08768d262651e49f8ca83fed2",
+    "runs/five_pde_reliability_20261114/calibration/foil/X_42.pt": "b8fe2bfe6ef7b1bb9123091d1a9dea6a26632b65c8a4af5d57b26df3f4bfc074",
+    "runs/five_pde_reliability_20261114/calibration/fsi/X_42.pt": "f55557388eef19cf6694b21f70d6fba12565df1da0b2caea0ba3fc509521b2f0",
+    "runs/five_pde_reliability_20261114/evaluated/controlled_cylinder/X_42.pt": "2cc53d53d4a2605d4f2f5b6ece2a9aee8468e765b88b833bd7e0a26701fc75d5",
+    "runs/five_pde_reliability_20261114/evaluated/cylinder/X_42.pt": "4a8fa1bd9ad31e3467a4939a124c143b8654c75d2a3bebc127553648b91bc76a",
+    "runs/five_pde_reliability_20261114/evaluated/foil/X_42.pt": "cbde1ab2d234661cd001fed61c142e69b97de30a81daecb06d2a48cebf3f91bc",
+    "runs/five_pde_reliability_20261114/evaluated/fsi/X_42.pt": "a357c6d07150030fa94a01ddca47cf8e5b90207f285b315d68f2cf9cd1eccf1a",
+    "runs/five_pde_reliability_20261114/noise_audit/controlled_cylinder.json": "cfe9940cb91a6b4bdfbc6330003e6b1d50aa27b43b238f681b75f6775f7d0f92",
+    "runs/five_pde_reliability_20261114/noise_audit/cylinder.json": "e2c85cda61c636495200edfc8eedc2b1de6d29d03c0d65694d9e19765c2ac1fd",
+    "runs/five_pde_reliability_20261114/noise_audit/foil.json": "b8ad3e0d68ebd3df8ec7658ba9a1377f3f4e7b172c6c6fa2a3671ff959cda92c",
+    "runs/five_pde_reliability_20261114/noise_audit/fsi.json": "6ab3d57a9ea19f1551b0c6d4d3c4bdbe7779aef04a302bfe64ae7a166f11df81",
+    "runs/five_pde_reliability_20261114/normalization_controlled_cylinder.json": "294cbe0511cdcaa903dc9939b10a5cf72484b28ddbcea82c851be15355acfcdf",
+    "runs/five_pde_reliability_20261114/normalization_cylinder.json": "233668944af60d65d6a1008e7156ad43025accc146cd0fbfe7ed8cdc596a7e67",
+    "runs/five_pde_reliability_20261114/normalization_foil.json": "41916413d6e731fb21d38abdbacce741b8492bc82f8099dd8b5b3fe1885a5e79",
+    "runs/five_pde_reliability_20261114/normalization_fsi.json": "4039936749b4dc328e9a3c0cdb319dea7adb5b3e56c5d4f7fd1de6dd717dbd12",
+    "runs/five_pde_reliability_20261114/risk_data/controlled_cylinder/complete.json": "d1b45f7f785f3651f95841ace678c5fa3ff04743a6609d65de419dcfea8ad256",
+    "runs/five_pde_reliability_20261114/risk_data/cylinder/complete.json": "f2b8dc0a991d5b6a976010a02c1d0a245ab02e9e23a5b0ac7c6f1977bade73e7",
+    "runs/five_pde_reliability_20261114/risk_data/foil/complete.json": "259828f92b6f732eb1afe939c39332af38a14175022a4cadc621a2b27ce57103",
+    "runs/five_pde_reliability_20261114/risk_data/fsi/complete.json": "2a1930e357c1084c003a15fa8158919d76208719eced8b187e148ac28e0ee132",
+    "runs/five_pde_reliability_20261114/splits.json": "19a861cd0e38c4aadc58434e5cf91e0003ff882c58dd8b9d88e48089f25cfff9",
+    "runs/five_pde_reliability_20261114/validation/controlled_cylinder.json": "cc532e2214abfdce57bb9dc0870e4c13df7441be5954a5576f5645caf6245e47",
+    "runs/five_pde_reliability_20261114/validation/cylinder.json": "176ecd02faa058a6709f9ffd6ad8d6221d7a170a5bf22ab0f312ecbd36b0d78d",
+    "runs/five_pde_reliability_20261114/validation/foil.json": "4c04eb06ef6b8a19f01dc93bd464bea84b62e7e42a8219e6c305618f22760e11",
+    "runs/five_pde_reliability_20261114/validation/fsi.json": "e06e5d99b1fc271bd429fe5581a9aa31b4275ce3d0e45383fb1f4012cdec4519",
+    "runs/recoverability_20261118/cross_scene_provenance.json": "d74574d35e8c6a9c7200a395851497a3b2610f5763f5b4cab1a7814b9bbe330a",
+    "runs/recoverability_20261118/cross_scene_trajectories.csv": "d890aa2f9ac97d32857124dec0d05e2bf29d6170ea669f2f24e74150a29094b0"
+  },
+  "roles": {
+    "forced_dev": {
+      "calibration": 1,
+      "development": 3,
+      "records": 15,
+      "recoverability_transfer": 0,
+      "risk_training_records": 11,
+      "train": 11
+    },
+    "forced_fit": {
+      "calibration": 4,
+      "development": 6,
+      "records": 29,
+      "recoverability_transfer": 0,
+      "risk_training_records": 19,
+      "train": 19
+    },
+    "forced_test": {
+      "calibration": 6,
+      "development": 2,
+      "records": 30,
+      "recoverability_transfer": 0,
+      "risk_training_records": 22,
+      "train": 22
+    },
+    "forced_transfer": {
+      "calibration": 6,
+      "development": 2,
+      "records": 30,
+      "recoverability_transfer": 0,
+      "risk_training_records": 22,
+      "train": 22
+    },
+    "fresh_deforming": {
+      "calibration": 3,
+      "development": 5,
+      "records": 33,
+      "recoverability_transfer": 5,
+      "risk_training_records": 19,
+      "test": 6,
+      "train": 19
+    },
+    "fresh_driven_sim": {
+      "no_typed_match": 30,
+      "records": 30,
+      "recoverability_transfer": 0,
+      "risk_training_records": 0
+    },
+    "known_driven_ends": {
+      "calibration": 6,
+      "development": 2,
+      "records": 30,
+      "recoverability_transfer": 0,
+      "risk_training_records": 22,
+      "train": 22
+    },
+    "known_driven_middle": {
+      "calibration": 6,
+      "development": 2,
+      "records": 30,
+      "recoverability_transfer": 0,
+      "risk_training_records": 22,
+      "train": 22
+    },
+    "paired_sim": {
+      "no_typed_match": 26,
+      "records": 26,
+      "recoverability_transfer": 0,
+      "risk_training_records": 0
+    },
+    "past_cylinder": {
+      "records": 20,
+      "recoverability_transfer": 2,
+      "risk_training_records": 0,
+      "test": 20
+    },
+    "station_dev": {
+      "calibration": 2,
+      "development": 2,
+      "records": 12,
+      "recoverability_transfer": 2,
+      "risk_training_records": 8,
+      "train": 8
+    },
+    "station_fit": {
+      "calibration": 5,
+      "development": 6,
+      "records": 34,
+      "recoverability_transfer": 3,
+      "risk_training_records": 23,
+      "train": 23
+    },
+    "station_known": {
+      "calibration": 4,
+      "development": 3,
+      "records": 26,
+      "recoverability_transfer": 1,
+      "risk_training_records": 19,
+      "train": 19
+    },
+    "station_middle": {
+      "calibration": 4,
+      "development": 3,
+      "records": 26,
+      "recoverability_transfer": 1,
+      "risk_training_records": 19,
+      "train": 19
+    }
+  },
+  "scope": "Two adjacent Forecast runs and original Corrector manifests. Absence is not proof of non-use.",
+  "typed_records": 393
+}

@@ -7,7 +7,7 @@ from .followup import verify,model
 from .stopping import PLANS
 from .analyze import intervals
 from .reporting import markdown
-LABEL={'known_driven_ends':'受迫实测，已评分两端','known_driven_middle':'同一受迫实测的新时段','fresh_driven_sim':'配对受迫数值，新文件','fresh_deforming':'形变实测，7 个新 Re'}
+LABEL={'known_driven_ends':'受迫实测，已评分两端','known_driven_middle':'同一受迫实测的中段','fresh_driven_sim':'配对受迫数值','fresh_deforming':'形变实测，7 个 Re'}
 BINS={'1–200':(0,10),'161–200':(8,10),'损失均值':None,'1–400':(0,20),'1–800':(0,40),'1–1200':(0,60),'1161–1200':(58,60)}
 def hull(cost,rate,budget):
     options=[]

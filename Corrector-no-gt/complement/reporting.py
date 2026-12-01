@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from .data import ROOT,OUT
 from .seal import verify
 
-LABEL={'station_middle':'静止实测，同一记录的新时段','paired_sim':'静止数值，配对的新轨迹','forced_test':'受迫实测，来源匹配','forced_transfer':'相同受迫文件，静止来源直接迁移'}
+LABEL={'station_middle':'静止实测，同一记录的中段','paired_sim':'静止数值，配对轨迹','forced_test':'受迫实测，来源匹配','forced_transfer':'相同受迫文件，静止来源直接迁移'}
 PERIOD=['1–20','21–80','81–160','161–200','1–200','361–400','1–400','761–800','1–800','1161–1200','1–1200']
 ORDER=['station_middle','paired_sim','forced_test','forced_transfer']
 def markdown(headers,rows):
@@ -109,7 +109,7 @@ def render():
 def plot():
     df=pd.read_csv(OUT/'by_re.csv.gz')
     fig,axs=plt.subplots(1,3,figsize=(13,4.1),constrained_layout=True)
-    names={'station_middle':'Stationary PIV\nnew time segment','paired_sim':'Paired\nsimulation','forced_test':'Forced PIV\nmatched source','forced_transfer':'Forced PIV\nstationary source'}
+    names={'station_middle':'Stationary PIV\nmiddle segment','paired_sim':'Paired\nsimulation','forced_test':'Forced PIV\nmatched source','forced_transfer':'Forced PIV\nstationary source'}
     for pos,(span,title) in enumerate([('1–200','First 200 frames'),('161–200','Frames 161–200')]):
         ax=axs[pos]
         for j,tag in enumerate(ORDER):
