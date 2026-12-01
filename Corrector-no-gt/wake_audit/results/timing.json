@@ -1,0 +1,10 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch_version": "1.14.0a0+44dac51",
+  "scope": "pageable host float32 input to materialized contiguous host float32 output",
+  "seed": 42,
+  "independent_prefixes": 8,
+  "repetitions": 3,
+  "warmup": 2,
+  "notes": "single-trajectory inference; reference library resident after separate cold measurement"
+}

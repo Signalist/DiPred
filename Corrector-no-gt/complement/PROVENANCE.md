@@ -26,3 +26,7 @@ Forecast 使用另一套扩散主干。其训练池的每个文件都参与了�
 source env.sh
 python -m complement.workspace_usage --forecast-runtime ../Forecast/Runtime
 ```
+
+## 后续跨项目使用史核查
+
+TransPDE 的完整实测验证和测试都覆盖了 96 条受迫圆柱轨迹，两个清单各含 5,067 个窗口。当前模型按雷诺数留出的记录此前已被相邻项目评分。相邻项目的数值训练池还包含本账本中的 26 条稳态和 30 条受迫圆柱数值记录。逐文件身份、权重和归一化来源见[后续审计](../wake_audit/HISTORY.md)。
