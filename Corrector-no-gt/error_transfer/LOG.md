@@ -65,3 +65,19 @@ python -m error_transfer.innovation bank forced
 python -m error_transfer.innovation fit forced --crossfit --arms ordered unordered no_carry no_pulse no_current
 python -m error_transfer.innovation score forced --crossfit --arms ordered unordered no_carry no_pulse no_current reverse
 ```
+
+## 受迫圆柱候选冻结
+
+主候选每窗都计算原生主干。首窗在空间频带中估计有符号的联合修正。后续窗口用初始化和第一次主干预报检索训练轨迹的条件速度路径，保留 16 个速度模态，正交补的背景取匹配源记录的长期均值。每个速度通道分阶段拟合两个标量，分别乘当前整场参考与主干之差、初始化平均场与源背景在正交补内之差。在种子 42 的末阶段，两个通道的第一系数约为 0.750 和 0.741，发布场继续保留当窗主干。删除后续主干、开环使用原始主干历史、移除首次谱修正和重训无序时间输入均作为独立对照。
+
+开发网格取两个 Re 的 15 条文件，每 420 帧开始一次 400 帧预报，共 135 次发布。种子 42 的 1–200 帧 MSE 分别为主候选 0.0010911、重新训练的无序 0.0011115、无后续主干 0.0012126、自主主干开环 0.0011291、之前的重训开环 0.0011485、简单交接 0.0011630。主候选和交接在 161–200 帧分别为 0.0015158 与 0.0015142。四个历史确认 Re 及全部比较已固定，文件内容列于 [确认清单](results/freeze_forced.json)。选模时未使用本轮模型在这些记录上的分数。
+
+```bash
+source env.sh
+python -m error_transfer.projected means forced
+python -m error_transfer.boundary_path first forced
+python -m error_transfer.modal forced --crossfit
+python -m error_transfer.compare_paths forced --arms modal_ordered_oof modal_unordered_oof modal_prior_oof modal_open_oof modal_no_pulse_oof native strong open
+```
+
+`first` 只拟合真实初始化的 20 帧边界响应，种子 42 的翼型独立重建与早期拟合的对应权重最大绝对差为零。强 FNO 的跨拟合只发生在离线标量校准，部署使用一个完整训练的冻结主干。其余数据、源原型和条件路径库的重建命令见前节。其他训练种子将 `--seed 7` 或 `--seed 109` 同时传给 `first`、`modal` 和评分命令。

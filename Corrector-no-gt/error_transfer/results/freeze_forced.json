@@ -1,0 +1,465 @@
+{
+  "domain": "forced",
+  "primary": "modal_ordered_oof",
+  "arms": [
+    "modal_ordered_oof",
+    "modal_unordered_oof",
+    "modal_no_pulse_oof",
+    "modal_prior_oof",
+    "modal_open_oof",
+    "modal_flip_start_oof",
+    "modal_equal_plus_oof",
+    "modal_equal_minus_oof",
+    "modal_energy_oof",
+    "boundary_isotropic_oof",
+    "boundary_isotropic_unordered_oof",
+    "cond_independent",
+    "native",
+    "strong",
+    "open",
+    "reference",
+    "anchor",
+    "linear",
+    "mean",
+    "small_handoff",
+    "local_handoff"
+  ],
+  "roles": {
+    "fit": [
+      {
+        "file": "1781_0.5.h5",
+        "re": 1781.0
+      },
+      {
+        "file": "1781_0.7.h5",
+        "re": 1781.0
+      },
+      {
+        "file": "1781_0.9.h5",
+        "re": 1781.0
+      },
+      {
+        "file": "1781_1.2.h5",
+        "re": 1781.0
+      },
+      {
+        "file": "3562_0.6.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_0.7.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_0.8.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_1.0.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_1.2.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_1.3.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "3562_1.4.h5",
+        "re": 3562.0
+      },
+      {
+        "file": "6281_0.5.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_0.6.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_0.7.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_0.8.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_0.9.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_1.0.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_1.1.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_1.3.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "6281_1.4.h5",
+        "re": 6281.0
+      },
+      {
+        "file": "9000_0.6.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_0.7.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_0.8.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_0.9.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_1.0.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_1.1.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_1.2.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_1.3.h5",
+        "re": 9000.0
+      },
+      {
+        "file": "9000_1.4.h5",
+        "re": 9000.0
+      }
+    ],
+    "dev": [
+      {
+        "file": "4406_0.5.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_0.6.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_0.8.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_0.9.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_1.0.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_1.1.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_1.2.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_1.3.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "4406_1.4.h5",
+        "re": 4406.0
+      },
+      {
+        "file": "8062_0.5.h5",
+        "re": 8062.0
+      },
+      {
+        "file": "8062_0.6.h5",
+        "re": 8062.0
+      },
+      {
+        "file": "8062_0.8.h5",
+        "re": 8062.0
+      },
+      {
+        "file": "8062_1.2.h5",
+        "re": 8062.0
+      },
+      {
+        "file": "8062_1.3.h5",
+        "re": 8062.0
+      },
+      {
+        "file": "8062_1.4.h5",
+        "re": 8062.0
+      }
+    ],
+    "test": [
+      {
+        "file": "2625_0.5.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_0.6.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_0.7.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_0.8.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_0.9.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_1.1.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_1.2.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_1.3.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "2625_1.4.h5",
+        "re": 2625.0
+      },
+      {
+        "file": "5343_0.6.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_0.7.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_0.8.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_0.9.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_1.0.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_1.2.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "5343_1.3.h5",
+        "re": 5343.0
+      },
+      {
+        "file": "7125_0.5.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_0.6.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_0.8.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_0.9.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_1.1.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_1.2.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_1.3.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "7125_1.4.h5",
+        "re": 7125.0
+      },
+      {
+        "file": "9843_0.6.h5",
+        "re": 9843.0
+      },
+      {
+        "file": "9843_0.7.h5",
+        "re": 9843.0
+      },
+      {
+        "file": "9843_0.8.h5",
+        "re": 9843.0
+      },
+      {
+        "file": "9843_0.9.h5",
+        "re": 9843.0
+      },
+      {
+        "file": "9843_1.0.h5",
+        "re": 9843.0
+      },
+      {
+        "file": "9843_1.3.h5",
+        "re": 9843.0
+      }
+    ]
+  },
+  "history": "These public source-disjoint test records have been used in earlier work, including related local projects. No current-candidate test trajectories were opened for selection.",
+  "primary_spans": [
+    [
+      1,
+      200
+    ],
+    [
+      161,
+      200
+    ]
+  ],
+  "secondary_spans": [
+    [
+      1,
+      20
+    ],
+    [
+      1,
+      400
+    ],
+    [
+      361,
+      400
+    ],
+    [
+      1,
+      800
+    ],
+    [
+      761,
+      800
+    ]
+  ],
+  "horizon": 1200,
+  "grid_stride": 420,
+  "forecast": "Only the first twenty observations. No real state thereafter. Each feedback arm reissues the actual frozen predictor on its own previous twenty outputs.",
+  "score": "From one full-horizon release score all spans. Average origins within files, files within Re and weight Re equally. Show paired condition effects and wins. Repeated training samples are not new physical conditions.",
+  "training_seeds": [
+    42,
+    7,
+    109
+  ],
+  "primary_backbone": 42,
+  "additional_backbone_transfer": [
+    7,
+    109
+  ],
+  "additional_runs": "Training seeds 7/109 on primary and order-erased comparator with fixed backbone. Backbone transfer retains the seed-42 corrector and swaps only the native FNO, compared with matching native, handoff and open.",
+  "sha256": {
+    "analog.py": "358635808e8a3d6efd5e6f57ed9c113787266cd03e0344b32216579b8aade306",
+    "complement/data.py": "c41269b64409dcf824b96e5de06a09656cb6a21306c090103eea36ba8deb46a2",
+    "complement/results/ledger.json": "15a14d953d78dab520a75830b71cba8e3e6a024625e91d2a083fbe9fdd5ff9ab",
+    "complement/weights/analog_forced.pt": "2f58336ec284d2246a88f32a469806787740bd6e52c7478473f6a84fc9cdb1e7",
+    "complement/weights/fno_forced_109.pt": "77d2cc805042a0ebd336ec142b9c1f17575cb6f17333e54641f97e541d242dc3",
+    "complement/weights/fno_forced_42.pt": "ff92983d454bf2277040cf48d80d163edbbeec533b1a33f33415bbfb88be0284",
+    "complement/weights/fno_forced_7.pt": "634be74fed8e36089bf9bde9dee014292351bc725fc42ac2ab6272a9978c3702",
+    "complement/weights/pod_forced.pt": "0b7a0639e3ab7efa20d8918f567e871d3cd3e2d2f910895aadbbeea2c7fa7cf0",
+    "complement/weights/release_forced_109_open_ordered.pt": "1496f2523380b626ccb223fa6d1f7fa8a07156a43eb3767afeb0223a5f5a74d7",
+    "complement/weights/release_forced_42_open_ordered.pt": "558619ff5d046ee5fa77f3e804bc6fecc3a6b0da727af9cd474af9511dc3bb0a",
+    "complement/weights/release_forced_7_open_ordered.pt": "2983c4091bbb4375fc5d4d1236469a252418d87b81a5a51a6c3cbff85d614e73",
+    "correct.py": "75d756e27c999cb8f335adb7865177cc3b90dcc9870dfd2a5841b731ed4ad0a3",
+    "error_transfer/anchored_response.py": "4951706a2eec6fa31886681954c2d57bd4b6fcd3c5231607f5f4a7715bb2bb20",
+    "error_transfer/boundary_path.py": "e17b7a8eeb34b7df263567cf10b7c78185f25ca9d42f05a051739e779f5b690b",
+    "error_transfer/check_gradient.py": "0b3c09626f4aac1f939b983db3cf32cd25dd1c523038617b4a6225a9d2bcd4ba",
+    "error_transfer/compare_paths.py": "1efb87542eb92740383964cfcfe3a82beefc69f05e0b63cea735ad15e9f46b97",
+    "error_transfer/components.py": "9f11407efac61988c2f5c69b1597ed2275907e7eafc00401610acf4cb44a76ff",
+    "error_transfer/conditional_path.py": "57b048bec63d1116b4add3144896ad6b87d86123542a5bfdafde60393f1384b8",
+    "error_transfer/crossfit.py": "f38e1931a5408c0f63a5ce37f239a327afb26f8cb88ab9b526405f0ca3117b07",
+    "error_transfer/data.py": "3dc1231ecaf1c4f3d0638c378c4a393ad08d13f3e74257ce6f8be7d04c80ee5c",
+    "error_transfer/fit_boundary_batch.py": "f2a5b9adea4e05f712df23ae691ebd6c5b558bfb7cb9fad83999853e1f2605c9",
+    "error_transfer/innovation.py": "147f027cd971e6f1b2b605485634a8de654479f9b9e4f48beaf6d020840efcae",
+    "error_transfer/lag_filter.py": "7946bcbd37ba760ed2de7f7a1b8886996f1aba56d2600e8171624905bff69ae0",
+    "error_transfer/metrics.py": "8053dc1fbd7088bb17698bcc83061eafc4ef09be824260f718e00518f3a1904d",
+    "error_transfer/modal.py": "d7d714da3c572b9b9aadcafce35c55241c2d648668e1d9cd551366bececce8c4",
+    "error_transfer/model.py": "82dfe87dec5f21258b3d8f9f6473f3f13026bfee431e18f1936c3417b3c4e1c6",
+    "error_transfer/neighbors.py": "f08038a8bbdb2241cd76a8061f3202a56d6c80eb32e4badcbf013fbded146998",
+    "error_transfer/paired.py": "e00a2be582d9080f8b2cb3494f989e3743323172b21e8a45c387c8b3558e5928",
+    "error_transfer/phase_transport.py": "95df34bd5d852045c84667749c4e22a2786d5a41294d01678acc33489bf383d1",
+    "error_transfer/projected.py": "143bd1806ed4e478e0c5d7aab370ded37b7b05430c3e1451f4b2dfd07f3ce29e",
+    "error_transfer/pulse_probe.py": "cc38c460b7c4652240186921c73346657a69c52af3276d109736dbd9bff800f7",
+    "error_transfer/receipt.py": "0ff30b7a28d7697dbce5696861cfde1b636c3a96001b3d8616899aa311d378ab",
+    "error_transfer/response.py": "38daa4c868b01a8db40c8bc9fcd9436cd8d9cf80838a7651946140d227679bf5",
+    "error_transfer/study.py": "3b2fb6dc77d955ddc74fc12c52eac29558d34420b1e7c88cb0d7b2db2ca965f5",
+    "error_transfer/summary.py": "2c3b2d62489b31efc2c8338a353465fa48ab09ade208a80fec4f83d55fe1dd2c",
+    "error_transfer/timing.py": "689d89f7f52879f7d27284f1a6a0bc68cd1457d6dde058a5898fec83ce7e36cc",
+    "error_transfer/trajectory_gain.py": "6c365917a2010fb062ee22527e83f799e39a343f615086290f09f42a6209e9aa",
+    "error_transfer/weights/boundary_path_forced_isotropic_oof_109_b42.pt": "9007b437776adb26250ec3d200563791741330ea578e6acf7253991a3aac4936",
+    "error_transfer/weights/boundary_path_forced_isotropic_oof_42_b42.pt": "371c770bb85ef3f9535838d76d16de7d2b49d8f7c15ba581ca2a458d4ddf3ca7",
+    "error_transfer/weights/boundary_path_forced_isotropic_oof_7_b42.pt": "23c880ad8f6562bb0ead0b8be4b3234b7eb211c5ae4025e935049e9ffcb64199",
+    "error_transfer/weights/boundary_path_forced_isotropic_unordered_oof_109_b42.pt": "35bfe1e82a76613e207d2f76d760d167cf907d9471e5a59880096cb3e73a217f",
+    "error_transfer/weights/boundary_path_forced_isotropic_unordered_oof_42_b42.pt": "b19db7c575261464ab1386c99f09179b9f336fc1747e5e588979aad2fb6aef63",
+    "error_transfer/weights/boundary_path_forced_isotropic_unordered_oof_7_b42.pt": "c84c01ac4e0e0db10441af5ca9a3d324fe1eb6c398d6cce61ac1fe3de20c3d8e",
+    "error_transfer/weights/gain_bank_forced.pt": "087c183b91febec0490e4358be03a95a7abc14b2ac55177eb0d7bf268eff0861",
+    "error_transfer/weights/initial_forced_ordered_109_b42.pt": "515b323d4bf262bb00a318ced16a53a2063d770eab8210eafaed83adfeb71187",
+    "error_transfer/weights/initial_forced_ordered_42_b42.pt": "58a8c9ae8feb14853d78d4cb2d89b4d590ed1b0ab120df87c003885bae3692f0",
+    "error_transfer/weights/initial_forced_ordered_7_b42.pt": "51e6007b23eee7b1f4bb2823fb70f8c39222b9a7f466edde6877ff33517d797f",
+    "error_transfer/weights/initial_forced_unordered_109_b42.pt": "98856a6096dddfd3119cf8be725514a9abc288d6920b5c9e2ef9719e4e31a4ab",
+    "error_transfer/weights/initial_forced_unordered_42_b42.pt": "11c031c5e94b7c5b9e73bbe4f6879b6e49544e0d3707db13fcb02c753f97793f",
+    "error_transfer/weights/initial_forced_unordered_7_b42.pt": "0be734db2862b1537a857ae49bde0b790c6ab17f616658385684846361ce8437",
+    "error_transfer/weights/modal_forced_no_pulse_oof_109_b42.pt": "1f42e86354d92d1f6c3cb432f006d549769757ab370bfe66f1d85a06f9345ff2",
+    "error_transfer/weights/modal_forced_no_pulse_oof_42_b42.pt": "ce286127187e18ac6051a65450337422e9e3010dfff8730cfe8d858104bb798a",
+    "error_transfer/weights/modal_forced_no_pulse_oof_7_b42.pt": "18afab1616d32af9e57cb804bdd323bce22b81a1505e485ba329d81ee81bb0e6",
+    "error_transfer/weights/modal_forced_open_oof_109_b42.pt": "ea23d3338949d33a8241e1785a61502fc207bf1bf19a7f48cde54195fc0015da",
+    "error_transfer/weights/modal_forced_open_oof_42_b42.pt": "df40e45c0a1219a2f6dbf490386f39782ee79f929c2b23f25930ffcef88c0f5b",
+    "error_transfer/weights/modal_forced_open_oof_7_b42.pt": "8f9bfe62fb5315bb28ae4d37dc3dd8e49e23bf610c05f8f38b34a321f97521bc",
+    "error_transfer/weights/modal_forced_ordered_oof_109_b42.pt": "378d2bc403fee26197b9f5d411ceefddfd13df568a74e8117bfa23b5daabf3ac",
+    "error_transfer/weights/modal_forced_ordered_oof_42_b42.pt": "e77c74e6e8154c380dc8b0bb4a713964628c474aa862607ba1701985eb9709cd",
+    "error_transfer/weights/modal_forced_ordered_oof_7_b42.pt": "a8da91a1666e00b6f08c03663ab84d50a539f8f7127f1566845896135abd4c84",
+    "error_transfer/weights/modal_forced_prior_oof_109_b42.pt": "3b2126d0513bd73275c41a14128c05e461ef1758e86a00e2029f07f66a2bc446",
+    "error_transfer/weights/modal_forced_prior_oof_42_b42.pt": "6db27ac46aff7a2d2b88625fe2523ab8b3196588ab2556b78c37ce750f33ee87",
+    "error_transfer/weights/modal_forced_prior_oof_7_b42.pt": "ef405895c680f78ebc055d1bf0104fbc6ec51c0031ad2ccd911b90d615629cbb",
+    "error_transfer/weights/modal_forced_unordered_oof_109_b42.pt": "92e377693835488e7f7939f9305e4d2d880d92d6fa6e66e68b6c0db43ccd3d02",
+    "error_transfer/weights/modal_forced_unordered_oof_42_b42.pt": "2960a8501bbed2269625cbea80ffde1e773d4198f733b0553f82f985f6d217b2",
+    "error_transfer/weights/modal_forced_unordered_oof_7_b42.pt": "8143bb28f6911e62fd0326a3d7d2bd5d49dba903671ce682d51644ea4b5174a9",
+    "error_transfer/weights/path_bank_forced_no_preview_b42.pt": "c0407329bcf47efe4ea5f2e8e96f4cdcd2d3678ccf297b97ab6c2d9abaa9a410",
+    "error_transfer/weights/path_bank_forced_ordered_b42.pt": "bb6a9ca581934847097ebfa3bb9855e0ee843530023e0776eccd2ab8f9047460",
+    "error_transfer/weights/path_bank_forced_unordered_b42.pt": "fe273a506547c394b3c862d802567df9d6dcb107f38b34ece065fc8e67ad2e0f",
+    "error_transfer/weights/physical_means_forced.pt": "23f063e3cd665eedb5b63942327de2266f40b2ff97fdda747d2f2417ce0a4a03",
+    "flow.py": "ad4f1e5635a1b51dfd578d7ac85f9df334a4044e84e6dd9fd81905a7d2f42f96",
+    "long_piv/vendor/fourier2d.py": "2463508fb43663ab4a237a254953f8df3e6692d859c46556979bc59960bf3619",
+    "neural.py": "c734d0125db4419ba4287a1c3d75310177741d2346e3bc5ae9681011b1651ed3",
+    "residual_evolution/core.py": "dcb8629fa689fb6866d7ffaab603270f96396ba6ab0536f8569a277e753181e5",
+    "residual_evolution/position.py": "8679b2a2345a6777fe2dcf89f60ca1e2d233baf3256195b043a9fa9da99ed252",
+    "spatial_subspace/common.py": "1540c99656a4e77edb53ab2c9050fe0fa91565e9d38b9096ec24d1cf56dd8e5e",
+    "wake_audit/analogs.py": "c75ba1c2066593d411cec8fe1e2ec4bfbf8a12a7f5fdc31128f7fc45f31750d1",
+    "wake_audit/engines.py": "28f59e8e579ffa749331aea5fe7b6b870cfacadc6d4be372c11d54ddad1b1aca",
+    "wake_audit/evaluate.py": "9da45d1ec77ab8c21af197142a8b068e7dd646a3d7e1004b272b4ff70f605c1c",
+    "wake_audit/local.py": "9390b77ad860d7c0835e343845242e8bc530cbe5005954513acf11943657ad89",
+    "wake_audit/models/linear.pt": "11135684e974aabfe7550a424e906c0424d7ae4a6db6ff4eb8b4c2ed0ec943f4",
+    "wake_audit/models/small_forced_109.pt": "6d11366b41eae001810ef33e470b6f0dc96f3c46c8b0c90f3a8942910c2bab18",
+    "wake_audit/models/small_forced_42.pt": "ed7cfedd66930feb368f9e33a27c1eeff264ede784a9a0f2f2763f29817402a4",
+    "wake_audit/models/small_forced_7.pt": "391c03f3f415782b54a9a80e2cf78d3677a872e0426f8e3653a9c6770ba804ee",
+    "wake_audit/results/selection.json": "edb156d9dc355da9abf0244d21d3db2fb6c881f5a0d91b4d02179589db60488d"
+  }
+}

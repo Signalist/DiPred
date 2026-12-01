@@ -1,7 +1,6 @@
 """Correct a frozen forecast in coherent velocity modes and their orthogonal complement."""
 import argparse
 import time
-import numpy as np
 import torch
 from .data import ROOT,Episodes,groups
 from .model import System,phase
@@ -27,7 +26,7 @@ def file(d,mode,seed,backbone):
 class Projected:
     def __init__(self,d,backbone,arm):
         self.arm=arm
-        self.mode='unordered' if arm=='unordered' else 'ordered'
+        self.mode='unordered' if arm in ('unordered','fixed_unordered') else 'ordered'
         self.memory=Memory(d,backbone,self.mode)
         self.response=Response(d,self.mode,backbone)
         self.system=self.response.system
@@ -37,7 +36,7 @@ class Projected:
     def initialize(self,x,H,exclude,group):
         self.x=x;self.h=x
         self.s=x.square().mean((1,2,3,4)).sqrt().clamp_min(1.e-8)
-        self.b=self.system.base(x)
+        self.b=self.system.base(x);self.free=x
         self.q=self.memory.initialize(x,self.b,self.s,group,H)
         weights=self.memory.w[:,:,None,None,None]
         source=(self.templates[self.memory.index]*weights).sum(1)[:,:,None]*self.s[:,None,None,None,None]
@@ -50,7 +49,7 @@ class Projected:
             p=self.system.center(x,x,self.b,ref,0)
             if self.response.fixed is not None:p=self.b+self.response.fixed(x,x,self.b,0,ref[:,:,:1],p-self.b)
             f=self.response.bands.features(x/self.s0,x/self.s0,self.b/self.s0,ref/self.s0,p/self.s0,self.mode)
-            self.start=p+self.s0*self.response.residual(f,self.init_weights,self.response.budget(x,ref,self.s0),'ordered')
+            self.start=p if self.arm=='fixed_no_pulse' else p+self.s0*self.response.residual(f,self.init_weights,self.response.budget(x,ref,self.s0),'ordered')
 
     def orthogonal(self,v):
         basis=self.memory.state['basis']
@@ -58,11 +57,28 @@ class Projected:
         return (z-(z@basis)@basis.T).reshape(len(v),-1,2,32,64).transpose(1,2)
 
     def step(self,t,w,action):
-        b=self.b if t==0 else self.system.base(self.h.contiguous())
+        if t==0:b=self.b
+        elif self.arm=='fixed_prior':b=None
+        else:b=self.system.base((self.free if self.arm=='fixed_open' else self.h).contiguous())
+        self.free=b
         if t==0 and self.arm!='no_pulse':
             self.h=self.start
             return self.h,None,None
         m=self.memory
+        if self.arm.startswith('fixed'):
+            # The two orthogonal spatial projections sum to a full physical velocity reference.
+            mean_proj=m.state['mu']@m.state['basis']/64
+            reference=m.decode(self.q[:,t:t+20]+mean_proj,self.s)+self.anchor
+            template_delta=(self.initial-self.anchor).expand_as(reference)
+            if self.arm=='fixed_prior':
+                b=reference
+                f=template_delta.unsqueeze(-1)
+            else:
+                delta=reference-b
+                if action=='reverse':delta=delta.flip(2)
+                f=torch.stack((delta,template_delta),-1)
+            self.h=(b+torch.einsum('bctyxk,ck->bctyx',f,w[phase(t)])).contiguous()
+            return self.h,b,f
         delta=self.q[:,t:t+20]-m.encode(b,self.s)
         low=m.decode(delta,self.s)
         avg=low.mean(2,keepdim=True)
@@ -71,9 +87,6 @@ class Projected:
                 (self.initial-self.anchor).expand_as(b),hm-high]
         if action=='reverse':values[1]=values[1].flip(2)
         if self.arm=='no_ac':values[1]=torch.zeros_like(b)
-        if self.arm=='fixed':
-            # Same simple relaxation on every resolved component; retain one static template direction.
-            values=[values[0]+values[1]+values[2]+values[4],values[3]]
         f=torch.stack(values,-1)
         self.h=(b+torch.einsum('bctyxk,ck->bctyx',f,w[phase(t)])).contiguous()
         return self.h,b,f
@@ -89,7 +102,7 @@ def run(d,arm,seed,backbone,role,H,cross):
         aux=replicas()
         batches=[g for re in sorted({r['re'] for r in cases}) for g in groups([r for r in cases if r['re']==re],8)]
     else:batches=list(groups(cases,8))
-    width=2 if mode=='fixed' else 5
+    width=1 if mode=='fixed_prior' else (2 if mode.startswith('fixed') else 5)
     out=[];w=torch.zeros(4,2,width,device='cuda')
     if not training:w=torch.load(file(d,key,seed,backbone),map_location='cuda')['w']
     gram=torch.zeros(4,2,width,width,device='cuda',dtype=torch.float64);xy=torch.zeros_like(w,dtype=torch.float64)
