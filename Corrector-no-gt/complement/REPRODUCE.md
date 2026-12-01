@@ -119,3 +119,5 @@ python -m complement.mean_baseline .cache/complement/independent-viv
 ```bash
 python -m complement.export_check --repo "$(git rev-parse --show-toplevel)" --commit HEAD --facility-data .cache/complement/independent-viv
 ```
+
+在 complement 目录运行 `sha256sum --quiet -c SHA256SUMS` 可检查发布文件。独立检出的逐窗重放收据位于 results/export_check.json，记录被检验的 Git 提交、原有 10 次生产预测及外部水槽 300 次预测的误差差异。
