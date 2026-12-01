@@ -131,12 +131,20 @@ class LocalState:
 
 class Corrector:
     def __init__(self,mode,base):
-        self.mode=mode;self.base=base;self.local=LocalState(mode)
+        self.mode=mode;self.base=base
+        self.locked=mode.startswith('locked_')
+        covariance='permuted' if mode=='locked_unordered' else mode.split('locked_')[-1]
+        self.local=LocalState(covariance)
 
     def prepare(self,x,matched,H):
         ids,weights,_,self.ref,_=matched
         self.x=x;self.h=x;self.bar=x.mean(2,keepdim=True)
-        self.local.prepare(x,ids,weights,H)
+        prefix=x
+        if self.mode=='locked_unordered':
+            # Retain the per-site distribution of the four block means while erasing their order.
+            means=x.reshape(len(x),2,4,5,32,64).mean(3)
+            prefix=means.sort(2).values.repeat_interleave(5,dim=2)
+        self.local.prepare(prefix,ids,weights,H)
         return self
 
     def step(self,t,w,b):
@@ -145,6 +153,8 @@ class Corrector:
         p=b+self.base.flat(x,self.h,b,t,self.ref,p-b)
         pm=p.mean(2,keepdim=True)
         values=[self.ref-pm,self.bar-pm,p-pm,self.local.bias,self.local.transient[:,:,t:t+20]]
+        if self.locked:
+            values=values[-2:]
         if self.mode=='no_transient':values[-1]=torch.zeros_like(p)
         if self.mode=='no_bias':values[-2]=torch.zeros_like(self.bar)
         if self.mode=='simple':
@@ -162,7 +172,7 @@ def run(names,role,H,seed):
     begin=time.perf_counter();train=role=='fit';data=Episodes('dipred',role)
     cases=data.cases(H,role,seed);base=FieldPath('dipred')
     models=[Corrector(n,base) for n in names]
-    dims=[3 if n=='simple' else 5 for n in names]
+    dims=[2 if m.locked else 3 if m.mode=='simple' else 5 for m in models]
     gram=[torch.zeros(4,2,n,n,device='cuda',dtype=torch.float64) for n in dims]
     xy=[torch.zeros(4,2,n,device='cuda',dtype=torch.float64) for n in dims]
     w=[torch.zeros(4,2,n,device='cuda') if train else torch.load(path(a,seed),map_location='cuda')['w'] for a,n in zip(names,dims)]

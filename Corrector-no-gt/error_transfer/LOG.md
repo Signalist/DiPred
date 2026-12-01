@@ -120,3 +120,32 @@ python -m error_transfer.local_covariance bank
 python -m error_transfer.local_covariance fit
 python -m error_transfer.local_covariance score --role dev --horizon 400
 ```
+
+## 翼型初始观测中的持续偏差
+
+保留原固定半幅策略的水平与振幅，仅重新拟合局部协方差的持续项与瞬态项。有序、重训无序、原固定策略的 1–200 帧 MSE 为 0.00028911、0.00028938、0.00028943。这个增量很小。
+
+新的估计从初始观测减去匹配训练模板。把四段连续的五帧均值变换到重叠空间块的局部傅里叶系数，用源记录的时滞协方差估计这四个观测的共同偏差及其采样方差。仅将超出预期采样方差的部分作为持续偏差，其余部分按源记录跨时协方差预测。自主滚动时每窗计算实际主干及原固定半幅输出，再用每阶段、每通道两个系数校正其均值和波动。两个系数在 46 个源文件的 184 个起点上闭环拟合三遍。无序对照将四段观测的协方差及预测协方差在排列下平均，单独闭环训练。原主干输入仍保持真实帧序。排列这四段训练观测时，对照的持续场最大变化为 1.5×10⁻⁸，正确时序模型为 0.00245。
+
+| 方法 | DiPred，1–200 | DiPred，161–200 | DiPred，1–400 | 同一翼型 FNO，1–200 |
+|---|---:|---:|---:|---:|
+| 纯主干 | 0.00035860 | 0.00045322 | 0.00047722 | 0.00033321 |
+| 原固定半幅 | 0.00028943 | 0.00031588 | 0.00029683 | 0.00029874 |
+| 新的有序估计 | 0.00028803 | 0.00031479 | 0.00029548 | 0.00029629 |
+| 重训可交换对照 | 0.00028835 | 0.00031438 | 0.00029581 | 0.00029660 |
+| 同容量简单均值对照 | 0.00029255 | 0.00032424 | 0.00029930 | 0.00030192 |
+
+这些是 12 个开发文件在 0、400 起点的 24 次发布，按物理工况等权。单独使用可滚满 840 帧的 12 个初始起点，DiPred 有序、可交换与原固定半幅的 1–840 帧 MSE 为 0.00030107、0.00030128、0.00030470。FNO 使用原翼型训练源及现有种子 42 检查点，直接移用 DiPred 的修正系数。FNO 的开发收益主要来自高雷诺数工况。两个主干上，1–200 帧的排序贡献都小于相对固定半幅的总收益，DiPred 的 161–200 帧可交换对照更好。
+
+时空协方差及观测采样误差用于有限观测的流速估计已有直接先例。本实验另外测量估计量在自主主干反馈中的净贡献。[Bretherton、Davis 与 Fandry，1976](https://www.sciencedirect.com/science/article/abs/pii/0011747176900012)
+
+```bash
+source env.sh
+python -m error_transfer.local_covariance fit --arms locked_ordered locked_unordered
+python -m error_transfer.local_covariance score --arms locked_ordered locked_unordered
+python -m error_transfer.prefix_posterior screen --arms ordered exchangeable
+python -m error_transfer.posterior_rollout fit
+python -m error_transfer.posterior_rollout score
+python -m error_transfer.posterior_rollout score --horizon 840 --layout grid
+python -m error_transfer.posterior_rollout score --operator foil_fno --arms native flat previous_plus previous_center ordered exchangeable simple
+```
