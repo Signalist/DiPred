@@ -4,6 +4,69 @@
 
 在原始 Simple 的输入、3,042 个参数和单轨迹主干预算下，网络可以为每个未来帧分别学习两个速度差的有符号权重。一个来源是最近历史 20 帧的均值，另一个是历史末 4 帧和当窗原生预测前 16 帧的均值。两者都来自当前轨迹。记这两个场为 `M20`、`M4`，第 t 帧发布值为 `P_t + direct_t + g4_t (M4 − P_t) + g20_t (M20 − P_t)`。权重由同一个 3D CNN 从可用历史和预测生成，训练只读原始速度监督。直接残差项保留完整输出能力。这一版本称为 `pool_fixed`，两个速度差都在当前位置计算。[预测实现](simple_res_velocity.py) · [自主训练](simple_res_correspondence.py)
 
+### 960 次匹配更新与冻结后的历史测试复核
+
+正式发布使用原始 Simple 结构及同格双均值头，各 3,042 个参数。同一种子下，每一组使用相同的 46 个训练文件、抽样顺序和开发选模次数。初始 480 次更新后，两组从各自末步参数及优化器状态出发，再做 480 次更新，训练时展开两个或三个连续窗口。从六次开发检查选权重。每个种子下 Simple 与 Proposed 使用的训练去噪样本调用数完全一致，分别为 84,384 和 84,944。训练耗时保存在各臂曲线中。[续训实现](simple_res_pool_long.py) · [开发主结果](results/simple_res_correspondence_long_summary.csv)
+
+第 21–200 帧的物理 MSE 先在文件内平均，再对同一 Re 内的文件取平均，最后各 Re 等权。每列数对依次为种子 42、7。历史文件与训练、开发文件无重叠，旧研究使用过该测试集。本次先固定候选、对照、权重与统计口径再打开历史数据，历史得分未参与选模。[冻结清单](results/simple_res_pool_historical_freeze.json) · [历史逐工况结果](results/simple_res_pool_historical_summary.csv)
+
+| 数据 | No Corrector | Simple | 双时间均值 Corrector | 相对 Simple 降幅 | 改善的文件 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 开发，原两个起点 | 0.00037621 | 0.00036550、0.00036777 | 0.00032608、0.00033233 | 10.78%、9.63% | 12/12、12/12 |
+| 开发，同文件另外三个起点 | 0.00039851 | 0.00038526、0.00038899 | 0.00033656、0.00034362 | 12.64%、11.66% | 12/12、12/12 |
+| 历史测试，两个起点 | 0.00029542 | 0.00027892、0.00028219 | 0.00023582、0.00023671 | 15.45%、16.11% | 12/12、12/12 |
+
+正数表示相对 Simple 的 MSE 下降。每行采用同一已选权重，直接滚动 400 帧。
+
+| 预测时段 | 开发降幅，两个种子 | 历史测试降幅，两个种子 |
+| --- | ---: | ---: |
+| 1–20 | -7.51%、-7.83% | -5.92%、-4.58% |
+| 21–40 | 1.46%、1.34% | 5.41%、5.78% |
+| 41–80 | 5.45%、4.56% | 8.47%、9.10% |
+| 161–200 | 14.70%、14.35% | 24.15%、24.73% |
+| 201–400 | 25.40%、23.03% | 28.67%、30.01% |
+| 1–400 | 19.42%、17.54% | 23.08%、24.31% |
+
+按文件先合并两个训练种子，历史测试主指标降幅 15.78%。固定三个 Re，在各 Re 内按文件成对有放回抽样 10,000 次，描述性 95% 区间为 [11.98%, 25.83%]。同一文件的多个起点和两个种子一起进入重采样。[各组配对汇总](results/simple_res_pool_paired_summary.csv) · [开发新起点](results/simple_res_pool_origins_long_summary.csv)
+
+### 长训练下的收益来源
+
+在同数据、同预算下重新训练每个机制对照。表中改善率的分母为该行对照自身的 MSE。‘仅窗均值’约束的是新增消息，原始直接残差头仍然能随帧变化。‘共同参照’将两个时间段的均值取平均，‘差值大小’保留两者共同均值及其逐分量差值绝对值。
+
+| 双时间均值相对的对照 | 开发，原起点 | 开发，新增起点 | 历史测试 |
+| --- | ---: | ---: | ---: |
+| 仅把附加消息的窗均值加回 | 4.033%、0.003% | 5.23%、0.07% | 0.12%、-0.46% |
+| 只给共同参照 | 2.67%、1.26% | 3.56%、1.94% | 3.68%、2.76% |
+| 共同参照及差值大小 | 2.45%、2.17% | 3.07%、2.47% | 4.74%、1.83% |
+
+冻结权重复核表明，保留两个时间段速度差的符号在两个历史种子上均优于只提供共同参照和只提供差值大小。每个历史 Re 上主指标均好于 Simple，Re 3,750 改善 54.92%、54.05%，Re 13,977 改善 5.80%、7.82%，Re 22,926 改善 4.40%、5.12%。改善幅度有明确的工况差异。相对仅把附加修正的窗均值加回的对照，历史主指标的变化方向随种子改变，支持重点研究怎样预测剩余的逐帧误差。
+
+在原开发起点，第 21–200 帧降幅分为整个时段的平均误差场、各窗均值随时间的变化、窗内波动三项。种子 42 的三项贡献依次为 9.290、1.079、0.415 个百分点，种子 7 为 7.856、1.349、0.429 个百分点。各项均按 Simple 的总 MSE 归一化。这是对两种闭环输出误差的分解，机制的独立作用由上表的重训对照检验。[误差分量](results/simple_res_correspondence_long_components.csv) · [对照运算](simple_res_velocity.py)
+
+在一张 A100-SXM4-80GB 上，批量 1，交错次序各计时 15 次。200 帧端到端中位耗时为 Simple 64.12 ms、Proposed 65.52 ms，变化 +2.2%。扣除各模型常驻分配后，滚动期间增量显存峰值分别为 7.34、7.57 MiB。两者的可训练参数各占 12,168 字节。两个正式部署包分别为 15,411 和 15,402 字节，每个包只含一个头及少量元数据。实测 400 帧中每窗原主干去噪调用恰为四次，下一窗只读上一窗发布的场。默认推理入口使用 960 步候选。[计时原始值](results/simple_res_pool_runtime.csv) · [推理入口](simple_res_pool_forecast.py) · [种子 42 重放](results/simple_res_pool_release_960_42.json) · [种子 7 重放](results/simple_res_pool_release_960_7.json)
+
+复现正式比较时，先训练并锁定开发权重，再运行历史评分。
+
+```bash
+source env.sh
+python -m error_transfer.simple_res_dynamics --arms simple
+python -m error_transfer.simple_res_correspondence
+python -m error_transfer.simple_res_pool_long
+python -m error_transfer.simple_res_correspondence_score score
+python -m error_transfer.simple_res_correspondence_score summary
+python -m error_transfer.simple_res_pool_origins score
+python -m error_transfer.simple_res_pool_origins summary
+python -m error_transfer.simple_res_correspondence_score score --extended
+python -m error_transfer.simple_res_correspondence_score summary --extended
+python -m error_transfer.simple_res_pool_origins score --extended
+python -m error_transfer.simple_res_pool_origins summary --extended
+python -m error_transfer.simple_res_pool_historical freeze
+python -m error_transfer.simple_res_pool_historical score
+python -m error_transfer.simple_res_pool_paired --historical
+python -m error_transfer.simple_res_pool_runtime
+python -m error_transfer.simple_res_pool_release --budgets 960
+```
+
 ### 480 次匹配更新
 
 开发集 3 个 Re、12 个文件，每个文件从 0、400 两处自主预测 400 帧。表内是第 21–200 帧物理 MSE。每组使用相同初始化、起点、输入字段、主干调用数、优化器和三次开发选模机会。所有数对按种子 42、7 排列。[完整三组结果及逐工况](results/simple_res_correspondence_summary.csv)
