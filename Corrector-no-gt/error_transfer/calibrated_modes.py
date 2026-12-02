@@ -5,12 +5,11 @@ import time
 import pandas as pd
 import torch
 
-from .coherent_response import Corrector
-from .components import components
+from .modal_covariance import ConditionalModes
 from .data import Episodes, ROOT, groups
 from .metrics import record
 from .prefix_skill import measurements
-from .refinement_response import seeds_for
+from .refinement_response import Path as Strong, seeds_for
 from wake_audit.evaluate import configure
 
 CALIBRATIONS=("fixed","lead","magnitude","speed_lead","simple","conditional")
@@ -24,13 +23,16 @@ def file(mode,cal,seed):
 
 class SignedGain:
     def __init__(self):
-        self.system=Corrector()
-        self.spatial=self.system.grid
-        self.bank=self.system.local_covariance.bank
+        self.path=Strong()
+        self.modes=ConditionalModes()
+        self.bank=self.modes.bank
 
     def begin(self,x,horizon,mode,excluded=None):
         self.mode=mode
-        self.system.begin(x,horizon,"ordered" if mode=="ordered_prior" else mode,excluded)
+        strong=self.path.strong
+        match=strong.base.system.bg.templates.context(x,excluded)
+        strong.initialize(x,match,horizon)
+        self.modes.begin(x,strong.background,match,horizon,"ordered" if mode=="ordered_prior" else mode)
         self.x=x
         self.speed=x.square().sum(1).mean((1,2,3)).sqrt()
         self.ac=(x-x.mean(2,keepdim=True)).square().mean((2,3,4)).clamp_min(1e-12).sqrt()
@@ -38,15 +40,15 @@ class SignedGain:
         self.skill=None
 
     def predict(self,t,noise,action):
-        strong=self.system.path.strong
+        strong=self.path.strong
         h=strong.h
-        b,_=self.system.path.native.draw(h,noise)
-        p=strong.step(t,b,self.system.path.gains)[0]
+        b,_=self.path.native.draw(h,noise)
+        p=strong.step(t,b,self.path.gains)[0]
         if t==0:
             return p,None
         # The source-mode forecast and the forecast's current mode projection
         # define a residual relative to this actual history and diffusion draw.
-        f=self.system.modes.fields(p,t)
+        f=self.modes.fields(p,t)
         # For ConditionalModes, f[0] is transported AC, f[1] minus the current
         # AC in the same subspace, f[2] the transported block's physical mean.
         candidate=f[0]+(0 if action=="uncoupled" or self.mode=="ordered_prior" else f[1])
@@ -64,8 +66,6 @@ class SignedGain:
         ones=self.x.new_ones(shape)
         age=ones*(t/(80+t))
         speed=(self.speed/.20).log().clamp(-2,2)[:,None].expand_as(ones)
-        size=torch.stack([v.square().mean((2,3,4)).clamp_min(1e-16).sqrt()/self.ac for v in fields],2)
-        size=(size+.02).log().clamp(-4,2)/2
         plain=[ones]
         if cal in ("lead","speed_lead","simple","conditional"):
             plain.append(age)
@@ -73,16 +73,20 @@ class SignedGain:
             plain.extend([speed,speed*age])
         a=torch.stack(plain,-1)[:,:,None].expand(-1,-1,2,-1)
         if cal in ("magnitude","simple","conditional"):
+            size=torch.stack([v.square().mean((2,3,4)).clamp_min(1e-16).sqrt()/self.ac for v in fields],2)
+            size=(size+.02).log().clamp(-4,2)/2
             a=torch.cat((a,size[:,:,:,None]),-1)
         if cal=="conditional":
             if self.skill is None:
-                self.skill=measurements(self.x,self.system.path.strong.base.system.bg.templates,self.bank,self.excluded)
+                self.skill=measurements(self.x,self.path.strong.base.system.bg.templates,self.bank,self.excluded)
             q=self.skill[:,:,None,None].expand(-1,-1,2,-1)
             a=torch.cat((a,q,q*age[:,:,None,None]),-1)
         return a
 
-    def release(self,t,p,fields,cal,weights,action):
+    def release(self,t,p,fields,cal,weights,action,observe_gain=None):
         if t==0 or (action=="early" and t>=40):
+            if observe_gain is not None:
+                observe_gain(t,p,p,p.new_zeros(len(p),2,2))
             return p
         feats=self.regressors(t,fields,cal)
         mult=torch.einsum('bcfi,cfi->bcf',feats,weights).clamp(-1.5,1.5)
@@ -99,7 +103,9 @@ class SignedGain:
             norm=pac.square().sum((2,3,4),keepdim=True).clamp_min(1e-14)
             wave=pac*((1+wave.square().sum((2,3,4),keepdim=True)/norm).sqrt()-1)
         v=(p+dc+wave).contiguous()
-        self.system.path.strong.h=v
+        self.path.strong.h=v
+        if observe_gain is not None:
+            observe_gain(t,p,v,mult)
         return v
 
 
