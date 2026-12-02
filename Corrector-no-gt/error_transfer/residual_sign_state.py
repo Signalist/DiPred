@@ -21,8 +21,9 @@ BANDS=19
 WIDTH=24
 
 
-def asset(mode,seed):
-    return ROOT/"weights"/f"residual_sign_state_{mode}_s{seed}.pt"
+def asset(mode,seed,objective="sign"):
+    prefix="residual_sign_state" if objective=="sign" else "residual_weighted_sign_state"
+    return ROOT/"weights"/f"{prefix}_{mode}_s{seed}.pt"
 
 
 def temporal(device):
@@ -107,6 +108,8 @@ class SignFilter(nn.Module):
         local=self.local(z)
         if state is None or mode=="reset":
             return local
+        if mode=="present":
+            state=torch.tanh(local*.5)
         if mode=="unordered":
             state=mix_order(state,rows,t,basis)
         if mode=="uniform":
@@ -161,9 +164,13 @@ def collect(ds,rows,basis,mode=None,net=None,w=None,depth=None,horizon=200):
     return out
 
 
-def train_on(data,net,mode,basis,seed,steps,lr):
+def train_on(data,net,mode,basis,seed,steps,lr,objective):
     x=torch.stack([v[1] for v in data]).cuda().float()
     e=torch.stack([v[2] for v in data]).cuda().flatten(2,3)
+    # For the fixed-energy directions +a and -a, physical squared-loss
+    # difference is 4*a*e. Weighting the observed sign by |e| targets the
+    # sign of the conditional mean. Channel normalizers are fit constants.
+    error_unit=e.abs().mean((0,1,3,4)).clamp_min(1.e-10)[None,:,None,None]
     rows=[v[0] for v in data]
     counts=pd.Series([r["re"] for r in rows]).value_counts()
     mass=np.array([1/counts[r["re"]] for r in rows])
@@ -180,7 +187,12 @@ def train_on(data,net,mode,basis,seed,steps,lr):
             # Residual sign is directly measured on the actual issued history.
             # It is used only in the loss, never as a state or model input.
             target=(e[ids,j]>0).to(logit.dtype)
-            loss+=F.binary_cross_entropy_with_logits(logit,target)*(1 if j else .25)
+            if objective=="weighted":
+                error_weight=e[ids,j].abs()/error_unit
+                score=F.binary_cross_entropy_with_logits(logit,target,weight=error_weight)
+            else:
+                score=F.binary_cross_entropy_with_logits(logit,target)
+            loss+=score*(1 if j else .25)
             prior=torch.tanh(logit*.5)
         opt.zero_grad(set_to_none=True)
         (loss/(x.size(1)-.75)).backward()
@@ -235,7 +247,7 @@ def calibrate(data,net,mode,basis,depth):
     return w.clamp_min(0).float(),pd.DataFrame(audit)
 
 
-def fit(seed,modes,steps):
+def fit(seed,modes,steps,objective):
     ds=Episodes("dipred","fit")
     basis,depth=temporal("cuda")
     torch.testing.assert_close(basis.double()@basis.double().T,
@@ -255,26 +267,27 @@ def fit(seed,modes,steps):
     for mode in modes:
         torch.manual_seed(seed)
         net=SignFilter().cuda()
-        train_on(src,net,mode,basis,seed,steps,.0015)
+        train_on(src,net,mode,basis,seed,steps,.0015,objective)
         w,_=calibrate(cal,net,mode,basis,depth)
         train_current=collect(ds,train_rows,basis,mode,net,w,depth)
-        train_on(train_current,net,mode,basis,seed+411,max(32,steps//3),.00035)
+        train_on(train_current,net,mode,basis,seed+411,max(32,steps//3),.00035,objective)
         cal_current=collect(ds,cal_rows,basis,mode,net,w,depth)
         w,a=calibrate(cal_current,net,mode,basis,depth)
         torch.save(dict(net=net.state_dict(),w=w,fit_files=sorted({r["file"] for r in train_rows}),
                         calibration_files=sorted({r["file"] for r in cal_rows}),steps=steps,seed=seed,
-                        basis=basis,depth=depth,objective="binary log loss of measured residual sign"),
-                   asset(mode,seed))
-        a.to_csv(ROOT/"results"/f"residual_sign_cal_{mode}_s{seed}.csv.gz",index=False)
+                        basis=basis,depth=depth,objective=objective),
+                   asset(mode,seed,objective))
+        prefix="residual_sign" if objective=="sign" else "residual_weighted_sign"
+        a.to_csv(ROOT/"results"/f"{prefix}_cal_{mode}_s{seed}.csv.gz",index=False)
         print("direct sign training",mode,seed,w.tolist(),a[["sign_accuracy","high","low"]].mean().to_dict(),flush=True)
         del train_current,cal_current
 
 
 class Forecast:
-    def __init__(self,mode,seed):
+    def __init__(self,mode,seed,objective="sign"):
         self.m=Observer()
-        train_mode="ordered" if mode in ("base","clear","flat_trust","once") else mode
-        ck=torch.load(asset(train_mode,seed),map_location="cuda")
+        train_mode="ordered" if mode in ("base","clear","flat_trust","once","replace") else mode
+        ck=torch.load(asset(train_mode,seed,objective),map_location="cuda")
         self.net=SignFilter().cuda().eval()
         self.net.load_state_dict(ck["net"])
         self.basis,self.depth,self.w=ck["basis"],ck["depth"],ck["w"]
@@ -292,7 +305,7 @@ class Forecast:
         if self.mode=="base":
             return p,p,None
         z=context(self.x,h,self.m.gain.path.native.field,p,t,self.basis,self.scale)
-        action={"clear":"reset","flat_trust":"uniform","once":"ordered"}.get(self.mode,self.mode)
+        action={"clear":"reset","flat_trust":"uniform","once":"ordered","replace":"present"}.get(self.mode,self.mode)
         logits=self.net(z,self.state,action,rows,t,self.basis)
         s=torch.tanh(logits*.5)
         if self.mode!="once" or self.state is None:
@@ -306,10 +319,10 @@ class Forecast:
 
 
 @torch.inference_mode()
-def score(seed,modes,horizon,noise):
+def score(seed,modes,horizon,noise,objective):
     ds=Episodes("dipred","dev")
     for mode in modes:
-        model=Forecast(mode,seed)
+        model=Forecast(mode,seed,objective)
         out=[]
         for rows in groups(ds.cases(horizon,"dev"),4):
             s=ds.load(rows,horizon)
@@ -324,22 +337,25 @@ def score(seed,modes,horizon,noise):
                 z=torch.stack(((2*d*(y-p)-d.square()).mean((1,2,3,4)),d.square().mean((1,2,3,4)),
                                d.mean(2).abs().amax((1,2,3))),1).cpu().tolist()
                 if belief is not None:
-                    label=coefficients(residual_target(p,y),model.basis).flatten(1,2)>0
+                    value=coefficients(residual_target(p,y),model.basis).flatten(1,2)
+                    label=value>0
                     conf=belief.abs().flatten(1)
                     hit=((belief>0)==label).float().flatten(1)
                     high=conf>=conf.median(1,keepdim=True).values
                     prob=(belief+1)*.5
                     reliability=torch.stack((hit.mean(1),(hit*high).sum(1)/high.sum(1).clamp_min(1),
                                              (hit*~high).sum(1)/(~high).sum(1).clamp_min(1),
-                                             (prob-label.float()).square().flatten(1).mean(1)),1).cpu().tolist()
+                                             (prob-label.float()).square().flatten(1).mean(1),
+                                             (hit*value.abs().flatten(1)).sum(1)/value.abs().flatten(1).sum(1).clamp_min(1.e-18)),1).cpu().tolist()
                 else:
-                    reliability=[(float("nan"),)*4 for _ in rows]
+                    reliability=[(float("nan"),)*5 for _ in rows]
                 for row,a,bins in zip(out[-len(rows):],z,reliability):
                     row.update(zip(("direct","energy","max_time_mean"),a))
-                    row.update(zip(("sign_accuracy","high_conf_accuracy","low_conf_accuracy","brier"),bins))
+                    row.update(zip(("sign_accuracy","high_conf_accuracy","low_conf_accuracy","brier","weighted_sign_accuracy"),bins))
         df=pd.DataFrame(out)
         tag="zero" if noise is None else str(noise)
-        df.to_csv(ROOT/"results/matched"/f"residual_sign_dev_{horizon}_s{seed}_{tag}_{mode}.csv.gz",index=False)
+        prefix="residual_sign" if objective=="sign" else "residual_weighted_sign"
+        df.to_csv(ROOT/"results/matched"/f"{prefix}_dev_{horizon}_s{seed}_{tag}_{mode}.csv.gz",index=False)
         a=df[(df.t>=20)&(df.t<200)].groupby(["condition","file"])[["mse","direct"]].mean().groupby("condition").mean().mean()
         print("sign rollout",seed,mode,horizon,tag,a.to_dict(),flush=True)
 
@@ -352,9 +368,10 @@ if __name__=="__main__":
     ap.add_argument("--horizon",type=int,default=400)
     ap.add_argument("--noise-seed",type=int)
     ap.add_argument("--modes",nargs="+")
+    ap.add_argument("--objective",choices=("sign","weighted"),default="sign")
     a=ap.parse_args()
     configure("cuda")
     if a.task=="fit":
-        fit(a.seed,a.modes or MODES,a.steps)
+        fit(a.seed,a.modes or MODES,a.steps,a.objective)
     else:
-        score(a.seed,a.modes or ["base",*MODES,"clear","flat_trust","once"],a.horizon,a.noise_seed)
+        score(a.seed,a.modes or ["base",*MODES,"clear","flat_trust","once"],a.horizon,a.noise_seed,a.objective)
