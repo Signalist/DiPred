@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ..core import ARMS, CONFIG, HERE, sha
+from ..core import ARMS, CHECKPOINT, CONFIG, HERE, ROOT, SOURCE_PROTOCOL, sha
 from ..run import TUNING_ARMS, candidate_path
 from .report import read_csv, run_outputs
 
@@ -26,6 +26,17 @@ def verify(root, out):
         raise ValueError('Configuration digest disagrees')
     if provenance['checkpoint_sha256'] != '834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe':
         raise ValueError('The native checkpoint differs from the registered one')
+    if sha(CHECKPOINT) != provenance['checkpoint_sha256'] or sha(SOURCE_PROTOCOL) != provenance['source_protocol_sha256']:
+        raise ValueError('Frozen checkpoint or upstream data inventory differs from the executed run')
+    for path, digest in provenance['native_code_sha256'].items():
+        if sha(ROOT / path) != digest:
+            raise ValueError(f'Frozen sampler source differs from the executed run: {path}')
+    cohort = read_csv(root / 'native' / 'cohort.csv')
+    expected_cohort = {(r['file'], start, float(r['re']), float(r['aoa']))
+                       for r in provenance['development'] for start in CONFIG['development_starts']}
+    observed_cohort = {(r['file'], int(r['start']), float(r['re']), float(r['aoa'])) for r in cohort}
+    if expected_cohort != observed_cohort or len(cohort) != len(expected_cohort):
+        raise ValueError('Evaluation cohort differs from the registered trajectories and starting frames')
     if {r['group'] for r in provenance['train']} & {r['group'] for r in provenance['development']}:
         raise ValueError('Training and development conditions overlap')
     expected_count = 1 + len(ARMS) * len(CONFIG['seeds'])

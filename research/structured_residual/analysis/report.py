@@ -15,6 +15,11 @@ from ..evaluate import csv_write
 SEGMENTS = [(1, 20), (1, 200), (21, 200), (161, 200), (1, 400), (361, 400),
             (1, 600), (561, 600)]
 
+WINDOW_METRICS = (
+    'mean_error', 'fluctuation_error', 'pred_fluctuation_energy', 'fluctuation_correlation',
+    'correction_energy', 'boundary_increment_error',
+)
+
 CONTRASTS = {
     'CS': ('CT', 'CS_shuffle'),
     'CM': ('CT', 'CM_shuffle'),
@@ -41,6 +46,49 @@ def by_trajectory(array, cohort):
     for row, record in enumerate(cohort):
         file_index[record['file']].append(row)
     return {file: array[indices].mean(axis=0, dtype=np.float64) for file, indices in file_index.items()}
+
+
+def load_common(path, cohort, partial):
+    with np.load(path) as raw:
+        values = raw['mse']
+        if (not partial and values.shape != (len(cohort), CONFIG['horizon'], 2)) or not np.isfinite(values).all():
+            raise ValueError(f'Invalid common-history array in {path}')
+        return by_trajectory(values, cohort)
+
+
+def paired_window_mechanisms(scores, cases, names, index, destination):
+    rows = []
+    for arm in ('Native', *names):
+        if arm == 'C0':
+            continue
+        for target, (first, last), metric in itertools.product(('C0', *CONTRASTS.get(arm, ())), SEGMENTS, WINDOW_METRICS):
+            start = (first - 1) // 20 + int(metric == 'boundary_increment_error' and first == 1)
+            stop = last // 20
+            if start == stop:
+                continue
+            paired = []
+            for seed in CONFIG['seeds']:
+                candidate_seed = 'Native' if arm == 'Native' else seed
+                a = scores.get((candidate_seed, arm), {}).get(metric)
+                b = scores.get((seed, target), {}).get(metric)
+                if a and b and min(len(a[cases[0]]), len(b[cases[0]])) >= stop:
+                    paired.append((seed, np.stack([a[c][start:stop].mean() for c in cases]),
+                                   np.stack([b[c][start:stop].mean() for c in cases])))
+            if not paired:
+                continue
+            values = np.stack([np.stack((a, b)) for _, a, b in paired])
+            paired.append(('seed_mean', *values.mean(0)))
+            for seed, a, b in paired:
+                difference = a - b
+                lower, upper = np.quantile(difference[index].mean(1), (0.025, 0.975))
+                rows.append({
+                    'seed': seed, 'method': arm, 'reference': target, 'segment': f'{first}-{last}',
+                    'metric': metric, 'method_mean': a.mean(), 'reference_mean': b.mean(),
+                    'method_minus_reference': difference.mean(), 'low95': lower, 'high95': upper,
+                    'trajectories': len(cases), 'training_seeds': len(values) if seed == 'seed_mean' else 1,
+                })
+    if rows:
+        csv_write(destination / 'paired_window_mechanisms.csv', rows)
 
 
 def run_outputs(root, destination, partial):
@@ -86,16 +134,17 @@ def run_outputs(root, destination, partial):
             if partial:
                 continue
             raise ValueError(f'Missing common-history evaluation in {path}')
-        with np.load(common) as raw:
-            scores[key]['common_mse'] = by_trajectory(raw['mse'], cohort)
+        scores[key]['common_mse'] = load_common(common, cohort, partial)
         if key[1] == 'C0':
             c0 = scores[key]
             if not all(np.array_equal(c0['mse'][f], c0['common_mse'][f]) for f in files):
                 raise ValueError('C0 anchor and its common-history forecast disagree')
-        native_on_c0 = path.parent / 'native_on_C0.npz'
-        if (key[0], 'Native') not in scores and native_on_c0.exists():
-            with np.load(native_on_c0) as raw:
-                scores[key[0], 'Native'] = {'common_mse': by_trajectory(raw['mse'], cohort)}
+        if key[1] == 'C0':
+            native_on_c0 = path.parent / 'native_on_C0.npz'
+            if native_on_c0.exists():
+                scores[key[0], 'Native'] = {'common_mse': load_common(native_on_c0, cohort, partial)}
+            elif not partial:
+                raise ValueError(f'Missing frozen-backbone common-history evaluation in {native_on_c0}')
 
     seed_segments, per_case, leads, diagnostics = [], [], [], []
     frame_metrics = ['mse', 'checkpoint_normalized_mse', 'common_mse', 'correction_energy_by_frame']
@@ -187,6 +236,7 @@ def run_outputs(root, destination, partial):
                 })
     if comparisons:
         csv_write(destination / 'paired_comparisons.csv', comparisons)
+    paired_window_mechanisms(scores, cases, names, index, destination)
 
     costs = [{'seed': 'Native', 'arm': 'Native', 'parameters': 0, 'training_s': 0,
               'training_peak_bytes': 0, 'train_steps': 0, 'cache_native_calls': 0,

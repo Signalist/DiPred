@@ -15,7 +15,8 @@ from .report import read_csv
 TABLES = (
     'paired_comparisons.csv', 'per_seed_segment.csv', 'per_trajectory.csv',
     'per_condition.csv', 'lead_curves.csv', 'costs.csv', 'standalone_inference_costs.csv',
-    'mechanism_metrics.csv', 'residual_geometry_by_origin.csv', 'residual_geometry_summary.csv',
+    'mechanism_metrics.csv', 'paired_window_mechanisms.csv',
+    'residual_geometry_by_origin.csv', 'residual_geometry_summary.csv',
     'residual_geometry_paired.csv', 'lead_curves.png', 'residual_geometry.png',
     'training_evidence.csv', 'correction_geometry_summary.csv',
     'data_audit.json', 'verification.json', 'artifact_manifest.json',

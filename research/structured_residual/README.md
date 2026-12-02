@@ -96,3 +96,5 @@ python -m research.structured_residual.analysis.release \
 ```
 
 在空目录解开每个 `*.tar.gz` 即可恢复运行目录结构。模型权重路径为 `formal/<seed>/<arm>-<ratio>/model.pt`、`tuning/313/<arm>-<ratio>/model.pt` 或 `amplitude_control/<seed>/CA-0/model.pt`。训练与评估脚本所需的 `training.json`、分来源的评估数组、训练热身及所有可用输出随对应压缩包保存。`artifact_manifest.json` 记录原始文件哈希，`release_manifest.json` 记录包与汇总表哈希。`training_evidence.csv` 提供各阶段的实际梯度校准、有效覆盖、损失和用时。`correction_geometry_summary.csv` 提供各修正器输出的配对相似度。
+
+`paired_window_mechanisms.csv` 在原始物理轨迹层面先平均起点与对应窗口，再计算各方法相对 C0 及机制对照的带符号差值和配对区间。均值误差、波动误差、预测波动能量、相关、修正能量和跨窗边界误差各用原指标单位。首窗没有可用的前一发布边界，因此该区间不报告跨窗误差。
