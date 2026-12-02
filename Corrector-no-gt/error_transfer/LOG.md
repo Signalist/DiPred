@@ -1,5 +1,77 @@
 # 帧间修正的开发记录
 
+## 连续帧序与可学习邻域传递 · 2026-12-02
+
+### 连续物理帧与反序对照
+
+在相同的双均值自主历史上，测试完整残差网络。从前窗原生场、实际修正和当前原生场出发，主要版本沿时间轴保留 40 个连续物理帧，匹配对照仅反转前窗帧。另将前后窗的相同帧号沿通道拼接，用来比较两种组织方式。种子 42 使用相同的 320 步和源起点。时间轴版本的两档参数为 8,762、30,482，反序版在相应档使用相同参数数及输入场。整个筛选在已有的源和开发轨迹上进行。[训练入口](boundary_time_corrector.py) · [逐窗结果](results/boundary_time_corrector_summary.csv)
+
+| 对照 | 8,762 参数，开发 21–200 帧降幅 | 30,482 参数 |
+| --- | ---: | ---: |
+| 反转前窗帧序 | +0.015% | +0.083% |
+| 按两窗相同帧号拼接 | -1.038% | — |
+
+反序对照的按文件配对区间分别为 [-0.010%, +0.038%] 和 [-0.017%, +0.306%]。主指标以双均值同历史速度场为参照时，按物理时间编码的宽模型误差仍高 1.814%。宽模型的跨窗五帧变化 MSE 相对反序高约 0.071%。这组结果支持停止该卷积形式的扩展。[配对区间](results/boundary_time_corrector_paired.csv) · [权重和预算核对](results/boundary_time_corrector_runs.csv)
+
+### 四帧间隔上的可学习空间邻域
+
+把前窗发布和当前 DiPred 速度按物理时间连接，在 4×4 池化后的空间网格上用当前帧的查询给前四帧的 3×3 邻域分配权重。局部分支和邻域消息一起输出完整速度修正。匹配对照在同一物理帧作邻域读出，两个版本都可从相同历史读取局部特征。不可用的边界邻格在归一化前被屏蔽。两个种子和两个机制均为 12,355 参数，320 次离线更新。[学习算子](neighbor_frame_corrector.py)
+
+| 对照 | 前四帧邻域的开发 21–200 帧 MSE 降幅 |
+| --- | ---: |
+| 重训的同帧邻域 | +0.061% |
+| 固定权重，只取邻域中心 | +0.124% |
+| 固定权重，邻域方向沿流向反转 | -0.038% |
+| 固定权重，均匀邻域权重 | -0.052% |
+
+相对同帧邻域，两个种子的降幅分别为 +0.133%、−0.010%。采用原生部署接口核验连续两次发布，每窗的去噪时刻为 99、66、33、0；第二窗损失对第一窗发布场的梯度范数为 0.01554。上述配对保持相同的到达历史，闭环梯度核验单独运行。第 21–200 帧较小的差异与方向干预一起显示，当前学习的邻域选择对真实误差变化贡献有限。[文件配对](results/neighbor_frame_corrector_paired.csv) · [相同历史分段与逐 Re](results/neighbor_frame_corrector_summary.csv) · [主干调用和梯度核验](results/neighbor_frame_corrector_audit.json)
+
+### 调整两分量速度修正的方向
+
+在相同双均值历史上，给每个 4×4 区域、每五帧一个幅度系数和一个平面旋转角，用实测误差求受限最优值。幅值范围为 [0.5,1.5]，旋转范围为 [−90°,90°]。相对只调整幅值，在完整修正场上允许旋转多解释 3.584、3.595 个第 21–200 帧的全场基准 MSE 百分点，其中 1.664、1.533 个百分点来自窗内波动。只旋转双均值中带符号的对比项，幅值与方向联合相对只调幅值多解释 1.303、0.975 个百分点。种子顺序为 42、7。数据均来自训练和开发，实测误差在这里用于测量这类局部变换的可表达收益。闭环三组分别学习逐五帧旋转、同容量幅值或整窗共享角度。[受限求解](vector_contrast_probe.py) · [分区及分时段结果](results/vector_contrast_probe_summary.csv) · [闭环实现](vector_rotation_corrector.py)
+
+旋转、调幅及整窗角度各从正式模型的权重出发，全部 3,042 个参数继续更新。训练沿自身到达历史展开六窗，160 次更新中的训练起点、开发检查次序及主干去噪样本预算，都与已续训的 Simple 完全匹配。两个种子的附加训练样本调用数为 20,544、20,768。每个发布窗均沿用一次零起始、99、66、33、0 去噪轨迹。
+
+| 逐五帧旋转的对照 | 开发 21–200 帧 MSE 降幅 | 同文件的三个额外起点 |
+| --- | ---: | ---: |
+| 匹配六窗续训的 Simple | +10.113% | +11.979% |
+| 匹配六窗续训的双均值 | -1.176% | -1.489% |
+| 同容量、同预算的幅值 | -0.586% | -0.702% |
+| 同容量、同预算的整窗角度 | -0.002% | -0.020% |
+| 同权重清零角度 | +0.100% | — |
+| 同权重整窗共享角度 | -0.009% | — |
+
+在逐五帧版自身到达的历史上，固定相同幅值，加入所学角度使速度 MSE 变化为 +0.026%、+0.009%。对真实原生速度误差的窗界五帧变化，加入角度的 MSE 降幅为 −0.010%、+0.001%。在相同记录中，用实测误差确定角度的离线 MSE 降幅为 3.759%、5.535%，而按实测正交误差绝对值加权的角度符号正确率为 46.15%、49.63%。闭环 MSE 采用各自轨迹，角度的局部干预使用共同的当窗原生轨迹。[等预算闭环配对](results/vector_rotation_corrector_dev_paired.csv) · [额外开发起点](results/vector_rotation_corrector_extra_paired.csv) · [窗界及角度符号](results/vector_rotation_corrector_dev_changes_summary.csv)
+
+另在双均值的共同历史上直接监督真实误差沿已发布修正方向和正交方向的投影。卷积只读取实际相邻窗的单次原生速度、发布修正和速度变化。学习后，保持估计幅值相同，开发集的旋转独立贡献为 −0.005%、−0.025%，加权符号正确率为 48.21%、54.39%。直接监督仍未使当前读出的方向改善开发 MSE，结束这类旋转分支的扩展。[真值投影学习](vector_direction_estimator.py) · [逐种子和逐 Re 结果](results/vector_direction_estimator_summary.csv)
+
+A100-SXM4-80GB，批量 1，交错 15 次的 200 帧预测中位数为同预算 Simple 67.13 ms、双均值续训 70.10 ms、逐五帧旋转 77.36 ms；增量显存峰值分别为 7.34、7.57、7.88 MiB，三组均为 3,042 参数。保留已冻结的正式双均值权重，开发和历史复核相对同预算 Simple 分别改善 10.21%、15.78%。[时间、显存和权重字节](results/vector_rotation_corrector_runtime.csv)
+
+从 `Corrector-no-gt` 运行。以下前两组训练依赖已由 `parent_error_trajectory` 生成的源与开发缓存。
+
+```bash
+source env.sh
+python -m error_transfer.boundary_time_corrector train --seeds 42
+python -m error_transfer.boundary_time_corrector score --seeds 42
+python -m error_transfer.boundary_time_corrector train --widths 24 --seeds 42 --arms ordered reversed_parent
+python -m error_transfer.boundary_time_corrector score --widths 24 --seeds 42 --arms ordered reversed_parent
+python -m error_transfer.neighbor_frame_corrector train
+python -m error_transfer.neighbor_frame_corrector score
+python -m error_transfer.physical_frame_pair boundary
+python -m error_transfer.physical_frame_pair neighbor
+python -m error_transfer.physical_frame_pair neighbor_audit
+python -m error_transfer.vector_contrast_probe
+python -m error_transfer.vector_rotation_corrector train
+python -m error_transfer.vector_rotation_corrector score
+python -m error_transfer.vector_rotation_corrector score --extra
+python -m error_transfer.vector_rotation_corrector score --arms ordered --actions no_angle reverse window_angle
+python -m error_transfer.vector_rotation_score pair
+python -m error_transfer.vector_rotation_score pair --extra
+python -m error_transfer.vector_rotation_score changes
+python -m error_transfer.vector_rotation_score runtime
+python -m error_transfer.vector_direction_estimator
+```
+
 ## 用当窗单轨迹反推前窗剩余误差 · 2026-12-02
 
 把状态监督从空间相位系数扩大到完整两分量逐帧场。在已冻结双时间均值模型的自主历史上，储存前后两窗的原生速度、前窗发布修正和相应的实测误差。源集为 46 个文件、每种子 184 个起点，开发集为 12 个文件、每种子 24 个起点。在 200 帧窗口逐次核对 99、66、33、0 原生去噪时刻，两个种子各缓存 7,360 次源样本去噪与 960 次开发样本去噪。速度输入用半精度缓存，监督误差保留单精度；聚合至五帧后与原缓存的最大绝对差为 3.81×10⁻⁶，单位为训练缩放后的残差。以下数对依次为种子 42、7。[缓存生成与回放核对](parent_error_trajectory.py) · [源缓存清单](results/parent_error_trajectory_42_fit_inputs.json) · [开发缓存清单](results/parent_error_trajectory_42_dev_inputs.json)
