@@ -1,0 +1,36 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "sample_grid_gradient_relative_error": {
+    "cpu": 1.019189509729876e-09,
+    "cuda": 8.198302123017978e-10
+  },
+  "observer_only": {
+    "moving": {
+      "parameters": 133104,
+      "checkpoint_bytes": 546233,
+      "median_ms": 2.1393857896327972,
+      "p90_ms": 3.0614258721470833,
+      "peak_forward_extra_mib": 1.544921875,
+      "batch": 1,
+      "native_forward_calls": 0
+    },
+    "fixed": {
+      "parameters": 133104,
+      "checkpoint_bytes": 546207,
+      "median_ms": 2.1323328837752342,
+      "p90_ms": 3.0556153506040573,
+      "peak_forward_extra_mib": 1.404296875,
+      "batch": 1,
+      "native_forward_calls": 0
+    },
+    "coordinate": {
+      "parameters": 136160,
+      "checkpoint_bytes": 551143,
+      "median_ms": 0.9500337764620781,
+      "p90_ms": 1.4646194875240326,
+      "peak_forward_extra_mib": 1.171875,
+      "batch": 1,
+      "native_forward_calls": 0
+    }
+  }
+}

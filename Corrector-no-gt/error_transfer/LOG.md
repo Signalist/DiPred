@@ -14,6 +14,8 @@
 
 局部旋转波形的短程可预测性未转化为后窗修正。两个训练种子在留出源 Re 上都能解释约 49% 的紧邻波动，隔十帧约为 12%。只用初始观测时，它给已有方向增加的第 21–200 帧全场收益至多为 0.002 个百分点。另一个实验使用同期实测细尺度速度，其跨频率相位关系能解释部分粗尺度剩余误差；换用同次主干的细尺度预测后，两组起点均恶化。这两项实验均在强模型已经发布的轨迹上评分。[相位传播](results/full_residual_phase_distance_ordered_42_summary.csv) · [跨尺度误差](results/full_residual_frequency_interactions_42_summary.csv)
 
+在同一后窗内，早十帧误差的有符号波动能解释晚十帧误差。用源数据按对晚段误差的贡献选出 16 个早段坐标，在三个留出源 Re 上，离线提供真实坐标使第 21–200 帧全场 MSE 额外降低 5.22%、4.94%。只保留正确符号时为 3.09%、3.21%。只从单轨迹估计这些坐标，神经读出的增益为 +0.010、−0.015 个百分点。当前可部署模型仍使用原强 Corrector。[逐坐标数和逐工况](results/full_residual_predictive_coordinates_s42_summary.csv) · [第二组起点](results/full_residual_predictive_coordinates_s7_summary.csv)
+
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
 首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
@@ -740,6 +742,78 @@ python -m error_transfer.full_residual_smoother_data
 python -m error_transfer.full_residual_local_phase
 python -m error_transfer.full_residual_phase_distance
 python -m error_transfer.full_residual_frequency_interactions
+```
+
+### 单条去噪轨迹中的跨物理帧响应
+
+原去噪器按高斯加噪状态预测干净速度。在精确条件均值的假设下，把对加噪状态的导数乘以 `(1−abar)/sqrt(abar)` 可得条件协方差。本实验在原四次调用中的标签 33 保留计算图，检验实际网络能否提供有用的方向。六个细尺度波矢分别投影到四段五帧均值，实部和虚部各反传一次。对每个波矢，读取与目标低频波矢相差相应位移的细尺度导数。训练标签直接使用实测速度相对已发布速度的残差。[高斯条件均值的导数恒等式](https://arxiv.org/abs/2104.01883) · [计算与对照](full_residual_denoiser_covariance.py)
+
+每组源起点包含 46 文件、184 条轨迹，保留原始零起点和每窗四次去噪，只检查第二、五、九窗。读出在 7 个源 Re 拟合，在另外 3 个源 Re 评分。同一输入的抽查中，保留计算图的原生速度与普通调用逐位相同，已知秩一算子的导数重建相对误差为 1.47×10⁻⁷。在 48 维实数投影上，雅可比矩阵的反对称部分约占 Frobenius 范数的 5.6%。同文件换一个起点后，矩阵的相对变化平均为 1.82%、1.68%。相对同时使用最终速度和该步干净速度的读出，加入这些导数给窗内波动带来的全窗 MSE 改善分别为 +0.006、−0.044 个百分点。六个波矢只是原细频带的一个子集。每个检查窗口额外计算 48 次向量与雅可比矩阵的乘积，批量 4 折算每例约 15 毫秒。[两组起点的数值核查](results/full_residual_denoiser_covariance_step33_s42_audit.json) · [读出结果](results/full_residual_denoiser_covariance_step33_s7_summary.csv)
+
+进一步将前十帧的空间误差分为均值、时间斜率和剩余波形，直接通过同一次去噪导数向后十帧传递。输出与输入的物理帧完全分离。下表按强 Corrector 在上述三个窗口的全场 MSE 归一，只有后半窗接受修正。每一项都包含相同的已发布速度基准方向。
+
+| 前十帧提供的信息 | 后十帧使用的方向 | 种子 42 | 种子 7 |
+|---|---|---:|---:|
+| 实测早段误差 | 直接在时间和邻近空间位置间传递 | +4.595% | +4.393% |
+| 实测早段误差 | 再加入本起点去噪导数 | +6.309% | +5.972% |
+| 实测早段误差 | 再加入同文件另一起点的去噪导数 | +6.314% | +5.951% |
+| 已发布速度减去原生速度 | 直接传递 | +0.132% | −0.233% |
+| 已发布速度减去原生速度 | 再加入本起点去噪导数 | +0.125% | −0.176% |
+
+两组起点都支持一个跨帧传播方向，也都保留了互换导数后的大部分收益。新增价值依赖输入的误差方向，当前实验未发现给每个起点单独计算导数的稳定优势。每组源起点核对了 7,360 次样本级原生调用，单个向量与雅可比矩阵的乘积在批量 4 时约耗时 1.11 毫秒。[实现](full_residual_denoiser_messages.py) · [种子 42](results/full_residual_denoiser_messages_s42_summary.csv) · [种子 7](results/full_residual_denoiser_messages_s7_summary.csv)
+
+### 移动观测特征能否改善早段误差估计
+
+把初始二十帧分成四段，卷积网络从各段提取空间特征，再学习为当前预测时距移动采样位置。使用连续实测源序列直接训练接下来十帧的速度均值和波动。相同参数量的对照在固定位置取特征，另对移动模型执行位移清零和反向干预。两个独立训练种子的留出源波动 MSE 相对零波动的降幅如下。[实测速度训练](full_residual_motion_state.py) · [位置干预和逐时距](results/full_residual_motion_state_moving_42_summary.csv)
+
+| 实测历史后的空隔 | 移动位置 42 / 7 | 固定位置重训 42 / 7 |
+|---|---:|---:|
+| 0 帧 | 46.35% / 46.55% | 48.49% / 48.89% |
+| 10 帧 | 16.01% / 16.70% | 12.42% / 12.31% |
+| 20 帧 | 3.79% / 4.33% | 1.16% / 1.06% |
+| 40 帧 | −0.17% / −0.18% | −0.49% / −0.64% |
+
+在强 Corrector 实际发布的各窗上，把早十帧实测误差与晚十帧实测误差直接配对，拟合跨时间、跨九个空间邻点的速度映射。初始观测得到的运动估计经过这条映射，在已有晚段直接估计之外，第 21–200 帧只贡献 −0.003、+0.003 个百分点。对同一起点重新提供真正的早十帧误差，则贡献 20.08、20.02 个百分点，其中晚十帧内部的时间波动分别贡献 7.03、7.02 个百分点。两项真值干预共用同一传播器和同批轨迹，只更换用于比较的运动估计器。直接提供当前窗之前二十帧实测观测，仅用于测量观测距离的影响，晚段直接估计贡献 8.32、8.57 个百分点。部署可见的已发布历史对应 0.044、0.043 个百分点。移动位置的物理预测收益集中在短时距。[同历史传播对照](results/full_residual_motion_messages_moving_42_summary.csv) · [第二次训练](results/full_residual_motion_messages_moving_7_summary.csv) · [单次估计成本和采样梯度](results/full_residual_motion_state_audit.json)
+
+### 哪些有符号的早段误差值得估计
+
+对早、晚两个不重叠的十帧分别去时间均值。用四个非零时间余弦模态和 6×12 个空间余弦模态编码两分量速度，在七个源 Re 上对早段误差作正则化白化，按对晚段剩余波动的解释能力排序。使用另一组源起点拟合标量增益，三个留出源 Re 独立评分。已有方向包括原生与强模型的晚段速度，以及预测真实早段波动为零时所产生的误差方向。以下数值为新增方向对第 21–200 帧全场 MSE 的额外改善，只有每窗后十帧的波动接受修正。[实现和训练入口](full_residual_predictive_coordinates.py)
+
+| 早段状态 | 种子 42 | 种子 7 |
+|---|---:|---:|
+| 实测前 4 个坐标 | +3.900% | +3.538% |
+| 实测前 16 个坐标 | +5.216% | +4.944% |
+| 实测前 64 个坐标 | +5.517% | +5.124% |
+| 前 16 个坐标只保留正确符号，幅值固定为源均值 | +3.085% | +3.208% |
+| 保留幅值，以源数据的平均符号确定方向 | +0.020% | +0.012% |
+| 把早段实测波形的物理帧反序，取 16 个坐标 | +0.231% | +0.157% |
+| 换同文件另一起点的 16 个实测坐标 | +0.019% | +0.017% |
+| 神经网络从部署输入估计 16 个坐标 | +0.010% | −0.015% |
+
+神经网络读入初始历史、上一窗发布、当窗原生与强模型速度，用实测早段物理波形的投影训练。已发布速度的已知投影在预测时解析扣除。有序版和使用共同随机帧排列重训的同容量版均未得到可重复的独立收益；有序版在留出源工况上的加权符号命中率为 49.2%、48.6%。[种子 42](results/full_residual_predictive_coordinates_s42_summary.csv) · [种子 7](results/full_residual_predictive_coordinates_s7_summary.csv)
+
+### 同一物理态在两次独立拟合中是否一致
+
+两组起点拟合出的第一条晚段方向差异较大。将前四条合起来，两组晚段子空间的主夹角余弦平方均值为 0.956。四维空间中，78.1%–78.8% 的平方能量落在下游 11 列，81.2%–81.4% 落在十帧中最低的非零时间余弦模态。早段提取方向在普通欧氏度量下的四维重合度为 0.454，两次拟合在早段最后一帧均有 36%–37% 的平方能量。上述比例描述基向量的位置，不能直接替代删除相应区域的误差干预。[模态几何](results/full_residual_coordinate_evolution_geometry.json) · [逐位置和时间模态](results/full_residual_coordinate_agreement_profile.csv)
+
+在相同实测输入上，用独立于两个算子拟合起点的源记录对齐坐标轴。对留出源工况中的相同早段误差，四维对齐可解释另一组坐标能量的 85.8%，两组还原出的晚段速度方向余弦为 0.921；把其中一个换成同文件另一起点，方向余弦为 −0.128。由此可以固定一个在两组物理记录上可重复检测的晚段目标。[同输入与错起点对照](results/full_residual_coordinate_agreement_summary.csv)
+
+再沿实测序列滑动十帧窗口，在每个合法初始二十帧中得到六个四维状态，直接拟合不同预报距离的联合演化。两组算子在三个留出源 Re 上，对紧邻的实测物理坐标相对预测零波动的 MSE 降幅为 15.54%、16.27%；隔五帧仅 2.36%、1.51%，隔二十帧为 −2.56%、−2.88%。在强模型的相同轨迹上只使用初始观测，四维演化对第 21–200 帧全场 MSE 的独立贡献为 −0.022、−0.017 个百分点。下一步聚焦下游慢变化前的短时驱动，测量哪些上游位置和哪些早段时刻能解释这个固定目标，同时用同文件错起点与只保留幅值作对照。[物理状态随时距的变化](results/full_residual_coordinate_evolution_s42_physical_summary.csv) · [另一组起点与可用历史的比较](results/full_residual_coordinate_evolution_s7_summary.csv)
+
+从 `Corrector-no-gt` 运行。各神经训练保留优化器、学习率和随机状态；闭式拟合保存系数。本阶段新增实验全部使用源工况，以实测速度构造监督。以下命令使用原始训练数据与仓库已有的强 Corrector 权重。
+
+```bash
+source env.sh
+mkdir -p .cache/error-transfer
+python -m error_transfer.full_residual_smoother_data
+python -m error_transfer.full_residual_denoiser_covariance
+python -m error_transfer.full_residual_denoiser_messages
+python -m error_transfer.full_residual_motion_state
+python -m error_transfer.full_residual_motion_messages
+python -m error_transfer.full_residual_predictive_coordinates
+python -m error_transfer.full_residual_motion_state_audit
+python -m error_transfer.full_residual_coordinate_evolution
+python -m error_transfer.full_residual_coordinate_agreement
 ```
 
 ## 先前的受限增量实验 · 2026-12-02
