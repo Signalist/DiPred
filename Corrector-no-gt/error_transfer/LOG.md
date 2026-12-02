@@ -1,5 +1,83 @@
 # 帧间修正的开发记录
 
+## 用后续窗口更新有符号误差 · 2026-12-02
+
+正式主基线沿用原始 Simple。已发布的双时间均值模型与 Simple 各有 3,042 个参数。以下新实验只使用训练与开发划分，数对依次为训练种子 42、7。先检验已经有效的带符号速度差是否需要随时间更新，再检验能否预测尚未观测到的残差变化。
+
+### 已发布模型需要在后续窗口重新读取什么
+
+每个格点、每个速度分量有两个可用时段的均值。两者的半差为 `d = (M4 − M20) / 2`，进入原模型的有符号项为 `(g4 − g20) d`。所有对照均保留当前共同均值、当前逐帧门控和直接残差项，并在首窗发布完全相同的结果（固定权重时）。固定符号只用首窗的符号乘当前绝对值，固定完整差值沿用首窗的符号及大小。每个窗口仍产生一个原始 DiPred 样本。[干预与匹配训练](contrast_evolution.py) · [完整轨迹与同历史测量](contrast_evolution_score.py)
+
+| 相对哪一种对照 | 权重 | 开发原起点 MSE 降幅 | 同文件另外三个起点 |
+| --- | --- | ---: | ---: |
+| 固定首窗符号 | 原模型固定权重 | 3.00% / 2.28% | 2.69% / 2.37% |
+| 固定首窗符号 | 独立重训 960 步 | 2.24% / 0.89% | 2.88% / 1.32% |
+| 固定首窗完整差值 | 原模型固定权重 | 11.78% / 7.51% | 12.19% / 9.41% |
+| 固定首窗完整差值 | 独立重训 960 步 | 3.34% / 2.01% | 3.87% / 2.75% |
+
+每个模型独立反馈自己的发布。重训组匹配原模型的两个样本序列、每次展开、梯度预算、六次开发选模与优化器设置。比较分母为各行对照。在原模型到达的相同历史上，使用当前符号比使用首窗符号的单步 MSE 低  0.52% / 0.36%。固定权重时，自主反馈放大了一步差异。
+
+重训后的固定符号对照中，主指标差异分解为共同的时间平均场 1.97 / 0.56、变化的窗均值 0.30 / 0.32、窗内波动 -0.04 / 0.01 个百分点。两种独立发布的相邻窗均值变化误差相差 0.14% / 0.82%（正数表示动态来源更准）。[逐条件结果](results/contrast_evolution_dev_summary.csv) · [额外起点](results/contrast_evolution_extra_summary.csv) · [文件配对区间](results/contrast_evolution_paired.csv)
+
+### 从实测剩余误差学习更新
+
+先固定双时间均值模型，在它自己的轨迹上用四个连续五帧均值表示每窗的剩余误差。读出接收已发布历史、当窗原生预测与双均值模型的修正，用真实速度监督误差水平和相对上一段末端的有符号变化。每窗只传递模型估计的四段误差。三个等容量重训对照分别直接读出误差、清空状态、只传递上一窗状态的均值。另在诊断中提供真实父窗误差。每个种子有 184 条源轨迹和 24 条开发轨迹。[源轨迹与观测量](residual_change_data.py) · [读出训练](residual_change.py)
+
+仅沿固定轨迹评估时，递推读出的主指标改善 2.82% / 4.83%，五帧段之间的剩余误差变化很难恢复。相隔 80 帧的窗均值误差变化，在两个端点都已经生成时，递推读出解释 4.18% / 6.94% 的变化能量。将宽度从 12 增至 24，完整同轨迹读出的窗内收益仍为 0.01 / -0.05 个百分点。把实测父窗误差交给直接读出时，总体 MSE 可改善 6.58% / 7.97%，取实测父窗的均值已经能改善 8.51% / 9.83%。这些数字来自给定历史的局部测量。[按时距拆解](results/residual_change_scales_w12_summary.csv) · [两个容量档](results/residual_change_common_summary.csv)
+
+将只用固定轨迹训练的递推头真正接入反馈后，主指标相对原双均值模型的改善变为 -20.16% / -90.31%。于是给每个读出相同的 320 步三窗闭环训练，标签对应各自实际输入与单次主干输出。反传核验了后窗损失对前窗发布和估计状态均有非零梯度。[闭环训练与发布](residual_change_closed.py) · [梯度及采样核验](results/residual_change_audit.json)
+
+| 闭环递推读出相对的对照 | 第 21–200 帧 MSE 降幅 |
+| --- | ---: |
+| 原双时间均值发布，额外容量与训练有差异 | 2.69% / 4.66% |
+| 同预算直接读出，读取上一窗状态 | -0.15% / 0.29% |
+| 同预算清空状态 | 0.19% / 0.95% |
+| 同预算仅传递上一窗状态均值 | -0.39% / -0.17% |
+| 同权重仅发布新增修正的窗均值 | 0.22% / 0.01% |
+
+相对仅传递状态均值的匹配读出，四段状态在相隔 20、40、80 帧的误差变化上分别改善 -0.82% / -0.62%，-0.87% / -0.28%，-0.76% / 0.62%。这里按两个独立发布的速度场与实测速度直接计算误差，再取窗均值并求跨窗差。[完整分时段与逐工况比较](results/residual_change_release_summary.csv) · [实际轨迹的变化误差](results/residual_change_paths_summary.csv)
+
+### 在目标窗口生成前发出误差变化预测
+
+从第 3–6 个已发布窗口分别预报 20、40、80 帧后的窗均值剩余误差相对当前的变化。输入止于发出时刻，预测器在 46 个源文件训练。四个同容量对照分别读入已发布速度变化及修正变化的有符号值、两者逐分量绝对值、仅当窗信息，以及离线额外提供实测误差变化。目标时刻到达后，检验这个早先发出的预测能否对该时刻的直接估计提供新信息。融合系数只用源文件学习，对照允许重新组合先前与当期的估计。[前瞻实验](residual_change_anticipation.py) · [到达时刻增量验证](residual_change_delayed.py)
+
+| 提前量 | 有符号输入的变化解释率 | 只用当窗的解释率 | 有符号预测在到达时对 MSE 的独立降幅 |
+| --- | ---: | ---: | ---: |
+| 20 帧 | -0.81% / 0.68% | -0.43% / 0.02% | −0.027% / −0.0002% |
+| 40 帧 | 1.47% / 2.05% | 2.13% / 1.83% | 0.36% / -0.04% |
+| 80 帧 | 3.17% / 3.62% | 3.90% / 3.58% | 0.16% / -0.04% |
+
+这里的解释率以“未来误差等于当前误差”的变化损失作分母，到达时降幅则使用配对速度 MSE。后者来自同历史诊断。原始绝对速度数值、同历史拟合与各自闭环成绩保留独立记录。[种子 42 的到达时结果](results/residual_change_delayed_42_summary.csv) · [种子 7 的到达时结果](results/residual_change_delayed_7_summary.csv)
+
+正式的双时间均值候选与两个时间对照均有 3,042 个参数。实验性闭环读出另有 12,938 个参数和每条轨迹 65,536 字节状态，总计 15,980 个参数。A100 单卡批量 1 交错计时，预测 200 帧的中位耗时为 Simple 64.40 ms、双时间均值 67.38 ms、双时间均值加递推读出 72.42 ms；相应滚动时增量显存峰值为 7.34、7.57、7.63 MiB。所有在线臂每窗仍调用四次相同去噪器。公共轨迹训练使用缓存中的实测标签，闭环训练的源去噪调用及实际耗时另存训练曲线。[实测成本](results/residual_change_runtime.csv)
+
+复现命令在 `Corrector-no-gt` 目录下执行。汇总两种容量时使用各自的已训练对照。
+
+```bash
+source env.sh
+python -m error_transfer.contrast_evolution
+for opt in '' '--extra'; do
+    python -m error_transfer.contrast_evolution_score score $opt
+    python -m error_transfer.contrast_evolution_score summary $opt
+done
+python -m error_transfer.contrast_evolution_pairs
+python -m error_transfer.residual_change_data
+python -m error_transfer.residual_change
+python -m error_transfer.residual_change --width 24 --arms evolve reset oracle_direct
+python -m error_transfer.residual_change_scales
+python -m error_transfer.residual_change_scales --width 24 --arms evolve reset oracle_direct
+python -m error_transfer.residual_change_closed fit
+python -m error_transfer.residual_change_closed score --stage common
+python -m error_transfer.residual_change_closed score
+python -m error_transfer.residual_change_closed score --arms evolve --actions clear unordered mean_release
+python -m error_transfer.residual_change_summary
+python -m error_transfer.residual_change_paths
+python -m error_transfer.residual_change_anticipation
+python -m error_transfer.residual_change_delayed
+python -m error_transfer.residual_change_audit audit
+python -m error_transfer.residual_change_audit cost
+```
+
 ## 从两个时间段读取速度的 Corrector · 2026-12-02
 
 在原始 Simple 的输入、3,042 个参数和单轨迹主干预算下，网络可以为每个未来帧分别学习两个速度差的有符号权重。一个来源是最近历史 20 帧的均值，另一个是历史末 4 帧和当窗原生预测前 16 帧的均值。两者都来自当前轨迹。记这两个场为 `M20`、`M4`，第 t 帧发布值为 `P_t + direct_t + g4_t (M4 − P_t) + g20_t (M20 − P_t)`。权重由同一个 3D CNN 从可用历史和预测生成，训练只读原始速度监督。直接残差项保留完整输出能力。这一版本称为 `pool_fixed`，两个速度差都在当前位置计算。[预测实现](simple_res_velocity.py) · [自主训练](simple_res_correspondence.py)
