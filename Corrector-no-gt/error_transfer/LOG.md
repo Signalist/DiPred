@@ -506,3 +506,20 @@ for seed in 42 7; do
 done
 python -m error_transfer.offset_relay_summary
 ```
+
+### 直接用实测剩余误差监督符号状态
+
+从每个已发布窗口的实测速度减去当前冻结强 Corrector 预测，再去除窗均值及与预测幅值同方向的分量。空间上取 4×4 格点平均，在物理时间轴上用 19 个正交对比表示 20 帧的有符号变化。符号分类损失直接使用这些实测标签。网络每窗只接收初始观测、自己发布的上一窗、当窗实际单轨迹预报和当前强预测。跨窗携带上一步预测出的符号概率。训练包括一次按模型自身发布结果重新采集历史的微调。在 31 个源文件拟合符号读出，在另外 15 个源文件定标不同时间尺度的物理幅度。置信度对照按速度分量保留消息能量，将传递给下窗的符号权重改为均匀。另有重训无序、重训清空和固定权重干预。[直接监督训练与滚动预测](residual_sign_state.py)
+
+零起始噪声和单条高斯起始噪声均经实际调用钩子核对。每次预测 200 帧共 40 次去噪器调用，十个窗口都反馈自己的发布值，首窗与强参照相同。[推理核验](results/residual_sign_invariants.json)
+
+```bash
+source env.sh
+for seed in 42 7; do
+    python -m error_transfer.residual_sign_state fit --seed "$seed"
+    python -m error_transfer.residual_sign_state score --seed "$seed" --horizon 400
+    python -m error_transfer.residual_sign_state score --seed "$seed" --horizon 200 --noise-seed 873 --modes base ordered uniform reset
+done
+python -m error_transfer.residual_sign_audit audit
+python -m error_transfer.residual_sign_summary
+```
