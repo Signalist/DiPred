@@ -1,5 +1,20 @@
 # 帧间修正的开发记录
 
+## 自主窗界的有符号残差监督 · 2026-12-02
+
+用同一个完整残差检查点继续训练 160 步。每个臂共享源时间起点、六窗展开及 20,544 次样本级去噪调用。窗界监督使用前一窗最后五帧与当前窗最初五帧各自的发布误差。差值损失与端点损失相差发布误差的负平均乘积，因而这组对照隔离了有符号跨窗项。另设仅用全场损失的同结构对照和同预算的匹配 Simple。评分沿各模型自主历史展开 400 帧，检查每窗四次原生去噪调用。[训练实现](boundary_supervision.py) · [预算与选模](results/boundary_supervision_budget.json)
+
+种子 42 上，有符号损失相对端点损失使第 21–200 帧 MSE 降低 0.020%，文件配对区间为 [−0.056%, +0.200%]；相对只用全场损失降低 0.018%。按五帧逐点定义的窗界残差变化误差相对端点组降低 0.0063%，下降幅度很小。相对匹配 Simple 的 2.36% 全场优势与原完整结构的 2.27% 接近。Simple 继续训练两次评估均劣于起始权重，由同一选模规则保留起始权重。仅这一损失没有提供单独的跨窗收益证据，暂停扩大权重扫描及种子数。[主指标配对](results/boundary_supervision_paired.csv) · [分时段窗界误差](results/boundary_supervision_changes.csv)
+
+从 `Corrector-no-gt` 运行以下命令复现。
+
+```bash
+source env.sh
+python -m error_transfer.boundary_supervision train
+python -m error_transfer.boundary_supervision score
+python -m error_transfer.boundary_supervision_score
+```
+
 ## 完整残差模型的双种子复核与输出参数化 · 2026-12-02
 
 在种子 7 上按种子 42 的公平比较复训，完整结构使用 77,588 个参数，同信息三层 Simple 使用 77,496 个参数。两种模型各自展开已发布历史，640 步中只消费匹配的源序列和单次 DiPred 采样。种子 42、7 各臂的样本级训练去噪调用分别为 65,900、65,820；额外标签调用数为零。每次评分在原物理采样间隔上滚动 400 帧。
