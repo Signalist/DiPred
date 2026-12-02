@@ -103,6 +103,7 @@ def fit(args):
     cfg.pop("resume")
     if not args.variant:cfg.pop("variant")
     if args.architecture=="local":cfg.pop("architecture")
+    if args.loss_units=="physical":cfg.pop("loss_units")
     progress=[]
     curves=[]
     start=0
@@ -150,15 +151,17 @@ def fit(args):
             b,a,c=net.issue(native,ctx,h,t)
             h=(b+a+c).contiguous()
             y=seq[:,:,20+t:40+t]
-            mse=(y-h).square().mean()
+            row_mse=(y-h).square().mean((1,2,3,4))
+            mse=row_mse.mean()
             if j==recent:first_mse=float(mse.detach())
             last_mse=float(mse.detach())
-            loss+=mse
+            fit_weight=(.02/ctx[1].flatten()).square() if args.loss_units=="prefix" else torch.ones_like(row_mse)
+            loss+=(row_mse*fit_weight).mean()
             if cache is not None:
                 measured=cache.get(rows,t,seq[:,:,t:t+20],b)
                 em=y-measured
                 eh=measured-b.detach()
-                aux=((a-em).square().mean()+(c-eh).square().mean())*.25
+                aux=(((a-em).square()+(c-eh).square()).mean((1,2,3,4))*fit_weight).mean()*.25
                 loss+=aux
                 aux_value+=float(aux.detach())
         loss=loss/(depth*.02**2)
@@ -204,9 +207,12 @@ if __name__=="__main__":
     p.add_argument("--batch",type=int,default=5)
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--architecture",choices=("local","patch","support","issued","decoder"),default="local")
+    p.add_argument("--loss-units",choices=("physical","prefix"),default="physical")
     p.add_argument("--variant",default="")
     p.add_argument("--resume",action="store_true")
     args=p.parse_args()
+    if args.loss_units!="physical" and not args.variant:
+        args.variant=args.architecture+"units"
     if args.architecture!="local" and not args.variant:args.variant=args.architecture
     configure("cuda")
     fit(args)

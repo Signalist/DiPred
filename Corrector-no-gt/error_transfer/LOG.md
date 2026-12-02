@@ -2,7 +2,7 @@
 
 ## 原 DiPred 上的完整残差训练 · 2026-12-02
 
-**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 本轮完整学习型 Corrector 中，读取同一次最后一步解码特征的 32 通道网络最低，为 0.00030643，高出 5.58%。仍使用相同的 12 个开发文件、3 个 Re，未打开额外确认工况。新模型在 12 个文件中有 1 个领先。逐工况、逐窗、耗时和文件均已发布。[主指标与末段](results/full_residual_dev_400_summary.csv) · [配对机制对照](results/full_residual_dev_400_contrasts.csv)
+**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 从头训练的完整残差模型中，32 通道解码特征网络按初始波动幅度归一化训练后最低，为 0.00030535，仍高 5.21%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
 
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
@@ -99,6 +99,39 @@ python -m error_transfer.full_residual_origin_probe
 python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant decoder
 python -m error_transfer.full_residual_score summary
 python -m error_transfer.full_residual --width 32 --interaction temporal --variant decoder --horizon 200 prefix.npy forecast.npy
+```
+
+### 能否在发布前判断局部位移的正负
+
+冻结上述按物理 MSE 训练的解码网络，把它从第 21 帧起的每个发布窗口切成 5 帧 × 8 × 8 格的小块。每块允许保持原位、沿两个坐标轴向任一侧移动一格，共五个动作。用实测速度计算动作的实际 MSE。两个同容量读出分别基于当窗匹配量、增加初始与上一窗的匹配量，学习各动作相对保持原位的有符号收益。两次拟合都用 31 个源文件，留出另外 15 个文件、3 个 Re 检验读出，更换源起点与拟合种子。冻结的解码网络曾在全部 46 个源文件训练。结果衡量相同已发布历史上的一步动作。[源内逐工况对照](results/full_shift_choice_source_summary.csv) · [读出与取样](full_residual_shift_choice.py)
+
+| 相对保持原位的 MSE 降低 | 种子 42 | 种子 7 |
+| --- | ---: | ---: |
+| 离线使用实测速度逐块择优 | +22.00% | +21.85% |
+| 只按当窗信息选动作 | −20.39% | −3.07% |
+| 加入初始与上一窗选动作 | −8.52% | −4.49% |
+
+历史版允许选择保持原位，实际在 50.1% 和 70.4% 的小块移动；按每个已发布窗统计，在被移动的小块上选中方向优于反向的比例平均为 51.8% 和 50.8%。与同轴正反平均比较，有方向的选择仍落后。当前匹配特征不足以在新源工况选出降低 MSE 的位移，至此暂停这一读出。
+
+### 训练时的幅值权重与物理误差
+
+在 46 个源文件各取四个均匀间隔的起点，仅测初始 20 帧波动。按文件内、同 Re 内平均后，波动功率最小和最大 Re 相差 11.58 倍。保持 32 通道解码网络、种子 42、数据抽样、640 步更新及渐增闭环展开相同，仅将每例训练 MSE 除以初始波动方差（波动均方根下限 0.005）。开发选模和最终评分继续用三个 Re 等权的物理速度 MSE。[源前缀测量](results/full_residual_prefix_scales.csv) · [训练曲线](results/full_residual_w32_temporal_direct_s42_decoderunits_curve.csv)
+
+归一化后主指标从 0.00030643 降到 0.00030535，相对改善 0.354%。窗均值贡献 +0.660 个百分点，窗内波动贡献 −0.306 个百分点。与原强 Corrector 相比，首窗、第 161–200 帧和第 201–400 帧的 MSE 分别高 2.99%、5.29%、5.43%。主指标在 Re 6306、7585、26761 上分别高 18.23%、10.69%、3.50%。据此结束归一化对照。A100 上单例 200 帧中位耗时，新模型 77.1 毫秒，强参照 97.0 毫秒，裸 DiPred 60.1 毫秒。新模型增加 77,588 个参数，部署权重 320,820 字节，实测总峰值已分配显存 33.3 MiB。实际运行只加载原 DiPred 与这一读出，10 个窗口逐次核对自主历史和全部 40 次去噪器输入。[部署核验](results/full_residual_release_decoderunits.json) · [同机计时](results/full_residual_cost_prefixunits.json) · [训练成本与权重哈希](results/full_residual_training_cost.csv)
+
+下一项判别可以固定物理目标时段，改变最后一段真实历史到目标的距离，在源文件上分别测第二窗与更晚窗口的有符号误差。每次从自己的 20 帧前缀独立起跑，用同源、配对的未来段区分初始状态已缺少可辨信息和自主发布过程中逐窗丢失信息。这项诊断不向部署模型提供额外观测。当前跨窗记忆的独立收益仍待检验。
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_shift_choice --seed 42
+python -m error_transfer.full_residual_shift_choice --seed 7
+python -m error_transfer.full_residual_source_summary
+python -m error_transfer.full_residual_train --width 32 --interaction temporal --architecture decoder --loss-units prefix
+python -m error_transfer.full_residual_score score --arms 32-temporal-direct-42-decoderunits
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant decoderunits
+python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-decoderunits corrected native --cost-suffix prefixunits
 ```
 
 ## 先前的受限增量实验 · 2026-12-02

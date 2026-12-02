@@ -34,7 +34,7 @@ def verify():
         rows_train=cfg["batch"]*4*sum(v["start_window"]+v["unroll"] for v in ck["progress"])
         assert rows_train==ck["backbone_sample_calls"]
         out.append(dict(checkpoint=trained.name,seed=cfg["seed"],objective=cfg["objective"],interaction=cfg["interaction"],
-                        width=cfg["width"],variant=cfg.get("variant",""),steps=ck["step"],batch=cfg["batch"],
+                        width=cfg["width"],loss_units=cfg.get("loss_units","physical"),variant=cfg.get("variant",""),steps=ck["step"],batch=cfg["batch"],
                         max_unroll=cfg["max_unroll"],selected_step=best["step"],parameters=sum(x.numel() for x in net.parameters()),
                         bytes=trained.stat().st_size,optimizer_sample_denoiser_calls=rows_train,
                         validation_sample_denoiser_calls=len(curve)*(2*len(dev)+len(fit))*10*4,
