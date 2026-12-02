@@ -16,6 +16,43 @@ python -m error_transfer.full_residual_score score --arms native flat corrected 
 python -m error_transfer.full_residual_score summary
 ```
 
+### 容量、物理帧交互与辅助分解
+
+在相同的 640 次参数更新、相同源起点和相同的实际主干预算下，32 通道逐帧版／交互版第 21–200 帧 MSE 分别为 0.00031107／0.00030913，64 通道为 0.00030724／0.00030788。逐帧版使用当前未来帧和共同的初始／历史场，交互版额外混合相邻未来帧。两个宽度中，加入物理帧交互的效果方向不同。64 通道逐帧版有 244,132 个参数，相对旧强参照 MSE 高 5.86%，其中 5.59 个百分点来自窗均值差距。第 1–20 帧与 161–200 帧分别高 1.82%、6.10%。主实验使用相同参数布局，逐帧版的部分线性通道变换可合并；这些数据不足以把微小差异归因到帧序。[独立 H400 闭环和逐工况分解](results/full_residual_dev_400_summary.csv)
+
+32 通道交互网络使用同一个双读出，分别训练总残差监督与辅助分解。两者开发 MSE 为 0.00030913／0.00030935。开发集在发布完整轨迹后核对分解标签，额外使用 864 次离线样本级去噪器调用，恒等式最大误差为 2.98×10⁻⁸。辅助版的模型误差、历史误差及它们的二倍内积分别为 2.052×10⁻⁴、1.466×10⁻⁴、−3.472×10⁻⁵，预测两项的二倍内积却为 +3.194×10⁻⁶。两项真实误差存在抵消，分开监督后总场精度没有提高。停止扩展该损失。[分解核验](results/full_residual_split_diagnostic.json) · [训练计算和源标签缓存](results/full_residual_training_cost.csv)
+
+### 位移能解释的误差与合法输入能预测的位移
+
+选取第 21–40、81–100、161–180 帧，使用 4×8 空间网格及五个时间结点拟合两分量共享位移，每方向不超过两个格点。每窗只在偶数物理帧的一半格点拟合，用奇数帧的另一半格点评价。边缘使用就近边界值，另外测量去掉两格边缘的内部区域。对照包括固定整窗位移、等参数粗网格加法、幅值拟合及同一位移正反方向平均。真值只用于此处的可表达性实验，不向部署网络提供拟合结果。
+
+开发集的裸 DiPred、32 通道完整加法模型及强 Corrector，在留出点上的位移拟合分别降低自身 MSE 40.80%、38.56%、36.97%。对强 Corrector，正反插值平均与正向位移相差 36.42 个百分点；去边缘后正向改善 38.06%。这说明这些速度场容许明显的有向位移修正，能否从发布前信息估计它仍需单独检验。当前环境的 CUDA 网格采样梯度未通过有限差分，最终数字使用显式像素双线性权重重新计算。零位移恒等、已知 +1 格位移以及 CPU/CUDA 双精度梯度均通过独立核验。[受限位移逐工况数据](results/full_deformation_oracle_summary.csv) · [数值核验](results/full_deformation_gradient.json)
+
+独立部署网络接收初始、历史和当窗原始主干输出，以实测未来速度端到端训练位移、幅值与完整数值补偿。32 通道模型开发主指标为 0.00030827，旧强参照为 0.00029023。同历史冻结权重后，清空位移、正反平均、固定整窗位移的当前窗 MSE 分别为 0.00030834、0.00030832、0.00030830。推理估计的位移均方根为 0.063 格，其中随帧变化的部分为 0.016 格；强参照的真值拟合位移均方根为 1.46 格。尚无稳定的帧间形变贡献。[位移的同历史干预](results/full_residual_warp_same_history_s42.csv.gz)
+
+64 通道逐帧模型在两个固定源片段上继续训练 240 步后，这两个片段的第 21–200 帧 MSE 下降 31.83%，其中窗内波动误差下降 19.40%。换成同文件、相隔 400 帧的两个起点，MSE 上升 12.63%。这一小样本检查证明容量足以进一步拟合这两个片段，也直接显示拟合改善未迁移到另一时间段。[固定起点拟合检查](results/full_residual_two_episode_fit.csv)
+
+```bash
+source env.sh
+for width in 32 64; do
+    for kind in independent temporal; do
+        python -m error_transfer.full_residual_train --width "$width" --interaction "$kind"
+    done
+done
+python -m error_transfer.full_residual_train --width 32 --interaction temporal --objective split
+python -m error_transfer.full_residual_decomposition
+python -m error_transfer.field_warp_audit
+python -m error_transfer.full_residual_deformation --role source
+python -m error_transfer.full_residual_deformation --role dev --arms native 32-independent-direct-42 corrected
+python -m error_transfer.full_residual_deformation --summary
+python -m error_transfer.full_residual_train --width 32 --interaction temporal --objective warp
+python -m error_transfer.full_residual_score score --arms 64-independent-direct-42 32-temporal-direct-42 64-temporal-direct-42 32-temporal-split-42 32-temporal-warp-42 32-temporal-warp-42@clear 32-temporal-warp-42@symmetric 32-temporal-warp-42@static 32-temporal-warp-42@reverse
+python -m error_transfer.full_residual_warp_effect
+python -m error_transfer.full_residual_fit_check
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+```
+
 ## 先前的受限增量实验 · 2026-12-02
 
 这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)

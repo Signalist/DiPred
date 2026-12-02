@@ -46,7 +46,6 @@ def audit():
             b2=b.clone()
             b2[:,:,7]+=0.02*torch.randn_like(b2[:,:,7])
             a2,c2=m(ctx,x,b2,0)
-            cross=(a+c-a2-c2)
             # Subtract the summed heads as a unit to avoid reassociation.
             cross=(a+c)-(a2+c2)
             at_other=cross[:,:,torch.arange(20,device=x.device)!=7].abs().max()

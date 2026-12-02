@@ -1,20 +1,22 @@
 """Directly supervised full-field corrector for one original DiPred trajectory."""
-from pathlib import Path
-
 import torch
 from torch import nn
 import torch.nn.functional as F
 
 from flow import Native
 from .data import ROOT
+from .field_warp import warp
+from .full_residual_context import PatchContext
 
 
-def name(width,interaction,objective,seed):
-    return f"full_residual_w{width}_{interaction}_{objective}_s{seed}"
+def name(width,interaction,objective,seed,variant=""):
+    suffix="_"+variant if variant else ""
+    if variant and not variant.isalnum():raise ValueError(variant)
+    return f"full_residual_w{width}_{interaction}_{objective}_s{seed}{suffix}"
 
 
-def weights(width,interaction,objective,seed):
-    return ROOT/"weights"/(name(width,interaction,objective,seed)+".pt")
+def weights(width,interaction,objective,seed,variant=""):
+    return ROOT/"weights"/(name(width,interaction,objective,seed,variant)+".pt")
 
 
 def draw(native,h):
@@ -47,18 +49,25 @@ class FrameBlock(nn.Module):
 
 
 class FullResidual(nn.Module):
-    def __init__(self,width,interaction):
+    def __init__(self,width,interaction,geometry=False,architecture="local"):
         super().__init__()
         if width<8 or interaction not in ("independent","temporal"):
             raise ValueError((width,interaction))
+        self.geometry=geometry
+        self.warp_action="moving"
+        self.observe_geometry=None
+        self.position_only=False
+        if architecture not in ("local","patch"):
+            raise ValueError(architecture)
+        self.global_context=PatchContext(width,interaction) if architecture=="patch" else None
         self.width=width
         self.interaction=interaction
         self.history=nn.Sequential(nn.Conv2d(86,width,3,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,stride=2,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,padding=2,dilation=2))
         self.future=nn.Conv2d(4,width,3,padding=1,stride=2)
-        self.blocks=nn.ModuleList([FrameBlock(width,lag,interaction) for lag in (1,4)])
-        self.decode=nn.Sequential(nn.Conv2d(width+4,width//2,3,padding=1),nn.SiLU(),nn.Conv2d(width//2,4,1))
+        self.blocks=nn.ModuleList([FrameBlock(width,lag,interaction if architecture=="local" else "independent") for lag in (1,4)])
+        self.decode=nn.Sequential(nn.Conv2d(width+4,width//2,3,padding=1),nn.SiLU(),nn.Conv2d(width//2,6 if geometry else 4,1))
         nn.init.zeros_(self.decode[-1].bias)
         nn.init.normal_(self.decode[-1].weight,std=.01)
         phase=torch.linspace(-1.,1.,20)
@@ -82,17 +91,46 @@ class FullResidual(nn.Module):
         z=(self.future(local).unflatten(0,(n,20))+env[:,None]).flatten(0,1)
         for block in self.blocks:
             z=block(z,n)
+        if self.global_context is not None:
+            z=self.global_context(z,initial.reshape(n,2,20,ny,nx),(h-mu)/scale,mu,speed)
         z=F.interpolate(z,size=(ny,nx),mode="bilinear",align_corners=False)
-        heads=self.decode(torch.cat((z,local),1)).unflatten(0,(n,20)).transpose(1,2)*scale
-        return heads[:,:2],heads[:,2:]
+        heads=self.decode(torch.cat((z,local),1)).unflatten(0,(n,20)).transpose(1,2)
+        if not self.geometry:
+            heads=heads*scale
+            return heads[:,:2],heads[:,2:]
+        # One locally shared displacement for the two physical components.
+        # Five temporal knots reproduce the screened two-pixel displacement family.
+        knots=F.adaptive_avg_pool3d(heads[:,:2],(5,4,8)).tanh()
+        d=2*F.interpolate(knots,size=(20,ny,nx),mode="trilinear",align_corners=True)
+        if self.warp_action=="clear":
+            moved=b
+        elif self.warp_action=="reverse":
+            moved=warp(b,-d)
+        elif self.warp_action=="symmetric":
+            moved=(warp(b,d)+warp(b,-d))*.5
+        elif self.warp_action=="static":
+            moved=warp(b,d.mean(2,keepdim=True).expand_as(d))
+        else:
+            moved=warp(b,d)
+        amplitude=1+.3*heads[:,2:4].tanh()
+        numeric=scale*heads[:,4:]
+        if self.position_only:
+            amplitude=torch.ones_like(amplitude)
+            numeric=torch.zeros_like(numeric)
+        if self.observe_geometry is not None:
+            self.observe_geometry(b,d,amplitude,numeric)
+        return amplitude*moved-b,numeric
+
 
 
 class Forecast:
-    def __init__(self,width=32,interaction="independent",objective="direct",seed=42):
+    def __init__(self,width=32,interaction="independent",objective="direct",seed=42,variant=""):
         self.base=Native()
-        self.net=FullResidual(width,interaction).cuda().eval()
-        ck=torch.load(weights(width,interaction,objective,seed),map_location="cuda")
+        ck=torch.load(weights(width,interaction,objective,seed,variant),map_location="cuda")
+        self.net=FullResidual(width,interaction,geometry=objective in ("warp","warpfirst"),
+                              architecture=ck["config"].get("architecture","local")).cuda().eval()
         self.net.load_state_dict(ck["model"])
+        self.net.position_only=ck.get("position_only",False)
 
     @torch.inference_mode()
     def __call__(self,x,horizon,observe=None):

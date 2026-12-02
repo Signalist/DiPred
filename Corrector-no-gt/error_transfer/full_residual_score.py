@@ -18,8 +18,14 @@ from wake_audit.evaluate import configure
 def build(arm):
     if arm in ("native","flat","corrected"):
         return Reference(arm)
-    width,kind,objective,seed=arm.split("-")
-    return Forecast(int(width),kind,objective,int(seed))
+    spec,_,action=arm.partition("@")
+    width,kind,objective,seed,*tag=spec.split("-")
+    model=Forecast(int(width),kind,objective,int(seed),*tag)
+    if action:
+        if objective not in ("warp","warpfirst") or action not in ("clear","reverse","symmetric","static"):
+            raise ValueError(arm)
+        model.net.warp_action=action
+    return model
 
 
 @torch.inference_mode()
@@ -39,7 +45,7 @@ def score(arms,h):
                 y=seq[:,:,20+t:40+t]
                 if not p.isfinite().all():
                     raise FloatingPointError((arm,t))
-                record(rows_out,"single_diffusion",0 if arm in ("native","flat","corrected") else int(arm.split("-")[-1]),
+                record(rows_out,"single_diffusion",0 if arm in ("native","flat","corrected") else int(arm.partition("@")[0].split("-")[3]),
                        "dev",arm,rows,t,p,y)
                 count+=len(rows)
             net(x,h,observe=released)
@@ -114,8 +120,8 @@ def costs(arms):
         nparams=sz=None
         if not isinstance(m,Reference):
             nparams=sum(p.numel() for p in m.net.parameters())
-            width,kind,obj,seed=arm.split("-")
-            sz=weights(int(width),kind,obj,int(seed)).stat().st_size
+            width,kind,obj,seed,*tag=arm.partition("@")[0].split("-")
+            sz=weights(int(width),kind,obj,int(seed),*tag).stat().st_size
         rows.append(dict(arm=arm,device=torch.cuda.get_device_name(),batch=1,horizon=200,calls=len(schedule),
                          self_feedback_windows=10,learned_corrector_parameters=nparams,deployment_file_bytes=sz,
                          median_ms=statistics.median(times),p90_ms=float(np.quantile(times,.9)),

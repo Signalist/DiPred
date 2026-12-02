@@ -1,0 +1,28 @@
+{
+  "extra_evaluation_sample_denoiser_calls": 864,
+  "max_abs_identity_gap": 2.9802322387695312e-08,
+  "source_training_cache_read": false,
+  "equal_re_21_200": {
+    "direct": {
+      "model_power": 0.00020523687281374695,
+      "history_power": 0.00014668895813389816,
+      "two_cross": -3.613082570804686e-05,
+      "total_power": 0.00031579501130552136,
+      "issued_mse": 0.0003091331277500788,
+      "correction_power": 7.474825389829641e-06
+    },
+    "split": {
+      "model_power": 0.00020523687281374695,
+      "history_power": 0.00014662167819287674,
+      "two_cross": -3.471794551791062e-05,
+      "total_power": 0.0003171406072812524,
+      "issued_mse": 0.000309347650904278,
+      "correction_power": 6.598445078860371e-06,
+      "model_head_mse": 0.00020308222874827614,
+      "history_head_mse": 0.00014481596221045307,
+      "model_estimate_power": 1.2993914049915556e-06,
+      "history_estimate_power": 2.104925838775222e-06,
+      "pred_two_cross": 3.1941277909390638e-06
+    }
+  }
+}

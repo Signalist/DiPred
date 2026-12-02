@@ -89,7 +89,7 @@ def fit(args):
     torch.cuda.manual_seed_all(seed)
     rng=np.random.default_rng(seed)
     native=Native()
-    net=FullResidual(args.width,args.interaction).cuda()
+    net=FullResidual(args.width,args.interaction,geometry=args.objective in ("warp","warpfirst"),architecture=args.architecture).cuda()
     optim=torch.optim.AdamW(net.parameters(),lr=.0018,weight_decay=.0001)
     schedule=torch.optim.lr_scheduler.CosineAnnealingLR(optim,args.steps,eta_min=.00016)
     train=Episodes("dipred","fit")
@@ -97,11 +97,13 @@ def fit(args):
     dev_rows=dev.cases(200,"dev")
     source_probe=[dict(r,start=0) for r in train.rows]
     cache=TruthDraws(native) if args.objective=="split" else None
-    tag=name(args.width,args.interaction,args.objective,seed)
+    tag=name(args.width,args.interaction,args.objective,seed,args.variant)
     state=ROOT/"weights"/(tag+"_resume.pt")
-    dst=weights(args.width,args.interaction,args.objective,seed)
+    dst=weights(args.width,args.interaction,args.objective,seed,args.variant)
     cfg=dict(vars(args))
     cfg.pop("resume")
+    if not args.variant:cfg.pop("variant")
+    if args.architecture=="local":cfg.pop("architecture")
     progress=[]
     curves=[]
     start=0
@@ -121,12 +123,13 @@ def fit(args):
         used,offline,hits,elapsed=ck["backbone_sample_calls"],ck["extra_label_calls"],ck["cache_hits"],ck["seconds"]
     elif dst.exists() or state.exists():
         raise FileExistsError("checkpoint exists; pass --resume or use another registered configuration")
-    code={f:sha(ROOT/f) for f in ("full_residual.py","full_residual_train.py")}
+    code={f:sha(ROOT/f) for f in ("full_residual.py","full_residual_train.py","field_warp.py","full_residual_context.py")}
     tic=time.perf_counter()
     for step in range(start+1,args.steps+1):
         # Stages expose early, then late autonomous windows. The final stage
         # differentiates through the frozen sampler between consecutive model outputs.
         frac=step/args.steps
+        net.position_only=args.objective=="warpfirst" and frac<=.25
         recent=0 if frac<=.12 else int(rng.integers(0,5 if frac<=.32 else 10))
         depth=1 if frac<=.32 else 2 if frac<=.77 or args.max_unroll==2 else 3
         depth=min(depth,args.max_unroll)
@@ -181,7 +184,7 @@ def fit(args):
             if d["primary"]<best:
                 best=d["primary"]
                 atomic_save(dict(model=net.state_dict(),step=step,config=cfg,selection="equal_Re_dev_frames_21_200",
-                                 dev=d,train=s,code_sha256=code,backbone_sha256=sha(CHECKPOINT)),dst)
+                                 dev=d,train=s,position_only=net.position_only,code_sha256=code,backbone_sha256=sha(CHECKPOINT)),dst)
             print("validate",tag,step,"dev",d,"source",s,flush=True)
         if step%40==0 or step==args.steps:
             atomic_save(dict(model=net.state_dict(),optimizer=optim.state_dict(),schedule=schedule.state_dict(),
@@ -197,13 +200,16 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--width",type=int,default=32)
     p.add_argument("--interaction",choices=("independent","temporal"),default="independent")
-    p.add_argument("--objective",choices=("direct","split"),default="direct")
+    p.add_argument("--objective",choices=("direct","split","warp","warpfirst"),default="direct")
     p.add_argument("--steps",type=int,default=640)
     p.add_argument("--validate",type=int,default=160)
     p.add_argument("--max-unroll",type=int,choices=(1,2,3),default=3)
     p.add_argument("--batch",type=int,default=5)
     p.add_argument("--seed",type=int,default=42)
+    p.add_argument("--architecture",choices=("local","patch"),default="local")
+    p.add_argument("--variant",default="")
     p.add_argument("--resume",action="store_true")
     args=p.parse_args()
+    if args.architecture!="local" and not args.variant:args.variant=args.architecture
     configure("cuda")
     fit(args)
