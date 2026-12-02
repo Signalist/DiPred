@@ -1,0 +1,343 @@
+{
+  "arms": [
+    "no_corrector",
+    "simple",
+    "pool_fixed",
+    "initial_sign",
+    "pool_magnitude"
+  ],
+  "seeds": [
+    42,
+    7
+  ],
+  "horizon": 400,
+  "primary": [
+    21,
+    200
+  ],
+  "data_use": "Previously used in earlier projects and earlier DiPred studies. These records did not select the frozen weights.",
+  "interpolation": "Existing area averaging to 32x64, 0.02 s cadence from original external registry.",
+  "base": "Original single-trajectory four-call DiPred with zero initial sampler state.",
+  "inference": "One observed physical prefix of 20 frames; all subsequent inputs are each arm's published frames.",
+  "aggregate": "Mean MSE per file and nominal Re. Average over Re with equal weights. Paired bootstrap resamples the 16 Re jointly across arms and seeds.",
+  "contrasts": [
+    "pool_fixed vs simple primary",
+    "pool_fixed vs initial_sign independent timing contrast",
+    "pool_fixed vs pool_magnitude independent signed-amplitude comparison"
+  ],
+  "schedules": "Previously frozen 960-step Simple, pool_fixed, and timing arms.",
+  "weights": {
+    "simple_42": {
+      "sha256": "e97a0d1b3d986c1483c9ddcfbac7256c8cebef7fe847686fac79f4722b9d0768",
+      "chosen_step": 960,
+      "resume_sha256": "4c5d5c8b55dbc06d1087822e79861f48d0ccfe7cbdaf10c84defe5a47cd38753"
+    },
+    "simple_7": {
+      "sha256": "e3e7f25c4b5caa669e5ff6b780adeae059840b97143c277845e4781491bfbace",
+      "chosen_step": 640,
+      "resume_sha256": "0e5725033b56df54af6d6e002bd9431e4f987946ea5881b15ed75269e2cc2691"
+    },
+    "pool_fixed_42": {
+      "sha256": "f319faa388dfdc2d584f057142f825cbbe988547941dd0603d3e336956d38341",
+      "chosen_step": 960,
+      "resume_sha256": "815dad733deed497e1829371328773b85eb4cdd34c64b91247d0f8ce1e6b0b7d"
+    },
+    "pool_fixed_7": {
+      "sha256": "45440b58d02ae5ea2767cde1b9d76c392496e59130679dce8b8142387a5910ba",
+      "chosen_step": 960,
+      "resume_sha256": "2e376d5be91e8ea961a6c9c3b7b6ef01e0f537b7d9c47576add9bf6d8d7d8922"
+    },
+    "initial_sign_42": {
+      "sha256": "d60d6ce73b415e9c4e52cd055442ab7cbb9e6cbd22c33899435e2c9bcca8693e",
+      "chosen_step": 960,
+      "resume_sha256": "5075e1e00559e757a0d6c0ee07e62ba34afeff7b587e262d2e452775f1dc0334"
+    },
+    "initial_sign_7": {
+      "sha256": "e8392cba74661dc89814242a208abc760b309c5a94e0d0479c3f9de351cfae95",
+      "chosen_step": 960,
+      "resume_sha256": "86c0b70d7d568b0d80a39e7eb464b8f8833e7defa93e7dcc77a71f0d0eb46a80"
+    },
+    "pool_magnitude_42": {
+      "sha256": "eb48c5f252ab66574b9a20ca453ce09d271094dcd5077a430a3427c1c7bde610",
+      "chosen_step": 960,
+      "resume_sha256": "051cef57899b34f49fd4bcecc1ad023f3af085c946b67b78bc3cb446b86e4589"
+    },
+    "pool_magnitude_7": {
+      "sha256": "fdb2b0e252bd1f77b2729b67bbe7bac1f75eb588f8448dc2b56ebb1f659f521f",
+      "chosen_step": 960,
+      "resume_sha256": "12e048b479a927ebd3a3b96e1836f8bb76fc3a04941f02a712fa615547833365"
+    }
+  },
+  "cases": [
+    {
+      "file": "2968_10.0.h5",
+      "re": 2968.0,
+      "angle": 10.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00055-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "4531_15.0.h5",
+      "re": 4531.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00066-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "5312_15.0.h5",
+      "re": 5312.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00071-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "6093_0.0.h5",
+      "re": 6093.0,
+      "angle": 0.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00074-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "6875_10.0.h5",
+      "re": 6875.0,
+      "angle": 10.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00079-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "8437_10.0.h5",
+      "re": 8437.0,
+      "angle": 10.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00089-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "9218_15.0.h5",
+      "re": 9218.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00095-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "10000_20.0.h5",
+      "re": 10000.0,
+      "angle": 20.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00003-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "10781_0.0.h5",
+      "re": 10781.0,
+      "angle": 0.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00005-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "11562_5.0.h5",
+      "re": 11562.0,
+      "angle": 5.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00014-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "12343_15.0.h5",
+      "re": 12343.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00017-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "13125_15.0.h5",
+      "re": 13125.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00022-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "14687_15.0.h5",
+      "re": 14687.0,
+      "angle": 15.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00032-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "15468_5.0.h5",
+      "re": 15468.0,
+      "angle": 5.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00038-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "16250_5.0.h5",
+      "re": 16250.0,
+      "angle": 5.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00043-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "17031_5.0.h5",
+      "re": 17031.0,
+      "angle": 5.0,
+      "start": 0,
+      "stride": 4,
+      "path": "data-00048-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    }
+  ],
+  "archive_sha256": "44f4f2486791a6db024391e3d3a861ce04398e51c628564ca62d774b39c1abc9",
+  "backbone_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "files": {
+    "simple_res_external.py": "52dba437649cc655b22d9c995e4e4c5112892927071d9398b67c6973b5bca1d7",
+    "simple_res_pool_forecast.py": "0ae1edb1224513f0fe76d6957f2c76b4f547c06f789a0530515a665f40f4c686",
+    "simple_res_velocity.py": "05f2500fcecc646e3c60749256524a8490b6e97a265fb1aae732e27ea528efb4",
+    "simple_res_dynamics.py": "130734a7b978fb045a2ef8c93cb73747bd53242669b11c19f4b3abb938ea19e6",
+    "contrast_evolution.py": "e50018ff4661741db5d6c8dd79308d018e27fb2a711dca46ccd2a1b10220c9c3",
+    "foil_archive.py": "75dfbc946e09107a08b51be1390c2541bbde9120c8259ade92b8a2a07b97ca2b",
+    "metrics.py": "8053dc1fbd7088bb17698bcc83061eafc4ef09be824260f718e00518f3a1904d",
+    "../flow.py": "ad4f1e5635a1b51dfd578d7ac85f9df334a4044e84e6dd9fd81905a7d2f42f96"
+  },
+  "bootstrap": 10000,
+  "random_seed": 20261202
+}
