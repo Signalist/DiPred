@@ -1,0 +1,312 @@
+{
+  "old_corr": "78391f60f5108a253a2390d75a02ea4b0dcf7e06",
+  "backbone_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "horizon": 200,
+  "seed": 42,
+  "sampler": {
+    "sign": 0,
+    "seed": 500000,
+    "labels": [
+      99,
+      66,
+      33,
+      0
+    ]
+  },
+  "split_origin_rng": "NumPy default_rng(42 + sum(ord(c) for c in filename)); explicit realized starts below",
+  "unordered_rng": "torch.Generator().manual_seed(sample_seed(14891,file,start,0)) per episode",
+  "starts": {
+    "10125_0.h5": [
+      14,
+      134,
+      213,
+      308
+    ],
+    "10125_10.h5": [
+      153,
+      243,
+      475,
+      570
+    ],
+    "10125_15.h5": [
+      45,
+      294,
+      398,
+      559
+    ],
+    "10125_20.h5": [
+      130,
+      182,
+      412,
+      623
+    ],
+    "10125_5.h5": [
+      38,
+      251,
+      442,
+      572
+    ],
+    "11400_0.h5": [
+      56,
+      312,
+      473,
+      579
+    ],
+    "11400_10.h5": [
+      160,
+      300,
+      371,
+      643
+    ],
+    "11400_15.h5": [
+      6,
+      162,
+      335,
+      564
+    ],
+    "11400_20.h5": [
+      24,
+      262,
+      344,
+      576
+    ],
+    "11400_5.h5": [
+      142,
+      309,
+      386,
+      623
+    ],
+    "12675_0.h5": [
+      103,
+      275,
+      360,
+      618
+    ],
+    "12675_10.h5": [
+      134,
+      268,
+      338,
+      632
+    ],
+    "12675_15.h5": [
+      157,
+      236,
+      466,
+      612
+    ],
+    "12675_20.h5": [
+      154,
+      278,
+      474,
+      534
+    ],
+    "12675_5.h5": [
+      50,
+      214,
+      480,
+      647
+    ],
+    "16500_0.h5": [
+      158,
+      254,
+      380,
+      576
+    ],
+    "16500_10.h5": [
+      48,
+      187,
+      407,
+      613
+    ],
+    "16500_15.h5": [
+      147,
+      248,
+      357,
+      590
+    ],
+    "16500_20.h5": [
+      111,
+      314,
+      349,
+      642
+    ],
+    "16500_5.h5": [
+      20,
+      261,
+      361,
+      516
+    ],
+    "17775_10.h5": [
+      107,
+      223,
+      382,
+      627
+    ],
+    "17775_15.h5": [
+      132,
+      270,
+      463,
+      583
+    ],
+    "17775_20.h5": [
+      36,
+      237,
+      462,
+      499
+    ],
+    "17775_5.h5": [
+      67,
+      228,
+      394,
+      628
+    ],
+    "20325_0.h5": [
+      158,
+      254,
+      380,
+      576
+    ],
+    "20325_10.h5": [
+      48,
+      187,
+      407,
+      613
+    ],
+    "20325_15.h5": [
+      147,
+      248,
+      357,
+      590
+    ],
+    "20325_20.h5": [
+      111,
+      314,
+      349,
+      642
+    ],
+    "20325_5.h5": [
+      20,
+      261,
+      361,
+      516
+    ],
+    "21600_0.h5": [
+      24,
+      225,
+      356,
+      515
+    ],
+    "21600_10.h5": [
+      153,
+      243,
+      475,
+      570
+    ],
+    "21600_15.h5": [
+      45,
+      294,
+      398,
+      559
+    ],
+    "21600_20.h5": [
+      130,
+      182,
+      412,
+      623
+    ],
+    "21600_5.h5": [
+      16,
+      105,
+      185,
+      240
+    ],
+    "24150_0.h5": [
+      158,
+      254,
+      380,
+      576
+    ],
+    "24150_10.h5": [
+      48,
+      187,
+      407,
+      613
+    ],
+    "24150_15.h5": [
+      147,
+      248,
+      357,
+      590
+    ],
+    "25425_0.h5": [
+      96,
+      231,
+      480,
+      543
+    ],
+    "25425_10.h5": [
+      19,
+      173,
+      346,
+      537
+    ],
+    "25425_15.h5": [
+      38,
+      203,
+      434,
+      527
+    ],
+    "25425_20.h5": [
+      61,
+      250,
+      360,
+      521
+    ],
+    "8850_0.h5": [
+      47,
+      295,
+      453,
+      486
+    ],
+    "8850_10.h5": [
+      161,
+      239,
+      422,
+      581
+    ],
+    "8850_15.h5": [
+      33,
+      234,
+      420,
+      489
+    ],
+    "8850_20.h5": [
+      144,
+      178,
+      358,
+      627
+    ],
+    "8850_5.h5": [
+      112,
+      287,
+      397,
+      605
+    ]
+  },
+  "optimizer": "closed-form ridge, no optimizer, schedule, or mutable optimizer state",
+  "phase": "both fitting passes completed for five modes; ongoing scoring stopped at a complete file boundary, no second fit scheduled",
+  "sha256": {
+    "error_transfer/results/matched/increment_reconciliation_source_200_s42_zero_base.csv.gz": "a416d731243f7fc086f3f34c0a860f305dd2998fa87b401857f107917923c2d9",
+    "error_transfer/results/matched/increment_reconciliation_source_200_s42_zero_carry.csv.gz": "7a267356ab2acf878196df064b3d595eea58125ad3d5b97246e81f645092e7ba",
+    "error_transfer/results/matched/increment_reconciliation_source_200_s42_zero_reset.csv.gz": "3f047a519c9affe490817696221653b6685a0e6b5e976a987e12ef0033b296b4",
+    "error_transfer/weights/increment_reconciliation_carry_s42.pt": "4450fee5e35470812e7db7a87b4b42ec9c9ccbbf578e355098915ff920814ec4",
+    "error_transfer/weights/increment_reconciliation_reset_s42.pt": "1efa8e98224d1d8c6f53ccf77f8d82793b9113b29bdc79654863811474e0fe2f",
+    "error_transfer/weights/increment_reconciliation_unordered_s42.pt": "e9ae7450410b79b85caab235c018151ea0e7f4bbcf2ed5b877aff506482b8667",
+    "error_transfer/weights/increment_reconciliation_white_s42.pt": "aaa475817c6b8c1c9557a2234e76cc5af85ac49d8c46f11be49f53c5ca91dbc5",
+    "error_transfer/weights/increment_reconciliation_within_s42.pt": "102c1e66952be1cedad97d58d97fa9534c8094cbc68041904f1a5d130dd5fbca",
+    "error_transfer/increment_reconciliation.py": "027c666c84244c26f3c66f0f5ed842dad8eb71e8512627d0c37f6263fdeaf5e8",
+    "error_transfer/increment_reconciliation_summary.py": "d835d37077d5f8a30cc7ae89858f7d9357450a8d69dcba62aef6895919885e7c",
+    "error_transfer/data.py": "3dc1231ecaf1c4f3d0638c378c4a393ad08d13f3e74257ce6f8be7d04c80ee5c"
+  },
+  "resume_score": "python -m error_transfer.increment_reconciliation score --seed 42 --role source"
+}
