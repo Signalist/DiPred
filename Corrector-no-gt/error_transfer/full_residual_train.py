@@ -68,8 +68,7 @@ def validation(net,native,ds,rows):
         ctx=net.prepare(x)
         h=x
         for t in range(0,200,20):
-            b=draw(native,h)
-            a,c=net(ctx,h,b,t)
+            b,a,c=net.issue(native,ctx,h,t)
             h=(b+a+c).contiguous()
             y=seq[:,:,20+t:40+t]
             for r,(m,dc) in zip(batch,torch.stack(((h-y).square().mean((1,2,3,4)),
@@ -89,7 +88,7 @@ def fit(args):
     torch.cuda.manual_seed_all(seed)
     rng=np.random.default_rng(seed)
     native=Native()
-    net=FullResidual(args.width,args.interaction,geometry=args.objective in ("warp","warpfirst"),architecture=args.architecture).cuda()
+    net=FullResidual(args.width,args.interaction,geometry=args.objective in ("warp","warpfirst"),architecture=args.architecture,target=args.objective).cuda()
     optim=torch.optim.AdamW(net.parameters(),lr=.0018,weight_decay=.0001)
     schedule=torch.optim.lr_scheduler.CosineAnnealingLR(optim,args.steps,eta_min=.00016)
     train=Episodes("dipred","fit")
@@ -141,16 +140,14 @@ def fit(args):
         h=x
         with torch.no_grad():
             for j in range(recent):
-                b=draw(native,h)
-                a,c=net(ctx,h,b,20*j)
+                b,a,c=net.issue(native,ctx,h,20*j)
                 h=(b+a+c).contiguous()
         optim.zero_grad(set_to_none=True)
         loss=0.
         first_mse=last_mse=aux_value=0.
         for j in range(recent,recent+depth):
             t=20*j
-            b=draw(native,h)
-            a,c=net(ctx,h,b,t)
+            b,a,c=net.issue(native,ctx,h,t)
             h=(b+a+c).contiguous()
             y=seq[:,:,20+t:40+t]
             mse=(y-h).square().mean()
@@ -200,13 +197,13 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--width",type=int,default=32)
     p.add_argument("--interaction",choices=("independent","temporal"),default="independent")
-    p.add_argument("--objective",choices=("direct","split","warp","warpfirst"),default="direct")
+    p.add_argument("--objective",choices=("direct","split","warp","warpfirst","future","blindfuture"),default="direct")
     p.add_argument("--steps",type=int,default=640)
     p.add_argument("--validate",type=int,default=160)
     p.add_argument("--max-unroll",type=int,choices=(1,2,3),default=3)
     p.add_argument("--batch",type=int,default=5)
     p.add_argument("--seed",type=int,default=42)
-    p.add_argument("--architecture",choices=("local","patch","support"),default="local")
+    p.add_argument("--architecture",choices=("local","patch","support","issued","decoder"),default="local")
     p.add_argument("--variant",default="")
     p.add_argument("--resume",action="store_true")
     args=p.parse_args()

@@ -38,5 +38,33 @@
     "max_grad_enabled_vs_native_difference": 0.0,
     "max_response_other_leads": 3.642919909907505e-05,
     "split_identity_max_abs": 1.862645149230957e-09
+  },
+  "input_controls": {
+    "issued": {
+      "parameters": 77588,
+      "labels": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "adapter_weight_gradient_norm": 1.9025734218303114e-05
+    },
+    "decoder": {
+      "parameters": 77588,
+      "labels": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "adapter_weight_gradient_norm": 3.05842659145128e-05
+    },
+    "future": {
+      "max_change_when_replacing_issued_field": 0.0007652044296264648
+    },
+    "blindfuture": {
+      "max_change_when_replacing_issued_field": 1.4901161193847656e-08
+    }
   }
 }

@@ -23,7 +23,7 @@ def verify():
         trained=p.with_name(p.name.replace("_resume.pt",".pt"))
         best=torch.load(trained,map_location="cpu")
         assert best["config"]==cfg
-        net=FullResidual(cfg["width"],cfg["interaction"],geometry=cfg["objective"] in ("warp","warpfirst"),architecture=cfg.get("architecture","local"))
+        net=FullResidual(cfg["width"],cfg["interaction"],geometry=cfg["objective"] in ("warp","warpfirst"),architecture=cfg.get("architecture","local"),target=cfg["objective"])
         net.load_state_dict(best["model"])
         assert all(v.isfinite().all() for v in net.state_dict().values())
         assert ck["optimizer"]["state"] and ck["schedule"]["last_epoch"]==ck["step"]

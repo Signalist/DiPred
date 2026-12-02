@@ -9,6 +9,40 @@ from .full_residual import FullResidual,draw
 from wake_audit.evaluate import configure
 
 
+def input_controls(native,x):
+    results={}
+    x=x.detach().requires_grad_()
+    for arch in ("issued","decoder"):
+        torch.manual_seed(81)
+        m=FullResidual(32,"temporal",architecture=arch).cuda()
+        ctx=m.prepare(x)
+        calls=[]
+        hook=native.net.net.register_forward_hook(lambda net,args,out:calls.append(int(args[1][0])))
+        try:
+            b,a,c=m.issue(native,ctx,x,20)
+        finally:
+            hook.remove()
+        assert calls==[99,66,33,0] and torch.equal(b.detach(),native(x.detach()))
+        gx,gw=torch.autograd.grad((a+c+b).square().mean(),(x,m.decoder_adapter.weight))
+        assert gx.isfinite().all() and gw.isfinite().all() and gw.norm()>0
+        results[arch]=dict(parameters=sum(p.numel() for p in m.parameters()),labels=calls,
+                           adapter_weight_gradient_norm=float(gw.norm()))
+    assert results["issued"]["parameters"]==results["decoder"]["parameters"]
+    with torch.no_grad():
+        other=x+torch.randn_like(x)*.02
+        for target in ("future","blindfuture"):
+            torch.manual_seed(42)
+            m=FullResidual(64,"independent",target=target).cuda()
+            ctx=m.prepare(x)
+            a,c=m(ctx,x,x,20)
+            u,v=m(ctx,x,other,20)
+            gap=float(((x+a+c)-(other+u+v)).abs().max())
+            if target=="blindfuture":assert gap<4e-7
+            else:assert gap>1e-6
+            results[target]=dict(max_change_when_replacing_issued_field=gap)
+    return results
+
+
 def audit():
     configure("cuda")
     torch.manual_seed(428)
@@ -61,6 +95,7 @@ def audit():
                            max_grad_enabled_vs_native_difference=float((check-b_next).abs().max()),
                            max_response_other_leads=float(at_other),split_identity_max_abs=float(identity))
     assert out["independent"]["parameters"]==out["temporal"]["parameters"]
+    out["input_controls"]=input_controls(native,x)
     (ROOT/"results/full_residual_audit.json").write_text(json.dumps(out,indent=2)+"\n")
     print(json.dumps(out),flush=True)
 

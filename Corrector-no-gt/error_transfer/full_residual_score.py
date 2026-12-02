@@ -1,6 +1,7 @@
 """Score complete autonomous 400-frame trajectories against independently rolled baselines."""
 import argparse
 import json
+import os
 import statistics
 import time
 
@@ -51,7 +52,10 @@ def score(arms,h):
             net(x,h,observe=released)
         assert count==len(cases)*h//20
         df=pd.DataFrame(rows_out)
-        df.to_csv(ROOT/"results/matched"/f"full_residual_dev_{h}_{arm}.csv.gz",index=False)
+        path=ROOT/"results/matched"/f"full_residual_dev_{h}_{arm}.csv.gz"
+        tmp=path.with_name(path.name+f".{os.getpid()}.tmp")
+        df.to_csv(tmp,index=False,compression="gzip")
+        os.replace(tmp,path)
         print(arm,h,df.mse.mean(),flush=True)
 
 
@@ -92,7 +96,10 @@ def contrasts(h):
            ("32-temporal-split-42","32-temporal-direct-42"),("32-temporal-warp-42","32-temporal-direct-42"),
            ("32-temporal-warpfirst-42","32-temporal-warp-42"),("64-independent-direct-42","64-independent-direct-42-one"),
            ("64-independent-direct-42-long","64-independent-direct-42"),("64-independent-direct-7","64-independent-direct-42"),
-           ("32-temporal-direct-42-patch","32-temporal-direct-42"),("32-temporal-direct-42-patch","32-independent-direct-42-patch")]
+           ("32-temporal-direct-42-patch","32-temporal-direct-42"),("32-temporal-direct-42-patch","32-independent-direct-42-patch"),
+           ("32-temporal-direct-42-support","32-temporal-direct-42"),
+           ("32-temporal-direct-42-decoder","32-temporal-direct-42-issued"),
+           ("64-independent-future-42","64-independent-direct-42"),("64-independent-future-42","64-independent-blindfuture-42")]
     for arm in ("32-temporal-warp-42","32-temporal-warpfirst-42"):
         pairs.extend((arm,arm+"@"+a) for a in ("clear","static","symmetric","reverse"))
     key=["file","condition","origin","t"]
@@ -120,7 +127,8 @@ def contrasts(h):
 
 
 @torch.inference_mode()
-def costs(arms):
+def costs(arms,suffix=""):
+    if suffix and not suffix.isalnum():raise ValueError(suffix)
     ds=Episodes("dipred","dev")
     x=ds.load(ds.cases(200,"dev")[:1],200)[:,:,:20].contiguous()
     rows=[]
@@ -161,7 +169,8 @@ def costs(arms):
                          median_ms=statistics.median(times),p90_ms=float(np.quantile(times,.9)),
                          peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20))
         del m,native,last
-    (ROOT/"results/full_residual_cost.json").write_text(json.dumps(rows,indent=2)+"\n")
+    filename="full_residual_cost"+("_"+suffix if suffix else "")+".json"
+    (ROOT/"results"/filename).write_text(json.dumps(rows,indent=2)+"\n")
     print(rows,flush=True)
 
 
@@ -169,6 +178,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("task",choices=("score","summary","cost"))
     p.add_argument("--horizon",type=int,default=400)
+    p.add_argument("--cost-suffix",default="")
     p.add_argument("--arms",nargs="+",default=["native","flat","corrected"])
     a=p.parse_args()
     configure("cuda")
@@ -177,4 +187,4 @@ if __name__=="__main__":
     elif a.task=="summary":
         summarize(a.horizon)
         contrasts(a.horizon)
-    else:costs(a.arms)
+    else:costs(a.arms,a.cost_suffix)

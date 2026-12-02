@@ -2,6 +2,8 @@
 
 ## 原 DiPred 上的完整残差训练 · 2026-12-02
 
+**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 本轮完整学习型 Corrector 中，读取同一次最后一步解码特征的 32 通道网络最低，为 0.00030643，高出 5.58%。仍使用相同的 12 个开发文件、3 个 Re，未打开额外确认工况。新模型在 12 个文件中有 1 个领先。逐工况、逐窗、耗时和文件均已发布。[主指标与末段](results/full_residual_dev_400_summary.csv) · [配对机制对照](results/full_residual_dev_400_contrasts.csv)
+
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
 首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
@@ -73,6 +75,30 @@ python -m error_transfer.full_residual_warp_effect --objective warpfirst
 python -m error_transfer.full_residual_release
 python -m error_transfer.full_residual_score summary
 python -m error_transfer.full_residual --width 64 --interaction independent --horizon 200 prefix.npy forecast.npy
+```
+
+### 单次去噪解码特征、完整残差与直接预测未来
+
+两组相同的 77,588 参数读出使用相同源轨迹和选模日程。实验组取最后一次原生去噪输出头之前的 48 张空间特征图，对照组从已发布速度和合法历史构造 48 张空间图。解码版只比速度图版降低 0.123% 的主指标，在三个开发 Re 中两组改善、一组恶化。相对旧强参照，解码版三个 Re 的 MSE 分别高 18.57%、13.79%、3.57%；第 161–200 和 201–400 帧分别高 6.44%、5.89%。其相对强参照的总差距 5.58 个百分点中，5.56 个百分点来自窗口均值，窗内波动约占 0.03 个百分点。其他完整网络同样沿自己的历史发布。零噪声实际运行再次核对每窗四次原生去噪，模型和对照训练均只用实测来源。A100 单例 H200，解码读出／速度图读出／强参照中位延迟为 78.9／79.3／98.7 毫秒，解码读出峰值已分配显存 33.3 MiB、附加权重文件 320,567 字节。分次计时有运行波动。[补充计时](results/full_residual_cost_inputs.json) · [解码模型实际加载与反馈](results/full_residual_release_decoder.json) · [相同采样与容量核验](results/full_residual_audit.json)
+
+另一个算子只在初始实测的 20 帧内估计每个流场局部的多提前量增量关系，用它与后续实际主干场的差作为新特征，完整输出保持可学习，主指标为 0.00030961。为检验神经网络是否只是另训预测器，还在 64 通道、相同更新数和采样预算下重新训练直接未来场对照。直接预测未来时，能看见本次主干的 MSE 为 0.00031528；用自己上一窗替代主干输入为 0.00033295。前者相对后者改善 5.31%。相同宽度下，按主干的完整残差输出仍优于直接未来场输出。直接预测模型只作为对照，全部正式结果保持冻结原 DiPred 和自主反馈。[分段比较](results/full_residual_dev_400_contrasts.csv) · [局部初始关系](full_residual_support.py)
+
+最后用相互不重叠的同源起点筛选新的训练方向。对冻结解码网络的自主剩余误差，在 31 个源文件拟合有符号缩放，在另 15 个源文件检验，将同文件另一时段的真实剩余误差用于离线方向诊断。两个时段都未向发布路径提供真实误差。三个源 Re 只对缩放系数留出，完整网络此前在全部源文件训练过。迁移另一时段的窗均值时直接改善 0.128%，迁移窗内同序波形则使 MSE 增加 0.132%。两个时段共享文件身份仍不足以对齐动态误差，未据此训练跨窗记忆。[源内判别记录](results/full_residual_origin_probe.csv.gz)
+
+```bash
+source env.sh
+for architecture in support issued decoder; do
+    python -m error_transfer.full_residual_train --width 32 --interaction temporal --architecture "$architecture"
+    python -m error_transfer.full_residual_score score --arms "32-temporal-direct-42-$architecture"
+done
+for objective in future blindfuture; do
+    python -m error_transfer.full_residual_train --width 64 --interaction independent --objective "$objective"
+    python -m error_transfer.full_residual_score score --arms "64-independent-$objective-42"
+done
+python -m error_transfer.full_residual_origin_probe
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant decoder
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual --width 32 --interaction temporal --variant decoder --horizon 200 prefix.npy forecast.npy
 ```
 
 ## 先前的受限增量实验 · 2026-12-02

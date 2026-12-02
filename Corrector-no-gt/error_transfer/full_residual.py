@@ -50,16 +50,19 @@ class FrameBlock(nn.Module):
 
 
 class FullResidual(nn.Module):
-    def __init__(self,width,interaction,geometry=False,architecture="local"):
+    def __init__(self,width,interaction,geometry=False,architecture="local",target="direct"):
         super().__init__()
         if width<8 or interaction not in ("independent","temporal"):
             raise ValueError((width,interaction))
+        self.target=target
         self.geometry=geometry
         self.warp_action="moving"
         self.observe_geometry=None
         self.position_only=False
-        if architecture not in ("local","patch","support"):
+        if architecture not in ("local","patch","support","decoder","issued"):
             raise ValueError(architecture)
+        self.architecture=architecture
+        self.decoder_adapter=nn.Conv2d(48,width*2,1) if architecture in ("decoder","issued") else None
         self.support=PrefixSupport(width) if architecture=="support" else None
         self.global_context=PatchContext(width,interaction) if architecture=="patch" else None
         self.width=width
@@ -68,7 +71,7 @@ class FullResidual(nn.Module):
                                    nn.Conv2d(width,width,3,stride=2,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,padding=2,dilation=2))
         self.future=nn.Conv2d(4,width,3,padding=1,stride=2)
-        self.blocks=nn.ModuleList([FrameBlock(width,lag,interaction if architecture=="local" else "independent") for lag in (1,4)])
+        self.blocks=nn.ModuleList([FrameBlock(width,lag,"independent" if architecture in ("patch","support") else interaction) for lag in (1,4)])
         self.decode=nn.Sequential(nn.Conv2d(width+4,width//2,3,padding=1),nn.SiLU(),nn.Conv2d(width//2,6 if geometry else 4,1))
         nn.init.zeros_(self.decode[-1].bias)
         nn.init.normal_(self.decode[-1].weight,std=.01)
@@ -82,16 +85,47 @@ class FullResidual(nn.Module):
         operator=self.support.fit_prefix(x,mu,scale,speed) if self.support is not None else None
         return (mu,scale,speed,((x-mu)/scale).flatten(1,2),operator)
 
-    def forward(self,ctx,h,b,t):
+    def issue(self,native,ctx,h,t):
+        feature=None
+        if self.architecture=="decoder":
+            count=0
+            def read(module,args):
+                nonlocal feature,count
+                count+=1
+                feature=args[0]
+            hook=native.net.net.out.register_forward_pre_hook(read)
+            try:
+                b=draw(native,h)
+            finally:
+                hook.remove()
+            if count!=4 or feature.shape!=(len(h),48,32,64):
+                raise RuntimeError("unexpected decoder inputs in the original four-call sampler")
+        else:
+            b=draw(native,h)
+        a,c=self(ctx,h,b,t,feature)
+        return b,a,c
+
+    def forward(self,ctx,h,b,t,feature=None):
         mu,scale,speed,initial,operator=ctx
         n,c,nt,ny,nx=b.shape
         unit=torch.ones_like(mu[:,0])
         meta=torch.cat((mu[:,:,0]/speed[:,0],unit*(scale[:,0]/.02).log(),
                         unit*(speed[:,0]/.2).log(),unit*(t/(80+t)),unit*float(t==0)),1)
         env=self.history(torch.cat((initial,((h-mu)/scale).flatten(1,2),meta),1))
-        bf=((b-mu)/scale).transpose(1,2)
+        carrier=h if self.target=="blindfuture" else b
+        bf=((carrier-mu)/scale).transpose(1,2)
         local=torch.cat((bf,self.lead.expand(n,-1,-1,ny,nx)),2).flatten(0,1)
         z=(self.future(local).unflatten(0,(n,20))+env[:,None]).flatten(0,1)
+        if self.decoder_adapter is not None:
+            if self.architecture=="issued":
+                # Forty per-frame component maps and eight legitimate summary maps.
+                feature=torch.cat((bf.transpose(1,2).flatten(1,2),bf.mean(1),bf.std(1,unbiased=False),
+                                   (h.mean(2)-mu[:,:,0])/scale[:,0],mu[:,:,0]/speed[:,0]),1)
+            if feature is None:
+                raise ValueError("decoder architecture requires the current frozen decoder feature")
+            norm=feature.square().mean((2,3),keepdim=True).clamp_min(1e-8).rsqrt()
+            gain,bias=self.decoder_adapter(F.avg_pool2d(feature*norm,2)).chunk(2,1)
+            z=(z.unflatten(0,(n,20))*(1+.25*gain.tanh()[:,None])+bias[:,None]).flatten(0,1)
         if self.support is not None:
             z=z+self.support(operator,h,b,mu,scale,speed)
         for block in self.blocks:
@@ -102,6 +136,11 @@ class FullResidual(nn.Module):
         heads=self.decode(torch.cat((z,local),1)).unflatten(0,(n,20)).transpose(1,2)
         if not self.geometry:
             heads=heads*scale
+            if self.target in ("future","blindfuture"):
+                # These are separately trained direct-future controls; reconstruct
+                # an absolute field around the measured prefix mean. The blind
+                # control receives its own history in the current-field slots.
+                return mu-b+heads[:,:2],heads[:,2:]
             return heads[:,:2],heads[:,2:]
         # One locally shared displacement for the two physical components.
         # Five temporal knots reproduce the screened two-pixel displacement family.
@@ -133,7 +172,7 @@ class Forecast:
         self.base=Native()
         ck=torch.load(weights(width,interaction,objective,seed,variant),map_location="cuda")
         self.net=FullResidual(width,interaction,geometry=objective in ("warp","warpfirst"),
-                              architecture=ck["config"].get("architecture","local")).cuda().eval()
+                              architecture=ck["config"].get("architecture","local"),target=objective).cuda().eval()
         self.net.load_state_dict(ck["model"])
         self.net.position_only=ck.get("position_only",False)
 
@@ -147,8 +186,7 @@ class Forecast:
         h=x
         blocks=[]
         for t in range(0,horizon,20):
-            b=draw(self.base,h)
-            first,second=self.net(ctx,h,b,t)
+            b,first,second=self.net.issue(self.base,ctx,h,t)
             v=(b+first+second).contiguous()
             if observe is not None:
                 observe(t,h,b,v)
@@ -167,7 +205,7 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--width",type=int,default=64)
     parser.add_argument("--interaction",choices=("independent","temporal"),default="independent")
-    parser.add_argument("--objective",choices=("direct","split","warp","warpfirst"),default="direct")
+    parser.add_argument("--objective",choices=("direct","split","warp","warpfirst","future","blindfuture"),default="direct")
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--variant",default="")
     parser.add_argument("--horizon",type=int,default=200)
