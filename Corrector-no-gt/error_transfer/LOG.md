@@ -4,11 +4,13 @@
 
 两个已匹配的修正头读取同一初始观测、自主历史以及同一次冻结 DiPred 解码。将完整模型相对 Simple 的修正差拆成 20 帧均值和零均值时间变化，构造只使用均值差、只使用时间变化、使用完整差、反转时间变化帧序、反转其符号的干预。后两者保留均值与新增变化能量。逐窗干预从相同的 20 帧观测起步，每个对照独立滚动 400 帧。两组未干预端点重新复现了已保存的逐起点 MSE；混合推理用于诊断，两个头仍共享单次原生采样。[干预实现](matched_temporal_credit.py) · [自主逐轨迹结果](results/matched_temporal_credit_closed_files.csv.gz) · [采样预算](results/matched_temporal_credit_closed_budget.json)
 
-按各自自主历史，在第 21–200 帧，完整模型相对 Simple 降低 2.37% MSE。只替换窗均值使 MSE 增加 0.38%，只替换时间变化使其降低 0.30%。二者联合超过各自降幅之和 2.46 个 Simple MSE 百分点，按文件分层的配对区间为 [1.55, 3.55]，12 个文件中有 11 个为正。相对只替换窗均值，完整版本降低 2.74% MSE。在保留新增时间变化能量的条件下，完整版本相对反序版本降低 4.91%。该干预测量已训练模型对于它所发布的时间顺序的依赖。[四因素配对](results/matched_temporal_credit_factorial.csv) · [自主分时段配对](results/matched_temporal_credit_closed_paired.csv)
+按各自自主历史，在第 21–200 帧，完整模型相对 Simple 降低 2.37% MSE。只替换窗均值使 MSE 增加 0.38%，只替换时间变化使其降低 0.30%。二者联合超过各自降幅之和 2.46 个 Simple MSE 百分点，按文件分层的配对区间为 [1.55, 3.55]，12 个文件中有 11 个为正。相对只替换窗均值，完整版本降低 2.74% MSE。在保留新增时间变化能量的条件下，完整版本相对反序版本降低 4.91%。该干预测量已训练模型对于它所发布的时间顺序的依赖。[两因素配对](results/matched_temporal_credit_factorial.csv) · [自主分时段配对](results/matched_temporal_credit_closed_paired.csv)
 
 再从同一条完整模型历史出发，在三个预设窗口分别只干预一次，后续四窗恢复原模型。保持相同发布均值、去掉该次的时间变化后，保留真实顺序的完整模型在被干预当窗及下一窗的 MSE 分别低 0.67%、1.29%；下一窗配对区间为 [0.88%, 1.80%]。同能量的反序对照在下一窗劣于实际顺序 1.53%，后续第 2–4 个窗口差距平均为 0.14%。同一窗口均值项与零均值项的即时 MSE 交互在数值容差内为零。将不改动的分支放进干预批次时，最大响应能量小于 1×10⁻¹⁴。逐窗全量差和单窗干预共同表明，准确的窗内时间排列能改善紧接着的下一窗，并与均值修正一起参与闭环收益。[单窗配对](results/matched_temporal_credit_pulse_paired.csv) · [批量数值对照](results/matched_temporal_credit_noop_audit.csv)
 
-下一个匹配训练保持发布值和逐窗监督完全相同，只通过零时间均值部分反传后续窗口梯度，比较真实时序与同范数反序。以等预算普通全梯度续训作为第三项对照。真实 DiPred 两窗的梯度核验确认两个时间投影的范数相同，且前向发布完全一样。[训练](matched_temporal_gradient.py) · [两窗梯度核验](results/matched_temporal_gradient_42_audit.json)
+匹配训练保持发布值和逐窗监督完全相同，只通过零时间均值部分反传后续窗口梯度，比较真实时序与同范数反序。以普通全梯度续训与匹配 Simple 续训为对照。四组各消费同源六窗展开的 20,544 次样本级原生去噪调用，均在实际自主历史上训练。真实 DiPred 两窗核验显示，两个时间投影的梯度范数均为 0.0003357，前向发布完全一样。[训练](matched_temporal_gradient.py) · [两窗梯度核验](results/matched_temporal_gradient_42_audit.json) · [预算与选模](results/matched_temporal_gradient_budget.csv)
+
+种子 42 在相同选模规则下，真实时序的续训相对普通全梯度使主指标 MSE 降低 0.003%，文件区间 [−0.181%, +0.605%]，第 201–400 帧 MSE 增加 0.102%。反序梯度两次续训评估均劣于起始权重，保留第 0 步。正确时间排列对已发布速度有直接作用；把后窗梯度限制到已有发布的零均值部分，未产生额外的自主改善。暂停扩大这一梯度变体。[梯度配对](results/matched_temporal_gradient_paired.csv)
 
 从 `Corrector-no-gt` 复现干预。
 
@@ -17,6 +19,15 @@ source env.sh
 python -m error_transfer.matched_temporal_credit closed
 python -m error_transfer.matched_temporal_credit pulse
 python -m error_transfer.matched_temporal_credit_analysis
+```
+
+匹配续训依赖已发布的全梯度与 Simple 对照检查点，复现命令为
+
+```bash
+python -m error_transfer.matched_temporal_gradient audit
+python -m error_transfer.matched_temporal_gradient train
+python -m error_transfer.matched_temporal_gradient score
+python -m error_transfer.matched_temporal_gradient summary
 ```
 
 ## 按下一窗残差变化选择上一窗状态方向 · 2026-12-02

@@ -44,7 +44,7 @@
 
 源集按下一窗实测残差选择的六个上一窗误差方向，在开发集弱于等秩实测能量方向。两窗解码图的同容量恢复器没有跑赢仅用当窗图，按初始观测尺度归一化也未恢复最高 Re 的正确符号。结束这条低维状态反推分支。实际闭环继续保留已复核的完整残差结构作为研究参照，重点检验对部署历史的有符号干预能否带来跨工况的增益。[方向选择和特征对照](results/parent_direction_readout_paired.csv) · [初始观测归一化](results/parent_direction_normalized_paired.csv)
 
-完整修正相对 Simple 的均值变化与窗内时间变化在闭环中有 2.46 个 Simple MSE 百分点的配对交互。单窗干预保留相同均值时，正确的时间变化对下一窗有 1.29% 的独立作用。进入同结构、同预算的真实与反序时间梯度对照，核对训练能否进一步改善已证实的时序作用。[闭环因子干预](results/matched_temporal_credit_factorial.csv) · [一次干预](results/matched_temporal_credit_pulse_paired.csv)
+完整修正相对 Simple 的均值变化与窗内时间变化在闭环中有 2.46 个 Simple MSE 百分点的配对交互。单窗干预保留相同均值时，正确的时间变化对下一窗有 1.29% 的独立作用。保持结构不变的真实时序梯度续训与普通全梯度差仅 0.003%，暂停该梯度投影。优先在同容量网络内显式学习窗均值与帧内变化的条件关系，用时间反序与取消条件信息的独立闭环对照辨认作用。[闭环因子干预](results/matched_temporal_credit_factorial.csv) · [一次干预](results/matched_temporal_credit_pulse_paired.csv)
 
 ## 主要对照与投入门槛
 
