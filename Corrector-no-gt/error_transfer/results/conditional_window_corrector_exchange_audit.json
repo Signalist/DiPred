@@ -1,0 +1,59 @@
+{
+  "budget": [
+    {
+      "seed": 42,
+      "role": "fit",
+      "checkpoint": "normal",
+      "sample_calls": 1656,
+      "cases": 46,
+      "weight_sha256": "446d8541fcfa35ed19a27611685b9b6548c467fd1098edaa69ee5cb18bc0aec6",
+      "params": 78868
+    },
+    {
+      "seed": 42,
+      "role": "fit",
+      "checkpoint": "last",
+      "sample_calls": 1656,
+      "cases": 46,
+      "weight_sha256": "6ecb5019d2ed13444c6909602e27ae3302333c123d747efa02086dbaabcf7678",
+      "params": 78868
+    },
+    {
+      "seed": 42,
+      "role": "dev",
+      "checkpoint": "normal",
+      "sample_calls": 864,
+      "cases": 24,
+      "weight_sha256": "446d8541fcfa35ed19a27611685b9b6548c467fd1098edaa69ee5cb18bc0aec6",
+      "params": 78868
+    },
+    {
+      "seed": 42,
+      "role": "dev",
+      "checkpoint": "last",
+      "sample_calls": 864,
+      "cases": 24,
+      "weight_sha256": "6ecb5019d2ed13444c6909602e27ae3302333c123d747efa02086dbaabcf7678",
+      "params": 78868
+    }
+  ],
+  "gradient": [
+    {
+      "seed": 42,
+      "file": "10125_0.h5",
+      "labels": [
+        99,
+        66,
+        33,
+        0,
+        99,
+        66,
+        33,
+        0
+      ],
+      "first_release_gradient": 0.0003533770504873246,
+      "first_mean_output_gradient": 1.2381421754525945e-07,
+      "first_wave_output_gradient": 3.640787156200531e-07
+    }
+  ]
+}

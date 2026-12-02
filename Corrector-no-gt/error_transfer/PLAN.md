@@ -46,6 +46,8 @@
 
 完整修正相对 Simple 的均值变化与窗内时间变化在闭环中有 2.46 个 Simple MSE 百分点的配对交互。单窗干预保留相同均值时，正确的时间变化对下一窗有 1.29% 的独立作用。保持结构不变的真实时序梯度续训与普通全梯度差仅 0.003%，暂停该梯度投影。优先在同容量网络内显式学习窗均值与帧内变化的条件关系，用时间反序与取消条件信息的独立闭环对照辨认作用。[闭环因子干预](results/matched_temporal_credit_factorial.csv) · [一次干预](results/matched_temporal_credit_pulse_paired.csv)
 
+匹配潜在交换读出已完成。双向交换对等容量无交换的开发主指标差为 +0.00075%，相同到达历史上移除消息只改变当窗物理 MSE +0.000166%。结束这一额外潜在读出。后续重点改到完整残差输出的直接协调，并保留等预算 Simple 与时间顺序干预作为参照。[闭环配对](results/conditional_window_corrector_paired.csv) · [同历史诊断](results/conditional_window_corrector_exchange_summary.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

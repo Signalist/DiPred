@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 窗均值与有符号帧间变化的可学习交换 · 2026-12-02
+
+保持原完整残差主体和原生解码输入，用最后一个空间块后的小型读出预测两种潜在更新。均值通路接收帧间变化与当前逐帧偏差的有符号乘积，逐帧通路以当前窗均值调制四帧时差。两个输出投影零初始化，与同一原模型逐元素得到相同的初始发布。对照分别移除双向交换、只把进入交换的有符号消息逆序、用同容量逐帧读出代替时间模块。后两组保留正常直接残差通路。所有新结构各 78,868 参数，原三层匹配 Simple 为 77,496 参数。每组种子 42 从各自已匹配的历史检查点继续训练 240 步，使用相同源起点、六窗反传与 30,656 次样本级训练去噪调用。所有评价检查到每窗 [99,66,33,0] 四次原生调用。[实现](conditional_window_corrector.py) · [续训预算](results/conditional_window_corrector_budget.csv) · [实际后窗梯度](results/conditional_window_corrector_exchange_audit.json)
+
+各自自主滚动 400 帧。在开发第 21–200 帧，加双向交换相对同预算 Simple 的 MSE 下降 2.160%，相对原完整残差模型下降 0.045%。相对等容量无交换，差值为 +0.00075%，95% 文件配对区间为 [-0.00011%, +0.00145%]；相对交换消息反序对照为 +0.00040%。各组在同一四样本推理批尺寸下评分，含原检查点重新运行。加交换组第 201–400 帧相对同预算 Simple 的降幅为 6.18%。[配对结果](results/conditional_window_corrector_paired.csv) · [分时段与工况](results/conditional_window_corrector_summary.csv)
+
+在完整耦合模型已经到达的相同历史上，保持权重、输入和直接预报通路，取消潜在均值与时间变化的消息交换使当窗 MSE 变化 +0.000166%，交换消息反序时为 +0.000612%。取消消息的发布场扰动能量约为相同历史所剩 MSE 的 0.00000155%。实际梯度能到达第一窗的两个读出，训练最终只在这条额外路径上实现了很弱的发布变化。停止扩大这一潜在读出。原完整结构及其窗内干预证据保留。[同历史配对](results/conditional_window_corrector_exchange_summary.csv)
+
+单样本 A100 上 200 帧的中位耗时，耦合版 81.07 ms，原完整结构 78.21 ms，匹配 Simple 69.98 ms，增量峰值显存依次为 19.10、19.10、20.20 MiB。各模型仍使用相同主干预算。[计时和权重文件大小](results/conditional_window_corrector_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.conditional_window_corrector audit
+python -m error_transfer.conditional_window_corrector train
+python -m error_transfer.conditional_window_score score --fixed-and-intervene
+python -m error_transfer.conditional_window_score summary
+python -m error_transfer.conditional_window_score runtime
+python -m error_transfer.conditional_window_exchange_audit
+```
+
 ## 窗内修正顺序对自主反馈的作用 · 2026-12-02
 
 两个已匹配的修正头读取同一初始观测、自主历史以及同一次冻结 DiPred 解码。将完整模型相对 Simple 的修正差拆成 20 帧均值和零均值时间变化，构造只使用均值差、只使用时间变化、使用完整差、反转时间变化帧序、反转其符号的干预。后两者保留均值与新增变化能量。逐窗干预从相同的 20 帧观测起步，每个对照独立滚动 400 帧。两组未干预端点重新复现了已保存的逐起点 MSE；混合推理用于诊断，两个头仍共享单次原生采样。[干预实现](matched_temporal_credit.py) · [自主逐轨迹结果](results/matched_temporal_credit_closed_files.csv.gz) · [采样预算](results/matched_temporal_credit_closed_budget.json)
