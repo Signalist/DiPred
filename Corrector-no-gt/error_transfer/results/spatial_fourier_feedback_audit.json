@@ -1,0 +1,104 @@
+[
+  {
+    "seed": 42,
+    "weight_sha256": "c080b4deba9f08564bb630e7e076a35a94a10d778cb159825f8ff59fb2fca7e7",
+    "denoising_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "overlap_reconstruction_max_abs": 9.5367431640625e-07,
+    "velocity_gradient": 0.00035842787474393845,
+    "state_gradient": 1.1193096725037321e-05,
+    "state_bytes": 327680,
+    "matched_schedule": [
+      "7dea59e17237ac7beacee9e4e1ca312052876c8509ed05ff8c53a2ffe94369fb",
+      "aa991cdef5e3fcd3d5c191b78f04b03a5dae3461d1769d11047e67f18a4ed14d"
+    ],
+    "arms": {
+      "phase": {
+        "selected_step": 960,
+        "mse": 0.00032642338968192535,
+        "calls": 84384,
+        "weight_sha256": "c080b4deba9f08564bb630e7e076a35a94a10d778cb159825f8ff59fb2fca7e7",
+        "checkpoint_bytes": 16014,
+        "parameter_bytes": 12168,
+        "training_seconds": 81.25210427120328
+      },
+      "amplitude": {
+        "selected_step": 960,
+        "mse": 0.00032472088179794675,
+        "calls": 84384,
+        "weight_sha256": "f9c5710be5c04fef53da08e0b2d84d7c3bb8c53aa504b65701413a91c569bf63",
+        "checkpoint_bytes": 16050,
+        "parameter_bytes": 12168,
+        "training_seconds": 78.92126155644655
+      },
+      "current_only": {
+        "selected_step": 960,
+        "mse": 0.0003263448655335522,
+        "calls": 84384,
+        "weight_sha256": "6fe6118906f4f3402ec5bf4e0e0f8d4ab346491adb7a209d9368c35698d6a55b",
+        "checkpoint_bytes": 16077,
+        "parameter_bytes": 12168,
+        "training_seconds": 80.45447430759668
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "weight_sha256": "d65f26c96fbcb9daab6a67dc79f3e1f128594e22f772984b3035d3277caec3d8",
+    "denoising_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "overlap_reconstruction_max_abs": 9.5367431640625e-07,
+    "velocity_gradient": 0.000429129577241838,
+    "state_gradient": 3.956382897740696e-06,
+    "state_bytes": 327680,
+    "matched_schedule": [
+      "a495b890e9214fc2eff5e9ef4c2491b10c45c4907e1b568a04c3575ada947c25",
+      "d16f0ac454ec592db9d5e717f5404104267fee6453795eab517a19afa4e49d96"
+    ],
+    "arms": {
+      "phase": {
+        "selected_step": 960,
+        "mse": 0.0003323286055861607,
+        "calls": 84944,
+        "weight_sha256": "d65f26c96fbcb9daab6a67dc79f3e1f128594e22f772984b3035d3277caec3d8",
+        "checkpoint_bytes": 16005,
+        "parameter_bytes": 12168,
+        "training_seconds": 79.11933148652315
+      },
+      "amplitude": {
+        "selected_step": 960,
+        "mse": 0.0003319920915539204,
+        "calls": 84944,
+        "weight_sha256": "3dbe5b37ad91607921495a4535c3bab326e5a3c64da7f7382584d6b0a80c6a4f",
+        "checkpoint_bytes": 16041,
+        "parameter_bytes": 12168,
+        "training_seconds": 82.13797434419394
+      },
+      "current_only": {
+        "selected_step": 960,
+        "mse": 0.000332364449378126,
+        "calls": 84944,
+        "weight_sha256": "967c578f9735e0912e928a480cc00fcc57d243f492cf39f9b81250cc2f10b6f4",
+        "checkpoint_bytes": 16068,
+        "parameter_bytes": 12168,
+        "training_seconds": 80.54134451039135
+      }
+    }
+  }
+]

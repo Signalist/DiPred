@@ -1,5 +1,66 @@
 # 帧间修正的开发记录
 
+## 粗空间相位与跨窗残差状态 · 2026-12-02
+
+尝试用本窗单次原生速度与上一窗发布速度之差，预测后窗有符号残差。把每窗分成四段五帧均值，空间上用 16×16 正弦加窗、步长 8 的局部傅里叶变换，检查大于 8 格、约 4–8 格和小于 4 格的波长。空间边界用对称反射填充，重叠相加恢复原格点。所有筛选仅使用 46 个训练文件和 12 个开发文件，每个种子 184 个训练起点和 24 个开发起点。以下数对依次为种子 42、7。[空间分解与源拟合](spatial_fourier_residual.py) · [逐波段比较](results/spatial_fourier_residual_probe_summary.csv)
+
+### 时空表示、系数估计和前窗信息
+
+源数据上拟合每个速度分量和波矢的共享复数响应。在相同的原双均值到达历史上，对于第 21–200 帧相邻窗口的剩余误差变化，最长波段的复数响应在开发集带来 +0.093、+0.021 个全场基准 MSE 百分点。保留响应的实部为 +0.002、−0.022，复共轭为 −0.119、−0.074，保留频谱幅值并替换成同文件另一起点的相位为 −0.042、−0.098。分母为原双均值发布的速度 MSE，分子为同历史上拟合误差变化的 MSE 改善。
+
+对原生误差 `Y−P` 的相邻窗变化，用格点数 4×4 的局部块和幅度范围 [−1,1]，同时拟合同相及空间正交方向相对仅拟合同相多解释 +4.44、+4.12 个全场基准 MSE 百分点。独立使用当前窗前十帧的实际误差拟合系数，评估后十帧的原生误差变化，联合方向解释其能量的 2.85%、2.40%，同相为 1.19%、0.83%。两项系数实验都使用实测目标，仅用于判断方向族的表达能力及时间迁移性。[局部拟合](spatial_fourier_capacity.py) · [同期及前后段结果](results/spatial_fourier_capacity_summary.csv)
+
+另用上一窗的原生误差估计局部空间相位系数，在本窗的粗波段载体上解码。与保留同相状态的匹配读出相比，若前窗系数由实测误差计算，开发集本窗剩余误差的额外改善为 +0.73、+0.78 个全场基准 MSE 百分点，原生窗间误差变化为 +0.85、+0.87 个百分点。将状态输入换为实际发布修正，剩余误差为 −0.005、+0.001 个百分点，原生变化为 −0.005、−0.045 个百分点。用前窗实测误差的控制只在离线评估中运行。[上一窗状态实验](spatial_fourier_state.py) · [配对结果](results/spatial_fourier_state_summary.csv)
+
+### 等 Simple 容量的闭环训练
+
+直接残差头输出完整修正。首窗使用该头的直接估计，后窗预测传播修正＝上一窗估计的完整修正＋当前粗波段的同相和空间正交增量，再用范围为 [−0.25,0.25] 的学习门控，将传播与直接估计之差加回直接估计。相位版、仅调幅值、逐窗重新估计均为 3,042 个参数，各按与原始 Simple 一致的训练起点和展开顺序训练 960 次，分别调用 84,384、84,944 个训练样本去噪步。仅调幅值继续训练两个系数，将它们合成同一个方向，保留系数的范数约束。第三组也保留空间相位输入，每窗使用直接估计代替前窗状态。三个模型均反馈自己的完整场。部署评估仅初始化提供 20 帧实测速度，随后每 20 帧仅执行一次 99、66、33、0 的原生去噪序列。[闭环训练和推理](spatial_fourier_feedback.py) · [分时段、工况、变化误差与梯度核验](spatial_fourier_feedback_score.py)
+
+| 相位组的对照 | 开发主指标降幅 | 按文件配对 95% 区间 | 三个额外起点 |
+| --- | ---: | ---: | ---: |
+| 等容量、等预算 Simple | +10.16% | [+6.80%, +19.63%] | +12.08% |
+| 正式双时间均值 | -0.05% | [-0.18%, +0.07%] | -0.08% |
+| No Corrector | +12.45% | [+9.05%, +22.12%] | +14.59% |
+| 同容量重训，仅调幅值 | -0.31% | [-1.13%, -0.04%] | -0.38% |
+| 同容量重训，逐窗重新估计 | -0.01% | [-0.08%, +0.09%] | -0.04% |
+| 固定权重，逐窗重新估计 | +0.04% | [-0.05%, +0.15%] | — |
+| 固定权重，翻转相位增量 | -0.05% | [-0.16%, -0.01%] | — |
+| 固定权重，去掉相位增量 | -0.04% | [-0.11%, -0.01%] | — |
+
+与同容量幅值组比较，首窗为 -0.24%、-0.08%，第二窗为 -0.09%、-0.02%，第 161–200 帧为 -0.84%、-0.18%，第 201–400 帧为 -1.80%、-0.40%。用每个模型实际到达的原生场定义真实误差 `Y−P`。该误差的相邻窗口均值变化，其预测 MSE 相对幅值组的降幅为 +0.01%、+0.01%。在前窗最后五帧与本窗最初五帧的边界，变化 MSE 降幅为 -0.05%、-0.01%，在相同五帧段编号的相邻窗间为 -0.02%、-0.01%，窗内相邻五帧为 -0.04%、-0.02%。三组使用各自的历史，所见原生误差也随闭环变化。在相位组自身到达的同一历史上，使用传播混合相对直接估计的速度 MSE 降幅为 +0.04%、+0.02%。[开发配对](results/spatial_fourier_feedback_dev_paired.csv) · [逐时段和逐工况](results/spatial_fourier_feedback_dev_summary.csv) · [额外起点配对](results/spatial_fourier_feedback_extra_paired.csv) · [四个五帧段的实际变化](results/spatial_fourier_feedback_segment_changes_summary.csv)
+
+将前窗发布速度与状态视为独立输入，第二窗损失对两者均有非零偏导，状态梯度范数为 1.12e-05、3.96e-06。批量 1，A100-SXM4-80GB 单卡交错计时 15 次。以下为 200 帧中位数，参数均为 3,042。相位状态保存一个完整两分量修正窗口，共 327,680 字节。[采样和训练核验](results/spatial_fourier_feedback_audit.json) · [逐次测量](results/spatial_fourier_feedback_runtime.csv)
+
+| 模型 | 耗时 ms | 增量显存 MiB |
+| --- | ---: | ---: |
+| Simple | 65.50 | 7.34 |
+| 双时间均值 | 68.38 | 7.57 |
+| 相位 | 77.73 | 8.50 |
+| 幅值 | 81.78 | 8.50 |
+| 逐窗重新估计 | 79.60 | 8.50 |
+
+保留正式双时间均值模型。现有的粗空间相位状态在实测误差下能够预测一部分后窗变化，当前单轨迹读出尚未恢复这部分信号。停止扩大这一频带和同格门控的训练网格。
+
+从 `Corrector-no-gt` 目录运行，空间筛选复用已有的自主残差缓存。
+
+```bash
+source env.sh
+python -m error_transfer.residual_change_data
+python -m error_transfer.spatial_fourier_residual probe
+python -m error_transfer.spatial_fourier_residual summary
+python -m error_transfer.spatial_fourier_capacity
+python -m error_transfer.spatial_fourier_state
+python -m error_transfer.spatial_fourier_feedback train
+python -m error_transfer.spatial_fourier_feedback score
+python -m error_transfer.spatial_fourier_feedback score --extra
+python -m error_transfer.spatial_fourier_feedback score --arms phase --actions reset reverse no_phase
+python -m error_transfer.spatial_fourier_feedback_score pair
+python -m error_transfer.spatial_fourier_feedback_score pair --extra
+python -m error_transfer.spatial_fourier_feedback_score segments
+python -m error_transfer.spatial_fourier_feedback_score audit
+python -m error_transfer.spatial_fourier_feedback_score cost
+```
+
 ## 单轨迹残差的相位与幅值 · 2026-12-02
 
 上一轮一次符号干预留下的远期扰动约 99.4% 落在窗均值。本轮检查有无另一条可预测的帧内相位误差。每个窗口以双时间均值已发布速度的窗内波动为载体，沿 20 个物理帧作离散希尔伯特变换，得到与原波形正交的方向。变换的周期延拓仅用于表示当窗波形。另用原生速度与当前已发布历史在相同帧号上的差值作为载体对照。整个实验只用 46 个源文件和 12 个开发文件。每种子使用 92 个源起点和 24 个原开发起点。以下数对依次为种子 42、7。[特征、分割与真值拟合](residual_quadrature_data.py)
