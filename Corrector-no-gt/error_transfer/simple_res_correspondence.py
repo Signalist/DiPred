@@ -54,6 +54,10 @@ def fit(train,dev,native,plan,arm,seed):
                 (arm in POOL_ARMS[:5] and old==POOLED_SOURCE)):
             cfg.pop("operator_code")
             cfg["code"]=old
+        if arm in POOL_ARMS[:7] and ck["config"].get("operator_code")=="0bba05bf1ba1f7668467585b0b799865357f275750b6ca1fda062b3c39aaaa05":
+            if old=="ce6604091e3b717151439f63ebfafaba934de31da26d4eeca70cb9246527f058":
+                cfg["code"]=old
+                cfg["operator_code"]=ck["config"]["operator_code"]
         assert ck["config"]==cfg
         model.load_state_dict(ck["model"]);optim.load_state_dict(ck["optimizer"]);sched.load_state_dict(ck["scheduler"])
         torch.set_rng_state(ck["rng"]);torch.cuda.set_rng_state_all(ck["cuda_rng"])

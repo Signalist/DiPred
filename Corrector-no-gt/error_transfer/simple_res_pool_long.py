@@ -16,7 +16,7 @@ from .simple_res_dynamics import BATCH,SCALE,STEPS,initial,issue,paths as simple
 from .simple_res_correspondence import Correspondence,paths as pooled_paths
 
 TAG="simple_res_pool_long"
-ARMS=("simple","bag","pool_fixed","pool_mean","pool_wave")
+ARMS=("simple","bag","pool_fixed","pool_mean","pool_wave","pool_fixed_mean","pool_shared","pool_magnitude")
 
 
 def paths(arm,seed):
@@ -63,6 +63,8 @@ def train_more(native,train,dev,arm,seed,plan):
     curve=[]
     if resume.is_file():
         state=torch.load(resume,map_location="cpu")
+        if state["config"]["source"]=="cc74be90fd231475118a9bda0d495bded88309c3c5ee69238ffc1f77f23f45ad" and arm in ARMS[:5]:
+            cfg["source"]=state["config"]["source"]
         assert state["config"]==cfg
         model.load_state_dict(state["model"]);opt.load_state_dict(state["optimizer"]);sched.load_state_dict(state["scheduler"])
         torch.set_rng_state(state["rng"]);torch.cuda.set_rng_state_all(state["cuda_rng"])

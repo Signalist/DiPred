@@ -5,7 +5,7 @@ import torch.nn.functional as F
 
 from .field_warp import warp
 
-POOL_ARMS=("pool_fixed","pool_mean","pool_wave","trend","unsigned_trend","pool_shared","pool_magnitude")
+POOL_ARMS=("pool_fixed","pool_mean","pool_wave","trend","unsigned_trend","pool_shared","pool_magnitude","pool_fixed_mean")
 LAGS = (4, 20)
 RADII = (4., 12.)
 
@@ -58,10 +58,10 @@ class VelocityCorrespondence(nn.Module):
         result=direct
         for k,(radius,v) in enumerate(zip(RADII,velocity)):
             displacement=radius*shift
-            sampled=v if self.arm in ("fixed","pool_fixed","pool_shared","pool_magnitude") else warp(v,displacement)
+            sampled=v if self.arm in ("fixed","pool_fixed","pool_shared","pool_magnitude","pool_fixed_mean") else warp(v,displacement)
             gain=pairs[:,k+2].tanh()
             message=gain*(sampled-p)*self.physical_units
-            if self.arm=="pool_mean":
+            if self.arm in ("pool_mean","pool_fixed_mean"):
                 message=message.mean(2,keepdim=True).expand_as(message)
             elif self.arm=="pool_wave":
                 message=message-message.mean(2,keepdim=True)
