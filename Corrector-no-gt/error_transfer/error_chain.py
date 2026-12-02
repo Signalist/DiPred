@@ -17,6 +17,8 @@ from .residual_change import dataset
 
 TAG="error_chain"
 ARMS=("joint","local","constant")
+CONTROL_ARMS=("constant_local","constant_direct")
+TRAINING_CONTROL=("constant_repeat",)
 STEPS=480
 
 
@@ -77,7 +79,7 @@ class ResidualChain(nn.Module):
         v=self.net(torch.cat((x,differences(x,last)),1).contiguous(memory_format=torch.channels_last_3d))
         level,change,scale_level,scale_change=v.chunk(4,1)
         local=torch.cat((scale_level,scale_change),1)
-        logits=self.global_precision+(local if self.arm!="constant" else local*0)
+        logits=self.global_precision+(local if self.arm not in ("constant",*CONTROL_ARMS,*TRAINING_CONTROL) else local*0)
         if action=="global":
             logits=self.global_precision.expand_as(logits)
         node,edge=torch.exp(3*torch.tanh(logits/3)).chunk(2,1)
@@ -87,7 +89,9 @@ class ResidualChain(nn.Module):
         level,change,node,edge=self.potentials(x,last,action)
         if action=="reverse_change":change=-change
         if action=="clear":parent=torch.zeros_like(parent)
-        kind="local" if self.arm=="local" or action=="local" else "joint"
+        if self.arm in ("constant_direct","constant_repeat") or action=="direct":
+            return level,(level,change,node,edge)
+        kind="local" if self.arm in ("local","constant_local") or action=="local" else "joint"
         bias,multiplier=solve(level,change,node,edge,kind)
         return bias+multiplier*parent, (level,change,node,edge)
 
@@ -97,7 +101,10 @@ def sequence(net,x,action="normal"):
     # Time _within_ each example is never folded into the group convolution's batch dependencies.
     last=torch.cat((x[:,:1,:,:1],x[:,:-1,:,-1:]),1)
     level,change,node,edge=net.potentials(x.flatten(0,1),last.flatten(0,1),action)
-    kind="local" if net.arm=="local" or action=="local" else "joint"
+    if net.arm in ("constant_direct","constant_repeat") or action=="direct":
+        values=tuple(v.unflatten(0,(n,t)) for v in (level,change,node,edge))
+        return values[0],values
+    kind="local" if net.arm in ("local","constant_local") or action=="local" else "joint"
     z=change if action!="reverse_change" else -change
     off,fac=solve(level,z,node,edge,kind)
     off=off.unflatten(0,(n,t));fac=fac.unflatten(0,(n,t))
@@ -162,7 +169,13 @@ def fit(arm,seed,width,d,dev,plan):
              params=sum(p.numel() for p in net.parameters()))
     first,best,curve,sec=0,-np.inf,[],0.
     if last.exists():
-        ck=torch.load(last,map_location="cpu");assert ck["config"]==cfg
+        ck=torch.load(last,map_location="cpu")
+        previous="b66b20a3ba882dc59ccbde7d25b57d3897739a4582b5507d6957c8917231767d"
+        if arm in ARMS and ck["config"]["code"]==previous:
+            cfg["code"]=previous  # Original three arms use identical equations and training.
+        if arm in ARMS+CONTROL_ARMS and ck["config"]["code"]=="ddd782ea78080380e4ee25ceecf4c5a1598d1d8d45d05b3207e7d58e282697b1":
+            cfg["code"]=ck["config"]["code"]
+        assert ck["config"]==cfg
         net.load_state_dict(ck["model"]);opt.load_state_dict(ck["optimizer"]);sched.load_state_dict(ck["scheduler"])
         first,best,curve,sec=(ck[k] for k in ("step","best","curve","seconds"))
         torch.set_rng_state(ck["rng"]);torch.cuda.set_rng_state_all(ck["cuda_rng"])
@@ -170,7 +183,7 @@ def fit(arm,seed,width,d,dev,plan):
     for step in range(first+1,STEPS+1):
         idx=plan[step-1];x,y=d["x"][idx],d["e"][idx]
         v,(u,b,node,edge)=sequence(net,x)
-        delta=actual_change(y)
+        delta=y if arm=="constant_repeat" else actual_change(y)
         nll=(node*(u-y).square()-node.log()+edge*(b-delta).square()-edge.log()).mean()
         loss=(v-y).square().mean()+.25*nll
         opt.zero_grad(set_to_none=True);loss.backward();torch.nn.utils.clip_grad_norm_(net.parameters(),2.,error_if_nonfinite=True)
@@ -201,7 +214,7 @@ def fit(arm,seed,width,d,dev,plan):
 if __name__=="__main__":
     from reliability.backbone import configure
     configure()
-    p=argparse.ArgumentParser();p.add_argument("--arms",nargs="+",choices=ARMS,default=list(ARMS))
+    p=argparse.ArgumentParser();p.add_argument("--arms",nargs="+",choices=ARMS+CONTROL_ARMS+TRAINING_CONTROL,default=list(ARMS))
     p.add_argument("--seeds",nargs="+",type=int,default=[42,7]);p.add_argument("--width",type=int,default=12)
     a=p.parse_args()
     for seed in a.seeds:

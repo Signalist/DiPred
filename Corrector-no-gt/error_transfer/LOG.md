@@ -2,7 +2,20 @@
 
 ## 初始时序状态与当窗有符号误差变化 · 2026-12-02
 
-正式三组继续使用 No Corrector、原始 Simple 和 3,042 参数的双时间均值 Corrector。开发主指标第 21–200 帧相对 Simple 的闭环降幅为 10.21%，冻结后在以往研究使用过的历史测试集复核为 15.78%。本轮只打开 46 个训练文件与 12 个开发文件。以下数对均按种子 42、7 排列。源轨迹为每种子 184 个起点，开发为 24 个起点。共同历史的读出仅用实测速度监督，基准轨迹来自当时已固定的双均值模型。[三组正式比较与配对区间](results/simple_res_pool_paired_summary.csv)
+正式三组继续使用 No Corrector、原始 Simple 和 3,042 参数的双时间均值 Corrector。开发主指标第 21–200 帧相对 Simple 的闭环降幅为 10.21%，冻结后在以往研究使用过的历史测试集复核为 15.78%。新模型只用 46 个训练文件和 12 个开发文件；另对已冻结的旧方案在历史文件上检验符号更新时间。以下数对均按种子 42、7 排列。源轨迹为每种子 184 个起点，开发为 24 个起点。共同历史的读出仅用实测速度监督，基准轨迹来自当时已固定的双均值模型。[三组正式比较与配对区间](results/simple_res_pool_paired_summary.csv)
+
+### 正式方案在历史文件上是否也需要逐窗更新符号
+
+此次仅复核已经发布的双时间均值模型及先前在开发集上独立训练的初始化符号、初始化完整差值对照。比较定义、两个种子的检查点、四种主次对照、分母、起点、分时段、配对统计和判断条件都在打开本次历史速度场前发布。相同 12 个历史文件此前已用于本项目的其他研究和正式三组复核。两个起点均独立滚动 400 帧。[已提交的冻结清单](results/contrast_evolution_historical_freeze.json) · [核对代码](contrast_evolution_historical.py)
+
+| 第 21–200 帧动态更新相对的对照 | 两个种子的历史 MSE 降幅 |
+| --- | ---: |
+| 独立重训，仅保留首窗符号 | +1.68% / +2.57% |
+| 独立重训，保持首窗完整差值 | +1.09% / +3.23% |
+| 相同权重，固定首窗符号 | +1.95% / +2.17% |
+| 相同权重，固定首窗完整差值 | +10.62% / +6.07% |
+
+独立重训的符号对照是冻结清单指定的主对照。合并两种子，历史改善 +2.13%，描述性配对区间 [+1.51%, +3.88%]，共有 12/12 个文件改善；开发原起点和额外起点先前为 +1.56% 和 +2.10%。该主对照在两个种子上均为正，文件配对区间下限也为正。三个历史 Re 的合并改善为 10.58%、1.39%、0.73%，分别对应 Re 3,750、13,977、22,926。历史首窗、第二窗和 161–200 帧分别为 -1.17% / +1.14%、-0.24% / +0.16%、+3.85% / +4.51%。历史主指标的时段平均场、窗均值演化与窗内波动三项分别为 +1.58 / +2.24、+0.23 / +0.31 和 -0.13 / +0.02 个百分点，分母均为初始化符号对照的 MSE。合并两种子后，独立发布的相邻窗均值变化误差改善 −0.065%。这一对照支持后续窗更新符号对闭环场的贡献；对真实逐段残差变化的额外预测能力仍需单独证明。[逐工况与误差分解](results/contrast_evolution_historical_summary.csv) · [文件配对](results/contrast_evolution_historical_paired.csv)
 
 ### 保留每一帧的初始空间状态
 
@@ -28,6 +41,71 @@
 改变相邻段权重可能同时改变波形与幅值。将一条四段波形的额外幅值限制为源残差 RMS 的 25%，并要求幅值与相对精度在同一速度分量的 4×4 网格内共用。即使用真值为固定波形选择最优的有符号幅值，四种精度产生的波形仍有 2.79 / 3.06 个百分点的额外可表达收益。幅值限制为源 RMS 的 5% 时，额外可表达收益为 1.23 / 1.17 个百分点。该结果衡量这一组固定预测方向上的真值最佳选择。[有限幅值、空间共用的测量](error_chain_limits.py) · [种子 42](results/error_chain_limits_42_summary.csv) · [种子 7](results/error_chain_limits_7_summary.csv)
 
 据此训练两个等容量读出。一个预测连续的相对精度与有符号幅值，另一个只能调节原联合估计方向的幅值。另训练只调精度的对照。主开发共同轨迹上，允许改变波形的版本相对双均值改善 0.96% / 1.32%，只调幅版为 0.43% / 1.64%。把预测更新在四段时间轴上分解为平行、正交于原波形两项，实际正交分量贡献 0.44 / 0.03 个百分点。涉及真值的选取结果均未进入这三个读出的输入。[从合法实时输入学习精度与幅值](error_chain_shape.py) · [种子 42](results/error_chain_shape_shape_42_dev_normal_summary.csv) · [种子 7](results/error_chain_shape_shape_7_dev_normal_summary.csv)
+
+### 各自发布 400 帧与全局精度对照
+
+所有实验性读出在每窗从冻结原 DiPred 取一条原生轨迹。初始时序读出做 640 步共同历史训练后，再用相同计划做 320 步三窗闭环训练。条件精度与全局精度读出各做 480 步共同训练和 160 步三窗闭环训练。闭环标签随当前实际发布更新，真实父窗误差只进入训练损失。波形选择器在固定基准的源轨迹上训练 480 步，再接入自己的反馈。两种子每组都有一个容量和预算匹配的机制对照。表中相对 Simple 和双均值的整体数字包含额外的容量与训练；正式公平对比仍使用 3,042 参数的原三组。[初始状态闭环训练](prefix_state_closed.py) · [条件精度闭环训练](error_chain_closed.py) · [波形发布](error_chain_shape_replay.py)
+
+| 模型 | 相对原 Simple | 相对双均值 | 相对匹配机制对照 |
+| --- | ---: | ---: | ---: |
+| 有序初始状态 | +9.29% / +10.46% | -1.67% / +0.91% | -0.16% / +0.33% |
+| 按输入估计精度的联合求解 | +10.76% / +9.79% | -0.02% / +0.17% | -0.21% / -0.06% |
+| 全局精度的联合求解 | +11.38% / +12.84% | +0.67% / +3.55% | +0.08% / +0.15% |
+| 按输入选择四段波形 | -6.08% / +8.45% | -18.90% / -1.31% | -8.21% / -1.40% |
+
+主指标为各自轨迹第 21–200 帧的 MSE，数对按种子 42、7 排列。各行匹配对照依次为用全体无序空间帧编码初始状态、相同输入条件精度下只做局部融合、相同全局精度下只做局部融合、只调原波形的有符号幅值。相对无序对照，有序初始状态在原起点两种子合并为 +0.08%（配对区间 [-1.74%, +0.62%]），额外三个起点为 +0.07%。[原起点配对](results/prefix_state_closed_dev_paired.csv) · [额外起点](results/prefix_state_closed_extra_paired.csv) · [输入条件精度对照](results/error_chain_closed_dev_release_summary.csv) · [波形选择对照](results/error_chain_shape_common_dev_release_summary.csv)
+
+在最初三组精度读出中，每个速度分量共享一组可学习精度取得更小的开发 MSE。为区分精度的简化与真正的跨段消息，补训了两个同预算对照。一个保留双向局部更新但在相邻位置用直接估计作为参照，另一个仍监督全部段变化和精度、仅将直接估计加入速度场。全局精度的联合求解比局部对照合并改善 +0.12%（[+0.01%, +0.27%]），比仅发布直接读出的模型为 -1.23% / +1.35%；在额外起点上分别为 +0.45% / +0.64% 和 -1.57% / +1.60%。[三组全局精度对照](error_chain_constant.py) · [逐工况和逐时段](results/error_chain_constant_release_summary.csv) · [按文件配对](results/error_chain_constant_paired.csv)
+
+随后仅改变直接读出的辅助标签。两个模型都只发布直接估计，两个输出头都有速度监督，辅助头分别学习相邻五帧段的真实残差变化、同一段的真实残差水平。共同训练、闭环训练、容量与开发检查次数均匹配。使用真实变化标签的主开发收益为 -0.13% / -0.26%，按文件合并为 -0.20%（[-0.87%, +0.03%]）；三个额外起点为 -0.22%。[辅助标签对照](results/error_chain_auxiliary_summary.csv) · [配对区间](results/error_chain_auxiliary_paired.csv)
+
+直接双精度矩阵求解独立核对四段正规方程，最大差异低于 1e−12。用第 21–40 帧误差反传，初始时序状态、上一窗发布以及上一窗估计误差均有非零梯度。所有在线读出每窗实际去噪调用顺序均为 99、66、33、0。A100-SXM4-80GB、批量 1，单进程交错计时 15 次，中位延迟为完整 200 帧；增量显存从扣除各模型常驻分配后计算。检查点附优化器、学习率调度、随机状态、训练样本计划摘要和源码校验值。[梯度核验种子 42](results/error_chain_audit_42.json) · [种子 7](results/error_chain_audit_7.json) · [逐次计时](results/error_chain_runtime.csv)
+
+| 发布方案 | Corrector 参数 | 参数字节 | 200 帧延迟 ms | 增量显存 MiB |
+| --- | ---: | ---: | ---: | ---: |
+| 原始 Simple | 3,042 | 12,168 | 68.47 | 7.34 |
+| 双均值 | 3,042 | 12,168 | 71.56 | 7.57 |
+| 双均值加初始时序状态 | 19,232 | 76,928 | 89.41 | 7.66 |
+| 双均值加输入条件精度 | 12,246 | 48,984 | 82.78 | 8.57 |
+| 双均值加全局精度 | 12,246 | 48,984 | 82.90 | 8.57 |
+| 全局精度，仅发布直接读出 | 12,246 | 48,984 | 77.68 | 8.50 |
+| 双均值加可学习波形 | 24,154 | 96,616 | 86.67 | 7.88 |
+
+在 `Corrector-no-gt` 目录加载 `env.sh` 后，先运行 `python -m error_transfer.residual_change_data` 构建可复用源轨迹，随后按以下顺序复现。历史复核在清单冻结后运行。
+
+```bash
+python -m error_transfer.prefix_state
+python -m error_transfer.prefix_state --width 24 --arms ordered unordered
+python -m error_transfer.prefix_state_order
+python -m error_transfer.prefix_state_closed train
+python -m error_transfer.error_chain
+python -m error_transfer.error_chain --arms constant_local constant_direct constant_repeat
+python -m error_transfer.error_chain_closed train
+python -m error_transfer.error_chain_closed train --arms constant_local constant_direct constant_repeat
+python -m error_transfer.error_chain_diagnose
+python -m error_transfer.error_chain_direction
+python -m error_transfer.error_chain_limits
+python -m error_transfer.error_chain_shape
+for study in prefix_state_closed error_chain_closed; do
+    python -m error_transfer.$study score --stage common
+    python -m error_transfer.$study score
+    python -m error_transfer.$study score --extra
+done
+python -m error_transfer.prefix_state_closed score --arms ordered --actions reverse mean_release
+python -m error_transfer.error_chain_closed score --arms joint --actions local global clear reverse_change
+for opt in '' '--extra'; do
+    python -m error_transfer.error_chain_closed score --arms constant_local constant_direct constant_repeat $opt
+done
+python -m error_transfer.error_chain_closed score --arms constant --actions local direct clear reverse_change
+python -m error_transfer.error_chain_shape_replay
+python -m error_transfer.prefix_state_summary
+python -m error_transfer.error_chain_constant
+python -m error_transfer.error_chain_audit audit
+python -m error_transfer.error_chain_audit cost
+python -m error_transfer.contrast_evolution_historical freeze
+python -m error_transfer.contrast_evolution_historical score
+python -m error_transfer.contrast_evolution_historical summary
+```
 
 ## 用单轨迹信息判断残差方向 · 2026-12-02
 

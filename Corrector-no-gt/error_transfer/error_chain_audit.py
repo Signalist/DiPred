@@ -75,6 +75,9 @@ def cost(native,ds):
     pr,_=prefix.trained("ordered",seed,12,"closed");cn,_=chain.trained("joint",seed,12,"closed")
     ch,_=shape.frozen(seed);sh,_,_=shape.read_head("shape",seed)
     models=dict(simple=(simple,),pool=(pool,),prefix=(pool,pr),chain=(pool,cn),shape=(pool,ch,sh))
+    for name in ("constant","constant_local","constant_direct"):
+        model,_=chain.trained(name,seed,12,"closed")
+        models[name]=(pool,model)
     x=ds.load(ds.cases(200,"dev")[:1],0).contiguous()
     def run(arm):
         h=x
@@ -82,7 +85,8 @@ def cost(native,ds):
         for j in range(10):
             if arm in ("simple","pool"):h,_=issue(models[arm][0],native,h,"simple")
             elif arm=="prefix":h=prefix.release(pool,native,pr,state,h,j)
-            elif arm=="chain":h,state,_=chain.release(pool,native,cn,h,state)
+            elif arm in ("chain","constant","constant_local","constant_direct"):
+                h,state,_=chain.release(pool,native,models[arm][1],h,state)
             else:h,state=shape.release(native,pool,ch,sh,h,state,"normal")
         return h
     arms=list(models)

@@ -12,7 +12,7 @@ import torch
 from flow import Native,sha
 from .contrast_evolution_score import components
 from .data import ROOT,Episodes,groups
-from .error_chain import ARMS,TAG,build,differences,paths as common_paths
+from .error_chain import ARMS,CONTROL_ARMS,TRAINING_CONTROL,TAG,build,differences,paths as common_paths
 from .full_residual_train import atomic_save
 from .metrics import record
 from .prefix_state_closed import paired_plan
@@ -90,11 +90,20 @@ def fit(native,pool,ps,x,y,arm,seed,width,plan):
     bestfile,end,curvefile=paths(arm,seed,width)
     cfg=dict(source=sha(Path(__file__)),head=source,pool=ps,steps=STEPS,arm=arm,width=width,seed=seed,
              schedule=hashlib.sha256(json.dumps([([(r["file"],r["start"]) for r in batch],burn) for batch,burn in plan]).encode()).hexdigest())
+    if arm in CONTROL_ARMS+TRAINING_CONTROL:cfg["model_source"]=sha(ROOT/"error_chain.py")
     opt=torch.optim.AdamW(head.parameters(),lr=.00045,weight_decay=1e-5)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,STEPS,eta_min=.00002)
     first,best,sec,calls,curve=0,np.inf,0.,0,[]
     if end.exists():
-        ck=torch.load(end,map_location="cpu");assert ck["config"]==cfg
+        ck=torch.load(end,map_location="cpu")
+        previous="c2d07a6368f7f412eabd47b70ca396c084b96d60c08a4b07e3fbf07a90eb298f"
+        if arm in ARMS and ck["config"]["source"]==previous:
+            cfg["source"]=previous  # The added training arms leave the three parent releases unchanged.
+        if arm in ARMS+CONTROL_ARMS and ck["config"]["source"]=="ff6bd88143a4c45b8cc52b74f346d1e4fe8858f36a1de47d82085f4a508463e0":
+            cfg["source"]=ck["config"]["source"]
+            if arm in CONTROL_ARMS and ck["config"].get("model_source")=="ddd782ea78080380e4ee25ceecf4c5a1598d1d8d45d05b3207e7d58e282697b1":
+                cfg["model_source"]=ck["config"]["model_source"]
+        assert ck["config"]==cfg
         head.load_state_dict(ck["model"]);opt.load_state_dict(ck["optimizer"]);sched.load_state_dict(ck["scheduler"])
         first,best,sec,calls,curve=(ck[k] for k in ("step","best","seconds","calls","curve"))
         torch.set_rng_state(ck["rng"]);torch.cuda.set_rng_state_all(ck["cuda_rng"])
@@ -120,7 +129,8 @@ def fit(native,pool,ps,x,y,arm,seed,width,plan):
             truth=seq[:,:,20+20*j:40+20*j]
             # Privileged residuals supervise the two potentials; online state contains only predicted quantities.
             e=segments((truth-q.detach())/SCALE)
-            delta=differences(e,past);past=e[:,:,-1:]
+            delta=e if arm=="constant_repeat" else differences(e,past)
+            past=e[:,:,-1:]
             nll=(node*(d-e).square()-node.log()+edge*(b-delta).square()-edge.log()).mean()
             loss=loss+(((history-truth)/SCALE).square().mean()+.25*nll)/3
         loss.backward();torch.nn.utils.clip_grad_norm_(head.parameters(),2.,error_if_nonfinite=True)
@@ -152,9 +162,9 @@ def score(native,pool,ps,ds,stage,arm,seed,width,action,extra):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("task",choices=["train","score"]);p.add_argument("--stage",choices=["common","closed"],default="closed")
-    p.add_argument("--arms",nargs="+",choices=ARMS,default=list(ARMS));p.add_argument("--seeds",nargs="+",type=int,default=[42,7])
+    p.add_argument("--arms",nargs="+",choices=ARMS+CONTROL_ARMS+TRAINING_CONTROL,default=list(ARMS));p.add_argument("--seeds",nargs="+",type=int,default=[42,7])
     p.add_argument("--width",type=int,default=12);p.add_argument("--extra",action="store_true")
-    p.add_argument("--actions",nargs="+",choices=["normal","reverse_change","global","local","clear"],default=["normal"])
+    p.add_argument("--actions",nargs="+",choices=["normal","reverse_change","global","local","clear","direct"],default=["normal"])
     a=p.parse_args()
     native=Native();dev=Episodes("dipred","dev")
     if a.task=="train":tr=Episodes("dipred","fit")
