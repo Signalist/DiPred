@@ -1,5 +1,25 @@
 # 帧间修正的开发记录
 
+## 按下一窗残差变化选择上一窗状态方向 · 2026-12-02
+
+用源集实测的前窗晚段速度差误差，与下一窗去除窗均值的真实剩余残差，计算交叉协方差。选其六个左奇异方向，作为有符号状态的直接监督坐标。等秩实测对照按前窗自身的误差能量选方向。读出另有同一原生未来场、已应用修正和已发布历史。三组可用输入分别采用前后两窗的末步解码图、仅当前窗的解码图，或两窗最终速度构造的等宽输入。在各自固定的双种子完整模型历史上比较，全部读出训练 400 步并在末步评分。解码图来自原生标签 0 的最后输出层输入，重采集只使用每窗原四次调用，每种子源集、开发集分别 7,360、960 次样本级调用；归一化对照重用同一批图。实测坐标仅用于辅助监督或离线干预。[解码采集](parent_direction_features.py) · [配额](results/parent_direction_features_manifest.json) · [训练实现](parent_direction_readout.py)
+
+在源集，实测交叉协方差方向相对能量方向提高全场收益 0.26、0.16 个百分点。开发集上，在相同到达历史上，实测交叉协方差方向相对能量方向改善为 −0.136 个参照 MSE 百分点，配对区间 [−0.163, −0.113]，12 个开发文件均下降。使用两窗解码图相对只用当前窗的主指标差为 +0.00027 个百分点，配对区间跨零。两种子开发状态方向余弦为 −0.060、−0.054，两个低 Re 工况为正，最高 Re 为负。将前窗图换成同文件同窗口的另一条自主轨迹，也未见稳定的影响。[绝对量纲配对](results/parent_direction_readout_paired.csv) · [分时段与工况](results/parent_direction_readout_summary.csv)
+
+用初始观测的空间均值场居中，按初始观测的时间波动幅度归一化，再重复相同训练和评分。两种子整体状态余弦为 −0.050、−0.011，最高 Re 仍为负；两窗解码相对只用当前窗的全场优势为 +0.00237 个百分点，区间同样跨零。即使读出实测的六个交叉协方差方向，主指标相对固定完整模型也只变化 −0.136%、+0.229%。这组归一化没有恢复帧间方向可预测性。暂停这一六维读出。所有数字来自相同历史上的机制诊断。[归一化配对](results/parent_direction_normalized_paired.csv) · [分时段和工况](results/parent_direction_normalized_summary.csv)
+
+从 `Corrector-no-gt` 运行。第一步建共同的自主历史缓存，已有缓存时可复用。
+
+```bash
+source env.sh
+python -m error_transfer.parent_innovation_denoising collect
+python -m error_transfer.parent_direction_features
+python -m error_transfer.parent_direction_readout
+python -m error_transfer.parent_direction_score
+python -m error_transfer.parent_direction_readout --normalized
+python -m error_transfer.parent_direction_score --normalized
+```
+
 ## 用带噪源样本恢复上一窗的有符号速度变化 · 2026-12-02
 
 在两种子完整残差轨迹上，取已经发布的上一窗最后两组五帧速度的均值差。在 8×16 网格上恢复这个速度差的有符号误差，并让同容量的当前窗读出处于四种条件下预测剩余速度误差。去噪组在源实测速度差上加入按源实测误差均方根定标的正负高斯扰动，并学习恢复方向；另三组用实际误差标签、只用当前窗预测监督，或读入建模时实测的状态。实际评分时三个可用输入组都从已发布的速度估计状态；实测状态组只用于定位信息，禁止用于部署。当前窗读出另有同一原生场、已应用修正及历史均值。对上一窗晚段速度差做保持均值的干预时，该差值只能通过状态输入未来读出。每种子在源集采集 7,360 次样本级去噪、开发集 960 次。各臂共同训练 360 步并固定在末步评分。[采集与训练](parent_innovation_denoising.py) · [轨迹清单](results/parent_innovation_denoising_data.json) · [训练曲线](results/parent_innovation_denoising_curve.csv)

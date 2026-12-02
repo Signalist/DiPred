@@ -42,6 +42,8 @@
 
 上一窗两段实测速度差的误差，在双种子完整模型的共同历史上可降低剩余全场 MSE 2.11%、2.35%。同轨迹实测状态相对同文件错起点状态的优势为 5.34 个参照 MSE 百分点。合成扰动恢复学会了恢复源扰动，部署可用状态的方向余弦只有 0.031、0.047，换错起点几乎不影响真实预测表现。暂停当前扰动表征。后续优先检验当前单轨迹能否辨认对下一窗有实际贡献的低维方向，不再以恢复整张过去误差场作为成功条件。[两种子状态检验](results/parent_innovation_denoising_paired.csv)
 
+源集按下一窗实测残差选择的六个上一窗误差方向，在开发集弱于等秩实测能量方向。两窗解码图的同容量恢复器没有跑赢仅用当窗图，按初始观测尺度归一化也未恢复最高 Re 的正确符号。结束这条低维状态反推分支。实际闭环继续保留已复核的完整残差结构作为研究参照，重点检验对部署历史的有符号干预能否带来跨工况的增益。[方向选择和特征对照](results/parent_direction_readout_paired.csv) · [初始观测归一化](results/parent_direction_normalized_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
