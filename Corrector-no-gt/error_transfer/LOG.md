@@ -4,7 +4,21 @@
 
 已停止蒸馏路线。后续训练只用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)
 
-直接监督的第一项配对结果已完成。在 12 个开发文件、3 个 Re 的零噪声 H200 自主闭环上，第 21–200 帧相对冻结强 Corrector 的 MSE 改善为 +0.00284%、−0.02587%（两次独立源起点拟合 42、7）。在各自实际历史上的直接改善为 +0.00542%、−0.03627%。两个版本的方向命中率分别为 51.05%、50.85%。命中率略高于一半，仍无法保证有符号修正降低物理 MSE。当前继续采用既有强 Corrector。[直接监督开发结果](results/residual_sign_development.csv)
+### 固定强 Corrector 后的两项直接监督实验
+
+线上入口继续使用 `Forecast("corrected", 42)`。下表是 12 个开发文件、3 个 Re 的自主闭环结果，指标为第 21–200 帧相对该入口的 MSE 降低百分比。每个文件先平均两个起点，同一 Re 内文件等权，最后三个 Re 等权。42、7 是两个源拟合种子，873 是单轨迹高斯采样的独立噪声设置。所有方法的第一窗与强参照相同。
+
+| 方法 | 零起始噪声，拟合 42 / 7 | 高斯起始噪声 873，拟合 42 / 7 |
+|---|---:|---:|
+| 按实测剩余误差的符号训练跨窗网络 | +0.00284% / −0.02587% | +0.00728% / −0.02341% |
+| 按实测误差绝对值加权符号损失 | −0.00266% / −0.01325% | 未测 |
+| 保持格点均值与波动能量，传入上一窗实际施加的修正 | +0.04930% / −0.00170% | +0.12210% / +0.01299% |
+
+普通符号模型零噪声下的方向命中率分别为 51.05%、50.85%，但后者在相同发布历史上使 MSE 增加 0.03627%。误差加权同样缺乏独立收益。仅使用首窗状态、对传递置信度改用等权、固定清空及重训无序的比较都列入开发表。普通符号模型在第 201–400 帧的零噪声改善分别为 +0.00786%、−0.02264%，加权模型为 +0.00180%、−0.01314%。这两种符号目标都未成为默认方法。[误差符号实验与逐工况结果](results/residual_sign_development.csv)
+
+时序实验在每个速度分量、每个空间格点上旋转 20 帧的去均值波形。用源文件真实速度与当窗强预测的差异拟合旋转方向，在另三个源 Re 上定标角度。输入含当窗预测及其相对原始主干的修正，传递版另加入上一窗实际施加的修正。每个实验沿自己的发布结果滚动。固定能量限制作用于当窗，前窗修正仍会通过反馈改变后窗基准。第一组零噪声实验中，闭环改善 +0.04930%，当窗方向直接贡献仅 +0.00193%，仅用当前窗也有 +0.05032%。高斯起点两次直接贡献分别为 +0.08367%、+0.01230%。相对重训乱序，传递版分别领先 0.06567、落后 0.03756 个百分点（以强参照 MSE 为分母）。延伸到第 201–400 帧，零噪声下有序传递的改善为 +0.02648%、−0.00056%。这些对照尚不能支持帧序的独立贡献。本轮只在源强模型历史上拟合该旋转，开发使用自己的闭环历史，尚未在新工况上确认。[时序实现](temporal_orientation.py) · [开发配对表](results/temporal_orientation_development.csv)
+
+A100、单样本、200 帧，格点时序旋转的端到端中位耗时为 106.3 毫秒，同次强参照为 102.5 毫秒。额外 2,401 个系数，峰值已分配显存约增加 0.93 MiB。在零与高斯起点分别核对，十窗均反馈自身输出，每条轨迹调用原生去噪器 40 次。在另外复核的全部 42 张开发逐窗表中，格点窗均值差的最大绝对值为 5.96×10⁻⁸，格点波动能量差为 4.66×10⁻¹⁰。[时序数值核验](results/temporal_orientation_audit.json) · [端到端计时](results/temporal_orientation_cost.json) · [符号模型计时](results/residual_sign_cost.json)
 
 ## 2026-12-02 研究快照
 
@@ -524,4 +538,23 @@ for seed in 42 7; do
 done
 python -m error_transfer.residual_sign_audit audit
 python -m error_transfer.residual_sign_summary
+```
+
+### 复现直接监督的误差加权与时序旋转
+
+```bash
+source env.sh
+for seed in 42 7; do
+    python -m error_transfer.residual_sign_state fit --objective weighted --seed "$seed" --modes ordered reset
+    python -m error_transfer.residual_sign_state score --objective weighted --seed "$seed" --horizon 400 --modes base ordered reset clear flat_trust
+    python -m error_transfer.temporal_orientation fit --seed "$seed"
+    python -m error_transfer.temporal_orientation score --seed "$seed" --horizon 200
+    python -m error_transfer.temporal_orientation score --seed "$seed" --horizon 200 --noise-seed 873 --arms base current carry velocity initial unordered
+    python -m error_transfer.temporal_orientation score --seed "$seed" --horizon 400 --arms base current carry velocity initial unordered
+done
+python -m error_transfer.residual_sign_summary
+python -m error_transfer.temporal_orientation_summary
+python -m error_transfer.temporal_orientation_audit audit
+python -m error_transfer.temporal_orientation_audit cost
+python -m error_transfer.residual_sign_audit cost
 ```
