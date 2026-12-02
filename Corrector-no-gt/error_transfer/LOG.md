@@ -318,3 +318,22 @@ for noise in 872 1907; do
 done
 python -m error_transfer.probability_probe_summary
 ```
+
+### 单轨迹发布上的有符号传播
+
+将源训练阶段由 Diffusion 扰动得到的窗内与跨窗矩阵固定，在线只计算冻结主干的一次实际发布。每窗把上一窗估计的有符号剩余误差、新主干分歧和涡量输运偏差映射到当前物理帧。另用相同空间块、参数量和读出分别训练重排时间指标、对角、固定指数平滑、重置误差状态和仅初始更新等对照。源真值对照在同一源文件四个真实起点间中心化强修正的剩余误差，用相同的矩阵形状表示经验窗内与跨窗关系。第二窗起才注入修正。新增项可约束到与当前强修正波动正交并保持每个空间位置的窗均值。
+
+以已冻结的 16 标量速度和提前量 Corrector 为新的较强参照，先固定新增读出，从前一强修正迁移到该参照，再单独检查直接重拟合。12 个开发文件、三个 Re 等权的 200 帧 MSE，已校准参照 0.00028057，冻结 Diffusion 核 0.00028040，源真值核 0.00028035，固定指数平滑 0.00028043。跨窗状态清零为 0.00028040，只采用第二窗的一次增量为 0.00028043。训练起点种子 7、参照权重仍为 42 时，两种核分别为 0.00028052、0.00028054。换用独立离线噪声构造 Diffusion 核，训练起点种子保留 42，为 0.00028039。直接在已校准参照上重拟合 Diffusion 读出得到 0.00028058。当前结果支持进一步比较后窗有符号修正，对概率几何或跨窗记忆本身的独立归因仍弱。
+
+同一历史上，有符号、反号及只改能量的最大相对波动能量差为 4.9×10⁻⁷。200 帧包含 40 次实际去噪调用，实际收到的历史和上窗发布逐点一致；同一次首窗发布新增量为零。分别运行冻结参照两次的 float32 差可达 9.6×10⁻⁷，禁用新增项后与另一次参照运行的差处于同一量级。[发布、能量和调用审计](results/probability_feedback_audit.json)
+
+```bash
+source env.sh
+python -m error_transfer.source_error_geometry
+for mode in paired empirical relabel diagonal smooth reset initial_only within_only boundary_only other_draws; do
+    python -m error_transfer.probability_transport fit --modes "$mode"
+    python -m error_transfer.stacked_transport score --transfer --modes "$mode"
+done
+python -m error_transfer.probability_audit verify
+python -m error_transfer.probability_forecast prefix.npy output.npy --method diffusion --horizon 200
+```

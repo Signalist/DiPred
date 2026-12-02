@@ -1,0 +1,27 @@
+{
+  "zero": {
+    "members_per_window": 1,
+    "windows": 10,
+    "denoiser_calls": 40,
+    "feedback_max_gap": 0.0,
+    "frozen_base_repeat_max_gap": 9.5367431640625e-07,
+    "disabled_vs_frozen_base_max_gap": 6.556510925292969e-07,
+    "first_window_gap": 5.960464477539063e-08,
+    "separate_run_absolute_tolerance": 3.814697265625e-06
+  },
+  "137": {
+    "members_per_window": 1,
+    "windows": 10,
+    "denoiser_calls": 40,
+    "feedback_max_gap": 0.0,
+    "frozen_base_repeat_max_gap": 5.662441253662109e-07,
+    "disabled_vs_frozen_base_max_gap": 5.364418029785156e-07,
+    "first_window_gap": 2.9802322387695312e-08,
+    "separate_run_absolute_tolerance": 3.814697265625e-06
+  },
+  "common_history_interventions": {
+    "max_spatial_mean_gap": 1.1920928955078125e-07,
+    "max_relative_fluctuation_energy_gap": 4.839524763156078e-07,
+    "max_abs_increment_to_strong_fluctuation_cosine": 3.526855323343625e-07
+  }
+}
