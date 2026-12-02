@@ -286,3 +286,18 @@ python -m error_transfer.neural_transport score --mode ordered --actions full re
 python -m error_transfer.neural_transport fit --mode reset
 python -m error_transfer.neural_transport fit --family vortex_state --mode ordered
 ```
+
+普通神经状态的独立五帧子段、固定保留系数和只用初始化信息对照已分别重训，开发集前 200 帧 MSE 为 0.00028147、0.00028153 和 0.00028155。其中独立子段优于有序传播。以涡量和散度作为状态后，有序、重训无序、重训重置和只用初始化的 MSE 分别为 0.00028155、0.00028157、0.00028159、0.00028156；有序的 161–200 帧 MSE 为 0.00030712，原强修正为 0.00030706。排序对照按物理时刻逐网格排序，保持各时刻值分布，改变时间结构，也会改变瞬时空间组织。[分时段结果](results/state_propagation_development.csv)
+
+用 31 个源文件拟合状态传播，另外 15 个源文件、3 个完整留出 Re 拟合跨窗状态保留权重。每个区域在同一次主干输出上比较保留与重置状态的有符号误差贡献，预测的系数在下一次状态更新前施加。开发集 21–200 帧的全保留、全重置、固定拟合系数、条件系数 MSE 分别为 0.0002913663、0.0002913830、0.0002913665、0.0002913838。条件系数未超过直接保留；本次不采用该门控。旧资产表通过 torch.load 计数，早期 previous_plus 对照另加载 3,037 字节的 JSON。[旧对照资产补记](results/cost/single_diffusion_legacy_asset.json)
+
+```bash
+source env.sh
+for mode in ordered unordered reset initial_only; do
+    python -m error_transfer.neural_transport fit --family vortex_state --mode "$mode"
+    python -m error_transfer.neural_transport score --family vortex_state --mode "$mode"
+done
+python -m error_transfer.neural_transport fit --family vortex_state --mode ordered --reserve
+python -m error_transfer.memory_reliability fit
+python -m error_transfer.memory_reliability score
+```
