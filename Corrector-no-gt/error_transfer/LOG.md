@@ -239,3 +239,27 @@ python -m error_transfer.single_diffusion
 python -m error_transfer.refinement_response fit
 python -m error_transfer.refinement_response score --modes strong ordered unordered final_only native flat
 ```
+
+### 初始相位及后续各窗的修正
+
+从 46 条源轨迹各取 12 个速度波动空间模态，逐文件解释 42%–69% 的速度波动能量。每个源记录估计全矩阵时滞协方差，利用四段互不重叠的五帧初始观测联合估计未来模态及其时变空间场。使用三个近邻源的权重按实测初始速度换算时滞；训练时排除相同源 Re。时间可交换对照保留相同空间基、参数量和训练预算。将新预测的模态场与当前强修正输出在相同子空间的投影相减，从第二窗起才发布增量。[原始方法背景](https://doi.org/10.1017/jfm.2018.283)
+
+采用八个空间节点、仅按提前量分阶段的版本在 6306、7585、26761 三个开发 Re 上相对原强修正的 200 帧 MSE 改善分别为 1.70%、2.06%、−0.50%。按 Re 等权平均物理 MSE，整体略退化。只用初始四段的时间对比量、另行估计有限前缀的取样相位偏差，改善了前 200 和 400 帧均值，161–200 帧弱于原强修正。沿初始速度与空间尺度定义的对流时间插值区域系数，仅略好于固定帧数。各工况结果提示有符号动态存在，同时跨工况共用系数的收益有限。
+
+另一种局部估计从当前已发布历史与强预测构造 1、4、8 帧的涡量输运偏差，经带零填充的反旋度映射回二维速度，再据实际残差拟合各区域的三项增量。第 21–40 帧在两个低 Re 上分别改善 2.99%、3.71%；同位置差分的对照仅改善 0.48%、0.65%。高 Re 在同窗退化 0.59%。该二维近似只用作速度残差的候选特征。
+
+进一步把模态剩余误差拆成窗均值和与现有波动正交的有符号方向，只对两个方向分别校准。单轮源训练的 200 帧开发 MSE，固定系数 0.00028132、仅提前量 0.00028141、仅幅值 0.00028103、初始速度与提前量 0.00028047。加入幅值及初始前后半段的模态预报一致性后为 0.00028058；该额外信息在末 40 帧较好，未改善主要 200 帧指标。继续复核速度与提前量的简化版本、同容量重训无序版本和只在初始化估计的新修正。外部 16 个文件在接触速度场前登记；与此前三份翼型评测名单的 48 个文件无交集，同名义 Re 仍有使用史。[登记清单](results/single_diffusion_archive.json)
+
+```bash
+source env.sh
+python -m error_transfer.modal_covariance
+python -m error_transfer.contrast_modes
+python -m error_transfer.coherent_response fit --modes ordered unordered amplitude
+python -m error_transfer.coherent_response score --modes ordered unordered amplitude
+python -m error_transfer.coherent_response fit --modes contrast contrast_unordered contrast_static
+python -m error_transfer.coherent_response score --modes contrast contrast_unordered contrast_static
+python -m error_transfer.coherent_response fit --modes vortex vortex_unordered vortex_eulerian
+python -m error_transfer.coherent_response score --modes vortex vortex_unordered vortex_eulerian
+python -m error_transfer.calibrated_modes fit --epochs 1
+python -m error_transfer.calibrated_modes score
+```
