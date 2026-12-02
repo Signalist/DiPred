@@ -7,6 +7,7 @@ from flow import Native
 from .data import ROOT
 from .field_warp import warp
 from .full_residual_context import PatchContext
+from .full_residual_support import PrefixSupport
 
 
 def name(width,interaction,objective,seed,variant=""):
@@ -57,8 +58,9 @@ class FullResidual(nn.Module):
         self.warp_action="moving"
         self.observe_geometry=None
         self.position_only=False
-        if architecture not in ("local","patch"):
+        if architecture not in ("local","patch","support"):
             raise ValueError(architecture)
+        self.support=PrefixSupport(width) if architecture=="support" else None
         self.global_context=PatchContext(width,interaction) if architecture=="patch" else None
         self.width=width
         self.interaction=interaction
@@ -77,10 +79,11 @@ class FullResidual(nn.Module):
         mu=x.mean(2,keepdim=True)
         scale=(x-mu).square().mean((1,2,3,4),keepdim=True).clamp_min(.005**2).sqrt()
         speed=x.square().mean((1,2,3,4),keepdim=True).clamp_min(.02**2).sqrt()
-        return (mu,scale,speed,((x-mu)/scale).flatten(1,2))
+        operator=self.support.fit_prefix(x,mu,scale,speed) if self.support is not None else None
+        return (mu,scale,speed,((x-mu)/scale).flatten(1,2),operator)
 
     def forward(self,ctx,h,b,t):
-        mu,scale,speed,initial=ctx
+        mu,scale,speed,initial,operator=ctx
         n,c,nt,ny,nx=b.shape
         unit=torch.ones_like(mu[:,0])
         meta=torch.cat((mu[:,:,0]/speed[:,0],unit*(scale[:,0]/.02).log(),
@@ -89,6 +92,8 @@ class FullResidual(nn.Module):
         bf=((b-mu)/scale).transpose(1,2)
         local=torch.cat((bf,self.lead.expand(n,-1,-1,ny,nx)),2).flatten(0,1)
         z=(self.future(local).unflatten(0,(n,20))+env[:,None]).flatten(0,1)
+        if self.support is not None:
+            z=z+self.support(operator,h,b,mu,scale,speed)
         for block in self.blocks:
             z=block(z,n)
         if self.global_context is not None:
@@ -150,3 +155,28 @@ class Forecast:
             h=v
             blocks.append(h)
         return torch.cat(blocks,2)
+
+
+if __name__=="__main__":
+    import argparse
+    from pathlib import Path
+    import numpy as np
+
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prefix",type=Path)
+    parser.add_argument("output",type=Path)
+    parser.add_argument("--width",type=int,default=64)
+    parser.add_argument("--interaction",choices=("independent","temporal"),default="independent")
+    parser.add_argument("--objective",choices=("direct","split","warp","warpfirst"),default="direct")
+    parser.add_argument("--seed",type=int,default=42)
+    parser.add_argument("--variant",default="")
+    parser.add_argument("--horizon",type=int,default=200)
+    args=parser.parse_args()
+    initial=np.load(args.prefix,allow_pickle=False)
+    single=initial.ndim==4
+    if single:initial=initial[None]
+    if initial.dtype!=np.float32 or not np.isfinite(initial).all():
+        parser.error("expected a finite float32 velocity prefix")
+    model=Forecast(args.width,args.interaction,args.objective,args.seed,args.variant)
+    array=model(torch.from_numpy(np.ascontiguousarray(initial)).cuda(),args.horizon).cpu().numpy()
+    np.save(args.output,array[0] if single else array,allow_pickle=False)

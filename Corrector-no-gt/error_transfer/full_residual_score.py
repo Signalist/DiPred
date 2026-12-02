@@ -85,6 +85,40 @@ def summarize(h):
     print(d[(d.condition=="equal_Re")&(d.lo==21)&(d.hi==200)][["arm","mse","pct","mean_pct","dynamic_pct"]].to_string(index=False))
 
 
+def contrasts(h):
+    directory=ROOT/"results/matched"
+    prefix=f"full_residual_dev_{h}_"
+    pairs=[("32-temporal-direct-42","32-independent-direct-42"),("64-temporal-direct-42","64-independent-direct-42"),
+           ("32-temporal-split-42","32-temporal-direct-42"),("32-temporal-warp-42","32-temporal-direct-42"),
+           ("32-temporal-warpfirst-42","32-temporal-warp-42"),("64-independent-direct-42","64-independent-direct-42-one"),
+           ("64-independent-direct-42-long","64-independent-direct-42"),("64-independent-direct-7","64-independent-direct-42"),
+           ("32-temporal-direct-42-patch","32-temporal-direct-42"),("32-temporal-direct-42-patch","32-independent-direct-42-patch")]
+    for arm in ("32-temporal-warp-42","32-temporal-warpfirst-42"):
+        pairs.extend((arm,arm+"@"+a) for a in ("clear","static","symmetric","reverse"))
+    key=["file","condition","origin","t"]
+    out=[]
+    for candidate,control in pairs:
+        paths=[directory/(prefix+a+".csv.gz") for a in (candidate,control)]
+        if not all(p.is_file() for p in paths):
+            continue
+        a,b=[pd.read_csv(path)[key+["mse","dc"]] for path in paths]
+        x=a.merge(b,on=key,suffixes=("_candidate","_control"),validate="one_to_one")
+        assert len(x)==len(a)==len(b)
+        x["gain"]=x.mse_control-x.mse_candidate
+        x["mean"]=x.dc_control-x.dc_candidate
+        x["within"]=x.gain-x["mean"]
+        for lo,hi in ((1,20),(21,200),(161,200),(201,400),(1,400)):
+            if hi>h:continue
+            files=x[(x.t>=lo-1)&(x.t<hi)].groupby(["condition","file"])[["gain","mean","within","mse_control","mse_candidate"]].mean()
+            by_re=files.groupby("condition").mean()
+            for re,v in [("equal_Re",by_re.mean()),*by_re.iterrows()]:
+                f=files if re=="equal_Re" else files.xs(re)
+                out.append(dict(candidate=candidate,control=control,condition=re,lo=lo,hi=hi,files=len(f),
+                                better=int((f.gain>0).sum()),pct=100*v.gain/v.mse_control,
+                                mean_pct=100*v["mean"]/v.mse_control,within_pct=100*v["within"]/v.mse_control,**v.to_dict()))
+    pd.DataFrame(out).to_csv(ROOT/"results"/f"full_residual_dev_{h}_contrasts.csv",index=False)
+
+
 @torch.inference_mode()
 def costs(arms):
     ds=Episodes("dipred","dev")
@@ -142,4 +176,5 @@ if __name__=="__main__":
         score(a.arms,a.horizon)
     elif a.task=="summary":
         summarize(a.horizon)
+        contrasts(a.horizon)
     else:costs(a.arms)

@@ -53,6 +53,28 @@ python -m error_transfer.full_residual_score summary
 python -m error_transfer.full_residual_checkpoints
 ```
 
+### 独立重复、展开长度与运行成本
+
+64 通道逐帧模型第二次独立训练（种子 7）的主指标为 0.00031143，比分组等权的强参照高 7.31%，第一次高 5.86%。在种子 42 的相同更新次数下，把最多 1 窗的反传逐步增加至 3 窗，主指标相对单窗版改善 2.49%。两者的样本级训练去噪调用分别是 57,220 与 67,420。把整个学习率和展开日程按比例延长至 1,600 步，误差反而比 640 步版本高 5.45%。这项对照同时改变了在各训练阶段停留的时间，不能据此单独归因学习率或过拟合。[配对对照](results/full_residual_dev_400_contrasts.csv) · [源训练成本](results/full_residual_training_cost.csv)
+
+单样本 A100 上连续 200 帧的统一计时，裸 DiPred／64 通道完整逐帧网络／冻结强参照的端到端中位延迟为 59.1／78.1／94.9 毫秒，峰值已分配显存为 20.65／47.56／59.18 MiB。64 通道读出有 244,132 个可训练参数，部署权重文件为 985,452 字节。部署入口实际只加载原始 DiPred 和该读出，十窗内逐次核对了 40 次去噪器输入与自己的上一窗发布值。训练的模型、优化器、学习率和随机状态按每 40 步原子保存。命令行输入可采用 float32 的单个或批量初始速度场。[实测成本](results/full_residual_cost.json) · [发布依赖与反馈核验](results/full_residual_release.json)
+
+形变先行版前 160 步只训练位移，之后开放幅值和完整数值补偿。主指标 0.00030829，联合训练为 0.00030827。位移的均方根增至 0.084 格，时间变化部分为 0.020 格。固定权重把每窗位移改为其 20 帧平均值，闭环主指标仍略好于逐帧位移。该位移编码尚未提供独立帧间收益。全域空间对照将初始、上一窗、当窗主干的空间块送入共享注意力模块，结果比强参照高 6.48%。扩大空间可见范围同样未弥补完整模型的差距。保留原强参照作为默认，继续按主指标判断。[形变先行的同历史检查](results/full_residual_warpfirst_same_history_s42.csv.gz) · [分工况结果](results/full_residual_dev_400_summary.csv)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_train --width 64 --interaction independent --seed 7
+python -m error_transfer.full_residual_train --width 64 --interaction independent --max-unroll 1 --variant one
+python -m error_transfer.full_residual_train --width 64 --interaction independent --steps 1600 --validate 400 --variant long
+python -m error_transfer.full_residual_train --width 32 --interaction temporal --objective warpfirst
+python -m error_transfer.full_residual_train --width 32 --interaction temporal --architecture patch
+python -m error_transfer.full_residual_score score --arms 64-independent-direct-7 64-independent-direct-42-one 64-independent-direct-42-long 32-temporal-warpfirst-42 32-temporal-warpfirst-42@clear 32-temporal-warpfirst-42@static 32-temporal-direct-42-patch
+python -m error_transfer.full_residual_warp_effect --objective warpfirst
+python -m error_transfer.full_residual_release
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual --width 64 --interaction independent --horizon 200 prefix.npy forecast.npy
+```
+
 ## 先前的受限增量实验 · 2026-12-02
 
 这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)
