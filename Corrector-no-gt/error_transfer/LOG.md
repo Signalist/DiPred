@@ -406,3 +406,33 @@ for seed in 42 7; do
 done
 python -m error_transfer.boundary_summary
 ```
+
+### 单条轨迹的解码特征与第二窗之后的有符号误差
+
+冻结 `ordered / speed_lead / seed42`。DiPred 的最后一层在每个格点用一个 40×432 的矩阵，将 48 个通道的 3×3 邻域映射为两个速度分量各 20 个物理帧。只在实际去噪的最后一次调用读取输入，用冻结矩阵的行空间正交补提取该格点输出舍去的方向。这是局部线性代数性质；相邻格点的速度输出仍可能包含相同信息。每窗以当前隐藏特征减去上一窗对应特征，与当前速度输出、初始及当前可见历史共同预测强 Corrector 剩余误差的三个非直流时间余弦系数。对照包括仅当前特征、固定首窗特征、两次实际输出，以及参数量相同的两窗速度变化。方向版本监督和发布时都去掉与强预测的时间波动同方向的分量。每个版本的首窗直接沿用强预测。[拟合与共同历史](decoder_error_state.py) [闭环发布](decoder_forecast.py)
+
+源数据按 Re 分为 31 个拟合文件和 15 个增益校准文件，各文件四个释放起点。开发含 12 个文件、三个 Re、每文件两个起点。零起点训练后，第 21–200 帧共同历史上的直接 MSE 减少为 6.14×10⁻⁸、2.28×10⁻⁸（两组源起点）。在 H400 自主闭环的同一段，MSE 相对冻结 Corrector 下降 0.0451%、0.0056%，其中窗内动态误差分别贡献 0.0390、0.0039 个百分点。第二组拟合去掉隐藏特征变化仍可取得 0.0254%，其 H400 全程候选略差于冻结参照。单条高斯轨迹（独立采样种子 873）上，两个零起点拟合的第 21–200 帧闭环 MSE 增加 0.0831%、0.0216%。源起点按文件一半零噪声、一半高斯噪声重新拟合后，同一随机开发轨迹改为增加 0.0167%、下降 0.0187%。这些拟合不支持替换当前默认方法。[逐工况与时间区间](results/decoder_development.csv)
+
+方向读出融合为 4,968 个卷积系数（19,872 字节）。相同输入下，读取特征前后原生采样结果逐位一致；朴素双精度局部计算与合并卷积的相对差小于 6×10⁻⁷。独立初始化强 Corrector 的浮点差异也保存在审计文件中。A100 单释放 H200 中位耗时从 96.0 毫秒到 101.9 毫秒，峰值已分配显存从 58.9 到 61.8 MiB，均为每窗一次生成、四次去噪器调用。[不变量](results/decoder_forecast_invariants.json) [成本](results/decoder_forecast_cost.csv)
+
+在每个源文件的一个起点，取第二、第四窗的相同历史，离线生成两条独立噪声轨迹。用样本对之差监督噪声在上述六个有符号解码系数中的响应。三组留出源 Re 的成员差异方差，单独用已知起始噪声可解释 43.7%、44.8%，加上首次去噪隐藏读出为 53.8%、52.0%。线上仅用实际轨迹的起始噪声，按训练好的局部核扣除本窗与上窗的噪声响应。该操作在两组训练、两个随机采样种子上都改善了原始读出，但相对冻结强 Corrector，第 21–200 帧 MSE 仍高出 0.008% 至 0.052%。离线拟合用的配对差不能直接充当线上可观测量。[同历史配对](decoder_noise_response.py) [单轨迹控制变量](noise_conditioned_decoder.py)
+
+```bash
+source env.sh
+for seed in 42 7; do
+    for training in zero mixed; do
+        python -m error_transfer.decoder_error_state fit --training "$training" --seed "$seed"
+    done
+    python -m error_transfer.decoder_error_state score --seed "$seed"
+    python -m error_transfer.decoder_noise_response --seed "$seed"
+done
+python -m error_transfer.decoder_forecast audit
+python -m error_transfer.decoder_forecast cost
+python -m error_transfer.decoder_forecast score --horizon 400
+python -m error_transfer.decoder_forecast score --horizon 200 --noise-seed 873 --policies base innovation_dir field_delta_dir initial_dir equal_field reverse
+for noise_args in '--horizon 400' '--horizon 200 --noise-seed 873'; do
+    python -m error_transfer.decoder_forecast score --training mixed $noise_args --policies base innovation_dir field_delta_dir blank reverse
+done
+for noise in 873 2971; do python -m error_transfer.noise_conditioned_decoder --noise-seed "$noise"; done
+python -m error_transfer.decoder_summary
+```
