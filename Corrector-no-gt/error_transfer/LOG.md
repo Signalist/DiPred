@@ -6,6 +6,8 @@
 
 最近的机制检验发现，离线给出上一窗真正的误差波动，用冻结 DiPred 的历史导数传播，第二窗全场 MSE 可降低 17%–18%，第三、五窗仍有收益。只提供已发布历史训练误差方向估计器后，两组训练种子的自主闭环 MSE 反而增加 0.30%、0.69%。据此把后续问题收窄到单条轨迹的误差状态能否被观测或估计。[实测误差的离线检验](results/full_residual_tangent_state_summary.csv) · [可部署输入的实际闭环](results/full_residual_learned_rollout_summary_42.csv)
 
+进一步将上一窗晚十帧的大尺度误差按实际流向传播，在三个开发 Re 上均优于原位时间外推。离线已知过去误差时，两种源拟合的第 21–200 帧全场 MSE 分别降低 3.66%、3.65%，原位对照为 2.43%、2.45%。直接从真实初始 20 帧反演运动状态再自主发布，只改善 0.090%、0.041%，每窗从自身发布重新估计还略好。默认强模型继续作为参照。训练监督均来自实测速度。[方向对照](results/full_residual_weak_propagation_shared_summary.csv) · [有观测起点的实际闭环](results/full_residual_observed_rotation_closed_summary_42.csv)
+
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
 首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
@@ -555,6 +557,19 @@ python -m error_transfer.full_residual_momentum_stress
 source env.sh
 python -m error_transfer.full_residual_weak_propagation
 python -m error_transfer.full_residual_weak_cost
+```
+
+### 从已观测的二十帧反演运动状态
+
+固定动量传播算子，从真实初始 20 帧同时估计各空间分量的常量与可旋转的有符号状态。每个发布窗根据当前强预测的平均流速推进该状态，并用其对上一窗晚十帧的估计减去当时实际发布的波形；新的物理误差估计随正在运行的轨迹更新。比较保持初始化状态、把初始时序颠倒后重训、以及每窗只从自己的最近发布重新反演。前三个训练阶段各有一组直接用实测速度拟合的读出。用严格满足该运动规律的已知波形加任意固定空间偏置，降低仅用于数值核验的正则后，未来波形的相对重建误差为 4.93×10⁻⁶。[可观测状态反演及自主发布](full_residual_observed_rotation.py)
+
+第 21–200 帧，保留初始运动状态并合用直接修正与父窗传播，开发 MSE 降低 0.090%、0.041%；每窗从自身发布重新反演为 0.108%、0.054%；颠倒初始时序后为 0.016%、0.011%。两组只用当窗的匹配读出为 0.042%、0.031%。保留状态在第 161–200 帧分别退化 0.139%、0.096%，在第 201–400 帧退化 0.083%、0.049%。同一强历史上的父窗误差方向余弦从第二窗 0.138 降至第五窗 0.025。实验给出了保留有序观测与打乱观测的区别，但没有显示持续携带该状态优于从已发布速度重新估计。[逐窗的状态与目标方向](results/full_residual_observed_rotation_shared_summary.csv) · [种子 42 的自主发布](results/full_residual_observed_rotation_closed_summary_42.csv) · [种子 7](results/full_residual_observed_rotation_closed_summary_7.csv)
+
+初始反演版本有 189 个源拟合系数及固定的解析空间算子。A100 单例 200 帧，强参照、携带状态、逐窗重新反演分别为 98.9、118.2、134.9 ms，均只有 40 次原生去噪。相同进程、相同常驻数据下，携带状态与逐窗反演相对强参照的峰值已分配显存分别增加 10.30、10.59 MiB。上述所有部署分数来自 12 个既有开发文件的 24 条自主轨迹，独立确认工况保留。[成本与合成波形核验](results/full_residual_observed_rotation_audit.json)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_observed_rotation
 ```
 
 ## 先前的受限增量实验 · 2026-12-02

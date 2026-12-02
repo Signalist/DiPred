@@ -1,0 +1,32 @@
+{
+  "moving_wave_reconstruction_relative": 4.930868825291976e-06,
+  "H200": [
+    {
+      "arm": "corrected",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "calls": 40,
+      "learned_coefficients": 0,
+      "median_ms": 98.93609117716551,
+      "p90_ms": 99.07569214701653,
+      "peak_mib": 120.703125
+    },
+    {
+      "arm": "observed_joint",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "calls": 40,
+      "learned_coefficients": 189,
+      "median_ms": 118.22426412254572,
+      "p90_ms": 127.52683255821466,
+      "peak_mib": 131.005859375
+    },
+    {
+      "arm": "reset_joint",
+      "device": "NVIDIA A100-SXM4-80GB",
+      "calls": 40,
+      "learned_coefficients": 189,
+      "median_ms": 134.8619433119893,
+      "p90_ms": 148.1881994754076,
+      "peak_mib": 131.29736328125
+    }
+  ]
+}
