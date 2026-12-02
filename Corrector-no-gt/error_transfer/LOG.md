@@ -1,5 +1,59 @@
 # 帧间修正的开发记录
 
+## 单轨迹末两次去噪能否辨认残差方向 · 2026-12-02
+
+冻结同一个 DiPred，使用原生的 99、66、33、0 四次去噪。从同一条轨迹最后两次调用读取去噪输出层前的空间特征，另取对应的直接速度估计。所有模型接收当窗的二十帧冻结预测摘要、历史摘要和双时间均值基础修正。三组 16 通道读出分别使用最终速度及其内部时间差、标签 33 与 0 的去噪速度，或标签 33 与 0 的 48 通道隐层。附加输入均为两组各 48 张 16×32 特征图，网络容量、源训练计划和选模次数相同。头输出四个完整五帧残差，可改变整个窗口的均值。训练目标来自真实速度和五帧段之间的真实差，闭环阶段连续展开三窗。每个种子 184 条源轨迹、24 条标准开发轨迹，缓存清单保存实际 7,360 / 960 次样本级去噪调用。共同轨迹标签来自实测速度。[单轨迹特征](decoder_residual_data.py) · [监督和对照](decoder_residual.py) · [闭环训练](decoder_residual_closed.py)
+
+同一到达历史上，16 通道隐层读出相对基础双时间均值的 MSE 降幅为 +2.37% / +2.56%，最终速度读出为 +1.26% / +1.24%。32 通道时两组分别为 +2.78% / +3.48% 与 +2.38% / +3.42%。按最终速度读出的 MSE 归一化，16 通道新增收益的窗内波动部分为 -0.011 / +0.006 个百分点。与最终速度所给四段波形正交的修正贡献为 -0.028 / -0.007 个百分点。在相同历史上，将附加特征替换为同文件另一初始起点的特征，保持当窗物理提前量，隐层可解释的主指标收益损失为 +0.56 / +0.39 个百分点。[按均值与波形分解](results/decoder_residual_components_w16_summary.csv) · [宽 32 种子 42](results/decoder_residual_latent_w32_42_dev_summary.csv) · [宽 32 种子 7](results/decoder_residual_latent_w32_7_dev_summary.csv)
+
+在各模型沿自己发布值滚动 400 帧时，直接使用固定历史训练的隐层读出相对同容量最终速度读出为 -0.03%。按各自自主历史闭环训练 240 步后，第 21–200 帧隐层相对最终速度、同次中间去噪速度和双时间均值的合并 MSE 改善分别为 +0.62%、+0.64% 和 +2.24%。隐层相对最终速度的文件配对区间为 [-0.36%, +1.56%]，改善 7/12 文件。三个开发额外起点相对最终速度的收益为 +0.53%。原起点的首窗、第二窗和第 161–200 帧各为 +1.00% / +1.48%、+0.64% / -0.85%、+0.67% / +2.22%。相邻五帧段变化的误差解释率，隐层为 -0.110 / -0.108%，最终速度为 -0.121 / -0.071%。这些解释率的分母为各自实际轨迹上真实残差变化的能量。较宽隐层读出的源数据变化解释率为 0.13% / 0.25%，开发共同历史为 −0.19% / −0.13%。闭环训练后在较大真实变化处，预测与实测符号同向的能量占比为 48.83% / 49.85%。[逐时段与工况](results/decoder_residual_closed_dev_summary.csv) · [额外起点](results/decoder_residual_closed_extra_paired.csv) · [真实变化的误差和大误差信号符号](results/decoder_residual_closed_dev_changes.csv)
+
+### 原 Simple 容量下使用去噪的有符号速度更新
+
+双时间均值模型已有一对卷积输出可学习门控。用这对输出对标签 33 到 0 的原生物理速度更新加权，并保留原本可输出完整残差的读出。三组都能读取这一速度更新的窗均值，分别加入有序的窗内波动、波动的逐分量绝对值、只用窗均值。训练从和正式方案相同的初始化开始，各使用完全相同的 960 步闭环计划、源文件、选择预算和 3,042 参数。第 21–200 帧，有序组相对 Simple 改善 +9.46%，相对双均值为 -0.83%，相比只给更新均值与只给波动绝对值为 -0.39% 与 +0.10%。相对两种匹配对照，在额外起点上为 -0.37% 与 +0.14%。[训练与推理](decoder_stage_message.py) · [主开发配对](results/decoder_stage_message_dev_paired.csv) · [额外起点](results/decoder_stage_message_extra_paired.csv)
+
+在有序模型的实际到达历史上，允许真值用每 4×4 个格点共用的有符号系数，在区间 [−1,1] 选择这条窗内变化的幅值，改善 +1.043 / +1.034 个百分点。允许系数异号相对只用 [0,1] 这一幅值区间增加 +0.565 / +0.544 个百分点。数对顺序为 42、7。该诊断覆盖这条固定速度变化方向及选定的空间范围。[分空间尺度和幅值范围](results/decoder_stage_message_limits_summary.csv)
+
+A100-SXM4-80GB，批量 1，15 次交错运行的 200 帧中位耗时。增量显存在常驻权重分配后计算。末步消息的成本在单独一组计时中测得。所有在线推理路径每窗核验四次原生调用，后窗损失能反传至前窗发布值。[读出梯度](results/decoder_residual_audit_42.json) · [读出计时](results/decoder_residual_runtime.csv) · [原容量消息预算与梯度](results/decoder_stage_message_audit.json) · [原容量计时](results/decoder_stage_message_runtime.csv)
+
+| 模型 | 参数 | 参数字节 | 延迟 ms | 增量显存 MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Simple | 3,042 | 12,168 | 68.73 | 7.34 |
+| 双时间均值 | 3,042 | 12,168 | 72.21 | 7.57 |
+| 只读最终速度 | 17,962 | 71,848 | 80.25 | 7.57 |
+| 读取两次去噪的速度 | 17,962 | 71,848 | 80.67 | 7.88 |
+| 读取两次去噪的隐层 | 17,962 | 71,848 | 79.85 | 7.94 |
+| 3,042 参数末步增量 | 3,042 | 12,168 | 73.84 | 9.09 |
+
+在 `Corrector-no-gt` 中执行以下命令。两个历史复核成绩此前已冻结，新候选使用源与开发组。
+
+```bash
+source env.sh
+python -m error_transfer.decoder_residual_data
+python -m error_transfer.decoder_residual
+python -m error_transfer.decoder_residual --width 32 --arms final latent
+python -m error_transfer.decoder_residual_components
+python -m error_transfer.decoder_residual_closed train
+python -m error_transfer.decoder_residual_closed score --stage common
+python -m error_transfer.decoder_residual_closed score
+python -m error_transfer.decoder_residual_closed score --extra
+python -m error_transfer.decoder_residual_closed score --arms latent --actions early late mean
+python -m error_transfer.decoder_residual_summary --stage common
+python -m error_transfer.decoder_residual_summary
+python -m error_transfer.decoder_residual_summary --extra
+python -m error_transfer.decoder_residual_audit audit
+python -m error_transfer.decoder_residual_audit cost
+python -m error_transfer.decoder_stage_message train
+python -m error_transfer.decoder_stage_message score
+python -m error_transfer.decoder_stage_message score --extra
+python -m error_transfer.decoder_stage_message score --arms ordered --actions reverse
+python -m error_transfer.decoder_stage_score summary
+python -m error_transfer.decoder_stage_score summary --extra
+python -m error_transfer.decoder_stage_limits
+python -m error_transfer.decoder_stage_score audit
+python -m error_transfer.decoder_stage_score cost
+```
+
 ## 初始时序状态与当窗有符号误差变化 · 2026-12-02
 
 正式三组继续使用 No Corrector、原始 Simple 和 3,042 参数的双时间均值 Corrector。开发主指标第 21–200 帧相对 Simple 的闭环降幅为 10.21%，冻结后在以往研究使用过的历史测试集复核为 15.78%。新模型只用 46 个训练文件和 12 个开发文件；另对已冻结的旧方案在历史文件上检验符号更新时间。以下数对均按种子 42、7 排列。源轨迹为每种子 184 个起点，开发为 24 个起点。共同历史的读出仅用实测速度监督，基准轨迹来自当时已固定的双均值模型。[三组正式比较与配对区间](results/simple_res_pool_paired_summary.csv)
