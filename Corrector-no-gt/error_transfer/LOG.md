@@ -134,6 +134,25 @@ python -m error_transfer.full_residual_release --width 32 --interaction temporal
 python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-decoderunits corrected native --cost-suffix prefixunits
 ```
 
+### 在每个物理帧更新完整残差的空间状态
+
+为检验第二窗的有符号波动能否由因果递推改善，在每个空间位置学习成对隐通道的衰减、旋转与新输入。每个 20 帧窗口从其合法历史编码初始化，带状态版在相邻物理帧之间传递更新值，独立版在每帧重新使用同一历史编码。两者共享原生解码图和完整速度读出，均从头用实测速度监督。独立版同样训练旋转与衰减参数。显式逐帧求解与并行计算的双精度最大输出差为 8.89×10⁻¹⁶，梯度差为 7.58×10⁻¹⁸。干预第八帧只在递推版影响后续帧，两组对先前帧均无影响。[递推实现](full_residual_recurrence.py) · [数值和因果核验](results/full_residual_recurrence_audit.json)
+
+在相同 640 步和 98,196 个参数下，带状态版／独立版的开发主指标分别为 0.00031353／0.00030612。带状态版比独立版高 2.42%，其中 2.10 个百分点来自窗均值，0.31 个百分点来自窗内波动。与强参照相比，带状态版主指标高 8.03%，第二窗高 10.19%，第 161–200 帧高 9.16%，第 201–400 帧高 8.17%。两组均在第 640 步取得本轮最低开发主指标。A100 单例预测 200 帧分别耗时 85.6／79.9 毫秒，实测峰值已分配显存均为 33.4 MiB，主干均调用 40 次。没有将该状态延长到下一窗口。[配对结果](results/full_residual_dev_400_contrasts.csv) · [推理计时](results/full_residual_cost_recurrence.json) · [部署输入与权重](results/full_residual_release_recurrenceunits.json)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_recurrence_audit
+for interaction in temporal independent; do
+    python -m error_transfer.full_residual_train --architecture recurrence --loss-units prefix --interaction "$interaction"
+    python -m error_transfer.full_residual_score score --arms "32-$interaction-direct-42-recurrenceunits"
+done
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-recurrenceunits 32-independent-direct-42-recurrenceunits corrected --cost-suffix recurrence
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant recurrenceunits
+```
+
 ## 先前的受限增量实验 · 2026-12-02
 
 这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)

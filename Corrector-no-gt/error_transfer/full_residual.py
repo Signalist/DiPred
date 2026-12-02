@@ -6,6 +6,7 @@ import torch.nn.functional as F
 from flow import Native
 from .data import ROOT
 from .field_warp import warp
+from .full_residual_recurrence import ErrorRecurrence
 from .full_residual_context import PatchContext
 from .full_residual_support import PrefixSupport
 
@@ -59,10 +60,11 @@ class FullResidual(nn.Module):
         self.warp_action="moving"
         self.observe_geometry=None
         self.position_only=False
-        if architecture not in ("local","patch","support","decoder","issued"):
+        if architecture not in ("local","patch","support","decoder","issued","recurrence"):
             raise ValueError(architecture)
         self.architecture=architecture
-        self.decoder_adapter=nn.Conv2d(48,width*2,1) if architecture in ("decoder","issued") else None
+        self.decoder_adapter=nn.Conv2d(48,width*2,1) if architecture in ("decoder","issued","recurrence") else None
+        self.recurrence=ErrorRecurrence(width,interaction=="temporal") if architecture=="recurrence" else None
         self.support=PrefixSupport(width) if architecture=="support" else None
         self.global_context=PatchContext(width,interaction) if architecture=="patch" else None
         self.width=width
@@ -71,7 +73,7 @@ class FullResidual(nn.Module):
                                    nn.Conv2d(width,width,3,stride=2,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,padding=2,dilation=2))
         self.future=nn.Conv2d(4,width,3,padding=1,stride=2)
-        self.blocks=nn.ModuleList([FrameBlock(width,lag,"independent" if architecture in ("patch","support") else interaction) for lag in (1,4)])
+        self.blocks=nn.ModuleList([FrameBlock(width,lag,"independent" if architecture in ("patch","support","recurrence") else interaction) for lag in (1,4)])
         self.decode=nn.Sequential(nn.Conv2d(width+4,width//2,3,padding=1),nn.SiLU(),nn.Conv2d(width//2,6 if geometry else 4,1))
         nn.init.zeros_(self.decode[-1].bias)
         nn.init.normal_(self.decode[-1].weight,std=.01)
@@ -87,7 +89,7 @@ class FullResidual(nn.Module):
 
     def issue(self,native,ctx,h,t):
         feature=None
-        if self.architecture=="decoder":
+        if self.architecture in ("decoder","recurrence"):
             count=0
             def read(module,args):
                 nonlocal feature,count
@@ -130,6 +132,8 @@ class FullResidual(nn.Module):
             z=z+self.support(operator,h,b,mu,scale,speed)
         for block in self.blocks:
             z=block(z,n)
+        if self.recurrence is not None:
+            z=self.recurrence(z,env)
         if self.global_context is not None:
             z=self.global_context(z,initial.reshape(n,2,20,ny,nx),(h-mu)/scale,mu,speed)
         z=F.interpolate(z,size=(ny,nx),mode="bilinear",align_corners=False)

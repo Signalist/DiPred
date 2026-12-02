@@ -123,7 +123,7 @@ def fit(args):
         used,offline,hits,elapsed=ck["backbone_sample_calls"],ck["extra_label_calls"],ck["cache_hits"],ck["seconds"]
     elif dst.exists() or state.exists():
         raise FileExistsError("checkpoint exists; pass --resume or use another registered configuration")
-    code={f:sha(ROOT/f) for f in ("full_residual.py","full_residual_train.py","field_warp.py","full_residual_context.py","full_residual_support.py")}
+    code={f:sha(ROOT/f) for f in ("full_residual.py","full_residual_train.py","field_warp.py","full_residual_context.py","full_residual_support.py","full_residual_recurrence.py")}
     tic=time.perf_counter()
     for step in range(start+1,args.steps+1):
         # Stages expose early, then late autonomous windows. The final stage
@@ -206,7 +206,7 @@ if __name__=="__main__":
     p.add_argument("--max-unroll",type=int,choices=(1,2,3),default=3)
     p.add_argument("--batch",type=int,default=5)
     p.add_argument("--seed",type=int,default=42)
-    p.add_argument("--architecture",choices=("local","patch","support","issued","decoder"),default="local")
+    p.add_argument("--architecture",choices=("local","patch","support","issued","decoder","recurrence"),default="local")
     p.add_argument("--loss-units",choices=("physical","prefix"),default="physical")
     p.add_argument("--variant",default="")
     p.add_argument("--resume",action="store_true")
