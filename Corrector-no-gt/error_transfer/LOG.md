@@ -1,5 +1,47 @@
 # 帧间修正的开发记录
 
+## 自主历史训练下的 Simple 与帧间状态 · 2026-12-02
+
+**当前匹配主基线仍是原始 3,042 参数的 Simple 架构。** 给 Simple 和候选相同的自主历史训练机会后，Simple 在两个训练种子上的开发主指标为 0.00037034、0.00037060，较原单窗训练 Simple 降低 3.72%、3.65%，较 No Corrector 降低 1.56%、1.49%。差分监督和有符号递推都未给出可重复的 1% 独立改善。下文数对依次为种子 42、7。[两组逐工况配对](results/simple_res_dynamics_summary.csv) · [原单窗权重的同协议重放](results/simple_res_dynamics_original_simple_0_windows.csv.gz)
+
+| 自主预测方法 | 种子 42，第 21–200 帧 MSE | 种子 7，第 21–200 帧 MSE | 分别较匹配 Simple 的降幅 |
+| --- | ---: | ---: | ---: |
+| No Corrector | 0.00037621 | 0.00037621 | −1.587%、−1.515% |
+| Simple | 0.00037034 | 0.00037060 | 基线 |
+| Simple 加相邻残差差分监督 | 0.00037059 | 0.00037066 | −0.069%、−0.016% |
+| Proposed，有符号残差记忆 | 0.00036880 | 0.00037071 | +0.414%、−0.030% |
+| 同结构重训，仅用当前帧的输入项 | 0.00037079 | 0.00036970 | −0.122%、+0.244% |
+
+### 同一预算下分别重建自主历史
+
+四组均以最近 20 帧历史及当窗 20 帧原生预测为输入。每个种子共享初始化、起点、训练文件、更新数、学习率、展开长度和三次开发选模机会。46 个源文件按 Re 平衡抽样。480 次更新、batch 4，前 60 次训练首窗，此后从自身生成的历史连续展开两窗，允许最多八窗自主预滚。目标由该次实际预测和同一时刻实测速度形成。两组种子的每臂训练去噪样本调用为 35,824、36,768，三次开发选模另有 2,880 次。原 Simple-2000 用于重放历史基线。这次同时变更了训练历史、优化日程和选模指标，原权重到新权重的差距属于整个训练方案。[训练与可恢复检查点入口](simple_res_dynamics.py) · [Simple 训练曲线](results/simple_res_dynamics_simple_42_curve.csv) · [递推训练曲线](results/simple_res_dynamics_recurrent_7_curve.csv)
+
+递推版复用 Simple 的八个隐通道，条件化地估计两个速度分量的保留系数、有符号输入与交叉分量，以及输出系数。每个物理帧更新两分量空间状态，并传入下一窗。用同一网络重新训练即时对照，保留当帧门控并切断前帧状态。模型均为 3,042 参数，一窗一条零噪声轨迹。逐窗核对原生去噪标签 99、66、33、0。双精度并行递推与逐帧递推最大差为 4.45×10⁻¹⁶；第二窗损失对前窗发布值和边界状态的梯度范数分别为 0.0151 和 5.51×10⁻⁷。[数值检查](results/simple_res_dynamics_audit.json) · [自主发布和延迟测量](simple_res_dynamics_score.py)
+
+所有开发比较使用 3 个 Re、12 个文件，每文件起点 0 和 400，单样本自主预测 400 帧。相对即时重训对照，递推的主指标改善 +0.536%、−0.274%。对已训练递推模型只在每窗开始清空状态，相对 Simple 的改善仍为 +0.385%、−0.035%。完整递推在第 1–20 帧改善 +0.187%、+0.006%，第 21–40 帧为 −0.069%、−0.078%，第 161–200 帧为 +0.901%、+0.090%，第 201–400 帧为 +1.160%、−1.210%。种子 42 的主指标收益由 Re 26761 驱动，其余两个 Re 均恶化。两种子均仅有 5/12 个文件优于匹配 Simple。[第一组逐窗轨迹](results/simple_res_dynamics_recurrent_42_windows.csv.gz) · [第二组逐窗轨迹](results/simple_res_dynamics_recurrent_7_windows.csv.gz)
+
+单张 A100、单样本 H200 正式测时，两个种子的 Simple 中位耗时为 64.18、64.01 ms，递推为 73.69、72.92 ms。二者可训练张量均为 12,168 字节。PyTorch 峰值已分配显存分别为 25,555,456 和 25,883,136 字节。递推窗末的两分量状态含 16 KiB 数值；当前切片实现保留了 320 KiB 的整窗底层存储。每臂 480 个开发窗口共 1,920 次去噪调用。[Simple 成本](results/simple_res_dynamics_simple_42_cost.csv) · [递推成本](results/simple_res_dynamics_recurrent_42_cost.csv)
+
+沿各自真实发布轨迹，将第 21–200 帧的物理 MSE 正交分解为三个部分。依次为九窗整体平均误差场的能量、九个窗均值围绕它的变化、各窗内部的速度波动。相对匹配 Simple，递推对三项的改善分别为 +0.388、+0.045、−0.020 个百分点（种子 42）和 −0.100、+0.073、−0.003 个百分点（种子 7）。这次微小但同向的变化出现在窗均值的演化项。另测相邻窗均值变化的预测误差，两组一差一好。暂停该递推和差分监督的调参。[独立重放与逐项分解](results/simple_res_window_changes_summary.csv)
+
+### 在 Simple 自己的历史上重新定位局部信号
+
+使用已训练 Simple 的各自发布，独立拟合一个源数据读出。目标为每窗晚十帧的低阶时空速度误差波动。源拟合和开发评分分别使用 46 和 12 个不同文件。共同可用输入含上一窗末两帧与本窗第 9 到第 10 帧已发布增量、原生与修正后增量之差。读出仅用于机制检验。把中段和下游第 9 到第 10 帧的真实剩余误差增量交给读出，相对共同可用输入，第 21–200 帧全场 MSE 额外下降 4.68%、5.03%；计入共同读出本身的退步，相对原样发布 Simple 的净收益为 3.83%、3.80%。在 Re 26761 上净收益为 4.90%、4.86%，另外两个 Re 的净收益均为负。换为同一文件另一起点的误差、只给出幅值，或用 Simple 的隐特征估计，均未复现这项收益。[种子 42 的区域和信息干预](results/simple_res_local_signal_42_summary.csv) · [种子 7 的区域和信息干预](results/simple_res_local_signal_7_summary.csv)
+
+进一步检验是否仅因相位偏移而错过可用的有符号增量。将当前时间轴向前或向后平移最多六帧。用实测的第 2 至第 7 帧增量选择偏移，预测未参加选择的第 9 到第 10 帧增量，再修正晚段。采用本轨迹时额外改善 0.483%、0.412%，换成同文件另一起点为 0.304%、0.348%。即使直接按第 10 帧目标挑选偏移，本轨迹也只改善 0.985%、0.880%；用完全测得的有符号增量，在该固定读出和单独定标口径下为 5.06%、5.34%。实际用同窗原生预测的早段选择偏移时，两次均约 −0.021%。这些结果限定在所测的平移范围和低阶波动目标，现阶段停止搜索这一整体时间偏移。[已知早段、已知目标及错起点](results/simple_res_timing_42_summary.csv) · [独立训练种子](results/simple_res_timing_7_summary.csv)
+
+从 `Corrector-no-gt` 运行下列命令。训练自动接续上次完整写入的步点。正式三组在各自轨迹上评分，局部增量与时间偏移实验单列为共同历史诊断。
+
+```bash
+source env.sh
+python -m error_transfer.simple_res_dynamics
+python -m error_transfer.simple_res_dynamics_score score
+python -m error_transfer.simple_res_dynamics_score summary
+python -m error_transfer.simple_res_window_changes
+python -m error_transfer.simple_res_local_signal
+python -m error_transfer.simple_res_timing
+```
+
 ## 正式三组对照 · 2026-12-02
 
 **主基线为冻结原 DiPred 加最初的 Simple Res Corrector。** 原始 `SimpleCorrector` 将最近 20 帧历史与同一条 DiPred 轨迹的未来 20 帧沿通道拼接，经三层 3×3×3 卷积（4→8→8→2，SiLU，3,042 个参数）直接输出物理残差。历史和预测都按原 DiPred 的通道统计量标准化，输出乘训练残差的公共 RMS 0.01260445，修正系数固定为 1。其原冻结开发最优为第 2,000 步，权重 SHA-256 以 `d8ff1d3b7df5` 开头；用原开发 24 窗复算 MSE 为 0.000153778544，与归档值相符。[原网络](../../research/corrector_simple_baseline/model.py) · [原训练协议](../../results/corrector_simple_baseline/PROTOCOL.md) · [冻结选择](../../results/corrector_simple_baseline/FROZEN.json)
