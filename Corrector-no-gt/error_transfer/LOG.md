@@ -269,3 +269,20 @@ python -m error_transfer.calibrated_modes score
 选择 16 个标量系数的速度与提前量版本。每通道把候选增量分成窗均值和与当前强预测波动正交的时间方向，系数仅用常数、提前量、观测速度对数及后二者乘积。首窗完全沿用既有强修正，之后每窗根据实际发布历史重新调用同一冻结 DiPred。第二轮用自身闭环重拟合后，24 个开发起点的前 200 帧比原强修正改善 0.36%（9/12 文件），21–200 帧改善 0.38%，161–200 帧改善 0.08%。相同起点上重训无序和只由初始化决定的新修正，前 200 帧分别为 0.00028082、0.00028077，有序更新为 0.00028057。在 12 个 840 帧起点上累计改善 0.16%；同一批起点的 161–200 帧略差 0.006%。手工涡量偏差与从观测拟合移动速度的版本未在主要指标超过该候选。[开发选择与分工况数据](results/single_development_choice.json)
 
 保持已训练的强修正不动，仅对新增模态估计重排初始四段，实际有序输出的相对变化达 0.75，重训可交换输出仅为 2.6×10⁻⁷。在真实发布历史上比较有符号波动、反号和仅改能量的三个干预，最大逐点均值差 2.2×10⁻⁷，最大相对波动能量差 4.9×10⁻⁷。[共同历史干预](results/single_diffusion_interventions.json)
+
+### 固定强修正后的神经状态传播
+
+统计控制的训练种子 7 复核中，有序和无序版本的开发 200 帧 MSE 为 0.00028056 和 0.00028045。两者均优于原强修正，但有序的微小优势未跨训练种子复现。该对照和采样计划已冻结，预留外部速度场尚未用于选择新的神经算子。[统计控制的冻结清单](results/freeze_single_diffusion.json)
+
+神经算子保留单轨迹 DiPred 和已有强修正的完整输出；新增项只从第二窗开始，并逐像素精确去除每个 20 帧块的时间均值。用 16 通道卷积状态在每五个物理帧间学习空间位移、状态保留和新信息注入。训练在随机源起点按当前权重自主滚至目标窗，连续反传两窗，每次由本次强预测重新计算剩余误差。首个完整模型含 19,565 个可训练参数。训练源上验证后窗损失对前窗发布场的梯度范数为 0.000321，对前窗状态的梯度非零；主干冻结参数的梯度数为零，三窗确实只调用 12 次去噪网络。[梯度与采样实测](results/neural_transport_gradient.json)
+
+普通状态版本的开发 200 帧 MSE 为 0.00028153，原强修正为 0.00028158。同容量、重新训练的跨窗重置版本为 0.00028151；无需把这点总改善归因于记忆。其新增波动能量明显小于剩余波动能量。下一版本直接表示相对初始均值的平面涡量与散度扰动，每窗先对当前强预测重新定义误差，单独监督预测的有符号微分场。两类模型均在输出端锁定时间均值。
+
+```bash
+source env.sh
+python -m error_transfer.neural_invariants
+python -m error_transfer.neural_transport fit --mode ordered
+python -m error_transfer.neural_transport score --mode ordered --actions full reset early plus minus energy
+python -m error_transfer.neural_transport fit --mode reset
+python -m error_transfer.neural_transport fit --family vortex_state --mode ordered
+```
