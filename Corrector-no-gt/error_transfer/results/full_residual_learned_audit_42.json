@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "matched_training_cases": 3200,
+  "checkpoints": [
+    {
+      "mode": "parent",
+      "selected_step": 200,
+      "training_steps": 400,
+      "deployed_sha256": "9621fa4d39d54846ee30d3ed0c265cc82a9b88f2ac7344820d53fcc07916dcf7"
+    },
+    {
+      "mode": "direct",
+      "selected_step": 400,
+      "training_steps": 400,
+      "deployed_sha256": "9b54bd4eb207a6148a46eced82109875105e100b70936b36492f3a2359d959a5"
+    },
+    {
+      "mode": "tangent",
+      "selected_step": 400,
+      "training_steps": 400,
+      "deployed_sha256": "3a75663cc7d849ee2a91528bdd7eb52ed6ab3d9dfa2762456e9226e8bb013029"
+    }
+  ],
+  "reverse_through_tangent_vs_adjoint_relative": 1.3110218333167722e-07,
+  "shared_training_cache_source_windows": 3680,
+  "shared_dev_cache_windows": 240
+}

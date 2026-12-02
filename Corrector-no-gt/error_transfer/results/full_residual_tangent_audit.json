@@ -1,0 +1,88 @@
+{
+  "primal_max_abs_difference": 2.2351741790771484e-07,
+  "checked_labels": [
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0
+  ],
+  "windows": 10,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "finite_differences": [
+    {
+      "window": 2,
+      "eps": 0.03,
+      "relative_error": 0.0002463277487549931,
+      "cosine": 0.9999998807907104
+    },
+    {
+      "window": 2,
+      "eps": 0.01,
+      "relative_error": 0.0007405690266750753,
+      "cosine": 0.9999998211860657
+    },
+    {
+      "window": 5,
+      "eps": 0.03,
+      "relative_error": 0.0002466270816512406,
+      "cosine": 1.0
+    },
+    {
+      "window": 5,
+      "eps": 0.01,
+      "relative_error": 0.0007534393225796521,
+      "cosine": 0.9999996423721313
+    }
+  ],
+  "extra_finite_difference_draws": 8,
+  "extra_primal_check_draws": 2,
+  "tangent_windows_after_initial": 9,
+  "timings": {
+    "reference": {
+      "median_ms": 104.44149561226368,
+      "p90_ms": 107.21148736774921,
+      "peak_allocated_mib": 70.78173828125
+    },
+    "one_tangent": {
+      "median_ms": 457.4621841311455,
+      "p90_ms": 460.26171930134296,
+      "peak_allocated_mib": 72.8203125
+    }
+  }
+}

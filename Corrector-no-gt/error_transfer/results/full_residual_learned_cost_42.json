@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "direct",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "native_calls": 40,
+    "tangent_windows": 0,
+    "additional_parameters": 72536,
+    "extra_weight_bytes": 294313,
+    "median_ms": 116.68082978576422,
+    "p90_ms": 120.3310776501894,
+    "peak_allocated_mib": 58.84521484375
+  },
+  {
+    "mode": "tangent",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "native_calls": 40,
+    "tangent_windows": 9,
+    "additional_parameters": 72536,
+    "extra_weight_bytes": 294323,
+    "median_ms": 480.7207603007555,
+    "p90_ms": 491.8071350082755,
+    "peak_allocated_mib": 62.720703125
+  },
+  {
+    "mode": "corrected",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "native_calls": 40,
+    "tangent_windows": 0,
+    "additional_parameters": 0,
+    "extra_weight_bytes": 0,
+    "median_ms": 104.15063891559839,
+    "p90_ms": 106.92931432276964,
+    "peak_allocated_mib": 59.37451171875
+  }
+]

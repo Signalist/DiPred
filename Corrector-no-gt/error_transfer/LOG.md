@@ -4,6 +4,8 @@
 
 **当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 从实测速度训练的完整残差模型中，32 通道解码特征网络采用时间重采样和初始波动幅度归一化后最低，为 0.00030529，高 5.19%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
 
+最近的机制检验发现，离线给出上一窗真正的误差波动，用冻结 DiPred 的历史导数传播，第二窗全场 MSE 可降低 17%–18%，第三、五窗仍有收益。只提供已发布历史训练误差方向估计器后，两组训练种子的自主闭环 MSE 反而增加 0.30%、0.69%。据此把后续问题收窄到单条轨迹的误差状态能否被观测或估计。[实测误差的离线检验](results/full_residual_tangent_state_summary.csv) · [可部署输入的实际闭环](results/full_residual_learned_rollout_summary_42.csv)
+
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
 首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
@@ -370,6 +372,47 @@ python -m error_transfer.full_residual_disjoint_drift
 source env.sh
 python -m error_transfer.full_residual_native_tangent
 python -m error_transfer.full_residual_tangent_state
+```
+
+### 传播收益来自哪一条轨迹的信息
+
+固定前一节的离线实测误差波动。在按 Re 划分的源数据上，分别学习同格完整 20 帧的线性滤波、3×3 邻域全部物理帧的时空卷积，以及原 DiPred 导数后的完整时间读出。各组还看到相同的当窗强发布和原生速度。完整时间读出会混合不同物理帧，因此其数值与前一节逐帧共享系数的读出略有差异。开发第二窗的时空卷积使全场 MSE 降低 9.29%、7.53%，原 DiPred 导数为 18.94%、17.70%。把导数的求值历史换成同文件另一个起点，重新拟合读出后为 19.62%、17.87%。局部卷积已能传播一部分实测信号。[时空卷积与导数](results/full_residual_tangent_context_summary.csv)
+
+再冻结按正确配对训练的读出权重，在开发每个文件的起点 0 和 400 之间只交换一个输入。交换导数求值历史，保留原时段的过去误差时，第二窗改善 19.65%、17.81%；保留原历史而交换实测过去误差时，MSE 增加 24.18%、20.92%。第五窗交换过去误差也失去收益。这个检验支持传播依赖当前段的真实误差方向。在同一文件的两个起点之间，尚未观察到必须在正确历史上重新线性化。[固定权重互换对照](results/full_residual_tangent_origin_summary.csv)
+
+在真实强参照的第二、五窗，沿它实际发布的修正作两种步长的双侧有限差分，导数相对差为 0.025%–0.075%。单条 H200 路径加入正向微分后仍是 40 次去噪，强参照输出的最大绝对差为 2.24×10⁻⁷。A100 单例 H200 仅计算原强参照的中位耗时为 104.4 毫秒，额外计算九窗导数后为 457.5 毫秒。微分的额外计算在当前实现中较大。[导数与额外时间成本](results/full_residual_tangent_audit.json)
+
+### 能否从发布前可用的量估计过去误差
+
+在 7 个源 Re 的 34 个文件直接用实测速度训练同一结构的 72,536 参数网络，用另外 3 个源 Re 的 12 个文件选择步数与幅值。每例只输入真实初始 20 帧、进入上一窗之前的历史、上一窗原 DiPred 输出与上一窗实际发布。比较三种目标：直接估计上一窗误差后传播；通过 DiPred 导数对下一窗实测速度误差反传，直接训练输入方向；相同输入直接估计下一窗的波动修正。初始窗都沿用强参照。训练固定强历史以定位状态估计，另从初始观测起进行自主 400 帧发布。各组 400 次更新、每批 8 例，相同训练种子下读取相同源案例。通过导数训练的组额外计算了 3,200 个样本级原生导数窗口，选模另有 864 个。[直接实测监督](full_residual_learned_tangent.py) · [自主发布入口](full_residual_learned_release.py)
+
+| 自主开发第 21–200 帧，网络种子 42 | MSE | 相对强参照降低 |
+| --- | ---: | ---: |
+| 原强参照 | 0.000290229 | 基准 |
+| 直接估当前窗，源定标 | 0.000290152 | +0.027% |
+| 直接估过去误差后传播，源定标 | 0.000290893 | −0.229% |
+| 按传播后的实测损失训练，源定标 | 0.000291093 | −0.297% |
+| 同一传播模型，单位幅值 | 0.000293192 | −1.021% |
+
+传播损失模型的第 161–200、201–400 帧 MSE 分别增加 0.532%、0.008%；第 21–200 帧三个开发 Re 的收益为 +0.009%、+0.247%、−0.385%。额外状态网络与导数都在每窗自己的反馈路径上运行，未向发布输入过去真误差。A100、单例 H200，强参照／直接估计／估计后传播的中位耗时分别为 104.2／116.7／480.7 毫秒，峰值已分配显存分别为 59.37／58.85／62.72 MiB。三个版本实际去噪调用数均为 40。这组闭环结果尚不足以替换默认强参照。[逐工况及分窗闭环](results/full_residual_learned_rollout_summary_42.csv) · [同机成本](results/full_residual_learned_cost_42.json)
+
+
+另用优化种子 7 重训同一传播损失模型。开发第 21–200 帧，源定标后自主 MSE 增加 0.693%，单位幅值增加 1.659%。两次训练均未显示独立闭环增益。种子 42 的单位幅值模型在训练工况子集、源留出、开发的共同历史上分别增加 0.048%、0.059%、0.867%。已核对所用训练梯度与直接计算的伴随导数，相对差为 1.31×10⁻⁷。[重复闭环](results/full_residual_learned_rollout_summary_7.csv) · [训练／留出／开发比较](results/full_residual_learned_shared_summary_42.csv) · [检查点及梯度核验](results/full_residual_learned_audit_42.json)
+
+限定到两个源文件、每文件同一起点的第二窗，重复优化 320 步后可降低这两个样本的物理 MSE 48.46%；保持权重，在同一文件另一个相隔 400 帧的起点，MSE 反而增加 30.68%。这次定点拟合只用真实下一窗误差反传。它区分了数值优化能否改变物理输出与所学方向能否跨时段复现。[固定样本拟合曲线](results/full_residual_tangent_fitcheck.csv)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_tangent_context
+python -m error_transfer.full_residual_tangent_origin
+python -m error_transfer.full_residual_tangent_audit
+python -m error_transfer.full_residual_learned_tangent --modes tangent parent direct
+python -m error_transfer.full_residual_learned_release
+python -m error_transfer.full_residual_learned_summary
+python -m error_transfer.full_residual_learned_release --cost
+python -m error_transfer.full_residual_learned_tangent --seed 7 --modes tangent
+python -m error_transfer.full_residual_learned_release --seed 7 --modes tangent
+python -m error_transfer.full_residual_tangent_fitcheck
 ```
 
 ## 先前的受限增量实验 · 2026-12-02
