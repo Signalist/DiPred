@@ -32,7 +32,11 @@ def expected():
     return dict(candidate="pool_fixed",control="simple",diagnostics=list(ARMS[2:]),other_control="no_corrector",
                 split="historical_test_previously_used_in_older_studies",origins=[0,400],horizon=400,
                 primary=[21,200],weights=locks,primary_aggregation="windows and origins within file, files within Re, equal Re",
-                backbone_sha256=sha(CHECKPOINT),source=sha(Path(__file__)))
+                backbone_sha256=sha(CHECKPOINT),source=sha(Path(__file__)),
+                implementation_sha256={name:sha(ROOT/name) for name in (
+                    "simple_res_velocity.py","simple_res_dynamics.py","simple_res_correspondence.py",
+                    "simple_res_pool_long.py","simple_res_correspondence_score.py","simple_res_pool_forecast.py",
+                    "metrics.py","data.py","../flow.py")})
 
 
 def freeze():

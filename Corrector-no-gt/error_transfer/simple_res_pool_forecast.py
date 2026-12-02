@@ -9,7 +9,7 @@ from .simple_res_velocity import VelocityCorrespondence
 
 
 class Forecast:
-    def __init__(self,seed=42,budget=480,weights=None):
+    def __init__(self,seed=42,budget=960,weights=None):
         path=Path(weights) if weights is not None else Path(__file__).parent/"weights"/f"simple_res_pool_release_{budget}_{seed}.pt"
         bundle=torch.load(path,map_location="cpu")
         self.base=Native()
