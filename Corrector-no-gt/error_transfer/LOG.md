@@ -1,5 +1,29 @@
 # 帧间修正的开发记录
 
+## 同一真实未来下的正负历史配对训练 · 2026-12-02
+
+把同一发布窗中的完整模型与匹配 Simple 的零时间均值修正差，正负等量加入下一窗的两个输入历史；两个实际产生的下一窗预测共享同一实测速度。配对子窗之后按预先记录的一条分支继续滚动，主干冻结，后窗损失可以反传到前一窗发布。配对误差分为预测中点的实测 MSE 与两预测半差的能量。权重为 1 时恰等于普通双样本监督。按源集已有的被扰动发布响应定标，对相同扰动的半差取 12.619 倍权重，定标目标是在配对子窗增加约一成误差权重。完整训练后实测增加项相对配对子窗普通误差为 7.41%。[配对目标与训练](paired_history_training.py) · [源集定标](results/paired_history_training_source_weight.json) · [实际后窗梯度](results/paired_history_training_42_audit.json)
+
+同时训练等能量反序高权重、原序普通双样本监督、相同历史的普通完整模型和匹配 Simple。相同历史对照的两条输入逐元素相同，保持相同批量和调用数。五个模型均从各自匹配权重开始，160 步使用相同源时段、闭环展开和配对时刻。每臂训练 23,104 次样本级主干调用，其中成对子窗增加 2,560 次；各臂额外计算的固定 Simple 读出均为 640 个样本。推理各自自主滚动，每窗仅原生 [99,66,33,0] 四次。配对没有进入部署路径。[训练预算](results/paired_history_training_budget.csv)
+
+种子 42 在开发第 21–200 帧，原序高权重相对等预算 Simple 的 MSE 降幅为 2.368%，相对普通完整模型为 +0.0300%，文件配对区间为 [-0.2321%, +0.7433%]；相对原序普通双样本监督为 +0.0221%，相对等能量反序高权重为 +0.0357%。第 201–400 帧相对匹配 Simple 的降幅为 +6.54%。[自然闭环配对](results/paired_history_training_paired.csv) · [各时段与工况](results/paired_history_training_summary.csv)
+
+在共享到达历史下施加相同的原序正负扰动，原序高权重相对原序普通配对使半差能量减少 +0.11395 个无扰动参照 MSE 百分点（配对区间 [+0.08451, +0.14677]）。成对预测的中点 MSE 改善 -0.00430 个百分点，双样本总 MSE 改善 +0.10965 个百分点。两臂相对原生半差抵消的能量比例为 36.54% 与 28.63%。该分解单独测量了对同一次干预的响应和对真实速度的拟合。自然闭环收益仍不足以支持扩大这条训练权重方案。[严格共享条件的配对误差](results/paired_history_training_pair_delta.csv) · [绝对响应及误差](results/paired_history_training_pair_summary.csv)
+
+单样本 A100 上 200 帧，中位延迟为原序高权重 83.00 ms、普通完整模型 83.01 ms、Simple 74.25 ms。原序与普通完整模型均为 77,588 参数。[计时与权重文件](results/paired_history_training_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.paired_history_training audit
+python -m error_transfer.paired_history_training train
+python -m error_transfer.paired_history_score score
+python -m error_transfer.paired_history_score summary
+python -m error_transfer.paired_history_score probe
+python -m error_transfer.paired_history_score runtime
+```
+
 ## 用完整模型与 Simple 的时序修正差扰动训练历史 · 2026-12-02
 
 从同一初始状态和同一次原生样本读取两个已匹配修正头。在训练的一个随机父窗内，取当前完整修正减等信息 Simple 修正的差，去掉逐格的 20 帧均值。用这一时序方向的正或负改变后续反馈历史，并对照该方向的反序以及等能量自身波形。相同训练样本、闭环长度、干预位置和符号。完整模型收到额外的 Simple 输出只用于形成训练历史，其训练标签始终是实际未来速度。实际部署无额外修正头，各臂的推理结构均为 77,588 参数的原完整模型。每组训练 160 步、20,544 次样本级原生去噪，增强组另算 640 次样本级 Simple 修正，无额外主干调用。[训练与闭环反馈](contrast_history_training.py) · [预算](results/contrast_history_training_budget.csv)

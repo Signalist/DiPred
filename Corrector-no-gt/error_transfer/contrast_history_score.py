@@ -25,7 +25,7 @@ def model_for(native,seed,arm,last=False,tag=TAG):
 
 
 @torch.inference_mode()
-def probe(native,data,seed,role):
+def probe(native,data,seed,role,learners=ARMS,loader=model_for,pair_rows=None):
     horizon=200
     cases=data.cases(horizon,role,seed)
     if role=="fit":
@@ -33,7 +33,7 @@ def probe(native,data,seed,role):
         for row in cases:
             first.setdefault(row["file"],row)
         cases=list(first.values())
-    heads={arm:model_for(native,seed,arm) for arm in (*ARMS,"field")}
+    heads={arm:loader(native,seed,arm) for arm in (*learners,"field")}
     rows=[]
     with Runner(native,seed) as runner:
         for batch in groups(cases,BATCH):
@@ -59,9 +59,28 @@ def probe(native,data,seed,role):
                         correction=a+b
                         delta=correction-correction[:n].repeat(len(STATES),1,1,1,1)
                         change=response+delta
-                        e=(native_child+a+b)-label
+                        released=native_child+a+b
+                        e=released-label
                         within=e-e.mean(2,keepdim=True)
                         dims=(1,2,3,4)
+                        if pair_rows is not None:
+                            output=released.split(n)
+                            uncorrected=native_child.split(n)
+                            for j,arm in enumerate(ARMS,1):
+                                va,vb=output[2*j-1:2*j+1]
+                                ba,bb=uncorrected[2*j-1:2*j+1]
+                                center=.5*(va+vb)-label[:n]
+                                spread=.5*(va-vb)
+                                raw_spread=.5*(ba-bb)
+                                correction_spread=spread-raw_spread
+                                parts=(center.square().mean(dims),spread.square().mean(dims),
+                                       raw_spread.square().mean(dims),e[:n].square().mean(dims),
+                                       (-raw_spread*correction_spread).mean(dims))
+                                for case,v in zip(batch,torch.stack(parts,1).cpu().tolist()):
+                                    pair_rows.append(dict(seed=seed,role=role,learner=learner,file=case["file"],
+                                        origin=case["start"],condition=case["re"],t=t,intervention=arm,
+                                        **dict(zip(("center_mse","half_response","raw_half_response",
+                                                    "nominal_mse","compensation"),v))))
                         columns=(e.square().mean(dims),within.square().mean(dims),response.square().mean(dims),
                                  change.square().mean(dims),(-response*delta).mean(dims),delta.square().mean(dims))
                         values=torch.stack(columns,1).reshape(len(STATES),n,len(columns)).cpu().tolist()
