@@ -72,3 +72,17 @@ python -m research.structured_residual.analysis.data_audit .cache/structured-res
 ```
 
 当前证据见 [研究报告](REPORT.md)。
+
+## 均值与幅值补充对照
+
+选择种子 313 的 R0 相对 C0 的前 200 帧 MSE 从 0.00030846 降至 0.00029205。均值误差减少 0.00001590，去均值误差仅减少 0.00000051。这个单种子分解决定了追加对照，三个正式种子的结果未参与追加决定。
+
+[CA](analysis/amplitude.py) 使用同样的合法完整窗口和真实残差监督，学习每格点、每通道的窗均值修正及窗内共享的主干波动增益。增益由 CNN 学习，固定值和真实窗均值均未进入模型。CA、C0 和 R0 分别有 30,283、30,304 和 29,764 个参数。CA 保留相同上下文初始化、批次序列、学习率、优化和自身闭环缓存预算，输出头独立热身。该对照只做三个正式种子，不在开发集追加正则扫描。
+
+```bash
+python -u -m research.structured_residual.analysis.amplitude .cache/structured-residual-full
+python -m research.structured_residual.analysis.verify_run \
+  .cache/structured-residual-full .cache/structured-residual-report
+```
+
+将三种子的方向一致性、完整轨迹配对区间、后续帧和末段表现同时用于判断稳定收益。机制证据还需符合差分、打乱、重训移除依赖或均值和幅值对照的对应比较。单个领先种子或窗口不作稳定结论。

@@ -18,9 +18,9 @@ SEGMENTS = [(1, 20), (1, 200), (21, 200), (161, 200), (1, 400), (361, 400),
 CONTRASTS = {
     'CS': ('CT', 'CS_shuffle'),
     'CM': ('CT', 'CM_shuffle'),
-    'R0': ('R0_no_prev',),
-    'RS': ('R0', 'RS_shuffle', 'RS_no_prev', 'CT'),
-    'RM': ('R0', 'RM_shuffle', 'RM_no_prev', 'CT'),
+    'R0': ('R0_no_prev', 'CA'),
+    'RS': ('R0', 'RS_shuffle', 'RS_no_prev', 'CT', 'CA'),
+    'RM': ('R0', 'RM_shuffle', 'RM_no_prev', 'CT', 'CA'),
 }
 
 
@@ -51,7 +51,8 @@ def run_outputs(root, destination, partial):
     scores = {}
     for seed in CONFIG['seeds']:
         seed_root = root / 'formal' / str(seed)
-        for receipt_file in sorted(seed_root.glob('*/training.json')):
+        controls = (root / 'amplitude_control' / str(seed)).glob('*/training.json')
+        for receipt_file in sorted([*seed_root.glob('*/training.json'), *controls]):
             receipt = json.loads(receipt_file.read_text())
             arm = receipt['arm']
             folder = receipt_file.parent
@@ -60,7 +61,8 @@ def run_outputs(root, destination, partial):
             if read_csv(folder / 'cohort.csv') != cohort:
                 raise ValueError(f'Mismatched evaluation cohort in {folder}')
             arms[seed, arm] = folder, receipt
-    expected = {(seed, arm) for seed in CONFIG['seeds'] for arm in ARMS}
+    names = (*ARMS, 'CA') if (root / 'amplitude_control').exists() else tuple(ARMS)
+    expected = {(seed, arm) for seed in CONFIG['seeds'] for arm in names}
     missing = expected - set(arms)
     if missing and not partial:
         raise ValueError(f'Missing trained/signed outputs: {sorted(missing)}')
@@ -153,7 +155,7 @@ def run_outputs(root, destination, partial):
     comparisons = []
     cases = sorted(files)
     index = np.random.default_rng(92855).integers(len(cases), size=(CONFIG['bootstrap_repetitions'], len(cases)))
-    for arm in ('Native', *ARMS):
+    for arm in ('Native', *names):
         if arm == 'C0':
             continue
         for reference, segment, metric in itertools.product(('C0', *CONTRASTS.get(arm, ())),

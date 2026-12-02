@@ -22,7 +22,13 @@ def load(path, native):
     if sha(path / 'model.pt') != receipt['weight_sha256']:
         raise ValueError(f'Weight checksum mismatch in {path}')
     refs = torch.load(path / 'model.pt', map_location='cpu')
-    model = read_model(path, native.mean.device)
+    if refs['family'] == 'amplitude':
+        from .amplitude import AmplitudeControl
+        model = AmplitudeControl().to(native.mean.device)
+        model.load_state_dict(refs['model'])
+        model.eval()
+    else:
+        model = read_model(path, native.mean.device)
     return model, refs['mean'].to(native.mean.device), refs['scale'].to(native.mean.device)
 
 
@@ -85,7 +91,9 @@ def bench(native, args):
         array = np.stack([handle[ch][start:start + WINDOW, ::2, ::2] for ch in ('u', 'v')])
     initial = torch.from_numpy(array).float().to(native.mean.device).unsqueeze(0)
     rows = [{'arm': 'Native', 'seed': '', **bench_method(native, None, initial)}]
-    for path in sorted((run_path / 'formal').glob('*/*/training.json')):
+    formal = (run_path / 'formal').glob('*/*/training.json')
+    controls = (run_path / 'amplitude_control').glob('*/*/training.json')
+    for path in sorted([*formal, *controls]):
         info = json.loads(path.read_text())
         rows.append({'arm': info['arm'], 'seed': info['seed'], **bench_method(native, path.parent, initial)})
     csv_write(args.output, rows)

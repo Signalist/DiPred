@@ -24,7 +24,7 @@ def curves(source, out):
     if 'C0' not in raw:
         return
     values = {name: np.mean(y, axis=0) for name, y in raw.items()}
-    controls = {'CS_shuffle', 'CM_shuffle', 'RS_shuffle', 'RM_shuffle', 'R0_no_prev', 'RS_no_prev', 'RM_no_prev'}
+    controls = {'CS_shuffle', 'CM_shuffle', 'RS_shuffle', 'RM_shuffle', 'R0_no_prev', 'RS_no_prev', 'RM_no_prev', 'CA'}
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True, layout='constrained')
     base = values['C0']
     for col, names in enumerate((set(values) - controls, controls | {'C0'})):
