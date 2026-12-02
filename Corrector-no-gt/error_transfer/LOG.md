@@ -1,5 +1,22 @@
 # 帧间修正的开发记录
 
+## 用带噪源样本恢复上一窗的有符号速度变化 · 2026-12-02
+
+在两种子完整残差轨迹上，取已经发布的上一窗最后两组五帧速度的均值差。在 8×16 网格上恢复这个速度差的有符号误差，并让同容量的当前窗读出处于四种条件下预测剩余速度误差。去噪组在源实测速度差上加入按源实测误差均方根定标的正负高斯扰动，并学习恢复方向；另三组用实际误差标签、只用当前窗预测监督，或读入建模时实测的状态。实际评分时三个可用输入组都从已发布的速度估计状态；实测状态组只用于定位信息，禁止用于部署。当前窗读出另有同一原生场、已应用修正及历史均值。对上一窗晚段速度差做保持均值的干预时，该差值只能通过状态输入未来读出。每种子在源集采集 7,360 次样本级去噪、开发集 960 次。各臂共同训练 360 步并固定在末步评分。[采集与训练](parent_innovation_denoising.py) · [轨迹清单](results/parent_innovation_denoising_data.json) · [训练曲线](results/parent_innovation_denoising_curve.csv)
+
+实测状态下，两种子在共同历史上使完整残差模型第 21–200 帧的剩余全场 MSE 下降 2.11%、2.35%，窗内波动 MSE 下降 1.27%、1.58%。将状态换成同一文件、同一窗口的不同起点后，其利用同轨迹状态的优势为 5.34 个参照 MSE 百分点，95% 文件配对区间为 [1.49, 7.15]。这项差值包含错配状态带来的误差；相对清零的差值为 2.06 个百分点，区间跨零。[等历史分时段结果](results/parent_innovation_denoising_summary.csv) · [状态干预](results/parent_innovation_denoising_paired.csv)
+
+扰动恢复组在开发实际误差上的方向余弦为 0.031、0.047，状态误差相对零估计分别增加 0.43%、0.22%。用自己的状态相对同文件错起点状态的全场优势仅 0.00024 个参照 MSE 百分点，区间跨零；相对同结构纯预测监督的优势约 0.001 个百分点。源合成恢复损失明显减小，但真实状态的识别没有迁移。暂停该扰动学习支路。该组分数均来自固定自主到达历史，仅用于机制定位。[状态方向](results/parent_innovation_denoising_state.csv) · [配对实现](parent_innovation_denoising_score.py)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.parent_innovation_denoising collect
+python -m error_transfer.parent_innovation_denoising fit
+python -m error_transfer.parent_innovation_denoising_score
+```
+
 ## 自主窗界的有符号残差监督 · 2026-12-02
 
 用同一个完整残差检查点继续训练 160 步。每个臂共享源时间起点、六窗展开及 20,544 次样本级去噪调用。窗界监督使用前一窗最后五帧与当前窗最初五帧各自的发布误差。差值损失与端点损失相差发布误差的负平均乘积，因而这组对照隔离了有符号跨窗项。另设仅用全场损失的同结构对照和同预算的匹配 Simple。评分沿各模型自主历史展开 400 帧，检查每窗四次原生去噪调用。[训练实现](boundary_supervision.py) · [预算与选模](results/boundary_supervision_budget.json)

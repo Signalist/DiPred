@@ -40,6 +40,8 @@
 
 窗界有符号监督已完成匹配验证。相对同结构的端点损失，主指标降低 0.020%，窗界残差变化误差降低 0.0063%。暂停扩展该损失。后续帧间研究以独立匹配的完整结构为参照，优先检验旧状态经当前原生场重新对齐后能否提供可预测的残差方向。[训练入口](boundary_supervision.py) · [配对结果](results/boundary_supervision_paired.csv)
 
+上一窗两段实测速度差的误差，在双种子完整模型的共同历史上可降低剩余全场 MSE 2.11%、2.35%。同轨迹实测状态相对同文件错起点状态的优势为 5.34 个参照 MSE 百分点。合成扰动恢复学会了恢复源扰动，部署可用状态的方向余弦只有 0.031、0.047，换错起点几乎不影响真实预测表现。暂停当前扰动表征。后续优先检验当前单轨迹能否辨认对下一窗有实际贡献的低维方向，不再以恢复整张过去误差场作为成功条件。[两种子状态检验](results/parent_innovation_denoising_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
