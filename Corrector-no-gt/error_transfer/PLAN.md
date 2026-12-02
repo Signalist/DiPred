@@ -44,6 +44,8 @@
 
 源集按下一窗实测残差选择的六个上一窗误差方向，在开发集弱于等秩实测能量方向。两窗解码图的同容量恢复器没有跑赢仅用当窗图，按初始观测尺度归一化也未恢复最高 Re 的正确符号。结束这条低维状态反推分支。实际闭环继续保留已复核的完整残差结构作为研究参照，重点检验对部署历史的有符号干预能否带来跨工况的增益。[方向选择和特征对照](results/parent_direction_readout_paired.csv) · [初始观测归一化](results/parent_direction_normalized_paired.csv)
 
+完整修正相对 Simple 的均值变化与窗内时间变化在闭环中有 2.46 个 Simple MSE 百分点的配对交互。单窗干预保留相同均值时，正确的时间变化对下一窗有 1.29% 的独立作用。进入同结构、同预算的真实与反序时间梯度对照，核对训练能否进一步改善已证实的时序作用。[闭环因子干预](results/matched_temporal_credit_factorial.csv) · [一次干预](results/matched_temporal_credit_pulse_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

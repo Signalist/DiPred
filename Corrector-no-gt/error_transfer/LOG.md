@@ -1,5 +1,24 @@
 # 帧间修正的开发记录
 
+## 窗内修正顺序对自主反馈的作用 · 2026-12-02
+
+两个已匹配的修正头读取同一初始观测、自主历史以及同一次冻结 DiPred 解码。将完整模型相对 Simple 的修正差拆成 20 帧均值和零均值时间变化，构造只使用均值差、只使用时间变化、使用完整差、反转时间变化帧序、反转其符号的干预。后两者保留均值与新增变化能量。逐窗干预从相同的 20 帧观测起步，每个对照独立滚动 400 帧。两组未干预端点重新复现了已保存的逐起点 MSE；混合推理用于诊断，两个头仍共享单次原生采样。[干预实现](matched_temporal_credit.py) · [自主逐轨迹结果](results/matched_temporal_credit_closed_files.csv.gz) · [采样预算](results/matched_temporal_credit_closed_budget.json)
+
+按各自自主历史，在第 21–200 帧，完整模型相对 Simple 降低 2.37% MSE。只替换窗均值使 MSE 增加 0.38%，只替换时间变化使其降低 0.30%。二者联合超过各自降幅之和 2.46 个 Simple MSE 百分点，按文件分层的配对区间为 [1.55, 3.55]，12 个文件中有 11 个为正。相对只替换窗均值，完整版本降低 2.74% MSE。在保留新增时间变化能量的条件下，完整版本相对反序版本降低 4.91%。该干预测量已训练模型对于它所发布的时间顺序的依赖。[四因素配对](results/matched_temporal_credit_factorial.csv) · [自主分时段配对](results/matched_temporal_credit_closed_paired.csv)
+
+再从同一条完整模型历史出发，在三个预设窗口分别只干预一次，后续四窗恢复原模型。保持相同发布均值、去掉该次的时间变化后，保留真实顺序的完整模型在被干预当窗及下一窗的 MSE 分别低 0.67%、1.29%；下一窗配对区间为 [0.88%, 1.80%]。同能量的反序对照在下一窗劣于实际顺序 1.53%，后续第 2–4 个窗口差距平均为 0.14%。同一窗口均值项与零均值项的即时 MSE 交互在数值容差内为零。将不改动的分支放进干预批次时，最大响应能量小于 1×10⁻¹⁴。逐窗全量差和单窗干预共同表明，准确的窗内时间排列能改善紧接着的下一窗，并与均值修正一起参与闭环收益。[单窗配对](results/matched_temporal_credit_pulse_paired.csv) · [批量数值对照](results/matched_temporal_credit_noop_audit.csv)
+
+下一个匹配训练保持发布值和逐窗监督完全相同，只通过零时间均值部分反传后续窗口梯度，比较真实时序与同范数反序。以等预算普通全梯度续训作为第三项对照。真实 DiPred 两窗的梯度核验确认两个时间投影的范数相同，且前向发布完全一样。[训练](matched_temporal_gradient.py) · [两窗梯度核验](results/matched_temporal_gradient_42_audit.json)
+
+从 `Corrector-no-gt` 复现干预。
+
+```bash
+source env.sh
+python -m error_transfer.matched_temporal_credit closed
+python -m error_transfer.matched_temporal_credit pulse
+python -m error_transfer.matched_temporal_credit_analysis
+```
+
 ## 按下一窗残差变化选择上一窗状态方向 · 2026-12-02
 
 用源集实测的前窗晚段速度差误差，与下一窗去除窗均值的真实剩余残差，计算交叉协方差。选其六个左奇异方向，作为有符号状态的直接监督坐标。等秩实测对照按前窗自身的误差能量选方向。读出另有同一原生未来场、已应用修正和已发布历史。三组可用输入分别采用前后两窗的末步解码图、仅当前窗的解码图，或两窗最终速度构造的等宽输入。在各自固定的双种子完整模型历史上比较，全部读出训练 400 步并在末步评分。解码图来自原生标签 0 的最后输出层输入，重采集只使用每窗原四次调用，每种子源集、开发集分别 7,360、960 次样本级调用；归一化对照重用同一批图。实测坐标仅用于辅助监督或离线干预。[解码采集](parent_direction_features.py) · [配额](results/parent_direction_features_manifest.json) · [训练实现](parent_direction_readout.py)
