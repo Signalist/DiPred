@@ -27,13 +27,17 @@ def curves(source, out):
     controls = {'CS_shuffle', 'CM_shuffle', 'RS_shuffle', 'RM_shuffle', 'R0_no_prev', 'RS_no_prev', 'RM_no_prev', 'CA'}
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True, layout='constrained')
     base = values['C0']
+    colors = {'C0': '#222222', 'Native': '#888888'}
+    named = [name for name in values if name not in colors]
+    colors.update(zip(named, plt.get_cmap('tab20').colors))
     for col, names in enumerate((set(values) - controls, controls | {'C0'})):
         for arm, y in values.items():
             if arm not in names:
                 continue
             x = np.arange(1, len(y)+1)
-            axes[0, col].plot(x, 10000 * y, label=arm, linewidth=1.2, alpha=.85)
-            axes[1, col].plot(x, 100 * (1 - y / base), label=arm, linewidth=1.2, alpha=.85)
+            design = {'label': arm, 'color': colors[arm], 'linewidth': 1.5 if arm == 'C0' else 1.2, 'alpha': .9}
+            axes[0, col].plot(x, 10000 * y, **design)
+            axes[1, col].plot(x, 100 * (1 - y / base), **design)
         axes[0, col].legend(loc='upper left', fontsize=8, ncols=2)
         axes[0, col].set_title(('Core methods', 'Retrained controls')[col])
         axes[1, col].set_xlabel('Autonomous forecast lead (frames)')
@@ -69,8 +73,12 @@ def geometry(source, out):
                 if not y:
                     continue
                 tag = 'window-demeaned' if centered == 'True' else 'raw'
-                ax.plot(range(len(lag)), [y.get(label, np.nan) for label in lag], label=f'{arm}, {tag}',
-                        color=color, marker=marker, linestyle='--' if centered == 'True' else '-')
+                face = 'white' if centered == 'True' else color
+                ax.plot(range(len(lag) - 1), [y.get(label, np.nan) for label in lag[:-1]], label=f'{arm}, {tag}',
+                        color=color, marker=marker, markerfacecolor=face,
+                        linestyle='--' if centered == 'True' else '-')
+                ax.plot(len(lag) - 1, y.get(lag[-1], np.nan), color=color, marker=marker, markerfacecolor=face)
+        ax.axvline(len(lag) - 1.5, color='#CCCCCC', linewidth=.7)
         ax.set_title({'subspace': 'Top-4 subspace', 'mode': 'One-to-one mode similarity'}[kind])
         ax.grid(alpha=.18)
         ax.set_xticks(range(len(lag)), labels, rotation=45, ha='right')
