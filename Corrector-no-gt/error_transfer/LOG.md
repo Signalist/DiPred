@@ -481,3 +481,24 @@ for seed in 42 7; do
 done
 python -m error_transfer.decoder_summary
 ```
+
+### 从父窗有符号偏移到实际主干响应
+
+沿强 Corrector 的共同历史，分别将源数据上测得的父窗偏移、四段五帧平均、纯窗均值以及去均值和幅值方向后的偏移送入下一次原始采样。两组拟合在三个留出源 Re 上，完整方向偏移诱导的子窗方向分别降低真实 MSE 0.0297%、0.0508%。四段观测器对父窗段平均方向的留出解释率只有 8.9%、5.6%，由它估计的方向经子窗实际重算后分别降低 0.0095%、0.0131%。这些指标均为共同输入的一步作用。直接发布该父窗估计本身的方向，两次都增加父窗误差。[源文件干预](parent_offset_transfer.py)
+
+用正负噪声配对的源轨迹训练保留 20 个物理帧的时空卷积读出。两个拟合在隔离源 Re 上对完整父窗方向的解释率为 4.3%、1.7%，另存每五帧内未被平均值解释的高频分量及重训无序对照。另学习父窗偏移到下一窗原生 DiPred 场变化的线性空间卷积，允许输入、输出任意物理帧连接。混合自然偏移与逐样本重排干预拟合后，在留出源数据解释实际主干响应的 14.6%、22.8%。只连同一提前量为 −0.4%、−0.4%，重训无序为 −11.4%、−16.8%。固定主干输出只重算轻量 Corrector 几乎消除了子窗方向收益。[完整帧读出](signed_offset_observer.py) · [传播算子与对照](offset_relay.py)
+
+部署每窗实际运行一次主干，再用已发布场及上述算子估计主干响应，在 Corrector 内重算带符号的差值。子窗新增量投影掉窗均值及幅值方向，从第 41 帧启用；不发布内部扰动过的父窗。开发零起点 H400 中第 21–200 帧 MSE 变化以改善为正，为 +0.00022%、−0.00003%，直接改善为 +0.00046%、−0.00009%。高斯起点 873 的直接改善为 +0.00084%、−0.00006%。可学习的主干扰动响应还不足以证明真实剩余误差上的独立收益。[开发逐工况对照](results/offset_relay_development.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do
+    python -m error_transfer.parent_offset_transfer --seed "$seed"
+    python -m error_transfer.signed_offset_observer --seed "$seed"
+    python -m error_transfer.offset_relay kernel --seed "$seed"
+    python -m error_transfer.offset_relay gain --seed "$seed"
+    python -m error_transfer.offset_relay score --seed "$seed" --horizon 400
+    python -m error_transfer.offset_relay score --seed "$seed" --horizon 200 --noise-seed 873 --arms base relay diagonal fixed_B current
+done
+python -m error_transfer.offset_relay_summary
+```
