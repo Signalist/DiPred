@@ -478,6 +478,35 @@ source env.sh
 python -m error_transfer.full_residual_spatial_response
 ```
 
+### 从全场联合变化估计上一窗的粗尺度误差
+
+用初始 20 帧在波长至少 8 格的 222 个速度系数上的联合变化估计 96 个振荡模态的相位、频率与衰减。模态读出覆盖整个平面。模型以实测速度波形为训练标签，每次随机抽取源时段、预报距离和未来 10 或 20 帧。相同容量的对照先独立排序每个空间系数的 20 个值，保留分布、抹去物理帧顺序。每个模型有 252,160 个参数，用 34 个文件、7 个源 Re 训练 1,200 次，每批 96 个前缀，用另外 12 个文件、3 个源 Re 的实测波形误差选检查点。源内固定时段上，相隔 10 帧时，有序模型相对预测零波动降低 16.55%、18.50% 的大尺度 MSE，无序对照降低 7.21%、6.53%；相隔 70 帧时四组均无正收益。源工况参与了选模。[实测波形训练](full_residual_wave_observer.py) · [权重、配对训练与顺序核验](results/full_residual_wave_observer_audit.json)
+
+每到新的发布时间，用初始相位推进到当前时间，再用最近可用历史独立估计一次相位。只在上述 7 个源 Re 上学习如何把两者和已经发布的波形组合成父窗晚十帧的有符号误差，随后按该估计计算原生 DiPred 的方向导数。另做直接修正当前窗口、两项联合、以及只读实际发布波形的控制。两组训练独立更换神经网络种子及后续读出使用的源起点。所有发布模型均沿自己的速度场滚动至 400 帧。[实际估计与发布实现](full_residual_wave_assimilation.py)
+
+| 开发第 21–200 帧相对强参照的全场 MSE 降低 | 种子 42 | 种子 7 |
+| --- | ---: | ---: |
+| 有序估计，直接修正当前波形 | −0.541% | −1.229% |
+| 有序估计，沿原生导数传播 | −0.146% | −0.773% |
+| 有序估计，直接修正与传播合用 | −0.614% | −1.410% |
+| 无序估计，沿导数传播 | −0.001% | +0.007% |
+| 仅用已发布波形估计，沿导数传播 | +0.069% | +0.097% |
+
+有序传播两次在三个开发 Re 的主指标均落后强参照。只在第 21–40 帧看，MSE 分别增加 0.20%、7.26%；第 161–200 帧的降低为 +0.003%、−0.033%。同机 A100 单例 H200 均调用 40 次去噪，强参照耗时 96.6 ms，有序直接修正 107.8 ms，有序传播 440.4 ms，合用 452.4 ms。对应峰值已分配显存 58.57、60.23、64.19、63.33 MiB。学习型辅助资产约 1.02 MB。实测速度的短距离可预测性确实受时间顺序影响，这次有序模型仍未估准强参照的剩余误差。[种子 42 分窗与逐 Re](results/full_residual_wave_assimilation_ordered_42_closed_summary.csv) · [种子 7](results/full_residual_wave_assimilation_ordered_7_closed_summary.csv) · [实测成本](results/full_residual_wave_assimilation_cost_42.json)
+
+另在三个源 Re 上，允许线性预测器提前获得同一文件另一半的动力学信息。拟合半段与评测的每个观测前缀及标签区间均不重叠。用另外两个源 Re 定标幅值，相隔 10 帧时，专用映射相对零波动降低 4.94% 的大尺度物理 MSE，只保留 12 个输入方向时为 4.11%，公共映射为 0.83%。相隔 70 帧时均未改善。这是有额外工况信息的源内对照。两种专用映射均未在固定强历史上产生有用的第二窗有符号传播。[独立半段的实测速度预测](results/full_residual_record_law_dense_summary.csv) · [父窗误差方向与下一窗效应](results/full_residual_record_law_actions_summary.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do
+    python -m error_transfer.full_residual_wave_observer --seed "$seed"
+    python -m error_transfer.full_residual_wave_assimilation --seed "$seed"
+done
+python -m error_transfer.full_residual_wave_assimilation --cost
+python -m error_transfer.full_residual_wave_audit
+python -m error_transfer.full_residual_record_law
+```
+
 ## 先前的受限增量实验 · 2026-12-02
 
 这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)

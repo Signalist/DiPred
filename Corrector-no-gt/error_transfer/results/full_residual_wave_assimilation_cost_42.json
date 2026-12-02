@@ -1,0 +1,38 @@
+[
+  {
+    "component": "corrected",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "calls": 40,
+    "obs_parameters": 0,
+    "runtime_assets_bytes": 0,
+    "median_ms": 96.60167992115021,
+    "peak_allocated_mib": 58.56640625
+  },
+  {
+    "component": "direct",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "calls": 40,
+    "obs_parameters": 252160,
+    "runtime_assets_bytes": 1023970,
+    "median_ms": 107.76190087199211,
+    "peak_allocated_mib": 60.22705078125
+  },
+  {
+    "component": "tangent",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "calls": 40,
+    "obs_parameters": 252160,
+    "runtime_assets_bytes": 1023970,
+    "median_ms": 440.3518019244075,
+    "peak_allocated_mib": 64.18896484375
+  },
+  {
+    "component": "combined",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "calls": 40,
+    "obs_parameters": 252160,
+    "runtime_assets_bytes": 1023970,
+    "median_ms": 452.3692848160863,
+    "peak_allocated_mib": 63.33203125
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "checkpoint_sha": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "coarse_coefficients": 222,
+  "fits": [
+    {
+      "seed": 42,
+      "ordered": true,
+      "best_step": 900,
+      "parameters": 252160,
+      "reversal_max_difference": 6.237125396728516,
+      "weight_sha256": "14c3182299c31090b0642d19fb8dacfbc74514a36ac7bfd35fb5b5c841e8fd7d"
+    },
+    {
+      "seed": 42,
+      "ordered": false,
+      "best_step": 900,
+      "parameters": 252160,
+      "reversal_max_difference": 1.430511474609375e-06,
+      "weight_sha256": "df72515452d55b06dda4c7ae7ee338a0aa40b4315cda85485aa6297f299c2f39"
+    },
+    {
+      "seed": 7,
+      "ordered": true,
+      "best_step": 1200,
+      "parameters": 252160,
+      "reversal_max_difference": 5.708266735076904,
+      "weight_sha256": "4aa9e78da02ef41981ae29702d732fb351d0e38de52139eaea9c7508ef0b5e7e"
+    },
+    {
+      "seed": 7,
+      "ordered": false,
+      "best_step": 1200,
+      "parameters": 252160,
+      "reversal_max_difference": 9.5367431640625e-07,
+      "weight_sha256": "baf74747521bebb7624be6a40c63d100d63e7b7708ee02664ab0b7687a5a81d7"
+    }
+  ],
+  "training_samples_each": 115200,
+  "maintenance_source_origins_each": 184,
+  "neural_training_extra_denoiser_calls": 0,
+  "rollout_physical_horizon": 400,
+  "measured_prefix_frames": 20,
+  "latent_dimensions": 96,
+  "fit_and_calibrate_steps": "per fit: 184 source and 24 dev strong H200 trajectories; 9 derivative evaluations per trajectory per observer; 3 autonomous H400 variants per observer on 24 dev episodes",
+  "code_sha256": {
+    "full_residual_wave_observer.py": "c60804d508f478645ef75c4fd55d7bf6e5d809286416a629d42f256497472695",
+    "full_residual_wave_assimilation.py": "dc4512e4ffa9ad20f8ddcfce3b1eb273f8aa915ff8f1dd3e55b361a18b9b317a"
+  }
+}
