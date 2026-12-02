@@ -375,3 +375,16 @@ A100 单轨迹 200 帧，同次实测已校准参照中位 102.6 毫秒，Diffus
 另一种状态只携带测得的速度时间变化。初始状态为相隔四帧的局部速度均值之差除以四，此后随流向追踪上游来源，比较上一步估计、新发布历史与当前主干的有符号速度变化。每个物理时刻仅在仍有初始观测来源的位置注入修正。去时间均值和定向投影均在同一覆盖区域内计算。在一个 200 帧发布上，覆盖区域外新增量最大值为零，每像素窗内新增量均值最大值为 1.2×10⁻⁷，主干去噪 40 次。[覆盖及发布核查](results/aperture_transport_audit.json)
 
 按物理速度推进的版本，在开发 41–80 帧的同历史直接 MSE 减少为 8.73×10⁻⁸，同一位置不位移为 −4.33×10⁻⁸。改为每窗用已发布速度重新估计状态时为 9.96×10⁻⁸。21–200 帧按物理速度推进的直接减少为 −1.03×10⁻⁸，重置为 −2.76×10⁻⁹。局部观测一致性在传播状态与当前估计之间路由信息，未得到明显的整体增益。该窄时段的直接信号仍需与跨窗记忆的贡献区分。
+
+用 736 个源起点预训练一个局部卷积读出，在六种速度传播假设间分配概率。监督是后续 4、12、24 帧的真实速度时间变化，读出只决定从哪些上游位置取值。与均匀混合相比，开发集上述三个提前量的速度变化 MSE 分别改善 35.26%、退化 2.62%、改善 3.11%。接到强 Corrector 后，第 21–200 帧的新增闭环改善在两个训练起点种子分别为 +0.0099%、−0.0368%；同一历史下的直接改善为 +0.0026%、−0.0235%。预训练能识别部分运动方向，但真实剩余误差增益对少量源起点的选择敏感。训练、开发及已打开的确认文件均不会再被标为新的独立数据。[各阶段直接与闭环效果](results/aperture_development.csv)
+
+```bash
+source env.sh
+python -m error_transfer.motion_likelihood router
+for mode in learned uniform relabel mean_velocity reset likelihood; do
+    python -m error_transfer.motion_likelihood fit --modes "$mode"
+    python -m error_transfer.motion_likelihood score --modes "$mode"
+done
+python -m error_transfer.motion_diagnostics
+python -m error_transfer.aperture_summary
+```
