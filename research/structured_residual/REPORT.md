@@ -31,12 +31,18 @@ C0 的首个正式种子 7 已完成同一 600 帧队列的诊断。其自身闭
 
 此轮零比例的基线用 C0 或 R0 的等价运行。CS、CM 和 RM 的最好非零训练在这一选择种子上未超过各自的纯监督基线。R0 比 C0 的单种子优势主要集中于窗均值误差，因此补充训练匹配的 CA 对照。正式三种子的性能和机制判断仍待完成。[全部尝试](results/initial/tuning_seed_313.csv) · [选择回执](results/initial/development_selection.json) · [CA 实现](analysis/amplitude.py)
 
+## 首个正式种子的完整对照
+
+种子 7 的 14 个训练臂都已完成独立闭环。R0 在 200 帧相对 C0 改善 4.82%，轨迹配对 95% 区间为 [2.36%, 8.64%]，11/12 条轨迹改善。R0 相对同容量移除上一修正输入的 R0_no_prev 改善 6.29% [3.82%, 10.15%]。R0 相对 C0 的绝对 MSE 降幅中，约 89% 来自窗均值误差。波动能量从 (8.87 × 10^{-6}) 降至 (7.13 × 10^{-6})，波动相关从 0.105 降至 0.102。
+
+CS、CM 在此种子的主指标分别比 C0 恶化 2.44% 和 2.22%。RS 和 RM 叠加到算子后分别比 R0 恶化 3.26% 和 3.56%。RS 也比打乱配对的重训对照恶化 2.71%。这些对照只代表首个正式种子，复现性、共同历史及 CA 对照待完整运行。[首种子分段与轨迹配对表](results/initial/seed7_closed_loop_comparisons.csv)
+
 ## 证据与缺口
 
 | 研究问题 | 已有证据 | 代码、配置与权重 |
 |---|---|---|
 | 当前 DiPred 残差是否具备局部结构 | Native 600 帧、长短滞后、打乱与 patch/秩敏感性已直接计算。C0 种子 7 的对应诊断已完成，另外两个种子待完成。 | [逐帧分解](spectrum.py)、[离线诊断](evaluate.py)、[配置](protocol.json)、[主干身份](results/initial/provenance.json)、[原尺度与去均值](results/initial/residual_geometry_summary.csv)、[配对差异](results/initial/residual_geometry_paired.csv) |
-| 方法能否稳定超过普通 C0 | 全部臂已试跑，已完成选择种子的十二个模型。正式结果待完成，以闭环回执为准。 | [模型](core.py)、[训练](train.py)、[执行入口](run.py)、[原始结果定位](README.md) |
+| 方法能否稳定超过普通 C0 | 全部臂已试跑，已完成选择种子的十二个模型和种子 7 的十四个正式模型。跨种子结论待完整运行。 | [模型](core.py)、[训练](train.py)、[执行入口](run.py)、[原始结果定位](README.md) |
 | 是否由相邻结构或递推依赖产生 | 预定差分、打乱关系、去掉上一修正和共同历史对照，完整对照仍在运行。 | [对照与诊断](README.md)、[逐轨迹统计](analysis/report.py) |
 | 数据和验证权限 | 已验证 58 个训练及开发文件的原始前缀哈希。当前目录的 82 个流场文件均有历史登记，本实验打开的历史测试 HDF5 为零。 | [使用史核查](analysis/data_audit.py)、[数据审计](results/initial/data_audit.json)、[协议单元测试](test_protocol.py) |
 
