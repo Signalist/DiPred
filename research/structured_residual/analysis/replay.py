@@ -46,10 +46,33 @@ def predict(native, args):
 
 
 @torch.inference_mode()
+def forward_macs(native, model, initial, mean, scale):
+    """Measure executed Conv2d and Linear multiply-accumulates outside timing."""
+    counts = []
+    hooks = []
+    for network in (native, model):
+        counts.append([])
+        if network is not None:
+            for layer in network.modules():
+                if isinstance(layer, (torch.nn.Conv2d, torch.nn.Linear)):
+                    def count(module, _, output, tally=counts[-1]):
+                        tally.append(output.numel() * module.weight[0].numel())
+
+                    hooks.append(layer.register_forward_hook(count))
+    try:
+        next(rollout(native, model, initial, 1, mean, scale))
+    finally:
+        for hook in hooks:
+            hook.remove()
+    return tuple(sum(tally) for tally in counts)
+
+
+@torch.inference_mode()
 def bench_method(native, path, initial):
     windows, repeats = 20, 5
     model, mean, scale = load(path, native)
     n_parameters = sum(p.numel() for p in model.parameters()) if model is not None else 0
+    native_macs, correction_macs = forward_macs(native, model, initial, mean, scale)
     deltas = []
     denoising = []
     for frame in rollout(native, model, initial, windows, mean, scale):
@@ -74,6 +97,8 @@ def bench_method(native, path, initial):
         raise RuntimeError('Unexpected sampler or denoising network calls')
     return {
         'additional_parameters': n_parameters, 'batch': len(initial),
+        'native_conv_linear_macs_per_window': native_macs,
+        'corrector_conv_linear_macs_per_window': correction_macs,
         'windows_per_rollout': windows, 'repetitions': repeats,
         'milliseconds_per_window_median': np.median(deltas),
         'milliseconds_per_window_min': min(deltas), 'milliseconds_per_window_max': max(deltas),

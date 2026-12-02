@@ -312,6 +312,12 @@ def geometry(folders, dest):
         csv_write(dest / 'residual_geometry_paired.csv', paired)
 
 
+def gradient_examples(cache_rows, updates):
+    batch = CONFIG['train_batch']
+    epoch, remainder = divmod(updates, (cache_rows + batch - 1) // batch)
+    return epoch * cache_rows + remainder * batch
+
+
 def export_training(run, destination):
     rows = []
     for suite in ('tuning', 'formal', 'amplitude_control'):
@@ -331,6 +337,7 @@ def export_training(run, destination):
                 rows.append({
                     'suite': suite, 'seed': record['seed'], 'arm': record['arm'], 'stage': i,
                     'windows': stage['depth'], 'updates': stage['steps'], 'distinct_cache_rows': stage['cache_rows'],
+                    'optimizer_sample_windows': gradient_examples(stage['cache_rows'], stage['steps']),
                     'requested_ratio': record['requested_gradient_ratio'], 'lambda': record['lambda'],
                     'measured_ratio_at_calibration': starting_ratio, 'pair_coverage_at_calibration': cal_coverage,
                     'first_block_data_loss': blocks[0]['data'], 'last_block_data_loss': blocks[-1]['data'],

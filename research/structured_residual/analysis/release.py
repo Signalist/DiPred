@@ -57,6 +57,8 @@ def check_release(run, report):
             or float(row['denoiser_calls_per_window']) != 4
             or int(row['windows_per_rollout']) != 20
             or int(row['batch']) != 1
+            or int(row['native_conv_linear_macs_per_window']) <= 0
+            or ((int(row['corrector_conv_linear_macs_per_window']) > 0) != (row['arm'] != 'Native'))
             or int(row['cuda_peak_allocated_bytes']) <= 0
             or float(row['milliseconds_per_window_median']) <= 0
         ):
