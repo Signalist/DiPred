@@ -1,8 +1,38 @@
 # 帧间修正的开发记录
 
-## 原 DiPred 上的完整残差训练 · 2026-12-02
+## 正式三组对照 · 2026-12-02
 
-**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 在此前直接替代强参照的完整残差模型中，32 通道解码特征网络采用时间重采样和初始波动幅度归一化后最低，为 0.00030529，高 5.19%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
+**主基线为冻结原 DiPred 加最初的 Simple Res Corrector。** 原始 `SimpleCorrector` 将最近 20 帧历史与同一条 DiPred 轨迹的未来 20 帧沿通道拼接，经三层 3×3×3 卷积（4→8→8→2，SiLU，3,042 个参数）直接输出物理残差。历史和预测都按原 DiPred 的通道统计量标准化，输出乘训练残差的公共 RMS 0.01260445，修正系数固定为 1。其原冻结开发最优为第 2,000 步，权重 SHA-256 以 `d8ff1d3b7df5` 开头；用原开发 24 窗复算 MSE 为 0.000153778544，与归档值相符。[原网络](../../research/corrector_simple_baseline/model.py) · [原训练协议](../../results/corrector_simple_baseline/PROTOCOL.md) · [冻结选择](../../results/corrector_simple_baseline/FROZEN.json)
+
+本次 Proposed 只在原始残差 MSE 上加一项相邻物理帧残差变化的 MSE，系数固定为 0.5。训练目标使用实测速度和同一历史的 DiPred 预测；推理仍用原网络。两组共享第零步参数、46 个训练文件的 822 窗、完整抽样顺序、batch 8、seed 42、2,000 次 AdamW 更新、学习率与梯度裁剪，以及九个开发检查点。两组均按原单窗开发规则选到第 2,000 步。此次训练沿用原 Simple 的实测历史单窗监督。未来检验自主历史训练时需要为两组各自重算历史和标签。[训练与评分代码](simple_res_comparison.py) · [批次、权重及主干校验](results/simple_res_comparison_protocol.json) · [选模曲线](results/simple_res_comparison_curve.csv)
+
+开发集取 3 个 Re 的 12 个文件，每个文件用起点 0、400。每次只提供最初 20 帧实测速度，各组以自身发布的速度连续滚动 400 帧；每窗 batch 1，核对零起始噪声和标签 99、66、33、0。在相同文件和起点配对，先在文件内平均，再等权平均各 Re。下表为物理 MSE。[逐窗与逐帧结果](results/simple_res_comparison_windows.csv.gz) · [逐 Re 汇总](results/simple_res_comparison_summary.csv)
+
+| 预测帧 | No Corrector | Simple Res Corrector | Proposed（相邻帧残差变化监督） | Proposed 相对 Simple 的 MSE 降幅 |
+| --- | ---: | ---: | ---: | ---: |
+| 1–20 | 0.00020009 | 0.00020017 | 0.00020013 | 0.023% |
+| 21–40 | 0.00031346 | 0.00031500 | 0.00031465 | 0.111% |
+| **21–200** | **0.00037621** | **0.00038466** | **0.00038423** | **0.110%** |
+| 161–200 | 0.00045322 | 0.00046891 | 0.00046836 | 0.117% |
+| 201–400 | 0.00059584 | 0.00063089 | 0.00062900 | 0.299% |
+
+第 21–200 帧上，Proposed 比 Simple 在 11/12 个文件改善，Re 6306、7585、26761 的降幅分别为 0.307%、0.245%、0.072%。总改善 0.110 个百分点中，0.092 来自窗均值，0.018 来自窗内波动。同期 No Corrector 的 MSE 比 Simple 低 2.195%。单种子的结果支持小幅相对改善，尚不足以证明有实质性的帧间独立收益。三组各评测 480 窗、执行 1,920 次原生去噪。Simple 和 Proposed 的修正头 GPU 中位耗时均约 0.27 ms，实测 PyTorch 进程峰值分配均为 26,567,168 字节；候选训练循环耗时约 30 秒。[逐时段分解](results/simple_res_comparison_summary.csv) · [成本记录](results/simple_res_comparison_cost.csv)
+
+### 按新主基线重读已有结果
+
+- 历史 32 通道直接监督网络在自己的开发轨迹上，逐帧版 MSE 为 0.00031107，加入帧间交互后为 0.00030913。后者比本次原始 Simple 低约 19.6%；旧实验同时改变容量、可用输入、训练日程和训练展开。能归于同一实验内帧间交互的配对差为 +0.623%，64 通道同样配对为 −0.208%。值得保留的是直接监督网络在闭环中的表现，下一轮可把自主历史训练同时用于 Simple 与 Proposed。[同容量配对](results/full_residual_dev_400_contrasts.csv) · [原自主结果](results/full_residual_dev_400_summary.csv)
+- 历史 Strong 自主 MSE 为 0.00029023，单列为额外竞争结果。其共同历史上的中下游真实误差实验仍支持一个具体假设：相邻的两帧包含晚段误差信息。3.86%、3.47% 只适用于当时给入真实误差的诊断；需要在 Simple 自己的轨迹上重新测量信号并检验合法输入能恢复多少。[共同历史实测方向](results/full_residual_local_drivers_s42_summary.csv) · [第二组起点](results/full_residual_local_drivers_s7_summary.csv)
+
+复现正式三组时，从 `Corrector-no-gt` 使用原训练数据及 Simple 的归档开发环境运行。该命令核对原始检查点、初始权重、抽样顺序和归一化，重训候选并评测开发自主轨迹。
+
+```bash
+source env.sh
+python -m error_transfer.simple_res_comparison
+```
+
+## 历史 Strong 作为竞争方法的实验记录 · 2026-12-02
+
+**这一组历史实验使用有序源模态、速度与提前量定标的 Strong 作为对照，其开发第 21–200 帧 MSE 为 0.00029023。** 在此前直接替代强参照的完整残差模型中，32 通道解码特征网络采用时间重采样和初始波动幅度归一化后最低，为 0.00030529，高 5.19%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
 
 固定强模型，从它的实际输出上学习可跨窗反传的递推修正。两次训练的开发主指标降低 0.51%、0.34%；同结构切断后窗梯度降低 0.51%、0.58%。本轮最低值为 0.00028856（仅当窗梯度，种子 7）。改善主要来自窗均值，保留跨窗梯度未呈现可重复的独立收益。预留工况尚未用于本轮选择。[完整闭环与记忆重置](results/full_residual_feedback_risk_delayed_42_summary.csv) · [同容量当窗梯度对照](results/full_residual_feedback_risk_local_7_summary.csv)
 
@@ -15,6 +45,8 @@
 局部旋转波形的短程可预测性未转化为后窗修正。两个训练种子在留出源 Re 上都能解释约 49% 的紧邻波动，隔十帧约为 12%。只用初始观测时，它给已有方向增加的第 21–200 帧全场收益至多为 0.002 个百分点。另一个实验使用同期实测细尺度速度，其跨频率相位关系能解释部分粗尺度剩余误差；换用同次主干的细尺度预测后，两组起点均恶化。这两项实验均在强模型已经发布的轨迹上评分。[相位传播](results/full_residual_phase_distance_ordered_42_summary.csv) · [跨尺度误差](results/full_residual_frequency_interactions_42_summary.csv)
 
 在同一后窗内，早十帧误差的有符号波动能解释晚十帧误差。用源数据按对晚段误差的贡献选出 16 个早段坐标，在三个留出源 Re 上，离线提供真实坐标使第 21–200 帧全场 MSE 额外降低 5.22%、4.94%。只保留正确符号时为 3.09%、3.21%。只从单轨迹估计这些坐标，神经读出的增益为 +0.010、−0.015 个百分点。当前可部署模型仍使用原强 Corrector。[逐坐标数和逐工况](results/full_residual_predictive_coordinates_s42_summary.csv) · [第二组起点](results/full_residual_predictive_coordinates_s7_summary.csv)
+
+两组源起点均将有用的有符号信号定位在流场中段和下游。固定强模型的轨迹，离线提供窗内第 9 到第 10 帧的真实误差变化，晚十帧的修正可使第 21–200 帧全场 MSE 额外降低 3.86%、3.47%。从模型自己发布的速度估计这个信号后，沿流向传播的两组 MSE 分别增加 0.155%、0.135%。该组结果记录在原强模型的轨迹上。[局部误差对照](results/full_residual_local_drivers_s42_summary.csv) · [传播对照](results/full_residual_defect_transport_s7_summary.csv)
 
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
@@ -814,6 +846,42 @@ python -m error_transfer.full_residual_predictive_coordinates
 python -m error_transfer.full_residual_motion_state_audit
 python -m error_transfer.full_residual_coordinate_evolution
 python -m error_transfer.full_residual_coordinate_agreement
+```
+
+### 窗内第 9 到第 10 帧的误差变化能解释多少晚段误差
+
+固定此前从源数据提取的四个晚段误差方向。仅改变早十帧所用的位置、时段和符号信息，在相同的强 Corrector 轨迹上修正每窗的晚十帧。源数据的 34 个文件（7 个 Re）用于拟合，另外 12 个文件（3 个留出源 Re）用于评分。两组起点分别用种子 42 和 7，每个文件各取四个起点。下表给出相对于原强 Corrector 第 21–200 帧全场 MSE 的额外降幅，正值表示改善。计算时先在文件内平均窗口与起点，再平均同一 Re 的文件，对各 Re 的增量与基线 MSE 分别等权平均后取比。[第一组起点](results/full_residual_local_drivers_s42_summary.csv) · [第二组起点](results/full_residual_local_drivers_s7_summary.csv)
+
+| 早段信息 | 种子 42 | 种子 7 |
+| --- | ---: | ---: |
+| 中段和下游，完整十帧的真实误差波动 | 3.925% | 3.525% |
+| 中段和下游，第 1 到第 2 帧的真实误差变化 | 1.101% | 0.847% |
+| 中段和下游，第 9 到第 10 帧的真实误差变化 | 3.861% | 3.473% |
+| 仅上游，第 9 到第 10 帧的真实误差变化 | −0.008% | −0.031% |
+| 中段和下游，同一变化仅保留幅值 | 0.006% | 0.001% |
+| 中段和下游，换成同文件另一起点的变化 | −0.008% | −0.048% |
+| 中段和下游，从初始 20 帧估计同一变化 | −0.007% | −0.034% |
+
+在 Re 11420、17812、24204 上，中段和下游第 9 到第 10 帧的实测误差变化分别贡献 1.27%、5.24%、3.66%（种子 42）和 1.42%、5.02%、3.07%（种子 7）。这些数字度量可用真实误差信息时的作用，部署时只有初始 20 帧观测。
+
+### 从初始观测识别频率和局部动力学
+
+用同一实测记录互不重叠的两半做频谱诊断。一半确定频带和空间振型，另一半只从 20 帧前缀估计当时的相位和幅值。所选三个频带占考察频段内目标增量能量的 85.96%、85.52%。距最后观测 10 帧时，预测与实测增量的方向余弦为 0.466、0.448；距最后观测 30 帧时降为 0.031、0.024。仅用训练工况确定共享频率，再由初始观测外推相位，对第 21–200 帧全场 MSE 的独立改善为 +0.015%、−0.080%。[频谱与相位随时距的变化](results/full_residual_driver_spectrum_s42_physical_summary.csv) · [第二组起点的同历史修正](results/full_residual_driver_spectrum_s7_summary.csv)
+
+局部动力学网络直接用实测速度训练。它从初始 20 帧的六个转移估计八个空间趋势场的系数。为测量动力学本身的精度，在距初始前缀 120 帧处提供一对实测速度，随后连续预测。相对零速度增量，第 1 步增量 MSE 降低 60.59%、60.83%，第 10 步降低 25.83%、26.88%，第 20 步降低 3.49%、5.07%。同架构仅用前缀特征直接估计系数时，第 20 步为 5.78%、4.72%，逐记录拟合系数的优势未在两个种子中重复。每组均训练 1200 次更新，保存了损失曲线、推理权重、优化器与随机状态。[逐步预测和错配对照](results/full_residual_prefix_law_adapt_42_physical_summary.csv) · [直接估计系数的对照](results/full_residual_prefix_law_context_7_physical_summary.csv)
+
+将网络预测的下一帧速度增量减去强 Corrector 已发布的增量，得到一个推理时可计算的有符号差值。按已发布速度沿流向传递该差值，两种记忆衰减系数按物理帧计为 0.65 和 0.93。在留出源工况的共同历史上，第 21–200 帧 MSE 分别增加 0.155%、0.135%；记忆留在原空间位置时分别降低 0.034%、0.009%。进一步只替换网络读入的相邻两帧，用实测速度对估计第 9 到第 10 帧的增量，同一目标的额外收益为 3.930%、3.634%；用强 Corrector 发布的速度对时为 +0.001%、−0.008%。物理增量预测依赖相邻速度的准确性。当前实验还没有给出该传播器在自身轨迹上的开发结果。[传播方向与记忆对照](results/full_residual_defect_transport_s42_summary.csv) · [第二组起点的传播结果](results/full_residual_defect_transport_s7_summary.csv) · [输入速度对照](results/full_residual_defect_transport_s42_driver_summary.csv) · [第二组起点的速度对照](results/full_residual_defect_transport_s7_driver_summary.csv)
+
+在 `Corrector-no-gt` 下运行。已有模型权重上传在 `error_transfer/weights/`。第一条 Python 命令可从原始源数据重建后续检验所用的强模型轨迹缓存。
+
+```bash
+source env.sh
+mkdir -p .cache/error-transfer
+python -m error_transfer.full_residual_smoother_data
+python -m error_transfer.full_residual_local_drivers
+python -m error_transfer.full_residual_driver_spectrum
+python -m error_transfer.full_residual_prefix_law
+python -m error_transfer.full_residual_defect_transport
 ```
 
 ## 先前的受限增量实验 · 2026-12-02
