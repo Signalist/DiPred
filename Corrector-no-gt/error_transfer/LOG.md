@@ -337,3 +337,21 @@ done
 python -m error_transfer.probability_audit verify
 python -m error_transfer.probability_forecast prefix.npy output.npy --method diffusion --horizon 200
 ```
+
+### 可跨窗口推进的有符号振荡状态
+
+用初始 20 个观测帧的二维速度增量估计各空间波数的复相位速度，拟合时同时消去静态项，只保留可辨认的振荡系数。每窗将预测相位推进到物理时刻，结合当前发布历史、DiPred 输出与强修正的同频投影重新估计剩余误差。这个增量可以改变窗内均值，因而能表示周期超过一个窗口的运动。训练目标从每条完整源滚动轨迹的误差与特征中同时去除时间常数，给监督增加固定空间偏差只让系数改变了 1.2×10⁻⁸。常量输入的最大谐波响应为 2.92×10⁻⁸，已知角频率 −0.26 的行波恢复为 −0.25999993。首窗与当次参照逐点相等。[状态和调用审计](results/phase_increment_invariants.json)
+
+开发集种子 42，接到固定的已校准 Corrector 后，有序、驻波、反向传播、跨窗重置和只用初始化的 200 帧 MSE 分别为 0.00028030、0.00028043、0.00028057、0.00028039、0.00028030。初始条件已经解释了该组的大部分收益。首窗之后允许继续更新并未在末 40 帧获得可靠优势。换用训练起点种子 7，有序、驻波和重置为 0.00027980、0.00028020、0.00027988。三种候选均在独立确认前固定，保留每个开发工况、训练起点、共同历史方向和成本结果。[开发分解](results/transport_development.csv) · [同批次实测成本](results/cost/probability_transport.csv)
+
+```bash
+source env.sh
+for mode in ordered standing opposite_rotation reset initial_only; do
+    python -m error_transfer.phase_increment_state fit --modes "$mode"
+    python -m error_transfer.phase_increment_state score --calibrated --modes "$mode" --horizon 400
+done
+python -m error_transfer.phase_invariants
+python -m error_transfer.probability_audit cost
+python -m error_transfer.probability_forecast prefix.npy output.npy --method phase --horizon 200
+python -m error_transfer.transport_confirmation verify
+```
