@@ -15,7 +15,7 @@ from .data import ROOT
 from .full_residual_train import atomic_save
 from .residual_change_data import TAG, cache_path
 
-ARMS = ("evolve", "direct", "reset", "flat", "oracle")
+ARMS = ("evolve", "direct", "reset", "flat", "oracle", "oracle_direct", "oracle_flat")
 STEPS = 480
 BATCH = 8
 
@@ -33,11 +33,11 @@ class ChangeHead(nn.Module):
     def forward(self, x, previous):
         if previous is None or self.arm == "reset":
             previous = torch.zeros_like(x[:, :2])
-        if self.arm == "flat":
+        if self.arm in ("flat","oracle_flat"):
             previous = previous.mean(2, keepdim=True).expand_as(previous)
         inputs = torch.cat((x,previous),dim=1).contiguous(memory_format=torch.channels_last_3d)
         delta = self.net(inputs)
-        if self.arm in ("direct", "reset"):
+        if self.arm in ("direct", "reset", "oracle_direct", "oracle_flat"):
             return delta
         return delta + previous[:,:,-1:]
 
@@ -66,7 +66,7 @@ def schedule(cases, seed):
 
 
 def state_for(net, estimate, label):
-    return label if net.arm=="oracle" else estimate
+    return label if net.arm.startswith("oracle") else estimate
 
 
 def error_terms(estimate, target, previous, past_target):
@@ -134,6 +134,9 @@ def fit(seed, arm, width, train, dev, plan):
     curve=[]
     if resume.exists():
         state=torch.load(resume,map_location="cpu")
+        archived="108d86fdcaa232c40afc51b544fc1f3121c778db50079e33c4722a3eb45e57af"
+        if arm in ARMS[:5] and state["config"]["code"]==archived:
+            config["code"]=archived
         assert state["config"]==config
         first,best,seconds,curve=[state[k] for k in ("step","best","seconds","curve")]
         net.load_state_dict(state["model"]);opt.load_state_dict(state["optimizer"]);sched.load_state_dict(state["scheduler"])
