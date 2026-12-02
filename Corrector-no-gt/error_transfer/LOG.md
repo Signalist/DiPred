@@ -148,6 +148,8 @@ python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-d
 
 第二窗强参照的波动在 10 个源 Re 均有正收益，第三窗有 6 个，第五窗有 1 个。把同一文件中两个完整 220 帧片段的目标窗均值相减，可消去该文件的固定空间均值。在 160 个相互配对的非重叠片段对上，强参照对窗均值之差的预测与实测的相关系数依次为 0.642、0.252、0.150、−0.075、0.038。第二窗虽然仍有有符号信息，强参照相比始终预测两起点均值相同仅改善 1.83%，完整网络则恶化 10.35%。第五窗强参照恶化 18.98%，完整网络恶化 27.44%。这些数字衡量已有模型保留下来的信号。第二窗值得检验相位相关的损失；第五窗以后沿用上一窗状态需要新的实验证据。[同文件时段差异](results/full_residual_origin_contrasts_summary.csv) · [原始配对](results/full_residual_origin_contrasts_source.csv.gz)
 
+重新从原始源文件运行完整脚本后，2,760 条同目标预测的逐例 MSE 与已发布数值的最大绝对差为 5.83×10⁻¹⁰。四表所有工况的波动与均值差技能分数重跑差异均小于 0.000051 个百分点。逐行标识和目标窗口一致。[重跑逐列差异](results/full_residual_matched_age_replay.json)
+
 ```bash
 source env.sh
 python -m error_transfer.full_residual_matched_age

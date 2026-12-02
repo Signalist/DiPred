@@ -1,0 +1,63 @@
+{
+  "reference_commit": "6b9d73e7b7759377ab9a697097b9c2ed772de393",
+  "script_sha256": "29b4da3bcd72038182afbf9af77ddf6319ac02a490b27c321bd0d6cdc1086d9f",
+  "tables": {
+    "full_residual_matched_age_source.csv.gz": {
+      "rows": 2760,
+      "max_absolute_differences": {
+        "mse": 5.820766000002708e-10,
+        "mean_mse": 4.2928149925037466e-10,
+        "wave_mse": 4.5838529999996883e-10,
+        "actual_wave_power": 0.0,
+        "prediction_wave_power": 4.492903826775206e-10,
+        "ordered_cross": 2.037268132039122e-10,
+        "reversed_cross": 1.1641532182693481e-10,
+        "fresh_wave_delta_power": 3.7107383831657846e-10,
+        "fresh_wave_delta_cross": 4.18367562815547e-10
+      }
+    },
+    "full_residual_matched_age_summary.csv": {
+      "rows": 165,
+      "max_absolute_differences": {
+        "mse": 3.092284781914308e-11,
+        "mean_mse": 2.1373200030563172e-11,
+        "wave_mse": 2.728480001613562e-11,
+        "actual_wave_power": 1.0001765041178778e-16,
+        "prediction_wave_power": 1.7378809502757817e-11,
+        "ordered_cross": 1.3363754547836526e-11,
+        "reversed_cross": 4.917244389700406e-12,
+        "fresh_wave_delta_power": 2.950160000190008e-11,
+        "fresh_wave_delta_cross": 2.0668267095756915e-11,
+        "wave_skill_pct": 3.237466672523226e-05,
+        "order_vs_reverse_pct": 4.007820726670275e-05,
+        "wave_correlation": 7.318681031764918e-07,
+        "fresh_wave_gain_pct_of_mse": 1.3500077152173162e-05
+      }
+    },
+    "full_residual_origin_contrasts_source.csv.gz": {
+      "rows": 2400,
+      "max_absolute_differences": {
+        "true_power": 0.0,
+        "pred_power": 8.922160066220986e-10,
+        "init_power": 0.0,
+        "dot": 7.014840481764113e-10,
+        "init_dot": 0.0,
+        "error": 5.107521000103157e-10
+      }
+    },
+    "full_residual_origin_contrasts_summary.csv": {
+      "rows": 165,
+      "max_absolute_differences": {
+        "true_power": 1.0001765041178778e-16,
+        "pred_power": 8.066226562418932e-11,
+        "init_power": 1.0001765041178778e-16,
+        "dot": 5.987797947442898e-11,
+        "init_dot": 3.140120542061142e-17,
+        "error": 3.909368277233219e-11,
+        "skill_pct": 5.03015830544129e-05,
+        "corr": 1.1478269653919515e-06,
+        "prefix_corr": 8.459899447643693e-14
+      }
+    }
+  }
+}
