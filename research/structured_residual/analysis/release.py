@@ -111,12 +111,16 @@ def publish(run, report, destination):
     entries = check_release(run, report)
     destination.mkdir(parents=True, exist_ok=True)
     archives = {}
+    covered = {'provenance.json', 'development_selection.json'}
     for prefix in SHARDS:
         matching = {name: digest for name, digest in entries.items() if name.startswith(prefix + '/')}
         if not matching:
             raise ValueError(f'No artifacts for {prefix}')
         name = prefix.replace('/', '-') + '.tar.gz'
         archives[name] = archive(run, matching, destination / name)
+        covered.update(matching)
+    if covered != set(entries):
+        raise ValueError(f'Release paths differ from the verified manifest: {sorted(covered ^ set(entries))}')
     copies = {name: run / name for name in ('provenance.json', 'development_selection.json')}
     copies.update({name: report / name for name in TABLES})
     if (run / 'run.log').is_file():
