@@ -134,6 +134,25 @@ python -m error_transfer.full_residual_release --width 32 --interaction temporal
 python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-decoderunits corrected native --cost-suffix prefixunits
 ```
 
+### 固定同一物理目标，改变最后实测历史的距离
+
+在 46 个源文件、10 个 Re 上选择 184 个真实目标窗口。针对每个目标，分别从第一、二、三、五和十窗所需的 20 帧实测前缀独立启动，每条轨迹只反馈自己的发布。所有年龄比较同一实测速度场。在源文件运行旧强参照时，其检索排除本条记录所属的整组，按实际使用的供体索引核验。完整神经网络曾在这 46 个文件训练。每个性能比例都先平均本文件起点、再平均同 Re 文件、最后等权平均 Re 的误差或功率后计算。[源配对实验](full_residual_matched_age.py) · [逐目标结果](results/full_residual_matched_age_source.csv.gz)
+
+下表给出强参照在未来窗口中预测有符号波动相对零波动降低的 MSE 百分比。每个预测和目标先各自减去该窗时间均值。相同目标另从临近时刻独立启动所得到的优势只用于定位信息随提前量的变化。[逐工况结果与反序对照](results/full_residual_matched_age_summary.csv)
+
+| 目标位于第几窗 | 1 | 2 | 3 | 5 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 裸 DiPred | 40.53% | 7.41% | −5.61% | −3.40% | −3.97% |
+| 现有强 Corrector | 41.58% | 9.83% | −1.08% | −0.15% | −0.37% |
+| 按前缀幅值归一化的完整网络 | 40.26% | 8.40% | −1.42% | −1.26% | −0.87% |
+
+第二窗强参照的波动在 10 个源 Re 均有正收益，第三窗有 6 个，第五窗有 1 个。把同一文件中两个完整 220 帧片段的目标窗均值相减，可消去该文件的固定空间均值。在 160 个相互配对的非重叠片段对上，强参照对窗均值之差的预测与实测的相关系数依次为 0.642、0.252、0.150、−0.075、0.038。第二窗虽然仍有有符号信息，强参照相比始终预测两起点均值相同仅改善 1.83%，完整网络则恶化 10.35%。第五窗强参照恶化 18.98%，完整网络恶化 27.44%。这些数字衡量已有模型保留下来的信号。第二窗值得检验相位相关的损失；第五窗以后沿用上一窗状态需要新的实验证据。[同文件时段差异](results/full_residual_origin_contrasts_summary.csv) · [原始配对](results/full_residual_origin_contrasts_source.csv.gz)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_matched_age
+```
+
 ### 在每个物理帧更新完整残差的空间状态
 
 为检验第二窗的有符号波动能否由因果递推改善，在每个空间位置学习成对隐通道的衰减、旋转与新输入。每个 20 帧窗口从其合法历史编码初始化，带状态版在相邻物理帧之间传递更新值，独立版在每帧重新使用同一历史编码。两者共享原生解码图和完整速度读出，均从头用实测速度监督。独立版同样训练旋转与衰减参数。显式逐帧求解与并行计算的双精度最大输出差为 8.89×10⁻¹⁶，梯度差为 7.58×10⁻¹⁸。干预第八帧只在递推版影响后续帧，两组对先前帧均无影响。[递推实现](full_residual_recurrence.py) · [数值和因果核验](results/full_residual_recurrence_audit.json)
