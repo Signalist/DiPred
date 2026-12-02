@@ -1,0 +1,81 @@
+{
+  "runtime_matmul_tf32": true,
+  "geometry_source_files": 46,
+  "geometry": [
+    0.019999980926513672,
+    0.0034216639999999987,
+    -0.0034216640000000005
+  ],
+  "dt_over_dx": 5.845109280163102,
+  "tests": [
+    {
+      "radius": 5,
+      "fields": 126,
+      "pressure_projection_max": 5.543281138173011e-08,
+      "basis_reconstruction_max": 4.048261381672802e-08,
+      "constant_response_max": 3.061755690982426e-08,
+      "runtime_float32_projection_relative": 0.00022864574566483498
+    },
+    {
+      "radius": 9,
+      "fields": 27,
+      "pressure_projection_max": 5.503644972473643e-08,
+      "basis_reconstruction_max": 4.909838713373915e-08,
+      "constant_response_max": 7.818966993912498e-09,
+      "runtime_float32_projection_relative": 9.238333831262935e-08
+    }
+  ],
+  "H200_single_sample": [
+    {
+      "name": "corrected",
+      "radius": null,
+      "learned_coefficients": 0,
+      "analytical_basis_bytes": 0,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "median_ms": 103.45412977039814,
+      "p90_ms": 103.83140351623297,
+      "peak_allocated_mib": 65.41552734375,
+      "native_calls": 40,
+      "saved_bundle_bytes": 0
+    },
+    {
+      "name": "motion",
+      "radius": 5,
+      "learned_coefficients": 18,
+      "analytical_basis_bytes": 5160960,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "median_ms": 112.5205485150218,
+      "p90_ms": 112.8139128908515,
+      "peak_allocated_mib": 71.87158203125,
+      "native_calls": 40,
+      "saved_bundle_bytes": 5725
+    },
+    {
+      "name": "ordered",
+      "radius": 5,
+      "learned_coefficients": 30,
+      "analytical_basis_bytes": 5160960,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "median_ms": 118.41370910406113,
+      "p90_ms": 709.9246574565768,
+      "peak_allocated_mib": 71.47021484375,
+      "native_calls": 40,
+      "saved_bundle_bytes": 5725
+    },
+    {
+      "name": "ordered",
+      "radius": 9,
+      "learned_coefficients": 30,
+      "analytical_basis_bytes": 1105920,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "median_ms": 110.4529956355691,
+      "p90_ms": 113.94628435373306,
+      "peak_allocated_mib": 67.185546875,
+      "native_calls": 40,
+      "saved_bundle_bytes": 5725
+    }
+  ],
+  "training_trajectory_windows": 3680,
+  "development_shared_windows": 240,
+  "extra_native_calls_for_pressure_or_flux": 0
+}
