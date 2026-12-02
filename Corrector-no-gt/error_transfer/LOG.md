@@ -436,3 +436,17 @@ done
 for noise in 873 2971; do python -m error_transfer.noise_conditioned_decoder --noise-seed "$noise"; done
 python -m error_transfer.decoder_summary
 ```
+
+为检验成员差异能否代表真实预测误差，从每个源文件的两个起点出发，在第 21 或 61 帧对应的父窗改变已知初始噪声。下一窗对两分支施加相同噪声，只让父窗发布的预测不同。分别学习父窗噪声到父窗和子窗实际剩余误差差值的局部线性映射，子窗拟合时父窗已经使用所学修正。跨物理帧的联合局部映射在三个留出源 Re 的父窗解释 13.80%、13.83% 的成员差异，每帧只看自身噪声约为 3.2%；父到子的对应数值为 −0.94%、−1.29%。相对参考轨迹去除时间均值与幅值方向后，完整父窗修正的四个开发闭环均劣于强 Corrector（第 21–200 帧 MSE 增加 0.065%–0.072%）；同能量幅值收缩降低 0.224%–0.263%。这个随机路径对照不计作新的帧间方向收益。[配对分支与单路径评测](sampled_error_response.py)
+
+另从默认零噪声路径出发，使用原采样器生成正、负起始噪声的离线配对。每段使用两对独立噪声，消除符号相反的一阶作用，测量成对平均相对零路径的非线性偏移。将两分支各自修正后的速度送入下一窗，在两分支和参考的下一窗都使用零起始噪声，再测随父窗传递的偏移。只在对照和记账中读取这些多次运行。移除整窗均值与当前强预测的幅值方向后，传播到子窗的两个独立配对间的一致性为 0.439、0.512。7 个源 Re 拟合一个增益、另 3 个源 Re 检验时，该方向在两个起点重复的直接 MSE 减少为 0.0565%、0.0473%。其中 Re 16534 两次均变差；Re 21647 有较大正收益。父窗自身的方向不稳定（−0.0049%、+0.0280%）。这是使用额外离线轨迹得到的源数据结果，单轨迹学生需要单独检验。[非线性偏移实验](even_response_probe.py)
+
+```bash
+source env.sh
+for seed in 42 7; do
+    python -m error_transfer.sampled_error_response fit --seed "$seed"
+    for noise in 873 2971; do python -m error_transfer.sampled_error_response score --seed "$seed" --noise-seed "$noise"; done
+    python -m error_transfer.even_response_probe --seed "$seed"
+done
+python -m error_transfer.decoder_summary
+```

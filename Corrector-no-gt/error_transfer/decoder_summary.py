@@ -12,7 +12,7 @@ def summarize():
     out = []
     for path in sorted(directory.glob("decoder_forecast*_dev_*.csv.gz")):
         training, horizon, seed, noise, policy = re.fullmatch(
-            r"decoder_forecast(_mixed|_noise|_fork)?_dev_(\d+)_s(\d+)_([^_]+)_(.+).csv.gz",path.name).groups()
+            r"decoder_forecast(_mixed|_noise|_fork|_even)?_dev_(\d+)_s(\d+)_([^_]+)_(.+).csv.gz",path.name).groups()
         if policy == "base":
             continue
         refpath = path.with_name(f"decoder_forecast{training or ''}_dev_{horizon}_s{seed}_{noise}_base.csv.gz")
