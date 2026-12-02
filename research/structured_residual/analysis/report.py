@@ -262,6 +262,73 @@ def geometry(folders, dest):
         csv_write(dest / 'residual_geometry_paired.csv', paired)
 
 
+def export_training(run, destination):
+    rows = []
+    for suite in ('tuning', 'formal', 'amplitude_control'):
+        for path in sorted((run / suite).glob('*/*/training.json')):
+            record = json.loads(path.read_text())
+            for i, stage in enumerate(record['stages'], 1):
+                cal = stage['calibration']
+                starting_ratio, cal_coverage = '', ''
+                if cal:
+                    gradients = np.asarray(cal['batch_grad_norms_data_structure'])
+                    starting_ratio = record['lambda'] * gradients[:, 1].mean() / gradients[:, 0].mean()
+                    cal_coverage = np.mean(cal['batch_valid'])
+                    if not np.isclose(starting_ratio, record['requested_gradient_ratio'], rtol=1e-5):
+                        raise ValueError(f'Gradient calibration disagrees with the training receipt: {path}')
+                blocks = stage['training']['100_step_blocks']
+                spectrum = stage['training']['last_batch_spectrum']
+                rows.append({
+                    'suite': suite, 'seed': record['seed'], 'arm': record['arm'], 'stage': i,
+                    'windows': stage['depth'], 'updates': stage['steps'], 'distinct_cache_rows': stage['cache_rows'],
+                    'requested_ratio': record['requested_gradient_ratio'], 'lambda': record['lambda'],
+                    'measured_ratio_at_calibration': starting_ratio, 'pair_coverage_at_calibration': cal_coverage,
+                    'first_block_data_loss': blocks[0]['data'], 'last_block_data_loss': blocks[-1]['data'],
+                    'last_block_correction_energy': blocks[-1]['correction_mse'],
+                    'last_block_gradient_norm': blocks[-1]['gradient_norm'],
+                    'last_block_pair_coverage': blocks[-1]['coverage'] if record['lambda'] else '',
+                    'last_batch_effective_rank': spectrum['effective_rank'],
+                    'last_batch_cutoff_gap': spectrum['cutoff_gap'],
+                    'last_batch_internal_gap': spectrum['internal_gap'],
+                    'last_batch_subspace_frame_coverage': spectrum['sub_ok'],
+                    'last_batch_mode_frame_coverage': spectrum['mode_ok'],
+                    'development_mse200': stage['development_mse200'],
+                    'cache_native_calls': stage['native_calls'],
+                    'cache_seconds': stage['cache_seconds'], 'optimization_seconds': stage['optimization_seconds'],
+                })
+    if rows:
+        csv_write(destination / 'training_evidence.csv', rows)
+
+
+def export_correction_geometry(folders, destination):
+    groups = defaultdict(list)
+    for (seed, arm), path in folders.items():
+        source = path / 'correction_diagnostics.csv'
+        if source.is_file():
+            for row in read_csv(source):
+                groups[arm, row['centered'], row['pairing'], seed].append(row)
+    output = []
+    for (arm, centered, pairing, seed), rows in sorted(groups.items()):
+        files = grouped(rows, ('file',))
+        for kind in ('subspace', 'mode'):
+            values, coverages = [], []
+            for instances in files.values():
+                valid = np.array([int(x[f'{kind}_valid']) for x in instances])
+                similarity = np.array([float(x[kind]) for x in instances])
+                active = valid > 0
+                if active.any():
+                    values.append(np.average(similarity[active], weights=valid[active]))
+                coverages.append(valid.sum() / sum(int(x['pairs']) for x in instances))
+            output.append({
+                'arm': arm, 'seed': seed, 'centered': centered, 'pairing': pairing, 'kind': kind,
+                'similarity': np.mean(values) if values else np.nan,
+                'valid_pair_coverage': np.mean(coverages),
+                'trajectories_with_valid_pairs': len(values), 'trajectories': len(files),
+            })
+    if output:
+        csv_write(destination / 'correction_geometry_summary.csv', output)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run', type=Path)
@@ -271,6 +338,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     files, missing = run_outputs(args.run, args.out, args.partial)
     geometry(files, args.out)
+    export_correction_geometry(files, args.out)
+    export_training(args.run, args.out)
     manifest = {
         'run': str(args.run.resolve()),
         'missing_formal_arms': sorted(missing),

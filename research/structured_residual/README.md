@@ -86,3 +86,13 @@ python -m research.structured_residual.analysis.verify_run \
 ```
 
 将三种子的方向一致性、完整轨迹配对区间、后续帧和末段表现同时用于判断稳定收益。机制证据还需符合差分、打乱、重训移除依赖或均值和幅值对照的对应比较。单个领先种子或窗口不作稳定结论。
+
+完整输出通过校验后，可按训练种子分包原始结果和权重。每个压缩包的文件内容会按运行清单逐项核验。归档不包含输入轨迹或未来真值场。
+
+```bash
+python -m research.structured_residual.analysis.release \
+  .cache/structured-residual-full .cache/structured-residual-full-summary \
+  research/structured_residual/results/release
+```
+
+在空目录解开每个 `*.tar.gz` 即可恢复运行目录结构。模型权重路径为 `formal/<seed>/<arm>-<ratio>/model.pt`、`tuning/313/<arm>-<ratio>/model.pt` 或 `amplitude_control/<seed>/CA-0/model.pt`。训练与评估脚本所需的 `training.json`、分来源的评估数组、训练热身及所有可用输出随对应压缩包保存。`artifact_manifest.json` 记录原始文件哈希，`release_manifest.json` 记录包与汇总表哈希。`training_evidence.csv` 提供各阶段的实际梯度校准、有效覆盖、损失和用时。`correction_geometry_summary.csv` 提供各修正器输出的配对相似度。
