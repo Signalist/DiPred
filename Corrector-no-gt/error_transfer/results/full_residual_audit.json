@@ -1,0 +1,42 @@
+{
+  "backbone_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "parameter_gradients_disabled": true,
+  "independent": {
+    "parameters": 74452,
+    "calls": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "draws_per_window": 1,
+    "next_loss_gradient_to_first_field": 0.0003547513915691525,
+    "next_native_output_gradient_to_first_field": 0.005585290491580963,
+    "max_grad_enabled_vs_native_difference": 0.0,
+    "max_response_other_leads": 0.0,
+    "split_identity_max_abs": 2.7939677238464355e-09
+  },
+  "temporal": {
+    "parameters": 74452,
+    "calls": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "draws_per_window": 1,
+    "next_loss_gradient_to_first_field": 0.00035471172304823995,
+    "next_native_output_gradient_to_first_field": 0.005585188511759043,
+    "max_grad_enabled_vs_native_difference": 0.0,
+    "max_response_other_leads": 3.642919909907505e-05,
+    "split_identity_max_abs": 1.862645149230957e-09
+  }
+}

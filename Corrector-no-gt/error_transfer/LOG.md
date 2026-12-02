@@ -1,8 +1,24 @@
 # 帧间修正的开发记录
 
-## 当前约束 · 2026-12-02
+## 原 DiPred 上的完整残差训练 · 2026-12-02
 
-已停止蒸馏路线。后续训练只用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)
+旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
+
+首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
+
+用原生去噪器调用钩子核对连续两窗，均为 99、66、33、0。允许输入求导时得到的物理输出与冻结入口逐元素相同，后窗物理损失对前窗发布值的梯度范数约 3.55×10⁻⁴。改变第八个未来帧的主干输出后，时间独立版对其余帧的修正变化为零，具有时间交互的同宽网络有非零响应。训练先滚到本次自主历史，在该处重算输入与标签，再对后续连续窗口反传。每次训练保存模型、优化器、学习率、CPU/CUDA 与抽样器随机状态，按固定的四次开发检查选择发布权重。[数值核验](results/full_residual_audit.json) · [训练入口](full_residual_train.py)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_train --width 32 --interaction independent
+python -m error_transfer.full_residual_audit
+python -m error_transfer.full_residual_score score --arms native flat corrected 32-independent-direct-42
+python -m error_transfer.full_residual_score summary
+```
+
+## 先前的受限增量实验 · 2026-12-02
+
+这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)
 
 ### 固定强 Corrector 后的两项直接监督实验
 
