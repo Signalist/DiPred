@@ -1,5 +1,29 @@
 # 帧间修正的开发记录
 
+## 自主训练历史中的时序扰动 · 2026-12-02
+
+沿用完整残差Corrector。在源训练六窗展开中，每次选择一个有后继窗的发布，将自身修正去掉时间均值后乘固定符号和幅度，只加入反馈历史。原发布仍接受该窗真实速度监督，后窗根据实际到达历史重新采样，再用对应真实速度监督。顺序组保留扰动的物理帧序，反序组仅对这个波形倒序。两者的训练起点、扰动位置、符号及计算预算匹配。扰动本身不接受梯度，后窗梯度仍经实际发布场返回前窗。实际两窗核验得到非零梯度，等历史下两种扰动保持同一窗均值及能量。种子 42 训练各 160 次更新、20,544 次样本级调用。推理用原完整模型的常规单轨迹滚动。[训练代码](history_perturbation_training.py) · [两窗核验](results/history_perturbation_calibrated_42_audit.json) · [匹配预算](results/history_perturbation_calibrated_budget.csv)
+
+低幅度系数 0.5 时，实际顺序扰动能量为训练父窗 MSE 的 0.074%。此前 46 个源文件的有效帧序干预为 0.477%。根据这两项源集能量选定一次 1.25 倍自身波形的校准实验，保持顺序与反序对照。校准后顺序组实际扰动能量为 0.467%。匹配依据是能量，扰动方向仍是当前完整模型自身的时间变化。[源集校准](results/history_perturbation_training_source_calibration.json) · [校准后训练曲线](results/history_perturbation_calibrated_42_ordered_curve.csv)
+
+各模型自行闭环 400 帧。校准评估复用权重与批尺寸完全相同的普通续训、Simple 和起始模型轨迹。第 21–200 帧上，低幅度和校准幅度的顺序训练相对匹配 Simple 的 MSE 降幅为 2.340% 和 2.333%。相对同预算普通续训是 +0.0011% 和 -0.0055%，相对等能量反序是 +0.0092% 和 +0.0146%。校准版相对普通续训的文件配对区间为 [-0.0396%, +0.0292%]。其第 201–400 帧相对 Simple 的降幅为 6.01%。[低幅度配对](results/history_perturbation_training_paired.csv) · [校准幅度配对](results/history_perturbation_calibrated_paired.csv) · [分时段与工况](results/history_perturbation_calibrated_summary.csv)
+
+在原完整模型实际到达的共同历史上，分别对上一窗加入顺序和反序扰动。所有学习器共享同一条对应的下一窗原生采样，使用相同实测标签评分。从有扰动与无扰动的 MSE 差中，比较顺序训练与普通续训。顺序扰动导致的额外误差减少量，低幅度和校准幅度分别为 +0.000081 和 +0.002753 个参照 MSE 百分点。该对照可区别基准预测差异和对扰动本身的反应。完整模型自身的时间波形与完整模型相对 Simple 的时间修正差，在相同历史上的方向余弦为源集 0.526、开发集 0.464。结束按完整模型自身波形进行的这组增强。[扰动方向](results/history_perturbation_calibrated_probe_geometry.csv) · [低幅度条件响应](results/history_perturbation_training_probe_interaction.csv) · [校准条件响应](results/history_perturbation_calibrated_probe_interaction.csv)
+
+校准后的单样本 200 帧计时中，顺序训练 78.88 ms、普通续训 79.02 ms，均为 77,588 参数，增量峰值显存分别为 19.10 和 19.10 MiB。主干仍每窗运行 [99,66,33,0] 四次去噪。[计时与权重文件大小](results/history_perturbation_calibrated_42_runtime.csv)
+
+低幅度实验的原脚本与完全匹配的权重存于提交 `6bdedeb`。从 `Corrector-no-gt` 复现校准实验。
+
+```bash
+source env.sh
+python -m error_transfer.history_perturbation_training audit --source-calibrated
+python -m error_transfer.history_perturbation_training train --source-calibrated
+python -m error_transfer.history_perturbation_score score --source-calibrated
+python -m error_transfer.history_perturbation_score summary --source-calibrated
+python -m error_transfer.history_perturbation_score probe --source-calibrated
+python -m error_transfer.history_perturbation_score runtime --source-calibrated
+```
+
 ## 在发布残差上直接协调均值与帧间变化 · 2026-12-02
 
 在同一个可共同训练的完整残差网络上，把原预测修正分成窗均值和逐帧变化。新增读出直接预测两分量的速度更新。均值读出接收标准化逐帧残差与实际拟发布速度四帧差的有符号乘积，波形读出用标准化修正均值调制同一速度差。对照删除跨分量乘积，或逆序重配其中的时间消息，保留直接的帧间变化输入。输出投影零初始化，全部新增分支均从逐元素相同的原发布值开始。实际两窗核验显示，后续损失达到前一窗的均值和波形读出。[模型与闭环训练](output_residual_coordination.py) · [实际梯度核验](results/output_residual_coordination_42_audit.json)

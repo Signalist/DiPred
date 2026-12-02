@@ -50,6 +50,8 @@
 
 直接作用于发布速度残差的分支已用相同预算验证。直接耦合相对原结构续训差为 +0.073%，相对等容量无交换差为 -0.0153%。暂停新增耦合读出。下一项检验让训练接触来自自身修正的时序受控历史时，能否通过真实未来速度监督增强后窗的独立修正。推理仍以实际单轨迹输入进行完整发布。[发布残差配对](results/output_residual_coordination_paired.csv) · [物理输出干预](results/output_residual_coordination_interventions.csv)
 
+保持架构的时序历史增强已完成低幅度与源集能量校准对照。校准剂量的顺序训练相对同预算普通续训差为 -0.0055%，条件扰动本身的误差响应也很小。暂停对自身完整修正波形继续调幅。下一项优先检验具备已验证后窗影响的实际新增纠正方向，而非将所有自身波形等同为有效干预。[源集剂量](results/history_perturbation_training_source_calibration.json) · [自主配对](results/history_perturbation_calibrated_paired.csv) · [同历史条件响应](results/history_perturbation_calibrated_probe_interaction.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

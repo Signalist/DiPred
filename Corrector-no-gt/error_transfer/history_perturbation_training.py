@@ -24,11 +24,20 @@ ARMS = ("ordered","reversed")
 AMPLITUDE = .5
 
 
-def perturbation(issued,raw,arm,sign):
+def protocol(calibrated):
+    if not calibrated:
+        return TAG,AMPLITUDE
+    source=R/f"{TAG}_source_calibration.json"
+    calibration=json.loads(source.read_text())
+    assert calibration["selection_data"]=="source only" and calibration["pilot_amplitude"]==AMPLITUDE
+    return "history_perturbation_calibrated",float(calibration["selected_amplitude"])
+
+
+def perturbation(issued,raw,arm,sign,amplitude=AMPLITUDE):
     correction = (issued-raw).detach()
     wave = correction-correction.mean(2,keepdim=True)
     timeline = wave if arm=="ordered" else wave.flip(2)
-    return (AMPLITUDE*sign)*timeline
+    return (amplitude*sign)*timeline
 
 
 def exposures(seed):
@@ -36,24 +45,24 @@ def exposures(seed):
     return list(zip(rng.integers(0,LEADS-1,STEPS).tolist(),rng.choice((-1,1),STEPS).tolist()))
 
 
-def paths(seed,arm):
-    stem=f"{TAG}_{seed}_{arm}"
+def paths(seed,arm,tag=TAG):
+    stem=f"{tag}_{seed}_{arm}"
     return ROOT/"weights"/f"{stem}.pt",ROOT/"weights"/f"{stem}_resume.pt",R/f"{stem}_curve.csv"
 
 
-def fit(native,source,dev,seed,arm):
+def fit(native,source,dev,seed,arm,tag=TAG,amplitude=AMPLITUDE):
     model,parent,_=load(native,"independent",seed)
     plan=training_plan(source,seed)
     pulses=exposures(seed)
     config=dict(seed=seed,arm=arm,parent=parent,steps=STEPS,unroll=LEADS,
                 schedule=signature(plan),exposures=hashlib.sha256(json.dumps(pulses).encode()).hexdigest(),
-                amplitude=AMPLITUDE,backbone=sha(CHECKPOINT),code=sha(Path(__file__)),
+                amplitude=amplitude,backbone=sha(CHECKPOINT),code=sha(Path(__file__)),
                 parameters=sum(p.numel() for p in model.parameters()))
     equal=torch.load(reference("field",seed)[1],map_location="cpu")
     assert config["parent"]==equal["config"]["parent"] and config["schedule"]==equal["config"]["schedule"]
     optimizer=torch.optim.AdamW(model.parameters(),lr=.0004,weight_decay=1.e-5)
     scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(optimizer,STEPS,eta_min=.00003)
-    selected,resume,curve_path=paths(seed,arm)
+    selected,resume,curve_path=paths(seed,arm,tag)
     offset,calls,elapsed,curve=0,0,0.,[]
     if resume.exists():
         state=torch.load(resume,map_location="cpu")
@@ -98,7 +107,7 @@ def fit(native,source,dev,seed,arm):
             train_field=train_field+error
             h=v
             if i==event:
-                changed=perturbation(v,raw,arm,sign)
+                changed=perturbation(v,raw,arm,sign,amplitude)
                 h=(v+changed).contiguous()
                 energy=changed.square().mean()
                 parent_error=(v.detach()-label).square().mean()
@@ -124,8 +133,8 @@ def fit(native,source,dev,seed,arm):
     assert calls==equal["calls"]
 
 
-def trained(native,seed,arm,last=False):
-    best,resume,_=paths(seed,arm)
+def trained(native,seed,arm,last=False,tag=TAG):
+    best,resume,_=paths(seed,arm,tag)
     picked,state=[torch.load(p,map_location="cpu") for p in (best,resume)]
     net,parent,_=load(native,"independent",seed)
     assert picked["config"]==state["config"] and state["step"]==STEPS
@@ -136,10 +145,10 @@ def trained(native,seed,arm,last=False):
     return net.eval(),dict(seed=seed,arm=arm,size=p.stat().st_size,sha256=sha(p),calls=state["calls"],
                           seconds=state["seconds"],steps=state["step"],selected=picked["step"],
                           schedule=state["config"]["schedule"],exposures=state["config"]["exposures"],
-                          parameters=state["config"]["parameters"])
+                          parameters=state["config"]["parameters"],amplitude=state["config"]["amplitude"])
 
 
-def audit(native,source,seed):
+def audit(native,source,seed,tag=TAG,amplitude=AMPLITUDE):
     sample=source.cases(40,"fit",seed)[0]
     truth=source.load([sample],40)
     initial=truth[:,:,:20].contiguous()
@@ -157,7 +166,7 @@ def audit(native,source,seed):
         first,raw=release(net,native,ctx,initial,0)
         losses=[]
         for arm in ARMS:
-            pulse=perturbation(first,raw,arm,-1)
+            pulse=perturbation(first,raw,arm,-1,amplitude)
             assert not pulse.requires_grad and float(pulse.abs().max())>0
             assert float(pulse.mean(2).abs().max())<1.e-7
             next_field,_=release(net,native,ctx,(first+pulse).contiguous(),20)
@@ -169,8 +178,8 @@ def audit(native,source,seed):
     assert all(v["gradient"]>0 for v in losses)
     assert abs(losses[0]["power"]-losses[1]["power"])<1.e-12
     assert all(not p.requires_grad for p in native.net.parameters())
-    proof=dict(seed=seed,file=sample["file"],traces=traces,arms=losses)
-    (R/f"{TAG}_{seed}_audit.json").write_text(json.dumps(proof,indent=2)+"\n")
+    proof=dict(seed=seed,file=sample["file"],amplitude=amplitude,traces=traces,arms=losses)
+    (R/f"{tag}_{seed}_audit.json").write_text(json.dumps(proof,indent=2)+"\n")
     print(proof,flush=True)
 
 
@@ -178,13 +187,15 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("task",choices=("audit","train"))
     p.add_argument("--seeds",nargs="+",type=int,default=(42,))
+    p.add_argument("--source-calibrated",action="store_true")
     a=p.parse_args()
+    tag,amplitude=protocol(a.source_calibrated)
     native=Native()
     source=Episodes("dipred","fit")
     dev=Episodes("dipred","dev") if a.task=="train" else None
     for seed in a.seeds:
         if a.task=="audit":
-            audit(native,source,seed)
+            audit(native,source,seed,tag,amplitude)
         else:
             for arm in ARMS:
-                fit(native,source,dev,seed,arm)
+                fit(native,source,dev,seed,arm,tag,amplitude)
