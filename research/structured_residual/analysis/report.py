@@ -189,10 +189,14 @@ def run_outputs(root, destination, partial):
     csv_write(destination / 'mechanism_metrics.csv', diagnostics)
     csv_write(destination / 'per_trajectory.csv', per_case)
     condition = []
-    for variable in ('re', 'aoa'):
-        for (seed, arm, segment, value), rows in grouped(per_case, ('seed', 'arm', 'segment', variable)).items():
-            condition.append({'seed': seed, 'arm': arm, 'segment': segment, 'condition': variable,
-                              'value': value, 'trajectories': len(rows), **{
+    for variables in (('re',), ('aoa',), ('re', 'aoa')):
+        keys = ('seed', 'arm', 'segment', *variables)
+        for (seed, arm, segment, *values), rows in grouped(per_case, keys).items():
+            labels = dict(zip(variables, values))
+            condition.append({'seed': seed, 'arm': arm, 'segment': segment, 'condition': '+'.join(variables),
+                              'value': ','.join(map(str, values)),
+                              're': labels.get('re', ''), 'aoa': labels.get('aoa', ''),
+                              'trajectories': len(rows), **{
                                   key: np.mean([r[key] for r in rows])
                                   for key in rows[0] if key.startswith(('mse', 'checkpoint_normalized_mse', 'common_mse'))
                               }})
