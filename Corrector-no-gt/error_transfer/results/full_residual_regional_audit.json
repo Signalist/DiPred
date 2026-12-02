@@ -1,0 +1,27 @@
+{
+  "runtime_matmul_tf32": true,
+  "coefficient_roundtrip_max": 0.0019152164459228516,
+  "double_roundtrip_max": 1.4868080455698873e-07,
+  "measured_wave_projection_relative_mse": 2.3803859019929933e-06,
+  "synthetic_target_frequencies": [
+    0.046875,
+    0.109375,
+    0.171875,
+    0.234375
+  ],
+  "recovered_frequencies": [
+    0.109375,
+    0.234375,
+    0.171875,
+    0.046875
+  ],
+  "relative_future_mse_ordered": 0.0005948614475682749,
+  "relative_future_mse_reversed": 1.0078651249091193,
+  "earlier_80_change_max": {
+    "joint20": 0.0,
+    "flow20": 0.0,
+    "local20": 0.0
+  },
+  "earlier_80_change_joint100": 3.9255522826841465,
+  "hidden_region_change_local20_interior": 4.440892098500626e-16
+}
