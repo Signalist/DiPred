@@ -1,12 +1,13 @@
 """Evaluate the compact full-residual candidate and controls on their own DiPred histories."""
 import argparse
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import torch
 
-from flow import CHECKPOINT, Native, sha
+from flow import CHECKPOINT, Native, records, sha
 from .contrast_evolution_score import components
 from .data import Episodes, ROOT
 from .full_residual import FullResidual, weights
@@ -97,16 +98,20 @@ def score(native,dev,arm,seed):
     print(arm,seed,"scored",len(part),len(changes),flush=True)
 
 
-def check_budget(seed):
-    plan=curriculum(Episodes("dipred","fit"),seed)
+def check_budget(seed,arms):
+    plan=curriculum(SimpleNamespace(rows=records("train")),seed)
     verified=verify_reference(plan,seed,"independent",INDEPENDENT_VARIANT)
-    assert verified and verify_reference(plan,seed,"temporal",ORDERED_VARIANT)
+    assert verified
+    if "ordered" in arms:
+        assert verify_reference(plan,seed,"temporal",ORDERED_VARIANT)
     calls=sum(4*len(x)*(n+d) for x,n,d in plan)
     simple=torch.load(paths(seed)[1],map_location="cpu")
     assert simple["config"]["schedule"]==schedule_digest(plan)
     assert simple["config"]["independent_reference"]==verified and simple["calls"]==calls
-    for kind in ("temporal","independent"):
-        path=weights(32,kind,"direct",seed,ORDERED_VARIANT if kind=="temporal" else INDEPENDENT_VARIANT)
+    candidates=[(kind,variant) for label,kind,variant in (
+        ("ordered","temporal",ORDERED_VARIANT),("independent","independent",INDEPENDENT_VARIANT)) if label in arms]
+    for kind,variant in candidates:
+        path=weights(32,kind,"direct",seed,variant)
         c=torch.load(path.with_name(path.stem+"_resume.pt"),map_location="cpu")
         assert c["backbone_sample_calls"]==calls and c["extra_label_calls"]==0
         assert [(p["start_window"],p["unroll"]) for p in c["progress"]]==[(n,d) for _,n,d in plan]
@@ -114,13 +119,16 @@ def check_budget(seed):
     return calls
 
 
-def summary(seeds):
+def summary(seeds,arms):
+    if "matched_simple" not in arms or "independent" not in arms:
+        raise ValueError("budget comparisons need both the matched Simple and independent architecture")
+    tag=TAG if set(arms)==set(ARMS) else f"{TAG}_independent_replication"
     outcome,changes,per_file=[],[],[]
     ledger=[]
     for seed in seeds:
-        calls=check_budget(seed)
+        calls=check_budget(seed,arms)
         ledger.append(dict(seed=seed,backbone_training_sample_calls=calls,extra_label_calls=0))
-        data={arm:pd.read_csv(R/f"{name(arm,seed)}_parts.csv.gz") for arm in ARMS}
+        data={arm:pd.read_csv(R/f"{name(arm,seed)}_parts.csv.gz") for arm in arms}
         refs={**data,**{arm:baseline(arm,seed,False) for arm in ("simple","pool_fixed","no_corrector")}}
         for arm,d in data.items():
             m=pd.read_csv(R/f"{name(arm,seed)}_change.csv.gz")
@@ -160,8 +168,8 @@ def summary(seeds):
                          p025=l,p975=h,files=len(f),better=int((f.mse<f.mse_ref).sum()),seeds=len(seeds)))
     table=pd.DataFrame(boot)
     for suffix,records in (("summary",outcome),("changes",changes),("paired",boot)):
-        pd.DataFrame(records).to_csv(R/f"{TAG}_{suffix}.csv",index=False)
-    (R/f"{TAG}_training_budget.json").write_text(json.dumps(ledger,indent=2)+"\n")
+        pd.DataFrame(records).to_csv(R/f"{tag}_{suffix}.csv",index=False)
+    (R/f"{tag}_training_budget.json").write_text(json.dumps(ledger,indent=2)+"\n")
     print(table.round(4).to_string(index=False),flush=True)
 
 
@@ -214,20 +222,69 @@ def runtime(native,dev,seed):
     print(t.groupby("arm").median(numeric_only=True).round(5).to_string(),flush=True)
 
 
+def audit(native,dev,seed):
+    initial=dev.load(dev.cases(200,"dev")[:1],0).contiguous()
+    trace=[]
+    rows=[]
+    probe=torch.Generator(device="cuda").manual_seed(641)
+    simple,_,_=load(native,"matched_simple",seed)
+    z=torch.randn(1,8,20,32,64,device="cuda",generator=probe)
+    meta=torch.randn(1,54,32,64,device="cuda",generator=probe)
+    dense=simple.net[0](torch.cat((z,meta.unsqueeze(2).expand(-1,-1,20,-1,-1)),dim=1))
+    factorized=simple.first_layer(z,meta)
+    torch.testing.assert_close(factorized,dense,rtol=2e-5,atol=1e-5)
+    parity=float((dense-factorized).abs().max())
+
+    def observe(_,args):
+        if len(trace)%4==0:
+            assert args[0].count_nonzero()==0
+        trace.append(int(args[1][0]))
+
+    hook=native.net.net.register_forward_pre_hook(observe)
+    try:
+        for arm in ARMS:
+            model,checksum,_=load(native,arm,seed)
+            trace.clear()
+            ctx=model.prepare(initial)
+            raw,a,c=model.issue(native,ctx,initial,0)
+            first=(raw+a+c).contiguous()
+            raw,a,c=model.issue(native,ctx,first,20)
+            gradient,=torch.autograd.grad((raw+a+c).square().mean(),first)
+            assert trace==[99,66,33,0]*2 and gradient.isfinite().all() and gradient.norm()>0
+            slots=[]
+            if arm!="matched_simple":
+                x=torch.randn(20,model.width,8,16,device="cuda",generator=probe)
+                with torch.no_grad():
+                    baseline_=model.blocks[0](x,1)
+                    altered=x.clone()
+                    altered[10]+=altered[10]*.1+.2
+                    d=(model.blocks[0](altered,1)-baseline_).abs().amax((1,2,3))
+                slots=d.nonzero().flatten().tolist()
+                assert slots==([9,10,11] if arm=="ordered" else [10])
+            rows.append(dict(arm=arm,seed=seed,params=sum(p.numel() for p in model.parameters()),
+                weight_sha256=checksum,native_labels=list(trace),later_to_first_gradient=float(gradient.norm()),
+                changed_encoded_frame_indices=slots,first_layer_max_discrepancy=parity if arm=="matched_simple" else None))
+    finally:
+        hook.remove()
+    assert all(not p.requires_grad for p in native.net.parameters())
+    (R/f"{TAG}_{seed}_audit.json").write_text(json.dumps(rows,indent=2)+"\n")
+    print(rows,flush=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("task",choices=("score","summary","runtime"))
+    p.add_argument("task",choices=("score","summary","runtime","audit"))
     p.add_argument("--seeds",nargs="+",type=int,default=(42,))
     p.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
     a=p.parse_args()
     if a.task=="summary":
-        summary(a.seeds)
+        summary(a.seeds,a.arms)
     else:
         n=Native()
         ds=Episodes("dipred","dev")
         for seed in a.seeds:
-            if a.task=="runtime":
-                runtime(n,ds,seed)
+            if a.task in ("runtime","audit"):
+                {"runtime":runtime,"audit":audit}[a.task](n,ds,seed)
             else:
                 for arm in a.arms:
                     score(n,ds,arm,seed)

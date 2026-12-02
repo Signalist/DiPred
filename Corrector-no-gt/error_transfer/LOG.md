@@ -1,5 +1,36 @@
 # 帧间修正的开发记录
 
+## 同容量、同信息的完整残差复核 · 2026-12-02
+
+此前达到较低开发误差的 32 通道解码特征网络，使用的是历史强修正器参照。这里重训以核对相对公平 Simple 的结构贡献。有序和独立两组均为 77,588 参数，均读入同一个初始观测、当前自主历史、已生成的当前原生场和同一次推理的最后解码特征。独立组移除两个时空块的显式邻帧特征读取，保留共同的历史编码和解码特征。新增同信息的 Simple 保留标准三层 3D 卷积，并扩宽到 77,496 参数。三组都在自身真实到达的历史上重新计算残差标签，训练种子为 42。历史有序权重的源代码指纹与当前版本不同，此表使用当前版本重跑的权重。[匹配 Simple 实现](matched_simple_control.py) · [分时段闭环](results/matched_full_comparison_summary.csv)
+
+三组共享 640 次更新、源起点和窗口展开顺序，训练使用前缀速度波动归一化与相同的源时间重采样。每组调用 65,900 次训练样本级去噪，直接使用速度监督，各自反馈自身发布。只有初始 20 帧真实速度可输入主干。主指标以原始时间间隔的开发文件在第 21–200 帧的物理 MSE 计算。[预算核验](results/matched_full_comparison_training_budget.json) · [去噪序列和梯度](results/matched_full_comparison_42_audit.json)
+
+| 结构 | 开发主指标 MSE | 相对同信息 Simple 的降幅 | 95% 文件配对区间 |
+| --- | ---: | ---: | ---: |
+| 匹配 Simple | 0.00031223 | 基准 | — |
+| 完整结构，去掉显式帧间交互 | 0.00030515 | +2.27% | [+1.53%, +3.50%] |
+| 完整结构，保留显式帧间交互 | 0.00030535 | +2.21% | [+0.85%, +3.96%] |
+
+去掉显式帧间交互的版本在 12 个开发文件中改善 11 个，三个 Re 的降幅为 +11.42%, +0.94%, +1.48%。首窗、第二窗、第 161–200 帧、第 201–400 帧相对同信息 Simple 的改善为 +0.25%, +3.91%, +4.10%, +6.45%。相对参数更小的正式双均值，该版主指标低 6.42%，该数字同时包含架构与输入配置的差异。[文件配对](results/matched_full_comparison_paired.csv)
+
+保留显式交互相对独立组的主指标变化为 -0.063%，区间 [-1.09%, +1.01%]。保留交互减少了窗内波动误差 0.214 个主指标百分点。在各自到达的原生历史上，四帧残差变化的解释率分别为 1.001% 和 0.721%，窗界前后五帧变化的解释率为 1.021% 和 1.850%。两个种类的变化分母由各自原生场实际生成的目标计算。现有证据支持完整结构的预测收益，显式帧间路径尚未额外改善主指标。[实际有符号变化](results/matched_full_comparison_changes.csv)
+
+单样本 200 帧在一张 A100-SXM4-80GB 上交错运行 15 次。去掉交互与保留交互的中位延迟为 82.09、83.57 ms，匹配 Simple 为 73.42 ms。三个模型此时的增量峰值显存分别为 19.73、19.73、20.82 MiB。各候选检查点的字节数也保存在计时数据中。第二种子已按预定条件进入去掉显式交互的结构与匹配 Simple 的有限复核，暂保留既有正式发布权重。[计时与存储](results/matched_full_comparison_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行，复现种子 42 的训练和自主闭环比较。
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_train --architecture decoder --interaction independent --loss-units prefix --rate-mode timing --seed 42
+python -m error_transfer.full_residual_train --architecture decoder --interaction temporal --loss-units prefix --rate-mode timing --seed 42 --variant decoderratetimingprefixmatched
+python -m error_transfer.matched_simple_control --seed 42
+python -m error_transfer.matched_full_score score
+python -m error_transfer.matched_full_score summary
+python -m error_transfer.matched_full_score runtime
+python -m error_transfer.matched_full_score audit
+```
+
 ## 单轨迹的四阶段响应与误差方向 · 2026-12-02
 
 在正式双均值模型已经到达的自主轨迹上，记录每窗原生去噪器在标签 99、66、33、0 给出的干净场估计。最后一个记录场与实际原生输出逐元素一致。每种子在 46 个源文件及 12 个开发文件的同一批起点上缓存分别 7,360、960 次样本级去噪调用。缓存保留完整的 20 个物理帧，在空间用 4×4 平均。这里的四阶段来自同一条生成轨迹。[缓存生成](joint_stage_trajectory.py) · [开发清单](results/joint_stage_trajectory_42_dev_inputs.json)

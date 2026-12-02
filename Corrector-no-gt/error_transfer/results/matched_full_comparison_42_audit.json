@@ -1,0 +1,65 @@
+[
+  {
+    "arm": "ordered",
+    "seed": 42,
+    "params": 77588,
+    "weight_sha256": "5d300c96865ceee8b6371387c149fcd2c0e9cc19dafe902ace93816f9e2e9cff",
+    "native_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "later_to_first_gradient": 0.010495059192180634,
+    "changed_encoded_frame_indices": [
+      9,
+      10,
+      11
+    ],
+    "first_layer_max_discrepancy": null
+  },
+  {
+    "arm": "independent",
+    "seed": 42,
+    "params": 77588,
+    "weight_sha256": "09a01ef94f4c80e44d9d2537694f84c7c0d61d5cace4501a092d23166c24e19a",
+    "native_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "later_to_first_gradient": 0.010820861905813217,
+    "changed_encoded_frame_indices": [
+      10
+    ],
+    "first_layer_max_discrepancy": null
+  },
+  {
+    "arm": "matched_simple",
+    "seed": 42,
+    "params": 77496,
+    "weight_sha256": "b68a66d4824ce77bc71fa2670c9229551730181ba1c4ba25d711f0c63c3917a2",
+    "native_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "later_to_first_gradient": 0.011327174492180347,
+    "changed_encoded_frame_indices": [],
+    "first_layer_max_discrepancy": 1.4781951904296875e-05
+  }
+]
