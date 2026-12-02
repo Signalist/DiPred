@@ -129,7 +129,12 @@ def publish(run, report, destination):
     if (run / 'run.log').is_file():
         copies['run.log'] = run / 'run.log'
     for name, source in copies.items():
-        shutil.copyfile(source, destination / name)
+        output = destination / name
+        if source.suffix == '.csv':
+            # Match the repository's CSV line-ending policy before hashing release tables.
+            output.write_bytes(source.read_bytes().replace(b'\r\n', b'\n'))
+        else:
+            shutil.copyfile(source, output)
     (destination / 'release_manifest.json').write_text(json.dumps({
         'archives': archives,
         'tables_and_receipts': {name: sha(destination / name) for name in sorted(copies)},

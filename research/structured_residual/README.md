@@ -12,11 +12,20 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=2
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 
+run=.cache/structured-residual-full
+summary=.cache/structured-residual-full-summary
+release=research/structured_residual/results/release
+
 python -m pytest -q research/structured_residual/test_protocol.py
 python -u -m research.structured_residual.run smoke --out .cache/structured-residual-smoke
-python -u -m research.structured_residual.run full --out .cache/structured-residual-full
-python -m research.structured_residual.analysis.report \
-  .cache/structured-residual-full .cache/structured-residual-report
+python -u -m research.structured_residual.run full --out "$run"
+python -u -m research.structured_residual.analysis.amplitude "$run"
+python -m research.structured_residual.analysis.verify_run "$run" "$summary"
+python -m research.structured_residual.analysis.data_audit "$summary/data_audit.json"
+python -m research.structured_residual.analysis.report "$run" "$summary"
+python -m research.structured_residual.analysis.replay bench "$run" "$summary/standalone_inference_costs.csv"
+python -m research.structured_residual.analysis.plot "$summary" "$summary"
+python -m research.structured_residual.analysis.release "$run" "$summary" "$release"
 ```
 
 `native` 只执行主干诊断，之后可在同一输出目录继续 `full`。`tune` 只执行调参，`formal` 读取同目录的正则选择文件后执行正式实验。完整训练结果以 `training.json` 原子落盘为准。重新执行会验证既有权重和输入哈希，跳过已完成的训练臂。未完成的训练臂从其共享热身权重重跑。分析默认要求三个种子全部完成，只有明确传入 `--partial` 才读取部分结果。
@@ -66,9 +75,6 @@ C 家族对同一随机种子载入逐位相同的监督热身权重与优化器
 
 ```bash
 python -m research.structured_residual.analysis.replay predict initial.pt prediction.pt --arm /path/to/trained_arm
-python -m research.structured_residual.analysis.replay bench .cache/structured-residual-full .cache/structured-residual-bench.csv
-python -m research.structured_residual.analysis.plot .cache/structured-residual-report .cache/structured-residual-report
-python -m research.structured_residual.analysis.data_audit .cache/structured-residual-report/data_audit.json
 ```
 
 当前证据见 [研究报告](REPORT.md)。
@@ -79,21 +85,9 @@ python -m research.structured_residual.analysis.data_audit .cache/structured-res
 
 [CA](analysis/amplitude.py) 使用同样的合法完整窗口和真实残差监督，学习每格点、每通道的窗均值修正及窗内共享的主干波动增益。增益由 CNN 学习，固定值和真实窗均值均未进入模型。CA、C0 和 R0 分别有 30,283、30,304 和 29,764 个参数。CA 保留相同上下文初始化、批次序列、学习率、优化和自身闭环缓存预算，输出头独立热身。该对照只做三个正式种子，不在开发集追加正则扫描。
 
-```bash
-python -u -m research.structured_residual.analysis.amplitude .cache/structured-residual-full
-python -m research.structured_residual.analysis.verify_run \
-  .cache/structured-residual-full .cache/structured-residual-report
-```
-
 将三种子的方向一致性、完整轨迹配对区间、后续帧和末段表现同时用于判断稳定收益。机制证据还需符合差分、打乱、重训移除依赖或均值和幅值对照的对应比较。单个领先种子或窗口不作稳定结论。
 
 完整输出通过校验后，可按训练种子分包原始结果和权重。每个压缩包的文件内容会按运行清单逐项核验。归档不包含输入轨迹或未来真值场。
-
-```bash
-python -m research.structured_residual.analysis.release \
-  .cache/structured-residual-full .cache/structured-residual-full-summary \
-  research/structured_residual/results/release
-```
 
 在空目录解开每个 `*.tar.gz` 即可恢复运行目录结构。模型权重路径为 `formal/<seed>/<arm>-<ratio>/model.pt`、`tuning/313/<arm>-<ratio>/model.pt` 或 `amplitude_control/<seed>/CA-0/model.pt`。训练与评估脚本所需的 `training.json`、分来源的评估数组、训练热身及所有可用输出随对应压缩包保存。`artifact_manifest.json` 记录原始文件哈希，`release_manifest.json` 记录包与汇总表哈希。`training_evidence.csv` 提供各阶段的实际梯度校准、有效覆盖、损失和用时。`correction_geometry_summary.csv` 提供各修正器输出的配对相似度。
 
