@@ -7,6 +7,7 @@ from flow import Native
 from .data import ROOT
 from .field_warp import warp
 from .full_residual_recurrence import ErrorRecurrence
+from .full_residual_resolution import TemporalResolution
 from .full_residual_context import PatchContext
 from .full_residual_support import PrefixSupport
 
@@ -60,7 +61,7 @@ class FullResidual(nn.Module):
         self.warp_action="moving"
         self.observe_geometry=None
         self.position_only=False
-        if architecture not in ("local","patch","support","decoder","issued","recurrence"):
+        if architecture not in ("local","patch","support","decoder","issued","recurrence","resolution","resolutionbag"):
             raise ValueError(architecture)
         self.architecture=architecture
         self.decoder_adapter=nn.Conv2d(48,width*2,1) if architecture in ("decoder","issued","recurrence") else None
@@ -72,8 +73,15 @@ class FullResidual(nn.Module):
         self.history=nn.Sequential(nn.Conv2d(86,width,3,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,stride=2,padding=1),nn.SiLU(),
                                    nn.Conv2d(width,width,3,padding=2,dilation=2))
-        self.future=nn.Conv2d(4,width,3,padding=1,stride=2)
-        self.blocks=nn.ModuleList([FrameBlock(width,lag,"independent" if architecture in ("patch","support","recurrence") else interaction) for lag in (1,4)])
+        if architecture in ("resolution","resolutionbag"):
+            mode="independent" if interaction=="independent" else "bag" if architecture=="resolutionbag" else "ordered"
+            self.resolution=TemporalResolution(width,mode)
+            self.future=nn.Conv2d(2,width,3,padding=1,stride=2)
+            self.blocks=nn.ModuleList()
+        else:
+            self.resolution=None
+            self.future=nn.Conv2d(4,width,3,padding=1,stride=2)
+            self.blocks=nn.ModuleList([FrameBlock(width,lag,"independent" if architecture in ("patch","support","recurrence") else interaction) for lag in (1,4)])
         self.decode=nn.Sequential(nn.Conv2d(width+4,width//2,3,padding=1),nn.SiLU(),nn.Conv2d(width//2,6 if geometry else 4,1))
         nn.init.zeros_(self.decode[-1].bias)
         nn.init.normal_(self.decode[-1].weight,std=.01)
@@ -117,7 +125,11 @@ class FullResidual(nn.Module):
         carrier=h if self.target=="blindfuture" else b
         bf=((carrier-mu)/scale).transpose(1,2)
         local=torch.cat((bf,self.lead.expand(n,-1,-1,ny,nx)),2).flatten(0,1)
-        z=(self.future(local).unflatten(0,(n,20))+env[:,None]).flatten(0,1)
+        if self.resolution is None:
+            z=(self.future(local).unflatten(0,(n,20))+env[:,None]).flatten(0,1)
+        else:
+            frame_features=self.future(bf.flatten(0,1)).unflatten(0,(n,20))
+            z=self.resolution(frame_features,env)
         if self.decoder_adapter is not None:
             if self.architecture=="issued":
                 # Forty per-frame component maps and eight legitimate summary maps.

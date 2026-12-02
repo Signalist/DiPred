@@ -317,6 +317,38 @@ python -m error_transfer.full_residual_head_space
 python -m error_transfer.full_residual_head_scale
 ```
 
+### 从整窗到单帧训练完整的速度残差
+
+三组各 98,836 个参数，分别在 20、10、5、1 帧尺度更新空间状态，最后逐帧输出完整残差。各层使用相同的初始观测、发布历史与本次主干速度。有序版在各区间计算均值与带符号的时间一阶矩；无序版把后者换成相对均值的平均绝对偏差；逐帧版各层只看本物理帧和共同历史。三组共享源起点、640 次优化、最多三窗的反向展开和 67,420 次原生去噪样本调用。干预第 17 个未来物理帧在有序与无序版均会影响最早五帧，在逐帧版影响为零。互换同一五帧区间中的两帧只明显改变有序版的远端响应。[尺度传递实现](full_residual_resolution.py) · [顺序和训练核验](results/full_residual_resolution_audit.json)
+
+| 自主模型 | 开发第 21–200 帧 MSE | 高于强参照 |
+| --- | ---: | ---: |
+| 逐帧独立 | 0.00031045 | 6.97% |
+| 无序幅度 | 0.00030749 | 5.95% |
+| 有序时间趋势 | 0.00030934 | 6.59% |
+
+有序相对逐帧版降低 0.356% 的 MSE，相对无序幅度版增加 0.603%。无序版的首窗、161–200 和 201–400 帧 MSE 分别比强参照高 1.09%、6.31%、6.06%，三个开发 Re 的主指标分别高 17.87%、10.32%、4.45%。A100 单例 H200 有序、无序、逐帧、强参照端到端中位耗时分别为 83.0、87.9、78.0、105.2 毫秒。前三组峰值已分配显存均为 33.52 MiB，开发只需原 DiPred 和各自的完整残差权重。[自主对照](results/full_residual_dev_400_contrasts.csv) · [端到端时间](results/full_residual_cost_resolution.json) · [原生调用和发布路径](results/full_residual_release_resolutionunits.json)
+
+把每条轨迹第 21–200 帧的实测误差精确分解为五个正交时间分量。强参照误差中，整段时间均值占 9.93%，各 20 帧窗均值相对整段均值的变化占 21.74%，10 帧和 5 帧的细节占 20.27% 和 25.22%，剩余逐帧细节占 22.85%。每例均核对各项之和重建物理 MSE。有序版沿自己的轨迹发布时，窗间均值变化相对强参照改善 0.077 个总 MSE 百分点，但整段时间均值差距达 6.406 个百分点。在同一强历史上重新预测，该版的窗间均值变化反而增加 0.272 个总 MSE 百分点。完整模型的时序设计仍未获得可重复的独立收益。[同历史与各自滚动的分解](results/full_residual_resolution_effect_summary.csv)
+
+另在同一文件取相隔至少 220 帧的两个起点，目标是两条轨迹上“误差如何随时间变化”的差。过去与未来各取两个互不重叠的十帧或二十帧段，避免目标与过去变化共用观测端点。源种子分别有 160、153 对轨迹，开发有 12 对。把真实过去变化加入可见历史后，第二窗开发十帧变化对比的 MSE 降低 3.81%、1.35%；留出源 Re 分别为 −0.21%、−0.69%。这里分母是强参照在起点间时间差上的误差功率。这个读出没有给出源／开发一致的窗间变化规律。[跨起点与不重叠时间段](results/full_residual_disjoint_drift_summary.csv)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_train --architecture resolution --interaction temporal --loss-units prefix
+python -m error_transfer.full_residual_train --architecture resolutionbag --interaction temporal --loss-units prefix
+python -m error_transfer.full_residual_train --architecture resolution --interaction independent --loss-units prefix
+python -m error_transfer.full_residual_score score --arms 32-temporal-direct-42-resolutionunits 32-temporal-direct-42-resolutionbagunits 32-independent-direct-42-resolutionunits
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+python -m error_transfer.full_residual_resolution_audit
+python -m error_transfer.full_residual_resolution_effect
+python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-resolutionunits 32-temporal-direct-42-resolutionbagunits 32-independent-direct-42-resolutionunits corrected --cost-suffix resolution
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant resolutionunits
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant resolutionbagunits
+python -m error_transfer.full_residual_disjoint_drift
+```
+
 ### 用 DiPred 对发布历史的导数传播上一窗的误差
 
 记当前强参照输入为上一窗完整发布值 h，原 DiPred 的单轨迹输出为 B(h)。在原始四次去噪中，沿一个给定的过去速度扰动 d 计算方向导数 J(h)d。它给出各物理帧的速度变化。一次正向自动微分可同时得到原始速度场与这一导数，需要额外的算术。本节直接使用实测残差监督读出，各窗口都用实际的强轨迹。[算子与物理顺序对照](full_residual_native_tangent.py)

@@ -104,6 +104,8 @@ def contrasts(h):
     pairs.extend((("32-temporal-direct-42-recurrenceunits","32-independent-direct-42-recurrenceunits"),
                   ("32-temporal-direct-42-recurrenceunits","32-temporal-direct-42-decoderunits")))
     pairs.append(("32-temporal-direct-42-decoderphasechangeprefix","32-temporal-direct-42-decoderphaseabsoluteprefix"))
+    pairs.extend((("32-temporal-direct-42-resolutionunits","32-independent-direct-42-resolutionunits"),
+                  ("32-temporal-direct-42-resolutionunits","32-temporal-direct-42-resolutionbagunits")))
     for candidate,control in (("coupled","matched"),("coupled","timing"),("timing","matched")):
         pairs.append((f"32-temporal-direct-42-decoderrate{candidate}prefix",
                       f"32-temporal-direct-42-decoderrate{control}prefix"))

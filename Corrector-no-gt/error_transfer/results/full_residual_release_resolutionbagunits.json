@@ -1,0 +1,38 @@
+{
+  "forecast_horizon": 200,
+  "physical_frame_seconds": 0.02,
+  "input_shape": [
+    1,
+    2,
+    20,
+    32,
+    64
+  ],
+  "forecast_shape": [
+    1,
+    2,
+    200,
+    32,
+    64
+  ],
+  "self_feedback_windows": 10,
+  "checked_denoiser_inputs": 40,
+  "labels_per_window": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "loaded_files": [
+    {
+      "file": "current.pt",
+      "bytes": 7443549,
+      "sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe"
+    },
+    {
+      "file": "full_residual_w32_temporal_direct_s42_resolutionbagunits.pt",
+      "bytes": 412757,
+      "sha256": "a1924945fd32a23f14af5acaf0286fc2b59ac61660320b84f2766c873730c054"
+    }
+  ]
+}

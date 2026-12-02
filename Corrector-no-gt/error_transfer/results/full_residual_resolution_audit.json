@@ -1,0 +1,43 @@
+{
+  "intervention": [
+    {
+      "arm": "ordered",
+      "parameters": 98836,
+      "distant_perturbation": 1.94949079741491e-05,
+      "within_five_swap": 1.466571120545268e-06,
+      "distant_gradient": 1.0579500667518005e-05
+    },
+    {
+      "arm": "bag",
+      "parameters": 98836,
+      "distant_perturbation": 1.6680172848282382e-05,
+      "within_five_swap": 1.7462298274040222e-10,
+      "distant_gradient": 6.782371201552451e-06
+    },
+    {
+      "arm": "independent",
+      "parameters": 98836,
+      "distant_perturbation": 0.0,
+      "within_five_swap": 0.0,
+      "distant_gradient": 0.0
+    }
+  ],
+  "training": {
+    "steps": [
+      640,
+      640,
+      640
+    ],
+    "optimizer_calls": [
+      67420,
+      67420,
+      67420
+    ],
+    "same_source_draw_state": true,
+    "extra_label_calls": [
+      0,
+      0,
+      0
+    ]
+  }
+}

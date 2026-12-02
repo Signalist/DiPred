@@ -1,0 +1,54 @@
+[
+  {
+    "arm": "32-temporal-direct-42-resolutionunits",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "calls": 40,
+    "self_feedback_windows": 10,
+    "learned_corrector_parameters": 98836,
+    "deployment_file_bytes": 412643,
+    "median_ms": 82.96133764088154,
+    "p90_ms": 83.14854018390179,
+    "peak_allocated_mib": 33.51513671875
+  },
+  {
+    "arm": "32-temporal-direct-42-resolutionbagunits",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "calls": 40,
+    "self_feedback_windows": 10,
+    "learned_corrector_parameters": 98836,
+    "deployment_file_bytes": 412757,
+    "median_ms": 87.88335137069225,
+    "p90_ms": 92.68707670271397,
+    "peak_allocated_mib": 33.51513671875
+  },
+  {
+    "arm": "32-independent-direct-42-resolutionunits",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "calls": 40,
+    "self_feedback_windows": 10,
+    "learned_corrector_parameters": 98836,
+    "deployment_file_bytes": 412757,
+    "median_ms": 78.04976776242256,
+    "p90_ms": 82.96451158821583,
+    "peak_allocated_mib": 33.51513671875
+  },
+  {
+    "arm": "corrected",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "batch": 1,
+    "horizon": 200,
+    "calls": 40,
+    "self_feedback_windows": 10,
+    "learned_corrector_parameters": null,
+    "deployment_file_bytes": null,
+    "median_ms": 105.21308705210686,
+    "p90_ms": 105.87606839835644,
+    "peak_allocated_mib": 59.18310546875
+  }
+]
