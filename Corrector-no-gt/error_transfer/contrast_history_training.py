@@ -41,9 +41,14 @@ def direction(complete,simple,arm):
     dims = (1,2,3,4)
     a = delta.square().sum(dims,keepdim=True)
     b = own.square().sum(dims,keepdim=True)
-    # For an exactly constant correction use a non-identity shift of the contrast.
-    scaled = own*(a/b.clamp_min(torch.finfo(b.dtype).tiny)).sqrt()
-    return torch.where(b>0,scaled,delta.roll(1,2))
+    # A constant correction may leave a nonzero subtraction roundoff after centering.
+    # Use the shifted contrast when the own-wave norm is within that numerical floor.
+    precision = torch.finfo(b.dtype)
+    floor = (complete.square().sum(dims,keepdim=True)*(4*precision.eps)**2).clamp_min(precision.tiny)
+    measurable = b>floor
+    safe = torch.where(measurable,b,torch.ones_like(b))
+    scaled = own*(a/safe).sqrt()
+    return torch.where(measurable,scaled,delta.roll(1,2))
 
 
 def matched_release(net,native,ctx,h,t,simple,simple_ctx):
@@ -210,6 +215,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("task",choices=("audit","train"))
     p.add_argument("--seeds",type=int,nargs="+",default=(42,))
+    p.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
     a=p.parse_args()
     n=Native()
     source=Episodes("dipred","fit")
@@ -220,5 +226,5 @@ if __name__=="__main__":
         if a.task=="audit":
             audit(n,source,seed,simple,simple_parent)
         else:
-            for arm in ARMS:
+            for arm in a.arms:
                 fit(n,source,dev,seed,arm,simple,simple_parent)

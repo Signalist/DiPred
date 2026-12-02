@@ -30,10 +30,10 @@ def outpath(seed,arm,action,suffix,tag=TAG):
     return R/f"{tag}_{seed}_{arm}_{action}_{suffix}.csv.gz"
 
 
-def score(native,dev,seed,tag=TAG):
-    for arm in ALTS:
-        net,meta=model_for(native,seed,arm,tag=tag)
-        if tag!=TAG and arm not in ARMS:
+def score(native,dev,seed,tag=TAG,learners=ARMS,loader=model_for):
+    for arm in (*learners,"field","simple","parent"):
+        net,meta=loader(native,seed,arm,tag=tag)
+        if tag!=TAG and arm not in learners:
             references=[outpath(seed,arm,"normal",part,TAG) for part in ("parts","motion")]
             if all(p.is_file() for p in references):
                 verified=[pd.read_csv(p) for p in references]
@@ -43,13 +43,20 @@ def score(native,dev,seed,tag=TAG):
                         shutil.copy2(original,outpath(seed,arm,"normal",part,tag))
                     print("score",seed,arm,"reuses identical natural rollout",flush=True)
                     continue
-        actions=("normal","last") if arm in ARMS and meta["selected"]!=meta["steps"] else ("normal",)
+        actions=("normal","last") if arm in learners and meta["selected"]!=meta["steps"] else ("normal",)
         for action in actions:
             if action=="last":
-                net,meta=model_for(native,seed,arm,True,tag)
+                net,meta=loader(native,seed,arm,True,tag)
+            paths = [outpath(seed,arm,action,suffix,tag) for suffix in ("parts","motion")]
+            if all(p.is_file() for p in paths):
+                cached = [pd.read_csv(p) for p in paths]
+                if all(len(d)==n and d.weight_sha256.eq(meta["sha256"]).all() and d.batch_size.eq(BATCH).all()
+                       for d,n in zip(cached,(144,936))):
+                    print("score",seed,arm,action,"reuses verified rollout",flush=True)
+                    continue
             part,motion=rollout_rows(native,dev,net)
-            for rows,suffix in ((part,"parts"),(motion,"motion")):
-                save(rows,outpath(seed,arm,action,suffix,tag),meta)
+            for rows,path in zip((part,motion),paths):
+                save(rows,path,meta)
             print("score",seed,arm,action,len(part),len(motion),flush=True)
 
 
@@ -124,18 +131,18 @@ def aggregate(rows,cols):
     return rows.groupby(["condition","file"])[cols].mean().groupby(level=0).mean()
 
 
-def summarize(seeds,tag=TAG):
+def summarize(seeds,tag=TAG,learners=ARMS,loader=model_for):
     comparisons,detail,changes,budget=[],[],[],[]
     for seed in seeds:
         tables={}
-        for arm in ALTS:
-            _,meta=model_for(None,seed,arm,tag=tag)
+        for arm in (*learners,"field","simple","parent"):
+            _,meta=loader(None,seed,arm,tag=tag)
             if arm!="parent":
                 budget.append(meta)
-            actions=("normal","last") if arm in ARMS and meta["selected"]!=meta["steps"] else ("normal",)
+            actions=("normal","last") if arm in learners and meta["selected"]!=meta["steps"] else ("normal",)
             for action in actions:
                 label=arm if action=="normal" else f"{arm}_last"
-                expected=model_for(None,seed,arm,action=="last",tag)[1]["sha256"] if action=="last" else meta["sha256"]
+                expected=loader(None,seed,arm,action=="last",tag)[1]["sha256"] if action=="last" else meta["sha256"]
                 tab=pd.read_csv(outpath(seed,arm,action,"parts",tag))
                 assert len(tab)==144 and tab.batch_size.eq(BATCH).all() and tab.weight_sha256.eq(expected).all()
                 tables[label]=tab
@@ -150,7 +157,7 @@ def summarize(seeds,tag=TAG):
                     for re,q in [("equal_Re",condition.mean()),*condition.iterrows()]:
                         changes.append(dict(seed=seed,arm=label,kind=kind,condition=re,mse=q.mse,energy=q.energy,
                                             explained_pct=100*(1-q.mse/q.energy)))
-        for candidate in ("ordered","reversed","ordered_last","reversed_last"):
+        for candidate in (*learners,*(f"{k}_last" for k in learners)):
             if candidate not in tables:
                 continue
             for control in tables:
@@ -170,13 +177,13 @@ def summarize(seeds,tag=TAG):
     b=pd.DataFrame(budget)
     assert b.groupby("seed").calls.nunique().eq(1).all() and b.groupby("seed").schedule.nunique().eq(1).all()
     assert b.query('arm!="simple"').parameters.nunique()==1
-    assert b.query('arm in @ARMS').groupby("seed").exposures.nunique().eq(1).all()
+    assert b[b.arm.isin(learners)].groupby("seed").exposures.nunique().eq(1).all()
     for key,rows in (("budget",b),("summary",detail),("changes",changes),("paired",out)):
         pd.DataFrame(rows).to_csv(R/f"{tag}_{key}.csv",index=False)
     print(pd.DataFrame(out).query('seed=="combined" and lo==21 and hi==200').round(5).to_string(index=False),flush=True)
 
 
-def probe_summary(rows,tag=TAG):
+def probe_summary(rows,tag=TAG,candidate="ordered",controls=("field","reversed"),directions=("ordered","reversed")):
     fields=["mse","within","native_response","released_response","cancellation_dot","corrector_response"]
     entries=[]
     indexed=pd.concat((rows.assign(pulse_at="all"),rows.assign(pulse_at=rows.t.astype(str))))
@@ -194,10 +201,10 @@ def probe_summary(rows,tag=TAG):
         for seed in [*sorted(t.seed.unique()),"combined"]:
             q=t if seed=="combined" else t[t.seed.eq(seed)]
             m=q.groupby(["condition","file","learner"]).mse.mean().unstack("learner")
-            for control in ("field","reversed"):
+            for control in controls:
                 v=(-m).assign(field_energy=m[control])
-                results.append(dict(seed=seed,role=role,intervention=kind,pulse_at=when,candidate="ordered",control=control,
-                                    **gain_difference(v,"ordered",control)))
+                results.append(dict(seed=seed,role=role,intervention=kind,pulse_at=when,candidate=candidate,control=control,
+                                    **gain_difference(v,candidate,control)))
     final=pd.DataFrame(results)
     final.to_csv(R/f"{tag}_probe_paired.csv",index=False)
     print(final.query('seed=="combined" and pulse_at=="all"').round(5).to_string(index=False),flush=True)
@@ -207,12 +214,12 @@ def probe_summary(rows,tag=TAG):
         for seed in [*sorted(b.seed.unique()),"combined"]:
             s = b if seed=="combined" else b[b.seed.eq(seed)]
             m = s.groupby(["condition","file","learner","intervention"]).mse.mean().unstack(["learner","intervention"])
-            for arm in ("ordered","reversed"):
-                ordered_response = m["ordered",arm]-m["ordered","nominal"]
-                for control in ("field","reversed"):
+            for arm in directions:
+                candidate_response = m[candidate,arm]-m[candidate,"nominal"]
+                for control in controls:
                     ref = m[control,"nominal"]
                     control_response = m[control,arm]-ref
-                    f=pd.DataFrame(dict(gain=control_response-ordered_response,zero=0.,field_energy=ref))
+                    f=pd.DataFrame(dict(gain=control_response-candidate_response,zero=0.,field_energy=ref))
                     contrasts.append(dict(seed=seed,role=role,pulse_at=when,intervention=arm,control=control,
                                           **gain_difference(f,"gain","zero")))
     q=pd.DataFrame(contrasts)
@@ -232,10 +239,10 @@ def summarize_geometry(rows,tag):
     pd.DataFrame(output).to_csv(R/f"{tag}_probe_geometry.csv",index=False)
 
 
-def runtime(native,dev,seed,tag=TAG):
+def runtime(native,dev,seed,tag=TAG,learners=ARMS,loader=model_for):
     heads={}
-    for arm in ALTS:
-        net,meta=model_for(native,seed,arm,tag=tag)
+    for arm in (*learners,"field","simple","parent"):
+        net,meta=loader(native,seed,arm,tag=tag)
         heads[arm]=(net,meta["sha256"],meta["size"])
     x=dev.load(dev.cases(200,"dev")[:1],0).contiguous()
     values=timing_rows(native,seed,heads,x)

@@ -52,6 +52,8 @@
 
 保持架构的时序历史增强已完成低幅度与源集能量校准对照。校准剂量的顺序训练相对同预算普通续训差为 -0.0055%，条件扰动本身的误差响应也很小。暂停对自身完整修正波形继续调幅。下一项优先检验具备已验证后窗影响的实际新增纠正方向，而非将所有自身波形等同为有效干预。[源集剂量](results/history_perturbation_training_source_calibration.json) · [自主配对](results/history_perturbation_calibrated_paired.csv) · [同历史条件响应](results/history_perturbation_calibrated_probe_interaction.csv)
 
+用完整模型与 Simple 同历史的时序修正差直接扰动源训练，已在等能量反序及自身波形对照下通过。自然滚动相对普通续训仅下降 0.0224% MSE。共享到达历史上，差波形训练对原序扰动引起的额外误差，相对反序训练减少 0.00226 个参照 MSE 百分点，12 个开发文件均改善。下一项直接给同一时刻的成对扰动历史提供共同真实速度监督，检验成对训练能否放大这个已测到的响应差并转移到自然闭环。[自主配对](results/contrast_history_training_paired.csv) · [扰动的额外误差配对](results/contrast_history_training_probe_interaction.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

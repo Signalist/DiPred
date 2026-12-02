@@ -1,5 +1,29 @@
 # 帧间修正的开发记录
 
+## 用完整模型与 Simple 的时序修正差扰动训练历史 · 2026-12-02
+
+从同一初始状态和同一次原生样本读取两个已匹配修正头。在训练的一个随机父窗内，取当前完整修正减等信息 Simple 修正的差，去掉逐格的 20 帧均值。用这一时序方向的正或负改变后续反馈历史，并对照该方向的反序以及等能量自身波形。相同训练样本、闭环长度、干预位置和符号。完整模型收到额外的 Simple 输出只用于形成训练历史，其训练标签始终是实际未来速度。实际部署无额外修正头，各臂的推理结构均为 77,588 参数的原完整模型。每组训练 160 步、20,544 次样本级原生去噪，增强组另算 640 次样本级 Simple 修正，无额外主干调用。[训练与闭环反馈](contrast_history_training.py) · [预算](results/contrast_history_training_budget.csv)
+
+当自身修正近乎恒定时，等能量对照用时间移位的差波形作为回退，避免将舍入误差放大为均值变化。修正回退后重新训练了自身波形控制，开发主指标绝对变化 2.86e-11，以重跑权重评分。 同一前窗的三种干预均通过原生去噪序列、均值、能量和后窗梯度核验。原序与反序的波形运算在回退修正前后相同，对应训练源码和初始检查点已在 `fc751a8` 留档。[两窗核验](results/contrast_history_training_42_audit.json) · [重跑核验](results/contrast_history_training_42_own_replay.json)
+
+种子 42 的每臂自然滚动 400 帧。第 21–200 帧中，差波形训练相对匹配 Simple 降低 2.361% MSE，相对同预算普通续训降低 0.0224%，文件配对区间 [-0.0317%, +0.2101%]。相对同能量自身波形及反序训练的降幅分别为 0.0272% 和 0.0019%，配对区间均跨零。第 201–400 帧相对 Simple 降低 6.15%。[自主配对](results/contrast_history_training_paired.csv) · [时段和工况](results/contrast_history_training_summary.csv)
+
+在 24 个开发起点的三个预设窗口，冻结相同到达历史并共享各个被扰动历史的下一窗主干场。先扣除各修正器对未扰动历史的 MSE 差，再比较时序扰动引起的下一窗额外误差。原序差波形训练相对普通续训、反序训练、等能量自身波形训练分别减小 0.01351、0.00226、0.00971 个参照 MSE 百分点，三个比较均改善全部 12 个开发文件。相对反序训练的配对区间为 [0.00098, 0.00539]。同一个原序差波形在下一窗造成的原生场变化中，差波形训练抵消 28.62% 的能量，普通续训抵消 27.72%。说明模型对所施加时序方向的响应有可测改变，幅度尚未转化为稳定的自然闭环主指标提升。[扰动的额外误差配对](results/contrast_history_training_probe_interaction.csv) · [原生与发布响应](results/contrast_history_training_probe_summary.csv)
+
+单样本 A100 上，200 帧推理的中位耗时为差波形训练 82.80 ms、普通续训 83.50 ms，增量峰值显存均为 19.10 MiB。训练和推理预算分开记录。[计时与存储](results/contrast_history_training_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行下列命令。原序和反序已随 `fc751a8` 发布，复用时只调用 `train --arms own` 复现受回退修正的这一训练。
+
+```bash
+source env.sh
+python -m error_transfer.contrast_history_training audit
+python -m error_transfer.contrast_history_training train --arms own
+python -m error_transfer.contrast_history_score score
+python -m error_transfer.contrast_history_score summary
+python -m error_transfer.contrast_history_score probe
+python -m error_transfer.contrast_history_score runtime
+```
+
 ## 自主训练历史中的时序扰动 · 2026-12-02
 
 沿用完整残差Corrector。在源训练六窗展开中，每次选择一个有后继窗的发布，将自身修正去掉时间均值后乘固定符号和幅度，只加入反馈历史。原发布仍接受该窗真实速度监督，后窗根据实际到达历史重新采样，再用对应真实速度监督。顺序组保留扰动的物理帧序，反序组仅对这个波形倒序。两者的训练起点、扰动位置、符号及计算预算匹配。扰动本身不接受梯度，后窗梯度仍经实际发布场返回前窗。实际两窗核验得到非零梯度，等历史下两种扰动保持同一窗均值及能量。种子 42 训练各 160 次更新、20,544 次样本级调用。推理用原完整模型的常规单轨迹滚动。[训练代码](history_perturbation_training.py) · [两窗核验](results/history_perturbation_calibrated_42_audit.json) · [匹配预算](results/history_perturbation_calibrated_budget.csv)
