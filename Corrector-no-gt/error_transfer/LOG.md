@@ -1,5 +1,28 @@
 # 帧间修正的开发记录
 
+## 在发布残差上直接协调均值与帧间变化 · 2026-12-02
+
+在同一个可共同训练的完整残差网络上，把原预测修正分成窗均值和逐帧变化。新增读出直接预测两分量的速度更新。均值读出接收标准化逐帧残差与实际拟发布速度四帧差的有符号乘积，波形读出用标准化修正均值调制同一速度差。对照删除跨分量乘积，或逆序重配其中的时间消息，保留直接的帧间变化输入。输出投影零初始化，全部新增分支均从逐元素相同的原发布值开始。实际两窗核验显示，后续损失达到前一窗的均值和波形读出。[模型与闭环训练](output_residual_coordination.py) · [实际梯度核验](results/output_residual_coordination_42_audit.json)
+
+三个新增读出各 78,772 个参数，与原三层匹配 Simple 的 77,496 个参数接近。原结构正常续训和 Simple 续训使用相同的源起点、六窗反传、160 次更新及 20,544 次样本级训练去噪。新增读出使用 0.0016 学习率，原完整结构使用 0.0004，三个新增模型的学习率完全相同。各臂在相同四样本推理批量上独立滚动 400 帧，核验每窗原四次去噪。[续训预算](results/output_residual_coordination_budget.csv) · [种子 42 曲线](results/output_residual_coordination_42_coupled_curve.csv)
+
+开发主指标中，直接耦合相对相同预算 Simple 的 MSE 降幅为 2.410%，相对等预算原结构正常续训为 +0.073%，95% 文件配对区间 [-0.030%, +0.133%]。等容量无交换对照的配对差为 -0.0153%，消息反序对照为 +0.0058%。相对原始完整结构差为 +0.144%，第 201–400 帧相对 Simple 改善为 +5.98%。[自主配对](results/output_residual_coordination_paired.csv) · [时段和工况](results/output_residual_coordination_summary.csv)
+
+在同一个已训练模型的四个固定到达时刻，对新增场作干预。整个新增场的能量占当前整体剩余 MSE 的 0.00723%，直接删掉它使当窗 MSE 改变 +0.04581%。只取消交叉消息的扰动能量比例为 0.00096%，当窗 MSE 改变 -0.00848%。这次直接读出确实发布了可测的修正，等容量对照仍未支持交叉乘积有独立收益。暂停扩展这条读出。[同历史物理输出干预](results/output_residual_coordination_interventions.csv) · [时序残差误差](results/output_residual_coordination_changes.csv)
+
+单样本 200 帧 A100 中位耗时为直接耦合 92.93 ms、原完整结构 84.24 ms、匹配 Simple 75.11 ms；增量峰值显存分别为 19.10、19.10、20.20 MiB。冻结主干的单轨迹预算相同。[计时与存储](results/output_residual_coordination_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。匹配 Simple 和原结构续训检查点已随此前实验发布。
+
+```bash
+source env.sh
+python -m error_transfer.output_residual_coordination audit
+python -m error_transfer.output_residual_coordination train
+python -m error_transfer.output_residual_score score
+python -m error_transfer.output_residual_score summary
+python -m error_transfer.output_residual_score runtime
+```
+
 ## 窗均值与有符号帧间变化的可学习交换 · 2026-12-02
 
 保持原完整残差主体和原生解码输入，用最后一个空间块后的小型读出预测两种潜在更新。均值通路接收帧间变化与当前逐帧偏差的有符号乘积，逐帧通路以当前窗均值调制四帧时差。两个输出投影零初始化，与同一原模型逐元素得到相同的初始发布。对照分别移除双向交换、只把进入交换的有符号消息逆序、用同容量逐帧读出代替时间模块。后两组保留正常直接残差通路。所有新结构各 78,868 参数，原三层匹配 Simple 为 77,496 参数。每组种子 42 从各自已匹配的历史检查点继续训练 240 步，使用相同源起点、六窗反传与 30,656 次样本级训练去噪调用。所有评价检查到每窗 [99,66,33,0] 四次原生调用。[实现](conditional_window_corrector.py) · [续训预算](results/conditional_window_corrector_budget.csv) · [实际后窗梯度](results/conditional_window_corrector_exchange_audit.json)

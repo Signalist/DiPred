@@ -52,6 +52,16 @@ def score(native,dev,seed,arm,action):
                for d,n in zip(old,(144,936))):
             print(seed,arm,action,"reuses verified rollout rows",flush=True)
             return
+    outputs,motions = rollout_rows(native,dev,model)
+    for path,rows in zip(paths_to_write,(outputs,motions)):
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        pd.DataFrame(rows).assign(weight_sha256=digest,batch_size=BATCH).to_csv(tmp,index=False,compression="gzip")
+        tmp.replace(path)
+    print(seed,arm,action,len(outputs),len(motions),flush=True)
+
+
+@torch.inference_mode()
+def rollout_rows(native,dev,model,inspect=None):
     stages = []
     outputs = []
     motions = []
@@ -75,6 +85,8 @@ def score(native,dev,seed,arm,action):
                 h, raw = release(model,native,ctx,h,t)
                 assert stages==[99,66,33,0] and h.isfinite().all()
                 y = seq[:,:,20+t:40+t]
+                if inspect is not None:
+                    inspect(keys,t,h,y)
                 errors.append(h-y)
                 estimated = h-raw
                 target = y-raw
@@ -96,11 +108,7 @@ def score(native,dev,seed,arm,action):
                     outputs.append(dict(**key,lo=lo,hi=hi,**c))
     finally:
         hook.remove()
-    for path,rows in zip(paths_to_write,(outputs,motions)):
-        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-        pd.DataFrame(rows).assign(weight_sha256=digest,batch_size=BATCH).to_csv(tmp,index=False,compression="gzip")
-        tmp.replace(path)
-    print(seed,arm,action,len(outputs),len(motions),flush=True)
+    return outputs,motions
 
 
 def summarize(seeds):
@@ -178,7 +186,13 @@ def timing(native,dev,seed):
         active[arm] = (model,meta["weight_sha256"],paths(seed,arm)[0].stat().st_size)
     active["parent"] = load(native,"independent",seed)
     x = dev.load(dev.cases(200,"dev")[:1],0).contiguous()
+    out = timing_rows(native,seed,active,x)
+    out.to_csv(R/f"{TAG}_{seed}_runtime.csv",index=False)
+    print(out.groupby("arm").median(numeric_only=True).round(5).to_string(),flush=True)
 
+
+@torch.inference_mode()
+def timing_rows(native,seed,active,x):
     def rollout(arm):
         model = active[arm][0]
         ctx = model.prepare(x)
@@ -210,9 +224,7 @@ def timing(native,dev,seed):
                              params=params,parameter_bytes=4*params,checkpoint_bytes=size,weight_sha256=digest,
                              device=torch.cuda.get_device_name()))
             del x_end
-    out = pd.DataFrame(rows)
-    out.to_csv(R/f"{TAG}_{seed}_runtime.csv",index=False)
-    print(out.groupby("arm").median(numeric_only=True).round(5).to_string(),flush=True)
+    return pd.DataFrame(rows)
 
 
 if __name__=="__main__":
