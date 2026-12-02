@@ -1,0 +1,76 @@
+[
+  {
+    "seed": 42,
+    "native_trace": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "history_grad": 0.0004044400411657989,
+    "state_grad": 2.714972708872665e-07,
+    "phase_test_error": 8.881784197001252e-16,
+    "logical_state_bytes": 32768,
+    "arms": {
+      "phase": {
+        "calls": 18672,
+        "plan": "469bde50365f92f4a5589c6b3c2e3e70493f125f39a3a645d9746b9603f33dd5",
+        "params": 7692,
+        "selected_bytes": 35635
+      },
+      "amplitude": {
+        "calls": 18672,
+        "plan": "469bde50365f92f4a5589c6b3c2e3e70493f125f39a3a645d9746b9603f33dd5",
+        "params": 7692,
+        "selected_bytes": 35683
+      },
+      "reset": {
+        "calls": 18672,
+        "plan": "469bde50365f92f4a5589c6b3c2e3e70493f125f39a3a645d9746b9603f33dd5",
+        "params": 7692,
+        "selected_bytes": 35635
+      }
+    }
+  },
+  {
+    "seed": 7,
+    "native_trace": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "history_grad": 0.00047852229909040034,
+    "state_grad": 2.7428151838648773e-07,
+    "phase_test_error": 8.881784197001252e-16,
+    "logical_state_bytes": 32768,
+    "arms": {
+      "phase": {
+        "calls": 18648,
+        "plan": "8c267897474f251b8982dff04dc739aafa8c6b6eee5def38abc5c1809919d333",
+        "params": 7692,
+        "selected_bytes": 35623
+      },
+      "amplitude": {
+        "calls": 18648,
+        "plan": "8c267897474f251b8982dff04dc739aafa8c6b6eee5def38abc5c1809919d333",
+        "params": 7692,
+        "selected_bytes": 35671
+      },
+      "reset": {
+        "calls": 18648,
+        "plan": "8c267897474f251b8982dff04dc739aafa8c6b6eee5def38abc5c1809919d333",
+        "params": 7692,
+        "selected_bytes": 35623
+      }
+    }
+  }
+]

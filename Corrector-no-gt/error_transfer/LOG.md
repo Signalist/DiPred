@@ -1,5 +1,66 @@
 # 帧间修正的开发记录
 
+## 单轨迹残差的相位与幅值 · 2026-12-02
+
+上一轮一次符号干预留下的远期扰动约 99.4% 落在窗均值。本轮检查有无另一条可预测的帧内相位误差。每个窗口以双时间均值已发布速度的窗内波动为载体，沿 20 个物理帧作离散希尔伯特变换，得到与原波形正交的方向。变换的周期延拓仅用于表示当窗波形。另用原生速度与当前已发布历史在相同帧号上的差值作为载体对照。整个实验只用 46 个源文件和 12 个开发文件。每种子使用 92 个源起点和 24 个原开发起点。以下数对依次为种子 42、7。[特征、分割与真值拟合](residual_quadrature_data.py)
+
+### 同历史上可拟合的相位以及时间迁移
+
+在每个速度分量的 4×4 区域，共用两个幅度限制为 [−1,1] 的有符号系数。只调幅值的对照使用载体本身，另一组同时投影到载体及其正交分量。在同历史的第 21–200 帧，真实误差求得的相位分量相对只调幅值能再降低 +4.718 / +4.706 个全场 MSE 百分点。以原生速度相对历史的差作载体时为 +5.044 / +4.913 个百分点。允许同期真值选择系数，足以衡量相位表示所能解释的部分。
+
+只用前十帧真值拟合，用后十帧评价，已发布波形的只调幅值收益为 -0.747% / -0.811%，同时拟合相位为 -1.324% / -1.190%。训练只用源文件拟合一个二维跨窗桥接，将前一窗**真实误差**的系数送到下一窗相同位置，开发 MSE 变化为 -0.130% / -0.201%。用两个窗口的单轨迹速度解析波形先对齐相位，再使用匹配训练的桥接，结果为 -0.113% / -0.142%。其它起点、相反旋转以及 40、60 帧的干预也有记录。这里使用真实残差的两项实验都在同历史离线运行。[同期与前后半窗](results/residual_quadrature_oracle_summary.csv) · [跨窗相对相位对齐](residual_quadrature_memory.py) · [跨窗实测结果](results/residual_quadrature_memory_summary.csv)
+
+### 学习读出及闭环因果对照
+
+相位与幅值两臂都接收相同的原生单轨迹、实际历史、已经发布的速度、载体及其正交分量。各臂用相同卷积控制可学习的四通道局部状态，同时输出五帧分段水平与有符号波动。两臂增加量的最大系数范数一致，幅值臂将两个输出系数折回同一方向。对照重训时可以逐窗清空状态。宽度 12、24 各做 480 步共同历史训练。在较宽组，相位相对幅值的同历史全场收益差为 -0.076, +0.069 个百分点。在宽度 12 的相位模型内部直接关闭相位项，同历史的实际独立收益为 -0.006% / +0.026%。
+
+随后用同一结构做 320 步辅助监督对比，两臂显式惩罚真值速度残差投影在正交方向或同相方向的误差。直接监督正交方向后，关闭该项所对应的全场收益为 +0.014 / +0.007 个百分点，对照为 +0.010 / +0.017。模型选择规则、计算量与数据匹配，真值只用于损失。[相位与幅值架构](residual_quadrature.py) · [辅助投影损失](residual_quadrature_supervision.py)
+
+宽度 12 的三臂还接受 240 步自主三窗训练，训练标签由各自实际到达的预测重新生成。新增源去噪样本调用为 18,672 / 18,648。每个臂随后各自滚动 400 帧，再复测相同开发文件的三个其它起点。指标为第 21–200 帧物理 MSE。原始 Simple 与正式双均值参数及训练预算较小，它们只在本表中提供整体差异，独立机制以内部预算匹配对照为依据。[闭环训练](residual_quadrature_closed.py)
+
+| 相位版的对照 | 开发降幅 | 95% 文件配对区间 | 额外起点降幅 |
+| --- | ---: | ---: | ---: |
+| 原始 Simple | +13.00% | [+7.99%, +26.20%] | +15.79% |
+| 冻结的 3,042 参数双均值 | +3.11% | [+1.19%, +7.95%] | +4.14% |
+| 同容量，仅调幅值 | +0.44% | [+0.20%, +0.98%] | +0.47% |
+| 同容量，重训时清空状态 | +0.30% | [+0.18%, +0.45%] | +0.27% |
+| 固定权重，去掉相位增量 | +0.10% | [-0.05%, +0.22%] | — |
+| 固定权重，翻转相位增量 | +0.27% | [-0.01%, +0.54%] | — |
+| 固定权重，逐窗清空状态 | +0.22% | [+0.01%, +0.55%] | — |
+
+相对同容量幅值对照，首窗为 -0.338% / -0.339%，第二窗为 -0.094% / -0.295%，第 161–200 帧为 +0.610% / +1.380%，第 201–400 帧为 +1.507% / +2.112%。主指标中窗内波动的贡献为 +0.031 / -0.024 个百分点。后窗损失对上一窗的速度与状态均有非零梯度，状态梯度规范为 2.71e-07 / 2.74e-07。推理核对四次原生去噪调用的标签 99、66、33、0。单 GPU 批量 1，交错运行 15 次，计时为 200 帧，中位结果如下。[开发完整配对](results/residual_quadrature_closed_dev_paired.csv) · [额外起点配对](results/residual_quadrature_closed_extra_paired.csv) · [梯度和码率核验](results/residual_quadrature_audit.json)
+
+| 模型 | 参数 | 权重字节 | 中位耗时 ms | 增量显存 MiB |
+| --- | ---: | ---: | ---: | ---: |
+| 原始 Simple | 3,042 | 12,168 | 65.46 | 7.30 |
+| 双时间均值 | 3,042 | 12,168 | 68.50 | 7.53 |
+| 相位读出 | 10,734 | 42,936 | 78.33 | 7.56 |
+| 幅值读出 | 10,734 | 42,936 | 78.35 | 7.56 |
+| 清空状态 | 10,734 | 42,936 | 78.61 | 7.56 |
+
+从 `Corrector-no-gt` 目录复现。共同历史诊断和实际闭环成绩分别保存。
+
+```bash
+source env.sh
+for task in collect oracle summary; do
+    python -m error_transfer.residual_quadrature_data "$task"
+done
+python -m error_transfer.residual_quadrature_memory
+python -m error_transfer.residual_quadrature
+python -m error_transfer.residual_quadrature --width 24 --arms phase amplitude
+python -m error_transfer.residual_quadrature_supervision
+python -m error_transfer.residual_quadrature_closed train
+python -m error_transfer.residual_quadrature_closed score --stage common
+python -m error_transfer.residual_quadrature_closed score
+python -m error_transfer.residual_quadrature_closed score --extra
+python -m error_transfer.residual_quadrature_closed score --arms phase --actions reset reverse no_phase
+python -m error_transfer.residual_quadrature_score summary --stage common
+python -m error_transfer.residual_quadrature_score summary
+python -m error_transfer.residual_quadrature_score summary --extra
+python -m error_transfer.residual_quadrature_score audit
+python -m error_transfer.residual_quadrature_score cost
+```
+
 ## 逐窗符号更新的空间范围与反馈时距 · 2026-12-02
 
 使用冻结的 3,042 参数双时间均值 Corrector，保持当前两个均值差的绝对值、门控以及完整直接残差。将其符号固定为首窗，只在预先划分的一个区域执行。三段按流向覆盖 0–20、21–42、43–63 列。两个种子分别在 46 个源文件及 12 个开发文件上做同历史诊断，每个开发文件用两个起点，并在开发集将各干预独立滚动 400 帧。以下数对依次为种子 42、7。所有新筛选使用源和开发文件。[地区干预和同历史精确分解](spatial_contrast_probe.py)
