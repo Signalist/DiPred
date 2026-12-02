@@ -117,12 +117,15 @@ def bench(native, args):
     with h5py.File(args.data / file, 'r') as handle:
         array = np.stack([handle[ch][start:start + WINDOW, ::2, ::2] for ch in ('u', 'v')])
     initial = torch.from_numpy(array).float().to(native.mean.device).unsqueeze(0)
-    rows = [{'arm': 'Native', 'seed': '', **bench_method(native, None, initial)}]
+    # Warm the device and sampler globally before any timing used in comparisons.
+    bench_method(native, None, initial)
+    rows = []
     formal = (run_path / 'formal').glob('*/*/training.json')
     controls = (run_path / 'amplitude_control').glob('*/*/training.json')
     for path in sorted([*formal, *controls]):
         info = json.loads(path.read_text())
         rows.append({'arm': info['arm'], 'seed': info['seed'], **bench_method(native, path.parent, initial)})
+    rows.insert(0, {'arm': 'Native', 'seed': '', **bench_method(native, None, initial)})
     csv_write(args.output, rows)
 
 

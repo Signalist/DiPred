@@ -1,0 +1,93 @@
+{
+  "status": "verified_full_development_suite",
+  "config_sha256": "a64d309dbb85323658f7593329c0d457f846a0c51f4e90201f6546d00d43f6d3",
+  "training_commit": "fc0b8a9c9aa05b76240f0d93fc45ac98e30a9195",
+  "native_checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "formal_arms": 42,
+  "tuning_models": 12,
+  "training_seeds": [
+    7,
+    42,
+    109
+  ],
+  "cache_rows_by_seed": {
+    "7": [
+      688,
+      1372,
+      2724,
+      2724
+    ],
+    "42": [
+      688,
+      1372,
+      2724,
+      2724
+    ],
+    "109": [
+      688,
+      1372,
+      2724,
+      2724
+    ]
+  },
+  "development_horizon": 600,
+  "retained_failed_attempts": [],
+  "weights": {
+    "formal/7/C0-0/model.pt": "29242f99db3e5e034942f0892a704015c2c7cf964216f6add274c9c40413a103",
+    "formal/7/CT-0.03/model.pt": "5bc20700d611ff661e46088ff1d9c0c0e80a0495e79d28a07f20c5bb8d94c65d",
+    "formal/7/CS-0.12/model.pt": "c6f5024a1c22b294c148b376f616726181c477f8ac963892145e846c6fe81d29",
+    "formal/7/CM-0.03/model.pt": "fafbfa0aa11e7e271a54b056f0e34d51729385ec15ada0963784504bd9b30231",
+    "formal/7/CS_shuffle-0.12/model.pt": "940274e050a4bd0b950607d84481314fae63e17e97353f6b2f12f822f8ff72f4",
+    "formal/7/CM_shuffle-0.03/model.pt": "249d2174e2f3929d5ff538ad5714e6d86741e36967c65a662f6e5508b6b144d0",
+    "formal/7/R0-0/model.pt": "1d8c673d1c233e07773fa74824857ba1c0a88d67f094c637da7ce07d7fa1557d",
+    "formal/7/RS-0.03/model.pt": "573fe2ed977ef7f981be7aa2c188043f255f07b071db937cef75fb94d3feb961",
+    "formal/7/RM-0.12/model.pt": "4de7bc36d269c412dd94173de220fd439fa28a6eb3e9bcb58e527816409e3db0",
+    "formal/7/RS_shuffle-0.03/model.pt": "94c4d7048755135aee42d6764102d9d15fc4baa6265aedeea8890b3b7c2d50eb",
+    "formal/7/RM_shuffle-0.12/model.pt": "49e6520ddfe9b5c614585b48e7c4df80fa2641d0dcef368821dfeaeaf7ed1592",
+    "formal/7/R0_no_prev-0/model.pt": "9403180b43378c83992c40a2024d1bf7b354fc8b4a8612683989e9f825b2c163",
+    "formal/7/RS_no_prev-0.03/model.pt": "d2e17d28355b34d14da00a111f1b7dba65fba6bdbfb162ae9b28cfce158244ff",
+    "formal/7/RM_no_prev-0.12/model.pt": "c04e0993b48b60c8e9ce0773c7369dd6155aa8f40690514a639c4a90fc6a2897",
+    "formal/42/C0-0/model.pt": "1841125ed682ba884357e8d3a1215d7295a1fba1bc95613f03f8b594e4525a93",
+    "formal/42/CT-0.03/model.pt": "a21c565b8b1872b61e45fc1d243616130c8dd21dabbf0b980d39a5de1699d8bd",
+    "formal/42/CS-0.12/model.pt": "fda0d9a8f1cb94bb5ea06d58ad66b18d9d0261680f57ac655cd1b43e297c4eea",
+    "formal/42/CM-0.03/model.pt": "e466d45dff6fe118f196b834d094c62798d1bfb77063b454a9940117cabeee4c",
+    "formal/42/CS_shuffle-0.12/model.pt": "c1420604f6b9a0e2cd1df3bc5e457007ab0a7d14837b0393ce16262b3418532e",
+    "formal/42/CM_shuffle-0.03/model.pt": "53299bd940c691cea13b4ae740949cdbffb2cfdeabd62913ed2e80ac4ab3f341",
+    "formal/42/R0-0/model.pt": "800fa018de3ef85a7b3af9657374a228c5fc4f172708391165f0d8b5544e3d66",
+    "formal/42/RS-0.03/model.pt": "febbe70e0a81278595c90f8577a39d07eb92c1f5adfd362a34c2e29325a941dd",
+    "formal/42/RM-0.12/model.pt": "9461acf1e579f12c2d9e5ed0ef474a66fb42f0b8b6e4276ccb735d744640f229",
+    "formal/42/RS_shuffle-0.03/model.pt": "f7bf2a896d30dcd797ffc671c384f7e9817c5b25707161a6d902df11c6da20a2",
+    "formal/42/RM_shuffle-0.12/model.pt": "a35651513d116b857ac666efa4c37e76ae66f1165198901c1767171ccc3a1b28",
+    "formal/42/R0_no_prev-0/model.pt": "3a71a7771cee80f4e2a8750aae7db9d870040bf017f9b9a356cda1c46ea54f9a",
+    "formal/42/RS_no_prev-0.03/model.pt": "9694a6a6481bc3792020b7aa556d5cc1412c93beadccdc7c608005d020e7e8d6",
+    "formal/42/RM_no_prev-0.12/model.pt": "18abc07b176d2972a535e74dbd861145c1ae4e133dd5811804c59b3fa19dbfad",
+    "formal/109/C0-0/model.pt": "159b17bd70b923d1a5cd2d2e74b13d388c07b93133f0c5414d60669dd3ed9cd9",
+    "formal/109/CT-0.03/model.pt": "6b8d5976c81ecad8066222e66d1e496904d47b20cffff8481ced4f822fbeb889",
+    "formal/109/CS-0.12/model.pt": "7ecbfcad378e4d5e49a3118c50bd0b733ed7d129dd28ffb608052a1feec411ca",
+    "formal/109/CM-0.03/model.pt": "00ca8f1ebd7726e0b3fbcc89bac40fd73da262551b4c76c2ce61b86a52ce8a3f",
+    "formal/109/CS_shuffle-0.12/model.pt": "1c2ea28af3a4ddb998126ea1290b313129c2fda1160334ed3f1530ee22b13b37",
+    "formal/109/CM_shuffle-0.03/model.pt": "be78f9ded5614e031209d42def09a059280e0d9d82249b8e8a65b8d0fa5a226c",
+    "formal/109/R0-0/model.pt": "372a53deea4635d7de6fa576325a49341da47f163b3c853d9329d0e926abb760",
+    "formal/109/RS-0.03/model.pt": "ebf06cc76ca8249a3a09457f57a13529edcf8f965a660cd154bdf416e6bca96f",
+    "formal/109/RM-0.12/model.pt": "c740603f294b6bd7a47245df260f3d91f4bfecd63e5c79a1e2f2d89e8183c7de",
+    "formal/109/RS_shuffle-0.03/model.pt": "14ad5113c10bf7f66afcb728408ee8a6a121d0950706225aaf7b653f62c099f1",
+    "formal/109/RM_shuffle-0.12/model.pt": "30df7718e21b1b4f096730553ed9dfd838c93ef6c9291aa6399d004a8bcc80f2",
+    "formal/109/R0_no_prev-0/model.pt": "9ed752796740c6ea1700ed16067f6da68148f72129d0e8ed9d054448bde62870",
+    "formal/109/RS_no_prev-0.03/model.pt": "a8727177ac04b7cc58ee993076065f1eadc364b4e7e149bd05908787843a5523",
+    "formal/109/RM_no_prev-0.12/model.pt": "4fa712f973f3e599a015b66b274574321400feca82cf8e9b7be01f0cf8b427e7"
+  },
+  "tune_weights": {
+    "tuning/313/C0-0/model.pt": "c3979e170c1135e6f91b4d25cafa92c4cbab8d363d8a10779512cd6e5a9329d2",
+    "tuning/313/CT-0.03/model.pt": "5c5b614305ba7344a7375115effb92ca9a29878c82b8e484261f1ded80978e0c",
+    "tuning/313/CT-0.12/model.pt": "fdfe4f12a64e48e680f8a22356d93284b61e01bde2971395fc15a6585427a95f",
+    "tuning/313/CS-0.03/model.pt": "0b0eafbcadc553abc6b9f61713e565cf453bbd66abe8d2281ec3c2afc6634dd3",
+    "tuning/313/CS-0.12/model.pt": "ca5ae5f3831d4fc72fd13a599e10ef565476748af56cf59b672eb33311daa937",
+    "tuning/313/CM-0.03/model.pt": "19f1c7b42efae604fa3f5a67fcb0531431346946b72794eefd58ec5e9146e51e",
+    "tuning/313/CM-0.12/model.pt": "288f4a3286280beaa455dfa92ca0aaa947f0af13e08cb28364bbf273a748cde0",
+    "tuning/313/R0-0/model.pt": "f2c01bca4af607e6cce44fe1e1e7906dc170898886dc10d35022c5f368e99517",
+    "tuning/313/RS-0.03/model.pt": "6d89c7f883f7bfb463538809534bd813419f7a305e21afa28522d2ca491e5041",
+    "tuning/313/RS-0.12/model.pt": "5de6a735f2c17d4842e27968c99a26fd597c581012eaddaa453e37de9545b21c",
+    "tuning/313/RM-0.03/model.pt": "a07414c470b054dcf0204175d43107a1c07d1c358831d11f01dc2f861b8ee57a",
+    "tuning/313/RM-0.12/model.pt": "86dd1a6b8bcbc998e8b618f190c05f21b191ea7da78233b549e83f119cb79535"
+  }
+}

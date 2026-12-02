@@ -126,6 +126,9 @@ def publish(run, report, destination):
         raise ValueError(f'Release paths differ from the verified manifest: {sorted(covered ^ set(entries))}')
     copies = {name: run / name for name in ('provenance.json', 'development_selection.json')}
     copies.update({name: report / name for name in TABLES})
+    first_profile = report / 'standalone_inference_costs_initial.csv'
+    if first_profile.is_file():
+        copies[first_profile.name] = first_profile
     if (run / 'run.log').is_file():
         copies['run.log'] = run / 'run.log'
     for name, source in copies.items():
