@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 单轨迹的四阶段响应与误差方向 · 2026-12-02
+
+在正式双均值模型已经到达的自主轨迹上，记录每窗原生去噪器在标签 99、66、33、0 给出的干净场估计。最后一个记录场与实际原生输出逐元素一致。每种子在 46 个源文件及 12 个开发文件的同一批起点上缓存分别 7,360、960 次样本级去噪调用。缓存保留完整的 20 个物理帧，在空间用 4×4 平均。这里的四阶段来自同一条生成轨迹。[缓存生成](joint_stage_trajectory.py) · [开发清单](results/joint_stage_trajectory_42_dev_inputs.json)
+
+三组读出共同读入前窗已发布速度、当前原生速度和已应用的双均值修正，并以真实剩余场及其四帧差分共同监督。阶段组另外读入三个相邻去噪阶段的有符号更新及其物理帧间点积、叉积。打乱组的三个更新保留原值和物理帧位置，每个轨迹窗口单独乱排阶段索引。终态组用最终速度内的三个物理时滞差分占用相同输入通道。宽度两档为 11,066 和 29,906 参数，两个种子各优化 320 步。输出覆盖全部 20 帧和 8×16 粗网格的两分量剩余误差，评价时把网格增量还原到原物理场，比较同历史 MSE。[读出和训练](joint_stage_readout.py) · [配对实现](joint_stage_score.py)
+
+| 有序四阶段组的对照 | 11,066 参数，全场 MSE 降幅 | 29,906 参数，全场 MSE 降幅 | 29,906 参数，四帧误差变化 MSE 降幅 |
+| --- | ---: | ---: | ---: |
+| 只用终态速度 | +0.033% | +0.151% | −0.113% |
+| 打乱去噪阶段顺序 | +0.008% | +0.143% | −0.039% |
+
+较宽读出相对终态的全场收益区间为 [+0.059%, +0.429%]，12 个开发文件中 5 个改善。相同对照下，四帧变化的描述性文件配对区间为 [−0.161%, −0.053%]。粗空间投影保留了约 61.7% 的开发集四帧残差变化能量。干预核验表明，阶段输入到预测变化的梯度非零。当前读出的小幅全场收益没有转化为目标的有符号变化收益，结束这一粗网格阶段读出分支的扩展。所有结果属于共同历史，正式闭环仍使用双时间均值权重。[配对结果](results/joint_stage_readout_paired.csv) · [逐种子、工况、时段](results/joint_stage_readout_summary.csv) · [梯度和能量核验](results/joint_stage_readout_audit.json)
+
+```bash
+source env.sh
+python -m error_transfer.joint_stage_trajectory
+python -m error_transfer.joint_stage_readout train
+python -m error_transfer.joint_stage_readout score
+python -m error_transfer.joint_stage_score pair
+python -m error_transfer.joint_stage_score audit
+```
+
 ## 连续帧序与可学习邻域传递 · 2026-12-02
 
 ### 连续物理帧与反序对照
