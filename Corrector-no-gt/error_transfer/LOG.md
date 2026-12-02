@@ -617,6 +617,33 @@ python -m error_transfer.full_residual_regional_dynamics
 python -m error_transfer.full_residual_regional_audit
 ```
 
+### 从本窗的单次去噪轨迹反推父窗状态
+
+冻结强 Corrector，从 46 个源文件各取四组起点，自主发布十窗。每窗保存原始速度预测、实际发布和第四次去噪的解码特征，程序逐窗核对去噪时刻 99、66、33、0。34 个文件的前三组起点训练，第四组起点定标；另 12 个文件的 3 个源 Re 仅用于本实验检验。新增监督均来自实测速度。输入 20 帧后没有实测数据回填。[数据生成](full_residual_smoother_data.py)
+
+在 2×2 平均网格的中段（原图第 22–41 列，从 0 计）估计上一窗晚十帧的有符号误差。解码使用八个时间余弦分量，固定传播器在另外七个源 Re 学习该误差对本窗二十帧的影响。只给同一网格位置或同时给 15 个邻近位置，源留出第 21–200 帧相对强参照的全场 MSE 分别降低 1.83%、5.11%；这两项离线比较给出了实测父窗误差。去掉当前已知的发布、原生波形和父窗已发布波形可以解释的部分后，带空间传递的独立收益为 5.10 个百分点。[空间传播与原位对照](results/full_residual_smoother_summary.csv)
+
+在实际发布前，同容量的卷积估计器分别使用先前历史、当前原生速度、重排当前物理帧、同次推理的最后解码特征。另比较直接估计本窗误差、同时优化父窗与子窗损失。网络均固定训练 800 步。下表是相对上述已知方向的独立贡献，单位为留出源 Re 的全场 MSE 百分点。同一强轨迹上的读出只作机制检验。[估计器与传播器](full_residual_smoother.py) · [定标与逐工况计算](full_residual_smoother_scores.py)
+
+| 估计方式 | 种子 42 | 种子 7 |
+|---|---:|---:|
+| 仅先前历史 | −0.001 | +0.005 |
+| 加入本窗原生速度 | −0.009 | +0.002 |
+| 重排本窗物理帧 | −0.004 | +0.002 |
+| 再给出本窗解码特征 | −0.005 | +0.005 |
+| 直接估计本窗误差 | +0.015 | +0.014 |
+| 联合父窗和子窗损失 | −0.019 | −0.040 |
+
+另取七个源文件各一个固定起点，共 63 个亲子窗配对，同一网络继续从随机初始化拟合 1200 步。在这些配对上，父窗误差 MSE 降低 85.39%；在每个文件换到至少相隔 220 帧的另一起点，MSE 增加 62.26%。传播到子窗的全场收益分别为 +0.51%、−2.21%。这组实验能区分对具体轨迹的拟合能力与对其他时间段的预测能力。停止扩展这种父窗误差反推网络。[固定与更换起点的训练过程](results/full_residual_smoother_fitcheck_summary.csv)
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_smoother_data
+python -m error_transfer.full_residual_smoother
+python -m error_transfer.full_residual_smoother_scores
+python -m error_transfer.full_residual_smoother_fitcheck
+```
+
 ## 先前的受限增量实验 · 2026-12-02
 
 这一阶段直接用实测速度与同一单轨迹强 Corrector 的预测之差作为监督，下一窗接收模型自己的状态。以下涉及概率教师与学生的数字保留为此前实验记录。[当前研究计划](PLAN.md)
