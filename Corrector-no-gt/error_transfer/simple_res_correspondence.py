@@ -19,6 +19,8 @@ from .simple_res_dynamics import BATCH, SCALE, STEPS, batch_plan, initial, issue
 
 TAG = "simple_res_correspondence"
 ARMS = ("moving", "fixed", "bag", "same_frame")
+POOL_ARMS = ("pool_fixed","pool_mean","pool_wave","trend","unsigned_trend")
+ORIGINAL_SOURCE = "2bf771706dac4ee3f8bcf83d9e1ec945e6c59e292c7c129b975f8ce5e3864cfe"
 LAGS = (4, 20)
 RADII = (4., 12.)
 
@@ -52,12 +54,28 @@ class Correspondence(nn.Module):
         direct=pairs.sum(1)+output.bias.view(1,2,1,1,1)
         shift=pairs[:,1].tanh()
         velocity=sources(h,p,self.arm)
+        if self.arm in POOL_ARMS:
+            pooled=[]
+            for v in velocity:
+                mean=v.mean(2,keepdim=True)
+                if self.arm in ("trend","unsigned_trend"):
+                    change=v[:,:,10:].mean(2,keepdim=True)-v[:,:,:10].mean(2,keepdim=True)
+                    if self.arm=="unsigned_trend":
+                        change=change.abs()
+                    coefficient=hidden[:,6:8].tanh()
+                    mean=mean+(coefficient-coefficient.mean(2,keepdim=True))*change
+                pooled.append(mean.expand_as(v))
+            velocity=pooled
         result=direct
         for k,(radius,v) in enumerate(zip(RADII,velocity)):
             displacement=radius*shift
-            sampled=v if self.arm=="fixed" else warp(v,displacement)
+            sampled=v if self.arm in ("fixed","pool_fixed") else warp(v,displacement)
             gain=pairs[:,k+2].tanh()
             message=gain*(sampled-p)*self.physical_units
+            if self.arm=="pool_mean":
+                message=message.mean(2,keepdim=True).expand_as(message)
+            elif self.arm=="pool_wave":
+                message=message-message.mean(2,keepdim=True)
             result=result+message
             if self.observe is not None:
                 self.observe(k,displacement,gain,message)
@@ -85,6 +103,10 @@ def fit(train,dev,native,plan,arm,seed):
     curve=[];losses=[]
     if resume.is_file():
         ck=torch.load(resume,map_location="cpu")
+        # The first four operators were trained before adding the pooled controls.
+        # Their frozen source is retained at commit 3cbe832.
+        if arm in ARMS and ck["config"]["code"]==ORIGINAL_SOURCE:
+            cfg["code"]=ORIGINAL_SOURCE
         assert ck["config"]==cfg
         model.load_state_dict(ck["model"]);optim.load_state_dict(ck["optimizer"]);sched.load_state_dict(ck["scheduler"])
         torch.set_rng_state(ck["rng"]);torch.cuda.set_rng_state_all(ck["cuda_rng"])
@@ -143,7 +165,7 @@ def audit(native):
     torch.manual_seed(924)
     h,p=[torch.randn(1,2,20,32,64,device="cuda") for _ in range(2)]
     with torch.no_grad():
-        for arm in ARMS:
+        for arm in (*ARMS,*POOL_ARMS):
             model.arm=arm
             assert model(h,p).count_nonzero()==0
         model.head.net[4].weight.normal_(std=.05)
@@ -164,7 +186,7 @@ def audit(native):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
+    parser.add_argument("--arms",nargs="+",choices=(*ARMS,*POOL_ARMS),default=(*ARMS,*POOL_ARMS))
     parser.add_argument("--seeds",nargs="+",type=int,default=[42,7])
     args=parser.parse_args()
     native=Native()
