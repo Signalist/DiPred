@@ -45,7 +45,8 @@ def plan():
     return dict(prior_freeze=sha(FREEZE),cases=spec["cases"],horizon=HORIZON,reference_sha256=reference,
                 historical_input_hashes=sha(ARCHIVED_INPUTS),bundles=bundles,periods=[list(s) for s in PERIODS],
                 arms=["no_corrector","simple","pool_fixed","initial_sign","fixed_sign_same_weights","archived_complex_competitor"],
-                code=sha(Path(__file__)),protocol="Same frozen 16 cases, coefficients and optimizer choices as 400 frames.",
+                code=sha(Path(__file__)),previous_verification_seal="1f74db107997ca93c3ba84de3e9ad80fb88bcafed45a95bf26ddaa98e97fdecf",
+                verification_change="Compare both native MSE vectors in their computed float32 dtype.",protocol="Same frozen 16 cases, coefficients and optimizer choices as 400 frames.",
                 perturbation="Reuse the current absolute contrast with the initial sign at fixed weights on independent and common histories.")
 
 
@@ -113,11 +114,15 @@ def score():
     d=pd.DataFrame(windows)
     keys=["condition","file","origin","t"]
     old=d.query('arm=="no_corrector"').merge(archive[keys+["mse"]],on=keys,suffixes=("","_archived"),validate="one_to_one")
-    assert len(old)==16*48 and np.array_equal(old.mse.to_numpy(),old.mse_archived.to_numpy())
+    assert len(old)==16*48
+    old_gap=np.max(np.abs(old.mse.to_numpy(dtype=np.float32)-old.mse_archived.to_numpy(dtype=np.float32)))
+    assert old_gap==0,old_gap
     keys+=["seed","arm"]
     recent=d.query('arm!="fixed_sign_same_weights" and arm!="pool_magnitude" and t<400').merge(early[keys+["mse"]],on=keys,
                 suffixes=("","_previous"),validate="one_to_one")
-    assert len(recent)==16*20*7 and np.array_equal(recent.mse.to_numpy(),recent.mse_previous.to_numpy())
+    assert len(recent)==16*20*7
+    short_gap=np.max(np.abs(recent.mse.to_numpy(dtype=np.float32)-recent.mse_previous.to_numpy(dtype=np.float32)))
+    assert short_gap==0,short_gap
     d.to_csv(R/(TAG+"_windows.csv.gz"),index=False)
     pd.DataFrame(common).to_csv(R/(TAG+"_same_history.csv.gz"),index=False)
     pd.DataFrame(input_rows).to_csv(R/(TAG+"_inputs.csv"),index=False)
