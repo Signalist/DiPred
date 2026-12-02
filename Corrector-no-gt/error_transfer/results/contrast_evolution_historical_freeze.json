@@ -1,0 +1,117 @@
+{
+  "main": "dynamic/dynamic vs separately retrained initial_sign/initial_sign",
+  "cohort": "previously used historical NACA test files",
+  "origins": [
+    0,
+    400
+  ],
+  "seeds": [
+    42,
+    7
+  ],
+  "horizon": 400,
+  "primary": [
+    21,
+    200
+  ],
+  "auxiliary_periods": [
+    [
+      1,
+      20
+    ],
+    [
+      21,
+      40
+    ],
+    [
+      41,
+      80
+    ],
+    [
+      21,
+      200
+    ],
+    [
+      161,
+      200
+    ],
+    [
+      201,
+      400
+    ],
+    [
+      1,
+      400
+    ]
+  ],
+  "arms": [
+    [
+      "dynamic",
+      "dynamic"
+    ],
+    [
+      "initial_sign",
+      "initial_sign"
+    ],
+    [
+      "initial_value",
+      "initial_value"
+    ],
+    [
+      "dynamic",
+      "initial_sign"
+    ],
+    [
+      "dynamic",
+      "initial_value"
+    ]
+  ],
+  "aggregation": "means within file then within Re then equal Re; pair the two seeds per file",
+  "evidence": "positive gain in both seeds and a positive lower descriptive 95% file-paired interval for primary contrast",
+  "denominator": "MSE of the corresponding timing control",
+  "bootstrap_within_re": 10000,
+  "bootstrap_seed": 7319,
+  "weights": {
+    "dynamic_42": {
+      "weight": "f319faa388dfdc2d584f057142f825cbbe988547941dd0603d3e336956d38341",
+      "last": "815dad733deed497e1829371328773b85eb4cdd34c64b91247d0f8ce1e6b0b7d",
+      "selected_step": 960
+    },
+    "initial_sign_42": {
+      "weight": "d60d6ce73b415e9c4e52cd055442ab7cbb9e6cbd22c33899435e2c9bcca8693e",
+      "last": "5075e1e00559e757a0d6c0ee07e62ba34afeff7b587e262d2e452775f1dc0334",
+      "selected_step": 960
+    },
+    "initial_value_42": {
+      "weight": "6e2cfad5c5d4482bc46831b48cdc436f4fde5b7245b5fdbd7b2712d18f02b295",
+      "last": "a4ba59f37f0dc269781cbbec30bc96b2a349f2dee3949e6b2c6b587a93ae3b2f",
+      "selected_step": 960
+    },
+    "dynamic_7": {
+      "weight": "45440b58d02ae5ea2767cde1b9d76c392496e59130679dce8b8142387a5910ba",
+      "last": "2e376d5be91e8ea961a6c9c3b7b6ef01e0f537b7d9c47576add9bf6d8d7d8922",
+      "selected_step": 960
+    },
+    "initial_sign_7": {
+      "weight": "e8392cba74661dc89814242a208abc760b309c5a94e0d0479c3f9de351cfae95",
+      "last": "86c0b70d7d568b0d80a39e7eb464b8f8833e7defa93e7dcc77a71f0d0eb46a80",
+      "selected_step": 960
+    },
+    "initial_value_7": {
+      "weight": "fd119f175beeb9e96152e61b20ad396a7bd8e8f186ce83bce693cf0a9b641bef",
+      "last": "501eef62b483e0edf15fb15d8b4fb5b102691b20fe2958a1ac3b6656c0dcaa3f",
+      "selected_step": 960
+    }
+  },
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "previous_formal_freeze": "66d57595927857ac86fb2908ef1654cdc9d73036c80c39492ce035416ace0bc7",
+  "code": {
+    "contrast_evolution.py": "e50018ff4661741db5d6c8dd79308d018e27fb2a711dca46ccd2a1b10220c9c3",
+    "simple_res_velocity.py": "05f2500fcecc646e3c60749256524a8490b6e97a265fb1aae732e27ea528efb4",
+    "contrast_evolution_score.py": "80ba47f73611c5cbee1b51fbb6d8e5324d40e919c838d78cbb87da86a0670d4b",
+    "contrast_evolution_historical.py": "d9d7aa991cd44bb32a307cdd169d68a20a750e2e2279a65a1e34fdb45db3b9ee",
+    "data.py": "3dc1231ecaf1c4f3d0638c378c4a393ad08d13f3e74257ce6f8be7d04c80ee5c",
+    "metrics.py": "8053dc1fbd7088bb17698bcc83061eafc4ef09be824260f718e00518f3a1904d",
+    "../flow.py": "ad4f1e5635a1b51dfd578d7ac85f9df334a4044e84e6dd9fd81905a7d2f42f96"
+  }
+}
