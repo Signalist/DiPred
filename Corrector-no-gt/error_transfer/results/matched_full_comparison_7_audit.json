@@ -1,0 +1,42 @@
+[
+  {
+    "arm": "independent",
+    "seed": 7,
+    "params": 77588,
+    "weight_sha256": "d3e95ba077a5f59867105573f541ba0c173128ba32fa08248979d9a7a8599948",
+    "native_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "later_to_first_gradient": 0.010395398363471031,
+    "changed_encoded_frame_indices": [
+      10
+    ],
+    "first_layer_max_discrepancy": null
+  },
+  {
+    "arm": "matched_simple",
+    "seed": 7,
+    "params": 77496,
+    "weight_sha256": "72b832e9ffb1b763bdaf6ef61cf081fa8cc5ce56b2b2381698cf57a057ab8e57",
+    "native_labels": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "later_to_first_gradient": 0.009363917633891106,
+    "changed_encoded_frame_indices": [],
+    "first_layer_max_discrepancy": 1.621246337890625e-05
+  }
+]

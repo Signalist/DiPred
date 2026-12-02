@@ -11,6 +11,7 @@ from flow import CHECKPOINT, Native, records, sha
 from .contrast_evolution_score import components
 from .data import Episodes, ROOT
 from .full_residual import FullResidual, weights
+from .matched_absolute_control import ABSOLUTE_VARIANT
 from .matched_simple_control import (INDEPENDENT_VARIANT, ORDERED_VARIANT, SimpleInfo, curriculum, paths,
                                     schedule_digest, verify_reference)
 from .prefix_state_summary import baseline
@@ -21,6 +22,7 @@ from .simple_res_pool_long import paths as compact_paths
 TAG="matched_full_comparison"
 R=ROOT/"results"
 ARMS=("ordered","independent","matched_simple")
+ALL_ARMS=(*ARMS,"direct_future")
 PERIODS=((1,20),(21,40),(21,200),(161,200),(201,400),(1,400))
 KEYS=["condition","file","origin","lo","hi"]
 
@@ -37,10 +39,16 @@ def load(native,arm,seed):
         model=SimpleInfo().cuda()
     else:
         kind="temporal" if arm=="ordered" else "independent"
-        path=weights(32,kind,"direct",seed,ORDERED_VARIANT if kind=="temporal" else INDEPENDENT_VARIANT)
+        variant=ORDERED_VARIANT if kind=="temporal" else INDEPENDENT_VARIANT
+        objective="direct"
+        if arm=="direct_future":
+            variant=ABSOLUTE_VARIANT
+            objective="future"
+        path=weights(32,kind,objective,seed,variant)
         ck=torch.load(path,map_location="cpu")
         assert ck["backbone_sha256"]==sha(CHECKPOINT)
-        model=FullResidual(32,kind,architecture="decoder").cuda()
+        assert ck["config"]["objective"]==objective
+        model=FullResidual(32,kind,architecture="decoder",target=objective).cuda()
     model.load_state_dict(ck["model"])
     return model.eval(),sha(path),path.stat().st_size
 
@@ -108,10 +116,12 @@ def check_budget(seed,arms):
     simple=torch.load(paths(seed)[1],map_location="cpu")
     assert simple["config"]["schedule"]==schedule_digest(plan)
     assert simple["config"]["independent_reference"]==verified and simple["calls"]==calls
-    candidates=[(kind,variant) for label,kind,variant in (
-        ("ordered","temporal",ORDERED_VARIANT),("independent","independent",INDEPENDENT_VARIANT)) if label in arms]
-    for kind,variant in candidates:
-        path=weights(32,kind,"direct",seed,variant)
+    candidates=[(kind,objective,variant) for label,kind,objective,variant in (
+        ("ordered","temporal","direct",ORDERED_VARIANT),
+        ("independent","independent","direct",INDEPENDENT_VARIANT),
+        ("direct_future","independent","future",ABSOLUTE_VARIANT)) if label in arms]
+    for kind,objective,variant in candidates:
+        path=weights(32,kind,objective,seed,variant)
         c=torch.load(path.with_name(path.stem+"_resume.pt"),map_location="cpu")
         assert c["backbone_sample_calls"]==calls and c["extra_label_calls"]==0
         assert [(p["start_window"],p["unroll"]) for p in c["progress"]]==[(n,d) for _,n,d in plan]
@@ -122,7 +132,10 @@ def check_budget(seed,arms):
 def summary(seeds,arms):
     if "matched_simple" not in arms or "independent" not in arms:
         raise ValueError("budget comparisons need both the matched Simple and independent architecture")
-    tag=TAG if set(arms)==set(ARMS) else f"{TAG}_independent_replication"
+    if "direct_future" in arms:
+        tag=f"{TAG}_absolute_control"
+    else:
+        tag=TAG if set(arms)==set(ARMS) else f"{TAG}_independent_replication"
     outcome,changes,per_file=[],[],[]
     ledger=[]
     for seed in seeds:
@@ -174,8 +187,8 @@ def summary(seeds,arms):
 
 
 @torch.inference_mode()
-def runtime(native,dev,seed):
-    heads={a:load(native,a,seed) for a in ARMS}
+def runtime(native,dev,seed,arms=ARMS):
+    heads={a:load(native,a,seed) for a in arms}
     for arm in ("simple","pool_fixed"):
         h,d=standard(f"long_{arm}",seed,native)
         heads[arm]=(h,d,compact_paths(arm,seed)[0].stat().st_size)
@@ -184,7 +197,7 @@ def runtime(native,dev,seed):
     def run(arm):
         net=heads[arm][0]
         h=case
-        if arm in ARMS:
+        if arm in ALL_ARMS:
             ctx=net.prepare(case)
             for t in range(0,200,20):
                 b,c,d=net.issue(native,ctx,h,t)
@@ -194,14 +207,14 @@ def runtime(native,dev,seed):
                 h,_=issue(net,native,h,"simple")
         return h
 
-    arms=list(heads)
-    for a in arms:
+    timed=list(heads)
+    for a in timed:
         for _ in range(3):
             run(a)
     rows=[]
     for repeat in range(15):
-        j=repeat%len(arms)
-        for a in arms[j:]+arms[:j]:
+        j=repeat%len(timed)
+        for a in timed[j:]+timed[:j]:
             torch.cuda.synchronize()
             before=torch.cuda.memory_allocated()
             torch.cuda.reset_peak_memory_stats()
@@ -222,7 +235,7 @@ def runtime(native,dev,seed):
     print(t.groupby("arm").median(numeric_only=True).round(5).to_string(),flush=True)
 
 
-def audit(native,dev,seed):
+def audit(native,dev,seed,arms=ARMS):
     initial=dev.load(dev.cases(200,"dev")[:1],0).contiguous()
     trace=[]
     rows=[]
@@ -242,7 +255,7 @@ def audit(native,dev,seed):
 
     hook=native.net.net.register_forward_pre_hook(observe)
     try:
-        for arm in ARMS:
+        for arm in arms:
             model,checksum,_=load(native,arm,seed)
             trace.clear()
             ctx=model.prepare(initial)
@@ -275,7 +288,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("task",choices=("score","summary","runtime","audit"))
     p.add_argument("--seeds",nargs="+",type=int,default=(42,))
-    p.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
+    p.add_argument("--arms",nargs="+",choices=ALL_ARMS,default=ARMS)
     a=p.parse_args()
     if a.task=="summary":
         summary(a.seeds,a.arms)
@@ -284,7 +297,7 @@ if __name__=="__main__":
         ds=Episodes("dipred","dev")
         for seed in a.seeds:
             if a.task in ("runtime","audit"):
-                {"runtime":runtime,"audit":audit}[a.task](n,ds,seed)
+                {"runtime":runtime,"audit":audit}[a.task](n,ds,seed,a.arms)
             else:
                 for arm in a.arms:
                     score(n,ds,arm,seed)

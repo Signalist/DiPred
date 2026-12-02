@@ -1,5 +1,40 @@
 # 帧间修正的开发记录
 
+## 完整残差模型的双种子复核与输出参数化 · 2026-12-02
+
+在种子 7 上按种子 42 的公平比较复训，完整结构使用 77,588 个参数，同信息三层 Simple 使用 77,496 个参数。两种模型各自展开已发布历史，640 步中只消费匹配的源序列和单次 DiPred 采样。种子 42、7 各臂的样本级训练去噪调用分别为 65,900、65,820；额外标签调用数为零。每次评分在原物理采样间隔上滚动 400 帧。
+
+去掉显式帧间交互的完整结构相对同容量、同信息 Simple，开发第 21–200 帧的两种子 MSE 降幅为 2.27%、2.47%，合并为 **2.37%**，12 个开发文件中 11 个改善，按 Re 分层的文件配对区间为 [1.46%, 4.27%]。首窗、第二窗、第 161–200 帧以及 201–400 帧的两种子降幅分别为 0.25%、1.17%、3.91%、1.55%、4.10%、2.72%、6.45%、3.96%。在三个开发 Re 上均有改善，幅度随工况不同。[两种子预算](results/matched_full_comparison_independent_replication_training_budget.json) · [主指标配对](results/matched_full_comparison_independent_replication_paired.csv) · [时段与工况](results/matched_full_comparison_independent_replication_summary.csv)
+
+原生速度误差定义为当窗实测速度减去该模型实际读入历史后的原生输出。四帧残差变化的解释率在完整结构上为 0.721%、0.699%，Simple 为 0.333%、0.421%；跨窗边界五帧均值变化的解释率分别为 1.850%、1.356% 和 0.487%、0.163%。分母按各模型自身到达历史的实际变化计算。完整结构与 Simple 的差异包含编码和解码结构，不能据此单独归因到显式帧间传递。[残差变化](results/matched_full_comparison_independent_replication_changes.csv)
+
+在同一个完整结构内，用初始速度均值作输出原点时，网络直接预测绝对未来速度。该控制仍拥有与残差读出相同的历史、当窗原生速度和解码特征，从相同源起点训练，参数数及生成预算相同。种子 42 的残差参数化相对直接未来预测使主指标降低 1.00%，描述性区间为 [-0.65%, 1.82%]。[直接预测实现](matched_absolute_control.py) · [闭环配对](results/matched_full_comparison_absolute_control_paired.csv)
+
+种子 7 在单样本 A100 上交错重复 15 次，200 帧中位耗时为完整结构 84.38 ms、匹配 Simple 75.45 ms，增量峰值显存分别为 19.73、20.82 MiB。均通过两窗各四次原生调用与后窗损失对前窗发布场的梯度核验。以上仍是开发复核。[计算成本](results/matched_full_comparison_7_runtime.csv) · [去噪计数与梯度](results/matched_full_comparison_7_audit.json)
+
+### 四帧物理增量的方向关系
+
+在复核的完整残差模型上，取当前原生速度与四帧之前的可用速度之差。再结合已发布历史或当前原生窗内的四帧差，构造有符号点积、叉积及其乘在当前增量上的两个速度方向。各组共享三个基础输入，区别是两个关系方向使用有序历史、反转历史或只读原生窗。只在源文件拟合线性系数，分别最小化完整场误差及完整场加四帧变化误差；评分冻结到达历史。每种子记录 7,360 次训练样本级调用、960 次开发调用。[读出与独立对照](residual_transport_basis.py) · [逐工况及目标](results/residual_transport_basis_summary.csv)
+
+联合损失下，开发四帧变化的降幅，有序历史为 +0.346%、+0.300%，只用原生窗为 +0.380%、+0.313%。在 4×4 小块上，允许以实测误差为每个窗口选择两方向的有界最佳系数，有序历史可拟合的四帧变化降幅为 4.474%、4.655%，反转历史为 7.422%、7.519%。局部表示能拟合一定残差变化，但当前源训练没有证据显示历史真实顺序带来额外的预测能力。限定在这一关系读出。[局部容量](residual_transport_local.py) · [逐时段](results/residual_transport_local_summary.csv)
+
+从 `Corrector-no-gt` 运行，以下序列复用已发布的种子 42 配对。
+
+```bash
+source env.sh
+python -m error_transfer.full_residual_train --architecture decoder --interaction independent --loss-units prefix --rate-mode timing --seed 7
+python -m error_transfer.matched_simple_control --seed 7
+python -m error_transfer.matched_full_score score --seeds 7 --arms independent matched_simple
+python -m error_transfer.matched_full_score summary --seeds 42 7 --arms independent matched_simple
+python -m error_transfer.matched_full_score runtime --seeds 7 --arms independent matched_simple
+python -m error_transfer.matched_full_score audit --seeds 7 --arms independent matched_simple
+python -m error_transfer.matched_absolute_control --seed 42
+python -m error_transfer.matched_full_score score --seeds 42 --arms direct_future
+python -m error_transfer.matched_full_score summary --seeds 42 --arms independent matched_simple direct_future
+python -m error_transfer.residual_transport_basis
+python -m error_transfer.residual_transport_local
+```
+
 ## 同容量、同信息的完整残差复核 · 2026-12-02
 
 此前达到较低开发误差的 32 通道解码特征网络，使用的是历史强修正器参照。这里重训以核对相对公平 Simple 的结构贡献。有序和独立两组均为 77,588 参数，均读入同一个初始观测、当前自主历史、已生成的当前原生场和同一次推理的最后解码特征。独立组移除两个时空块的显式邻帧特征读取，保留共同的历史编码和解码特征。新增同信息的 Simple 保留标准三层 3D 卷积，并扩宽到 77,496 参数。三组都在自身真实到达的历史上重新计算残差标签，训练种子为 42。历史有序权重的源代码指纹与当前版本不同，此表使用当前版本重跑的权重。[匹配 Simple 实现](matched_simple_control.py) · [分时段闭环](results/matched_full_comparison_summary.csv)
