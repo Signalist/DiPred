@@ -1,0 +1,39 @@
+{
+  "source_draws": {
+    "1.0": 1581,
+    "1.25": 771,
+    "0.75": 848
+  },
+  "draw_sha256": "87082006b1247e4cba2c9cacc5dea3b8c0c3329ac6298c9e1118c3165c654541",
+  "optimizer_updates": 640,
+  "optimizer_sample_denoiser_calls": [
+    65900,
+    65900,
+    65900
+  ],
+  "extra_label_calls": [
+    0,
+    0,
+    0
+  ],
+  "rebinning": [
+    {
+      "rate": 0.75,
+      "physical_windows": 5,
+      "max_abs_mean_difference": 3.3306690738754696e-16,
+      "max_prior_window_change": 0.0
+    },
+    {
+      "rate": 1.0,
+      "physical_windows": 5,
+      "max_abs_mean_difference": 0.0,
+      "max_prior_window_change": 0.0
+    },
+    {
+      "rate": 1.25,
+      "physical_windows": 5,
+      "max_abs_mean_difference": 2.220446049250313e-16,
+      "max_prior_window_change": 0.0
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## 原 DiPred 上的完整残差训练 · 2026-12-02
 
-**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 从头训练的完整残差模型中，32 通道解码特征网络按初始波动幅度归一化训练后最低，为 0.00030535，仍高 5.21%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
+**当前默认仍为有序源模态、速度与提前量定标的单轨迹强 Corrector，开发第 21–200 帧 MSE 为 0.00029023。** 从实测速度训练的完整残差模型中，32 通道解码特征网络采用时间重采样和初始波动幅度归一化后最低，为 0.00030529，高 5.19%。评测涵盖 12 个开发文件、3 个 Re，每文件两个起点，各模型沿自己的发布轨迹滚动。新模型在 2 个文件领先，三个 Re 的平均误差均高于强参照。训练权重选自固定的四次开发检查，当前数据属于开发结果。[逐工况、首窗与末段](results/full_residual_dev_400_summary.csv) · [匹配训练对照](results/full_residual_dev_400_contrasts.csv)
 
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
@@ -223,6 +223,57 @@ source env.sh
 python -m error_transfer.full_residual_ordered_bands
 python -m error_transfer.full_residual_rate_law
 python -m error_transfer.full_residual_rate_transfer
+```
+
+### 用实测序列的时间尺度训练完整 Corrector
+
+三组完整残差网络共享 77,588 个参数的架构、种子 42、同一次 DiPred 解码特征、相同的 3,200 个源起点抽样和 640 次更新。每次抽样的速率、滚到第几窗开始监督、反传的窗数均可从训练状态回放。原速率对照直接读取原始记录。时间重采样组把连续 15、20 或 25 个实测速度场按时间区间重叠量平均为 20 帧，相邻窗口使用互不重叠的观测。时间与速度联动组再将速度幅值乘以对应速率。三组均直接用各自的实测目标序列监督，开发评测全部使用原始 0.02 秒间隔。[抽样与时间边界核验](results/full_residual_rate_audit.json) · [逐次训练与检查点成本](results/full_residual_training_cost.csv)
+
+| 自主滚动方法 | 第 21–200 帧 MSE，Re 等权 | 相对强参照的 MSE 增幅 |
+| --- | ---: | ---: |
+| 当前强 Corrector | 0.00029023 | 基准 |
+| 原速率匹配对照 | 0.00030602 | 5.44% |
+| 仅时间重采样 | 0.00030529 | 5.19% |
+| 时间与速度联动 | 0.00030683 | 5.72% |
+
+仅时间重采样比原速率对照降低 0.241% 的 MSE，联动组比原速率对照增加 0.262%。仅时间重采样在 12 个开发文件中有 2 个优于强参照，按 Re 分别比强参照高 15.47%、5.48%、4.29%（6306、7585、26761）。该模型首窗、第二窗、161–200 帧与 201–400 帧分别高 4.49%、7.12%、6.51%、6.20%。第 21–200 帧内，窗均值误差使差距增加 5.359 个百分点，窗内波动使差距减少 0.171 个百分点。两者来自各模型自己的历史。[逐工况滚动结果](results/full_residual_dev_400_summary.csv) · [同训练预算对照](results/full_residual_dev_400_contrasts.csv)
+
+单张 A100、单样本预测 200 帧，仅时间重采样模型端到端中位耗时 77.7 毫秒，强参照为 96.3 毫秒，峰值已分配显存分别为 33.34 和 59.18 MiB。前者加载原 DiPred 和 321,326 字节的修正器权重，核对了十窗全部 40 次去噪调用和自己的发布反馈。三组各有 65,900 次训练去噪样本调用与 11,200 次选模验证调用，额外标签调用为零。[同机计时](results/full_residual_cost_ratetiming.json) · [部署输入与加载权重](results/full_residual_release_decoderratetimingprefix.json)
+
+### 第二窗的物理时间关系能解释多少剩余误差
+
+固定强参照的自主历史，在源记录的每个时间半段抽三个初始窗口，两个种子各 276 条轨迹。用其他 Re、同迎角的记录拟合从初始波动到未来三个窗的速度映射，再在留出 Re 上检验它和强参照已发布波动的线性组合，拟合组合系数时排除留出 Re 充当目标或捐献方。在第二窗，速率 0.75／1.25 下相对强参照的全场 MSE 降低量分别为 −0.024%／−0.180%（种子 42）和 +0.007%／−0.046%（种子 7）。跨流速的规律帮助预测实测速度波动，但在强参照的剩余误差上效果接近零。[源工况逐轨迹对照](results/full_residual_rate_remainder_source.csv.gz) · [分窗汇总](results/full_residual_rate_remainder_summary.csv)
+
+在全部 24 条开发轨迹上，另将强参照和三个独立训练的网络放在完全相同的已发布历史上，共用同一次原 DiPred 输出和解码特征。保留强参照的窗均值，把候选网络给出的窗内速度变化分解为沿强预测波形的幅值变化和与之正交的有符号方向。两项按轨迹、按速度分量正交，单位幅值下可直接相加。只在 184 条源轨迹上按阶段定标，再把系数原样用于开发。[同历史计算](full_residual_shared_wave.py) · [分解与反序对照](results/full_residual_shared_wave_summary.csv)
+
+| 仅时间重采样网络对强参照的独立 MSE 降低 | 第二窗，源定标 | 第 21–200 帧，源定标 | 第 21–200 帧，单位幅值 |
+| --- | ---: | ---: | ---: |
+| 整体替换窗内波动 | +0.319% | −0.023% | −0.481% |
+| 仅沿已有波形调整幅值 | +0.314% | +0.102% | +0.121% |
+| 仅增添正交方向 | +0.093% | −0.006% | −0.602% |
+| 正交方向按物理帧反序 | +0.036% | +0.008% | −0.570% |
+
+表中各行单独使用源数据定标，其定标后收益不能相加。第二窗的局部改善尚未延伸至后续窗口。另一项诊断用粗尺度速度与细节速度在前后 1、4 帧的乘积构造通量梯度，比较时间对称、有序、反序和原线性对照。两个源起点种子的第二窗全场结果，有序组为 −0.078%、+0.339%，线性对照为 −0.046%、+0.399%，反序组为 −0.072%、+0.353%。暂停这一组通量特征和时间缩放消融。[通量读出](full_residual_cross_scale.py) · [逐尺度结果](results/full_residual_cross_scale_summary.csv)
+
+### 初始流场能否提供可识别的条件
+
+46 个源文件各取四段真实前缀，留出整组 Re，用初始 20 帧速度的归一化空间均值和波动预测迎角。按文件、Re 依次等权，绝对误差为 0.61°，训练均值对照为 5.87°。再固定捐献文件的 Re，比较相同迎角、相差 5° 和相差至少 10° 的动力学映射，只保留三类捐献方皆有的目标样本。第二窗实测粗尺度波动对同迎角映射的相关为 0.149／0.095（速率 0.75／1.25），相差 5° 时为 0.017／−0.012，相差至少 10° 时接近零。相同迎角组按原幅值发布时仍使第二窗粗尺度波动 MSE 比预测零波动高 2.76%／4.10%。这组物理现象支持下一次直接检验初始流态能否区分强参照后续误差的方向，尚不足以训练跨窗记忆或启用预留工况。[初始角度估计](results/full_residual_flow_state_prefix.csv) · [控制捐献 Re 的波动对照](results/full_residual_flow_state_summary.csv)
+
+```bash
+source env.sh
+for mode in matched coupled timing; do
+    python -m error_transfer.full_residual_train --architecture decoder --interaction temporal --loss-units prefix --rate-mode "$mode"
+    python -m error_transfer.full_residual_score score --arms "32-temporal-direct-42-decoderrate${mode}prefix"
+done
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+python -m error_transfer.full_residual_rate_audit
+python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-decoderratetimingprefix 32-temporal-direct-42-decoderratematchedprefix corrected --cost-suffix ratetiming
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant decoderratetimingprefix
+python -m error_transfer.full_residual_rate_remainder
+python -m error_transfer.full_residual_shared_wave
+python -m error_transfer.full_residual_cross_scale
+python -m error_transfer.full_residual_flow_state_probe
 ```
 
 ## 先前的受限增量实验 · 2026-12-02

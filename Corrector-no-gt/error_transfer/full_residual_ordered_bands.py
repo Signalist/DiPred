@@ -39,6 +39,10 @@ def grams(b, issued, truth):
     # Flip the complete auxiliary fields on the lead axis. Each feature retains
     # its spatial pattern and energy. The current fields are identical in both arms.
     fields = torch.cat([center(issued), center(b), extra, extra.flip(2), center(truth-issued)], 1)
+    return band_grams(fields, truth-issued)
+
+
+def band_grams(fields, error):
     low, middle = block_average(fields, 4), block_average(fields, 2)
     matrices = []
     for part in (low, middle-low, fields-middle):
@@ -46,7 +50,7 @@ def grams(b, issued, truth):
         matrices.append(flat @ flat.transpose(1, 2) / flat.size(2))
     result = torch.stack(matrices, 1)
     target_power = result[..., -2:, -2:].diagonal(dim1=-2, dim2=-1).mean(-1).sum(1)
-    torch.testing.assert_close(target_power, center(truth-issued).square().mean((1,2,3,4)).double(),
+    torch.testing.assert_close(target_power, center(error).square().mean((1,2,3,4)).double(),
                                rtol=2e-6, atol=1e-12)
     return result.cpu().numpy()
 
@@ -60,7 +64,7 @@ def feature_ids(arm):
 
 
 @torch.inference_mode()
-def collect():
+def collect(feature_grams=None):
     ds = Episodes("dipred", "fit")
     model = Forecast()
     sampler = IssuedDraw(model.gain.path.native.native)
@@ -82,7 +86,10 @@ def collect():
                 if t not in (0, 20, 40, 80):
                     return
                 y = seq[:, :, 20+t:40+t]
-                data.append(grams(sampler.field, v, y))
+                if feature_grams is None:
+                    data.append(grams(sampler.field, v, y))
+                else:
+                    data.append(feature_grams(x, history, sampler.field, v, y))
                 mse = (y-v).square().mean((1,2,3,4)).cpu().tolist()
                 index.extend(dict(seed=seed, file=r["file"], condition=r["re"], origin=r["start"],
                                   t=t, mse=value) for r,value in zip(batch, mse))
@@ -95,7 +102,9 @@ def collect():
     return pd.DataFrame(index), np.concatenate(data)
 
 
-def train_and_test(d, matrices):
+def train_and_test(d, matrices, readouts=None):
+    if readouts is None:
+        readouts = {arm:feature_ids(arm) for arm in ("current","reverse","ordered")}
     scores, weights = [], []
     regimes = sorted(d.condition.unique())
     assert len(regimes) == 10 and not d.duplicated(["seed","file","origin","t"]).any()
@@ -111,8 +120,7 @@ def train_and_test(d, matrices):
             pooled = np.einsum("i,ibxy->bxy", mass.to_numpy(), matrices[fit.index])
             for k, band in enumerate(BANDS):
                 m = matrices[test.index, k]
-                for arm in ("current", "reverse", "ordered"):
-                    ids = feature_ids(arm)
+                for arm,ids in readouts.items():
                     xx = pooled[k][np.ix_(ids, ids)]
                     xy = pooled[k][ids, -2:]
                     ridge = .03*np.maximum(np.diag(xx), np.diag(xx).mean()*.001)

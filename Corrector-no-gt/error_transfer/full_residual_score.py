@@ -104,6 +104,9 @@ def contrasts(h):
     pairs.extend((("32-temporal-direct-42-recurrenceunits","32-independent-direct-42-recurrenceunits"),
                   ("32-temporal-direct-42-recurrenceunits","32-temporal-direct-42-decoderunits")))
     pairs.append(("32-temporal-direct-42-decoderphasechangeprefix","32-temporal-direct-42-decoderphaseabsoluteprefix"))
+    for candidate,control in (("coupled","matched"),("coupled","timing"),("timing","matched")):
+        pairs.append((f"32-temporal-direct-42-decoderrate{candidate}prefix",
+                      f"32-temporal-direct-42-decoderrate{control}prefix"))
     for arm in ("32-temporal-warp-42","32-temporal-warpfirst-42"):
         pairs.extend((arm,arm+"@"+a) for a in ("clear","static","symmetric","reverse"))
     key=["file","condition","origin","t"]
