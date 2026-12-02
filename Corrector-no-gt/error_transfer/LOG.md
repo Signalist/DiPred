@@ -13,9 +13,71 @@
 
 在完全相同的到达历史上，动态更新全场的单步 MSE 降幅为 0.52%、0.36%。全场收益中，符号不同且时间均值差自上个窗口的变动量高于当例中位数的格点贡献 0.48、0.32 个百分点。下游局部收益为 0.97%、0.68%，中段为 −0.02%、−0.07%。各区域干预都改变后续输入，独立滚动的区域收益允许交互。[逐阶段闭环](results/spatial_contrast_probe_closed_summary.csv) · [相同历史与变化量](results/spatial_contrast_probe_local_summary.csv)
 
-在第二窗只固定一次下游符号，随后恢复正常更新。这样造成的下游速度差 RMS 在两个种子初始为 0.001780、0.001271，六窗后仍有 0.000572、0.000465。六窗后中段和上游响应都小于 0.00006。全场扰动能量在六窗后有 99.39%、99.35% 属于窗口均值。此次脉冲干预表明，改变下游符号会在持续反馈中主要留下区域内的慢变化，并可波及六窗以外。[只改一窗的空间与时间响应](results/spatial_contrast_pulse_summary.csv)
+在第二窗只固定一次下游符号，随后恢复正常更新。这样造成的下游速度差 RMS 在两个种子初始为 0.001780、0.001271，六窗后仍有 0.000572、0.000465。六窗后中段和上游响应都小于 0.00006。全场扰动能量在六窗后有 99.39%、99.35% 属于窗口均值。全场在该窗的 MSE 增量仍为 0.33%、0.14%。此次脉冲干预表明，改变下游符号会在持续反馈中主要留下区域内的慢变化，并可波及六窗以外。[只改一窗的空间与时间响应](results/spatial_contrast_pulse_summary.csv)
 
 再问是否有额外的可学习邻域方向。在同一个冻结模型到达历史上，用本格的跨窗差与邻域平均跨窗差构造两个修正方向，每个分量、每 4×4 格点共享两个幅度，幅度范围均为 [−1,1]。真值优化严格比较在二维约束矩形内部及四条边的最大改善。加入有符号邻域信号，相对只用本格的最优幅值，额外可表达全场收益为 1.08、0.77 个百分点。用相同邻域幅度、令方向继承本格符号，则分别为 1.07、0.76 个百分点。下游后 16 列上，两类方案的额外可表达收益差均低于 0.01 个百分点。该测量只覆盖这个局部方向族与固定到达历史，真实误差仅用于求解幅值。[受限方向求解](spatial_contrast_projection.py) · [源与开发结果](results/spatial_contrast_projection_summary.csv)
+
+### 同 Simple 容量学习有符号空间更新
+
+令 d 是正式模型两段速度均值差的一半。计算当前 d 相对上一窗 d 的变化，在原模型发布的完整速度上加入一个学习门控后的增量。门控由原网络现有输出联合生成。空间方向使用一个深度可分离的 3×3 卷积，其归一化权重由原输出卷积同一组参数学习，边界取最近格点。两个匹配对照分别使用相同邻域更新的绝对值并从本格恢复符号，或只读取本格变化。每个模型都用原始 3,042 个参数、同一序列和 960 个训练更新独立训练，主干每窗调用四次，之后沿自己的发布滚动 400 帧。首窗的额外记忆为零。[训练与推理](spatial_contrast.py)
+
+| 有符号空间更新相对的对照 | 开发主指标降幅 | 三个额外起点降幅 |
+| --- | ---: | ---: |
+| 等容量、等预算 Simple | +9.91% | +11.80% |
+| 现有双时间均值 | -0.33% | -0.40% |
+| 邻域只取幅值 | +0.03% | +0.02% |
+| 本格更新 | +0.10% | +0.10% |
+| 固定权重、用本格替换邻域 | +0.02% | — |
+| 固定权重、逐窗清空对比状态 | -0.18% | — |
+
+邻域符号对照的按文件配对区间为 [+0.02%, +0.04%]。以每个模型实际生成的原生场为基准，先求实测残差和估计残差的窗均值，再比较连续窗的真实变化与预测变化。有符号邻域相对只取幅值的误差降幅为 +0.01% / -0.00%，相对本格为 +0.04% / -0.00%。优化日志保存选定权重、源轨迹调用数与训练有效性。读出核对了 3×3 全部九格向当前点传回的梯度，以及后窗损失对前窗发布与对比状态的非零梯度。[原起点配对](results/spatial_contrast_dev_paired.csv) · [额外起点](results/spatial_contrast_extra_paired.csv) · [实际窗间误差](results/spatial_contrast_paired_changes.csv) · [预算与梯度](results/spatial_contrast_audit.json)
+
+| 模型 | 参数 | 200 帧中位延迟 ms | 增量显存峰值 MiB |
+| --- | ---: | ---: | ---: |
+| Simple | 3,042 | 67.01 | 7.34 |
+| 双时间均值 | 3,042 | 70.21 | 7.57 |
+| 有符号空间更新 | 3,042 | 71.81 | 8.21 |
+| 邻域仅取幅值 | 3,042 | 72.16 | 8.21 |
+| 本格更新 | 3,042 | 70.96 | 8.21 |
+
+A100-SXM4-80GB，批量 1，15 次交错计时。每个模型的浮点参数占 12,168 字节，序列化检查点的不同大小记录在核验文件。[逐次计时](results/spatial_contrast_runtime.csv)
+
+### 相同的六窗前向路径下保留更长梯度
+
+单窗干预后，预测偏移能延续六窗，旧训练主要展开两至三窗。因此从已冻结的原始 Simple 和双时间均值权重出发，各用同一次抽样的连续六窗和 160 次追加更新。在双均值内对比完整反传与第三窗后截断。两者都监督六窗速度、使用同一个优化器和选模规则。Simple 也接受同预算的六窗完整反传。不同模型依据各自闭环历史取得标签。两种子的新增源样本去噪调用均匹配为 20,544 / 20,768。在完全相同的权重与初始历史下，两个双均值训练臂的六窗前向速度逐元素一致。第六窗损失对首窗发布的梯度范数为 9.33e-04 / 9.19e-04，有截断时均为零。[训练和实际推理入口](six_window_feedback.py) · [反传核验](results/six_window_feedback_audit.json)
+
+| 六窗完整梯度相对的对照 | 开发 21–200 帧降幅 | 额外起点 |
+| --- | ---: | ---: |
+| 六窗训练后的原始 Simple | +11.16% | +13.27% |
+| 六窗前向，第三窗后截断 | +0.44% | +0.70% |
+| 初始双时间均值冻结权重 | +1.67% | +2.03% |
+
+相对第三窗截断的配对区间为 [+0.08%, +1.45%]。相对截断版，完整梯度的首窗 MSE 增加 1.50%、1.28%，第 161–200 帧降低 0.79%、1.22%，第 201–400 帧降低 1.98%、2.80%。主指标中窗内波动的贡献为 +0.012、−0.017 个百分点。六窗与截断只改训练图，部署推理运行同一个 3,042 参数双时间均值运算。已复核的正式冻结权重仍用于之前公布的历史和外部成绩。[原起点配对](results/six_window_feedback_dev_paired.csv) · [完整分时段/工况](results/six_window_feedback_dev_summary.csv) · [额外起点](results/six_window_feedback_extra_paired.csv)
+
+复现从 `Corrector-no-gt` 目录运行。区域探针每臂只发布自身轨迹，真值形状诊断独立评分。
+
+```bash
+source env.sh
+for study in spatial_contrast_probe spatial_contrast_projection spatial_contrast_pulse; do
+    python -m error_transfer.$study score
+    python -m error_transfer.$study summary
+done
+python -m error_transfer.spatial_contrast fit
+python -m error_transfer.spatial_contrast score
+python -m error_transfer.spatial_contrast score --extra
+python -m error_transfer.spatial_contrast score --arms signed --actions reset identity
+python -m error_transfer.spatial_contrast_score pair
+python -m error_transfer.spatial_contrast_score pair --extra
+python -m error_transfer.spatial_contrast_changes
+python -m error_transfer.spatial_contrast_score audit
+python -m error_transfer.spatial_contrast_score cost
+python -m error_transfer.six_window_feedback train
+python -m error_transfer.six_window_feedback score
+python -m error_transfer.six_window_feedback score --extra
+python -m error_transfer.six_window_score summary
+python -m error_transfer.six_window_score summary --extra
+python -m error_transfer.six_window_score audit
+```
 
 ## 相邻帧的形变可迁移性与外部翼型复核 · 2026-12-02
 
