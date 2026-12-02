@@ -1,0 +1,23 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "H200": [
+    {
+      "arm": "strong",
+      "median_ms": 102.7924595400691,
+      "p90_ms": 104.27494700998068,
+      "peak_allocated_mib": 58.56640625,
+      "native_calls": 40,
+      "additional_parameters": 0,
+      "additional_parameter_bytes": 0
+    },
+    {
+      "arm": "delayed",
+      "median_ms": 153.07737048715353,
+      "p90_ms": 155.4515954107046,
+      "peak_allocated_mib": 59.396484375,
+      "native_calls": 40,
+      "additional_parameters": 37234,
+      "additional_parameter_bytes": 148936
+    }
+  ]
+}
