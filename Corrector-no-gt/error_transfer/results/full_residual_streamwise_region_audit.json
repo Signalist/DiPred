@@ -1,0 +1,30 @@
+{
+  "numerical": {
+    "42": {
+      "max_replay": 0.0,
+      "max_additivity": 2.0038448007853038e-07
+    },
+    "7": {
+      "max_replay": 0.0,
+      "max_additivity": 1.7139825325696023e-07
+    }
+  },
+  "source_files": 46,
+  "source_episodes": 368,
+  "windows_per_reference": 5,
+  "offline_derivatives_per_episode": 8,
+  "columns": {
+    "upstream": [
+      0,
+      21
+    ],
+    "interior": [
+      21,
+      43
+    ],
+    "downstream": [
+      43,
+      64
+    ]
+  }
+}
