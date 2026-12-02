@@ -12,6 +12,8 @@
 
 最新的源数据检查把有用的误差定位在流场中段和下游。在初始 20 帧后紧邻的十帧，全视野条件模型可以解释 45.54% 的区域速度波动；隔十帧降至 4.34%。在第二窗中将该估计加入强 Corrector 已有的波动方向，两个独立源读出的全场 MSE 均增加约 0.13 个百分点。离线换成实测波形则额外改善 14.89–15.01 个百分点。该结果解释了为什么能预测部分物理运动，却没有得到可部署的剩余误差收益。[源工况上的配对结果](results/full_residual_regional_dynamics_summary.csv)
 
+局部旋转波形的短程可预测性未转化为后窗修正。两个训练种子在留出源 Re 上都能解释约 49% 的紧邻波动，隔十帧约为 12%。只用初始观测时，它给已有方向增加的第 21–200 帧全场收益至多为 0.002 个百分点。另一个实验使用同期实测细尺度速度，其跨频率相位关系能解释部分粗尺度剩余误差；换用同次主干的细尺度预测后，两组起点均恶化。这两项实验均在强模型已经发布的轨迹上评分。[相位传播](results/full_residual_phase_distance_ordered_42_summary.csv) · [跨尺度误差](results/full_residual_frequency_interactions_42_summary.csv)
+
 旧试验在 `7d8727d` 封存。该试验通过闭式矩阵求解拟合，没有优化器或持续更新的随机数流。清单保存了五组权重、完整写出的逐窗结果、实际抽到的源起点、独立随机键和代码哈希。新模型使用冻结 DiPred、初始 20 帧和自己发布的历史，直接输出完整两分量、20 帧速度修正。源监督来自真实未来速度。推理入口为 `full_residual.Forecast`。[旧实验状态](results/increment_transition_checkpoint.json) · [完整残差网络](full_residual.py)
 
 首轮在 46 个源文件训练，12 个开发文件（3 个 Re，每文件起点 0 和 400）评测。首个 32 通道时间独立模型在 160、320、480、640 步的第 21–200 帧开发 MSE 依次为 0.00032751、0.00031656、0.00031316、0.00031107。固定 46 个源文件的起点 0 做在线训练曲线监测，源曲线从 0.00030422 降至 0.00029121。两者仍在下降。按原始单轨迹独立滚动，开发主指标的强参照约 0.00029023；该网络 MSE 高 7.18%，其中窗均值误差贡献 6.68 个百分点、窗内波动贡献 0.50 个百分点。`flat` 先用检索得到的背景和分阶段系数修正，再将学习头和背景修正各取一半，其 MSE 比强参照高 3.17%。普通完整监督头未读取这两种参照的权重或输出。[训练曲线](results/full_residual_w32_independent_direct_s42_curve.csv) · [逐工况比较](results/full_residual_dev_400_summary.csv)
@@ -697,6 +699,47 @@ python -m error_transfer.full_residual_section_source
 ```bash
 source env.sh
 python -m error_transfer.full_residual_gradient_subspaces
+```
+
+### 局部旋转波形能预测多远
+
+在 16×32 粗网格上，用两个波长、三个方向的空间滤波器提取局部旋转波形。给模型连续 20 帧实测波形，用实测速度监督其预测随后的十帧窗内波动。两次训练均使用 7 个源 Re 的 34 个文件，直接在另外 3 个源 Re 的 12 个文件上评分。表中的降幅以预测零波动为基准，按 Re 等权计算。对照模型在训练和评分时均打乱输入的 20 帧，所有距离的降幅绝对值都低于 0.03%。[实现](full_residual_local_phase.py) · [种子 42 逐起点结果](results/full_residual_local_phase_ordered_42_records.csv.gz) · [种子 7 逐起点结果](results/full_residual_local_phase_ordered_7_records.csv.gz)
+
+| 实测历史与目标之间的空隔 | 种子 42 | 种子 7 |
+|---|---:|---:|
+| 0 帧 | 48.51% | 48.76% |
+| 5 帧 | 24.32% | 24.58% |
+| 10 帧 | 11.91% | 12.05% |
+| 30 帧 | 0.87% | 0.90% |
+
+再检验这些波形能否改善下一窗。固定强 Corrector 的实际历史和当窗预测，用同一空间算子传播上一窗中段最后十帧的旋转波形。增益是加入该估计后额外减少的 MSE，以强 Corrector 第 21–200 帧全场 MSE 为分母。使用初始 20 帧的估计只贡献 +0.002、+0.001 个百分点；使用离父窗目标最近的已发布历史贡献 +0.002、−0.004 个百分点。离线提供紧邻的实测历史时为 +0.681、+0.684 个百分点。直接提供父窗目标波形可恢复 3.170 个百分点，只替换相位为 0.445，只替换幅值为 0.005。后三项共用实测波形和传播器。弱点在于后窗可用历史对所需相位的估计。[种子 42](results/full_residual_phase_distance_ordered_42_summary.csv) · [种子 7](results/full_residual_phase_distance_ordered_7_summary.csv)
+
+### 细尺度速度的相对相位与粗尺度残差
+
+从同一空间裁片提取 12 个低频波矢 k，取不重叠高频带内相差 k 的两个速度模态。用其中一个模态乘另一个模态的复共轭，得到随低频目标一起平移的复数特征。读出直接拟合强 Corrector 的实测低频速度残差。训练、评估文件沿用上述源 Re 划分；每种起点种子在每文件选取四个起点。以下是固定强模型轨迹时，窗内波动修正对第 21–200 帧全场 MSE 的贡献，正值表示改善。空间变换在固定裁片上采用周期延拓。[实现](full_residual_frequency_interactions.py) · [频带泄漏、平移和交换时刻核验](results/full_residual_frequency_interactions_audit.json)
+
+| 提供的细尺度速度 | 读出特征 | 起点种子 42 | 起点种子 7 |
+|---|---|---:|---:|
+| 同期实测 | 线性项及能量 | +2.58% | +2.34% |
+| 同期实测 | 再加入错配波矢的乘积 | +3.49% | +2.97% |
+| 同期实测 | 再加入正确波矢的同期乘积 | +4.34% | +3.78% |
+| 同期实测 | 正确配对，加四帧时滞的对称项 | +4.76% | +4.02% |
+| 同期实测 | 正确配对，加四帧时滞的对称项和反对称项 | +4.85% | +4.20% |
+| 提前一整窗的实测速度 | 相同完整读出 | −1.22% | −1.09% |
+| 同次原生 DiPred 预测 | 相同完整读出 | −1.00% | −1.32% |
+| 强 Corrector 已发布速度 | 相同完整读出 | −1.31% | −1.60% |
+
+正确配对在两组起点上都优于错配，时间反对称项在对称项之外贡献 0.09、0.18 个百分点。使用同期实测速度时，窗均值修正另贡献 −0.45、+0.27 个百分点。同期实测速度只用于离线检验；实际单轨迹预测提供的细尺度模态未恢复这一收益。当前默认继续使用已验证的强 Corrector。[两个起点种子的分工况与分量结果](results/full_residual_frequency_interactions_42_summary.csv) · [种子 7](results/full_residual_frequency_interactions_7_summary.csv)
+
+从 `Corrector-no-gt` 运行，使用仓库已有的空间传播器权重和原始源数据。第一条 Python 命令生成或校验四组源轨迹缓存。
+
+```bash
+source env.sh
+mkdir -p .cache/error-transfer
+python -m error_transfer.full_residual_smoother_data
+python -m error_transfer.full_residual_local_phase
+python -m error_transfer.full_residual_phase_distance
+python -m error_transfer.full_residual_frequency_interactions
 ```
 
 ## 先前的受限增量实验 · 2026-12-02
