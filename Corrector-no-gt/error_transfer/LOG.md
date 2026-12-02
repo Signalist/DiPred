@@ -4,6 +4,14 @@
 
 正式三组仍为 No Corrector、原始 Simple 和已冻结的双时间均值模型。主指标为每个模型沿自身轨迹预测第 21–200 帧的物理 MSE。以两个训练种子按文件配对、三个 Re 等权计算，相对 Simple，已发布方案在开发原起点改善 **10.21%**，在同文件的三个额外起点改善 **12.15%**，在历史测试文件改善 **15.78%**。历史测试三个 Re 的收益差异较大。开发相对原始 Simple 的总降幅中，整个评价时段平均误差场贡献 9.29 / 7.86 个百分点，逐窗均值变化贡献 1.08 / 1.35 个百分点，窗内波动贡献 0.41 / 0.43 个百分点。以下探索沿用种子 42、7 的顺序，均只使用训练和开发文件。[正式三组与逐时段结果](results/simple_res_correspondence_long_summary.csv) · [两种子配对估计](results/simple_res_pool_paired_summary.csv)
 
+下表将两个训练种子的 MSE 合并后计算相对降幅，单位为物理速度 MSE × 10⁻⁴。按文件在各 Re 内配对重采样的开发 95% 区间为 [6.90%, 19.77%]，历史区间为 [11.98%, 25.83%]；起点复测使用相同开发文件。历史划分曾用于以往研究，本轮冻结权重后用于复核。
+
+| 第 21–200 帧 | No Corrector | Simple | 双时间均值 | 相对 Simple 降幅 |
+| --- | ---: | ---: | ---: | ---: |
+| 开发原起点 | 3.7621 | 3.6663 | 3.2921 | 10.21% |
+| 开发额外起点 | 3.9851 | 3.8712 | 3.4009 | 12.15% |
+| 历史测试 | 2.9542 | 2.8055 | 2.3627 | 15.78% |
+
 ### 上一窗和当窗的修正方向发生冲突时
 
 当两个时间均值差的符号与上一窗相反时，分别训练允许翻转符号、仅允许缩小幅值的两个等容量模型。其余位置保留原发布。先冻结双均值模型，用当窗实测速度计算每个格点、速度分量和连续五帧内任意权重带来的精确 MSE 变化。即便用真值选择权重，有符号选择比最优幅值调节额外改善也只有 0.29 / 0.19 个百分点。该测量只覆盖这条特定的冲突消息和这些既有轨迹。[条件、输入和监督量](direction_trust_data.py) · [实测上限与学习读出](direction_trust.py)
@@ -15,6 +23,64 @@
 用三段连续五帧的速度均值预测第四段，两种时间顺序共用一个网络。它在开发集上预测后一段比沿用最近一段速度的 MSE 低 42.38% / 43.18%。在同一个前缀内，前向误差与反向误差的半和、半差分别保留对时间翻转对称和反对称的分量。训练另一个空间网络读初始前缀和当前已发布前缀，估计当窗四个五帧分段的实际剩余误差。附加头只估计窗内变化，正式双均值模型的原始修正可以有任意窗均值。[短程预测器](prefix_innovation.py) · [读出与直接速度对照](prefix_innovation_wave.py)
 
 在原双均值模型到达的相同历史上，合法有符号读出在首窗改善 0.50% / 0.51%，第二窗为 −0.35% / −0.50%，主指标为 −0.030% / +0.012%。直接读速度变化的等宽对照为 +0.118% / +0.097%。将宽度由 16 增至 32 后，有符号版主指标仍为 +0.046% / −0.003%。独立诊断在每一窗只为读出提供该窗之前刚结束的 20 帧**真值**构造短程误差，输入主干的历史仍取原自主轨迹。此时宽 16 的结果为 +2.96% / +3.43%，去掉时间反对称分量的符号后为 +0.76% / +1.33%；宽 32 的有符号结果为 +5.26% / +4.92%。后续前缀中的真实短程误差具有信息，合法闭环前缀尚未恢复这种信息。测得的诊断增益仅用于解释信息缺口。[额外测量的构造与边界](prefix_innovation_measured.py) · [种子 42 合法读出](results/prefix_innovation_wave_signed_w32_42_dev_normal_summary.csv) · [种子 42 实测对照](results/prefix_innovation_wave_measured_signed_w32_42_dev_normal_summary.csv) · [种子 7 实测对照](results/prefix_innovation_wave_measured_signed_w32_7_dev_normal_summary.csv)
+
+将合法短程误差读出接入闭环，各自预测 400 帧。有符号读出的主指标相对双均值模型为 +0.48% / −1.68%，相对相同输入但只给方向差幅值的读出为 −0.005% / −1.17%。两个模型的总体优势主要来自共同的双均值修正。在这些训练预算和数据下，短程预测误差尚未转为稳定的额外帧间收益。[各自滚动的评分实现](segment_propagation_score.py) · [闭环分时段结果](results/prefix_innovation_replay_dev_summary.csv)
+
+### 直接传递上一段实际发布的五帧修正
+
+每个 20 帧窗口按物理时间等分为四段。对下一段的每个对应位置，模型同时读取上一段五帧的估计修正、上一段的原生速度和当段原生速度。第一段使用实测前缀末五帧的速度及零修正，后续段只传自己的估计。设当前直接估计为 D，当前原生预测为 P，上一段的两项为 C_prev 与 P_prev。新修正为 `C = D + K × (C_prev + a × (P_prev − P) − D)`。a 和 K 都从已有的分组卷积输出学习。其中直接估计保留完整时空输出，传递的修正与速度场同单位。[训练和发布实现](segment_propagation.py)
+
+主比较和机制对照均有 3,042 个参数，每个种子与原 Simple 使用同一个 960 步抽样计划、2–3 窗展开阶段和六次开发检查。训练时起始单窗阶段同样匹配。每个臂的源训练样本去噪调用数为 84,384 / 84,944。下表为有序传播相对各行对照的第 21–200 帧闭环 MSE 降幅，种子顺序为 42、7。
+
+| 比较对象 | 开发原起点 | 同文件三个额外起点 |
+| --- | ---: | ---: |
+| 原始 Simple | +10.39% / +9.40% | +12.35% / +11.44% |
+| 已发布的双时间均值 | -0.44% / -0.26% | -0.34% / -0.26% |
+| 重训并清除上一段修正 | +0.46% / +0.03% | +0.48% / +0.10% |
+| 重训并只保留上一段修正的均值 | -0.09% / -0.02% | -0.14% / -0.03% |
+| 固定权重，将上一段修正取时间均值 | -0.02% / +0.05% | -0.06% / +0.06% |
+| 固定权重，将上一段修正按五帧倒序 | -0.001% / -0.007% | -0.04% / +0.05% |
+| 固定权重，仅在窗边界清除上一段修正 | -0.07% / +0.28% | -0.10% / +0.40% |
+
+有序传播相对 Simple，在首窗为 -8.21% / -6.43%，在 161–200 帧为 +14.29% / +14.29%，在 201–400 帧为 +24.93% / +22.66%。在各自实际输入上，用真值速度减去原生速度，得到相隔五帧的真实残差，再与模型预测的残差变化比较。相对只传均值的独立训练模型，有序状态在全部五帧段上的变化 MSE 降幅为 +0.02% / +0.05%，在跨窗边界为 -0.01% / +0.10%。在有序模型自己的同一历史上，其相对本模型直接读出 D 的变化误差改善为 -0.002% / +0.041%。此实验未观察到完整有序状态可靠胜过仅传均值的整体优势，保留原双时间均值模型为正式方案。[分窗口开发结果](results/segment_propagation_dev_summary.csv) · [额外起点](results/segment_propagation_extra_summary.csv) · [五帧变化与边界](results/segment_propagation_changes.csv)
+
+全程从同一冻结 DiPred 取一个样本，每窗实际四次去噪。对第二窗实测速度损失求导，上一窗发布和估计修正的梯度范数在两个种子均非零。跨段携带状态的逻辑大小为 160 KiB，五帧视图所在张量的实际存储合计为 400 KiB。A100-SXM4-80GB、批量 1、每臂 15 次交错计时，表中为 200 帧端到端中位数和扣除常驻分配后的显存峰值。短程误差模型额外训练短程预测器和读出各 640 步，冻结符号读出额外训练 480 步。两者的源主干缓存开销和各次训练时间分别随缓存清单、训练曲线保存。[种子 42 梯度与公式核对](results/segment_propagation_audit_42.json) · [种子 7](results/segment_propagation_audit_7.json) · [逐次计时](results/segment_propagation_runtime.csv)
+
+| 模型 | Corrector 参数 | 权重字节 | 200 帧延迟 ms | 增量显存 MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Simple | 3,042 | 12,168 | 69.29 | 7.34 |
+| 双均值 | 3,042 | 12,168 | 72.59 | 7.57 |
+| 逐段传播 | 3,042 | 12,168 | 76.03 | 9.52 |
+| 联合训练的符号选择 | 3,042 | 12,168 | 74.41 | 9.14 |
+| 冻结双均值加符号读出 | 7,828 | 31,312 | 78.93 | 8.83 |
+| 双均值加短程误差读出 | 31,896 | 127,584 | 86.46 | 7.63 |
+
+以下命令在项目的 `Corrector-no-gt` 目录运行。评估读取各自完成训练的检查点；实测输入对照只用于离线诊断。
+
+```bash
+source env.sh
+python -m error_transfer.direction_trust_data
+python -m error_transfer.direction_trust
+python -m error_transfer.direction_trust_joint
+for opt in '' '--extra'; do
+    python -m error_transfer.direction_trust_score score $opt
+    python -m error_transfer.direction_trust_score summary $opt
+done
+python -m error_transfer.residual_change_data
+python -m error_transfer.prefix_innovation
+python -m error_transfer.prefix_innovation_wave
+python -m error_transfer.prefix_innovation_measured
+python -m error_transfer.segment_propagation_score score prefix
+python -m error_transfer.segment_propagation_score summary prefix
+python -m error_transfer.segment_propagation
+for opt in '' '--extra'; do
+    python -m error_transfer.segment_propagation_score score segment $opt
+    python -m error_transfer.segment_propagation_score summary segment $opt
+done
+python -m error_transfer.segment_propagation_changes
+python -m error_transfer.segment_propagation_audit audit
+python -m error_transfer.segment_propagation_audit cost
+```
 
 ## 用后续窗口更新有符号误差 · 2026-12-02
 
