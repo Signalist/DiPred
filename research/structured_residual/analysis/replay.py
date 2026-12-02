@@ -1,0 +1,113 @@
+"""Deploy a saved corrector or independently profile closed-loop inference."""
+
+import argparse
+import json
+import os
+import time
+from pathlib import Path
+
+import h5py
+import numpy as np
+import torch
+
+from ..core import Native, WINDOW, rollout, sha
+from ..evaluate import csv_write
+from ..run import read_model
+
+
+def load(path, native):
+    if path is None:
+        return None, native.mean, native.std
+    receipt = json.loads((path / 'training.json').read_text())
+    if sha(path / 'model.pt') != receipt['weight_sha256']:
+        raise ValueError(f'Weight checksum mismatch in {path}')
+    refs = torch.load(path / 'model.pt', map_location='cpu')
+    model = read_model(path, native.mean.device)
+    return model, refs['mean'].to(native.mean.device), refs['scale'].to(native.mean.device)
+
+
+@torch.inference_mode()
+def predict(native, args):
+    initial = torch.load(args.input, map_location=native.mean.device)
+    if initial.ndim != 5 or initial.shape[1:] != (2, WINDOW, 32, 64):
+        raise ValueError('Input must be [batch,2,20,32,64] in original velocity units')
+    if args.horizon <= 0 or args.horizon % WINDOW:
+        raise ValueError('Horizon must be a positive multiple of 20')
+    model, mean, scale = load(args.arm, native)
+    series = [published.cpu() for _, _, _, published in rollout(
+        native, model, initial.float(), args.horizon // WINDOW, mean, scale)]
+    torch.save(torch.cat(series, dim=2), args.output)
+
+
+@torch.inference_mode()
+def bench_method(native, path, initial):
+    windows, repeats = 20, 5
+    model, mean, scale = load(path, native)
+    n_parameters = sum(p.numel() for p in model.parameters()) if model is not None else 0
+    deltas = []
+    denoising = []
+    for _ in rollout(native, model, initial, windows, mean, scale):
+        pass
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    resident = torch.cuda.memory_allocated()
+    hook = native.predictor.net.register_forward_hook(lambda *_: denoising.append(1))
+    try:
+        before = native.calls
+        for _ in range(repeats):
+            tick = time.monotonic()
+            for _window in rollout(native, model, initial, windows, mean, scale):
+                pass
+            torch.cuda.synchronize()
+            deltas.append(1000 * (time.monotonic() - tick) / windows)
+    finally:
+        hook.remove()
+    if native.calls - before != windows * repeats or len(denoising) != 4 * windows * repeats:
+        raise RuntimeError('Unexpected sampler or denoising network calls')
+    return {
+        'additional_parameters': n_parameters, 'batch': len(initial),
+        'windows_per_rollout': windows, 'repetitions': repeats,
+        'milliseconds_per_window_median': np.median(deltas),
+        'milliseconds_per_window_min': min(deltas), 'milliseconds_per_window_max': max(deltas),
+        'cuda_peak_allocated_bytes': torch.cuda.max_memory_allocated(),
+        'cuda_resident_allocated_bytes': resident,
+        'sampler_calls_per_window': (native.calls - before) / (windows * repeats),
+        'denoiser_calls_per_window': len(denoising) / (windows * repeats),
+    }
+
+
+def bench(native, args):
+    run_path = args.run
+    receipt = json.loads((run_path / 'provenance.json').read_text())
+    file = receipt['development'][0]['file']
+    start = receipt['config']['development_starts'][0]
+    with h5py.File(args.data / file, 'r') as handle:
+        array = np.stack([handle[ch][start:start + WINDOW, ::2, ::2] for ch in ('u', 'v')])
+    initial = torch.from_numpy(array).float().to(native.mean.device).unsqueeze(0)
+    rows = [{'arm': 'Native', 'seed': '', **bench_method(native, None, initial)}]
+    for path in sorted((run_path / 'formal').glob('*/*/training.json')):
+        info = json.loads(path.read_text())
+        rows.append({'arm': info['arm'], 'seed': info['seed'], **bench_method(native, path.parent, initial)})
+    csv_write(args.output, rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest='mode', required=True)
+    forecast = modes.add_parser('predict')
+    forecast.add_argument('input', type=Path)
+    forecast.add_argument('output', type=Path)
+    forecast.add_argument('--arm', type=Path)
+    forecast.add_argument('--horizon', type=int, default=400)
+    benchmark = modes.add_parser('bench')
+    benchmark.add_argument('run', type=Path)
+    benchmark.add_argument('output', type=Path)
+    benchmark.add_argument('--data', default=os.environ.get('DIPRED_DATA_ROOT'),
+                           type=Path, required='DIPRED_DATA_ROOT' not in os.environ)
+    args = parser.parse_args()
+    native = Native()
+    (predict if args.mode == 'predict' else bench)(native, args)
+
+
+if __name__ == '__main__':
+    main()

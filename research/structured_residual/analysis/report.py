@@ -1,0 +1,284 @@
+"""Generate trajectory-paired tables from completed run receipts."""
+
+import argparse
+import csv
+import itertools
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from ..core import ARMS, CONFIG, sha
+from ..evaluate import csv_write
+
+SEGMENTS = [(1, 20), (1, 200), (21, 200), (161, 200), (1, 400), (361, 400),
+            (1, 600), (561, 600)]
+
+CONTRASTS = {
+    'CS': ('CT', 'CS_shuffle'),
+    'CM': ('CT', 'CM_shuffle'),
+    'R0': ('R0_no_prev',),
+    'RS': ('R0', 'RS_shuffle', 'RS_no_prev', 'CT'),
+    'RM': ('R0', 'RM_shuffle', 'RM_no_prev', 'CT'),
+}
+
+
+def read_csv(path):
+    with path.open(newline='') as handle:
+        return list(csv.DictReader(handle))
+
+
+def grouped(rows, keys):
+    result = defaultdict(list)
+    for row in rows:
+        result[tuple(row[k] for k in keys)].append(row)
+    return result
+
+
+def by_trajectory(array, cohort):
+    file_index = defaultdict(list)
+    for row, record in enumerate(cohort):
+        file_index[record['file']].append(row)
+    return {file: array[indices].mean(axis=0, dtype=np.float64) for file, indices in file_index.items()}
+
+
+def run_outputs(root, destination, partial):
+    native = root / 'native'
+    cohort = read_csv(native / 'cohort.csv')
+    files = {r['file']: r for r in cohort}
+    arms = {}
+    scores = {}
+    for seed in CONFIG['seeds']:
+        seed_root = root / 'formal' / str(seed)
+        for receipt_file in sorted(seed_root.glob('*/training.json')):
+            receipt = json.loads(receipt_file.read_text())
+            arm = receipt['arm']
+            folder = receipt_file.parent
+            if sha(folder / 'model.pt') != receipt['weight_sha256']:
+                raise ValueError(f'Mismatched weights in {folder}')
+            if read_csv(folder / 'cohort.csv') != cohort:
+                raise ValueError(f'Mismatched evaluation cohort in {folder}')
+            arms[seed, arm] = folder, receipt
+    expected = {(seed, arm) for seed in CONFIG['seeds'] for arm in ARMS}
+    missing = expected - set(arms)
+    if missing and not partial:
+        raise ValueError(f'Missing trained/signed outputs: {sorted(missing)}')
+
+    folders = {('Native', 'Native'): native, **{key: val[0] for key, val in arms.items()}}
+    for key, path in folders.items():
+        with np.load(path / 'closed_loop.npz') as raw:
+            measure = raw['mse']
+            if measure.shape != (len(cohort), CONFIG['horizon'], 2) and not partial:
+                raise ValueError(f'Wrong forecast length in {path}')
+            if not all(np.isfinite(raw[name]).all() for name in raw.files):
+                raise ValueError(f'Invalid forecast measures in {path}')
+            if not np.allclose(measure.reshape(len(cohort), -1, 20, 2).mean(2),
+                               raw['mean_error'] + raw['fluctuation_error'], rtol=1e-5, atol=1e-9):
+                raise ValueError(f'Error decomposition inconsistent in {path}')
+            scores[key] = {k: by_trajectory(raw[k], cohort) for k in raw.files}
+
+    for key, (path, _) in arms.items():
+        common = path / 'common_history.npz'
+        if not common.exists():
+            if partial:
+                continue
+            raise ValueError(f'Missing common-history evaluation in {path}')
+        with np.load(common) as raw:
+            scores[key]['common_mse'] = by_trajectory(raw['mse'], cohort)
+        if key[1] == 'C0':
+            c0 = scores[key]
+            if not all(np.array_equal(c0['mse'][f], c0['common_mse'][f]) for f in files):
+                raise ValueError('C0 anchor and its common-history forecast disagree')
+        native_on_c0 = path.parent / 'native_on_C0.npz'
+        if (key[0], 'Native') not in scores and native_on_c0.exists():
+            with np.load(native_on_c0) as raw:
+                scores[key[0], 'Native'] = {'common_mse': by_trajectory(raw['mse'], cohort)}
+
+    seed_segments, per_case, leads, diagnostics = [], [], [], []
+    frame_metrics = ['mse', 'checkpoint_normalized_mse', 'common_mse', 'correction_energy_by_frame']
+    for (seed, arm), values in scores.items():
+        for metric in frame_metrics:
+            if metric not in values:
+                continue
+            tensor = np.stack(list(values[metric].values()))
+            for lead, x in enumerate(tensor.mean(0), 1):
+                leads.append({'seed': seed, 'arm': arm, 'metric': metric, 'lead': lead,
+                              'u': x[0], 'v': x[1], 'joint': x.mean()})
+        for a, b in SEGMENTS:
+            row = {'seed': seed, 'arm': arm, 'segment': f'{a}-{b}'}
+            for f in files:
+                case = {**row, 'file': f, 're': float(files[f]['re']), 'aoa': float(files[f]['aoa'])}
+                for name in ('mse', 'checkpoint_normalized_mse', 'common_mse'):
+                    vals = values[name][f][a-1:b].mean(0) if name in values and b <= len(values[name][f]) else [np.nan, np.nan]
+                    case[f'{name}_u'], case[f'{name}_v'] = vals
+                    case[name] = np.mean(vals)
+                per_case.append(case)
+            keys = [key for key in case if key not in row and key not in ('file', 're', 'aoa')]
+            for key in keys:
+                vals = [x[key] for x in per_case[-len(files):]]
+                row[key] = np.mean(vals)
+            seed_segments.append(row)
+            for metric, vals in values.items():
+                if metric in frame_metrics or not vals:
+                    continue
+                window_metric = not metric.startswith(('true_residual_', 'correction_raw_', 'correction_demeaned_'))
+                start, stop = ((a-1) // 20, b // 20) if window_metric else (a-1, b)
+                start += metric == 'boundary_increment_error' and a == 1
+                total = np.stack(list(vals.values()))
+                if total.shape[1] < stop or start == stop:
+                    continue
+                result = total[:, start:stop].mean((0, 1))
+                diagnostics.append({**{k: row[k] for k in ('seed', 'arm', 'segment')}, 'metric': metric,
+                                    'joint': np.mean(result), 'u': result[0] if window_metric else '',
+                                    'v': result[1] if window_metric else ''})
+
+    csv_write(destination / 'per_seed_segment.csv', seed_segments)
+    csv_write(destination / 'lead_curves.csv', leads)
+    csv_write(destination / 'mechanism_metrics.csv', diagnostics)
+    csv_write(destination / 'per_trajectory.csv', per_case)
+    condition = []
+    for variable in ('re', 'aoa'):
+        for (seed, arm, segment, value), rows in grouped(per_case, ('seed', 'arm', 'segment', variable)).items():
+            condition.append({'seed': seed, 'arm': arm, 'segment': segment, 'condition': variable,
+                              'value': value, 'trajectories': len(rows), **{
+                                  key: np.mean([r[key] for r in rows])
+                                  for key in rows[0] if key.startswith(('mse', 'checkpoint_normalized_mse', 'common_mse'))
+                              }})
+    csv_write(destination / 'per_condition.csv', condition)
+
+    working = {
+        (row['seed'], row['arm'], row['segment'], row['file']): row for row in per_case
+    }
+    comparisons = []
+    cases = sorted(files)
+    index = np.random.default_rng(92855).integers(len(cases), size=(CONFIG['bootstrap_repetitions'], len(cases)))
+    for arm in ('Native', *ARMS):
+        if arm == 'C0':
+            continue
+        for reference, segment, metric in itertools.product(('C0', *CONTRASTS.get(arm, ())),
+                                                             [f'{a}-{b}' for a, b in SEGMENTS], ('mse', 'common_mse')):
+            pairs = []
+            for seed in CONFIG['seeds']:
+                candidate_seed = 'Native' if arm == 'Native' and metric == 'mse' else seed
+                try:
+                    a = np.array([working[candidate_seed, arm, segment, f][metric] for f in cases])
+                    b = np.array([working[seed, reference, segment, f][metric] for f in cases])
+                except KeyError:
+                    continue
+                if np.isfinite(a).all() and np.isfinite(b).all():
+                    pairs.append((seed, a, b))
+            if not pairs:
+                continue
+            combined = np.stack([np.stack((a, b)) for _, a, b in pairs]).mean(0)
+            pairs.append(('seed_mean', *combined))
+            for seed, a, b in pairs:
+                if not (b > 0).all():
+                    raise ValueError(f'Zero denominator in {seed} {reference} {segment}')
+                bootstrap = 100 * (1 - a[index].mean(1) / b[index].mean(1))
+                low, high = np.quantile(bootstrap, (0.025, 0.975))
+                comparisons.append({
+                    'seed': seed, 'method': arm, 'reference': reference, 'segment': segment,
+                    'metric': metric, 'method_mean': a.mean(), 'reference_mean': b.mean(),
+                    'improvement_pct': 100 * (1 - a.mean()/b.mean()), 'low95_pct': low, 'high95_pct': high,
+                    'improved': int((a < b).sum()), 'degraded': int((a > b).sum()), 'trajectories': len(cases),
+                })
+    if comparisons:
+        csv_write(destination / 'paired_comparisons.csv', comparisons)
+
+    costs = [{'seed': 'Native', 'arm': 'Native', 'parameters': 0, 'training_s': 0,
+              'training_peak_bytes': 0, 'train_steps': 0, 'cache_native_calls': 0,
+              **json.loads((native / 'timing.json').read_text())}]
+    for (seed, arm), (_, receipt) in sorted(arms.items()):
+        costs.append({
+            'seed': seed, 'arm': arm, 'parameters': receipt['parameters'],
+            'training_s': receipt['seconds'] + receipt['warmup']['seconds'],
+            'training_peak_bytes': max(receipt['peak_cuda_bytes'], receipt['warmup']['peak_cuda_bytes']),
+            'train_steps': CONFIG['warmup_steps'] + sum(stage['steps'] for stage in receipt['stages']),
+            'cache_native_calls': sum(stage['native_calls'] for stage in receipt['stages']), **receipt['timing'],
+        })
+    csv_write(destination / 'costs.csv', costs)
+    return folders, missing
+
+
+def geometry(folders, dest):
+    all_rows, summary = [], []
+    for (seed, arm), path in folders.items():
+        file = path / 'true_residual_diagnostics.csv'
+        if file.exists():
+            for row in read_csv(file):
+                all_rows.append({**row, 'seed': seed, 'arm': arm})
+    if not all_rows:
+        return
+    csv_write(dest / 'residual_geometry_by_origin.csv', all_rows)
+    keys = ('arm', 'centered', 'patch', 'stride', 'rank', 'pairing')
+    for group, rows in grouped(all_rows, keys).items():
+        by_file = grouped(rows, ('file',))
+        for kind in ('subspace', 'mode'):
+            frame_keys = ('energy', 'effective_rank', 'participation', 'cutoff_gap', 'internal_gap', 'rms')
+            frame_stats = {k: np.mean([np.mean([float(x[k]) for x in y]) for y in by_file.values()]) for k in frame_keys}
+            valid_by_file = [
+                np.sum([int(r[kind + '_valid']) for r in x]) / np.sum([int(r['pairs']) for r in x])
+                for x in by_file.values()
+            ]
+            by_file_valid = []
+            for entries in by_file.values():
+                weight = np.array([int(x[kind + '_valid']) for x in entries])
+                vals = np.array([float(x[kind]) for x in entries])
+                active = weight > 0
+                if active.any():
+                    by_file_valid.append(np.average(vals[active], weights=weight[active]))
+            summary.append({**dict(zip(keys, group)), 'kind': kind, 'valid_coverage': np.mean(valid_by_file),
+                            'similarity': np.mean(by_file_valid) if by_file_valid else np.nan,
+                            'trajectories_with_valid_pairs': len(by_file_valid), **frame_stats})
+    csv_write(dest / 'residual_geometry_summary.csv', summary)
+    paired = []
+    comparisons = ['within_window_lag_10', 'lag_40', 'shuffled_same_trajectory_origin',
+                   'shuffled_same_condition_other_origin', 'shuffled_same_Re_other_angle']
+    for group, rows in grouped(all_rows, ('arm', 'centered', 'patch', 'stride', 'rank')).items():
+        for label in comparisons:
+            for kind in ('subspace', 'mode'):
+                differences_by_file = defaultdict(list)
+                for origin, entries in grouped(rows, ('seed', 'file', 'start')).items():
+                    measures = {row['pairing']: float(row[kind]) for row in entries}
+                    if 'within_window_lag_1' in measures and label in measures:
+                        difference = measures['within_window_lag_1'] - measures[label]
+                        if np.isfinite(difference):
+                            differences_by_file[origin[1]].append(difference)
+                if not differences_by_file:
+                    continue
+                differences = np.array([np.mean(x) for x in differences_by_file.values()])
+                rng = np.random.default_rng(92855)
+                resampled = rng.choice(differences, (CONFIG['bootstrap_repetitions'], len(differences))).mean(1)
+                lower, upper = np.quantile(resampled, (0.025, 0.975))
+                paired.append({
+                    **dict(zip(keys[:-1], group)), 'kind': kind, 'reference': label,
+                    'adjacency_excess': differences.mean(), 'low95': lower, 'high95': upper,
+                    'trajectories': len(differences),
+                })
+    if paired:
+        csv_write(dest / 'residual_geometry_paired.csv', paired)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run', type=Path)
+    parser.add_argument('out', type=Path)
+    parser.add_argument('--partial', action='store_true')
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    files, missing = run_outputs(args.run, args.out, args.partial)
+    geometry(files, args.out)
+    manifest = {
+        'run': str(args.run.resolve()),
+        'missing_formal_arms': sorted(missing),
+        'files': {
+            str(p.relative_to(args.run)): sha(p) for p in sorted(args.run.rglob('*'))
+            if p.is_file() and p.name != 'run.log'
+        },
+    }
+    (args.out / 'artifact_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    main()
