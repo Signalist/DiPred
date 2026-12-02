@@ -103,6 +103,7 @@ def contrasts(h):
            ("64-independent-future-42","64-independent-direct-42"),("64-independent-future-42","64-independent-blindfuture-42")]
     pairs.extend((("32-temporal-direct-42-recurrenceunits","32-independent-direct-42-recurrenceunits"),
                   ("32-temporal-direct-42-recurrenceunits","32-temporal-direct-42-decoderunits")))
+    pairs.append(("32-temporal-direct-42-decoderphasechangeprefix","32-temporal-direct-42-decoderphaseabsoluteprefix"))
     for arm in ("32-temporal-warp-42","32-temporal-warpfirst-42"):
         pairs.extend((arm,arm+"@"+a) for a in ("clear","static","symmetric","reverse"))
     key=["file","condition","origin","t"]

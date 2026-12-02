@@ -13,6 +13,7 @@ import torch
 from flow import CHECKPOINT,sha
 from .data import CACHE,ROOT,Episodes,groups
 from .full_residual import FullResidual,draw,name,weights
+from .full_residual_phase_pairs import phase_losses,sample_pairs
 from flow import Native
 from wake_audit.evaluate import configure
 
@@ -104,6 +105,7 @@ def fit(args):
     if not args.variant:cfg.pop("variant")
     if args.architecture=="local":cfg.pop("architecture")
     if args.loss_units=="physical":cfg.pop("loss_units")
+    if args.phase_pairs=="none":cfg.pop("phase_pairs")
     progress=[]
     curves=[]
     start=0
@@ -124,6 +126,8 @@ def fit(args):
     elif dst.exists() or state.exists():
         raise FileExistsError("checkpoint exists; pass --resume or use another registered configuration")
     code={f:sha(ROOT/f) for f in ("full_residual.py","full_residual_train.py","field_warp.py","full_residual_context.py","full_residual_support.py","full_residual_recurrence.py")}
+    if args.phase_pairs != "none":
+        code["full_residual_phase_pairs.py"] = sha(ROOT/"full_residual_phase_pairs.py")
     tic=time.perf_counter()
     for step in range(start+1,args.steps+1):
         # Stages expose early, then late autonomous windows. The final stage
@@ -134,7 +138,10 @@ def fit(args):
         depth=1 if frac<=.32 else 2 if frac<=.77 or args.max_unroll==2 else 3
         depth=min(depth,args.max_unroll)
         recent=min(recent,10-depth)
-        rows=random_batch(train,rng,args.batch)
+        if args.phase_pairs == "none":
+            rows=random_batch(train,rng,args.batch)
+        else:
+            rows=sample_pairs(train.rows,rng,args.batch)
         seq=train.load(rows,20*(recent+depth))
         x=seq[:,:,:20].contiguous()
         ctx=net.prepare(x)
@@ -156,7 +163,15 @@ def fit(args):
             if j==recent:first_mse=float(mse.detach())
             last_mse=float(mse.detach())
             fit_weight=(.02/ctx[1].flatten()).square() if args.loss_units=="prefix" else torch.ones_like(row_mse)
-            loss+=(row_mse*fit_weight).mean()
+            if args.phase_pairs == "none":
+                loss+=(row_mse*fit_weight).mean()
+            else:
+                common,change=phase_losses(h,y,fit_weight)
+                if args.phase_pairs == "change":
+                    loss+=0.5*common+1.5*change
+                else:
+                    loss+=common+change
+                aux_value+=float(change.detach())
             if cache is not None:
                 measured=cache.get(rows,t,seq[:,:,t:t+20],b)
                 em=y-measured
@@ -207,10 +222,15 @@ if __name__=="__main__":
     p.add_argument("--batch",type=int,default=5)
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--architecture",choices=("local","patch","support","issued","decoder","recurrence"),default="local")
+    p.add_argument("--phase-pairs",choices=("none","absolute","change"),default="none")
     p.add_argument("--loss-units",choices=("physical","prefix"),default="physical")
     p.add_argument("--variant",default="")
     p.add_argument("--resume",action="store_true")
     args=p.parse_args()
+    if args.phase_pairs!="none":
+        if args.batch%2 or args.objective!="direct":
+            p.error("phase pairs require an even batch and the direct measured-velocity objective")
+        if not args.variant:args.variant=args.architecture+"phase"+args.phase_pairs+args.loss_units
     if args.loss_units!="physical" and not args.variant:
         args.variant=args.architecture+"units"
     if args.architecture!="local" and not args.variant:args.variant=args.architecture

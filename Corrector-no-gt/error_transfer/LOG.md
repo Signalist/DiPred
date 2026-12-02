@@ -138,7 +138,7 @@ python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-d
 
 在 46 个源文件、10 个 Re 上选择 184 个真实目标窗口。针对每个目标，分别从第一、二、三、五和十窗所需的 20 帧实测前缀独立启动，每条轨迹只反馈自己的发布。所有年龄比较同一实测速度场。在源文件运行旧强参照时，其检索排除本条记录所属的整组，按实际使用的供体索引核验。完整神经网络曾在这 46 个文件训练。每个性能比例都先平均本文件起点、再平均同 Re 文件、最后等权平均 Re 的误差或功率后计算。[源配对实验](full_residual_matched_age.py) · [逐目标结果](results/full_residual_matched_age_source.csv.gz)
 
-下表给出强参照在未来窗口中预测有符号波动相对零波动降低的 MSE 百分比。每个预测和目标先各自减去该窗时间均值。相同目标另从临近时刻独立启动所得到的优势只用于定位信息随提前量的变化。[逐工况结果与反序对照](results/full_residual_matched_age_summary.csv)
+下表给出三个模型在未来窗口中预测有符号波动相对零波动降低的 MSE 百分比。每个预测和目标先各自减去该窗时间均值。相同目标另从临近时刻独立启动所得到的优势只用于定位信息随提前量的变化。[逐工况结果与反序对照](results/full_residual_matched_age_summary.csv)
 
 | 目标位于第几窗 | 1 | 2 | 3 | 5 | 10 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -170,6 +170,31 @@ python -m error_transfer.full_residual_score summary
 python -m error_transfer.full_residual_checkpoints
 python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-recurrenceunits 32-independent-direct-42-recurrenceunits corrected --cost-suffix recurrence
 python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant recurrenceunits
+```
+
+### 监督实测前缀平移五帧引起的未来速度变化
+
+每次随机抽取两个源文件样本，每个样本都配一个晚五帧开始的观测前缀。两条预测各自从 20 帧实测速度出发，用自己的 DiPred 轨迹预测各自时段的真实速度。令同一提前量上两条发布误差为 e₁、e₂，取 m = (e₁ + e₂)/2、d = (e₂ − e₁)/2。两个模型使用相同的配对尺度、每批四条轨迹和闭环展开。对照损失为 ‖m‖² + ‖d‖²，在同一对的共同尺度下等于两条轨迹各自物理场 MSE 的平均值。实验损失为 0.5‖m‖² + 1.5‖d‖²，提高对真实目标变化的权重。两条预测均从这一直接监督得到梯度。部署仍只需一个前缀。[配对抽样与监督](full_residual_phase_pairs.py) · [训练入口](full_residual_train.py)
+
+开发主指标由 0.00030906 降到 0.00030757，相对同配对普通监督改善 0.482%。窗均值贡献 0.474 个百分点，窗内波动贡献 0.007 个百分点。三个开发 Re 依次变化 −0.673%、−0.085%、+0.660%（正为改善），12 个文件中有 6 个改善。加权版相对强参照的主指标仍高 5.97%，首窗、第二窗、第 161–200 帧与第 201–400 帧分别高 2.22%、8.86%、6.12% 与 6.32%。源训练中的两个模型起点与主干预算相同。[开发自主闭环](results/full_residual_dev_400_contrasts.csv) · [分段及逐工况结果](results/full_residual_dev_400_summary.csv)
+
+直接核对相隔五帧的起点能否诱导正确的预测变化。开发首窗相对始终预测零变化，普通监督／变化加权的速度差 MSE 改善 19.81%／20.85%。到第二窗，同一指标为 −1.99%／−2.27%；第 21–200 帧为 −2.00%／−1.57%，预测变化与真实变化的相关为 0.0159／0.0153，旧强参照为 0.0202。单独比较窗内波动，普通监督／变化加权在第 21–200 帧分别为 +0.050%／−0.014%。这次加权减小了窗均值变化的误差，后窗动态方向没有改善。停止调整这一损失。上述比较只改变真实起点，发布时没有读到另一条轨迹。在三个开发配对上，单独反转另一条输入前缀，固定成员的 200 帧输出逐元素不变。核对了 640 步的学习率、展开及 2,560 个源起点，两个训练的最终抽样器状态完全相同。[实测变化的源及开发对照](results/full_residual_phase_response_summary.csv) · [输入独立性](results/full_residual_phase_partner_audit.json) · [抽样与损失核验](results/full_residual_phase_pair_audit.json)
+
+两组各用 55,136 次样本级优化去噪调用和 11,200 次选模去噪调用。变化加权版为 77,588 个附加参数，部署权重 322,745 字节。A100 单例 H200 的中位耗时为 82.0 毫秒，同次计时强参照为 103.3 毫秒，变化加权版峰值已分配显存为 33.3 MiB。10 个窗口和全部 40 次去噪调用均核对自己的反馈历史。[实测成本](results/full_residual_cost_phasepairs.json) · [部署核验](results/full_residual_release_decoderphasechangeprefix.json)
+
+第二窗内的有符号波动和对真实起点平移五帧的响应是两个不同预测量。先前源实验在前者看到可重复的信号，变化监督在后者的开发检验失败。下一项源内判别聚焦同一条自主轨迹的第二窗，检验当前主干场的有序速度增量在不同空间尺度上与强 Corrector 的剩余波动误差是否同向。只在部分源 Re 学习方向，其他源 Re 比较同输入的逆序对照和强参照。出现可迁移的直接误差改善后，再选择端到端网络的空间传播方式。
+
+```bash
+source env.sh
+for supervision in absolute change; do
+    python -m error_transfer.full_residual_train --architecture decoder --interaction temporal --loss-units prefix --phase-pairs "$supervision" --batch 4
+    python -m error_transfer.full_residual_score score --arms "32-temporal-direct-42-decoderphase${supervision}prefix"
+done
+python -m error_transfer.full_residual_score summary
+python -m error_transfer.full_residual_checkpoints
+python -m error_transfer.full_residual_score cost --arms 32-temporal-direct-42-decoderphasechangeprefix 32-temporal-direct-42-decoderphaseabsoluteprefix corrected --cost-suffix phasepairs
+python -m error_transfer.full_residual_release --width 32 --interaction temporal --variant decoderphasechangeprefix
+python -m error_transfer.full_residual_phase_response
 ```
 
 ## 先前的受限增量实验 · 2026-12-02
