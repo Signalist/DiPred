@@ -224,3 +224,18 @@ python -m error_transfer.foil_receipt run
 python -m error_transfer.foil_archive score
 python -m error_transfer.effects
 ```
+
+## 单轨迹 DiPred 的后窗剩余误差
+
+重新核对原提案两页、主干权重和实际发布入口。原文每个物理时刻单独做空间分解，列为固定布局的向量化 Patch，行为通道与 Patch 坐标。原文区分逐模态匹配与近重根时的子空间比较，允许 FNO 充当修正演化算子。此前已在 4×4 Patch 的左右两侧、重叠布局、匹配谱隙、投影与闭环上检验这条路线。真实子空间的局部稳定已复现，可部署投影相对固定先验的增益很小。[空间子空间实验](../spatial_subspace/REPORT.md)
+
+现有自主 DiPred 使用 `flow.Native → DynamicsDiffusion20.rollout(sign=0)`。初始扩散噪声为零，每条轨迹包含 20 个物理时刻，每窗去噪标签依次为 99、66、33、0，四次调用共同细化这一整段。没有引导分支或步间噪声重采样。另一个历史协议确实保存了 32 个成员种子。运行时 hook 在零噪声及单高斯噪声下均验证每样本四次调用，和相同配置的原始输出最大差为零。32×64 分辨率和 0.02 秒帧距下，200、400、800 帧分别覆盖 4、8、16 秒。[实测调用](results/single_diffusion_calls.json)
+
+第一个假设是去噪过程中尚未收敛的预测纹理能解释最终强修正后的波动误差。保留强修正器的完整首窗；后窗将三次中间干净场相对最后干净场的差、历史和当前预测映射到六个非恒定物理时间系数。监督是同一次发布的真值减去当前强修正结果。训练 184 个源前缀，第一轮沿强修正器历史，第二轮沿各自的发布历史。另用同宽读出重训逐像素时间排序、只读最终场的对照。12 个开发文件按三个 Re 等权。旧强修正、有序中间场、重训无序和仅最终场的 1–200 帧 MSE 分别为 0.00028158、0.00028173、0.00028177、0.00028165。161–200 帧为 0.00030706、0.00030801、0.00030784、0.00030785。该参数化未改善后窗，保留原强修正作为基准。
+
+```bash
+source env.sh
+python -m error_transfer.single_diffusion
+python -m error_transfer.refinement_response fit
+python -m error_transfer.refinement_response score --modes strong ordered unordered final_only native flat
+```
