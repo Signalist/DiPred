@@ -52,8 +52,9 @@ def bench_method(native, path, initial):
     n_parameters = sum(p.numel() for p in model.parameters()) if model is not None else 0
     deltas = []
     denoising = []
-    for _ in rollout(native, model, initial, windows, mean, scale):
+    for frame in rollout(native, model, initial, windows, mean, scale):
         pass
+    del frame
     torch.cuda.synchronize()
     torch.cuda.reset_peak_memory_stats()
     resident = torch.cuda.memory_allocated()
@@ -62,8 +63,9 @@ def bench_method(native, path, initial):
         before = native.calls
         for _ in range(repeats):
             tick = time.monotonic()
-            for _window in rollout(native, model, initial, windows, mean, scale):
+            for frame in rollout(native, model, initial, windows, mean, scale):
                 pass
+            del frame
             torch.cuda.synchronize()
             deltas.append(1000 * (time.monotonic() - tick) / windows)
     finally:
