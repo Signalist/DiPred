@@ -8,78 +8,22 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 import torch
-from torch import nn
-import torch.nn.functional as F
 
 from flow import CHECKPOINT, Native, sha
 from .data import Episodes, ROOT
 from .field_warp import warp
+from .simple_res_velocity import LAGS, RADII, POOL_ARMS, VelocityCorrespondence, sources
 from .full_residual_train import atomic_save
 from .simple_res_dynamics import BATCH, SCALE, STEPS, batch_plan, initial, issue, paths as direct_paths, validate
 
 TAG = "simple_res_correspondence"
 ARMS = ("moving", "fixed", "bag", "same_frame")
-POOL_ARMS = ("pool_fixed","pool_mean","pool_wave","trend","unsigned_trend")
 ORIGINAL_SOURCE = "2bf771706dac4ee3f8bcf83d9e1ec945e6c59e292c7c129b975f8ce5e3864cfe"
-LAGS = (4, 20)
-RADII = (4., 12.)
+POOLED_SOURCE = "b96286b9db136774ff0e58bca52d8baf39958ba5e703c129d27069c4e6a688d7"
 
 
-def sources(history, point, arm):
-    if arm=="same_frame":
-        return point,point
-    timeline=torch.cat((history,point),2)
-    frames=[timeline[:,:,20-lag:40-lag] for lag in LAGS]
-    if arm=="bag":
-        frames=[v.mean(2,keepdim=True).expand_as(v) for v in frames]
-    return frames
-
-
-class Correspondence(nn.Module):
-    def __init__(self,seed,arm,std):
-        super().__init__()
-        self.head=initial(seed)
-        self.arm=arm
-        self.register_buffer("physical_units",std.detach().clone()/SCALE)
-        self.observe=None
-
-    def forward(self,h,p):
-        x=torch.cat((h,p),1).contiguous(memory_format=torch.channels_last_3d)
-        hidden=self.head.net[:4](x)
-        output=self.head.net[4]
-        # Four pairs of outputs, each reading two hidden channels. Summing them
-        # restores the original dense 8-to-2 convolution, including its one bias.
-        kernel=output.weight.reshape(2,4,2,3,3,3).transpose(0,1).reshape(8,2,3,3,3)
-        pairs=F.conv3d(hidden,kernel,padding=1,groups=4).unflatten(1,(4,2))
-        direct=pairs.sum(1)+output.bias.view(1,2,1,1,1)
-        shift=pairs[:,1].tanh()
-        velocity=sources(h,p,self.arm)
-        if self.arm in POOL_ARMS:
-            pooled=[]
-            for v in velocity:
-                mean=v.mean(2,keepdim=True)
-                if self.arm in ("trend","unsigned_trend"):
-                    change=v[:,:,10:].mean(2,keepdim=True)-v[:,:,:10].mean(2,keepdim=True)
-                    if self.arm=="unsigned_trend":
-                        change=change.abs()
-                    coefficient=hidden[:,6:8].tanh()
-                    mean=mean+(coefficient-coefficient.mean(2,keepdim=True))*change
-                pooled.append(mean.expand_as(v))
-            velocity=pooled
-        result=direct
-        for k,(radius,v) in enumerate(zip(RADII,velocity)):
-            displacement=radius*shift
-            sampled=v if self.arm in ("fixed","pool_fixed") else warp(v,displacement)
-            gain=pairs[:,k+2].tanh()
-            message=gain*(sampled-p)*self.physical_units
-            if self.arm=="pool_mean":
-                message=message.mean(2,keepdim=True).expand_as(message)
-            elif self.arm=="pool_wave":
-                message=message-message.mean(2,keepdim=True)
-            result=result+message
-            if self.observe is not None:
-                self.observe(k,displacement,gain,message)
-        return result
+def Correspondence(seed,arm,std):
+    return VelocityCorrespondence(initial(seed),arm,std,SCALE)
 
 
 def paths(arm,seed):
@@ -95,7 +39,7 @@ def fit(train,dev,native,plan,arm,seed):
     model=Correspondence(seed,arm,native.std).cuda()
     assert sum(q.numel() for q in model.parameters())==3042
     cfg=dict(seed=seed,arm=arm,updates=STEPS,batch=BATCH,schedule_sha256=signature,backbone=sha(CHECKPOINT),
-             code=sha(Path(__file__)),lags=LAGS,radii=RADII,physical_scale=SCALE)
+             code=sha(Path(__file__)),operator_code=sha(ROOT/"simple_res_velocity.py"),lags=LAGS,radii=RADII,physical_scale=SCALE)
     dst,resume,curve_path=paths(arm,seed)
     optim=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=1e-5)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(optim,STEPS,eta_min=.00002)
@@ -103,10 +47,13 @@ def fit(train,dev,native,plan,arm,seed):
     curve=[];losses=[]
     if resume.is_file():
         ck=torch.load(resume,map_location="cpu")
-        # The first four operators were trained before adding the pooled controls.
-        # Their frozen source is retained at commit 3cbe832.
-        if arm in ARMS and ck["config"]["code"]==ORIGINAL_SOURCE:
-            cfg["code"]=ORIGINAL_SOURCE
+        # The original heads and pooled controls share this training algorithm;
+        # their checksummed implementations are preserved in the repository.
+        old=ck["config"]["code"]
+        if ((arm in ARMS and old==ORIGINAL_SOURCE) or
+                (arm in POOL_ARMS[:5] and old==POOLED_SOURCE)):
+            cfg.pop("operator_code")
+            cfg["code"]=old
         assert ck["config"]==cfg
         model.load_state_dict(ck["model"]);optim.load_state_dict(ck["optimizer"]);sched.load_state_dict(ck["scheduler"])
         torch.set_rng_state(ck["rng"]);torch.cuda.set_rng_state_all(ck["cuda_rng"])
