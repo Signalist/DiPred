@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-单轨迹解码投影的全源线性读出相对固定同帧发布在翼型档案降 1.20%–1.57% 整窗 MSE，相对容量匹配 Simple 降 8.66%–9.22%。同域历史对齐阶段版相对固定同帧发布降 0.18%，相对容量匹配 Simple 的区间跨零。神经版新增递推未产生独立收益。事后移除 66、33 阶段全部特征在既有翼型档案上出现更大降幅。下一步用源留出重新拟合和校准末阶段读出，并与同容量最终速度及幅值对照区分阶段特征和尺度效应。保持 20→20、四步单轨迹与 Simple 主比较。[全源线性配对](results/single_window_stage_linear_transfer_paired.csv) · [阶段干预](results/single_window_stage_linear_ablation_paired.csv)
+末阶段重拟合没有超过等容量的最终速度版。移除早阶段后在既有翼型档案观察到的 15.9%–16.4% 降幅可由压低原生时间波动解释，在同域历史反升 6.02%。完整阶段线性读出相对宽 Simple 的档案优势仍为 8.66%–9.22%；逐帧拆解显示其相对固定读出的档案增益主要来自全场时变幅值。强制正交于该幅值空间后，源内历史仍可减少少量形状误差，翼型域则净退化。后续保持 20→20 单轨迹，优先寻找可跨域辨认的有符号误差方向，并在候选冻结前把逐帧调幅纳入同预算对照。[末阶段重拟合](results/single_window_endpoint_transfer_paired.csv) · [幅值分解](results/single_window_stage_amplitude_paired.csv) · [正交训练](results/single_window_stage_shape_transfer_paired.csv)
 
 ## 既有多窗研究记录
 

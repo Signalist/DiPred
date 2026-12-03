@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 末阶段读出、逐帧调幅与正交误差方向 · 2026-12-03
+
+以固定流动条件读出为起点，重新拟合末阶段内部对比量。等容量最终速度对照将该对比量替换为原生两帧速度差，双方共享原生速度、四帧变化、一帧变化、实测末帧和基础修正。各读出 408 个新系数，同一 899 个源窗拟合，以 60 个源留出窗选岭惩罚。末阶段内部版相对最终速度版在源留出差异约 0.0001%，翼型首次及内段起点的整窗 MSE 高 **0.034%–0.060%**，相对上一轮完整阶段线性版高 **1.34%–1.65%**。固定主干、容量匹配 Simple 和已发布线性入口保持同一 20→20 预算。[末阶段重训](single_window_endpoint.py) · [源内配对](results/single_window_endpoint_paired.csv) · [翼型配对](results/single_window_endpoint_transfer_paired.csv)
+
+将上一轮事后移除 66、33 阶段得到的预测修正，分为与原生时间波动同方向的分量和正交分量。在两组既有翼型档案，原修正相对固定读出的整窗 MSE 降 **15.88%–16.35%**；只保留同方向分量即降 **16.77%–17.31%**；只保留正交分量反使 MSE 升 **0.89%–0.98%**。各档案组的同方向能量比例中位数为 79%–83%，其系数对应压低原生低频时变幅度约 35%–36%。同一个未校准修正使同域开发、历史的整窗 MSE 分别升 **3.37%、6.02%**。源留出在预设离散幅值中选零更新；随后对同一提案做连续二次目标校准，源留出最优系数为 **0.0456**，翼型整窗降幅回落到 **0.95%–0.99%**，同域历史区间跨零。[分解指标](results/single_window_endpoint_transfer_mask_diagnostics.csv.gz) · [末阶段与调幅配对](results/single_window_endpoint_transfer_paired.csv) · [连续校准](results/single_window_endpoint_calibration_paired.csv)
+
+对上一轮完整阶段线性读出也进行更宽的调幅分解。逐帧允许分别缩放原生速度的低频波动和固定修正后的低频波动，再沿时间中心化；将预测修正正交投影到这 40 个方向的张成空间。投影只读取冻结模型的合法输入和输出。翼型中，调幅分量相对固定读出降 **1.61%–1.90%** 整窗 MSE，正交形状分量单独使用使整窗误差升 **0.33%–0.44%**。同域历史的正交形状分量则改善 **0.129% [0.039%, 0.220%]**。当前档案上的完整读出净收益主要来自该幅值空间。[逐帧分解](single_window_stage_amplitude.py) · [整窗配对](results/single_window_stage_amplitude_paired.csv)
+
+在全源正规方程中进一步约束预测修正处于上述幅值空间的正交补。内部特征、阶段速度、最终速度和时序错位四组均 664 个新系数，并按同一源留出低频误差选择正则。内部特征组相对固定读出在源留出降 **0.132%**，历史降 **0.158%**，开发区间跨零；在既有翼型档案的首次和内段起点上反而使整窗 MSE 升 **0.21%–0.32%**。与将旧模型事后投影相比，正交约束重训减少了档案损失，尚未得到可迁移的净增益。现有部署入口保持完整阶段版。所有外部回放单样本只执行原生四次去噪。[约束拟合](single_window_stage_shape.py) · [源内](results/single_window_stage_shape_paired.csv) · [翼型](results/single_window_stage_shape_transfer_paired.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_endpoint
+python -m error_transfer.single_window_endpoint_transfer freeze
+python -m error_transfer.single_window_endpoint_transfer score
+python -m error_transfer.single_window_endpoint_calibration
+python -m error_transfer.single_window_stage_amplitude
+python -m error_transfer.single_window_stage_shape fit
+python -m error_transfer.single_window_stage_shape freeze
+python -m error_transfer.single_window_stage_shape score
+```
+
 ## 按物理帧重组单轨迹解码贡献 · 2026-12-03
 
 冻结 DiPred 的 99、66、33、0 原生调度。读取 66、33、0 的末层解码，将两组内部通道通过固有输出核映射为与各物理帧一一对应的速度场。两组之和与完整输出经数值核验吻合。使用各阶段完整场和两组贡献之差，在相同八个低频 Patch 方向上直接监督固定同帧读出之后的剩余误差。对照读取同维最终速度及历史、仅各阶段速度及四帧差分，或将 66、33 的物理帧位置错移五帧。神经分支有 764 个可训练参数，线性分支 664 个；新增读出各占一次原生轨迹。线性方案总参数 7,036，现有容量匹配 Simple 为 7,103。[神经拟合](single_window_stage_observer.py) · [全源线性拟合](single_window_stage_linear.py)
