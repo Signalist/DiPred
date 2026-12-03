@@ -34,3 +34,5 @@ python -m research.residual_20to20.results "$run" research/residual_20to20/resul
 ```
 
 独立推理使用 `python -m research.residual_20to20.predict checkpoint.pt initial.pt output.pt`。输入和输出均为 `[B,2,20,32,64]` 的物理速度张量。每条评估轨迹等权，先平均同一轨迹的起点，再对轨迹做 5,000 次配对抽样。正改善表示相对对照减少 MSE。
+
+[20-to-20 研究结论](REPORT.md) · [逐帧改善图](results/lead_mse.png) · [权重与数据清单](results/manifest.json)

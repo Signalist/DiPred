@@ -35,7 +35,7 @@ def summarize(run, out):
     if digest(lock_path) != json.loads((run / 'assessment.json').read_text())['freeze_sha256']:
         raise ValueError('Assessment has the wrong weight freeze')
     packed = {}
-    contrasts, leads, trajectory, geometry = [], [], [], []
+    contrasts, leads, trajectory, geometry, geometry_pairs = [], [], [], [], []
     with np.load(run / 'mse.npz') as p:
         if set(p.files) != {'Native', *(f'{s}/{a}' for s in seeds for a in ARMS)}:
             raise ValueError('Incomplete comparison')
@@ -78,6 +78,21 @@ def summarize(run, out):
                     continue
                 geometry.append({'arm': arm, 'metric': metric, 'mean': np.nanmean(values),
                                  'coverage': valid.mean()})
+        for arm in ('reconstruction', 'random'):
+            for metric in ('subspace', 'mode'):
+                scores = []
+                for variant in ('raw', arm):
+                    adjacent = np.stack([p[f'{s}_{variant}_{metric}_adjacent'] for s in seeds])
+                    shuffled = np.stack([p[f'{s}_{variant}_{metric}_shuffled'] for s in seeds])
+                    scores.append(adjacent - shuffled)
+                valid = np.isfinite(scores[0]) & np.isfinite(scores[1])
+                a, b = [np.array([v[:, g][valid[:, g]].mean(dtype=np.float64) for g in groups])
+                        for v in scores]
+                delta = b - a
+                lo, hi = np.percentile(delta[draws].mean(1), (2.5, 97.5))
+                geometry_pairs.append({'arm': arm, 'metric': metric, 'raw_advantage': a.mean(),
+                                       'latent_advantage': b.mean(), 'difference': delta.mean(),
+                                       'low95': lo, 'high95': hi, 'common_coverage': valid.mean()})
     cost = json.loads((run / 'compute.json').read_text())
     costs = [{'seed': k.split('/')[0], 'arm': k.split('/')[1], **v} for k, v in cost.items()]
     fig, ax = plt.subplots(figsize=(8, 4.2), layout='constrained')
@@ -92,7 +107,8 @@ def summarize(run, out):
     fig.savefig(out / 'lead_mse.png', dpi=180)
     plt.close(fig)
     for name, data in [('paired', contrasts), ('lead', leads), ('trajectory', trajectory),
-                       ('representation', geometry), ('costs', costs)]:
+                       ('representation', geometry), ('representation_paired', geometry_pairs),
+                       ('costs', costs)]:
         p = out / f'{name}.csv'
         csv_write(p, data)
         p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n'))
