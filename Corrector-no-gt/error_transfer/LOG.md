@@ -1,5 +1,23 @@
 # 帧间修正的开发记录
 
+## 以新预测为基准重表达跨窗残差状态 · 2026-12-03
+
+在同一个固定秩四 Patch 基底中，保存上一窗的预测系数末值与末四帧有符号变化。设 V 是上一窗的发布速度，B 是新窗原生速度，P 是固定 Patch 投影，则从 P(V末 + Δ₄V末/4 − B₀) 开始，再减去来自上一窗的 Δ₄A末/4，以区分已发布速度趋势和旧预测修正趋势。通过原有门控与空间核，仅在新窗首帧注入，并让窗内递推继续生成完整残差。每轨迹保留两个 4×8×16 系数场，共 4,096 字节。另从零训练只用已发布历史、只用当窗重估的两个等参数对照。所有臂参数均为 3,039，与配套 Simple 的 3,042 接近。各臂分别用同源样本、360 次更新和相同展开预算。第 2 窗损失传至第 1 窗发布值、带入的残差状态和空间核，扰动带入态的单个 Patch 能改变新窗首帧的邻 Patch。[模型](rebased_patch_state.py) · [种子 42 核验](results/rebased_patch_state_42_audit.json) · [种子 7 核验](results/rebased_patch_state_7_audit.json)
+
+双种子开发第 21–200 帧，重表达模型相对匹配 Simple 改善 **1.367%** [1.002%, 2.241%]，相对第 2 窗重估对照为 **+0.009%** [−0.067%, +0.093%]，相对只读已发布历史为 **−0.003%** [−0.009%, 0.000%]，相对已有移动系数模型退化 **1.265%**。留出源 Re 上相对重估为 **−0.066%**。同一历史与主干结果上，仅带入旧系数变化相对只读已发布历史，整窗 MSE 改善 **0.001%**；未经过门控的重表达初值相对历史初值反而高 **0.057%** 的系数 MSE。保留旧模型的逐窗初始化作为主结果，停止扩展这种四帧趋势跨窗携带。[自主闭环](results/rebased_patch_state_42_7_paired.csv) · [单次主干的配对干预](results/rebased_patch_state_42_7_same_history_paired.csv)
+
+另外保持已有移动系数模型和实际发布轨迹，分别把上一窗末四帧系数均值、系数变化或错位的末段均值交给同容量的探针。标签为实际未来减当前发布后，在固定基底内的四帧平均剩余误差。仅从当窗输入学习的探针在第二窗前四帧开发上，两个种子相对零预测均退化。带入上一窗水平相对当窗输入为 **−1.075%、+1.683%**，相对空间错位为 **−0.627%、+0.205%**；留出源 Re 上相对当窗为 **+0.130%、+0.170%**，区间均跨零。同文件时间隔离只约束探针训练，底座历史仍依据原训练记录解释。结果支持转向改变窗内状态容量和结构，对旧系数的这两种读出缺少可迁移增量。[探针 42](results/boundary_coefficient_observability_42_paired.csv) · [探针 7](results/boundary_coefficient_observability_7_paired.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do
+  python -m error_transfer.train_rebased_patch --seed "$seed"
+  python -m error_transfer.score_rebased_patch --seed "$seed"
+  python -m error_transfer.boundary_coefficient_observability --seed "$seed"
+done
+python -m error_transfer.score_rebased_patch --summary 42 7
+```
+
 ## 外部翼型档案上的冻结复核 · 2026-12-03
 
 在既有外部档案的 16 个名义 Re 上，从单个 20 帧前缀各滚动 800 帧。当前模型从未在这 16 个文件中拟合或选模，档案有历史使用记录。先核对输入哈希，按档案原来的单文件批次运行。预检发现合批会使裸 DiPred 同样本的最大相对 MSE 差达到 0.405%，单文件重跑后两个种子的最大绝对差为 3.71×10⁻⁹。批次修订单独登记。每种子正式评价 8 组、20,480 次样本级去噪，各自主闭环均为每窗四次原生去噪。[外部登记](results/frozen_moving_patch_external_registration.json) · [批次修订](results/frozen_moving_patch_external_batch_amendment.json) · [重放核验](results/frozen_moving_patch_external_verification.json)

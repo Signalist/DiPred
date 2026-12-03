@@ -69,6 +69,9 @@ def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_
         # chart was refactored to expose its unchanged recurrence as a method.
         old_trainer = "a12b710db4097f5d2956eb6caf4d486b33b369aaabff00304b6f489916205da4"
         first_trainer = "6ee3bf095aaf07d7739ee5c6fe924ba1d3b69a01435704a862cd394b0ee6c8c9"
+        previous_trainer = "205afc19845c0321bb112e65d14cc22129593bcd1126200b2d655b13c5a78173"
+        if saved["config"]["code"]==previous_trainer:
+            config["code"] = previous_trainer
         if criterion is None and (saved["config"]["code"]==old_trainer or
                                   factory is SignedField and saved["config"]["code"]==first_trainer):
             config["code"] = saved["config"]["code"]
@@ -92,14 +95,15 @@ def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_
     for step,(rows,burn,depth) in enumerate(schedule[offset:],offset+1):
         truth = fit.load(rows,20*(burn+depth))
         history = truth[:,:,:20].contiguous()
+        context = model.prepare(history)
         with torch.no_grad():
             for j in range(burn):
-                raw, residual, _ = model.issue(native, None, history, 20*j)
+                raw, residual, _ = model.issue(native, context, history, 20*j)
                 history = (raw+residual).contiguous()
         opt.zero_grad(set_to_none=True)
         loss = 0.
         for j in range(burn,burn+depth):
-            raw, residual, _ = model.issue(native, None, history, 20*j)
+            raw, residual, _ = model.issue(native, context, history, 20*j)
             history = (raw+residual).contiguous()
             error = (history-truth[:,:,20*j+20:20*j+40])/UNIT
             term = error.square().mean() if criterion is None else criterion(error)
