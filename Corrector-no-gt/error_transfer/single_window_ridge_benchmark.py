@@ -15,17 +15,19 @@ from .train_signed_field import R
 
 
 @torch.inference_mode()
-def run(lead=False, split=False, frame_spatial=False):
+def run(lead=False, split=False, frame_spatial=False, flow_current=False):
     native = Native()
     prefix = fields([dict(records("development")[0], start=0)], 0, FRAMES).cuda().contiguous()
     simple = load_one("wide_simple", 42, tag=TAG)
     readouts = {"ordered": load_probe("ordered")}
-    if lead or split or frame_spatial:
+    if lead or split or frame_spatial or flow_current:
         readouts["lead_ordered"] = load_probe("lead_ordered")
-    if split or frame_spatial:
+    if split or frame_spatial or flow_current:
         readouts["split_ordered"] = load_probe("split_ordered")
-    if frame_spatial:
+    if frame_spatial or flow_current:
         readouts["frame_spatial"] = load_probe("frame_spatial")
+    if flow_current:
+        readouts["flow_current"] = load_probe("flow_current")
     base = Reference(None)
     names = ("no_corrector", "wide_simple", *readouts)
     rows = []
@@ -48,7 +50,8 @@ def run(lead=False, split=False, frame_spatial=False):
         assert trace.calls == 30*len(names)*4
     table = pd.DataFrame(rows)
     reports = {"split_ordered": "single_window_split_state", "lead_ordered": "single_window_lead_state",
-               "frame_spatial": "single_window_transport_tangent"}
+               "frame_spatial": "single_window_transport_tangent",
+               "flow_current": "single_window_condition_transport"}
     tag = reports.get(next(reversed(readouts)), TAG)
     table.to_csv(R / f"{tag}_runtime.csv", index=False)
     print(table.groupby("arm").ms.median().round(3).to_string())
@@ -60,5 +63,6 @@ if __name__ == "__main__":
     version.add_argument("--lead", action="store_true")
     version.add_argument("--split", action="store_true")
     version.add_argument("--frame-spatial", action="store_true")
+    version.add_argument("--flow-current", action="store_true")
     args = parser.parse_args()
-    run(args.lead, args.split, args.frame_spatial)
+    run(args.lead, args.split, args.frame_spatial, args.flow_current)

@@ -1,5 +1,25 @@
 # 帧间修正的开发记录
 
+## 单窗条件化传播与误差状态可观测性 · 2026-12-03
+
+从上一轮的同帧空间读出生成八维局部残差系数。传播核根据固定项、一个预测帧余弦项和当前原生速度的两个局部平均分量变化。备用条件只含四个预测帧基函数。学习空间递推、逐点递推、同帧空间混合及对应的提前量对照，每组有 80 个新系数，总参数 6,372。核的局部绝对行和限于 0.65。训练使用相同 899 个源窗，全源线性响应拟合候选，60 个独立源留出窗用实际发布 MSE 选模。两种空间递推均选中零核；逐点递推的留出 MSE 相对零核降低约 0.000012%。同帧和跨帧各组的输入与参数数目匹配，宽 Simple 为 6,291 参数。[实现](single_window_condition_transport.py) · [源留出及系数](results/single_window_condition_transport_selection.csv) · [逐窗核验](results/single_window_condition_transport_verification.json)
+
+冻结后对两组翼型档案的首次与文件内段起点共 72 个实测 20→20 样本复核。流动条件同帧混合相对上一轮同帧空间读出降低 **0.627%–0.778%** 的整窗 MSE，相对同容量仅提前量调制降低 **0.667%–0.798%**。同权重将局部速度条件错移五个预测帧后，正确配对的优势为 0.024%–0.047%。相对原始 Simple，整窗 MSE 降 **9.35%–9.88%**；相对宽 Simple 降 **7.44%–8.20%**。同域开发相对宽 Simple 降 0.902%，同域历史降 0.203%，历史区间跨零。A100 单样本热启动中位数 8.768 ms，宽 Simple 7.786 ms。实测命令行输出为 2×20×32×64，评分复算差小于 8×10⁻¹⁷。[外部配对](results/single_window_condition_transfer_paired.csv) · [同域配对](results/single_window_condition_transport_paired.csv) · [时间测量](results/single_window_condition_transport_runtime.csv)
+
+为定位失败原因，额外固定同帧空间读出，比较同样 80 参数的单步误差状态诊断。从第 2 帧起，诊断分别读取真实前一帧残差、真实第 1 帧残差、模型预测的前一帧残差、或末端实测速差。真实残差投影后减去同一个已预测窗均分量，输出更新只使用更早的物理帧标签，所有对照均保持第 1 帧输出。仅用于离线诊断的真实前帧状态在开发、历史将整窗 MSE 降 **57.61%、57.39%**，真实首帧状态的降幅为 **0.86%、1.70%**。从模型估计状态重新拟合时，源留出选中零更新。用真实前帧拟合的核直接接模型估计，开发、历史的 MSE 分别升 0.049%、0.329%；末端实测速差也无稳定收益。接下来优先从合法观测估计可传播的低频误差分量，训练目标保持实际实测速度和完整残差。[状态诊断](single_window_condition_state_probe.py) · [选模结果](results/single_window_condition_state_probe_selection.csv) · [状态配对](results/single_window_condition_state_probe_paired.csv)
+
+档案复核沿用 24 条已研究过的轨迹，不扩展预测长度。对本地备用域只核了元数据和使用史。相同物理采样间隔的圆柱文件均有既往使用记录；受控圆柱中，粗筛剩余记录已有参考拟合或先前评分记录。未读取这些备用文件的速度场。
+
+```bash
+source env.sh
+python -m error_transfer.single_window_condition_transport
+python -m error_transfer.single_window_condition_transfer freeze
+python -m error_transfer.single_window_condition_transfer score
+python -m error_transfer.single_window_condition_state_probe
+python -m error_transfer.single_window_ridge_benchmark --flow-current
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm flow_current
+```
+
 ## 单窗内预测残差状态的空间递推 · 2026-12-03
 
 沿用双速度分量各四个低频 Patch 方向。每帧从合法输入产生有符号残差提案，投影为 8 个系数通道。空间递推用上帧预测系数经中心及四个邻接 Patch 的线性传播，再加当帧提案。两个速度分量共享同编号 Patch 模式的传播权重。传播核的最大绝对行和小于 0.85；时间均值和补空间继续输出完整残差。同容量逐点递推混合前帧同一 Patch 内的系数。逐帧空间对照使用同一空间邻域和当帧提案。三组各有 **6,292** 个参数，宽 Simple 有 6,291 个参数。拟合源为同一 899 窗，留出选择为同一 60 窗。预测第 1 帧以当前模型提案初始化，后续从预测系数递推。[实现](single_window_patch_transport.py) · [预算、权重和同轨迹核验](results/single_window_patch_transport_verification.json)

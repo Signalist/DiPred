@@ -12,7 +12,7 @@ from .reflected_residual_training import Reference
 from .single_window_residual import FRAMES
 from .single_window_ridge_state import MODES, TAG, PatchRidge
 
-ARMS = (*MODES, "ordered_eight", "lead_ordered", "split_ordered", "frame_spatial")
+ARMS = (*MODES, "ordered_eight", "lead_ordered", "split_ordered", "frame_spatial", "flow_current")
 
 
 def load_probe(arm):
@@ -29,6 +29,10 @@ def load_probe(arm):
         from .single_window_transport_transfer import load_model
 
         return load_model(arm, 0, TANGENT)
+    if arm == "flow_current":
+        from .single_window_condition_transport import load_condition
+
+        return load_condition(arm)
     path = ROOT / "weights" / f"{TAG}_{arm}.pt"
     saved = torch.load(path, map_location="cuda")
     assert saved["backbone"] == sha(CHECKPOINT)
