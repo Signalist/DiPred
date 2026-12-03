@@ -10,9 +10,9 @@
 
 ## 用可见量定义可预测的 Patch 方向 · 2026-12-03
 
-固定种子 42 的逐帧系数模型及其实际闭环轨迹。从当窗原生速度差、当窗实际修正差和上一窗发布速度差，计算源训练的交叉矩。用带收缩的线性预测算子先估计目标系数变化在可见状态下的预测协方差，再取其秩四能量子空间。对照为原残差能量基底、只用变化能量的基底、只用当窗和错位上一窗的输入。模型在同文件保留时段、留出源 Re 和开发 Re 上冻结。有序输入的开发四帧变化，原公共能量基底的解释率为 **0.8405%**，可预测基底为 **0.8418%**；相同公共基底上当窗输入为 **1.0349%**。只有符号预测改善才有理由更换空间基底，现有结果支持继续使用公共基底。此离线实验另计 7,040 次样本级去噪。[按源和开发分解](results/predictable_patch_basis_42_summary.csv) · [原始配对](results/predictable_patch_basis_42_windows.csv.gz)
+固定种子 42 的逐帧系数模型及其实际闭环轨迹。从当窗原生速度差、当窗实际修正差和上一窗发布速度差，计算源训练的交叉矩。用带收缩的线性预测算子先估计目标系数变化在可见状态下的预测协方差，再取其秩四能量子空间。对照为原残差能量基底、只用变化能量的基底、只用当窗和错位上一窗的输入。模型在同文件保留时段、留出源 Re 和开发 Re 上冻结。有序输入的开发四帧变化，原公共能量基底的解释率两个种子分别为 **0.8405%**、**0.8919%**，可预测基底为 **0.8418%**、**0.8918%**；原公共基底上当窗输入为 **1.0349%**、**1.2651%**。只有符号预测改善才有理由更换空间基底，现有结果支持继续使用公共基底。此离线实验每种子另计 7,040 次样本级去噪。[种子 42](results/predictable_patch_basis_42_summary.csv) · [种子 7](results/predictable_patch_basis_7_summary.csv) · [原始配对](results/predictable_patch_basis_42_windows.csv.gz)
 
-复现命令为 `source env.sh && python -m error_transfer.predictable_patch_basis`。
+复现命令为 `source env.sh && python -m error_transfer.predictable_patch_basis && python -m error_transfer.predictable_patch_basis --seed 7`。
 
 ## 在固定能量基底上预测有符号变化 · 2026-12-03
 
