@@ -90,6 +90,8 @@
 
 在七个源 Re 的同一样本抽取下，提高难工况的有符号下一窗损失权重。真实 Re 分组相对均匀训练的自主主指标改善 +0.023%，相对保留同样组大小但打乱文件分组改善 +0.056%，区间均跨零；开发同历史干预相对均匀为 +0.017%。源工况分组本身没有解决跨出训练 Re 范围的方向迁移，保留可恢复的三组权重。后续应改变使状态可比的输入或输出坐标，继续用现有直接和有符号响应对照检验。[同历史介入](results/regime_balanced_response_paired.csv) · [自主闭环](results/regime_balanced_response_42_rollout_paired.csv)
 
+用同一次主干速度累积局部传播距离，再从对应历史帧读取时间特征。局部相对全场平均时钟、固定帧距、错配局部时钟的自主主指标变化为 −0.0072%、−0.0024%、−0.0058%。长距离实际平均回溯在三个开发 Re 上为 10.80、9.57、5.06 帧，同模型内替换为固定帧距后，局部组的下一窗优势为 +0.0044%。继续检验误差的有符号条件信息，暂时结束这组局部累计速度坐标。[自主评分](results/local_travel_time_paired.csv) · [实际下一窗](results/local_travel_time_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
