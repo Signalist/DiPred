@@ -12,9 +12,16 @@ from .train_gated_patch import paths
 
 
 class Forecast(PatchForecast):
-    def __init__(self,seed=42,weights=None,unbounded=False):
+    def __init__(self,seed=42,weights=None,unbounded=False,rate=False):
         expected="spatial"
-        if unbounded:
+        if rate and unbounded:
+            raise ValueError("Select one coefficient recurrence")
+        if rate:
+            from .patch_rate_state import PatchRateState,paths as rate_paths
+            expected="rate_spatial"
+            model=PatchRateState
+            default=rate_paths(expected,seed)[0]
+        elif unbounded:
             from .unbounded_patch_state import UnboundedPatchState,paths as unbounded_paths
             expected="free_spatial"
             model=UnboundedPatchState
@@ -37,13 +44,15 @@ if __name__=="__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--seed",type=int,choices=(42,7),default=42)
     parser.add_argument("--horizon",type=int,default=200)
-    parser.add_argument("--unbounded",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--unbounded",action="store_true")
+    mode.add_argument("--rate",action="store_true")
     args=parser.parse_args()
     observed=np.load(args.prefix,allow_pickle=False)
     single=observed.ndim==4
     if single:
         observed=observed[None]
-    forecast=Forecast(args.seed,unbounded=args.unbounded)
+    forecast=Forecast(args.seed,unbounded=args.unbounded,rate=args.rate)
     result=forecast(torch.as_tensor(observed,device="cuda",dtype=torch.float32),args.horizon)
     with args.output.open("wb") as handle:
         np.save(handle,(result[0] if single else result).cpu().numpy(),allow_pickle=False)

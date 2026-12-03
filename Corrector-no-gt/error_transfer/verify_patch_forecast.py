@@ -14,11 +14,16 @@ from .patch_coefficient_forecast import Forecast
 
 
 @torch.inference_mode()
-def run(moving=False,gated=False,unbounded=False):
+def run(moving=False,gated=False,unbounded=False,rate=False):
     forecast=Forecast
     tag="source_patch_chart"
     arm="energy_spatial"
-    if unbounded:
+    if rate:
+        from .gated_patch_forecast import Forecast as GatedForecast
+        forecast=partial(GatedForecast,rate=True)
+        tag="patch_rate_state"
+        arm="rate_spatial"
+    elif unbounded:
         from .gated_patch_forecast import Forecast as GatedForecast
         forecast=partial(GatedForecast,unbounded=True)
         tag="unbounded_patch_state"
@@ -74,5 +79,6 @@ if __name__=="__main__":
     model.add_argument("--moving",action="store_true")
     model.add_argument("--gated",action="store_true")
     model.add_argument("--unbounded",action="store_true")
+    model.add_argument("--rate",action="store_true")
     args=parser.parse_args()
-    run(args.moving,args.gated,args.unbounded)
+    run(args.moving,args.gated,args.unbounded,args.rate)

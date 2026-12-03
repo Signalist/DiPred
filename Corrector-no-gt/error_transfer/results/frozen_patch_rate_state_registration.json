@@ -1,0 +1,34 @@
+{
+  "seeds": [
+    42,
+    7
+  ],
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "code": "90dd5e0338e2150183dd21860204b4a27c8934ba2b364bf1ea758620c586d3f0",
+  "model_code": "da6c788e5765774904de53329580436bbf3aa8b36e05a4bbd441bfd3f21faaf3",
+  "weights": {
+    "42": {
+      "rate_spatial": "77133b16168e8fa22f4ec048a31274816292b3f2ea387175975a5b749329ee36",
+      "rate_point": "9d670029c2616e424cf829937362a50379c24037009eda48b731484e1cbddd12",
+      "latent_spatial": "420e07626d2eddc288e283cdf84f78c04222bf10f4ffc66966ad06c706d03e47"
+    },
+    "7": {
+      "rate_spatial": "f3ed8c0748b90a45ab60f5ca5edb47873b5e67fd351669cefa24f18bc440b356",
+      "rate_point": "f331cf1bd53dcfafecd4ac77474121f4b36dd46ae80f37c42bd3507f9015e8bf",
+      "latent_spatial": "9d8a9c70ba22473d928787b5222cf368cffd9fa237ee1ba775e887eba4a229d3"
+    }
+  },
+  "references": {
+    "unbounded_patch_point_42_windows.csv.gz": "415387fb1b9061a72388bd72edfe9a8e7779823ce64ecb39d6f9eb8f5471badf",
+    "unbounded_patch_transfer_probe_42_windows.csv.gz": "87db7960e950ad7e0b2896054eb7f2df6898696121c583585c446c19c2835355",
+    "unbounded_patch_point_7_windows.csv.gz": "0e2d397b947cb526b71287eac8bf1fcceee45c8fe54db6e4c950def00b7a14ff",
+    "unbounded_patch_transfer_probe_7_windows.csv.gz": "05ae464c708a71a1ed6dc0a751be6609631721fea188212c965ec7dfe65e9b30"
+  },
+  "horizons": [
+    400,
+    800
+  ],
+  "external_horizon": 200,
+  "prior_use": "Historical and external trajectories have been used by earlier models. None was used to fit or select these frozen increment model weights."
+}
