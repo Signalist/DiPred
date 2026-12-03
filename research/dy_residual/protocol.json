@@ -1,0 +1,33 @@
+{
+  "seed_order": [42, 7, 109],
+  "schedules": {
+    "single": [0],
+    "sparse": [0, 5, 10, 15],
+    "dense": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+  },
+  "primary_schedules": {
+    "SimpleRes": "direct",
+    "IF-single": "single",
+    "DY-endpoint": "sparse",
+    "DY-path-frozen-I": "sparse",
+    "DY-path-joint": "sparse"
+  },
+  "formal": {
+    "interpolator_steps": 300,
+    "lookahead_steps": 300,
+    "continuation_candidates": [300, 600]
+  },
+  "pilot": {
+    "interpolator_steps": 80,
+    "lookahead_steps": 80,
+    "continuation_candidates": [80],
+    "fit_trajectories_per_re": 2,
+    "fit_start": 40,
+    "selection_start": 40
+  },
+  "benchmark_batch_size": 2,
+  "benchmark_warmups": 4,
+  "benchmark_repeats": 12,
+  "diagnostic_swap_fraction": 0.25,
+  "paired_bootstrap_samples": 5000
+}

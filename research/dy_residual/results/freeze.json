@@ -1,0 +1,147 @@
+{
+  "code": {
+    "protocol.json": "e38b2bfd628b340f242d4e02c345ca4eba71353b987b135bdd320a6576c782cb",
+    "model.py": "80969b5730585219d8917bd40773a1f1541e9b7269e844fad6258eec5bdd44a6",
+    "data.py": "35f8618aacea9ec8294dbb5b6b9bdbf97ce36bc2ee58b9d6a5b326729dab17b8",
+    "train.py": "e014abd9579ea6cb31f9c30557518c820ecff4780182324d6e6a54389c97d421",
+    "evaluate.py": "73e612960b641a33fb67fc91180f1e36170dd063fe365ceb4005cd5bd402fa2d",
+    "diagnostics.py": "c805c79f7204e0fc1798659c8223b89fff6faf57351ae5116276c088eb9adaa6"
+  },
+  "fit_cache": "e6d06fae5070fc2c2f109490668d5d3a992e5af1062f484305604eef00f9dd04",
+  "selection_cache": "6fdcfb8d328abd3623c2ddae1d278cc57dfbcfcb28c8926fd03865d3763c9778",
+  "schedules": {
+    "single": [
+      0
+    ],
+    "sparse": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "dense": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ]
+  },
+  "primary_schedules": {
+    "SimpleRes": "direct",
+    "IF-single": "single",
+    "DY-endpoint": "sparse",
+    "DY-path-frozen-I": "sparse",
+    "DY-path-joint": "sparse"
+  },
+  "selections": {
+    "42": {
+      "fit_sha256": "d72e3ebb3e66bf6bf3f9af6c28dec2860c7282ea87f374278933bd268599bad5",
+      "chosen": {
+        "SimpleRes": {
+          "sha256": "4b921dee5f729906f5c97bf8816735997c8aa2ffffa3e80bfd371f3ca9853c38",
+          "file": "SimpleRes-600",
+          "mse20": 0.000128782137808372
+        },
+        "IF-single": {
+          "sha256": "8df82204de46186fb8b321d4b2be52f1a813e7ca72fe04c29b6300ef32eb01aa",
+          "file": "IF-single-600",
+          "mse20": 0.00011542063183938468
+        },
+        "DY-endpoint": {
+          "sha256": "ff3ac46111fdc5d2da07b715974a5bcee3d51695b071d23f69ee31d8ee392ecd",
+          "file": "DY-endpoint-300",
+          "mse20": 0.00011373359496246848
+        },
+        "DY-path-frozen-I": {
+          "sha256": "06230cf4910daafe07bc3053611c192faa633751c7968d3a6901d229510a7f7c",
+          "file": "DY-path-frozen-I-300",
+          "mse20": 0.00011293237806953016
+        },
+        "DY-path-joint": {
+          "sha256": "b8e7f49b302945c70fe381549a2d26b13cd105cda294f496f40f9658d747c025",
+          "file": "DY-path-joint-300",
+          "mse20": 0.00011492004020269064
+        }
+      },
+      "stages": {
+        "stage-A": "e63afb77fc9ebb05550d2797ac98f89057709d9b3eee8deb4962065a934434d7",
+        "stage-B": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad"
+      }
+    },
+    "7": {
+      "fit_sha256": "f3c0c8b58fd8f73e5ed3ed538a9571f751f9b44471eb5045f29e4630642c9a6b",
+      "chosen": {
+        "SimpleRes": {
+          "sha256": "752961be06fb320f509f9bdf5f0494c64a6bbfd90f74f2e19c7d9f4a7f1d1126",
+          "file": "SimpleRes-300",
+          "mse20": 0.00011570927969614786
+        },
+        "IF-single": {
+          "sha256": "63312f508bd7957c860221e22a2aa96239d915c30abbdbb5ab0986d2a89b20a2",
+          "file": "IF-single-300",
+          "mse20": 0.00011927051235602448
+        },
+        "DY-endpoint": {
+          "sha256": "949682c237c7529ed45cd898d69c71f17bc06a2469e439c25fbc730c3422447e",
+          "file": "DY-endpoint-300",
+          "mse20": 0.0001171231112887483
+        },
+        "DY-path-frozen-I": {
+          "sha256": "320805d54f4fd3af5d162c12da44da26caeb2e41625a839188c9f61474c16ff9",
+          "file": "DY-path-frozen-I-300",
+          "mse20": 0.00011439525266439432
+        },
+        "DY-path-joint": {
+          "sha256": "10934641fcd0654ddf8f91482d0ef2fbb9f7c233965221d4014b73b0f5f718bb",
+          "file": "DY-path-joint-300",
+          "mse20": 0.00011881129384022415
+        }
+      },
+      "stages": {
+        "stage-A": "95b7f1cc9ad1a2657770815e107e821e5d26fd9db4ff9549cea5af6e3f663c64",
+        "stage-B": "fbf13981ef29e4bffdf4e4802c132341588c3f0f35dbfe47ef52e8877a28b0c7"
+      }
+    },
+    "109": {
+      "fit_sha256": "fdc04b6a57ec2346357cae5b0c4c75e8b9c6fe8aab1b1f1f2808a72433bb6501",
+      "chosen": {
+        "SimpleRes": {
+          "sha256": "fbd796ad74d26f0915b0b690b768bd0a4adc7a71e44d72c9a4e038466468c703",
+          "file": "SimpleRes-300",
+          "mse20": 0.00011698069170350323
+        },
+        "IF-single": {
+          "sha256": "52898623dbdac8bca25f221fdefb5a060a1370a34239f623ecefbdd959fb41c7",
+          "file": "IF-single-300",
+          "mse20": 0.00011478206679186087
+        },
+        "DY-endpoint": {
+          "sha256": "9332af848141697c51a583bc1ff5463edc6c0af606fc24e21bac3e8ae1ab5515",
+          "file": "DY-endpoint-600",
+          "mse20": 0.00011501875283940422
+        },
+        "DY-path-frozen-I": {
+          "sha256": "db896f5f3e72127f8b23f6b849bf8cac918c2b00f376e0013277e731c12bd93f",
+          "file": "DY-path-frozen-I-600",
+          "mse20": 0.0001118798083530237
+        },
+        "DY-path-joint": {
+          "sha256": "f81e47689a2f0957b1342f96ba8c9ddbad90867f5c944077d603fb44f9f0cdfa",
+          "file": "DY-path-joint-300",
+          "mse20": 0.00011129857894701445
+        }
+      },
+      "stages": {
+        "stage-A": "6b9c516cf56578ff267c692aec8f8ba6dc6055b0fc7b203a60180b0d8882473c",
+        "stage-B": "392eaac59ddf13a57e0e1abb03a427b95b8a6fc9455ab66fd513de5c1ac13795"
+      }
+    }
+  },
+  "validation_sha256": "b68424c55bee949e751490e5d32479e5af5c96b6c761d0fea9450252190a72bc"
+}

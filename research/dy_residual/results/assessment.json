@@ -1,0 +1,35 @@
+{
+  "freeze_sha256": "8061ff77802eb78cd1adc62d4edaa3e50a5391825d6f0de93c66ca9b046d9697",
+  "cache_sha256": "210412fd8a0031285a09a3deddbdf14404ec890271969845270484ae3f2bcf30",
+  "scores_sha256": "bcb5c47b6ba883f56964a9f7a2891d4726b38f920405d790a37c67e7d6a8306f",
+  "costs_sha256": "a3c3ad24d2d4f75cd429c1f7ac6853b24c5e44deff644ac97cbcb2c412fd06f9",
+  "replay_of_published_physical_mse": {
+    "Native": {
+      "entries": 960,
+      "bitwise_equal": true,
+      "max_abs_mse_delta": 0.0
+    },
+    "42/SimpleRes-published/direct": {
+      "entries": 960,
+      "bitwise_equal": true,
+      "max_abs_mse_delta": 0.0
+    },
+    "7/SimpleRes-published/direct": {
+      "entries": 960,
+      "bitwise_equal": true,
+      "max_abs_mse_delta": 0.0
+    },
+    "109/SimpleRes-published/direct": {
+      "entries": 960,
+      "bitwise_equal": true,
+      "max_abs_mse_delta": 0.0
+    }
+  },
+  "environment": {
+    "python": "3.8.10",
+    "torch": "1.14.0a0+44dac51",
+    "numpy": "1.22.2",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+}

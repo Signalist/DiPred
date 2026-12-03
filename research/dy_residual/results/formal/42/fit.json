@@ -1,0 +1,1005 @@
+{
+  "seed": 42,
+  "pilot": false,
+  "code": {
+    "protocol.json": "e38b2bfd628b340f242d4e02c345ca4eba71353b987b135bdd320a6576c782cb",
+    "data.py": "35f8618aacea9ec8294dbb5b6b9bdbf97ce36bc2ee58b9d6a5b326729dab17b8",
+    "model.py": "80969b5730585219d8917bd40773a1f1541e9b7269e844fad6258eec5bdd44a6",
+    "train.py": "e014abd9579ea6cb31f9c30557518c820ecff4780182324d6e6a54389c97d421"
+  },
+  "datasets": {
+    "fit": {
+      "cache_sha256": "e6d06fae5070fc2c2f109490668d5d3a992e5af1062f484305604eef00f9dd04",
+      "windows": 123,
+      "cases": [
+        {
+          "file": "10125_0.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_0.h5",
+          "start": 200
+        },
+        {
+          "file": "10125_0.h5",
+          "start": 400
+        },
+        {
+          "file": "10125_10.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_10.h5",
+          "start": 200
+        },
+        {
+          "file": "10125_10.h5",
+          "start": 400
+        },
+        {
+          "file": "10125_15.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_15.h5",
+          "start": 200
+        },
+        {
+          "file": "10125_15.h5",
+          "start": 400
+        },
+        {
+          "file": "10125_20.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_20.h5",
+          "start": 200
+        },
+        {
+          "file": "10125_20.h5",
+          "start": 400
+        },
+        {
+          "file": "10125_5.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_5.h5",
+          "start": 200
+        },
+        {
+          "file": "10125_5.h5",
+          "start": 400
+        },
+        {
+          "file": "11400_0.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_0.h5",
+          "start": 200
+        },
+        {
+          "file": "11400_0.h5",
+          "start": 400
+        },
+        {
+          "file": "11400_10.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_10.h5",
+          "start": 200
+        },
+        {
+          "file": "11400_10.h5",
+          "start": 400
+        },
+        {
+          "file": "11400_15.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_15.h5",
+          "start": 200
+        },
+        {
+          "file": "11400_15.h5",
+          "start": 400
+        },
+        {
+          "file": "11400_20.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_20.h5",
+          "start": 200
+        },
+        {
+          "file": "11400_20.h5",
+          "start": 400
+        },
+        {
+          "file": "11400_5.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_5.h5",
+          "start": 200
+        },
+        {
+          "file": "11400_5.h5",
+          "start": 400
+        },
+        {
+          "file": "12675_0.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_0.h5",
+          "start": 200
+        },
+        {
+          "file": "12675_0.h5",
+          "start": 400
+        },
+        {
+          "file": "12675_10.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_10.h5",
+          "start": 200
+        },
+        {
+          "file": "12675_10.h5",
+          "start": 400
+        },
+        {
+          "file": "12675_15.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_15.h5",
+          "start": 200
+        },
+        {
+          "file": "12675_15.h5",
+          "start": 400
+        },
+        {
+          "file": "12675_20.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_20.h5",
+          "start": 200
+        },
+        {
+          "file": "12675_20.h5",
+          "start": 400
+        },
+        {
+          "file": "12675_5.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_5.h5",
+          "start": 200
+        },
+        {
+          "file": "12675_5.h5",
+          "start": 400
+        },
+        {
+          "file": "17775_10.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_10.h5",
+          "start": 200
+        },
+        {
+          "file": "17775_10.h5",
+          "start": 400
+        },
+        {
+          "file": "17775_15.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_15.h5",
+          "start": 200
+        },
+        {
+          "file": "17775_15.h5",
+          "start": 400
+        },
+        {
+          "file": "17775_20.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_20.h5",
+          "start": 200
+        },
+        {
+          "file": "17775_20.h5",
+          "start": 400
+        },
+        {
+          "file": "17775_5.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_5.h5",
+          "start": 200
+        },
+        {
+          "file": "17775_5.h5",
+          "start": 400
+        },
+        {
+          "file": "20325_0.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_0.h5",
+          "start": 200
+        },
+        {
+          "file": "20325_0.h5",
+          "start": 400
+        },
+        {
+          "file": "20325_10.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_10.h5",
+          "start": 200
+        },
+        {
+          "file": "20325_10.h5",
+          "start": 400
+        },
+        {
+          "file": "20325_15.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_15.h5",
+          "start": 200
+        },
+        {
+          "file": "20325_15.h5",
+          "start": 400
+        },
+        {
+          "file": "20325_20.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_20.h5",
+          "start": 200
+        },
+        {
+          "file": "20325_20.h5",
+          "start": 400
+        },
+        {
+          "file": "20325_5.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_5.h5",
+          "start": 200
+        },
+        {
+          "file": "20325_5.h5",
+          "start": 400
+        },
+        {
+          "file": "21600_0.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_0.h5",
+          "start": 200
+        },
+        {
+          "file": "21600_0.h5",
+          "start": 400
+        },
+        {
+          "file": "21600_10.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_10.h5",
+          "start": 200
+        },
+        {
+          "file": "21600_10.h5",
+          "start": 400
+        },
+        {
+          "file": "21600_15.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_15.h5",
+          "start": 200
+        },
+        {
+          "file": "21600_15.h5",
+          "start": 400
+        },
+        {
+          "file": "21600_20.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_20.h5",
+          "start": 200
+        },
+        {
+          "file": "21600_20.h5",
+          "start": 400
+        },
+        {
+          "file": "21600_5.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_5.h5",
+          "start": 200
+        },
+        {
+          "file": "21600_5.h5",
+          "start": 400
+        },
+        {
+          "file": "24150_0.h5",
+          "start": 40
+        },
+        {
+          "file": "24150_0.h5",
+          "start": 200
+        },
+        {
+          "file": "24150_0.h5",
+          "start": 400
+        },
+        {
+          "file": "24150_10.h5",
+          "start": 40
+        },
+        {
+          "file": "24150_10.h5",
+          "start": 200
+        },
+        {
+          "file": "24150_10.h5",
+          "start": 400
+        },
+        {
+          "file": "24150_15.h5",
+          "start": 40
+        },
+        {
+          "file": "24150_15.h5",
+          "start": 200
+        },
+        {
+          "file": "24150_15.h5",
+          "start": 400
+        },
+        {
+          "file": "25425_0.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_0.h5",
+          "start": 200
+        },
+        {
+          "file": "25425_0.h5",
+          "start": 400
+        },
+        {
+          "file": "25425_10.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_10.h5",
+          "start": 200
+        },
+        {
+          "file": "25425_10.h5",
+          "start": 400
+        },
+        {
+          "file": "25425_15.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_15.h5",
+          "start": 200
+        },
+        {
+          "file": "25425_15.h5",
+          "start": 400
+        },
+        {
+          "file": "25425_20.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_20.h5",
+          "start": 200
+        },
+        {
+          "file": "25425_20.h5",
+          "start": 400
+        },
+        {
+          "file": "8850_0.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_0.h5",
+          "start": 200
+        },
+        {
+          "file": "8850_0.h5",
+          "start": 400
+        },
+        {
+          "file": "8850_10.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_10.h5",
+          "start": 200
+        },
+        {
+          "file": "8850_10.h5",
+          "start": 400
+        },
+        {
+          "file": "8850_15.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_15.h5",
+          "start": 200
+        },
+        {
+          "file": "8850_15.h5",
+          "start": 400
+        },
+        {
+          "file": "8850_20.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_20.h5",
+          "start": 200
+        },
+        {
+          "file": "8850_20.h5",
+          "start": 400
+        },
+        {
+          "file": "8850_5.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_5.h5",
+          "start": 200
+        },
+        {
+          "file": "8850_5.h5",
+          "start": 400
+        }
+      ]
+    },
+    "selection": {
+      "cache_sha256": "6fdcfb8d328abd3623c2ddae1d278cc57dfbcfcb28c8926fd03865d3763c9778",
+      "windows": 10,
+      "cases": [
+        {
+          "file": "16500_0.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_0.h5",
+          "start": 220
+        },
+        {
+          "file": "16500_10.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_10.h5",
+          "start": 220
+        },
+        {
+          "file": "16500_15.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_15.h5",
+          "start": 220
+        },
+        {
+          "file": "16500_20.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_20.h5",
+          "start": 220
+        },
+        {
+          "file": "16500_5.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_5.h5",
+          "start": 220
+        }
+      ]
+    }
+  },
+  "mean": [
+    0.1713642030954361,
+    -0.0006867735064588487
+  ],
+  "scale": [
+    0.1143602654337883,
+    0.01660391129553318
+  ],
+  "training_batch": 8,
+  "optimizer_lr": 0.0007,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "stage_A": {
+    "seconds": 6.302495457231998,
+    "steps": 300,
+    "windows_seen": 2310,
+    "trace": [
+      {
+        "step": 100,
+        "loss": 0.08036307990550995,
+        "grad_norm": 0.031165605410933495
+      },
+      {
+        "step": 200,
+        "loss": 0.0739767923951149,
+        "grad_norm": 0.046477410942316055
+      },
+      {
+        "step": 300,
+        "loss": 0.06996522098779678,
+        "grad_norm": 0.06779464334249496
+      }
+    ],
+    "checkpoint_sha256": "e63afb77fc9ebb05550d2797ac98f89057709d9b3eee8deb4962065a934434d7",
+    "validation_oracle_intermediate_mse": 9.632041616199378e-05
+  },
+  "stage_B": {
+    "seconds": 5.264131933450699,
+    "steps": 300,
+    "windows_seen": 2310,
+    "trace": [
+      {
+        "step": 100,
+        "loss": 0.1459580361843109,
+        "grad_norm": 0.08516573905944824
+      },
+      {
+        "step": 200,
+        "loss": 0.11600838601589203,
+        "grad_norm": 0.31679707765579224
+      },
+      {
+        "step": 300,
+        "loss": 0.09741293638944626,
+        "grad_norm": 0.30131199955940247
+      }
+    ],
+    "checkpoint_sha256": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad",
+    "validation_deployed_mse20": 0.0001166275217758539
+  },
+  "methods": {
+    "SimpleRes": {
+      "fork_sha256": null,
+      "candidates": [
+        {
+          "extra_step": 300,
+          "validation_mse20": 0.0001298704891542002,
+          "name": "SimpleRes-300",
+          "sha256": "dcbb6bcca3ed6a5331496c750e00470278cae9343f3c5950e73f4d85c1f6359b",
+          "seconds": 3.222945423796773,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.06930281221866608,
+              "grad_norm": 0.07853169739246368
+            },
+            {
+              "step": 200,
+              "loss": 0.06557700037956238,
+              "grad_norm": 0.07831007987260818
+            },
+            {
+              "step": 300,
+              "loss": 0.06524647772312164,
+              "grad_norm": 0.0869963988661766
+            }
+          ]
+        },
+        {
+          "extra_step": 600,
+          "validation_mse20": 0.000128782137808372,
+          "name": "SimpleRes-600",
+          "sha256": "4b921dee5f729906f5c97bf8816735997c8aa2ffffa3e80bfd371f3ca9853c38",
+          "seconds": 3.2952256985008717,
+          "steps": 300,
+          "windows_seen": 2305,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.062270645052194595,
+              "grad_norm": 0.08491866290569305
+            },
+            {
+              "step": 200,
+              "loss": 0.061605215072631836,
+              "grad_norm": 0.08207502216100693
+            },
+            {
+              "step": 300,
+              "loss": 0.061520058661699295,
+              "grad_norm": 0.10548905283212662
+            }
+          ]
+        }
+      ],
+      "selected": "SimpleRes-600",
+      "sha256": "4b921dee5f729906f5c97bf8816735997c8aa2ffffa3e80bfd371f3ca9853c38",
+      "parameters": 30304,
+      "trainable_fork_parameters": 30304,
+      "pretraining": [
+        {
+          "seconds": 3.272469688206911,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.08686672896146774,
+              "grad_norm": 0.016759121790528297
+            },
+            {
+              "step": 200,
+              "loss": 0.0805678516626358,
+              "grad_norm": 0.034016188234090805
+            },
+            {
+              "step": 300,
+              "loss": 0.07817673683166504,
+              "grad_norm": 0.05807061120867729
+            }
+          ]
+        },
+        {
+          "seconds": 3.2363290078938007,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.07565338164567947,
+              "grad_norm": 0.062028415501117706
+            },
+            {
+              "step": 200,
+              "loss": 0.07373450696468353,
+              "grad_norm": 0.07636432349681854
+            },
+            {
+              "step": 300,
+              "loss": 0.06945856660604477,
+              "grad_norm": 0.07390454411506653
+            }
+          ]
+        }
+      ],
+      "seconds": 13.026969818398356,
+      "optimizer_steps": 1200,
+      "windows_seen": 9235,
+      "selected_checkpoint_steps": 1200
+    },
+    "IF-single": {
+      "fork_sha256": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad",
+      "candidates": [
+        {
+          "extra_step": 300,
+          "validation_mse20": 0.00011644117506307339,
+          "name": "IF-single-300",
+          "sha256": "3b3d6c9917103c3c7ac36f79dd81dec319b5709bd960e4b11a3f404ddf8092f2",
+          "seconds": 5.999858608469367,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.08389140665531158,
+              "grad_norm": 0.04858681187033653
+            },
+            {
+              "step": 200,
+              "loss": 0.0788559541106224,
+              "grad_norm": 0.05580157786607742
+            },
+            {
+              "step": 300,
+              "loss": 0.07815052568912506,
+              "grad_norm": 0.07110651582479477
+            }
+          ]
+        },
+        {
+          "extra_step": 600,
+          "validation_mse20": 0.00011542063183938468,
+          "name": "IF-single-600",
+          "sha256": "8df82204de46186fb8b321d4b2be52f1a813e7ca72fe04c29b6300ef32eb01aa",
+          "seconds": 8.737791176885366,
+          "steps": 300,
+          "windows_seen": 2305,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.07445456087589264,
+              "grad_norm": 0.07398729771375656
+            },
+            {
+              "step": 200,
+              "loss": 0.07364044338464737,
+              "grad_norm": 0.07614322006702423
+            },
+            {
+              "step": 300,
+              "loss": 0.07311006635427475,
+              "grad_norm": 0.09884648025035858
+            }
+          ]
+        }
+      ],
+      "selected": "IF-single-600",
+      "sha256": "8df82204de46186fb8b321d4b2be52f1a813e7ca72fe04c29b6300ef32eb01aa",
+      "parameters": 29880,
+      "trainable_fork_parameters": 29880,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 26.30427717603743,
+      "optimizer_steps": 1200,
+      "windows_seen": 9235,
+      "selected_checkpoint_steps": 1200
+    },
+    "DY-endpoint": {
+      "fork_sha256": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad",
+      "candidates": [
+        {
+          "extra_step": 300,
+          "validation_mse20": 0.00011373359496246848,
+          "name": "DY-endpoint-300",
+          "sha256": "ff3ac46111fdc5d2da07b715974a5bcee3d51695b071d23f69ee31d8ee392ecd",
+          "seconds": 5.096204997971654,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.08974078297615051,
+              "grad_norm": 0.2707071304321289
+            },
+            {
+              "step": 200,
+              "loss": 0.07610859721899033,
+              "grad_norm": 0.24603401124477386
+            },
+            {
+              "step": 300,
+              "loss": 0.06381526589393616,
+              "grad_norm": 0.2595294713973999
+            }
+          ]
+        },
+        {
+          "extra_step": 600,
+          "validation_mse20": 0.00012041882368734492,
+          "name": "DY-endpoint-600",
+          "sha256": "5ccc521245b31220c54c4ec1bdda107d6ece28b622541d9f4bcbf27168ece32e",
+          "seconds": 5.101774375885725,
+          "steps": 300,
+          "windows_seen": 2305,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.05428735911846161,
+              "grad_norm": 0.27087870240211487
+            },
+            {
+              "step": 200,
+              "loss": 0.04814848303794861,
+              "grad_norm": 0.2798016667366028
+            },
+            {
+              "step": 300,
+              "loss": 0.0411764532327652,
+              "grad_norm": 0.23263753950595856
+            }
+          ]
+        }
+      ],
+      "selected": "DY-endpoint-300",
+      "sha256": "ff3ac46111fdc5d2da07b715974a5bcee3d51695b071d23f69ee31d8ee392ecd",
+      "parameters": 29880,
+      "trainable_fork_parameters": 14940,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 21.764606764540076,
+      "optimizer_steps": 1200,
+      "windows_seen": 9235,
+      "selected_checkpoint_steps": 900
+    },
+    "DY-path-frozen-I": {
+      "fork_sha256": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad",
+      "candidates": [
+        {
+          "extra_step": 300,
+          "validation_mse20": 0.00011293237806953016,
+          "name": "DY-path-frozen-I-300",
+          "sha256": "06230cf4910daafe07bc3053611c192faa633751c7968d3a6901d229510a7f7c",
+          "seconds": 6.574092041701078,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.08366040140390396,
+              "grad_norm": 0.04992254078388214
+            },
+            {
+              "step": 200,
+              "loss": 0.07976671308279037,
+              "grad_norm": 0.05194711685180664
+            },
+            {
+              "step": 300,
+              "loss": 0.08024173229932785,
+              "grad_norm": 0.056560806930065155
+            }
+          ]
+        },
+        {
+          "extra_step": 600,
+          "validation_mse20": 0.00011517928917641029,
+          "name": "DY-path-frozen-I-600",
+          "sha256": "958d4b9a4534fe10b4be6bccd3871a93a767b364691e201732e514557776749d",
+          "seconds": 9.365588828921318,
+          "steps": 300,
+          "windows_seen": 2305,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.07713211327791214,
+              "grad_norm": 0.05719923973083496
+            },
+            {
+              "step": 200,
+              "loss": 0.07767999172210693,
+              "grad_norm": 0.0595707967877388
+            },
+            {
+              "step": 300,
+              "loss": 0.07819042354822159,
+              "grad_norm": 0.06395299732685089
+            }
+          ]
+        }
+      ],
+      "selected": "DY-path-frozen-I-300",
+      "sha256": "06230cf4910daafe07bc3053611c192faa633751c7968d3a6901d229510a7f7c",
+      "parameters": 29880,
+      "trainable_fork_parameters": 14940,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 27.506308261305094,
+      "optimizer_steps": 1200,
+      "windows_seen": 9235,
+      "selected_checkpoint_steps": 900
+    },
+    "DY-path-joint": {
+      "fork_sha256": "6c12b5e855b9f66135d1935dc751e69a2e70821e888f029355d02e3942d058ad",
+      "candidates": [
+        {
+          "extra_step": 300,
+          "validation_mse20": 0.00011492004020269064,
+          "name": "DY-path-joint-300",
+          "sha256": "b8e7f49b302945c70fe381549a2d26b13cd105cda294f496f40f9658d747c025",
+          "seconds": 8.558852426707745,
+          "steps": 300,
+          "windows_seen": 2310,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.08384636789560318,
+              "grad_norm": 0.08379626274108887
+            },
+            {
+              "step": 200,
+              "loss": 0.07918313145637512,
+              "grad_norm": 0.08173809945583344
+            },
+            {
+              "step": 300,
+              "loss": 0.07860647141933441,
+              "grad_norm": 0.09312701225280762
+            }
+          ]
+        },
+        {
+          "extra_step": 600,
+          "validation_mse20": 0.0001155449527865926,
+          "name": "DY-path-joint-600",
+          "sha256": "b8a60b36cdf8178b86e8b833a5d3e109ddf1ada965e80a6b6cfd64e382583f14",
+          "seconds": 8.515532305464149,
+          "steps": 300,
+          "windows_seen": 2305,
+          "trace": [
+            {
+              "step": 100,
+              "loss": 0.07504786550998688,
+              "grad_norm": 0.08952078968286514
+            },
+            {
+              "step": 200,
+              "loss": 0.07459109276533127,
+              "grad_norm": 0.09032631665468216
+            },
+            {
+              "step": 300,
+              "loss": 0.07417312264442444,
+              "grad_norm": 0.1012512594461441
+            }
+          ]
+        }
+      ],
+      "selected": "DY-path-joint-300",
+      "sha256": "b8e7f49b302945c70fe381549a2d26b13cd105cda294f496f40f9658d747c025",
+      "parameters": 29880,
+      "trainable_fork_parameters": 29880,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 28.64101212285459,
+      "optimizer_steps": 1200,
+      "windows_seen": 9235,
+      "selected_checkpoint_steps": 900
+    }
+  }
+}

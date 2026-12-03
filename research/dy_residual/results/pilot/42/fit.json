@@ -1,0 +1,345 @@
+{
+  "seed": 42,
+  "pilot": true,
+  "code": {
+    "protocol.json": "e38b2bfd628b340f242d4e02c345ca4eba71353b987b135bdd320a6576c782cb",
+    "data.py": "35f8618aacea9ec8294dbb5b6b9bdbf97ce36bc2ee58b9d6a5b326729dab17b8",
+    "model.py": "80969b5730585219d8917bd40773a1f1541e9b7269e844fad6258eec5bdd44a6",
+    "train.py": "e014abd9579ea6cb31f9c30557518c820ecff4780182324d6e6a54389c97d421"
+  },
+  "datasets": {
+    "fit": {
+      "cache_sha256": "e6d06fae5070fc2c2f109490668d5d3a992e5af1062f484305604eef00f9dd04",
+      "windows": 18,
+      "cases": [
+        {
+          "file": "10125_0.h5",
+          "start": 40
+        },
+        {
+          "file": "10125_10.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_0.h5",
+          "start": 40
+        },
+        {
+          "file": "11400_10.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_0.h5",
+          "start": 40
+        },
+        {
+          "file": "12675_10.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_10.h5",
+          "start": 40
+        },
+        {
+          "file": "17775_15.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_0.h5",
+          "start": 40
+        },
+        {
+          "file": "20325_10.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_0.h5",
+          "start": 40
+        },
+        {
+          "file": "21600_10.h5",
+          "start": 40
+        },
+        {
+          "file": "24150_0.h5",
+          "start": 40
+        },
+        {
+          "file": "24150_10.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_0.h5",
+          "start": 40
+        },
+        {
+          "file": "25425_10.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_0.h5",
+          "start": 40
+        },
+        {
+          "file": "8850_10.h5",
+          "start": 40
+        }
+      ]
+    },
+    "selection": {
+      "cache_sha256": "6fdcfb8d328abd3623c2ddae1d278cc57dfbcfcb28c8926fd03865d3763c9778",
+      "windows": 5,
+      "cases": [
+        {
+          "file": "16500_0.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_10.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_15.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_20.h5",
+          "start": 40
+        },
+        {
+          "file": "16500_5.h5",
+          "start": 40
+        }
+      ]
+    }
+  },
+  "mean": [
+    0.18472681939601898,
+    -0.0018362683476880193
+  ],
+  "scale": [
+    0.11539171636104584,
+    0.012696880847215652
+  ],
+  "training_batch": 8,
+  "optimizer_lr": 0.0007,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "stage_A": {
+    "seconds": 1.1076896153390408,
+    "steps": 80,
+    "windows_seen": 484,
+    "trace": [
+      {
+        "step": 80,
+        "loss": 0.07489650696516037,
+        "grad_norm": 0.02790733054280281
+      }
+    ],
+    "checkpoint_sha256": "c6e840c441a980a5abb3e5a46cf2348712bb03aec5ed4922b2e81da5fe842643",
+    "validation_oracle_intermediate_mse": 0.00010009563214847922
+  },
+  "stage_B": {
+    "seconds": 1.2657448910176754,
+    "steps": 80,
+    "windows_seen": 484,
+    "trace": [
+      {
+        "step": 80,
+        "loss": 0.13163183629512787,
+        "grad_norm": 0.0587446503341198
+      }
+    ],
+    "checkpoint_sha256": "de3aba9a9173a7065034950308c695f425020a35d70cab4d6a47dd41aec17c53",
+    "validation_deployed_mse20": 0.00010722034334207819
+  },
+  "methods": {
+    "SimpleRes": {
+      "fork_sha256": null,
+      "candidates": [
+        {
+          "extra_step": 80,
+          "validation_mse20": 0.00014823274358946036,
+          "name": "SimpleRes-80",
+          "sha256": "421e250bf037b30e2666d2a3cf5c3e8c79cdb2bd2b752e9d6d22671b15ed6744",
+          "seconds": 0.7036850433796644,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.061532557010650635,
+              "grad_norm": 0.047628261148929596
+            }
+          ]
+        }
+      ],
+      "selected": "SimpleRes-80",
+      "sha256": "421e250bf037b30e2666d2a3cf5c3e8c79cdb2bd2b752e9d6d22671b15ed6744",
+      "parameters": 30304,
+      "trainable_fork_parameters": 30304,
+      "pretraining": [
+        {
+          "seconds": 0.7238489110022783,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.07578402012586594,
+              "grad_norm": 0.012555337511003017
+            }
+          ]
+        },
+        {
+          "seconds": 0.7059353981167078,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.06659913063049316,
+              "grad_norm": 0.03905519098043442
+            }
+          ]
+        }
+      ],
+      "seconds": 2.1334693524986506,
+      "optimizer_steps": 240,
+      "windows_seen": 1452,
+      "selected_checkpoint_steps": 240
+    },
+    "IF-single": {
+      "fork_sha256": "de3aba9a9173a7065034950308c695f425020a35d70cab4d6a47dd41aec17c53",
+      "candidates": [
+        {
+          "extra_step": 80,
+          "validation_mse20": 0.0001166862694469728,
+          "name": "IF-single-80",
+          "sha256": "d2fd1660c14fff6d3139e2929b418575e2152b4bfac78108a1789ef3f74819e3",
+          "seconds": 1.391749707981944,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.0753234401345253,
+              "grad_norm": 0.02267107367515564
+            }
+          ]
+        }
+      ],
+      "selected": "IF-single-80",
+      "sha256": "d2fd1660c14fff6d3139e2929b418575e2152b4bfac78108a1789ef3f74819e3",
+      "parameters": 29880,
+      "trainable_fork_parameters": 29880,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 3.7651842143386602,
+      "optimizer_steps": 240,
+      "windows_seen": 1452,
+      "selected_checkpoint_steps": 240
+    },
+    "DY-endpoint": {
+      "fork_sha256": "de3aba9a9173a7065034950308c695f425020a35d70cab4d6a47dd41aec17c53",
+      "candidates": [
+        {
+          "extra_step": 80,
+          "validation_mse20": 0.00010876050788283465,
+          "name": "DY-endpoint-80",
+          "sha256": "0e1b1517e98caf5cbe789413ee46e89f7e09a17023c9d23932c047156f042b4a",
+          "seconds": 1.1924224309623241,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.11115749180316925,
+              "grad_norm": 0.15868905186653137
+            }
+          ]
+        }
+      ],
+      "selected": "DY-endpoint-80",
+      "sha256": "0e1b1517e98caf5cbe789413ee46e89f7e09a17023c9d23932c047156f042b4a",
+      "parameters": 29880,
+      "trainable_fork_parameters": 14940,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 3.5658569373190403,
+      "optimizer_steps": 240,
+      "windows_seen": 1452,
+      "selected_checkpoint_steps": 240
+    },
+    "DY-path-frozen-I": {
+      "fork_sha256": "de3aba9a9173a7065034950308c695f425020a35d70cab4d6a47dd41aec17c53",
+      "candidates": [
+        {
+          "extra_step": 80,
+          "validation_mse20": 0.0001088783342277111,
+          "name": "DY-path-frozen-I-80",
+          "sha256": "0e59204c3fc91fcf54c3e6b070f7603bd50447ca0a14b8a75e95b04158f0cdc7",
+          "seconds": 1.5664338786154985,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.07603545486927032,
+              "grad_norm": 0.009968740865588188
+            }
+          ]
+        }
+      ],
+      "selected": "DY-path-frozen-I-80",
+      "sha256": "0e59204c3fc91fcf54c3e6b070f7603bd50447ca0a14b8a75e95b04158f0cdc7",
+      "parameters": 29880,
+      "trainable_fork_parameters": 14940,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 3.9398683849722147,
+      "optimizer_steps": 240,
+      "windows_seen": 1452,
+      "selected_checkpoint_steps": 240
+    },
+    "DY-path-joint": {
+      "fork_sha256": "de3aba9a9173a7065034950308c695f425020a35d70cab4d6a47dd41aec17c53",
+      "candidates": [
+        {
+          "extra_step": 80,
+          "validation_mse20": 0.00011814385366164971,
+          "name": "DY-path-joint-80",
+          "sha256": "17cc3bf887271e1c1cdbb29f54ad5b9279e4b943eb25ec9e8e55b8241a0ae4c7",
+          "seconds": 2.1484810784459114,
+          "steps": 80,
+          "windows_seen": 484,
+          "trace": [
+            {
+              "step": 80,
+              "loss": 0.07532345503568649,
+              "grad_norm": 0.024385279044508934
+            }
+          ]
+        }
+      ],
+      "selected": "DY-path-joint-80",
+      "sha256": "17cc3bf887271e1c1cdbb29f54ad5b9279e4b943eb25ec9e8e55b8241a0ae4c7",
+      "parameters": 29880,
+      "trainable_fork_parameters": 29880,
+      "pretraining": [
+        "stage_A",
+        "stage_B"
+      ],
+      "seconds": 4.521915584802628,
+      "optimizer_steps": 240,
+      "windows_seen": 1452,
+      "selected_checkpoint_steps": 240
+    }
+  }
+}
