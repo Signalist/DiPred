@@ -104,6 +104,8 @@
 
 同类翼型档案未发现明确与评测文件隔离的新训练角色。改用原翼型训练源，同批按两个真实 Re 计算窗内误差梯度；冲突时投影并匹配其合成范数，窗口均值仍按原梯度学习。真实与打散分组的冲突频率为 39.38% 和 40.63%。真实分组有序模型相对普通续训的主指标 MSE 增加 0.035%，相对同监督 Simple 降低 3.090%，普通续训对应降幅为 3.150%。暂停按相同 Re 分组投影的调参。[自主闭环与差中差](results/regime_temporal_gradients_42_paired.csv)
 
+训练轻量提前头，把上窗保存的四个五帧预测与本窗单次原生预测按物理时间相减。正确对齐组相对匹配 Simple 的主指标降幅为 2.190%，相对倒序和整窗均值分别为 −0.00058%、−0.00019%，后窗实算也没有显示对齐收益。提前预测的波动与实测有符号误差变化余弦为 0.0240，完整预报差的 0.1577 主要来自当前原生场。暂停同一提前预测读出的调参。[闭环配对](results/learned_forecast_revision_paired.csv) · [预测技能及符号贡献](results/learned_forecast_revision_42_preview_summary.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
