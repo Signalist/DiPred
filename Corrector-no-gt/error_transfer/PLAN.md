@@ -82,6 +82,8 @@
 
 将后窗误差与传播导数分开互换。开发两个底座中，保留本起点的误差，换成同文件 400 帧外的响应，仍改善下一窗 +15.46%、+17.12%；保留本起点响应、换误差则为 −42.34%、−41.02%。用可见速度或同次最终解码隐层直接训练未来误差后，开发误差差分约有 0.9% 的解释增益，实际经本轨迹导数回放的方向余弦为负。转向能辨认当前物理状态及未来误差符号的表征，避免继续扩大这组传播或简单后窗误差读出的试验。[误差与导数互换](results/feedback_factor_swap_paired.csv) · [可见输入误差读出](results/child_error_forecast_probe_intervention_paired.csv)
 
+直接用等幅正反真实后窗差学习有符号方向，拟合源、留出源和开发的下一窗降幅为 +0.475%、+0.179%、−0.216%。开发相对普通 MSE 训练改善 +0.968%，真实有利方向与预测方向的余弦仍接近零。本轮完成了信号与符号损失的强对照；后续改变用于辨识起点误差的物理输入表征，减少对同一方向读出的损失调整。[真实下一窗配对](results/signed_child_response_paired.csv) · [角度与幅值](results/signed_child_response_geometry.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

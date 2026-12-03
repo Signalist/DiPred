@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "core": "09a01ef94f4c80e44d9d2537694f84c7c0d61d5cace4501a092d23166c24e19a",
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "code": "1258564bc95a1a5d1faea50146da4716381e9dba1fdd967d867fa014fa4a5b9d",
+  "steps": 240,
+  "batch": 4,
+  "held_re": [
+    11420.0,
+    17812.0,
+    24204.0
+  ],
+  "source": {
+    "role": "fit",
+    "files": 44,
+    "omitted": [
+      "10125_0.h5",
+      "21600_5.h5"
+    ],
+    "sample_denoiser_calls": 7040
+  },
+  "response_floor": 0.004,
+  "training_calls_per_arm": 7680,
+  "dev": {
+    "role": "dev",
+    "files": 12,
+    "omitted": [],
+    "sample_denoiser_calls": 1920
+  },
+  "evaluation_calls": {
+    "dev": 4032,
+    "held_re": 4032,
+    "fit": 10752
+  }
+}
