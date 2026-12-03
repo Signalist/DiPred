@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-固定流动条件读出后，监督短实测历史的注意力观测器在既有翼型档案相对固定读出额外降约 0.05% 整窗 MSE，四帧速度差分约降 0.3%；同域整窗区间跨零。新增空间递推比等容量逐帧版稍弱。保持 20→20 和单轨迹，对后续信息源的优先判别是原生轨迹不同去噪阶段的内部特征，能否独立预测低频误差创新。选模只用源工况，以相同容量的最终速度特征、错位阶段及 Simple 比较，并区分可预测状态和传播增益。[外部整窗配对](results/single_window_frozen_observer_transfer_paired.csv) · [低频状态配对](results/single_window_frozen_observer_transfer_low_paired.csv)
+单轨迹解码投影的全源线性读出相对固定同帧发布在翼型档案降 1.20%–1.57% 整窗 MSE，相对容量匹配 Simple 降 8.66%–9.22%。同域历史对齐阶段版相对固定同帧发布降 0.18%，相对容量匹配 Simple 的区间跨零。神经版新增递推未产生独立收益。事后移除 66、33 阶段全部特征在既有翼型档案上出现更大降幅。下一步用源留出重新拟合和校准末阶段读出，并与同容量最终速度及幅值对照区分阶段特征和尺度效应。保持 20→20、四步单轨迹与 Simple 主比较。[全源线性配对](results/single_window_stage_linear_transfer_paired.csv) · [阶段干预](results/single_window_stage_linear_ablation_paired.csv)
 
 ## 既有多窗研究记录
 

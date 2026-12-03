@@ -1,5 +1,28 @@
 # 帧间修正的开发记录
 
+## 按物理帧重组单轨迹解码贡献 · 2026-12-03
+
+冻结 DiPred 的 99、66、33、0 原生调度。读取 66、33、0 的末层解码，将两组内部通道通过固有输出核映射为与各物理帧一一对应的速度场。两组之和与完整输出经数值核验吻合。使用各阶段完整场和两组贡献之差，在相同八个低频 Patch 方向上直接监督固定同帧读出之后的剩余误差。对照读取同维最终速度及历史、仅各阶段速度及四帧差分，或将 66、33 的物理帧位置错移五帧。神经分支有 764 个可训练参数，线性分支 664 个；新增读出各占一次原生轨迹。线性方案总参数 7,036，现有容量匹配 Simple 为 7,103。[神经拟合](single_window_stage_observer.py) · [全源线性拟合](single_window_stage_linear.py)
+
+神经分支在同一 899 个源拟合窗、60 个留出窗上完成两种子各 480 步。种子 42 各组均选初始零更新，种子 7 各组选 120 步。对齐神经版相对固定同帧读出的翼型整窗 MSE 降 0.076%–0.083%，同域区间跨零。档案整窗优于同结构递推版约 0.002%。同权重错移输入会退化 0.025%–0.032%，错移特征重新训练则略优于对齐神经版。[神经配对](results/single_window_stage_observer_transfer_paired.csv)
+
+线性分支使用全源正规方程拟合，用同一留出集选岭惩罚。相对固定同帧读出，同域开发、历史整窗 MSE 分别降 **0.195%、0.182%**，仅历史区间排除零。相对容量匹配 Simple 分别降 **1.089%、0.391%**，历史区间跨零。冻权后在已使用的两组翼型档案的 72 个观测起点，整窗相对固定同帧读出降 **1.196%–1.566%**、相对最终速度特征降 **1.355%–1.636%**、相对同维阶段速度降 **0.278%–0.379%**。相对容量匹配 Simple 降 **8.656%–9.222%**，相对原始 Simple 降 **10.581%–10.959%**。对齐读出相对固定同帧读出的四帧差分误差降 **1.611%–2.486%**，但相对仅阶段速度读出在多数组的该指标上稍弱。[留出选模](results/single_window_stage_linear_selection.csv) · [同域](results/single_window_stage_linear_paired.csv) · [翼型](results/single_window_stage_linear_transfer_paired.csv)
+
+同权重移除所有内部解码对比量、只保留各阶段完整速度时，档案整窗误差增加约 0.30%–0.34%。事后移除 66 和 33 的全部特征时，整窗相对固定同帧读出则下降 **15.9%–16.4%**。这个大效应来自对同一批翼型档案的组件干预，需要源留出重新选模及独立数据确认。命令行发布完整阶段读出；用实测输入复算档案的速度预测形状为 2×20×32×64，MSE 等指标的最大绝对差约 9.3×10⁻¹⁷。A100 同一次热启动中位耗时为 **9.288 ms**，固定同帧读出 **7.589 ms**；实验采集同时计算对照张量。每个预测保持单轨迹与四次原生去噪。[阶段干预](results/single_window_stage_linear_ablation_paired.csv) · [时间测量](results/single_window_stage_linear_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_stage_observer
+python -m error_transfer.single_window_stage_observer_transfer freeze
+python -m error_transfer.single_window_stage_observer_transfer score
+python -m error_transfer.single_window_stage_linear
+python -m error_transfer.single_window_stage_linear_transfer freeze
+python -m error_transfer.single_window_stage_linear_transfer score
+python -m error_transfer.single_window_stage_linear_ablation
+python -m error_transfer.single_window_ridge_benchmark --linear-decoder
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm linear_decoder
+```
+
 ## 冻结同帧读出后的短历史状态观测 · 2026-12-03
 
 固定已发布的流动条件同帧读出及其所有参数。新观测器使用每个预测帧的原生速度和有符号四帧变化查询实测窗口，将各实测帧速度与相应的有符号变化加权读出。低频状态分支接受实际未来速度相对固定读出的剩余误差监督。四组各有 **708 个可训练参数，7,080 个总参数**。比较前一预测状态的空间递推、当帧空间混合及两者各自的错配实测条件重训。错配保留实测信号的分布并重排查询匹配到的值。复用同一 899 个源拟合窗、60 个源留出窗和两个种子的 480 次更新协议，容量匹配 Simple 为 7,103 参数。种子 42 的四组均选中零更新的初始检查点，种子 7 均选择 120 步。[训练与固定读出](single_window_frozen_observer.py) · [预算与回放](results/single_window_frozen_observer_verification.json)
