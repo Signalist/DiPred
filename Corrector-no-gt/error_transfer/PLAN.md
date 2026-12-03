@@ -88,6 +88,8 @@
 
 在同更新、同文件及物理提前量的抽样下，将源文件可用物理起点从 4 个扩至 24 个。同文件未重叠的后段，密集组下一窗 MSE 相对稀疏组降低 +0.398%；换到开发工况，同历史下一窗相对稀疏仅 +0.035%，自主第 21–200 帧为 −0.207%。时间段内分散起点有助于局部迁移，本次覆盖扩展没有带来开发闭环增益。保留同结构三组和不重叠的时间划分。[同历史时间及工况留出](results/phase_coverage_response_paired.csv) · [自主闭环](results/phase_coverage_response_42_rollout_paired.csv)
 
+在七个源 Re 的同一样本抽取下，提高难工况的有符号下一窗损失权重。真实 Re 分组相对均匀训练的自主主指标改善 +0.023%，相对保留同样组大小但打乱文件分组改善 +0.056%，区间均跨零；开发同历史干预相对均匀为 +0.017%。源工况分组本身没有解决跨出训练 Re 范围的方向迁移，保留可恢复的三组权重。后续应改变使状态可比的输入或输出坐标，继续用现有直接和有符号响应对照检验。[同历史介入](results/regime_balanced_response_paired.csv) · [自主闭环](results/regime_balanced_response_42_rollout_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

@@ -62,11 +62,11 @@ def readers(native, seed):
     return loaded
 
 
-def rollout(native,dev,seed,models):
+def rollout(native,dev,seed,models,*,tag=TAG,arms=ARMS):
     computed={}
     for arm,(model,digest,_) in models.items():
-        path=R/f"{TAG}_{seed}_{arm}_rollout_parts.csv.gz"
-        delta=R/f"{TAG}_{seed}_{arm}_rollout_motion.csv.gz"
+        path=R/f"{tag}_{seed}_{arm}_rollout_parts.csv.gz"
+        delta=R/f"{tag}_{seed}_{arm}_rollout_motion.csv.gz"
         if not path.is_file() or not delta.is_file():
             rows,motion=rollout_rows(native,dev,model)
             save(rows,path,dict(sha256=digest))
@@ -76,8 +76,8 @@ def rollout(native,dev,seed,models):
         assert a.groupby(["lo","hi"]).size().eq(24).all()
         computed[arm]=a
     compare=[]
-    for arm in ARMS:
-        for control in ("dense","spread","sparse","parent","simple","no_corrector"):
+    for arm in arms:
+        for control in (*arms,"parent","simple","no_corrector"):
             if control==arm:
                 continue
             x=computed[arm].merge(computed[control],on=KEYS,suffixes=("","_ref"),validate="one_to_one")
@@ -86,14 +86,14 @@ def rollout(native,dev,seed,models):
                 goods=by_file.assign(a=-by_file.mse,b=-by_file.mse_ref,field_energy=by_file.mse_ref)
                 compare.append(dict(seed=seed,candidate=arm,control=control,lo=lo,hi=hi,**gain_difference(goods,"a","b")))
     p=pd.DataFrame(compare)
-    p.to_csv(R/f"{TAG}_{seed}_rollout_paired.csv",index=False)
+    p.to_csv(R/f"{tag}_{seed}_rollout_paired.csv",index=False)
     d=[]
     for arm,f in computed.items():
         for (lo,hi),s in f.groupby(["lo","hi"]):
             condition=aggregate(s,["mse","within","evolving","constant"])
             for k,v in [("equal_Re",condition.mean()),*condition.iterrows()]:
                 d.append(dict(seed=seed,lo=lo,hi=hi,arm=arm,condition=k,**v.to_dict()))
-    pd.DataFrame(d).to_csv(R/f"{TAG}_{seed}_rollout_by_condition.csv",index=False)
+    pd.DataFrame(d).to_csv(R/f"{tag}_{seed}_rollout_by_condition.csv",index=False)
     print(p.query("lo==21 and hi==200").round(6).to_string(index=False),flush=True)
 
 
