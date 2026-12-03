@@ -8,11 +8,23 @@
 
 冻结两种子权重，与源内匹配对照一起登记用于历史测试及外部档案重放。[冻结清单](results/frozen_patch_rate_state_registration.json)
 
+冻结历史第 21–200 帧，相对原始 Simple 降 **3.373%** [2.656%, 4.238%]，相对同容量 Simple 降 **3.047%** [2.245%, 4.103%]。相对原空间模型升 0.114%，相对等容量隐状态重训升 0.760%，相对逐点重训降 0.550%，三个区间均跨零。第 401–800 帧相对同容量 Simple 降 **2.800%** [1.447%, 4.001%]，相对逐点降 **1.693%** [0.096%, 3.176%]，相对原空间模型降 1.302%，区间跨零。三个新臂在冻结历史组共用 23,040 次样本级去噪。[冻结历史结果](results/frozen_patch_rate_state_historical_42_7_paired.csv)
+
+外部档案诊断复测，相对同容量 Simple 的主区间 MSE 升 **2.367%** [1.807%, 2.917%]，四帧差分 MSE 降 **3.415%** [2.172%, 4.689%]。相对原空间模型完整 MSE 升 4.772%，其中 −4.860 个改善百分点来自窗均误差，窗内波动贡献 +0.088 个百分点。开发集对应的总改善 1.455 个百分点中，窗均贡献 1.440 个百分点。复测每个 Re 一个文件，配对区间跨 Re 重采样，三个新臂共用 3,840 次样本级去噪。[外部跨 Re 配对](results/frozen_patch_rate_state_external_42_7_across_re_paired.csv)
+
+增量版 200 帧的 A100 单样本中位耗时为 103.24 和 104.64 ms，原空间版为 94.04 和 94.71 ms，同容量 Simple 为 63.79 和 64.45 ms。部署入口的两个种子从实测前缀各滚动 480 个窗，每窗严格执行 99、66、33、0 四步，逐窗 MSE 与评分最大绝对差为约 2.33×10⁻¹⁰。[耗时](results/gated_patch_state_interleaved_runtime_plus_rate.csv) · [部署核验](results/patch_rate_state_forecast_verification.json)
+
 ```bash
 source env.sh
 for seed in 42 7; do python -m error_transfer.patch_rate_state --seed "$seed"; done
 python -m error_transfer.score_patch_rate_state
 python -m error_transfer.frozen_patch_rate_state freeze
+python -m error_transfer.frozen_patch_rate_state historical
+python -m error_transfer.frozen_patch_rate_state external
+python -m error_transfer.summarize_external_moving_patch --rate
+python -m error_transfer.verify_patch_forecast --rate
+python -m error_transfer.benchmark_gated_patch --rate
+python -m error_transfer.gated_patch_forecast prefix.npy prediction.npy --rate --horizon 200
 ```
 
 ## 晚窗残差变化的基底覆盖与合法读出 · 2026-12-03

@@ -1,4 +1,5 @@
 """Resample the 16 external Reynolds groups, each represented by one physical file."""
+import argparse
 import json
 
 import numpy as np
@@ -23,6 +24,8 @@ def run(tag=TAG,comparisons=COMPARISONS):
     data=pd.concat(rows,ignore_index=True)
     output=[]
     for lo,hi in PERIODS:
+        if hi > data.t.max() + 20:
+            continue
         view=data[(data.t>=lo-1)&(data.t<hi)]
         assert view.t.max()==hi-20
         for metric in METRICS:
@@ -38,7 +41,7 @@ def run(tag=TAG,comparisons=COMPARISONS):
                 gain=100*(1-means[candidate]/means[control])
                 samples=100*(1-simulated[candidate]/simulated[control])
                 low,high=np.quantile(samples,[.025,.975])
-                output.append(dict(dataset="external_archive",panel="long800",lo=lo,hi=hi,metric=metric,
+                output.append(dict(dataset="external_archive",panel=data.panel.iloc[0],lo=lo,hi=hi,metric=metric,
                                    arm=candidate,control=control,value=means[candidate],reference=means[control],
                                    seeds=len(SEEDS),delta_pct=gain,p025=low,p975=high,files=len(per_file),
                                    better=(per_file[candidate]<per_file[control]).sum(),
@@ -49,4 +52,10 @@ def run(tag=TAG,comparisons=COMPARISONS):
 
 
 if __name__=="__main__":
-    run()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rate",action="store_true")
+    if parser.parse_args().rate:
+        from .frozen_patch_rate_state import ARMS,COMPARISONS,EXT_ARMS,TAG
+        run(TAG+"_external",tuple(c for c in COMPARISONS if c[1] in (*EXT_ARMS,*ARMS)))
+    else:
+        run()
