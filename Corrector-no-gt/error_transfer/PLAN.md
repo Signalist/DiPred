@@ -4,7 +4,7 @@
 
 ### 显式场递推与 Patch 系数传播
 
-晚窗差分基底与现有基底的覆盖接近。当前单轨迹原生窗可以支持一定的变化读出，有序已发布历史的额外增益尚未复现。显式增量积分使开发第 21–200 帧相对同容量 Simple 降 4.200%，比原无限幅空间模型改善 1.455%，历史测试分别为 +3.047%、−0.114%，外部复测分别为 −2.367%、−4.772%。外部主要失效项是由增量结构引起的窗均误差，全场四帧差分相对 Simple 改善 3.415%。原无限幅空间模型继续作为跨域选项。下一判别在共用合法历史上交换原版与增量版的窗均和去均值修正，验证外部的两部分在闭环是否耦合。如果可分离，再让同一 Corrector 独立估计窗均系数与有符号变化，以同容量、同训练预算的逐点和空间版本验证，保留完整速度监督。[晚窗探针](results/late_patch_dynamics_probe_paired.csv) · [开发](results/patch_rate_state_42_7_paired.csv) · [历史](results/frozen_patch_rate_state_historical_42_7_paired.csv) · [外部](results/frozen_patch_rate_state_external_42_7_across_re_paired.csv)
+晚窗差分基底与现有基底的覆盖接近。当前单轨迹原生窗可以支持一定的变化读出，有序已发布历史的额外增益尚未复现。显式增量相对同容量 Simple 的第 21–200 帧改善为开发 4.200%、历史 3.047%、外部 −2.367%。分别交换冻结模型的窗均与去均值修正，外部自主闭环 MSE 分别升 3.524% 和 1.296%。分开估计窗均系数与有符号变化的同容量重训，在外部相对旧增量版仍无改善，开发主区间优势缩至 0.430%。原无限幅空间模型继续作为跨域选项。下一判别直接在训练中监督当前已发布修正经过冻结 DiPred 后产生的下一窗原生误差。保留完整速度损失、相同原生调用和同容量对照，并设置等权重增加后窗发布损失的对照，区分直接改善主干反馈与普通后窗加权。[交换诊断](results/patch_rate_exchange_paired.csv) · [独立输出重训](results/centered_patch_rate_state_42_7_paired.csv) · [外部复测](results/centered_patch_rate_state_external_42_7_across_re_paired.csv)
 
 四帧残差趋势重表达在等预算跨窗重估对照之上没有稳定增量。较轻的门控系数模型保留窗内邻域传播，开发和历史主指标相对等容量 Simple 改善 2.281%、2.991%；外部相对原始 Simple 为 +0.034%。在外部模型实际闭环历史上，后五帧投影残差能量的 89.16% 位于现有有界提案的可达范围之外。当前进行显式系数解除限幅的空间与逐帧匹配实验，保持隐通道有界。外部档案现在也用于定位该表示失效，后续同档案复用按开发性质记录。[两种子跨窗干预](results/rebased_patch_state_42_7_same_history_paired.csv) · [外部门控结果](results/frozen_gated_patch_external_42_7_across_re_paired.csv) · [表示范围](results/gated_patch_envelope_42_7_summary.csv)
 

@@ -1,5 +1,18 @@
 # 帧间修正的开发记录
 
+## 同一 Corrector 内独立输出窗均系数和有符号变化 · 2026-12-03
+
+用当前窗口完整的合法驱动直接预测四个窗均系数。对逐物理帧积分所得系数去除其窗均，再加上直接读出的均值。补空间继续学习完整残差，训练保留各模型自主历史和全速度场监督。匹配重训包含逐点增量和空间隐状态两臂，每臂 6,231 参数、360 次更新、两个种子的实际训练去噪分别为 29,648 和 31,120 次。合成扰动改变有符号变化，窗均系数保持一致。两窗梯度从后窗损失到达前窗发布和增量提案权重。[模型](centered_patch_rate_state.py) · [预算与梯度](results/centered_patch_rate_state_42_audit.json)
+
+开发第 21–200 帧，相对同容量 Simple 降 **0.430%** [0.032%, 0.913%]，相对原增量版升 **3.935%** [2.260%, 8.071%]，相对同结构逐点重训升 **0.528%** [0.092%, 1.930%]。第 401–800 帧比同容量 Simple 升 **1.961%** [0.875%, 3.060%]。外部档案主区间比同容量 Simple 升 **2.416%** [1.737%, 3.115%]，比原增量版升 0.048%，区间跨零。外部相对 Simple 的四帧差分误差仍降 **1.461%**，相对此前增量版升 **2.023%**。分离输出的训练方式未消除先前观察到的反馈退化，保留此前两种已验证实现作为比较。[开发及留出源](results/centered_patch_rate_state_42_7_paired.csv) · [外部跨 Re 配对](results/centered_patch_rate_state_external_42_7_across_re_paired.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do python -m error_transfer.centered_patch_rate_state --seed "$seed"; done
+python -m error_transfer.score_centered_patch_rate_state
+python -m error_transfer.score_centered_patch_rate_state --external
+```
+
 ## 原空间版与增量版的窗均和窗内修正交换 · 2026-12-03
 
 把两个冻结模型对同一原生窗的修正分为窗均和去均值两项。完整四臂包含两个原模型和两个交叉组合。每个交叉组合都只调用一次 DiPred，同时读取两个冻结 Corrector，本实验用于诊断。除四臂各自闭环 200 帧，还在已发布 20 或 140 帧时使用共同历史替换一次修正，接下来 40 帧使用同一个原空间模型。整个诊断用 23,040 次样本级去噪，纯版本逐窗 MSE 与此前记录相差至多 3.4×10⁻²¹。[逐窗及调用核验](results/patch_rate_exchange_audit.json)
