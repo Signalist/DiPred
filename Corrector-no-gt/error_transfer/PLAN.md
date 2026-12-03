@@ -94,6 +94,8 @@
 
 从源实测速度预训练物理块的先后与时间间隔，再将冻结的空间关系特征用于完整残差。开发实际预测窗交界处的先后准确率为 96.46%，块内重排对照为 63.13%。按相同 240 步，原序组自主主区间相对匹配 Simple 为 +2.080%，相对块内重排和随机标签为 −0.101%、−0.103%。第 2、5、9 窗同历史下一窗相对反转关系符号为 +0.090%，相对置零关系特征为 +0.108%。该训练确认时序信号在原生预报窗口可识别，并观察到小幅单窗传递效应，尚无整体自主增益。本轮暂停继续调整同一帧序分类任务。[等预算闭环](results/phase_relation_encoder_fixed_paired.csv) · [帧序诊断](results/phase_relation_encoder_42_phase_native.csv.gz) · [下一窗干预](results/phase_relation_encoder_42_probe_paired.csv)
 
+物理缺帧重建器在开发实测场上超过共享参考值 52.69%–68.06%，但用其在实际单轨迹上的重建差作有符号修正时，下一窗相对不改动发布为 −0.021%，相对排序重训为 +0.081%，两个区间均跨零。等幅实测残差方向在同样的下一窗重放中改善 +1.529%。暂时结束把物理重建误差直接当作修正方向的试验，之后的可观测性筛选应使用真实剩余误差和实际后窗收益，而非以实测缺帧精度筛选。[重建和回放](results/masked_time_innovation_42_paired.csv) · [方向余弦](results/masked_time_innovation_42_geometry_summary.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
