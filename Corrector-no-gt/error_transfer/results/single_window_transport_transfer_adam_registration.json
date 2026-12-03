@@ -1,0 +1,29 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "code": "a4f06baff585aa7eec5adec238d5d75bac1ee495ca0177e466936c4d60920aa1",
+  "fit": "627fd606b11bb91226a426a032957d352d6d8abad7ee1c6652366d4f5579c487",
+  "frames": 20,
+  "models": {
+    "42": {
+      "spatial_transport": "3281715c483505ae2eff347fd98821f118f5783f3a21560499674c8e065d7052",
+      "point_transport": "eea5f38ea13272182855494e08b43dc281c477092470a27a25e5fdb21615f1aa",
+      "frame_spatial": "cad453e5d13c2588452ca8a6b5fcc9994b6cc541ad3c036e5dd83d821d490b2c"
+    },
+    "7": {
+      "spatial_transport": "91342b86983760fcd9bb35048b2ab3955b8a8ac9ac38b80d755670c41b03ecc9",
+      "point_transport": "ef438930d86a1a0b8841689db1d2df79221244719a759277596d7e84a8c0ac5b",
+      "frame_spatial": "10188303377f4d2ef66b2908ee1b18dd52c279443b978c9e030abfa21b62d59e"
+    }
+  },
+  "training": "single_window_patch_transport",
+  "inputs": {
+    "simple_res_external_long_freeze.json": "539eaa1293227e4824a6b4d759b62495f4f0e1b34ddd677cd8e09e0913697362",
+    "prospective_foil_release_cohort.json": "99c11ea937e952860e0b4d4530a81bcc7a1a1fbc3309876255374b303edc91de",
+    "single_window_split_origins_registration.json": "402a405b1c8858739312aa93c0dfe01e67994ea4047c4f256c9355ea28c5ef7e"
+  },
+  "comparisons": {
+    "single_window_split_transfer": "14d30c7b5b850bae6e3d3be688f84a5f55076dee2be1f7d48ed0ddab5783ba3b",
+    "single_window_split_origins": "949b8d0572b41c7672a80e63dbdaf9a5b3df9103ae20242debb80ec3e35bff13"
+  }
+}

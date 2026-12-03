@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-分开学习窗均与窗内变化后，分解读出相对宽 Simple，在翼型首次起点整窗 MSE 降 6.761%、6.174%，在另取的同文件内段起点降 6.861%、6.568%。与原随帧读出相比，四帧差分的额外收益在两类起点均保留，前五帧改善与后五帧的约 1.5% 退化同时出现。同域 MSE 略高于原随帧读出。保留两种读出。后续仍在 20→20 内，优先用预测残差状态显式生成后续帧的修正，并用同容量逐帧空间对照和同权重状态干预检验是否能改善前后段精度。[同域配对](results/single_window_split_state_paired.csv) · [首次起点](results/single_window_split_transfer_paired.csv) · [内段起点](results/single_window_split_origins_paired.csv)
+20→20 内比较了固定有符号空间递推、逐点递推和同帧空间混合。小批量联合训练的空间递推在同域略弱于同帧对照，两个翼型档案关闭递推后误差反而稍低。全源估计的空间及逐点递推在源留出均选中零核。用同一套源窗口拟合的同帧空间对照相对宽 Simple 的翼型整窗收益为 6.77%–7.48%，同域历史结果仍不明确。保留同帧空间混合作为竞争对照。后续在等容量对照下检验条件化残差状态，重点判断当前合法驱动能否辨认前一物理帧的可传播分量，以及提供当前帧需要的新误差提案。[时序递推对照](results/single_window_transport_transfer_adam_paired.csv) · [留出选择](results/single_window_transport_tangent_selection.csv) · [宽 Simple 配对](results/single_window_transport_tangent_frame_simple_paired.csv)
 
 ## 既有多窗研究记录
 

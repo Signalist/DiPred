@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 单窗内预测残差状态的空间递推 · 2026-12-03
+
+沿用双速度分量各四个低频 Patch 方向。每帧从合法输入产生有符号残差提案，投影为 8 个系数通道。空间递推用上帧预测系数经中心及四个邻接 Patch 的线性传播，再加当帧提案。两个速度分量共享同编号 Patch 模式的传播权重。传播核的最大绝对行和小于 0.85；时间均值和补空间继续输出完整残差。同容量逐点递推混合前帧同一 Patch 内的系数。逐帧空间对照使用同一空间邻域和当帧提案。三组各有 **6,292** 个参数，宽 Simple 有 6,291 个参数。拟合源为同一 899 窗，留出选择为同一 60 窗。预测第 1 帧以当前模型提案初始化，后续从预测系数递推。[实现](single_window_patch_transport.py) · [预算、权重和同轨迹核验](results/single_window_patch_transport_verification.json)
+
+两种子均从源监督拟合的分解读出初始化，执行相同的 480 次更新。种子 42 三组在源留出均选中初始检查点。种子 7 三组选中第 480 步，对应空间递推核的最大绝对行和为 0.245。保持当帧提案不变，在第 6 帧只扰动一个 Patch，种子 7 空间版的第 7 帧其他 Patch 响应平方和为 0.0691，逐点递推对应值为零。两种子合并，空间版相对逐帧空间对照的整窗 MSE 在开发和历史分别升 0.014%、0.009%。在两个翼型档案首次起点，空间版相对上一轮分解读出分别升 **1.542%、1.399%**；在同权重关闭递推后，MSE 分别低于开启版约 **0.156%、0.147%**。这一差异在文件内段起点也保持。[脉冲响应](results/single_window_patch_transport_pulse.csv) · [同域配对](results/single_window_patch_transport_paired.csv) · [翼型配对](results/single_window_transport_transfer_adam_paired.csv)
+
+另固定已拟合的分解读出，以全源样本拟合 20 个传播参数。正则化线性方程估计相对零核的局部方向，候选均用实际递推后的留出整窗 MSE 选择。空间和逐点递推均选中零核。按同样方法拟合的同帧空间对照选中非零核，留出最大绝对行和为 0.670。相对分解读出，两个翼型档案的首次起点整窗 MSE 再降 **0.664%、0.639%**，同文件内段起点再降 **0.661%、0.638%**。相对宽 Simple，首次分别降 **7.380%、6.774%**，内段分别降 **7.477%、7.163%**；同域开发降 0.875%，历史降 0.184%，历史区间跨零。同帧空间对照在此作为匹配竞争方法，其新增路径使用当帧提案。[全源求解](single_window_transport_tangent.py) · [留出选择](results/single_window_transport_tangent_selection.csv) · [翼型配对](results/single_window_transport_transfer_tangent_paired.csv) · [相对 Simple 的主指标](results/single_window_transport_tangent_frame_simple_paired.csv)
+
+翼型复核的 72 个实测起点来自既有 24 个物理轨迹，两种训练方案各执行 288 次样本级去噪。每条预测用单轨迹和原生四个阶段。同帧空间对照的 A100 单样本热启动中位数为 7.257 ms，宽 Simple 为 6.728 ms。命令行回放输出为 2×20×32×64，指标最大差约 9×10⁻¹⁷。[冻结及输入复核](results/single_window_transport_transfer_tangent_verification.json) · [热启动延时](results/single_window_transport_tangent_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_patch_transport
+python -m error_transfer.single_window_transport_tangent
+python -m error_transfer.single_window_transport_transfer freeze --solver adam
+python -m error_transfer.single_window_transport_transfer score --solver adam
+python -m error_transfer.single_window_transport_transfer freeze --solver tangent
+python -m error_transfer.single_window_transport_transfer score --solver tangent
+python -m error_transfer.single_window_ridge_benchmark --frame-spatial
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm frame_spatial
+```
+
 ## 单窗均值与帧内变化的独立读出 · 2026-12-03
 
 同一个 Patch 读出保留 6,272 个系数。114 个输入列在窗内恒定，用于预测窗均残差。81 个输入列使用当帧原生速度、四帧增量和实测历史末端趋势，其中部分低频系数按预测帧调制，沿 20 个物理帧中心化后用于预测残差变化。拟合内积的两组交叉块最大绝对值为 1.91×10⁻⁷。部署分别计算两组输出并相加。窗均和帧内变化共同恢复完整残差。四组均使用同样的 899 个源拟合窗和 60 个源留出窗；留出整窗 MSE 选择岭惩罚。匹配对照包含空间梯度、有序字段按能量重排和错配提前量。同权重只错配提前量时，24 个翼型首次窗口的平均预测场最大绝对变化为 1.19×10⁻⁸。[读出与训练](single_window_split_state.py) · [留出选模](results/single_window_split_state_selection.csv) · [干预与回放](results/single_window_split_transfer_verification.json)
