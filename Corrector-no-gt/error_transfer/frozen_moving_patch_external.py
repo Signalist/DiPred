@@ -21,6 +21,7 @@ from .train_source_patch_chart import load as load_chart
 
 TAG="frozen_moving_patch_external"
 REGISTRATION=R/(TAG+"_registration.json")
+AMENDMENT=R/(TAG+"_batch_amendment.json")
 PREVIOUS=R/"simple_res_external_long_freeze.json"
 INPUTS=R/"simple_res_external_long_inputs.csv"
 HORIZON=800
@@ -68,9 +69,25 @@ class Archive:
         return torch.cat([self.fields[row["file"]][:,:,:20+horizon] for row in rows]).cuda()
 
 
+def batch_amendment():
+    frozen=json.loads(REGISTRATION.read_text())
+    current=registration()
+    assert {k:v for k,v in frozen.items() if k!="code"}=={k:v for k,v in current.items() if k!="code"}
+    return dict(original_registration=sha(REGISTRATION),score_code=current["code"],batch=1,
+                reason="The previous external archive scored one observation at a time. The preliminary "
+                       "four-record replay did not match the archived bare DiPred rollout. Candidate output "
+                       "scores were not produced. Replay every method with the original batch size.")
+
+
+def amend():
+    with AMENDMENT.open("x") as handle:
+        json.dump(batch_amendment(),handle,indent=2)
+        handle.write("\n")
+    print("frozen batch amendment",sha(AMENDMENT),flush=True)
+
+
 def score():
-    spec=json.loads(REGISTRATION.read_text())
-    assert spec==registration()
+    assert json.loads(AMENDMENT.read_text())==batch_amendment()
     data=Archive()
     native=Native()
     results={}
@@ -86,7 +103,8 @@ def score():
         frames=[]
         metrics=tracking_metrics(nets["propagate"].basis)
         for arm,model in nets.items():
-            windows=evaluate(native,model,data,data.rows,HORIZON,arm,extra_metrics=metrics)
+            windows = pd.concat([evaluate(native,model,data,[row],HORIZON,arm,extra_metrics=metrics)
+                                 for row in data.rows],ignore_index=True)
             frames.append(windows.assign(dataset="external_archive",panel="long800",seed=seed))
             print(seed,arm,len(windows),flush=True)
         combined=pd.concat(frames,ignore_index=True)
@@ -102,15 +120,17 @@ def score():
         results[path.name]=dict(sha256=sha(path),largest_native_mse_difference=(new-old).abs().max(),
                                 sample_denoiser_calls=len(combined)*4)
     summarize(SEEDS,TAG,COMPARISONS)
-    assets=dict(registration=sha(REGISTRATION),results=results)
+    assets=dict(registration=sha(REGISTRATION),batch_amendment=sha(AMENDMENT),results=results)
     (R/(TAG+"_verification.json")).write_text(json.dumps(assets,indent=2)+"\n")
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task",choices=("freeze","score"))
+    parser.add_argument("task",choices=("freeze","amend","score"))
     args=parser.parse_args()
     if args.task=="freeze":
         freeze()
+    elif args.task=="amend":
+        amend()
     else:
         score()
