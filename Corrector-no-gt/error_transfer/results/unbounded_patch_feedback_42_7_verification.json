@@ -1,0 +1,29 @@
+{
+  "sha256": "4c5d36ae3175a5b9ee312a1a5d5be98dfd5b9f84efb00ae6258c66cf6e8d323e",
+  "runs": {
+    "42": {
+      "calls": 5760,
+      "weights": {
+        "free_spatial": "02c2f04bc758dffd595b410173544ccc8323be4e554961f589dde619d0e85611",
+        "free_point": "5c5fc0d995bd25fc50e2639aa24656874f558a94c00741ea62a071f23a462b8d",
+        "wide_simple": "702e4a661c50f1217614c1297efc13a13e4b799bab639504f89b62c507f32900"
+      },
+      "checked": {
+        "unbounded_patch_state_42_windows.csv.gz": "2d068bf578a31a5a0b10bcf2c275c88fc991de9fa5b379fc84426e31aaa51974",
+        "unbounded_patch_point_42_windows.csv.gz": "415387fb1b9061a72388bd72edfe9a8e7779823ce64ecb39d6f9eb8f5471badf"
+      }
+    },
+    "7": {
+      "calls": 5760,
+      "weights": {
+        "free_spatial": "cd283c4045d7095cf79b90f0ed95601dabf06ed2ee57fa8627cfe6abcfecf135",
+        "free_point": "d5ebb8f998995e13744b06d756d5f1f252225da2deffe0b620e81e4a8103e0d9",
+        "wide_simple": "6f5c5f54af8ec3a942021755a2e395626fca6aa9ab998791e94e17b72b7cba5f"
+      },
+      "checked": {
+        "unbounded_patch_point_7_windows.csv.gz": "0e2d397b947cb526b71287eac8bf1fcceee45c8fe54db6e4c950def00b7a14ff",
+        "unbounded_patch_state_7_windows.csv.gz": "dfce078f424125aca3b20af84b0e062468337427fe9bff8576925ab6b72c24fa"
+      }
+    }
+  }
+}

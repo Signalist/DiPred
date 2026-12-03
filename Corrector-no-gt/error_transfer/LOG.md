@@ -1,5 +1,21 @@
 # 帧间修正的开发记录
 
+## 无幅值限制的逐点递推重训 · 2026-12-03
+
+将旧状态卷积限制在原 Patch，旧状态对应的非中心权重读取当前帧邻域特征，保留参数量与当前帧感受野。两臂从相同权重开始，每臂 6,231 参数、360 次更新，两个种子的样本级训练去噪分别为 29,648 和 31,120。固定输入时，旧状态脉冲经空间递推改变邻 Patch，经逐点递推只改变本 Patch。两个种子合计为新增重训与同权重逐点干预重放 39,680 次样本级去噪。[冻结清单](results/unbounded_patch_point_registration.json) · [预算与脉冲核验](results/unbounded_patch_point_verification.json)
+
+第 21–200 帧，空间模型相对同结构逐帧重训降低开发与冻结历史 MSE **1.208%、1.137%**。相对逐点重训，边际降幅为 **0.225%** [−0.089%, 0.811%] 和 **0.724%** [0.301%, 1.446%]。同权重改成逐点更新造成 **1.742%、2.668%** 损失。逐点重新训练仍保留相对同容量 Simple 的 **2.566%、2.451%** 降幅。历史集空间相对逐点的窗均误差降 1.452%，窗内波动误差升 0.034%，四帧差分区间跨零。第 401–800 帧，空间相对逐点降低开发 MSE 1.191% [0.203%, 2.476%]，历史为 4.071% [−0.546%, 8.595%]，相对同容量 Simple 分别为 −0.965% 与 +1.517%，两区间都跨零。[匹配配对评分](results/unbounded_patch_point_42_7_paired.csv)
+
+对开发 800 帧轨迹重放并还原每窗主干误差。第 21–200 帧，相对同容量 Simple 的 3.321 个 MSE 改善百分点，由实际闭环历史上的主干差异贡献 3.182 个百分点，当窗修正的直接收益差贡献 0.139 个百分点。第 401–800 帧这两项是 −1.008 和 +0.043，均以同容量 Simple 的已修正 MSE 为分母。该配对是各模型自主历史上的代数分解。同一历史下换用其他修正器的效果仍需干预复核。[闭环差值分解](results/unbounded_patch_feedback_42_7_paired.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do python -m error_transfer.unbounded_patch_point --seed "$seed"; done
+python -m error_transfer.score_unbounded_patch_point freeze
+python -m error_transfer.score_unbounded_patch_point score
+python -m error_transfer.unbounded_patch_feedback
+```
+
 ## 将有符号系数与有界隐状态分开更新 · 2026-12-03
 
 从相同初始权重重新训练。前四个显式系数直接读取线性提案，后四个隐通道继续采用 tanh。状态保留门仍混合上一物理帧与当前提案。其余网络、参数、损失、采样与训练预算均与有界门控模型匹配。两个种子每臂各执行 29,648 和 31,120 次样本级训练去噪。重新限制同一权重的显式系数可运行相同的前向运算，初始化一致性和回夹等价经合成数据验证。[实现和匹配训练](unbounded_patch_state.py)
