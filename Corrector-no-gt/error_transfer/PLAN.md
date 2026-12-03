@@ -98,6 +98,8 @@
 
 在近八帧速度增量决定的局部坐标中学习完整残差，主指标相对匹配 Simple 为 +2.215%，相对空间错配、局部各向同性和整窗固定坐标分别为 −0.0027%、−0.0068%、−0.0083%。同历史重算下一窗时，逐帧矩阵相对整窗固定改善 +0.0049%，区间跨零。三个开发 Re 均在训练 Re 范围外，本轮换用局部二阶矩坐标没有解决这种迁移。保留已复现的完整残差模型及本轮四个可恢复对照。[自主闭环](results/temporal_covariance_coordinates_paired.csv) · [实际后一窗](results/temporal_covariance_coordinates_42_probe_paired.csv)
 
+全窗有符号帧差读出在相同 640 步日程下从头训练。两种子相对匹配 Simple 的自主主指标分别改善 +2.976%、+2.431%，合并 +2.703%。相对同容量逐帧读出合并 +0.328%，相对去掉相对帧序的全窗读出 +0.032%，两区间均跨零。同历史重算时相对均匀混合的下一窗优势为 +0.106%、+0.047%，区间也均跨零。保留有序与无相对帧序的全窗结果，暂停继续调整这组权重与位置编码。下一类实验应检验近似整窗平均能否携带的状态范围，以及哪些真实后窗误差需要超出这种聚合的输入。[双种子闭环](results/temporal_difference_attention_paired.csv) · [均匀混合干预](results/temporal_difference_attention_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
