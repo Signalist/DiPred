@@ -1,0 +1,10 @@
+{
+  "parent": "6f8993fd255256fbc29ba0637ac97dc904ae1238",
+  "seeds": [42, 7, 109], "round_times": [0, 5, 10, 15],
+  "pilot_updates": 80, "formal_updates": 600, "checkpoint": "fixed final update for the mechanism pairs",
+  "conditional_joint_extension": "run only if frozen B-each improves mean validation P4 by at least 0.25% vs fixed B-final and improves all three seeds",
+  "deployment_choice": "one common method with smallest three-seed mean full-path validation physical MSE, including Backbone and dedicated K=1; no per-case round choice",
+  "confirmation": "all metadata/manifest.json calibration and test trajectories with >=260 frames, identity-disjoint from prior DY fit/validation/development",
+  "same_re_probe": "all manifest train trajectories excluded from DY fit/validation and with >=260 frames",
+  "assessment_starts": [40, 220], "bootstrap_seed": 622, "bootstrap_reps": 5000
+}
