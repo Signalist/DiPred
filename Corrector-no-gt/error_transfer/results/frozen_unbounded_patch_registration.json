@@ -1,0 +1,37 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "old_windows": {
+    "frozen_gated_patch_42_windows.csv.gz": "4f5e10251e784866f3871e340663ae1494bdedcf9bf717002f0b9b656cb5f908",
+    "frozen_gated_patch_7_windows.csv.gz": "835717c3f1bf0f978b35fed7de07296b3ffaaf3c37d654e04e66c000e33b4a43"
+  },
+  "controls": [
+    "wide_simple",
+    "simple",
+    "spatial",
+    "instant",
+    "moving",
+    "no_corrector"
+  ],
+  "weights": {
+    "42": {
+      "free_spatial": "02c2f04bc758dffd595b410173544ccc8323be4e554961f589dde619d0e85611",
+      "free_instant": "4cc8f74d682f97342c2f44eea92c8d9590d7445bd9817f156b8f59f74345b078"
+    },
+    "7": {
+      "free_spatial": "cd283c4045d7095cf79b90f0ed95601dabf06ed2ee57fa8627cfe6abcfecf135",
+      "free_instant": "0f302c89d5dad6461de4a37b95926c446e5923236d723fb55788d53762ea5cf9"
+    }
+  },
+  "seeds": [
+    42,
+    7
+  ],
+  "code": "131ce371d3f290684b24a0ac6ed363e3d18faa4e429f971e93d61723d7907341",
+  "horizons": [
+    400,
+    800
+  ],
+  "batch": 4,
+  "prior_use": "The historical group has been used by other methods. The coefficient range change was motivated by a different external archive. Source fitting and selection for these weights did not use this historical group."
+}
