@@ -2,6 +2,7 @@
 import argparse
 import copy
 import hashlib
+import inspect
 import json
 from pathlib import Path
 from time import perf_counter
@@ -46,22 +47,26 @@ def paths(arm, seed):
     return ROOT/"weights"/(stem+".pt"), ROOT/"weights"/(stem+"_resume.pt"), R/(stem+"_curve.csv")
 
 
-def train(native, fit, held, schedule, arm, seed):
+def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_paths=paths):
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
-    model = SignedField(arm).cuda()
+    model = factory(arm).cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=.0018, weight_decay=.0001)
     lr = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS, eta_min=.00012)
     identity = [([(r["file"],r["start"]) for r in rows], burn, depth) for rows,burn,depth in schedule]
     config = dict(arm=arm, seed=seed, steps=STEPS, batch=BATCH, held=list(HELD),
-                  fit_files=[r["file"] for r in fit.rows], scale=UNIT, parameters=3042,
+                  fit_files=[r["file"] for r in fit.rows], scale=UNIT, parameters=sum(p.numel() for p in model.parameters()),
                   backbone=sha(CHECKPOINT), code=sha(Path(__file__)),
-                  model_code=sha(ROOT/"signed_field_recurrence.py"),
+                  model_code=sha(Path(inspect.getfile(factory))),
                   schedule=hashlib.sha256(json.dumps(identity).encode()).hexdigest())
-    final, resume, output = paths(arm, seed)
+    final, resume, output = artifact_paths(arm, seed)
     offset, calls, elapsed, curve = 0, 0, 0., []
     if resume.exists():
         saved = torch.load(resume, map_location="cpu")
+        # The archived first run predates only the factory/path arguments.
+        original = "6ee3bf095aaf07d7739ee5c6fe924ba1d3b69a01435704a862cd394b0ee6c8c9"
+        if factory is SignedField and saved["config"]["code"] == original:
+            config["code"] = original
         assert saved["config"] == config
         model.load_state_dict(saved["model"])
         opt.load_state_dict(saved["optimizer"])
@@ -112,13 +117,13 @@ def train(native, fit, held, schedule, arm, seed):
             tick = perf_counter()
 
 
-def load(arm, seed):
-    final, resume, _ = paths(arm,seed)
+def load(arm, seed, factory=SignedField, artifact_paths=paths):
+    final, resume, _ = artifact_paths(arm,seed)
     selected = torch.load(final,map_location="cpu")
     state = torch.load(resume,map_location="cpu")
     assert state["step"] == STEPS and selected["config"] == state["config"]
     assert selected["step"] == min(state["curve"],key=lambda x:x["primary"])["step"]
-    model = SignedField(arm).cuda().eval()
+    model = factory(arm).cuda().eval()
     model.load_state_dict(selected["model"])
     return model, dict(**selected["config"], selected=selected["step"], calls=state["calls"],
                        seconds=state["seconds"], weight=sha(final))
