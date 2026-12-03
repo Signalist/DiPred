@@ -22,7 +22,6 @@ H = 200
 STEPS = 240
 BATCH = 4
 ARMS = ("ordered", "shuffled", "mse")
-MODES = ("none", *ARMS, "reverse_ordered", "oracle")
 AXES = (1, 2, 3, 4)
 # Units are relative to the observed prefix velocity fluctuation.
 RESPONSE_FLOOR = .004
@@ -80,11 +79,14 @@ def physically_balanced(keys):
     return groups, held
 
 
-def fit(native, core, bank, ids, seed, arm, config):
+def fit(native, core, bank, ids, seed, arm, config, *, reader_factory=None, tag=TAG, reverse_output=True):
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed+19)
-    assembled, _, _ = build(native, seed, "ordered")
-    reader = assembled.read.train()
+    if reader_factory is None:
+        assembled, _, _ = build(native, seed, "ordered")
+        reader = assembled.read.train()
+    else:
+        reader = reader_factory(arm).cuda().train()
     optimizer = torch.optim.AdamW(reader.parameters(), lr=.0015, weight_decay=1.e-5)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, STEPS, eta_min=.00015)
     prefixes, histories, inputs, targets, children = bank
@@ -96,7 +98,7 @@ def fit(native, core, bank, ids, seed, arm, config):
             rows = choices[torch.randint(len(choices), (BATCH,), generator=generator)]
             prefix, h, input_fields, target, base = [b[rows] for b in (prefixes, histories, inputs, targets, children)]
             unit = core.prepare(prefix)[1]
-            r = proposed(reader, input_fields, unit, reverse=arm=="shuffled")
+            r = proposed(reader, input_fields, unit, reverse=reverse_output and arm=="shuffled")
             trials = torch.cat((h+r, h-r))
             branches = child_rollout(trace, core, prefix.repeat(2,1,1,1,1), trials, PULSES[time]+FRAMES)
             plus, minus = branches.chunk(2)
@@ -123,7 +125,7 @@ def fit(native, core, bank, ids, seed, arm, config):
                 print(row, flush=True)
                 log.clear()
         assert trace.calls==8*BATCH*STEPS
-    stem = f"{TAG}_{seed}_{arm}"
+    stem = f"{tag}_{seed}_{arm}"
     atomic_save(dict(config=dict(**config,arm=arm,parameters=sum(x.numel() for x in reader.parameters())),
                      reader=reader.state_dict(), optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
                      curve=curve, rng=generator.get_state(), torch_rng=torch.get_rng_state(),
@@ -133,7 +135,8 @@ def fit(native, core, bank, ids, seed, arm, config):
 
 
 @torch.no_grad()
-def score(native, core, models, bank, keys, role):
+def score(native, core, models, bank, keys, role, *, arms=ARMS, reverse_output=True):
+    modes = ("none", *arms, "reverse_ordered", "oracle")
     results = []
     with Trajectory(native) as trace:
         for t, block in keys.groupby("t"):
@@ -146,38 +149,39 @@ def score(native, core, models, bank, keys, role):
                     leaf = h.detach().requires_grad_()
                     child = child_rollout(trace, core, prefix, leaf, int(t)+FRAMES)
                     oracle, = torch.autograd.grad(child, leaf, grad_outputs=(y-child.detach())/unit)
-                online = [proposed(models[arm],inputs,unit,reverse=arm=="shuffled") for arm in ARMS]
+                online = [proposed(models[arm],inputs,unit,reverse=reverse_output and arm=="shuffled") for arm in arms]
                 true = direction(projected(oracle), unit)
                 shifts = (torch.zeros_like(true), *online, online[0].flip(2), true)
                 issued = torch.cat([h+r for r in shifts])
-                nxt = child_rollout(trace, core, prefix.repeat(len(MODES),1,1,1,1), issued, int(t)+FRAMES)
-                for mode, next_field, d in zip(MODES,nxt.split(len(selected)),shifts):
+                nxt = child_rollout(trace, core, prefix.repeat(len(modes),1,1,1,1), issued, int(t)+FRAMES)
+                for mode, next_field, d in zip(modes,nxt.split(len(selected)),shifts):
                     mse = (next_field-y).square().mean(AXES)
                     a = cosine(d, true)
                     e0 = (base-y).square().mean(AXES)
                     amount = (d/unit).square().mean(AXES).sqrt()
                     results.append(keys.iloc[selected].assign(role=role,mode=mode,mse=mse.cpu().numpy(),
                                    cosine=a.cpu().numpy(),base_mse=e0.cpu().numpy(),dose=amount.cpu().numpy()))
-        calls = len(keys)*4*(len(MODES)+1)
+        calls = len(keys)*4*(len(modes)+1)
         assert trace.calls==calls
     result = pd.concat(results)
     assert result.query('mode!="none"').dose.sub(AMPLITUDE).abs().max()<1.e-6
     return result, calls
 
 
-def summarize(tab):
+def summarize(tab, *, tag=TAG, arms=ARMS):
     results = []
-    modes = [(m,"none") for m in MODES[1:]]+[("ordered","mse"),("ordered","shuffled"),("ordered","reverse_ordered")]
+    modes = [(m,"none") for m in (*arms, "reverse_ordered", "oracle")]
+    modes.extend(("ordered",m) for m in (*arms[1:],"reverse_ordered"))
     for role, group in tab.groupby("role"):
         stats = group.groupby(["condition","file","mode"]).mse.mean().unstack("mode")
         for name,control in modes:
             points = (-stats).assign(field_energy=stats[control])
             results.append(dict(role=role,candidate=name,control=control,**gain_difference(points,name,control)))
     d = pd.DataFrame(results)
-    d.to_csv(R/f"{TAG}_paired.csv",index=False)
+    d.to_csv(R/f"{tag}_paired.csv",index=False)
     geometry = tab.groupby(["role","mode","condition","file"])[["cosine","dose"]].mean()
     geometry = geometry.groupby(level=[0,1,2]).mean().groupby(level=[0,1]).mean()
-    geometry.to_csv(R/f"{TAG}_geometry.csv")
+    geometry.to_csv(R/f"{tag}_geometry.csv")
     print(d.round(5).to_string(index=False), flush=True)
     print(geometry.round(5).to_string(), flush=True)
 

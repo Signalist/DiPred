@@ -84,6 +84,8 @@
 
 直接用等幅正反真实后窗差学习有符号方向，拟合源、留出源和开发的下一窗降幅为 +0.475%、+0.179%、−0.216%。开发相对普通 MSE 训练改善 +0.968%，真实有利方向与预测方向的余弦仍接近零。本轮完成了信号与符号损失的强对照；后续改变用于辨识起点误差的物理输入表征，减少对同一方向读出的损失调整。[真实下一窗配对](results/signed_child_response_paired.csv) · [角度与幅值](results/signed_child_response_geometry.csv)
 
+直接从单条预报轨迹估计局部平移及其无法解释的有符号变化。自主闭环在主区间相对匹配 Simple 改善 +2.205%，相对同容量速度梯度组 +0.022%，相对同组几何特征乱序重训 +0.0010%。将同样的特征用在固定幅值、真实后续窗反事实训练时，开发相对无改动发布为 −0.104%，相对速度梯度和乱序变化均在 0.01% 之内。局部对齐读出完成整体与方向两种筛查，后续改变观测信息来源，不继续调整这组几何特征的时滞或尺寸。[闭环配对](results/transport_split_corrector_paired.csv) · [真实后窗方向](results/transport_direction_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

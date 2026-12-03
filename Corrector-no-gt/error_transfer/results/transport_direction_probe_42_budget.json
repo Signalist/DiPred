@@ -1,0 +1,64 @@
+{
+  "seed": 42,
+  "core": "09a01ef94f4c80e44d9d2537694f84c7c0d61d5cace4501a092d23166c24e19a",
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "code": "41188e9237d00658fd4b67e20daf1b5112389eca7ca05e0e696ddb46d416ec03",
+  "training_source": "3689a08329d12b745ba7162a4b520b2c31650c5cd293b411ee57782446793ae1",
+  "geometry_source": "b1588756bb07d70ca9c41f4af01871e5e2cb28e09d037cfb6aff33daad924ac4",
+  "order": [
+    0,
+    7,
+    14,
+    1,
+    8,
+    15,
+    2,
+    9,
+    16,
+    3,
+    10,
+    17,
+    4,
+    11,
+    18,
+    5,
+    12,
+    19,
+    6,
+    13
+  ],
+  "lags": [
+    1,
+    4
+  ],
+  "patch": 4,
+  "held_re": [
+    11420.0,
+    17812.0,
+    24204.0
+  ],
+  "source": {
+    "role": "fit",
+    "files": 44,
+    "omitted": [
+      "10125_0.h5",
+      "21600_5.h5"
+    ],
+    "sample_denoiser_calls": 7040
+  },
+  "steps": 240,
+  "batch": 4,
+  "response_floor": 0.004,
+  "training_calls_per_arm": 7680,
+  "dev": {
+    "role": "dev",
+    "files": 12,
+    "omitted": [],
+    "sample_denoiser_calls": 1920
+  },
+  "evaluation_calls": {
+    "dev": 4032,
+    "fit": 10752,
+    "held_re": 4032
+  }
+}
