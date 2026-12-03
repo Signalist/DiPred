@@ -100,6 +100,8 @@
 
 全窗有符号帧差读出在相同 640 步日程下从头训练。两种子相对匹配 Simple 的自主主指标分别改善 +2.976%、+2.431%，合并 +2.703%。相对同容量逐帧读出合并 +0.328%，相对去掉相对帧序的全窗读出 +0.032%，两区间均跨零。同历史重算时相对均匀混合的下一窗优势为 +0.106%、+0.047%，区间也均跨零。保留有序与无相对帧序的全窗结果，暂停继续调整这组权重与位置编码。下一类实验应检验近似整窗平均能否携带的状态范围，以及哪些真实后窗误差需要超出这种聚合的输入。[双种子闭环](results/temporal_difference_attention_paired.csv) · [均匀混合干预](results/temporal_difference_attention_42_probe_paired.csv)
 
+用 25% 实测静止圆柱样本补充低 Re 及较强波动，主干、物理采样间隔及六窗训练预算相同。完整圆柱监督使翼型主指标 MSE 相对纯翼型有序续训增加 1.571%，也使有序相对逐帧的优势减少 0.922 个纯翼型 Simple MSE 百分点。只监督圆柱窗内变化并匹配输出梯度范数，恢复 1.084 个百分点，MSE 相对纯翼型续训仍高 0.763%，相对同训练 Simple 降低 2.955%。计划暂不扩大同一圆柱混合比例或再调该损失权重。保留源清单、各组完整和发布检查点及逐 Re 评分。[全速度混合对照](results/mixed_wake_supervision_42_paired.csv) · [时变监督对照](results/mixed_wake_dynamics_42_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
