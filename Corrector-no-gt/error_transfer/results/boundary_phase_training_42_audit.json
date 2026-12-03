@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "source": "21600_15.h5",
+  "starts": [
+    160,
+    164,
+    288,
+    292
+  ],
+  "target_alignment_exact": true,
+  "consistent_prediction_increments": true,
+  "native_steps": [
+    99,
+    66,
+    33,
+    0,
+    99,
+    66,
+    33,
+    0
+  ],
+  "arms": {
+    "aligned": {
+      "aux": 0.02461022138595581,
+      "previous_release_gradient": 0.5043407678604126
+    },
+    "reversed": {
+      "aux": 0.649372935295105,
+      "previous_release_gradient": 1.3824323415756226
+    },
+    "boundary": {
+      "aux": 2.070909261703491,
+      "previous_release_gradient": 4.419806957244873
+    }
+  }
+}

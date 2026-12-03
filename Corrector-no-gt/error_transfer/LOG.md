@@ -1,5 +1,29 @@
 # 帧间修正的开发记录
 
+## 对齐同一物理变化的窗口边界与窗内视图 · 2026-12-03
+
+每个源批次包含同一文件内两对起点相差 4 帧的轨迹，四条路径都只在初始化时读取 20 帧实测速度，再各自反馈已发布速度。每两个相隔 4 帧的路径中，一条轨迹的每窗接缝会出现在另一条的窗内。提取接缝前后各 4 帧的速度变化，两类时间分界均逐帧核对。辅助项对齐两条预测在同一物理事件上的实际增量误差。反序对照保留各自实测标签，只反转窗内误差增量的四个位置；实测增量对照以同样两份已有速度直接监督接缝与窗内增量。完整速度场的监督在每一组并行保留。部署独立滚动，每窗使用一条零起始轨迹及四次原生去噪。[配对与训练](boundary_phase_training.py) · [真实时刻、原生去噪与梯度核验](results/boundary_phase_training_42_audit.json)
+
+样本、优化器、六窗回传、160 次更新与每组 20,816 次训练去噪沿用上一次近邻起点训练，完整模型参数量 77,588，Simple 参数量 77,496。普通完整与 Simple 使用完全相同起点和预算的已发布检查点。不同配对的原始辅助损失差异很大，使用 16 个源训练批次的冻结起始预测，把辅助项对相邻两个发布值的初始梯度范数的均方根定标为直接场梯度的 20%。本轮采用发布梯度定标，等初始损失量级的试跑单独留档。正式定标另计 2,128 次去噪，三组权重分别为 0.7003、0.0939、0.0517。[预算与起点摘要](results/boundary_phase_training_budget.csv) · [梯度和损失定标](results/boundary_phase_training_42_calibration.json)
+
+种子 42 自主预测第 21–200 帧的等 Re MSE，No Corrector 0.00037623、Simple 0.00031224、同物理时间配对 0.00030475。对齐组相对 Simple 的降幅 2.400% [+1.895%, +3.309%]，相对普通完整续训为 +0.087% [-0.040%, +0.520%]，相对反序为 +0.080%，相对只监督实际增量为 +0.084%。选中权重为 `aligned` 第 80 步、`reversed` 第 80 步、`boundary` 第 80 步、`field` 第 80 步、`simple` 第 0 步。固定第 160 步相对普通完整续训为 +0.106%，相对同末步 Simple 为 +3.020%。[自主预测配对](results/boundary_phase_training_paired.csv) · [固定末步对照](results/boundary_phase_training_fixed_paired.csv) · [分时段与工况](results/boundary_phase_training_primary.csv)
+
+在两个相位各自滚动的开发轨迹上，普通完整起始模型的相位差异项占平均增量误差能量的 0.63%（4 帧偏移）、0.69%（10 帧偏移）。固定末步，对齐组相对普通续训在 4 帧开发配对的相位差异误差改善 +5.267%，在训练未使用的 10 帧偏移为 +2.619%。实际接缝增量的物理 MSE 降幅分别为 +0.066% [+0.045%, +0.117%] 和 +0.062% [+0.052%, +0.123%]，训练复算的接缝增量改善为 +0.086%。相对起始完整模型，对齐组的相位差异误差在两个偏移下分别增加 4.32% 和 10.61%。[跨相位与真值诊断](results/boundary_phase_training_phase_paired.csv) · [相位能量分解](results/boundary_phase_training_phase_summary.csv) · [诊断成本](results/boundary_phase_training_phase_budget.json)
+
+单样本 A100 交错重复 15 次，200 帧中位延迟，对齐组 83.48 ms、普通完整续训 83.56 ms、Simple 74.59 ms。对齐组增量峰值显存 19.10 MiB，发布检查点 320,036 字节。[实际运行成本](results/boundary_phase_training_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。普通完整和 Simple 检查点沿用近邻起点训练。
+
+```bash
+source env.sh
+python -m error_transfer.boundary_phase_training audit
+python -m error_transfer.boundary_phase_training train
+python -m error_transfer.boundary_phase_score score
+python -m error_transfer.boundary_phase_score summary
+python -m error_transfer.boundary_phase_score probe
+python -m error_transfer.boundary_phase_score runtime
+```
+
 ## 分离当窗与后窗对全分辨率数值支路的监督 · 2026-12-03
 
 完整残差模型和一个全分辨率连续数值支路共同发布完整速度。支路每帧逐粗格点预测四个子格的双分量数值；输入是初始观测、自主历史、同次主干速度及直接残差。将原模型两处固定的帧内通道循环与线性合并吸收到卷积权重中，保留直接模型的前向表示及可训练性。新增支路零初始化，四个训练组使用相同网络和发布公式。后窗组在当窗损失内将该支路的本次输出置为常数，允许后窗误差经冻结主干回到发布值；当窗组只隔断该支路的后窗梯度；联合组两条路径均开放。反序组的前向场不变，只把后窗传给该支路的梯度沿 20 个物理帧倒序。直接残差在所有组中保留完整回传。[实现与训练入口](downstream_residual.py)
