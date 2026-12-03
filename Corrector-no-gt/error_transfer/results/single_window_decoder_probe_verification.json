@@ -1,0 +1,33 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "code": "4ab0df424481bab49c864cd5b3eeb9090bb989db6ec5c9dbd6c400ad444d33d1",
+  "weights": {
+    "42": {
+      "visible": "ee3b16e23e82d8bca067c256f2a24c3c9649c8d3a53731b23e1e25c48c18a7c4",
+      "clean": "4c228530dc3da4e89ae342b4ec6f05a21ac1c021fdde4f3623990f13c5eb0383",
+      "latent": "fb87199f7813d5adad8df5e4000900a752e28f5c7aaf565c484af1d8491d06f1"
+    },
+    "7": {
+      "visible": "6f60b0670613099b35dc19cc2e7b50612a5d1017f09f344784d4c8709bc4cc6d",
+      "clean": "05a9e2c7f7c338ebadc8fd03b2098744c4a149bb3cd1b8e440c8a838f592bf81",
+      "latent": "fbdabdc96edbe4f875b324d29e8ce40f3b3ccb06a66685a6e0c1a4a92a279900"
+    }
+  },
+  "input_frames": 20,
+  "output_frames": 20,
+  "calls_per_forecast": 4,
+  "frozen_field_calls": {
+    "fit": 992,
+    "source_selection": 240,
+    "development": 192,
+    "historical": 192
+  },
+  "readout_parameters": 6329,
+  "input_labels": [
+    33,
+    0
+  ],
+  "output": "18839e0c5fb1c67b2db5ad2f5fb54fc4ee6555b48b5b43d0d98c82e3097c7604",
+  "replay_difference": 0.0
+}
