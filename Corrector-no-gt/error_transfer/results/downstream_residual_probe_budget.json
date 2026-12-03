@@ -1,0 +1,50 @@
+[
+  {
+    "role": "fit",
+    "seed": 42,
+    "learner": "future",
+    "normal_calls": 1936,
+    "additional_probe_calls": 0,
+    "checkpoint": "1c10d54ba0c7a00e251060fef74d4f686ee74e2bccbd309c4f0055d1641988eb"
+  },
+  {
+    "role": "dev",
+    "seed": 42,
+    "learner": "future",
+    "normal_calls": 960,
+    "additional_probe_calls": 1440,
+    "checkpoint": "1c10d54ba0c7a00e251060fef74d4f686ee74e2bccbd309c4f0055d1641988eb"
+  },
+  {
+    "role": "fit",
+    "seed": 42,
+    "learner": "field",
+    "normal_calls": 1936,
+    "additional_probe_calls": 0,
+    "checkpoint": "7ba609abae953622417d6e97edd8a60733203fd9b4ef9aba2e5c09f890970453"
+  },
+  {
+    "role": "dev",
+    "seed": 42,
+    "learner": "field",
+    "normal_calls": 960,
+    "additional_probe_calls": 1440,
+    "checkpoint": "7ba609abae953622417d6e97edd8a60733203fd9b4ef9aba2e5c09f890970453"
+  },
+  {
+    "role": "fit",
+    "seed": 42,
+    "learner": "joint",
+    "normal_calls": 1936,
+    "additional_probe_calls": 0,
+    "checkpoint": "a25fb3eab2bfced2d946cf40913ecd9dc0091c4fb02d20a06175bd93ce407810"
+  },
+  {
+    "role": "dev",
+    "seed": 42,
+    "learner": "joint",
+    "normal_calls": 960,
+    "additional_probe_calls": 1440,
+    "checkpoint": "a25fb3eab2bfced2d946cf40913ecd9dc0091c4fb02d20a06175bd93ce407810"
+  }
+]

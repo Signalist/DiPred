@@ -1,5 +1,30 @@
 # 帧间修正的开发记录
 
+## 分离当窗与后窗对全分辨率数值支路的监督 · 2026-12-03
+
+完整残差模型和一个全分辨率连续数值支路共同发布完整速度。支路每帧逐粗格点预测四个子格的双分量数值；输入是初始观测、自主历史、同次主干速度及直接残差。将原模型两处固定的帧内通道循环与线性合并吸收到卷积权重中，保留直接模型的前向表示及可训练性。新增支路零初始化，四个训练组使用相同网络和发布公式。后窗组在当窗损失内将该支路的本次输出置为常数，允许后窗误差经冻结主干回到发布值；当窗组只隔断该支路的后窗梯度；联合组两条路径均开放。反序组的前向场不变，只把后窗传给该支路的梯度沿 20 个物理帧倒序。直接残差在所有组中保留完整回传。[实现与训练入口](downstream_residual.py)
+
+所有变体在源先后两窗实算中共享逐元素相同的发布值，零起始、99、66、33、0 四次调用均被核验。用同一条实测后窗的发布梯度核验了严格零梯度和反序路由。每组训练 77,565 个参数、240 步、同一批起点与六窗回传，训练主干样本级调用 30,656 次；同预算 Simple 77,496 个参数。没有额外的误差标签生成。[梯度核验](results/downstream_residual_42_audit.json) · [预算](results/downstream_residual_budget.csv)
+
+在两种已有完整模型的共同设置下，从第 2、5、9 窗发布计算当窗目标与紧接下一窗目标对当前速度的梯度。按已知前缀尺度归一化并以 Re 和开发文件等权，种子 42 与 7 的当窗和下一窗梯度余弦均值为 0.031、0.031。在前十帧单独计算时，余弦为负的比例为 51.6%、60.1%。下一窗目标梯度能量在当前发布后十帧占 96.9%、96.8%。梯度诊断使用实测未来，单独记录调用预算。[空间时间分解](results/downstream_residual_gradient_summary.csv) · [样本](results/downstream_residual_gradient_files.csv.gz) · [诊断预算](results/downstream_residual_gradient_budget.json)
+
+种子 42 的各组从同一批初始观测各自滚动 400 帧。第 21–200 帧的物理 MSE，No Corrector 为 0.00037623、Simple 为 0.00031175、纯后窗组为 0.00030489。纯后窗相对 Simple 变化 +2.201% [+1.803%, +3.053%]，相对只收当窗梯度 +0.044% [-0.046%, +0.176%]，相对反序 -0.022% [-0.077%, +0.064%]，相对联合组 -0.019%，相对原完整残差 +0.088%。开发选择全部保留第 240 步。[闭环配对](results/downstream_residual_paired.csv) · [统一末步](results/downstream_residual_fixed_paired.csv) · [逐工况与分时段](results/downstream_residual_primary.csv)
+
+固定末步权重并比较同一模型的实际到达历史，后窗组新增数值支路的 RMS 为 0.00006，时间波动能量占 25.9%，前、后十帧的 RMS 分别为 0.00006、0.00006。保留支路相对置零的当窗 MSE 降幅为 -0.0067%，单窗干预后的下一窗为 -0.0055% [-0.073%, +0.074%]，相对保持窗均值为 -0.0070%，相对实际场反序为 -0.0416%。单样本 A100 上的 200 帧中位延迟，纯后窗组 84.46 ms、Simple 73.52 ms，纯后窗增量峰值显存 20.35 MiB、发布检查点 321,807 字节。部署各窗为同一原 DiPred 的一次零起始预测。[单窗干预](results/downstream_residual_probe_paired.csv) · [分支幅值统计](results/downstream_residual_branch_stats.csv) · [运行成本](results/downstream_residual_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.downstream_residual audit
+python -m error_transfer.downstream_residual train
+python -m error_transfer.downstream_residual_score score
+python -m error_transfer.downstream_residual_score summary
+python -m error_transfer.downstream_residual_score probe
+python -m error_transfer.downstream_residual_score gradient --seeds 42 7
+python -m error_transfer.downstream_residual_score runtime
+```
+
 ## 连续位置修正的三窗诊断与闭环训练 · 2026-12-03
 
 ### 由实测速度拟合连续位置与数值修正

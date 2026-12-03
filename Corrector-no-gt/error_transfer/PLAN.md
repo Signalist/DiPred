@@ -68,6 +68,8 @@
 
 比较连续位置和同自由度的数值修正。只拟合当窗时，形变加幅值在保留帧网格的同窗相对数值加法改善 +7.456%、+7.861%，在下一窗改善 +3.561%、+2.957%。联合拟合真实下一窗后，位置组在第三窗相对数值组为 -4.341%、-4.147%。实际自主滚动中，形变相对匹配 Simple 为 +2.229%，相对等容量加法为 +0.045%，相对共用位置为 -0.008%。暂停扩展这组形变参数化，保留联合数值拟合对后窗的可表达性结果。[连续可表达性](results/closure_deformation_paired.csv) · [实际闭环](results/closure_deformation_learned_paired.csv) · [同历史位移](results/closure_deformation_learned_probe_paired.csv)
 
+在完整数值支路中把当窗与后窗梯度分开，前向完全匹配，并复用同预算 Simple 的主对照。只收后窗梯度的自主闭环相对 Simple 为 +2.201%，相对当窗监督为 +0.044%，相对帧序反转后窗梯度为 -0.022%。同一组已训练权重上，改变该支路的真实时间排列后，下一窗相对原序的配对结果为 -0.0416%（以原序的改善为正）。结束这组梯度分流的扩展，保留开发文件的前后梯度分布及已双种子验证的完整残差基线。[闭环配对](results/downstream_residual_paired.csv) · [真实梯度分布](results/downstream_residual_gradient_summary.csv) · [脉冲干预](results/downstream_residual_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
