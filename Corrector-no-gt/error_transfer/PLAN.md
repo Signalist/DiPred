@@ -76,6 +76,8 @@
 
 用完整的逐帧估计和学习的有符号边差分共同重建速度残差，相邻连接相对同预算 Simple 改善 +2.204%，相对同参数的逐帧独立为 −0.003%，相对长距离交错为 +0.033%。去掉边差分后，当窗相邻帧速度变化误差略低，下一窗整体误差差值仍在配对波动内。保留完整检查点，结束该固定时间图上的残差重建分支。[自主闭环配对](results/temporal_difference_release_paired.csv) · [下一窗原生采样干预](results/temporal_difference_release_42_probe_paired.csv)
 
+局部移除当窗与后窗的梯度冲突，主指标相对公平匹配 Simple 为 +2.155%，相对普通全梯度对照为 −0.00016%。同幅值的离线实测方向干预，两个底座的下一窗 MSE 降低 16.49%、18.44%，反转整条时间方向则增加 11.37%、11.28%，在 2×2 空间格平均后仍有明显收益。保留对可改进范围的核验，结束冲突投影。下一项区分能否从合法输入学出实际有益的方向，并以真实的下一窗监督、等幅值逐帧读出和等幅值反序对照检验。[自主闭环](results/future_gradient_conflicts_paired.csv) · [两种子实测方向之一](results/future_gradient_conflicts_42_probe_paired.csv) · [另一底座的实测方向](results/future_gradient_conflicts_7_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

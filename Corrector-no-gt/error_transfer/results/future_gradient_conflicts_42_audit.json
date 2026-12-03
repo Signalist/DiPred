@@ -1,0 +1,29 @@
+{
+  "frozen_native": true,
+  "identical_forward": true,
+  "two_window_calls": 8,
+  "stages": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "conflict_fraction": 0.1875,
+  "change_norm": 0.01082458533346653,
+  "min_projected_dot": -1.4551915228366852e-10,
+  "future_grad_norm": 13.450973510742188,
+  "routes": [
+    {
+      "arm": "field",
+      "gradient_max_difference": 0.0
+    },
+    {
+      "arm": "ordered",
+      "gradient_max_difference": 0.0
+    },
+    {
+      "arm": "shuffled",
+      "gradient_max_difference": 0.0
+    }
+  ]
+}
