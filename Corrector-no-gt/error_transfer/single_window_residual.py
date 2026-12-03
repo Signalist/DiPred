@@ -45,8 +45,8 @@ def build(arm):
     raise ValueError(arm)
 
 
-def checkpoint(arm, seed):
-    return ROOT / "weights" / f"{TAG}_{arm}_{seed}.pt"
+def checkpoint(arm, seed, tag=TAG):
+    return ROOT / "weights" / f"{tag}_{arm}_{seed}.pt"
 
 
 def origins(dataset, count):
@@ -96,6 +96,7 @@ def measures(prediction, target):
     mean = e.mean(dim=2, keepdim=True)
     result = dict(mse=frames.mean(1), mean_field=mean.square().mean((1, 2, 3, 4)),
                   within=(e-mean).square().mean((1, 2, 3, 4)),
+                  lag1=e.diff(dim=2).square().mean((1, 2, 3, 4)),
                   lag4=(e[:, :, 4:]-e[:, :, :-4]).square().mean((1, 2, 3, 4)))
     for i in range(0, FRAMES, 5):
         result[f"frame_{i+1}_{i+5}"] = frames[:, i:i+5].mean(1)
@@ -110,23 +111,25 @@ def validation(model, native, validation_fields, weights):
     return float(torch.cat(scores).cpu().numpy() @ weights)
 
 
-def fit(native, train_fields, training_rows, held_fields, held_rows, seeds):
+def fit(native, train_fields, training_rows, held_fields, held_rows, seeds, *,
+        tag=TAG, arms=ARMS, factory=build, objective=None):
     train_fields, held_fields = train_fields.cuda(), held_fields.cuda()
     prob, held_weight = stratum_weights(training_rows), stratum_weights(held_rows)
     for seed in seeds:
         indices = np.random.default_rng(seed).choice(len(training_rows), (STEPS, BATCH), p=prob)
         indices = torch.as_tensor(indices, device="cuda")
-        for arm in ARMS:
+        for arm in arms:
             torch.manual_seed(seed)
             torch.cuda.manual_seed_all(seed)
-            model = build(arm).cuda()
+            model = factory(arm).cuda()
             opt = torch.optim.AdamW(model.parameters(), lr=.0018, weight_decay=1.e-4)
             decay = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS, eta_min=.00012)
             trace = []
             for j, batch in enumerate(indices, start=1):
                 x, b, y = train_fields[:, batch]
                 opt.zero_grad(set_to_none=True)
-                loss = ((predict_cached(model, native, x, b) - y) / UNIT).square().mean()
+                error = (predict_cached(model, native, x, b) - y) / UNIT
+                loss = error.square().mean() if objective is None else objective(error, arm)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 2.)
                 opt.step()
@@ -135,30 +138,35 @@ def fit(native, train_fields, training_rows, held_fields, held_rows, seeds):
                     score = validation(model.eval(), native, held_fields, held_weight)
                     if not trace or score < min(row["held_mse"] for row in trace):
                         atomic_save(dict(arm=arm, seed=seed, steps=j, held_mse=score,
-                                         backbone=sha(CHECKPOINT), model=model.state_dict()), checkpoint(arm, seed))
+                                         backbone=sha(CHECKPOINT), model=model.state_dict()), checkpoint(arm, seed, tag))
                     trace.append(dict(step=j, held_mse=score))
                     model.train()
-            pd.DataFrame(trace).to_csv(R / f"{TAG}_{arm}_{seed}_curve.csv", index=False)
+            pd.DataFrame(trace).to_csv(R / f"{tag}_{arm}_{seed}_curve.csv", index=False)
             print(seed, arm, min(row["held_mse"] for row in trace), flush=True)
 
 
-def load_one(arm, seed):
-    path = checkpoint(arm, seed)
+def load_one(arm, seed, *, tag=TAG, factory=build):
+    path = checkpoint(arm, seed, tag)
     saved = torch.load(path, map_location="cpu")
     assert (saved["arm"], saved["seed"], saved["backbone"]) == (arm, seed, sha(CHECKPOINT))
-    model = build(arm).cuda().eval().requires_grad_(False)
+    model = factory(arm).cuda().eval().requires_grad_(False)
     model.load_state_dict(saved["model"])
     return model
 
 
+def load_arms(seed):
+    models = {arm: load_one(arm, seed) for arm in ARMS}
+    models["edited_point"] = arm_with_pointwise_state(models["spatial"])
+    models["edited_framewise"] = copy.copy(models["spatial"])
+    models["edited_framewise"].arm = "instant"
+    return models
+
+
 @torch.inference_mode()
-def score(native, panels, seeds):
+def score(native, panels, seeds, *, loader=load_arms, replay_arm="spatial"):
     reports, maximum = [], 0.
     for seed in seeds:
-        models = {arm: load_one(arm, seed) for arm in ARMS}
-        models["edited_point"] = arm_with_pointwise_state(models["spatial"])
-        models["edited_framewise"] = copy.copy(models["spatial"])
-        models["edited_framewise"].arm = "instant"
+        models = loader(seed)
         for role, (rows, fields) in panels.items():
             base = pd.DataFrame(rows)[["re", "file", "start"]].rename(columns={"re": "condition", "start": "origin"})
             data = fields.cuda()
@@ -172,7 +180,7 @@ def score(native, panels, seeds):
                     seed=seed, dataset=role, arm=arm))
             if role == "development":
                 x, b, y = data[:, :BATCH]
-                spatial = models["spatial"]
+                spatial = models[replay_arm]
                 cached = predict_cached(spatial, native, x, b)
                 with Trajectory(native) as trace:
                     live, _ = trace.issue(spatial, spatial.prepare(x), x, 0)
@@ -182,7 +190,7 @@ def score(native, panels, seeds):
     return pd.concat(reports, ignore_index=True), maximum
 
 
-def summarize(data):
+def summarize(data, pairs=PAIRS):
     output = []
     data_keys = ["condition", "file", "arm", "origin", "seed", "dataset"]
     fields = [x for x in data.columns if x not in data_keys]
@@ -190,14 +198,13 @@ def summarize(data):
         grouped = part.groupby(data_keys[:3])[fields].mean().unstack()
         for metric in fields:
             table = grouped[metric]
-            for arm, control in PAIRS:
+            for arm, control in pairs:
                 stats = gain_difference((-table).assign(field_energy=table[control]), arm, control)
                 output.append(dict(dataset=role, metric=metric, arm=arm, control=control, **stats))
     return pd.DataFrame(output)
 
 
-def run(seeds):
-    native = Native()
+def prepare_panels(native):
     source, held = partitions(Episodes("dipred", "fit"))
     roles = {"fit": (source, 8), "source_selection": (held, 4),
              "development": (Episodes("dipred", "dev"), 4), "historical": (Episodes("dipred", "test"), 4)}
@@ -208,6 +215,12 @@ def run(seeds):
         fields, counts[role] = collect(native, dataset, rows)
         panels[role] = (rows, fields)
         print(role, len(rows), counts[role], flush=True)
+    return columns, panels, counts
+
+
+def run(seeds):
+    native = Native()
+    columns, panels, counts = prepare_panels(native)
     fit(native, panels["fit"][1], columns["fit"], panels["source_selection"][1], columns["source_selection"], seeds)
     del panels["fit"]
     scores, replay = score(native, panels, seeds)

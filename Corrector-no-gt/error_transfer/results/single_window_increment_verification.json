@@ -1,0 +1,41 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "code": "e449877b96b3a29fcd9e4c161af11ea00d15d4c96e89583c564dba8b45fdcef4",
+  "stock_protocol": "f38774fb818ce83a85800845caf8a6a71cdffa343236300181ddbb85db7ddfec",
+  "frames": 20,
+  "calls_per_forecast": 4,
+  "frozen_field_calls": {
+    "fit": 992,
+    "source_selection": 240,
+    "development": 192,
+    "historical": 192
+  },
+  "steps": 480,
+  "batch": 4,
+  "lag4_weight": 0.25,
+  "output": "800968b394fa13b36f002a2c87d651273036bfbd25c9db42a7a5bdbe8c80336b",
+  "replay_max_difference": 0.0,
+  "weights": {
+    "42": {
+      "lag_simple": "f9107e5292ffe7f8646f029cfa31e22fd8d83eec12949cf3b78a3ee6a13dedbe",
+      "lag_wide_simple": "01016f0758434ecf1bd161dc5e4f63bf359603e5e1a518176ac0cbe27f65740c",
+      "lag_spatial": "4a9a037cd0655c7ccb92eef8d694cafe66475e9134772e03b108bc52c583ccb4",
+      "lag_point": "2cf5c998ee492d32a911ad2cc9d1f685a98c17801883b25869c042e1544211ee",
+      "integrated_spatial": "839778c10692039a1a6b73a411a60cec43127c6666f408b2effdbc8a20a0a7a7",
+      "integrated_point": "2aff45130c1e05c183d4a053d668865a90bdd0c07fa2791fdd8b712999033647",
+      "integrated_framewise": "5546a238483860e39d97a2336b6afadbadc5f8e73b01cd014e8df8c682cb3888",
+      "integrated_mse": "64aba59329be96941677e70ea2eb910f781002fc34f5c1c4b1a0943de99c0fea"
+    },
+    "7": {
+      "lag_simple": "f51c218de7547afd8839eae1d5f73866efcdfefef651b19028fcdbd0f6c3d178",
+      "lag_wide_simple": "6ade3df1a211b90f3434f5d1d92f8aef4cf98303793aa2c4212d699cf15f1b50",
+      "lag_spatial": "03cc76465827ab41c1615c0f2e1fb8e07284c9faef63e652ac638fe25b1be7a1",
+      "lag_point": "e61831ea39e6a295d87dcb602b29bd80a48cb89a0b2f5cfb3f4eb3e2f997c287",
+      "integrated_spatial": "62e415739eb7729b238dcd41d5cbe9200b3b40a6b057625597971b02d2dcafa2",
+      "integrated_point": "85be27a49c3dc71bddaa8979384a15c1e15210cba9c63ef02c0bd24a7f8f1917",
+      "integrated_framewise": "4425846fc75f039e7f43642b25048db5f812edae598d7336107c73adb797b732",
+      "integrated_mse": "ee2430a28db5c7736327cb1b02e643890dab9b60e1bb18fbc99255131ec40c1d"
+    }
+  }
+}
