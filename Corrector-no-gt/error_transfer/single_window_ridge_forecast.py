@@ -1,0 +1,49 @@
+"""Run a frozen patch readout on one 20-frame DiPred forecast."""
+import argparse
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from flow import CHECKPOINT, Native, sha
+from .data import ROOT
+from .local_pulse_credit import Trajectory
+from .reflected_residual_training import Reference
+from .single_window_residual import FRAMES
+from .single_window_ridge_state import MODES, TAG, PatchRidge
+
+ARMS = (*MODES, "ordered_eight")
+
+
+def load_probe(arm):
+    path = ROOT / "weights" / f"{TAG}_{arm}.pt"
+    saved = torch.load(path, map_location="cuda")
+    assert saved["backbone"] == sha(CHECKPOINT)
+    return PatchRidge(saved["center"], saved["standard"], saved["weight"], saved["bias"], saved["mode"])
+
+
+@torch.inference_mode()
+def forecast(observed, arm="ordered"):
+    single = observed.ndim == 4
+    batch = observed[None] if single else observed
+    if batch.ndim != 5 or not len(batch) or batch.shape[1:] != (2, FRAMES, 32, 64):
+        raise ValueError("Expected [2,20,32,64] or [N,2,20,32,64] measured velocities")
+    correction = load_probe(arm)
+    native = Native()
+    prefix = torch.as_tensor(batch, device="cuda", dtype=torch.float32).contiguous()
+    with Trajectory(native) as trace:
+        raw, _ = trace.issue(Reference(None), None, prefix, 0)
+    assert trace.calls == len(prefix)*4
+    result = (raw + correction.correction(native, prefix, raw)).cpu().numpy()
+    return result[0] if single else result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prefix", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--arm", choices=ARMS, default="ordered")
+    args = parser.parse_args()
+    result = forecast(np.load(args.prefix, allow_pickle=False), args.arm)
+    with args.output.open("wb") as handle:
+        np.save(handle, result, allow_pickle=False)

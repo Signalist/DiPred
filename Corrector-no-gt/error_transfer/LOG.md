@@ -1,5 +1,25 @@
 # 帧间修正的开发记录
 
+## 单窗物理帧差分的正则化残差读出 · 2026-12-03
+
+从同样的 31 个拟合源文件取 29 个实测起点，保留旧的 8 个起点作为稀疏训练对照。每个起点只取 20 帧历史与紧邻 20 帧未来。以冻结 DiPred 的单轨迹结果和实测历史构造局部 Patch 输入，其中四组公共特征为当帧原生、原生窗均值、实测窗均值和实测末帧。两组匹配附加特征分别读取原生四帧差及实测末端趋势、按能量排序后的同一组帧差，或当帧原生空间梯度。三个共享线性读出均有 6,272 个系数，源留出选择岭惩罚，直接输出双通道完整 Patch 残差。新增 6,291 参数宽 Simple 在相同 899 个训练窗上重训。部署每预测 20 帧使用四次 DiPred 去噪。本报告的数据准备调用 4,220 次样本级去噪，修正脚本入口前另执行过一次同样的准备。[实现](single_window_ridge_state.py) · [岭参数选择](results/single_window_ridge_state_selection.csv) · [权重及调用核验](results/single_window_ridge_state_verification.json)
+
+第 1–20 帧，有序读出相对原生 DiPred 在开发和历史分别低 **0.739%、0.067%**，历史区间跨零。密集有序读出相对八起点版本分别降低 **0.527%、0.490%**。开发效应集中在 Re 26761 和第 6–10 帧。有序版在开发全场 MSE 与空间梯度对照相差 −0.026 个改善百分点，区间跨零。空间梯度读出相对原生 DiPred 在开发和历史下降 **0.765%、0.263%**，相对等容量宽 Simple 分别降 **0.882%、0.402%**，后者区间跨零。[单窗配对](results/single_window_ridge_state_paired.csv) · [容量补充配对](results/single_window_ridge_state_additional_paired.csv) · [按 Re 和帧段的符号与幅值](results/single_window_ridge_state_by_re_lead.csv)
+
+固定权重后，以两组既有翼型档案的 16 和 8 个文件复核，各只使用最初 20 帧实测速度预测紧邻 20 帧。相对原生 DiPred，有序版的全场 MSE 分别降 **9.877%、9.478%**；相对同一密集源样本训练的宽 Simple 降 **6.483%、5.988%**。相对空间梯度重训，有序版全场 MSE 分别额外降 **0.662%、0.578%**，四帧差分 MSE 降 **2.919%、2.352%**。相对乱序重训，全场分别降 0.439%、0.429%。这两个面板沿用档案的既有使用史，当前读出及对照均只在原源工况拟合和选模。[冻结清单](results/single_window_ridge_transfer_registration.json) · [外部配对](results/single_window_ridge_transfer_paired.csv)
+
+在同一权重和同一输入上，各自只把原生四帧差特征循环提前或延后 5 个物理帧。正确对齐的整窗 MSE 在旧面板分别低 **1.404%、0.666%**，在追加面板分别低 **1.525%、0.493%**。四个对照的第 11–15 帧也改善，且该帧段的移动在原窗口范围内。窗均误差在此干预中没有变化，差别来自窗内变化。A100 单样本热启动中位耗时为有序版 7.184 ms、宽 Simple 7.119 ms、原生版 6.741 ms。[同权重物理时间对齐及公平 Simple 区间](results/single_window_ridge_alignment_paired.csv) · [温启动计时](results/single_window_ridge_state_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_ridge_state
+python -m error_transfer.single_window_ridge_transfer freeze
+python -m error_transfer.single_window_ridge_transfer score
+python -m error_transfer.single_window_ridge_alignment
+python -m error_transfer.single_window_ridge_benchmark
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm ordered
+```
+
 ## 单窗末端解码特征的匹配读出 · 2026-12-03
 
 每个样本只提供连续 20 帧实测速度。一次原生去噪同时保留标签 33、0 的去噪输出和最后一层解码头的输入特征。对照只使用同次最终速度及其时间差分。三个条件都接收相同的完整实测和原生速度字段，使用相同 6,329 参数读出、两种子、480 次更新与源留出选模。每路双标签保存的 48×16×32 特征共 192 KiB 每样本，实验采集用 1,616 次样本级去噪，部署每个样本为 4 次。同权重将潜特征换成同文件另一实测起点进行对齐诊断。实时读取与缓存回放一致。[实现](single_window_decoder_probe.py) · [采集及重放](results/single_window_decoder_probe_verification.json)
