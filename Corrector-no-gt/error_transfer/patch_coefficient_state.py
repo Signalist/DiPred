@@ -59,6 +59,20 @@ class PatchCoefficients(nn.Module):
         mix = project(q,adaptation) if self.basis_kind=="public" else None
         return q,mix
 
+    def evolve(self, drive, gates, mode):
+        state = drive[:,0]
+        coefficients = [state]
+        for j in range(1,drive.size(1)):
+            if mode == "instant":
+                previous = drive[:,j]
+            elif mode == "spatial":
+                previous = state
+            else:
+                raise ValueError(mode)
+            state = drive[:,j] + gates[:,j]*(previous + self.transport(previous.tanh()))
+            coefficients.append(state)
+        return torch.stack(coefficients,1)
+
     def parts(self, history, raw, intervention=None):
         n,_,frames,height,width = history.shape
         q,mix = self.chart(history,raw)
@@ -72,19 +86,7 @@ class PatchCoefficients(nn.Module):
         if mix is not None:
             drive = drive + (mix[:,None] @ drive.flatten(3)).reshape_as(drive)
         gates = self.gate(small).reshape_as(drive).sigmoid()
-        mode = intervention or self.update
-        state = drive[:,0]
-        coefficients = [state]
-        for j in range(1,frames):
-            if mode == "instant":
-                previous = drive[:,j]
-            elif mode == "spatial":
-                previous = state
-            else:
-                raise ValueError(mode)
-            state = drive[:,j] + gates[:,j]*(previous + self.transport(previous.tanh()))
-            coefficients.append(state)
-        a = torch.stack(coefficients,1)
+        a = self.evolve(drive,gates,intervention or self.update)
         low_rank = q @ a.flatten(3)
         patch_field = low_rank + complement
         field = unpatch(patch_field.reshape(n*frames,32,height//SIZE,width//SIZE))

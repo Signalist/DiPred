@@ -21,7 +21,7 @@ DIMS = (1,2,3,4)
 
 
 @torch.inference_mode()
-def evaluate(native, model, dataset, rows, horizon, label):
+def evaluate(native, model, dataset, rows, horizon, label, extra_metrics=None):
     output = []
     with Trajectory(native) as trace:
         for batch in groups(rows,4):
@@ -39,10 +39,15 @@ def evaluate(native, model, dataset, rows, horizon, label):
                 stats = torch.stack((error.square().mean(DIMS),dc.square().mean(DIMS),
                                      (error-dc).square().mean(DIMS),delta.square().mean(DIMS),
                                      boundary,(history-raw).square().mean(DIMS)),1).cpu().tolist()
-                for r,metrics in zip(batch,stats):
+                if extra_metrics is None:
+                    extra = [{} for _ in batch]
+                else:
+                    measured = extra_metrics(history, raw, truth[:,:,t+20:t+40])
+                    extra = [dict(zip(measured,values)) for values in zip(*(x.tolist() for x in measured.values()))]
+                for r,metrics,additional in zip(batch,stats,extra):
                     output.append(dict(arm=label,file=r["file"],condition=r["re"],origin=r["start"],t=t,
                                        **dict(zip(("mse","mean_field","within","frame_difference","boundary","correction"),
-                                                  metrics))))
+                                                  metrics)),**additional))
                 last = error[:,:,-1:]
         assert trace.calls == len(rows)*4*horizon//20
     return pd.DataFrame(output)

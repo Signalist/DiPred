@@ -47,7 +47,7 @@ def paths(arm, seed):
     return ROOT/"weights"/(stem+".pt"), ROOT/"weights"/(stem+"_resume.pt"), R/(stem+"_curve.csv")
 
 
-def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_paths=paths):
+def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_paths=paths, criterion=None):
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     model = factory(arm).cuda()
@@ -59,14 +59,22 @@ def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_
                   backbone=sha(CHECKPOINT), code=sha(Path(__file__)),
                   model_code=sha(Path(inspect.getfile(factory))),
                   schedule=hashlib.sha256(json.dumps(identity).encode()).hexdigest())
+    if criterion is not None:
+        config["criterion_code"] = sha(Path(inspect.getfile(type(criterion))))
     final, resume, output = artifact_paths(arm, seed)
     offset, calls, elapsed, curve = 0, 0, 0., []
     if resume.exists():
         saved = torch.load(resume, map_location="cpu")
-        # The archived first run predates only the factory/path arguments.
-        original = "6ee3bf095aaf07d7739ee5c6fe924ba1d3b69a01435704a862cd394b0ee6c8c9"
-        if factory is SignedField and saved["config"]["code"] == original:
-            config["code"] = original
+        # These versions differ only in optional trainer arguments. The original
+        # chart was refactored to expose its unchanged recurrence as a method.
+        old_trainer = "a12b710db4097f5d2956eb6caf4d486b33b369aaabff00304b6f489916205da4"
+        first_trainer = "6ee3bf095aaf07d7739ee5c6fe924ba1d3b69a01435704a862cd394b0ee6c8c9"
+        if criterion is None and (saved["config"]["code"]==old_trainer or
+                                  factory is SignedField and saved["config"]["code"]==first_trainer):
+            config["code"] = saved["config"]["code"]
+        old_chart = "e08b5d965ba8d6d4f48f474fcd9c771cb9f4393d04f4fb61f447faafb2f6590d"
+        if factory.__module__.endswith(".patch_coefficient_state") and saved["config"]["model_code"]==old_chart:
+            config["model_code"] = old_chart
         assert saved["config"] == config
         model.load_state_dict(saved["model"])
         opt.load_state_dict(saved["optimizer"])
@@ -93,7 +101,9 @@ def train(native, fit, held, schedule, arm, seed, factory=SignedField, artifact_
         for j in range(burn,burn+depth):
             raw, residual, _ = model.issue(native, None, history, 20*j)
             history = (raw+residual).contiguous()
-            loss = loss + ((history-truth[:,:,20*j+20:20*j+40])/UNIT).square().mean()/depth
+            error = (history-truth[:,:,20*j+20:20*j+40])/UNIT
+            term = error.square().mean() if criterion is None else criterion(error)
+            loss = loss + term/depth
         loss.backward()
         gradient = torch.nn.utils.clip_grad_norm_(model.parameters(), 2., error_if_nonfinite=True)
         opt.step()
