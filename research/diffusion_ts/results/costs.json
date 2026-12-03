@@ -1,0 +1,176 @@
+{
+  "backbone": {
+    "parameters": 1616872,
+    "denoiser_calls": 4,
+    "forward_conv_linear_macs": 3138714112,
+    "ms_batch1": 7.21384584903717
+  },
+  "SimpleRes/42": {
+    "parameters": 30304,
+    "forwards_per_window": 1,
+    "observation_vjps": 0,
+    "forward_conv_linear_macs": 61734912,
+    "ms_batch1_excluding_backbone": 1.374056562781334,
+    "sha256": "509f38f843d75b8444934bdd69a7d7ab80385033c06824fe6d6c3ced941589e3"
+  },
+  "joint/42/off": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.0978624075651169,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 6.0511138290166855,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 23.9968653768301
+  },
+  "joint/42/on": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.0978624075651169,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 3,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 8.015410974621773,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 31.7014679312706
+  },
+  "masked_history/42/off": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1847061906009912,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 6.26787357032299,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 24.795470759272575
+  },
+  "masked_history/42/on": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1847061906009912,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 2,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 7.665172219276428,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 30.36849945783615
+  },
+  "SimpleRes/7": {
+    "parameters": 30304,
+    "forwards_per_window": 1,
+    "observation_vjps": 0,
+    "forward_conv_linear_macs": 61734912,
+    "ms_batch1_excluding_backbone": 1.3971757143735886,
+    "sha256": "1723d1c0ff2c6c8e9ebbfefbb008537c0984f686097a2178dd18d7b31ee75bb8"
+  },
+  "joint/7/off": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1382094081491232,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 6.145404651761055,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 24.32694099843502
+  },
+  "joint/7/on": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1382094081491232,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 3,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 8.030865341424942,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 30.758364126086235
+  },
+  "masked_history/7/off": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1963980477303267,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 6.345978006720543,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 265.4953431338072
+  },
+  "masked_history/7/on": {
+    "parameters": 31336,
+    "train_steps": 300,
+    "train_windows": 2400,
+    "train_seconds_to_checkpoint": 1.1963980477303267,
+    "train_forward_conv_macs": 153039667200,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 2,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 7.378246635198593,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 29.08201515674591
+  },
+  "SimpleRes/109": {
+    "parameters": 30304,
+    "forwards_per_window": 1,
+    "observation_vjps": 0,
+    "forward_conv_linear_macs": 61734912,
+    "ms_batch1_excluding_backbone": 1.3452991843223572,
+    "sha256": "2e1aa1d4dfbb88a8d9b7c16d065d99a36f475a306e3b5d9bc12554e5d9128456"
+  },
+  "joint/109/off": {
+    "parameters": 31336,
+    "train_steps": 900,
+    "train_windows": 7200,
+    "train_seconds_to_checkpoint": 3.3186376076191664,
+    "train_forward_conv_macs": 459119001600,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 5.918631330132484,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 24.049527943134308
+  },
+  "joint/109/on": {
+    "parameters": 31336,
+    "train_steps": 900,
+    "train_windows": 7200,
+    "train_seconds_to_checkpoint": 3.3186376076191664,
+    "train_forward_conv_macs": 459119001600,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 3,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 7.795920595526695,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 30.82732856273651
+  },
+  "masked_history/109/off": {
+    "parameters": 31336,
+    "train_steps": 900,
+    "train_windows": 7200,
+    "train_seconds_to_checkpoint": 2.829498326405883,
+    "train_forward_conv_macs": 459119001600,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 0,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 6.279433146119118,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 24.919167160987854
+  },
+  "masked_history/109/on": {
+    "parameters": 31336,
+    "train_steps": 900,
+    "train_windows": 7200,
+    "train_seconds_to_checkpoint": 2.829498326405883,
+    "train_forward_conv_macs": 459119001600,
+    "forwards_per_draw": 4,
+    "observation_vjps_per_draw": 2,
+    "forward_conv_macs_per_draw": 255066112,
+    "ms_1_draws_excluding_backbone_and_draw_generation": 7.567383348941803,
+    "ms_4_draws_excluding_backbone_and_draw_generation": 29.515698552131653
+  }
+}

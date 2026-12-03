@@ -1,0 +1,19 @@
+{
+  "training_seeds": [42, 7, 109],
+  "batch": 8,
+  "updates": [300, 600, 900],
+  "learning_rate": 0.0008,
+  "weight_decay": 0.0001,
+  "history_weight": 1.0,
+  "terminal_time_fraction": 0.15,
+  "validation_sampling_seed": 418397,
+  "assessment_sampling_seed": 218243,
+  "draws": 4,
+  "sample_steps": [4, 8],
+  "guide_gains": [0.0, 0.025, 0.1, 0.4],
+  "high_spatial_frequency_cycles_per_cell": 0.25,
+  "variants": {
+    "joint": {"history_dropout": 0.0, "guide_band": null},
+    "masked_history": {"history_dropout": 0.25, "guide_band": [0.0, 0.75]}
+  }
+}
