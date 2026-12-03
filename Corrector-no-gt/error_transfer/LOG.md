@@ -1,5 +1,23 @@
 # 帧间修正的开发记录
 
+## 固定源能量基底的双种子复核 · 2026-12-03
+
+种子 7 保留种子 42 的公共源基底、源文件划分和选模规则。用新样本次序从零训练 Simple 及四种基底、状态组合，每臂 360 步、31,120 次样本级训练去噪。两种子先在同一文件内配对平均，再按 Re 分层重采样文件。主指标为各 Re 等权平均的物理 MSE 的相对变化。第 21–200 帧的两种子开发 MSE 为 No Corrector **0.00037623**、匹配 Simple **0.00037040**、能量基底加空间递推 **0.00036525**。相对 Simple 的改善为种子 42 **1.050%**、种子 7 **1.728%**、合并 **1.389%** [1.016%, 2.297%]，7/12 文件改善；Re 6306、7585、26761 的变化分别为 −0.617%、−0.824%、+1.882%。相同开发文件上，原始容量双均值模型和宽完整残差模型的历史 MSE 为 0.000329 与 0.000305，两者使用了各自完整源训练预算。新七源工况实验的收益只按本轮匹配 Simple 计算。[双种子主结果](results/source_patch_chart_replication_42_7_paired.csv) · [分工况](results/source_patch_chart_replication_42_7_per_re.csv) · [相同起点上的额外竞争者](results/source_patch_chart_replication_42_7_existing_controls.csv)
+
+相对 Simple，首窗为 −0.076%，1–200 帧改善 1.306%，161–200 帧改善 1.905%，201–400 帧改善 0.877%；可用的 12 个起点在 401–800 帧退化 2.829%。主区间 1.317 个百分点来自窗均值，0.072 个百分点来自窗内波动。相对相同基底的逐帧重训，空间递推仅改善 **0.298%** [−0.158%, 1.002%]；相同权重替换为逐帧重算时改善 0.845% [0.583%, 1.052%]。在三个源选择 Re 上，空间递推相对 Simple 为 +0.554% [−0.662%, 1.417%]，相对逐帧重训为 −0.067%。当前证据支持开发主区间的模型整体改善。闭环长期稳定性与递推的独立贡献仍待证实。
+
+部署入口仅接收最初 20 帧。两个种子各从 24 个开发起点连续预测 400 帧，单次发布实际依次执行 99、66、33、0 四步，每种子共 1,920 次样本级调用。960 个发布窗的 MSE 与研究记录最大绝对差低于 2.4×10⁻¹⁰。[推理入口](patch_coefficient_forecast.py) · [重放核验](results/source_patch_chart_forecast_verification.json)
+
+```bash
+source env.sh
+python -m error_transfer.train_signed_field --seed 7 --arms simple
+python -m error_transfer.train_source_patch_chart --seed 7
+python -m error_transfer.score_patch_coefficients --source-chart --seed 7
+python -m error_transfer.patch_coefficient_replication
+python -m error_transfer.verify_patch_forecast
+python -m error_transfer.patch_coefficient_forecast prefix.npy prediction.npy --seed 42 --horizon 200
+```
+
 ## 将系数状态放在源残差的公共能量子空间 · 2026-12-03
 
 固定 31 个训练文件上拟合的秩四基底，直接在该坐标中预测每个 4×4 Patch 的有符号系数。每个物理窗从合法输入重新初始化。独立对照冻结同尺寸的随机基底；两种基底分别训练空间传递及当帧重算。把固定基底省下的 128 个参数分配给同一当前条件的创新读出，四臂均为 3,039 个可训练参数。两种基底使用同一源文件，源能量基底额外消耗 2,480 次样本级离线去噪来获得监督用真实残差的协方差；这些调用单独计费。每臂在线仍使用一条原 DiPred 轨迹，每个窗口四次去噪。公共基底和其估计输入的文件、核对值均随权重可恢复。[模型](source_patch_chart.py) · [训练](train_source_patch_chart.py) · [训练来源及额外费用](results/patch_basis_capacity_42_basis.json)

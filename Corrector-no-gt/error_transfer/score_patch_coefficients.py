@@ -92,6 +92,34 @@ def diagnose(native,model,dataset,cases,arm,role):
     return pd.DataFrame(output)
 
 
+@torch.no_grad()
+def spatial_impulse(model,h,b):
+    """Change one coordinate of only the first innovation, holding all driving fields fixed."""
+    def perturb(_,inputs,output):
+        modified = output.clone()
+        center = (output.size(-2)//2,output.size(-1)//2)
+        modified[::h.size(2),0,center[0],center[1]] += 1.
+        return modified
+    report = {}
+    for mode in ("spatial","instant"):
+        _,_,before,_ = model.parts(h,b,mode)
+        handle = model.innovation.register_forward_hook(perturb)
+        try:
+            _,_,after,_ = model.parts(h,b,mode)
+        finally:
+            handle.remove()
+        delta = after-before
+        row,col = delta.size(-2)//2,delta.size(-1)//2
+        outside = delta.clone()
+        outside[:,:,:,row,col] = 0.
+        report[mode] = dict(initial=delta[:,0].norm().item(),
+                            next_neighbor=outside[:,1].norm().item(),
+                            fifth_neighbor=outside[:,4].norm().item())
+    assert report["spatial"]["initial"]>0 and report["spatial"]["next_neighbor"]>0
+    assert report["instant"]["initial"]>0 and report["instant"]["next_neighbor"]==0
+    return report
+
+
 def audit(native,model,seq):
     history = seq[:,:,:20].contiguous()
     raw = native(history)
@@ -122,7 +150,7 @@ def audit(native,model,seq):
             parameters += (model.basis,)
         grads = torch.autograd.grad(loss,parameters)
         assert all(g.norm().item()>0 for g in grads)
-    return dict(orthogonality=ortho,complement_dot=complement,complement_leakage_ratio=leakage_ratio,gauge_reconstruction=gauge,
+    return dict(impulse=spatial_impulse(model,h,b),orthogonality=ortho,complement_dot=complement,complement_leakage_ratio=leakage_ratio,gauge_reconstruction=gauge,
                 first_release_grad=grads[0].norm().item(),transition_grad=grads[1].norm().item(),
                 basis_grad=grads[2].norm().item() if len(grads)>2 else None,two_window_calls=trace.calls)
 

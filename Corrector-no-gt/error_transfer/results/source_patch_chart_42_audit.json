@@ -276,10 +276,22 @@
     }
   },
   "verification": {
+    "impulse": {
+      "spatial": {
+        "initial": 1.018836259841919,
+        "next_neighbor": 0.17580534517765045,
+        "fifth_neighbor": 0.1298588067293167
+      },
+      "instant": {
+        "initial": 1.018836259841919,
+        "next_neighbor": 0.0,
+        "fifth_neighbor": 0.0
+      }
+    },
     "orthogonality": 2.9642317400657703e-07,
     "complement_dot": 0.0002758638621747911,
     "complement_leakage_ratio": 0.0004713336265297491,
-    "gauge_reconstruction": 1.5265566588595902e-16,
+    "gauge_reconstruction": 1.1102230246251565e-16,
     "first_release_grad": 2.2600018978118896,
     "transition_grad": 0.053692009299993515,
     "basis_grad": null,

@@ -16,6 +16,32 @@ METRICS = ("mse","within","frame_difference","mean_field")
 KEYS = ["dataset","panel","condition","file","origin","t","arm"]
 
 
+def historical_context(tables,seeds,stem):
+    """Compare absolute error on the same cases, retaining the different fitting budgets."""
+    keys=["condition","file","origin"]
+    columns=[]
+    for table,seed in zip(tables,seeds):
+        current = table.reset_index().query('dataset=="development" and panel=="paired400" and 20<=t<200')
+        matrix = current.groupby([*keys,"arm"]).mse.mean().unstack()[["simple","no_corrector","energy_spatial","energy_instant"]]
+        for arm,style,metric in (("archived_simple","simple_res_correspondence_long_simple","total"),
+                                  ("two_means","simple_res_correspondence_long_pool_fixed","total"),
+                                  ("full_residual","matched_full_comparison_independent","mse"),
+                                  ("wide_simple","matched_full_comparison_matched_simple","mse")):
+            source=pd.read_csv(R/f"{style}_{seed}_parts.csv.gz").query('lo==21 and hi==200')
+            values=source.set_index(keys)[metric].sort_index()
+            assert values.index.equals(matrix.index)
+            matrix[arm]=values
+        columns.append(matrix)
+    files=(sum(columns)/len(columns)).groupby(level=[0,1]).mean()
+    macro=files.groupby(level=0).mean().mean()
+    rows=[]
+    for model,value in macro.items():
+        result={} if model=="energy_spatial" else gain_difference(
+            (-files).assign(field_energy=files[model]),"energy_spatial",model)
+        rows.append(dict(arm=model,mse=value,seeds=len(seeds),**result))
+    pd.DataFrame(rows).to_csv(R/(stem+"_existing_controls.csv"),index=False)
+
+
 def combine(seeds):
     tables,training = [],[]
     for seed in seeds:
@@ -36,6 +62,8 @@ def combine(seeds):
             selected = group[(group.t>=lo-1)&(group.t<hi)]
             if selected.empty or selected.t.max()!=hi-20:
                 continue
+            whole = selected.groupby(["condition","file","arm"]).mse.mean().unstack().groupby(level=0).mean()
+            whole_macro = whole.mean()
             for metric in METRICS:
                 matrix = selected.groupby(["condition","file","arm"])[metric].mean().unstack()
                 re = matrix.groupby(level=0).mean()
@@ -43,11 +71,15 @@ def combine(seeds):
                 for arm,control in COMPARISONS:
                     keys = dict(dataset=dataset,panel=panel,metric=metric,lo=lo,hi=hi,arm=arm,control=control)
                     paired = gain_difference((-matrix).assign(field_energy=matrix[control]),arm,control)
-                    result.append(dict(**keys,value=center[arm],reference=center[control],seeds=len(seeds),**paired))
+                    result.append(dict(**keys,value=center[arm],reference=center[control],seeds=len(seeds),
+                                       difference_pct_of_control_mse=100*(center[control]-center[arm])/whole_macro[control],
+                                       **paired))
                     for condition,vals in re.iterrows():
                         regimes.append(dict(**keys,condition=condition,value=vals[arm],reference=vals[control],
-                                            gain_pct=100*(1-vals[arm]/vals[control])))
+                                            gain_pct=100*(1-vals[arm]/vals[control]),
+                                            difference_pct_of_control_mse=100*(vals[control]-vals[arm])/whole.loc[condition,control]))
     stem = TAG+"_replication_"+"_".join(map(str,seeds))
+    historical_context(tables,seeds,stem)
     pd.DataFrame(result).to_csv(R/(stem+"_paired.csv"),index=False)
     pd.DataFrame(regimes).to_csv(R/(stem+"_per_re.csv"),index=False)
     print(pd.DataFrame(result).query('panel=="paired400" and metric=="mse" and lo==21 and hi==200').to_string(index=False))
