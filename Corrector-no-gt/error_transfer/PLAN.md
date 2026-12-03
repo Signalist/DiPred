@@ -64,6 +64,8 @@
 
 等能量局部干预在两种子复现了第 17–32 列的晚段波形放大，实际源训练联合读出相对完整残差闭环为 -0.450%。实测固定波形后只重选位置和半窗，下一窗可改善 +0.734%；同时重选位置、时段和波形且继续采用读出器的符号，可改善 +1.882%。停止部署这个标量读出。分离局部候选的有益位置、时段与波形选择，优先让训练测量能否识别下一窗的误差承接区域，再决定是否扩展有符号修正。[空间和时间响应](results/local_pulse_credit_late_early_paired.csv) · [因子干预](results/local_pulse_credit_42_factorial_paired.csv) · [自主闭环](results/local_pulse_credit_natural_paired.csv)
 
+窗口内成对排序提高了实测收益的一致率。自主闭环相对同容量绝对回归为 -0.155%、-0.207%，局部邻接的排序一致率与打乱对照接近。只用实测撤销有害的已选修正，两开发种子的下一窗改善为 +0.337%、+0.510%。停止扩展固定局部扰动的排序和拒绝机制，保留向量化实现与跨窗响应测量。原完整残差仍是两种子验证的精度参照。[排位核验](results/local_pulse_ranking_pair_concordance.csv) · [实际闭环](results/local_pulse_ranking_natural_paired.csv) · [撤销诊断](results/local_pulse_ranking_acceptance_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

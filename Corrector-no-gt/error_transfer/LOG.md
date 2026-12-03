@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 窗口内联合排序与候选局部修正 · 2026-12-03
+
+复用上一轮同能量局部干预的实测物理收益。每个发布窗口的 24 个候选共享一个嵌入网络，每个候选读取本身、全窗汇总、另一半窗的对应区段及同半窗的相邻区段。位置波形选择和施加的正负方向由两个输出分别估计。排序组在同一窗口的候选之间学习实测收益顺序，也把零改动纳入排序。绝对回归组用相同网络监督每种位置波形的最优实测收益，符号分支使用同一回归目标。打乱邻接组用完全相同的排序损失，改变参与邻接的半窗和区段索引。三组的输入、参数量、采样顺序、320 次更新及源工况留出一致。训练复用源组 57,408 次已产生的原生去噪，新增训练标签采样为零。联合排序读出约 8 千参数，基础完整残差模型冻结。[实现](local_pulse_ranking.py) · [训练](local_pulse_ranking_score.py) · [训练划分与曲线](results/local_pulse_ranking_fit_manifest.json) · [源内训练曲线](results/local_pulse_ranking_fit_curves.csv)
+
+开发共享历史上，分数相对实测收益的加权成对一致率，在底座种子 42 从绝对回归 72.0% 提高到排序 76.5%，在底座种子 7 从 72.0% 提高到 76.3%。打乱邻接两次为 76.0% 和 76.7%。排序器选中最优位置波形的比例为 19.4% 和 18.1%。相对绝对回归，实际选择对应的两窗平均物理 MSE 改善为 +0.005% 和 -0.305%。种子 7 的开发评分复用同一个以种子 42 源标签训练的读出器，两者使用同一批开发文件。[排序一致率](results/local_pulse_ranking_pair_concordance.csv) · [共享历史的真实收益](results/local_pulse_ranking_choices_paired.csv) · [选择分布](results/local_pulse_ranking_selection.csv)
+
+在同一记录的历史中交换模式与符号预测。用绝对回归的符号预测固定排序组的模式，下一窗相对绝对回归的 MSE 改善为 -0.406%、-1.260%。固定实际选中的带符号修正，只用实测未来撤销有害操作，种子 42 和 7 的下一窗 MSE 相对零改动改善 +0.337%、+0.510%。这组接受实验只衡量当前推荐动作中可保留的收益。[符号交换](results/local_pulse_ranking_sign_exchange_paired.csv) · [实测收益筛选](results/local_pulse_ranking_acceptance_paired.csv)
+
+自主滚动的第 21–200 帧，排序组相对匹配 Simple 降低 1.827% 和 2.082% MSE，包含附加读出的容量和训练开销。相对不加读出的完整残差模型，变化为 -0.453%、-0.400%；相对同容量绝对回归为 -0.155% [-0.624%, +0.427%] 和 -0.207% [-1.272%, +0.625%]。每模型每个开发种子实际运行 1,920 次原生去噪，均从首 20 帧观测起步并反馈自身发布速度。[闭环成对结果](results/local_pulse_ranking_natural_paired.csv) · [逐时段与工况](results/local_pulse_ranking_natural_summary.csv) · [实际调用预算](results/local_pulse_ranking_natural_budget.json)
+
+向量化只构造局部候选并在选择后写回完整速度网格。旧标量读出的两种实现用相同权重、单样本 A100 各交错重复 15 次。200 帧中位延迟从 156.39 降至 91.38 ms，以及从 155.17 降至 90.56 ms。两次各两条十窗轨迹的输出最大绝对差低于 5.1×10⁻⁷。相同 H200 计时程序中，新排序组种子 42 中位延迟 86.80 ms、增量峰值显存 18.45 MiB，共 85,622 个参数。推理入口加载的基础权重及新训练档案合计 674,274 字节。[同权重计时](results/local_pulse_ranking_implementation_runtime.csv) · [逐窗一致性](results/local_pulse_ranking_implementation_audit.json) · [模型运行成本](results/local_pulse_ranking_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。源与开发的局部干预结果沿用上一轮公开文件。
+
+```bash
+source env.sh
+python -m error_transfer.local_pulse_ranking_score fit
+python -m error_transfer.local_pulse_ranking_score natural
+python -m error_transfer.local_pulse_ranking_analysis
+python -m error_transfer.local_pulse_ranking_analysis --runtime
+```
+
 ## 同能量局部修正的后窗响应与选择 · 2026-12-03
 
 冻结完整残差模型后，将已发布校正分为两个十帧段和四个连续的 16 列空间区段。每个区段构造去该段均值的原序波形、段内反序波形与段均值三种方向。用同一个空间余弦窗保持支持范围，每种方向的全场均方根幅值都定为初始观测波动的 6%。在同一个真实到达的模型历史上，对第 2、5、9 个窗口的发布施加正负等量改动并各自计算下一窗。比较半差幅值、扰动相对实测未来的有符号收益及实际 MSE。种子 42 使用 46 个源文件各两个起点和 24 个开发轨迹，种子 7 重放同一批开发轨迹上的机制。源干预标签 57,408 次样本级原生去噪，各开发机制重放各 14,976 次，离线合计 87,360 次。冻结模型的常规发布走同一原生采样器。[实现](local_pulse_credit.py) · [源预算](results/local_pulse_credit_42_fit_budget.json) · [开发复现预算](results/local_pulse_credit_7_dev_budget.json)
