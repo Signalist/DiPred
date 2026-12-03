@@ -1,5 +1,29 @@
 # 帧间修正的开发记录
 
+## 四个显式残差系数与四个隐状态的门控递推 · 2026-12-03
+
+保留固定能量基底与完整补空间输出。每个 4×4 Patch 的空间状态包含 4 个有符号残差系数和 4 个隐状态通道。把上一帧状态与当帧编码拼接，用带重置门和保留门的两次 3×3 空间卷积得到提案，再混合到下一帧。每窗从当次主干和已发布历史生成的种子初始化。逐点重训保留旧状态在原位置上的输入，把旧状态的非中心卷积权重改用于当帧特征，因而仍有同参数量和相同当帧空间感受野。逐帧重训用当帧估计替代旧状态。三臂均有 6,231 参数，三层宽 Simple 有 6,291 参数。全部从头训练，用相同源文件、样本及 360 次更新。脉冲在空间版下一帧改变邻 Patch，逐点版只影响原 Patch，逐帧版不保留初态脉冲；第 2 窗梯度到达第 1 窗发布值及门和提案权重。[实现](gated_patch_state.py) · [种子 42 核验](results/gated_patch_state_42_audit.json) · [种子 7 核验](results/gated_patch_state_7_audit.json)
+
+双种子开发第 21–200 帧，空间版相对等容量 Simple MSE 降低 **2.281%** [1.192%, 3.822%]，相对逐点重训降低 **0.326%** [0.110%, 0.498%]，相对逐帧重训降低 **0.374%** [−0.196%, 1.041%]。三个留出源 Re 相对以上三组分别为 **+1.163%、+0.528%、+0.694%**。开发相对上一版移动系数模型为 **−0.308%** [−2.673%, +0.825%]。相对宽 Simple 的第 161–200、201–400、401–800 帧变化分别为 +3.300%、+2.354%、−0.880%。在同一历史与主干输出上，仅用当帧特征替换带入的显式系数或隐状态，原模型分别改善 0.149%、0.153% 的整窗 MSE；留出源 Re 的四帧差分 MSE 中，两类状态的收益分别为 0.063%、0.050%，开发对应均不足 0.014%，区间跨零。[自主闭环](results/gated_patch_state_42_7_paired.csv) · [同轨迹状态干预](results/gated_patch_channel_effects_42_7_paired.csv)
+
+冻结后的 12 个历史测试文件，第 21–200 帧相对等容量 Simple 降低 **2.991%** [2.078%, 5.041%]，相对逐点、逐帧重训分别降低 **0.948%、0.480%**，相对原移动系数模型降低 **1.586%** [0.550%, 3.250%]。在相同历史测试的 401–800 帧，相对等容量 Simple 改善 2.151%，相对移动系数模型退化 2.605%，两区间均跨零。历史档案有早期使用记录，本轮没有使用这些文件拟合或选模。[冻结清单](results/frozen_gated_patch_registration.json) · [历史结果](results/frozen_gated_patch_42_7_paired.csv)
+
+A100 单样本交错实测，两个训练种子的 200 帧中位时间，门控版 **100.2、101.1 ms**，原移动系数版 **154.1、155.8 ms**，同容量 Simple **71.1、69.4 ms**。新推理入口以单个观测前缀在 48 个开发起点重放 400 帧，960 个窗的 MSE 与评分记录最大绝对差小于 2.33×10⁻¹⁰。每窗原生去噪标签均为 99、66、33、0。[计时](results/gated_patch_state_interleaved_runtime.csv) · [推理入口](gated_patch_forecast.py) · [重放](results/gated_patch_state_forecast_verification.json)
+
+```bash
+source env.sh
+for seed in 42 7; do
+  python -m error_transfer.train_gated_patch --seed "$seed"
+  python -m error_transfer.score_gated_patch --seed "$seed"
+done
+python -m error_transfer.score_gated_patch --summary 42 7
+python -m error_transfer.gated_patch_channel_effects
+python -m error_transfer.frozen_gated_patch score
+python -m error_transfer.benchmark_gated_patch
+python -m error_transfer.verify_patch_forecast --gated
+python -m error_transfer.gated_patch_forecast prefix.npy prediction.npy --horizon 200
+```
+
 ## 以新预测为基准重表达跨窗残差状态 · 2026-12-03
 
 在同一个固定秩四 Patch 基底中，保存上一窗的预测系数末值与末四帧有符号变化。设 V 是上一窗的发布速度，B 是新窗原生速度，P 是固定 Patch 投影，则从 P(V末 + Δ₄V末/4 − B₀) 开始，再减去来自上一窗的 Δ₄A末/4，以区分已发布速度趋势和旧预测修正趋势。通过原有门控与空间核，仅在新窗首帧注入，并让窗内递推继续生成完整残差。每轨迹保留两个 4×8×16 系数场，共 4,096 字节。另从零训练只用已发布历史、只用当窗重估的两个等参数对照。所有臂参数均为 3,039，与配套 Simple 的 3,042 接近。各臂分别用同源样本、360 次更新和相同展开预算。第 2 窗损失传至第 1 窗发布值、带入的残差状态和空间核，扰动带入态的单个 Patch 能改变新窗首帧的邻 Patch。[模型](rebased_patch_state.py) · [种子 42 核验](results/rebased_patch_state_42_audit.json) · [种子 7 核验](results/rebased_patch_state_7_audit.json)

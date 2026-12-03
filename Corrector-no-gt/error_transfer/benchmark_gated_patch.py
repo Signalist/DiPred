@@ -1,0 +1,33 @@
+"""Interleave simple, moving, and gated predictors on identical single-record inputs."""
+import pandas as pd
+import torch
+
+from flow import Native,fields,records
+from .conditional_window_score import timing_rows
+from .moving_patch_state import MovingPatchState,paths as moving_paths
+from .train_gated_patch import TAG,load as gated,paths as gated_paths
+from .train_signed_field import R,load,paths as simple_paths
+
+
+@torch.inference_mode()
+def run():
+    native=Native()
+    data=fields([dict(records("development")[0],start=0)],0,20).contiguous()
+    table=[]
+    for seed in (42,7):
+        spatial,spatial_meta=gated("spatial",seed)
+        wide,wide_meta=gated("wide_simple",seed)
+        moving,moving_meta=load("propagate",seed,MovingPatchState,moving_paths)
+        simple,simple_meta=load("simple",seed)
+        arms=dict(spatial=(spatial,spatial_meta["weight"],gated_paths("spatial",seed)[0].stat().st_size),
+                  wide_simple=(wide,wide_meta["weight"],gated_paths("wide_simple",seed)[0].stat().st_size),
+                  moving=(moving,moving_meta["weight"],moving_paths("propagate",seed)[0].stat().st_size),
+                  simple=(simple,simple_meta["weight"],simple_paths("simple",seed)[0].stat().st_size))
+        table.append(timing_rows(native,seed,arms,data))
+    output=pd.concat(table,ignore_index=True)
+    output.to_csv(R/(TAG+"_interleaved_runtime.csv"),index=False)
+    print(output.groupby(["seed","arm"])[["h200_ms","extra_peak_mib"]].median().to_string())
+
+
+if __name__=="__main__":
+    run()

@@ -13,11 +13,16 @@ from .patch_coefficient_forecast import Forecast
 
 
 @torch.inference_mode()
-def run(moving=False):
+def run(moving=False,gated=False):
     forecast=Forecast
     tag="source_patch_chart"
     arm="energy_spatial"
-    if moving:
+    if gated:
+        from .gated_patch_forecast import Forecast as GatedForecast
+        forecast=GatedForecast
+        tag="gated_patch_state"
+        arm="spatial"
+    elif moving:
         from .moving_patch_forecast import Forecast as MovingForecast
         forecast=MovingForecast
         tag="moving_patch_state"
@@ -59,5 +64,8 @@ def run(moving=False):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--moving",action="store_true")
-    run(parser.parse_args().moving)
+    model=parser.add_mutually_exclusive_group()
+    model.add_argument("--moving",action="store_true")
+    model.add_argument("--gated",action="store_true")
+    args=parser.parse_args()
+    run(args.moving,args.gated)
