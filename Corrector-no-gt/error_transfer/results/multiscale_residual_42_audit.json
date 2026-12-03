@@ -1,0 +1,68 @@
+[
+  {
+    "arm": "ordered",
+    "source_file": "10125_0.h5",
+    "start": 20,
+    "native_calls": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "init_max_difference": 2.9802322387695312e-08,
+    "gradient_to_first_release": 13.450973510742188,
+    "weight_gradients": [
+      0.06904453784227371,
+      0.1549111306667328,
+      0.13337118923664093
+    ]
+  },
+  {
+    "arm": "interleaved",
+    "source_file": "10125_0.h5",
+    "start": 20,
+    "native_calls": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "init_max_difference": 2.9802322387695312e-08,
+    "gradient_to_first_release": 13.450972557067871,
+    "weight_gradients": [
+      0.06904453784227371,
+      0.15430065989494324,
+      0.13279443979263306
+    ]
+  },
+  {
+    "arm": "field",
+    "source_file": "10125_0.h5",
+    "start": 20,
+    "native_calls": [
+      99,
+      66,
+      33,
+      0,
+      99,
+      66,
+      33,
+      0
+    ],
+    "init_max_difference": 2.9802322387695312e-08,
+    "gradient_to_first_release": 13.450972557067871,
+    "weight_gradients": [
+      0.06904453784227371,
+      0.1426611691713333,
+      0.13419987261295319
+    ]
+  }
+]

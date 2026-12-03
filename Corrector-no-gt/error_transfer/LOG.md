@@ -1,5 +1,27 @@
 # 帧间修正的开发记录
 
+## 多尺度时间坐标中的完整残差 · 2026-12-03
+
+最后一个空间残差块保留逐帧读出，并增加两种已有通道的时间坐标读法。空间预激活投影到二叉分组的 20 个正交时间坐标。每个非均值坐标比较该段前后两组，覆盖 2、3、5、10、20 帧。一个读出保留系数的符号并作有界非线性，另一个用所处较长时段的系数调节同一变化，再把两类特征合成到物理时间。最终网络仍输出两分量完整残差。连续分组和交错分组只改变这 20 个物理帧的排列，逐帧组使用等维恒等坐标。三组参数量均为 77,588，无新增可训练参数。原块通道重排折叠进合并权重，源样本上改造前后初始发布的最大偏差为 3×10⁻⁸，第二窗梯度实际回到第一窗发布。使用完整场实测监督，各臂新训练 30,656 次样本级去噪，无额外标签生成。[实现](multiscale_residual.py) · [两窗核验](results/multiscale_residual_42_audit.json) · [训练预算](results/multiscale_residual_budget.csv)
+
+种子 42 的以下结果来自各自发布的滚动历史。开发选模选中 `ordered` 第 240 步、`interleaved` 第 240 步、`field` 第 240 步、`simple` 第 240 步。第 21–200 帧，连续分组相对匹配 Simple 降低 2.157% MSE [+1.773%, +3.034%]，相对逐帧多读出为 +0.013% [+0.002%, +0.041%]，相对同架构的交错分组为 -0.006% [-0.015%, +0.013%]。四组选中权重和固定步数对照共用第 240 步的预测。正式三组第 21–200 帧的速度 MSE 依次为 No Corrector 0.00037623、匹配 Simple 0.00031175、连续分组 0.00030502。[闭环配对](results/multiscale_residual_paired.csv) · [固定步数对照](results/multiscale_residual_fixed_paired.csv) · [三组分时段及工况](results/multiscale_residual_three_way.csv)
+
+固定第 240 步权重并共享同一完整模型的到达历史、原生场和末步特征时，连续分组相对交错分组的真实四帧残差差 MSE 变化为源训练重放 +0.001%、开发 +0.003%。相对起始完整模型的开发四帧残差差 MSE 降幅为 -0.078%。在连续组内部互换时间坐标时，正确顺序相对交错坐标的四帧差改善 +0.002%，较长时段条件相对只读当前坐标的四帧差改善 +0.002%。替换为交错坐标所引起的四帧修正变化，能量占待修正残差差能量的 0.0001%。所有比较直接使用有符号实测残差或实测残差差，分尺度 MSE 加权还原完整时空 MSE。[固定历史分尺度配对](results/multiscale_residual_scales_paired.csv) · [有符号方向和逐工况](results/multiscale_residual_scales.csv) · [机制评分计算量](results/multiscale_residual_scales_budget.json)
+
+A100 单样本在 15 次交错重复中的 H200 延迟中位数，连续分组 84.70 ms、逐帧 84.70 ms、Simple 74.09 ms。连续分组与 Simple 的增量峰值显存分别为 20.66、20.20 MiB。每个模型实际核验每窗 [99,66,33,0] 四次计算，检查点大小及参数字节同表。[成本](results/multiscale_residual_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.multiscale_residual audit
+python -m error_transfer.multiscale_residual train
+python -m error_transfer.multiscale_residual_score score
+python -m error_transfer.multiscale_residual_score summary
+python -m error_transfer.multiscale_residual_score scales
+python -m error_transfer.multiscale_residual_score runtime
+```
+
 ## 同文件相邻起点的真实时序差监督 · 2026-12-03
 
 每个源批次取同一文件的四个实测起点，相对起点为 0、4、128、132 帧。四条轨迹只读各自起点的首 20 帧实测历史，再按各自发布自主滚动。相邻组监督间隔 4 帧的两对，远距组监督间隔 128 帧的两对。两组使用完全相同的四条轨迹和单轨迹实测 MSE，辅助项直接监督不同真实未来之间的有符号速度差。它等价于约束对应的真实残差差，训练标签由当前预测和实测速度构成。用 16 个源训练批次上的冻结起始模型定标，使两种辅助项在起始评分时都约占普通 MSE 的 10%。相邻和远距权重分别为 0.34281、0.20412，定标额外消耗 2,128 次样本级去噪。实际两窗梯度核验覆盖了原生去噪和第一窗发布值。[训练和起点选择](origin_pair_training.py) · [源定标](results/origin_pair_training_42_source_scale.json) · [两窗核验](results/origin_pair_training_42_audit.json)

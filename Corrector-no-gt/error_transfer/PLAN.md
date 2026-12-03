@@ -58,6 +58,8 @@
 
 真实相邻起点差与同文件远距差已在相同四条源轨迹上完成。开发自然滚动相对同预算完整续训为 +0.0223%，相对远距组为 +0.0688%。开发四帧真实相位差相对普通续训改善 +0.0504%。源训练重放和开发真差得分的变化量都很小。暂停继续调整相邻起点辅助项的权重，后续改变误差表征，沿用同容量、单轨迹及公平匹配 Simple 的自主闭环比较。[闭环配对](results/origin_pair_training_paired.csv) · [真实相位配对](results/origin_pair_training_phase_paired.csv)
 
+通过完整正交时间坐标把帧间变化直接放进残差网络。连续分组对匹配 Simple 的主指标改善 +2.157%，对逐帧多读出为 +0.013%，对交错分组为 -0.006%。物理顺序的闭环配对区间跨零。暂停继续切分固定时间坐标，保留原完整残差的两种子复现。[闭环配对](results/multiscale_residual_paired.csv) · [固定历史分尺度结果](results/multiscale_residual_scales_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
