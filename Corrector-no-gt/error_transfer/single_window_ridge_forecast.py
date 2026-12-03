@@ -12,7 +12,7 @@ from .reflected_residual_training import Reference
 from .single_window_residual import FRAMES
 from .single_window_ridge_state import MODES, TAG, PatchRidge
 
-ARMS = (*MODES, "ordered_eight", "lead_ordered", "split_ordered", "frame_spatial", "flow_current")
+ARMS = (*MODES, "ordered_eight", "lead_ordered", "split_ordered", "frame_spatial", "flow_current", "linear_decoder")
 
 
 def load_probe(arm):
@@ -45,13 +45,18 @@ def forecast(observed, arm="ordered"):
     batch = observed[None] if single else observed
     if batch.ndim != 5 or not len(batch) or batch.shape[1:] != (2, FRAMES, 32, 64):
         raise ValueError("Expected [2,20,32,64] or [N,2,20,32,64] measured velocities")
-    correction = load_probe(arm)
     native = Native()
     prefix = torch.as_tensor(batch, device="cuda", dtype=torch.float32).contiguous()
-    with Trajectory(native) as trace:
-        raw, _ = trace.issue(Reference(None), None, prefix, 0)
-    assert trace.calls == len(prefix)*4
-    result = (raw + correction.correction(native, prefix, raw)).cpu().numpy()
+    if arm == "linear_decoder":
+        from .single_window_stage_linear_release import LinearStageRelease
+
+        result = LinearStageRelease().forecast(native, prefix).cpu().numpy()
+    else:
+        correction = load_probe(arm)
+        with Trajectory(native) as trace:
+            raw, _ = trace.issue(Reference(None), None, prefix, 0)
+        assert trace.calls == len(prefix)*4
+        result = (raw + correction.correction(native, prefix, raw)).cpu().numpy()
     return result[0] if single else result
 
 

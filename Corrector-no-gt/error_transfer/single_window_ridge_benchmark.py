@@ -15,11 +15,12 @@ from .train_signed_field import R
 
 
 @torch.inference_mode()
-def run(lead=False, split=False, frame_spatial=False, flow_current=False):
+def run(lead=False, split=False, frame_spatial=False, flow_current=False, linear_decoder=False):
     native = Native()
     prefix = fields([dict(records("development")[0], start=0)], 0, FRAMES).cuda().contiguous()
     simple = load_one("wide_simple", 42, tag=TAG)
     readouts = {"ordered": load_probe("ordered")}
+    flow_current = flow_current or linear_decoder
     if lead or split or frame_spatial or flow_current:
         readouts["lead_ordered"] = load_probe("lead_ordered")
     if split or frame_spatial or flow_current:
@@ -30,6 +31,11 @@ def run(lead=False, split=False, frame_spatial=False, flow_current=False):
         readouts["flow_current"] = load_probe("flow_current")
     base = Reference(None)
     names = ("no_corrector", "wide_simple", *readouts)
+    if linear_decoder:
+        from .single_window_stage_linear_release import LinearStageRelease
+
+        stage = LinearStageRelease()
+        names = (*names, "linear_decoder")
     rows = []
     with Trajectory(native) as trace:
         for step in range(-5, 25):
@@ -39,9 +45,14 @@ def run(lead=False, split=False, frame_spatial=False, flow_current=False):
                 model = simple if arm == "wide_simple" else base
                 torch.cuda.synchronize()
                 started = perf_counter()
-                result, raw = trace.issue(model, model.prepare(prefix), prefix, 0)
-                if arm in readouts:
-                    result = raw + readouts[arm].correction(native, prefix, raw)
+                if arm == "linear_decoder":
+                    trace.stages.clear()
+                    result = stage.forecast(native, prefix)
+                    assert trace.stages == [99, 66, 33, 0]
+                else:
+                    result, raw = trace.issue(model, model.prepare(prefix), prefix, 0)
+                    if arm in readouts:
+                        result = raw + readouts[arm].correction(native, prefix, raw)
                 torch.cuda.synchronize()
                 if step >= 0:
                     rows.append(dict(repeat=step, arm=arm, ms=1000*(perf_counter()-started),
@@ -52,7 +63,7 @@ def run(lead=False, split=False, frame_spatial=False, flow_current=False):
     reports = {"split_ordered": "single_window_split_state", "lead_ordered": "single_window_lead_state",
                "frame_spatial": "single_window_transport_tangent",
                "flow_current": "single_window_condition_transport"}
-    tag = reports.get(next(reversed(readouts)), TAG)
+    tag = "single_window_stage_linear" if linear_decoder else reports.get(next(reversed(readouts)), TAG)
     table.to_csv(R / f"{tag}_runtime.csv", index=False)
     print(table.groupby("arm").ms.median().round(3).to_string())
 
@@ -64,5 +75,6 @@ if __name__ == "__main__":
     version.add_argument("--split", action="store_true")
     version.add_argument("--frame-spatial", action="store_true")
     version.add_argument("--flow-current", action="store_true")
+    version.add_argument("--linear-decoder", action="store_true")
     args = parser.parse_args()
-    run(args.lead, args.split, args.frame_spatial, args.flow_current)
+    run(args.lead, args.split, args.frame_spatial, args.flow_current, args.linear_decoder)

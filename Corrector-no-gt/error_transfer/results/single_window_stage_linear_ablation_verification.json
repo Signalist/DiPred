@@ -1,0 +1,30 @@
+{
+  "code": "4d9e5a40ea062d4f68a009c7b87eefa68bad8e05cccf127337b5120ec1a5413d",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "frames": 20,
+  "source_replay": "cb7dc903491e4ee2f730e10f508ed8a0d40031d94cbb029dcc82c207121724ce",
+  "output": "a148964cae840186b5ecb5ef1f7054993e451ec86345bc62f4bd0aef94bfae46",
+  "denoiser_calls": 288,
+  "masked_slots": {
+    "without_early_slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "without_early_contrast": [
+      1,
+      3
+    ],
+    "without_final_contrast": [
+      5
+    ],
+    "without_any_contrast": [
+      1,
+      3,
+      5
+    ]
+  },
+  "scope": "Same-weight feature interventions after source fit; existing foil files only."
+}
