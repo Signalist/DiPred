@@ -1,0 +1,9 @@
+{
+ "original_starts":[40,200,400], "extra_starts":[80,280,360,120,160,320],
+ "confirmation_starts":[40,220], "seeds":[42,7,109],
+ "checkpoints":[60,150,300,600,900],
+ "pilot":["flat.norm.sparse","flat.phys.sparse","flat.phys.dense","local.phys.sparse","local.phys.dense","relative.phys.sparse","relative.phys.dense","flat.phys.few3","flat.phys.few6","flat.phys.many3"],
+ "selection":"Choose minimum physical MSE over nonzero checkpoints on five source-selection trajectories only among full-fit designs. Carry that family, objective and density to seeds 7 and 109, selecting each step on those same five trajectories. Frozen C0 and Native are references. Single primary confirmation on all registered calibration and test trajectories at the DY starts. Positive requires each seed positive and combined trajectory paired 95% lower bound above zero. Historical development is diagnostic.",
+ "controls":"Batch 8, AdamW lr 0.0007 weight decay 0.0001 clip 1. Two inherited permutations at steps 0 and 300. For physical loss match expected zero-correction loss for the training cohort. All three data-size arms share normalization computed only on few3. Same-Re diagnostic excludes every trajectory used by few3/few6.",
+ "extra_starts_order":"First three added to few6 bracket the interior of the same time range."
+}
