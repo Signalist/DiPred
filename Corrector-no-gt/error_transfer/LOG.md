@@ -1,5 +1,28 @@
 # 帧间修正的开发记录
 
+## 同能量局部修正的后窗响应与选择 · 2026-12-03
+
+冻结完整残差模型后，将已发布校正分为两个十帧段和四个连续的 16 列空间区段。每个区段构造去该段均值的原序波形、段内反序波形与段均值三种方向。用同一个空间余弦窗保持支持范围，每种方向的全场均方根幅值都定为初始观测波动的 6%。在同一个真实到达的模型历史上，对第 2、5、9 个窗口的发布施加正负等量改动并各自计算下一窗。比较半差幅值、扰动相对实测未来的有符号收益及实际 MSE。种子 42 使用 46 个源文件各两个起点和 24 个开发轨迹，种子 7 重放同一批开发轨迹上的机制。源干预标签 57,408 次样本级原生去噪，各开发机制重放各 14,976 次，离线合计 87,360 次。冻结模型的常规发布走同一原生采样器。[实现](local_pulse_credit.py) · [源预算](results/local_pulse_credit_42_fit_budget.json) · [开发复现预算](results/local_pulse_credit_7_dev_budget.json)
+
+开发集第 17–32 列的有序扰动，在种子 42 中前、后半段的下一窗响应与输入 RMS 比为 0.209 和 1.487，种子 7 为 0.242 和 2.366。晚段相对早段的响应幅值倍数为 7.12 和 9.77。复制的是响应幅值，真实误差收益进一步由正负方向和空间放置决定。[两种子逐区段结果](results/local_pulse_credit_transfer_replication.csv) · [文件配对](results/local_pulse_credit_late_early_paired.csv)
+
+三个同容量读出器分别以实际当窗、下一窗或两窗平均 MSE 的正负收益为监督。输入是合法的初始与最近历史、当窗原生速度、已算出的完整残差及候选局部方向。三组使用同一源标签、采样次序和优化步数，按整组 Re 做五折源交叉拟合，再用全部源文件训练用于开发评分的三组权重。源留出 Re 上，两窗联合读出相对零扰动的下一窗改善 -0.256%。开发共享历史上，相同读出的下一窗改善 +0.060% [-0.185%, +0.214%]，两窗平均改善 -0.290%。[源留出与开发](results/local_pulse_credit_selection_paired.csv) · [划分和拟合设置](results/local_pulse_credit_42_fit_manifest.json)
+
+固定联合读出器，用开发实测未来替换单个选择因素。保持已选模式，仅更换正负方向或撤销，下一窗改善 +0.131%。保持波形类别、让读出器负责每个候选的正负方向，仅重新选择空间区段与半段时间，改善 +0.734%。只换波形但固定位置及时段，改善 +0.138%；同时重选位置、时段和波形，且每个候选仍采用读出器的方向，改善 +1.882%。用实测同时选择全部因素，改善 +2.196%。各结果均相对同一不加扰动的父窗发布，且是共享到达历史上的离线反事实。[位置、波形与符号配对](results/local_pulse_credit_42_factorial_paired.csv)
+
+在各自自主 H400 轨迹上，联合读出的第 21–200 帧 MSE 相对匹配 Simple 下降 1.829% [+1.141%, +2.687%]，相对不加读出的完整残差为 -0.450% [-1.143%, +0.195%]，相对只学习当窗收益的同容量读出为 +0.020%。每个模型都仅由首 20 帧实测速度初始化，四次原生去噪发布一次。单样本 A100 的 200 帧中位延迟，联合读出 156.68 ms、原完整残差 82.86 ms、Simple 73.86 ms。联合读出有 83,446 个参数，增量峰值显存 18.45 MiB。当前实现复用完整模型权重加一个含三组训练状态的档案，两个实际读取的文件合计 593,866 字节。[自主闭环三组和定位对照](results/local_pulse_credit_natural_paired.csv) · [逐时段与工况](results/local_pulse_credit_natural_summary.csv) · [资源成本](results/local_pulse_credit_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.local_pulse_credit
+python -m error_transfer.local_pulse_credit --seeds 7 --roles dev
+python -m error_transfer.local_pulse_credit_score fit
+python -m error_transfer.local_pulse_credit_score natural
+python -m error_transfer.local_pulse_credit_analysis
+```
+
 ## 逐格点学习分数帧位移 · 2026-12-03
 
 最后一个空间残差块从当前帧特征读出两个四组通道的位移。在当窗 20 帧的特征序列内以三次插值重新读取特征，位移上限四帧，通过已有的两条通道组合路径进入完整残差解码。初始位移为零，三组的首窗发布逐元素一致。时间差分对照在原时刻用中心差分乘位移，与分数帧插值在零位移处具有相同的一阶梯度。逐帧对照在每个通道组内部作分数索引。三组均训练 78,108 个参数，Simple 保持三层卷积和 77,496 个参数。各组源起点、六窗反传、240 步及 30,656 次样本级训练去噪一致，复用已公开的同设置 Simple 权重。[实现](adaptive_frame_alignment.py) · [实际梯度与采样核验](results/adaptive_frame_alignment_42_audit.json) · [预算](results/adaptive_frame_alignment_budget.csv)

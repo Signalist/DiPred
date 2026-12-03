@@ -62,6 +62,8 @@
 
 逐格点分数帧对齐相对匹配 Simple 的主指标为 +2.156%，相对同容量局部时间差分为 -0.00015%，相对逐帧调制为 -0.028%。开发离线局部位移拟合相对零位移的物理误差变化为 +1.091%，已训练模型在单窗干预后的下一窗口相对零位移变化为 +0.0001%。在相同自由度的实测真值拟合中，逐帧通道可解释更多剩余误差。结束这项固定空间索引上的时间位移分支，保留原完整残差的两种子结果作为精度参照。[闭环配对](results/adaptive_frame_alignment_paired.csv) · [下一窗因果对照](results/adaptive_frame_alignment_probe_paired.csv) · [离线位移拟合](results/adaptive_frame_alignment_oracle_paired.csv)
 
+等能量局部干预在两种子复现了第 17–32 列的晚段波形放大，实际源训练联合读出相对完整残差闭环为 -0.450%。实测固定波形后只重选位置和半窗，下一窗可改善 +0.734%；同时重选位置、时段和波形且继续采用读出器的符号，可改善 +1.882%。停止部署这个标量读出。分离局部候选的有益位置、时段与波形选择，优先让训练测量能否识别下一窗的误差承接区域，再决定是否扩展有符号修正。[空间和时间响应](results/local_pulse_credit_late_early_paired.csv) · [因子干预](results/local_pulse_credit_42_factorial_paired.csv) · [自主闭环](results/local_pulse_credit_natural_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
