@@ -1,5 +1,15 @@
 # 帧间修正的开发记录
 
+## 用条件位移传递 Patch 残差状态 · 2026-12-03
+
+固定源能量基底与同一完整残差编码。每个 Patch 网格点的条件头输出两组模式的保留系数和两分量亚像素位移。先按位移双线性读取上一物理帧的系数，再施加空间卷积，与当前创新相加。重训对照分别在同一坐标读取本帧系数，或把位移作用在创新并在原位传播状态。另在相同空间模型的权重下关闭或反转位移。所有版本均为 3,039 参数，每窗一条冻结 DiPred 轨迹。合成脉冲确认正反位移分别作用于相反的邻 Patch；真实历史的修正对位移读出有梯度。种子 42 每臂 29,648 次样本级训练去噪。[实现](moving_patch_state.py) · [核验与预算](results/moving_patch_state_42_audit.json)
+
+种子 42 开发第 21–200 帧，位移传播相对 Simple 改善 **1.455%** [0.995%, 2.742%]。相对训练好的逐帧、仅位移创新、同权重关闭位移、反向位移分别为 **+0.086%、−0.084%、+0.069%、+0.084%**，区间均跨零。相对既有固定基底空间版改善 0.409%。三个源选择工况上相对 Simple 为 +1.418%，相对逐帧为 +0.171%；同权重反向位移比原向更好。并行负载下的 A100 单样本计时为移动空间版 220.37 ms、Simple 117.62 ms。[配对](results/moving_patch_state_42_paired.csv) · [逐窗](results/moving_patch_state_42_windows.csv.gz) · [计时](results/moving_patch_state_42_runtime.csv)
+
+在传播模型自身到达的历史上，固定条件位移，只将前一帧真实残差系数用于离线诊断。相对原位，真实系数对齐 MSE 的种子 42、7 变化分别为开发集 +5.391%、−8.939%，三个留出源 Re 为 +11.476%、−0.559%。将每个 Patch 的位移时序循环错开 7 帧后，原始时序在开发的相对降幅分别为 −0.075%、−0.043%。位移能改变可发布的状态，但当前证据无法将它解释成对帧间残差运动的校准估计。离线对齐额外计入每种子 2,080 次样本级去噪。[种子 42 对齐诊断](results/patch_displacement_geometry_42_paired.csv) · [种子 7 对齐诊断](results/patch_displacement_geometry_7_paired.csv)
+
+复现命令为 `source env.sh && python -m error_transfer.moving_patch_state fit && python -m error_transfer.moving_patch_state score && python -m error_transfer.patch_displacement_geometry --seeds 42`。
+
 ## 直接监督四帧系数变化与跟踪递推 · 2026-12-03
 
 固定源能量基底。在每个窗口内，创新头先生成当帧直接估计 dₕ。空间版把 dₕ−dₕ₋₁ 与上帧状态相对直接估计的偏差 aₕ₋₁−dₕ₋₁ 相加，用空间核与条件门更新完整系数。匹配重训对照保留有符号创新 dₕ−dₕ₋₁ 并逐帧重算。补空间和完整速度监督保持自由。辅助目标是在真实未来与当前闭环发布之间计算四帧投影差的 MSE，按全场 32 个 Patch 坐标归一，权重为 3。空间、逐帧和三层 Simple 均另训练同损失对照。共 360 次更新，每臂 29,648 次样本级去噪。后窗损失对前窗发布和转移核的梯度范数分别为 5.826 和 0.0135；相同创新下，空间状态扰动可在下一步独立改变其他 Patch。[训练](train_patch_tracking.py) · [结构与预算](results/patch_tracking_42_audit.json)
