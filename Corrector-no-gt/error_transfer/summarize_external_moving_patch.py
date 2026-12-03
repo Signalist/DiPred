@@ -13,11 +13,11 @@ from .score_signed_field import PERIODS
 from .train_signed_field import R
 
 
-def run():
-    verify=json.loads((R/(TAG+"_verification.json")).read_text())["results"]
+def run(tag=TAG,comparisons=COMPARISONS):
+    verify=json.loads((R/(tag+"_verification.json")).read_text())["results"]
     rows=[]
     for seed in SEEDS:
-        path=R/f"{TAG}_{seed}_windows.csv.gz"
+        path=R/f"{tag}_{seed}_windows.csv.gz"
         assert sha(path)==verify[path.name]["sha256"]
         rows.append(pd.read_csv(path))
     data=pd.concat(rows,ignore_index=True)
@@ -34,7 +34,7 @@ def run():
             means=per_file.mean()
             resampled=per_file.to_numpy()[choice].mean(axis=1)
             simulated=pd.DataFrame(resampled,columns=per_file.columns)
-            for candidate,control in COMPARISONS:
+            for candidate,control in comparisons:
                 gain=100*(1-means[candidate]/means[control])
                 samples=100*(1-simulated[candidate]/simulated[control])
                 low,high=np.quantile(samples,[.025,.975])
@@ -44,7 +44,7 @@ def run():
                                    better=(per_file[candidate]<per_file[control]).sum(),
                                    bootstrap_unit="Re/file"))
     table=pd.DataFrame(output)
-    table.to_csv(R/(TAG+"_42_7_across_re_paired.csv"),index=False)
+    table.to_csv(R/(tag+"_42_7_across_re_paired.csv"),index=False)
     print(table.query('metric=="mse" and lo==21 and hi==200').round(4).to_string(index=False))
 
 

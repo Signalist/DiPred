@@ -1,0 +1,59 @@
+{
+  "historical_freeze": "4f8456527535fcd31d7ad2b8ce5c373ecafd0b3556f12e39f85e9880700ca022",
+  "archive": "539eaa1293227e4824a6b4d759b62495f4f0e1b34ddd677cd8e09e0913697362",
+  "input_hashes": "88bc36c4edd5bd367895c5192e9e9a4cb07d8ba7f7890287b26776b70aada464",
+  "code": "97da85a514c036501edc985aaec31f0d12bc93575f0402fbebe8482592494a5f",
+  "arms": [
+    "spatial",
+    "point",
+    "instant",
+    "wide_simple",
+    "simple",
+    "moving",
+    "no_corrector"
+  ],
+  "files": [
+    "2968_10.0.h5",
+    "4531_15.0.h5",
+    "5312_15.0.h5",
+    "6093_0.0.h5",
+    "6875_10.0.h5",
+    "8437_10.0.h5",
+    "9218_15.0.h5",
+    "10000_20.0.h5",
+    "10781_0.0.h5",
+    "11562_5.0.h5",
+    "12343_15.0.h5",
+    "13125_15.0.h5",
+    "14687_15.0.h5",
+    "15468_5.0.h5",
+    "16250_5.0.h5",
+    "17031_5.0.h5"
+  ],
+  "weights": {
+    "42": {
+      "spatial": "1d00dbb687f893e94ae521500e89d07442446b662be110b525fe50178123d095",
+      "point": "102ab7807606c2cac12d4d55ee9a84ff9ed2ab553172c9d8d83faf6a99c22e7a",
+      "instant": "0672e9e337aa5b664e73a588139922be7b94ddd2d42356b70f584b238f5748f5",
+      "wide_simple": "702e4a661c50f1217614c1297efc13a13e4b799bab639504f89b62c507f32900",
+      "simple": "19bbb7ef9ecab574993ee0756dc56633051b1db29736eb613c10425bcb3f6fa4",
+      "moving": "e443c6f3cd5b3e469ae9e93265f9fd86e4d9930252902e6b2f51983d4e154eca"
+    },
+    "7": {
+      "spatial": "4411a81a33fe281ff925cb5dc1ebe73c2dc085c2bee350f6bdfbf0443f05e759",
+      "point": "43817d527819bde93763d1ae3096fa69e8b14b3a30a3709abc5a904a92a713e9",
+      "instant": "c9af84d97b6151edcf11301a521962f47448218395942f193c605cad519b79b2",
+      "wide_simple": "6f5c5f54af8ec3a942021755a2e395626fca6aa9ab998791e94e17b72b7cba5f",
+      "simple": "4acf50b70d5f0b07dd9332c31be1d18c075d49779ae96c45c6ebb93026bd24f1",
+      "moving": "7aa6b37cc0f886d892bdcf76d4caf5878c1fdc6ca30bd1570616a60288a64f4c"
+    }
+  },
+  "batch": 1,
+  "horizon": 800,
+  "period": [
+    21,
+    200
+  ],
+  "metric": "mse",
+  "history": "The 16 registered other airfoil records have been used in prior studies, with no fitting or selection of these gated candidates on this cohort."
+}
