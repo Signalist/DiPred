@@ -1,0 +1,33 @@
+{
+  "score_rows": {
+    "cross-fit": 423120,
+    "cross-selection": 34400,
+    "cross-assessment": 82560,
+    "cross-cross22": 151360,
+    "cross-foil": 89440,
+    "same-fit": 237360,
+    "same-selection": 92880,
+    "same-assessment": 92880,
+    "long-selection": 412000,
+    "long-assessment": 988800,
+    "frame-selection": 52000,
+    "frame-assessment": 124800,
+    "pulse-selection": 36000,
+    "pulse-assessment": 86400
+  },
+  "checks": [
+    "all windows/leads/channels",
+    "physical identity on finite rows",
+    "nonfinite forecasts retained",
+    "fit/validation/development separation",
+    "locked weights and sources",
+    "validation choices against independent scoring",
+    "corr SimpleRes equivalence",
+    "frozen backbone",
+    "flat-field zero tangent",
+    "history-only deployment replay",
+    "5:2 curves"
+  ],
+  "archived_checkpoints": 170,
+  "archive_sha256": "7ac6baa69180f38091b85476f9aeb671bc4501aa5d52ac32a49715a468a4640d"
+}

@@ -1,0 +1,10 @@
+         arm  parameters                device  batch  repeats   p10_ms  median_ms   p90_ms
+ backbone-20     1616872 NVIDIA A100-SXM4-80GB      2       25 5.398222   7.870892 7.920395
+   SimpleRes        3042 NVIDIA A100-SXM4-80GB      2       25 0.359298   1.420251 1.431617
+        Wide        7103 NVIDIA A100-SXM4-80GB      2       25 0.504279   1.515547 1.522820
+     Tangent        3042 NVIDIA A100-SXM4-80GB      2       25 0.457805   1.471694 1.479783
+     Shifted        3042 NVIDIA A100-SXM4-80GB      2       25 0.451066   1.474142 1.485040
+      Motion          28 NVIDIA A100-SXM4-80GB      2       25 2.739762   5.197605 5.225622
+    LeadOnly           4 NVIDIA A100-SXM4-80GB      2       25 2.617762   5.189881 5.227878
+ FrameDirect         882 NVIDIA A100-SXM4-80GB      2       25 0.183970   1.233482 1.247664
+FrameTangent         882 NVIDIA A100-SXM4-80GB      2       25 0.234918   1.271278 1.281799

@@ -1,0 +1,70 @@
+{
+  "parent": "f52dcaf9489c9f8a7efd82bba221b22e058e718b",
+  "corr": "28a7423e12a5b507c0d1171dfab95941dcbe2d1d",
+  "pdf": "05b324e2c541afcc466e0ba1f00c59cb6c687a2e",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "steps": 480,
+  "batch": 4,
+  "lr": 0.0018,
+  "end_lr": 0.00012,
+  "weight_decay": 0.0001,
+  "grad_clip": 2,
+  "unit": 0.02,
+  "checkpoints": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    360,
+    480
+  ],
+  "tile": [
+    4,
+    4,
+    4
+  ],
+  "selection": "Minimum physical full-horizon validation MSE among trained candidates, earlier breaks ties; report zero and fixed final separately.",
+  "primary": "Tangent-physical",
+  "references": [
+    "Native",
+    "SimpleRes-physical",
+    "Wide-physical"
+  ],
+  "arms": {
+    "SimpleRes": [
+      "physical",
+      "standard"
+    ],
+    "Wide": [
+      "physical",
+      "standard"
+    ],
+    "Tangent": [
+      "physical",
+      "standard"
+    ],
+    "Shifted": [
+      "physical"
+    ]
+  },
+  "pilot": "Cross seed 42 precedes remaining runs. If oracle geometry is substantial but pilot fails to beat Native, complete multiseed falsification without architecture search.",
+  "interventions": [
+    "zero",
+    "shared-other-window",
+    "spatial-shuffle",
+    "vertical-only",
+    "history-swap",
+    "base-swap"
+  ],
+  "assessment": "Freeze trained weights, code and a metadata-only registration before opening development fields, the historical 22-file group and the physically measured foil archive panel. The kit examples are synthetic and ineligible.",
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 731
+  },
+  "success": "Seek 5 percent reduction relative to Native and fair direct baselines with positive paired trajectory intervals on held trajectories."
+}

@@ -1,0 +1,646 @@
+{
+  "seed": 7,
+  "stream_sha256": "3bd2a2b19f0ecec5f3a44575ccdd16dba2460c9df87cdfe4154019c00387965d",
+  "std": [
+    0.11419495195150375,
+    0.016620608046650887
+  ],
+  "methods": {
+    "open_SimpleRes-physical": {
+      "selected": 60,
+      "mse": 0.00023178107731856957,
+      "seconds": 12.190057441592216,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023576822992056913,
+          "fit_probe": 0.0003951052537788893
+        },
+        {
+          "step": 30,
+          "selection": 0.00023608046560564204,
+          "fit_probe": 0.00038968255657332077
+        },
+        {
+          "step": 60,
+          "selection": 0.00023178107731856957,
+          "fit_probe": 0.00039139497305513526
+        },
+        {
+          "step": 120,
+          "selection": 0.0002461667418327992,
+          "fit_probe": 0.00039006791724720453
+        },
+        {
+          "step": 240,
+          "selection": 0.00023653137735899174,
+          "fit_probe": 0.00038685993130404975
+        },
+        {
+          "step": 360,
+          "selection": 0.0002325373787182148,
+          "fit_probe": 0.0003829421377351396
+        },
+        {
+          "step": 480,
+          "selection": 0.0002336678197270012,
+          "fit_probe": 0.0003785448227789593
+        }
+      ],
+      "selected_sha256": "6dd8aeb498342acfbc1c5051c983f4cf22eaa6e33ba8bf6e38f14cf61e3a45e1",
+      "final_sha256": "78930e16b6ded7ba017cd867ac40358b1df4f401c7fc1be75f8d7104ca14fc14"
+    },
+    "open_SimpleRes-standard": {
+      "selected": 480,
+      "mse": 0.00023186503208739496,
+      "seconds": 14.30584741383791,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023226834385787896,
+          "fit_probe": 0.00039316290831891906
+        },
+        {
+          "step": 30,
+          "selection": 0.0002375268602577159,
+          "fit_probe": 0.00039230551390093414
+        },
+        {
+          "step": 60,
+          "selection": 0.0002338296875729451,
+          "fit_probe": 0.00039639748100442026
+        },
+        {
+          "step": 120,
+          "selection": 0.00023870790643629384,
+          "fit_probe": 0.00039402184855088075
+        },
+        {
+          "step": 240,
+          "selection": 0.00023299103793351098,
+          "fit_probe": 0.00039057901837193446
+        },
+        {
+          "step": 360,
+          "selection": 0.00023204446775832062,
+          "fit_probe": 0.0003908654945609799
+        },
+        {
+          "step": 480,
+          "selection": 0.00023186503208739496,
+          "fit_probe": 0.00038908335577558843
+        }
+      ],
+      "selected_sha256": "1324e31b97d979a493e28cb678f833a837e18d22cc947f302c2ddadd5156b485",
+      "final_sha256": "234208194731556e12506f5b47f2b8891762d05058fc0ac9e64253dee5855a26"
+    },
+    "open_Wide-physical": {
+      "selected": 480,
+      "mse": 0.000232309378147918,
+      "seconds": 22.13299743644893,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023512281189674546,
+          "fit_probe": 0.0003925309347930589
+        },
+        {
+          "step": 30,
+          "selection": 0.00024331992731191498,
+          "fit_probe": 0.0003919266950891383
+        },
+        {
+          "step": 60,
+          "selection": 0.00024160137933350328,
+          "fit_probe": 0.0003929428889451084
+        },
+        {
+          "step": 120,
+          "selection": 0.0002366895182525444,
+          "fit_probe": 0.00038656255653728047
+        },
+        {
+          "step": 240,
+          "selection": 0.0002379052588728844,
+          "fit_probe": 0.0003886663829349697
+        },
+        {
+          "step": 360,
+          "selection": 0.0002325104046026618,
+          "fit_probe": 0.00038629077179403473
+        },
+        {
+          "step": 480,
+          "selection": 0.000232309378147918,
+          "fit_probe": 0.00037674685979385185
+        }
+      ],
+      "selected_sha256": "11e06cd09368fc913a183108922ed9c4653df2c8e5f06fc5130339454ace9c10",
+      "final_sha256": "bb8ef8f6d7bf6ba4219f39aed8db7643cc14bb125929a52a10b8888495f4db7d"
+    },
+    "open_Tangent-physical": {
+      "selected": 360,
+      "mse": 0.00023207218054290958,
+      "seconds": 9.929773643612862,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023654998407246605,
+          "fit_probe": 0.0003975075054933259
+        },
+        {
+          "step": 30,
+          "selection": 0.00023960314768886379,
+          "fit_probe": 0.00038819020904632757
+        },
+        {
+          "step": 60,
+          "selection": 0.0002321292777778412,
+          "fit_probe": 0.0003912701608800775
+        },
+        {
+          "step": 120,
+          "selection": 0.00024318502749829957,
+          "fit_probe": 0.00038834568100249654
+        },
+        {
+          "step": 240,
+          "selection": 0.0002334498227643529,
+          "fit_probe": 0.00038736414491952653
+        },
+        {
+          "step": 360,
+          "selection": 0.00023207218054290958,
+          "fit_probe": 0.00038691876796542973
+        },
+        {
+          "step": 480,
+          "selection": 0.00023418702229165088,
+          "fit_probe": 0.0003843230180918818
+        }
+      ],
+      "selected_sha256": "b07be69a2cd6fdfe22435bc1755972b1f108c3119792350e20bfeeded9369035",
+      "final_sha256": "25826fe312b1400cde305ee50eb9b1a03b75b71e11b6c203b51fe565f45f6cae"
+    },
+    "open_Tangent-standard": {
+      "selected": 120,
+      "mse": 0.00023221764372808695,
+      "seconds": 9.325791450217366,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023566158752880658,
+          "fit_probe": 0.00040144829433048354
+        },
+        {
+          "step": 30,
+          "selection": 0.00023534374668567415,
+          "fit_probe": 0.0003891268241406622
+        },
+        {
+          "step": 60,
+          "selection": 0.00023377480610176836,
+          "fit_probe": 0.000392662129551604
+        },
+        {
+          "step": 120,
+          "selection": 0.00023221764372808695,
+          "fit_probe": 0.0003929092001930023
+        },
+        {
+          "step": 240,
+          "selection": 0.00023707763897144735,
+          "fit_probe": 0.00039291516644595796
+        },
+        {
+          "step": 360,
+          "selection": 0.0002338071529173407,
+          "fit_probe": 0.00039596960836761554
+        },
+        {
+          "step": 480,
+          "selection": 0.00023713830886169007,
+          "fit_probe": 0.0003986391064970198
+        }
+      ],
+      "selected_sha256": "db1bd2f7cd32b2b1adc3179d02a1daa84dcfba4a05f3288c014fa25fe27a7d04",
+      "final_sha256": "5d191a2241323d0e2bc6bd25f9aad1bde1468e37793be4d35bb8b7133e241b19"
+    },
+    "open_Shifted-physical": {
+      "selected": 480,
+      "mse": 0.000232049950975006,
+      "seconds": 8.963370103389025,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 0,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00023300366692110904,
+          "fit_probe": 0.0003943799885417597
+        },
+        {
+          "step": 30,
+          "selection": 0.0002362739818123017,
+          "fit_probe": 0.00038855344524379743
+        },
+        {
+          "step": 60,
+          "selection": 0.00023216507353458868,
+          "fit_probe": 0.00038994667286587306
+        },
+        {
+          "step": 120,
+          "selection": 0.0002354099117771687,
+          "fit_probe": 0.0003879286510519013
+        },
+        {
+          "step": 240,
+          "selection": 0.00023229233808933704,
+          "fit_probe": 0.0003888563846347276
+        },
+        {
+          "step": 360,
+          "selection": 0.00023207383003180448,
+          "fit_probe": 0.0003873879133373322
+        },
+        {
+          "step": 480,
+          "selection": 0.000232049950975006,
+          "fit_probe": 0.00038765751561985163
+        }
+      ],
+      "selected_sha256": "997b85195e825e8337771c751de160ecdae45817391b36acbd4b5d0b02ea450f",
+      "final_sha256": "0233b7cda31cb40f5fbd6e8bfc884323b3c0d1341ca390ee092cdfa71b4b36fe"
+    },
+    "closed_SimpleRes-physical": {
+      "selected": 480,
+      "mse": 0.00023181153948305275,
+      "seconds": 19.204841807484627,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00024161056190222919,
+          "fit_probe": 0.0003991650148455802
+        },
+        {
+          "step": 30,
+          "selection": 0.0002490494593659747,
+          "fit_probe": 0.0003990004830193963
+        },
+        {
+          "step": 60,
+          "selection": 0.0002375729688775704,
+          "fit_probe": 0.00041175860221015774
+        },
+        {
+          "step": 120,
+          "selection": 0.00024614406528732476,
+          "fit_probe": 0.0003955932727305649
+        },
+        {
+          "step": 240,
+          "selection": 0.0002328891035908135,
+          "fit_probe": 0.00039877367630228484
+        },
+        {
+          "step": 360,
+          "selection": 0.00023397829547302474,
+          "fit_probe": 0.0003930922687702444
+        },
+        {
+          "step": 480,
+          "selection": 0.00023181153948305275,
+          "fit_probe": 0.00039003122875569765
+        }
+      ],
+      "selected_sha256": "207df67de137cb01ca58fe990db5d7245f71ac6adf1bb612ec0f74e64de76954",
+      "final_sha256": "79e00503a47828862befac3fa4379952345b6dfb0f9a1d5dd485e0ca24d2f8fe"
+    },
+    "closed_SimpleRes-standard": {
+      "selected": 480,
+      "mse": 0.00023081084898959352,
+      "seconds": 18.70619512349367,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.0002704402845085566,
+          "fit_probe": 0.0004753712146862591
+        },
+        {
+          "step": 30,
+          "selection": 0.0002884344707502851,
+          "fit_probe": 0.0004156818759457642
+        },
+        {
+          "step": 60,
+          "selection": 0.00029169714401256646,
+          "fit_probe": 0.0004657280013578323
+        },
+        {
+          "step": 120,
+          "selection": 0.00023551349882567173,
+          "fit_probe": 0.00039963458964473414
+        },
+        {
+          "step": 240,
+          "selection": 0.0002363158207131822,
+          "fit_probe": 0.00039941257400479647
+        },
+        {
+          "step": 360,
+          "selection": 0.00023433230160754357,
+          "fit_probe": 0.00039071496998461397
+        },
+        {
+          "step": 480,
+          "selection": 0.00023081084898959352,
+          "fit_probe": 0.00039058451051646116
+        }
+      ],
+      "selected_sha256": "b1427af3b4a86bd0f5096d461f29ee2600868535eda8779db8b91dd5df3b183c",
+      "final_sha256": "4a0d0b6727742df779c46286f986475288a2321d0bc2c7b8c30aee111ad89e7c"
+    },
+    "closed_Wide-physical": {
+      "selected": 240,
+      "mse": 0.00023408046808377037,
+      "seconds": 28.417616793885827,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.0002452891853887302,
+          "fit_probe": 0.00040442855900592957
+        },
+        {
+          "step": 30,
+          "selection": 0.0002508613369487765,
+          "fit_probe": 0.00039386903054324245
+        },
+        {
+          "step": 60,
+          "selection": 0.0003681607423568554,
+          "fit_probe": 0.0005344871490198685
+        },
+        {
+          "step": 120,
+          "selection": 0.00044695892911043,
+          "fit_probe": 0.00048637137712992693
+        },
+        {
+          "step": 240,
+          "selection": 0.00023408046808377037,
+          "fit_probe": 0.00041664471269327964
+        },
+        {
+          "step": 360,
+          "selection": 0.00023802965410658347,
+          "fit_probe": 0.0003922783732046883
+        },
+        {
+          "step": 480,
+          "selection": 0.0002355785659783845,
+          "fit_probe": 0.0003907831852216043
+        }
+      ],
+      "selected_sha256": "d20b4caf103132a2ad6ca4c98934fc007fc65e04285171fbb213448ee816cc38",
+      "final_sha256": "41de58c52538f01ded25c532cabf34b50bbb044f30e009c0671916ff98c47a17"
+    },
+    "closed_Tangent-physical": {
+      "selected": 360,
+      "mse": 0.0002336171664850838,
+      "seconds": 17.66596798785031,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.0002643426994782616,
+          "fit_probe": 0.0004540632092639778
+        },
+        {
+          "step": 30,
+          "selection": 0.00031035803157081047,
+          "fit_probe": 0.000450625278706909
+        },
+        {
+          "step": 60,
+          "selection": 0.00027998094530158645,
+          "fit_probe": 0.00042333600768373506
+        },
+        {
+          "step": 120,
+          "selection": 0.0003575719838857428,
+          "fit_probe": 0.0005331769806171193
+        },
+        {
+          "step": 240,
+          "selection": 0.0002839078513661432,
+          "fit_probe": 0.00042777000881196164
+        },
+        {
+          "step": 360,
+          "selection": 0.0002336171664850838,
+          "fit_probe": 0.00038823281653722295
+        },
+        {
+          "step": 480,
+          "selection": 0.00023435580373291532,
+          "fit_probe": 0.0003866528612849298
+        }
+      ],
+      "selected_sha256": "97735180a3314b481912c6871f51d03f431042b2702b63ea05b2002585de1883",
+      "final_sha256": "4024c1d87ff282c346b95a8566f947623b52017b46a0d2d7cc85989e191dbedd"
+    },
+    "closed_Tangent-standard": {
+      "selected": 120,
+      "mse": 0.0002328968059367847,
+      "seconds": 25.85832024551928,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00032177837089520224,
+          "fit_probe": 0.0005148976081701574
+        },
+        {
+          "step": 30,
+          "selection": 0.0006714592134322838,
+          "fit_probe": 0.0008135830990750188
+        },
+        {
+          "step": 60,
+          "selection": 0.0003891229977473753,
+          "fit_probe": 0.0005559835911697913
+        },
+        {
+          "step": 120,
+          "selection": 0.0002328968059367847,
+          "fit_probe": 0.0003955792442848417
+        },
+        {
+          "step": 240,
+          "selection": 0.00023746262478195078,
+          "fit_probe": 0.0003940185786607245
+        },
+        {
+          "step": 360,
+          "selection": 0.00023990581522414663,
+          "fit_probe": 0.00040456532235947555
+        },
+        {
+          "step": 480,
+          "selection": 0.00024522977560329987,
+          "fit_probe": 0.0004015064132488539
+        }
+      ],
+      "selected_sha256": "8d53f719bfcd7bd1474291aff877481ebd5089fce185305bd28113b58545d03c",
+      "final_sha256": "934889aa8ac6c1275e363501a50c469ac06044c24ff68e799bab7c847b2bdeff"
+    },
+    "closed_Shifted-physical": {
+      "selected": 360,
+      "mse": 0.00023298188335616632,
+      "seconds": 24.550378570333123,
+      "steps": 480,
+      "windows": 1920,
+      "full_episodes": 192,
+      "extra_training_backbone_batches": 432,
+      "history": [
+        {
+          "step": 0,
+          "selection": 0.0002315048018141692,
+          "fit_probe": 0.0003924502449775451
+        },
+        {
+          "step": 15,
+          "selection": 0.00024848305407802133,
+          "fit_probe": 0.0004311900905091991
+        },
+        {
+          "step": 30,
+          "selection": 0.00023664607729330047,
+          "fit_probe": 0.00041381431718491476
+        },
+        {
+          "step": 60,
+          "selection": 0.0003862295062713712,
+          "fit_probe": 0.0005974512589994287
+        },
+        {
+          "step": 120,
+          "selection": 0.00027236093524026634,
+          "fit_probe": 0.0004252377975374833
+        },
+        {
+          "step": 240,
+          "selection": 0.00023773531584915706,
+          "fit_probe": 0.00039046451486870483
+        },
+        {
+          "step": 360,
+          "selection": 0.00023298188335616632,
+          "fit_probe": 0.00038925744392699846
+        },
+        {
+          "step": 480,
+          "selection": 0.0002346714014031729,
+          "fit_probe": 0.00038720224832004704
+        }
+      ],
+      "selected_sha256": "188670199c6396a4842659b293464cfeedffce218cda7da30117362ae6515cb8",
+      "final_sha256": "882a86b23e1cc28ccffd896fe66c2b827f9a78438c61e3b78f0467dc1e891a93"
+    }
+  }
+}

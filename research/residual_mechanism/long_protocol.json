@@ -1,0 +1,47 @@
+{
+  "history": 20,
+  "horizon": 200,
+  "block": 20,
+  "frozen_calls": 10,
+  "first_block": "Exact original DY cache at the same origin; roll nine more frozen blocks using only the previous raw block.",
+  "corrector_input": "At block one the 20-frame context is observed H; later it is the preceding model-produced block. Closed uses corrected tilde for both backbone and corrector; open uses the previous raw backbone block for both.",
+  "fit_starts": [
+    40,
+    200
+  ],
+  "selection_starts": [
+    40,
+    220
+  ],
+  "assessment_starts": [
+    40,
+    220
+  ],
+  "training": "Cross-Re seeds 42,7,109. For each of 48 four-window batches, issue all ten blocks chronologically. At each block take one AdamW step on its offline truth and detach the issued corrected block before the next frozen backbone call. No teacher substitution. Compare matched open training and on-policy closed training. Select each on its own rollout by full 200-frame validation MSE.",
+  "steps": 480,
+  "batch": 4,
+  "candidates": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    360,
+    480
+  ],
+  "trained": [
+    "SimpleRes-physical",
+    "SimpleRes-standard",
+    "Wide-physical",
+    "Tangent-physical",
+    "Tangent-standard",
+    "Shifted-physical"
+  ],
+  "transfer": [
+    "SimpleRes-physical",
+    "Wide-physical",
+    "Tangent-physical",
+    "Tangent-standard"
+  ],
+  "assessment": "Test open-trained weights on both paths, closed-trained weights on the closed path, and short-horizon weights on both paths. All 12 development trajectories, both origins. Distinguish inherited raw forecast change from immediate correction using a physical telescope relative to the uncorrected rollout."
+}

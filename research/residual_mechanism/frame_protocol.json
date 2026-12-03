@@ -1,0 +1,8 @@
+{
+  "history": 20, "horizon": 200, "stride": 1,
+  "models": ["FrameDirect","FrameTangent"], "seeds": [42,7,109],
+  "input": "One raw predicted u,v frame only. Internal frozen DiPred always retains its supported 20-frame input. Reuse lead one, correct it, append to sliding history and call DiPred again.",
+  "train": "480 AdamW updates on individual frames from uncorrected stride-one 200-frame cache; batch 4, same windows and leads in each arm, physical loss. Select on mean MSE over all validation frames on cached raw path. Score both that path and full autonomous feedback after freezing.",
+  "selection": [15,30,60,120,240,360,480],
+  "comparison": "Compare with native stride one on the identical initial histories. Separately compare stride-one and stride-twenty Native. Historical development cohort is shared with the 200-frame block experiment."
+}
