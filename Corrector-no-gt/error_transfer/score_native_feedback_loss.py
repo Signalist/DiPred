@@ -118,8 +118,9 @@ def estimate(table, candidate, control, external):
                 files=len(entries), better=int((entries[:, 0] > entries[:, 1]).sum()))
 
 
-def summarize(seeds, external):
-    tag = TAG + "_external" if external else TAG
+def summarize(seeds, external, *, tag=None, comparisons=COMPARISONS):
+    if tag is None:
+        tag = TAG + "_external" if external else TAG
     tables = []
     for seed in seeds:
         path = R / f"{tag}_{seed}_windows.csv.gz"
@@ -134,7 +135,7 @@ def summarize(seeds, external):
             if not len(subset) or subset.t.max() != hi-20:
                 continue
             per_file = subset.groupby(["condition", "file", "arm"])[list(TERMS)].mean().unstack()
-            for candidate, control in COMPARISONS:
+            for candidate, control in comparisons:
                 for metric in TERMS:
                     values = per_file[metric]
                     if values[[candidate, control]].isna().any().any():

@@ -1,0 +1,151 @@
+{
+  "rows": [
+    {
+      "file": "10000_15.0.h5",
+      "re": 10000.0,
+      "angle": 15.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "calibration",
+      "path": "data-00002-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "12343_20.0.h5",
+      "re": 12343.0,
+      "angle": 20.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "calibration",
+      "path": "data-00018-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "16250_15.0.h5",
+      "re": 16250.0,
+      "angle": 15.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "development",
+      "path": "data-00041-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "17031_15.0.h5",
+      "re": 17031.0,
+      "angle": 15.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "development",
+      "path": "data-00046-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "17812_10.0.h5",
+      "re": 17812.0,
+      "angle": 10.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "calibration",
+      "path": "data-00050-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "17812_20.0.h5",
+      "re": 17812.0,
+      "angle": 20.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "development",
+      "path": "data-00052-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "6093_5.0.h5",
+      "re": 6093.0,
+      "angle": 5.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "development",
+      "path": "data-00078-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    },
+    {
+      "file": "7656_5.0.h5",
+      "re": 7656.0,
+      "angle": 5.0,
+      "stride": 4,
+      "start": 0,
+      "prior_role": "development",
+      "path": "data-00087-of-00098.arrow",
+      "batch": 0,
+      "row": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "dt": 0.004999999999999893
+    }
+  ],
+  "horizon": 800,
+  "sample_period": 0.02,
+  "source_digests": {
+    "long_piv/results/freeze.json": "fa2c93aa8a9d032d92513df62f83c937422cbff51e93e9144135d13d5de54d43",
+    "conditional_rollout/results/roles.json": "a41d60f245b08710383fdf578f9c686c596fc080fa024759bdff4f8310481713",
+    "error_transfer/results/foil_archive_records.json": "1ccc55b876d280ae64f3351573a1292b9b5dc6377aa40ee0b4dbdcaa446375ed",
+    "error_transfer/results/simple_res_external_long_freeze.json": "539eaa1293227e4824a6b4d759b62495f4f0e1b34ddd677cd8e09e0913697362",
+    "complement/results/prior_workspace_usage.csv": "45b461b6b728f7261def700b1a45e7f7b7849e84d0813cd324ff98d0b8298ef1",
+    "wake_audit/results/record_history.csv": "2a209d3ca93751667a9f691c3417d34c727d113217de412927f1cb386aa37cee"
+  },
+  "scope": "Disjoint physical file identifiers from the four earlier archive panels. The workspace ledger marks zero risk-training windows and no previous score or transfer use. The prepared files retained earlier development/calibration assignments and their nominal Reynolds groups have been studied. Metadata selected before velocity access."
+}
