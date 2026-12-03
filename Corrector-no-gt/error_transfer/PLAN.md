@@ -66,6 +66,8 @@
 
 窗口内成对排序提高了实测收益的一致率。自主闭环相对同容量绝对回归为 -0.155%、-0.207%，局部邻接的排序一致率与打乱对照接近。只用实测撤销有害的已选修正，两开发种子的下一窗改善为 +0.337%、+0.510%。停止扩展固定局部扰动的排序和拒绝机制，保留向量化实现与跨窗响应测量。原完整残差仍是两种子验证的精度参照。[排位核验](results/local_pulse_ranking_pair_concordance.csv) · [实际闭环](results/local_pulse_ranking_natural_paired.csv) · [撤销诊断](results/local_pulse_ranking_acceptance_paired.csv)
 
+比较连续位置和同自由度的数值修正。只拟合当窗时，形变加幅值在保留帧网格的同窗相对数值加法改善 +7.456%、+7.861%，在下一窗改善 +3.561%、+2.957%。联合拟合真实下一窗后，位置组在第三窗相对数值组为 -4.341%、-4.147%。实际自主滚动中，形变相对匹配 Simple 为 +2.229%，相对等容量加法为 +0.045%，相对共用位置为 -0.008%。暂停扩展这组形变参数化，保留联合数值拟合对后窗的可表达性结果。[连续可表达性](results/closure_deformation_paired.csv) · [实际闭环](results/closure_deformation_learned_paired.csv) · [同历史位移](results/closure_deformation_learned_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

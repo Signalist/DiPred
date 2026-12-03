@@ -1,5 +1,35 @@
 # 帧间修正的开发记录
 
+## 连续位置修正的三窗诊断与闭环训练 · 2026-12-03
+
+### 由实测速度拟合连续位置与数值修正
+
+固定各自自主滚动的完整残差模型，在第 2、5、9 个物理窗发布后调整连续的局部位置、两分量幅值及剩余数值。空间位移和加法各用两分量、5×4×8 的系数格点，位置加幅值与加法加幅值各用四分量。两个速度分量共用坐标位移并分别调整幅值。每个坐标方向的位移不超过两格，幅值乘子在 0.75–1.25 之间，加法分量限于初始观测波动 RMS 的 2.5 倍。距测量区域及内部缺测边界两格以内的像素保持原预测。拟合只访问偶数物理帧的一个棋盘颜色，保留对侧颜色的奇数帧评估。联合拟合通过实际的下一次原 DiPred 发布对同样保留法的当窗和下一窗做监督。第三窗的全部真值只参与评估。原向、对称重采样和时间反序共用同一组位置系数；按原生发布逐窗实算两个后继窗。[离线程序](closure_deformation.py) · [开发机理预算](results/closure_deformation_dev_42_budget.json) · [逐样本范围](results/closure_deformation_dev_42_files.csv.gz)
+
+只拟合当窗时，两个开发种子的位置加幅值相对等自由度数值加法，保留帧和网格上的当窗物理 MSE 降幅为 +7.456%、+7.861%，下一窗为 +3.561%、+2.957%，两个开发文件区间均跨零。下一窗相对对称重采样为 +4.993%、+5.396%，相对时间反序为 +8.706%、+8.293%。保留当窗位置和方向可以解释一部分后续误差。改为联合拟合当窗和下一窗，位置对数值加法的下一窗收益为 -13.622%、-13.916%，第三窗为 -4.341%、-4.147%。这组离线比较复用了原模型种子 42 和 7 的同一开发文件，源工况各抽一个文件做描述性核对，所有离线评估累计 61,744 次样本级去噪。联合拟合的结果用于衡量可表达范围；部署学习只接收合法观测。[当窗与未来的配对](results/closure_deformation_paired.csv) · [逐工况](results/closure_deformation_summary.csv)
+
+### 合法输入的六窗闭环训练
+
+在完整残差模型上加一个零初始化的小型全卷积读出，允许原残差参数与读出共同更新。三组沿用同一版冻结 DiPred，各自在自主到达历史上的完整残差后分别施加时变位移加幅值、共用窗内位置加幅值、数值残差加幅值。各自训练 80,688 个参数、240 步和 30,656 次训练去噪，来源、顺序、六窗回传及优化预算相同。Simple 沿用同源预算的相同历史训练，参数量为 77,496。第一、二窗的四次原生调用、零起始逐元素一致及后窗梯度均已核验。[训练与部署读出](closure_deformation_train.py) · [训练预算](results/closure_deformation_learned_budget.csv) · [两窗核验](results/closure_deformation_learned_42_audit.json)
+
+种子 42 在开发第 21–200 帧的物理 MSE，No Corrector 0.00037623、匹配 Simple 0.00031175、时变形变 0.00030480。时变形变相对匹配 Simple 降低 2.229% [+1.851%, +3.057%]，相对同容量数值加法 +0.045% [+0.025%, +0.117%]，相对窗内共用位置 -0.008% [-0.013%, -0.000%]，相对原完整残差 +0.116%。四组权重均在第 240 步选中。[自主闭环配对](results/closure_deformation_learned_paired.csv) · [统一末步对照](results/closure_deformation_learned_fixed_paired.csv) · [逐工况和时段](results/closure_deformation_learned_primary_groups.csv)
+
+以同一个学习模型、同一到达历史和原生速度比较当前发布。在固定末步权重处，开发时变位移的 RMS 为 0.005 格，去掉窗均值后的变化 RMS 为 0.001 格，同一格点布局上当窗真值拟合约为 0.58 格。位移相对同权重零位移的当窗 MSE 降幅为 +0.0084%，单窗干预后下一窗为 -0.0029% [-0.027%, +0.024%]，相对同权重时间反序为 -0.0093% [-0.023%, +0.000%]。单样本 A100 上，200 帧的中位延迟为时变形变 89.91 ms、数值加法 86.25 ms、Simple 73.83 ms，形变增量峰值显存 19.42 MiB、检查点 334,917 字节。每窗沿用零起始单轨迹的四次原生去噪。[同历史位移诊断](results/closure_deformation_learned_probe_paired.csv) · [位移统计](results/closure_deformation_learned_rms_summary.csv) · [资源成本](results/closure_deformation_learned_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。离线拟合程序单独生成测量结果，学习训练直接使用实测未来速度监督。
+
+```bash
+source env.sh
+python -m error_transfer.closure_deformation scan
+python -m error_transfer.closure_deformation summary
+python -m error_transfer.closure_deformation_train audit
+python -m error_transfer.closure_deformation_train train
+python -m error_transfer.closure_deformation_score score
+python -m error_transfer.closure_deformation_score summary
+python -m error_transfer.closure_deformation_score probe
+python -m error_transfer.closure_deformation_score runtime
+```
+
 ## 窗口内联合排序与候选局部修正 · 2026-12-03
 
 复用上一轮同能量局部干预的实测物理收益。每个发布窗口的 24 个候选共享一个嵌入网络，每个候选读取本身、全窗汇总、另一半窗的对应区段及同半窗的相邻区段。位置波形选择和施加的正负方向由两个输出分别估计。排序组在同一窗口的候选之间学习实测收益顺序，也把零改动纳入排序。绝对回归组用相同网络监督每种位置波形的最优实测收益，符号分支使用同一回归目标。打乱邻接组用完全相同的排序损失，改变参与邻接的半窗和区段索引。三组的输入、参数量、采样顺序、320 次更新及源工况留出一致。训练复用源组 57,408 次已产生的原生去噪，新增训练标签采样为零。联合排序读出约 8 千参数，基础完整残差模型冻结。[实现](local_pulse_ranking.py) · [训练](local_pulse_ranking_score.py) · [训练划分与曲线](results/local_pulse_ranking_fit_manifest.json) · [源内训练曲线](results/local_pulse_ranking_fit_curves.csv)
