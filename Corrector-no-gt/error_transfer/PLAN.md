@@ -92,6 +92,8 @@
 
 用同一次主干速度累积局部传播距离，再从对应历史帧读取时间特征。局部相对全场平均时钟、固定帧距、错配局部时钟的自主主指标变化为 −0.0072%、−0.0024%、−0.0058%。长距离实际平均回溯在三个开发 Re 上为 10.80、9.57、5.06 帧，同模型内替换为固定帧距后，局部组的下一窗优势为 +0.0044%。继续检验误差的有符号条件信息，暂时结束这组局部累计速度坐标。[自主评分](results/local_travel_time_paired.csv) · [实际下一窗](results/local_travel_time_42_probe_paired.csv)
 
+从源实测速度预训练物理块的先后与时间间隔，再将冻结的空间关系特征用于完整残差。开发实际预测窗交界处的先后准确率为 96.46%，块内重排对照为 63.13%。按相同 240 步，原序组自主主区间相对匹配 Simple 为 +2.080%，相对块内重排和随机标签为 −0.101%、−0.103%。第 2、5、9 窗同历史下一窗相对反转关系符号为 +0.090%，相对置零关系特征为 +0.108%。该训练确认时序信号在原生预报窗口可识别，并观察到小幅单窗传递效应，尚无整体自主增益。本轮暂停继续调整同一帧序分类任务。[等预算闭环](results/phase_relation_encoder_fixed_paired.csv) · [帧序诊断](results/phase_relation_encoder_42_phase_native.csv.gz) · [下一窗干预](results/phase_relation_encoder_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
