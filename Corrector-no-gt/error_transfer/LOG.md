@@ -1,5 +1,30 @@
 # 帧间修正的开发记录
 
+## 逐格点学习分数帧位移 · 2026-12-03
+
+最后一个空间残差块从当前帧特征读出两个四组通道的位移。在当窗 20 帧的特征序列内以三次插值重新读取特征，位移上限四帧，通过已有的两条通道组合路径进入完整残差解码。初始位移为零，三组的首窗发布逐元素一致。时间差分对照在原时刻用中心差分乘位移，与分数帧插值在零位移处具有相同的一阶梯度。逐帧对照在每个通道组内部作分数索引。三组均训练 78,108 个参数，Simple 保持三层卷积和 77,496 个参数。各组源起点、六窗反传、240 步及 30,656 次样本级训练去噪一致，复用已公开的同设置 Simple 权重。[实现](adaptive_frame_alignment.py) · [实际梯度与采样核验](results/adaptive_frame_alignment_42_audit.json) · [预算](results/adaptive_frame_alignment_budget.csv)
+
+种子 42，自主预测第 21–200 帧的等 Re 物理 MSE，No Corrector 为 0.00037623、Simple 为 0.00031175、分数帧对齐为 0.00030503。对齐相对 Simple 降低 2.156% [+1.781%, +2.947%]，相对同容量的局部差分和逐帧调制分别为 -0.00015%、-0.028%。四组选中权重均来自第 240 步。[成对闭环](results/adaptive_frame_alignment_paired.csv) · [固定步数](results/adaptive_frame_alignment_fixed_paired.csv) · [逐时段、逐工况三组结果](results/adaptive_frame_alignment_three_way.csv)
+
+固定输入历史、单轨迹主干场及末步特征，分数帧对齐的实测四帧残差差 MSE 相对局部差分组在源训练重放为 +0.0006%、在开发为 +0.0005%。同一套权重中，相对零位移的改善低于 0.0001%，相对各格点共享本帧空间平均位移为 +0.0001%。开发有效位移的均方根为 0.282 帧，其中格点间差异为 0.222 帧。仅干预第 2、5、9 窗，然后恢复同一个对齐网络，下一窗物理 MSE 相对零位移干预为 +0.0001% [-0.003%, +0.003%]，相对同权重的局部差分干预为 +0.001% [-0.002%, +0.005%]。该诊断单独计入反事实主干调用。[有符号变化和后窗配对](results/adaptive_frame_alignment_probe_paired.csv) · [实际位移](results/adaptive_frame_alignment_offset_summary.csv) · [诊断预算](results/adaptive_frame_alignment_probe_budget.json)
+
+在同三个开发窗口固定权重和历史，以实测未来对局部位移做 24 步离线优化。分数帧位移相对零位移使当前窗口的物理 MSE 变化 +1.091% [+1.074%, +1.112%]，真实四帧残差差 MSE 变化 +1.053%。在相同优化步数和自由度下，相对局部时间差分拟合和逐帧通道拟合的物理 MSE 变化分别为 -0.068%、-3.586%。逐帧通道拟合相对零位移降低 4.51% 的物理 MSE。这一结果衡量已训练读出的位移可表达性。[离线拟合配对](results/adaptive_frame_alignment_oracle_paired.csv) · [离线预算](results/adaptive_frame_alignment_oracle_budget.json)
+
+单样本 A100 交错重复 15 次，200 帧推理中位耗时为对齐 90.34 ms、时间差分 86.87 ms、逐帧 90.29 ms、Simple 74.25 ms。对齐和 Simple 增量峰值显存分别为 24.41、20.20 MiB。推理每窗生成一条轨迹，实际按 [99,66,33,0] 去噪四次。[计时、参数和文件大小](results/adaptive_frame_alignment_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。Simple 检查点由多尺度时间坐标实验按共同训练计划已生成并发布。
+
+```bash
+source env.sh
+python -m error_transfer.adaptive_frame_alignment audit
+python -m error_transfer.adaptive_frame_alignment train
+python -m error_transfer.adaptive_frame_alignment_score score
+python -m error_transfer.adaptive_frame_alignment_score summary
+python -m error_transfer.adaptive_frame_alignment_score probe
+python -m error_transfer.adaptive_frame_alignment_score oracle
+python -m error_transfer.adaptive_frame_alignment_score runtime
+```
+
 ## 多尺度时间坐标中的完整残差 · 2026-12-03
 
 最后一个空间残差块保留逐帧读出，并增加两种已有通道的时间坐标读法。空间预激活投影到二叉分组的 20 个正交时间坐标。每个非均值坐标比较该段前后两组，覆盖 2、3、5、10、20 帧。一个读出保留系数的符号并作有界非线性，另一个用所处较长时段的系数调节同一变化，再把两类特征合成到物理时间。最终网络仍输出两分量完整残差。连续分组和交错分组只改变这 20 个物理帧的排列，逐帧组使用等维恒等坐标。三组参数量均为 77,588，无新增可训练参数。原块通道重排折叠进合并权重，源样本上改造前后初始发布的最大偏差为 3×10⁻⁸，第二窗梯度实际回到第一窗发布。使用完整场实测监督，各臂新训练 30,656 次样本级去噪，无额外标签生成。[实现](multiscale_residual.py) · [两窗核验](results/multiscale_residual_42_audit.json) · [训练预算](results/multiscale_residual_budget.csv)
