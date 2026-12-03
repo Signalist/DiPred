@@ -96,6 +96,8 @@
 
 物理缺帧重建器在开发实测场上超过共享参考值 52.69%–68.06%，但用其在实际单轨迹上的重建差作有符号修正时，下一窗相对不改动发布为 −0.021%，相对排序重训为 +0.081%，两个区间均跨零。等幅实测残差方向在同样的下一窗重放中改善 +1.529%。暂时结束把物理重建误差直接当作修正方向的试验，之后的可观测性筛选应使用真实剩余误差和实际后窗收益，而非以实测缺帧精度筛选。[重建和回放](results/masked_time_innovation_42_paired.csv) · [方向余弦](results/masked_time_innovation_42_geometry_summary.csv)
 
+在近八帧速度增量决定的局部坐标中学习完整残差，主指标相对匹配 Simple 为 +2.215%，相对空间错配、局部各向同性和整窗固定坐标分别为 −0.0027%、−0.0068%、−0.0083%。同历史重算下一窗时，逐帧矩阵相对整窗固定改善 +0.0049%，区间跨零。三个开发 Re 均在训练 Re 范围外，本轮换用局部二阶矩坐标没有解决这种迁移。保留已复现的完整残差模型及本轮四个可恢复对照。[自主闭环](results/temporal_covariance_coordinates_paired.csv) · [实际后一窗](results/temporal_covariance_coordinates_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

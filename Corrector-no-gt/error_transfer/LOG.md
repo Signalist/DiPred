@@ -1,5 +1,21 @@
 # 帧间修正的开发记录
 
+## 在局部速度增量坐标中学习全场残差 · 2026-12-03
+
+对每个物理提前量，在最近八个一帧速度增量及 4×4 空间块上计算两分量的局部二阶矩。增量来自当前单次 DiPred 预报及实际已发布历史，按初始观测的速度尺度归一化。矩阵加单位阵后取正平方根。残差读出先逆变换共享的速度输入，在局部向量坐标中估计两分量残差，再还原到原速度单位。原完整残差及新增读出一起训练，输出保留各时刻及窗均值。等容量对照用左右错配的局部矩阵、保留逐帧迹的各向同性矩阵、以及每格整窗平均矩阵。合成核验验证两个变换互逆、逐帧矩阵不读更晚的物理帧。实算第二窗损失对第一窗实际发布场与新增读出的梯度非零，冻结 DiPred 每窗仍只调用 99、66、33、0。[实现](temporal_covariance_coordinates.py) · [坐标、梯度与调用核验](results/temporal_covariance_coordinates_42_audit.json)
+
+四个模型均为 77,565 参数，匹配 Simple 为 77,496。使用同一源抽样、240 步、六窗反传及每组 30,656 次样本级训练去噪，均选中末步。种子 42 在开发集各自滚动，第 21–200 帧等 Re MSE 为 No Corrector 0.00037623、Simple 0.00031175、逐帧坐标组 0.00030484。逐帧组相对 Simple 降低 **2.215%** [1.829%, 3.038%]，相对原完整模型为 +0.102% [−0.893%, +0.854%]。相对空间错配、各向同性、整窗平均对照的改善分别为 **−0.0027%**、**−0.0068%**、**−0.0083%**。相对 Simple 的首窗、第 21–40、161–200、201–400 帧降幅为 0.289%、2.376%、3.224%、6.114%，三个开发 Re 的主区间改善为 14.497%、1.595%、0.986%。[主指标与配对](results/temporal_covariance_coordinates_paired.csv) · [逐工况与时段](results/temporal_covariance_coordinates_primary.csv) · [训练预算](results/temporal_covariance_coordinates_budget.csv)
+
+在逐帧组自身到达的第 2、5、9 窗冻结历史及当前原生场，只替换坐标后实际重跑下一窗。局部矩阵的最大与最小特征值比在三个开发 Re 上平均为 1.36、1.23、1.20，相对整窗矩阵的逐项 RMS 偏差为 0.20、0.13、0.13。逐帧矩阵相对整窗平均的下一窗 MSE 降幅为 **+0.0049%** [−0.0002%, +0.0125%]，相对各向同性为 **−0.0016%** [−0.0041%, +0.0005%]。干预额外消耗 2,400 次样本级去噪。A100 单样本 200 帧中位耗时为逐帧组 91.17 ms、原完整模型 84.07 ms、匹配 Simple 75.25 ms。逐帧组的增量峰值显存为 20.35 MiB，检查点 322,594 字节。矩阵在时间和方向上有实际变化，闭环对照未显示新增收益，暂停该坐标变换。[同历史干预](results/temporal_covariance_coordinates_42_probe_paired.csv) · [矩阵变化](results/temporal_covariance_coordinates_42_probe_geometry.csv) · [实际运行成本](results/temporal_covariance_coordinates_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.temporal_covariance_coordinates all
+python -m error_transfer.temporal_covariance_score all
+```
+
 ## 缺帧速度重建能否暴露真实剩余误差 · 2026-12-03
 
 在源实测速度的 2×2 平均网格上，用六个实际物理邻帧重建被遮住的两分量速度。两种可用上下文均参与训练，分别取相对目标帧的 −6、−4、−2、+2、+4、+6 帧，以及 −12、−10、−8、−6、−4、−2 帧。在单条原生预测及已有发布历史上，窗口末六帧使用后一种上下文。参考值分别为最近的前后两帧均值与最近的已知帧。两个网络各 6,022 个参数，使用同一批源样本、480 次更新和每批 24 个物理目标。排序对照按相对参考值的逐帧能量排列同样六个空间场，两组共用相同参考值。预训练均调用 DiPred 零次。开发实测速度等 Re 缺帧 MSE，有序网络相对共享参考值在双侧与只看过去时分别降低 **68.06%** 和 **52.69%**，相对排序重训对照分别降低 **36.44%** 和 **2.92%**。合成核验检查当帧数值不进其重建输入。[实现](masked_time_innovation.py) · [逐物理样本](results/masked_time_innovation_42_physical.csv.gz) · [训练曲线](results/masked_time_innovation_42_training.csv) · [遮挡及幅值核验](results/masked_time_innovation_42_audit.json)
