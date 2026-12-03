@@ -1,5 +1,26 @@
 # 帧间修正的开发记录
 
+## 同幅值有符号修正的学习与迁移 · 2026-12-03
+
+完整残差主分支继续端到端训练。另用初始观测、最近发布速度、当前主干预测和已算出的完整残差，在 16×32 网格学习 20 帧双分量修正方向。每个空间值覆盖 2×2 网格，增量 RMS 固定为初始观测速度波动的 3%，以复用此前干预的幅值及空间尺度。后续窗组的方向支路只由实际后续窗的速度误差更新；当窗组该支路只由当前窗的速度误差更新。倒序组使用后续窗梯度，将方向支路输出沿 20 个物理帧倒序发布。完整残差主分支均保留自身的场监督与反馈梯度。三组使用 77,469 个参数，同预算 Simple 为 77,496 个。每组训练共享起点、240 步、六窗展开和 30,656 次样本级训练去噪，均选中末步。实际两窗采样核验了同幅值、帧序、零起始噪声、四步去噪和指定梯度的传递。[实现](fixed_norm_future_residual.py) · [训练预算](results/fixed_norm_future_residual_budget.csv) · [实际调用与梯度](results/fixed_norm_future_residual_42_audit.json)
+
+种子 42 的各组从相同实测前缀各自滚动 400 帧。第 21–200 帧的等 Re MSE，No Corrector 0.00037623、Simple 0.00031175、后续窗组 0.00030484。后续窗组相对 Simple 降低 +2.214% [1.746%, 3.192%]，相对同容量当窗组 +0.022% [−0.099%, +0.282%]，相对同容量倒序组 +0.024% [−0.078%, +0.171%]，相对原完整模型 +0.101% [−0.846%, +0.824%]。相对 Simple，首窗、第 21–40、161–200、201–400 帧分别降低 0.004%、2.467%、3.199%、5.949%。三个开发 Re 的主区间分别下降 15.089%、1.534%、0.929%。[自主闭环配对](results/fixed_norm_future_residual_paired.csv) · [完整区间与工况](results/fixed_norm_future_residual_primary.csv)
+
+在固定模型自主到达的第 2、5、9 窗，保留相同的核心预测，单窗改变方向支路并实际重算下窗。在 46 个源文件的另取起点和 12 个开发文件上，后续窗组保留所学方向相对置零的下一窗降幅分别为 −0.074% [−0.270%, +0.124%] 和 −0.031% [−0.387%, +0.257%]。学得方向与同网格的实测下降方向余弦分别为 0.0013 和 0.0021。开发上相对同权重倒序的下一窗变化为 −0.237%。当窗训练在开发上相对置零使当窗 MSE 低 0.171%，下一窗高 0.152%。在相同到达历史和幅值下，实测下一窗梯度选出的方向仍可降低 14.55%（源）和 15.31%（开发）的下一窗误差。该方向只用于离线核验。每臂的源与开发干预分别消耗 5,152 和 2,688 次样本级原生去噪。[开发干预](results/fixed_norm_future_residual_42_dev_ordered_probe_paired.csv) · [源干预](results/fixed_norm_future_residual_42_fit_ordered_probe_paired.csv) · [当窗训练对照](results/fixed_norm_future_residual_42_dev_field_probe_paired.csv)
+
+对其中四个不同源 Re 各取一段自主历史，冻结原有完整分支与实际后窗 Corrector，只允许当前窗的方向网络用紧接下一窗的真值作梯度更新。96 步后四个拟合样本的下一窗平均 MSE 下降 12.00%，四个样本各下降 8.19%–24.24%。使用同四个文件的其他起点，下一窗 MSE 第 24 步降低 0.78%，第 96 步增加 0.64%。这项小样本诊断计入 1,856 次样本级去噪。固定幅值读出和真实原生反馈可以拟合有利方向，裸多窗训练目前没有从合法输入提取出跨起点可迁移的方向。[隔离拟合代码](fixed_norm_future_fit_check.py) · [拟合与迁移结果](results/fixed_norm_future_residual_42_isolated_fit_metrics.csv) · [诊断预算](results/fixed_norm_future_residual_42_isolated_fit_budget.json)
+
+A100 单样本 15 次交错运行，200 帧中位延迟为后续窗组 84.14 ms、当窗组 84.18 ms、Simple 71.24 ms。后续窗组增量峰值显存 20.35 MiB，检查点 322,086 字节。[运行成本](results/fixed_norm_future_residual_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行，复用现有完整模型和同预算 Simple 权重。
+
+```bash
+source env.sh
+python -m error_transfer.fixed_norm_future_residual all
+python -m error_transfer.fixed_norm_future_residual_score all
+python -m error_transfer.fixed_norm_future_fit_check
+```
+
 ## 局部梯度冲突与后窗可改进方向 · 2026-12-03
 
 对每个实际自主发布窗，将完整速度的梯度分成当前窗实测损失项和经已发布历史返回的后续窗项。在每个 8×16 空间区域内联合两个速度分量和全部 20 帧，若当窗梯度与后窗梯度的内积为负，就移除当窗梯度沿后窗梯度的冲突分量。倒序对照只反转这部分梯度改动的物理帧顺序，保持区域内改动范数。普通对照保持原梯度。三个训练方式前向预测一致，训练结束后加载同一结构的完整残差模型。实际两窗的原生采样与测得的后窗梯度验证了三条回传路径。每组 77,588 个参数、六窗展开、240 步和 30,656 次样本级训练调用，同预算 Simple 为 77,496 参数。没有生成额外训练标签。[梯度路由与检查点](future_gradient_conflicts.py) · [原生调用和梯度核验](results/future_gradient_conflicts_42_audit.json) · [配对训练预算](results/future_gradient_conflicts_budget.csv)

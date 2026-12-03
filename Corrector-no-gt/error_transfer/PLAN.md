@@ -78,6 +78,8 @@
 
 局部移除当窗与后窗的梯度冲突，主指标相对公平匹配 Simple 为 +2.155%，相对普通全梯度对照为 −0.00016%。同幅值的离线实测方向干预，两个底座的下一窗 MSE 降低 16.49%、18.44%，反转整条时间方向则增加 11.37%、11.28%，在 2×2 空间格平均后仍有明显收益。保留对可改进范围的核验，结束冲突投影。下一项区分能否从合法输入学出实际有益的方向，并以真实的下一窗监督、等幅值逐帧读出和等幅值反序对照检验。[自主闭环](results/future_gradient_conflicts_paired.csv) · [两种子实测方向之一](results/future_gradient_conflicts_42_probe_paired.csv) · [另一底座的实测方向](results/future_gradient_conflicts_7_probe_paired.csv)
 
+固定增量幅值为前缀波动 3% 后，直接用后续窗实测速度训练完整模型，相对匹配 Simple 的主指标为 +2.214%，相对同容量当窗组为 +0.022%，相对倒序组为 +0.024%。经过实际重算，学得方向相对置零在源和开发的下一窗收益为 −0.074%、−0.031%。同幅值的实测下降方向仍有约 15% 的离线空间。冻结后窗模型的小样本隔离拟合在四个源起点的下一窗改善 +12.00%，同四文件的其他起点为 −0.64%。后续检验应区分对单个起点的拟合能力和合法观测对跨起点方向的辨识能力。[闭环比较](results/fixed_norm_future_residual_paired.csv) · [开发的真实下一窗干预](results/fixed_norm_future_residual_42_dev_ordered_probe_paired.csv) · [源拟合与迁移](results/fixed_norm_future_residual_42_isolated_fit_metrics.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
