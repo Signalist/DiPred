@@ -116,6 +116,8 @@
 
 直接横向反射让冻结主干在开发同历史的 MSE 增加 16.853%。训练中使用一半反射物理序列，同训练末步有序模型在反射开发降低 31.600%，原坐标主指标增加 1.098%，单帧及四帧差分仍未改善。逐帧和 Simple 的原坐标末步误差也分别增加 2.183%、3.456%。三个架构的开发选模均回到初始权重。停止扩大直接反射训练。若要检验反射先验能否迁移，优先保持主干使用原生坐标，仅在 Corrector 内变换已生成的速度和残差表达，以分辨空间等变性与反射引起的主干分布偏移。[冻结主干反射诊断](results/transverse_reflection_42_summary.csv) · [固定步数自主闭环](results/reflected_residual_training_42_fixed_paired.csv)
 
+主干保持原生坐标时，等容量的物理反射有序读出相对匹配 Simple 改善 2.212%，相对单视图有序组及物理反射逐帧组只改善 0.055%、0.005%，区间跨零。同幅还原后一窗未出现独立的物理反射收益。把等变投影施加于完整速度读出，固定原窗均值和波动 RMS 时，当窗四帧差分误差降低 0.146%，下一窗改善 0.019% 且区间跨零。结束空间反射约束的扩展。后续用实际跨窗误差检验不同尺度间的有符号响应，优先寻找在源留出 Re 和开发中都能从合法输入重现的完整残差预测目标。[同容量自主闭环](results/reflection_residual_readout_42_paired.csv) · [新增读出同幅干预](results/reflection_residual_readout_42_probe_paired.csv) · [完整校正同幅投影](results/reflection_residual_projection_42_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
