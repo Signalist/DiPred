@@ -163,16 +163,26 @@ def run(seed, source_chart=False, phase="all"):
         altered = copy.copy(active[variant+"_spatial"])
         altered.update = "instant"
         active[variant+"_as_instant"] = altered
-    baseline = pd.read_csv(R/f"{FIELD_TAG}_{seed}_windows.csv.gz").query('arm in ["no_corrector","simple"]')
-    data,geometry = [baseline],[]
+    baseline_path = R/f"{FIELD_TAG}_{seed}_windows.csv.gz"
+    baseline = None
+    if baseline_path.is_file():
+        baseline = pd.read_csv(baseline_path).query('arm in ["no_corrector","simple"]')
+    data,geometry = [],[]
+    if baseline is not None:
+        data.append(baseline)
     for role,ds in (("source_selection",held),("development",dev)):
         panels = [("paired400",ds.cases(400,"dev"),400)]
         if role=="development":
             panels.append(("long800",ds.cases(800,"dev"),800))
         for panel,cases,horizon in panels:
-            original = baseline[(baseline.dataset==role)&(baseline.panel==panel)&(baseline.arm=="simple")]
-            assert {(x["file"],x["start"]) for x in cases}==set(zip(original.file,original.origin))
-            for arm,model in active.items():
+            if baseline is None:
+                from .reflected_residual_training import Reference
+                comparators = dict(simple=simple,no_corrector=Reference(None))
+            else:
+                original = baseline[(baseline.dataset==role)&(baseline.panel==panel)&(baseline.arm=="simple")]
+                assert {(x["file"],x["start"]) for x in cases}==set(zip(original.file,original.origin))
+                comparators = {}
+            for arm,model in {**active,**comparators}.items():
                 scores = evaluate(native,model,ds,cases,horizon,arm)
                 data.append(scores.assign(dataset=role,panel=panel,seed=seed))
             print(role,panel,len(cases),flush=True)
