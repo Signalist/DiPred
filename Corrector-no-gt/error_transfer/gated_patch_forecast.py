@@ -12,11 +12,15 @@ from .train_gated_patch import paths
 
 
 class Forecast(PatchForecast):
-    def __init__(self,seed=42,weights=None,unbounded=False,rate=False):
+    def __init__(self,seed=42,weights=None,unbounded=False,rate=False,late_release=False):
         expected="spatial"
-        if rate and unbounded:
+        if sum((rate, unbounded, late_release)) > 1:
             raise ValueError("Select one coefficient recurrence")
-        if rate:
+        if late_release:
+            from .late_release_patch_state import build as model, paths as released_paths
+            expected="spatial_released"
+            default=released_paths(expected,seed)[0]
+        elif rate:
             from .patch_rate_state import PatchRateState,paths as rate_paths
             expected="rate_spatial"
             model=PatchRateState
@@ -47,12 +51,13 @@ if __name__=="__main__":
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--unbounded",action="store_true")
     mode.add_argument("--rate",action="store_true")
+    mode.add_argument("--late-release",action="store_true")
     args=parser.parse_args()
     observed=np.load(args.prefix,allow_pickle=False)
     single=observed.ndim==4
     if single:
         observed=observed[None]
-    forecast=Forecast(args.seed,unbounded=args.unbounded,rate=args.rate)
+    forecast=Forecast(args.seed,unbounded=args.unbounded,rate=args.rate,late_release=args.late_release)
     result=forecast(torch.as_tensor(observed,device="cuda",dtype=torch.float32),args.horizon)
     with args.output.open("wb") as handle:
         np.save(handle,(result[0] if single else result).cpu().numpy(),allow_pickle=False)

@@ -6,6 +6,29 @@
 
 在读速度场前按文件身份封存额外翼型面板。8 个文件覆盖 7 个 Re，排除前四个翼型面板及已计入风险训练、评分或迁移记录的文件，按 0.02 秒取样。本组保留已有开发或校准角色；Re 组已在过往研究中出现。本次冻结对照将按完整文件保留，按 Re 聚类自助采样。[封存面板](results/prospective_foil_release_cohort.json)
 
+各臂双种子训练分别执行 29,648 和 31,120 次样本级去噪，每种子前后各类监督窗总数为 780，其中 420 个后窗加权。在真实第二窗的当前驱动上扰动旧状态，空间版在后续帧产生邻域响应，逐点干预只改变原 Patch，逐帧干预在首帧之后不保留扰动。[预算及脉冲 42](results/late_release_patch_state_42_audit.json) · [预算及脉冲 7](results/late_release_patch_state_7_audit.json)
+
+开发第 21–200 帧，相对匹配 Simple 降 **2.354%** [1.146%, 4.246%]，相对逐点重训降 0.453% [−0.075%, 1.478%]，相对逐帧重训降 0.908% [0.158%, 2.229%]。源留出相对匹配 Simple 降 0.859%，区间跨零。开发第 401–800 帧相对匹配 Simple 升 **2.928%** [0.447%, 5.605%]。[开发及源留出](results/late_release_patch_state_42_7_paired.csv)
+
+旧翼型档案第 21–200 帧，相对匹配 Simple 降 **1.629%** [0.998%, 2.278%]，相对原无限幅空间版降 0.522% [0.324%, 0.739%]。空间相对逐点、逐帧重训分别降 **4.417%、9.301%**，比同权重点化、逐帧化分别降 **1.874%、2.876%**。相对逐点重训的 4.417 个百分点中，4.377 来自主干在各自发布历史上的差异，0.040 来自直接修正收益差。相对逐点重训的四帧差分 MSE 升 6.839%，整场净收益集中于较慢误差项。[旧档案跨 Re 配对](results/late_release_patch_state_external_42_7_paired.csv)
+
+追加面板在评分前冻结权重和比较设置。第 21–200 帧，相对匹配 Simple 降 **1.616%** [0.567%, 2.532%]，相对逐点重训降 **4.428%** [3.880%, 4.949%]，7 个 Re 的均值均优于逐点。相对普通 Simple 降 2.882%，相对原无限幅空间版降 0.302%。第 201–400 帧相对匹配 Simple 降 **4.190%** [2.331%, 5.738%]，相对逐点重训降 2.511%。第 401–800 帧相对匹配 Simple 升 1.775%，区间跨零；Re 6093 和 7656 的两个文件分别升 25.64% 和 12.51%。第 21–200 帧的四帧差分相对匹配 Simple 无明确改善。追加面板共执行 17,920 次样本级去噪。[模型冻结](results/prospective_foil_release_registration.json) · [追加面板](results/prospective_foil_release_paired.csv) · [逐窗及输入核验](results/prospective_foil_release_verification.json)
+
+推理入口复跑两个种子合计 960 个窗口，每窗 99、66、33、0 四步，逐窗 MSE 最大绝对差约 2.33×10⁻¹⁰。A100 单样本 200 帧耗时约 101 ms，匹配 Simple 约 68–69 ms，同场原无限幅空间版约 101 ms。[部署核验](results/late_release_patch_state_forecast_verification.json) · [计时](results/gated_patch_state_interleaved_runtime_plus_late_release.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do python -m error_transfer.late_release_patch_state --seed "$seed"; done
+python -m error_transfer.score_late_release_patch_state
+python -m error_transfer.score_late_release_patch_state --external
+python -m error_transfer.prospective_foil_release cohort
+python -m error_transfer.prospective_foil_release freeze
+python -m error_transfer.prospective_foil_release score
+python -m error_transfer.verify_patch_forecast --late-release
+python -m error_transfer.benchmark_gated_patch --late-release
+python -m error_transfer.gated_patch_forecast prefix.npy prediction.npy --late-release --horizon 200
+```
+
 ## 监督冻结 DiPred 的下一窗原生误差 · 2026-12-03
 
 在真实多窗展开的正常发布损失之外，从第二个可微窗起，加权 0.5 的原生预测 MSE。原生调用沿模型自身发布的历史运行，由该损失通过冻结 DiPred 回传到前窗发布。匹配对照仅给同一批后窗的修正后 MSE 加相同权重。增量模型和宽 Simple 分别训练两种目标，保留相同样本、步数、优化器、源选择规则和部署入口。使用源中的实际两窗核验，梯度到达前窗发布和增量提案，后窗直接发布没有接入原生辅助损失，检查过程实际调用八次原生去噪。[训练实现](native_feedback_loss.py) · [梯度核验 42](results/native_feedback_loss_42_gradient.json) · [梯度核验 7](results/native_feedback_loss_7_gradient.json)
