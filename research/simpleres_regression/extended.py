@@ -4,15 +4,15 @@ import numpy as np
 import pandas as pd
 import torch
 from research.corrector_simple_baseline.model import network
-from research.structured_residual.core import Native
+from research.structured_residual.core import Native, Corrector
 from research.residual_20to20.data import roles,digest
 from .data import OUT,CFG,make,save,base_data
 
 
-def fit(data,val,native,design,seed):
+def fit(data,val,native,design,seed,snapshots=(),kind="local"):
     trace=OUT/f"extended-{design}-{seed}.csv"
     weight=OUT/f"extended-{design}-{seed}.pt"
-    if weight.exists() and trace.exists():
+    if not snapshots and weight.exists() and trace.exists():
         return pd.read_csv(trace)
     h,b,y,_=data
     mu,sd=native.mean,native.std
@@ -21,15 +21,21 @@ def fit(data,val,native,design,seed):
     hv,bv,yv,_=val
     xv,pv=(hv-mu)/sd,(bv-mu)/sd
     torch.manual_seed(seed)
-    model=network("cuda")
+    model=network("cuda") if kind=="local" else Corrector("C").cuda()
+    if kind=="flat_common":
+        torch.nn.init.zeros_(model.head[-1].weight)
+        torch.nn.init.zeros_(model.head[-1].bias)
+    def estimate(x,p):
+        return model(x,p) if kind=="local" else model(x,x,p)
     opt=torch.optim.AdamW(model.parameters(),lr=.0015,weight_decay=1e-4)
     idx=np.random.default_rng(seed).choice(len(h),(8000,12),p=np.full(len(h),1/len(h)))
     indices=torch.as_tensor(idx,device="cuda")
     logs=[]
     best=float("inf")
-    for step,ids in enumerate(indices,1):
+    limit=max(snapshots) if snapshots else len(indices)
+    for step,ids in enumerate(indices[:limit],1):
         opt.param_groups[0]["lr"]=.0015 if step<=400 else .00065 if step<=800 else .00025
-        est=model(x[ids],p[ids])
+        est=estimate(x[ids],p[ids])
         loss=(est-r[ids]).square().mean()
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -37,13 +43,19 @@ def fit(data,val,native,design,seed):
         opt.step()
         if step%100==0:
             with torch.no_grad():
-                pred=.02*model(xv,pv)
+                pred=.02*estimate(xv,pv)
                 err=(pred-(yv-bv)).square().mean().item()
             logs.append(dict(seed=seed,design=design,step=step,selection_mse=err,batch_loss=loss.item()))
             if err<best:
                 best=err
-                torch.save(dict(model=model.state_dict(),mean=mu.cpu(),scale=sd.cpu(),kind="local",
+                if not snapshots:
+                    torch.save(dict(model=model.state_dict(),mean=mu.cpu(),scale=sd.cpu(),kind=kind,
                                 step=step,seed=seed,design=design),weight)
+            if step in snapshots:
+                torch.save(dict(model=model.state_dict(),mean=mu.cpu(),scale=sd.cpu(),kind=kind,
+                                step=step,seed=seed,design=design),OUT/f"fixed-{design}-{seed}-{step}.pt")
+    if snapshots:
+        return pd.DataFrame(logs)
     print("extended",seed,design,best,flush=True)
     df=pd.DataFrame(logs)
     df.to_csv(trace,index=False)

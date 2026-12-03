@@ -1,0 +1,130 @@
+{
+  "backbone": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "0f0738465cd472a57c56c2c08401b5600f710d72",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "roles": {
+    "fit": {
+      "files": 41,
+      "group_counts": {
+        "10125": 5,
+        "11400": 5,
+        "12675": 5,
+        "17775": 4,
+        "20325": 5,
+        "21600": 5,
+        "24150": 3,
+        "25425": 4,
+        "8850": 5
+      },
+      "dt_min": 0.019998550415039062,
+      "dt_max": 0.020000457763671875,
+      "dt_median": 0.019999980926513672
+    },
+    "selection": {
+      "files": 5,
+      "group_counts": {
+        "16500": 5
+      },
+      "dt_min": 0.019998550415039062,
+      "dt_max": 0.020000457763671875,
+      "dt_median": 0.019999980926513672
+    },
+    "assessment": {
+      "files": 12,
+      "group_counts": {
+        "26700": 3,
+        "6300": 5,
+        "7575": 4
+      },
+      "dt_min": 0.019998550415039062,
+      "dt_max": 0.020000457763671875,
+      "dt_median": 0.019999980926513672
+    },
+    "confirmation": {
+      "files": 22,
+      "group_counts": {
+        "19050": 5,
+        "5025": 5,
+        "13950": 5,
+        "22875": 3,
+        "3750": 4
+      },
+      "dt_min": 0.019998550415039062,
+      "dt_max": 0.020000457763671875,
+      "dt_median": 0.019999980926513672
+    }
+  },
+  "weight_parity": {
+    "42": {
+      "max_abs_diff": 0.0,
+      "original_sha256": "509f38f843d75b8444934bdd69a7d7ab80385033c06824fe6d6c3ced941589e3"
+    },
+    "7": {
+      "max_abs_diff": 0.0,
+      "original_sha256": "1723d1c0ff2c6c8e9ebbfefbb008537c0984f686097a2178dd18d7b31ee75bb8"
+    },
+    "109": {
+      "max_abs_diff": 0.0,
+      "original_sha256": "2e1aa1d4dfbb88a8d9b7c16d065d99a36f475a306e3b5d9bc12554e5d9128456"
+    }
+  },
+  "normalization": {
+    "mu": [
+      0.1713642030954361,
+      -0.0006867735064588487
+    ],
+    "sd": [
+      0.1143602654337883,
+      0.01660391129553318
+    ],
+    "v_over_u": 47.4383430480957
+  },
+  "archived_sources": {
+    "DY-600-109.pt": "b43202d1cf6d0bf041f3e888c0271b18940e9cc8694ccf0b0d81d20e7c78b297",
+    "DY-600-42.pt": "4b921dee5f729906f5c97bf8816735997c8aa2ffffa3e80bfd371f3ca9853c38",
+    "DY-600-7.pt": "0f6766cbfe40b988d44d94dac9332abbc6bdcd05ec3427dd3648e930559f7aa5",
+    "DY-cross-scores.csv": "307bdf260362445a9f4350582a8b6a66ef77dd41a967dd474ea92a61a63aab0f",
+    "additive_XP.pt": "244741184242269b430a1d2718e9a8879c9ba2d00bdf8efef21728d2012d6352",
+    "cross_Re-cases.json": "1ce2c220ea45ed7ad33fc9cf51d760556588c90c7dd9edc873b7202119ebbd08",
+    "rescrct_block.pt": "108e4b3ff7d89f7d3601cccb658b43c43eba2952f53de97aeca7fbcc1a50b09d",
+    "simple_fit_42_best.pt": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4",
+    "single_window_residual_simple_42.pt": "e9d125423839905af7dce2b80604d3663e250d08905aa095095085bc8c7d804c",
+    "single_window_residual_simple_7.pt": "4360dba826d224933621984f58f73e25de464954f5d22aa2a3daa24149cde56a",
+    "single_window_residual_verification.json": "f38774fb818ce83a85800845caf8a6a71cdffa343236300181ddbb85db7ddfec",
+    "single_window_residual_windows.csv.gz": "c23031da7f0f13f90a37530c51478fe9858e14c183321b49a7717f7b966755cc"
+  }
+}

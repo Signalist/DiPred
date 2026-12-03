@@ -13,6 +13,7 @@ from .model import delta
 @torch.no_grad()
 def main():
     lock=json.loads((OUT/"lock.json").read_text())
+    ext=json.loads((OUT/"extended-lock.json").read_text())["design"]
     Native()
     rows=[]
     regions=[]
@@ -23,7 +24,7 @@ def main():
         perm={"aligned":order}
         for tag,keys in [("other_start",["file"]),("other_angle",["group","start"])]:
             idx=order.copy()
-            for _,group in frame.groupby(keys):
+            for _,group in frame.groupby(keys[0] if len(keys)==1 else keys):
                 ids=group.sort_values(["file","start"]).index.to_numpy()
                 assert len(ids)>1
                 idx[ids]=np.roll(ids,1)
@@ -31,7 +32,8 @@ def main():
         for seed in CFG["seeds"]:
             m,mean,sd,_=load_simple(seed,"cuda")
             for name,(model,kind,mu,scale) in [("C0",(m,"flat",mean,sd)),
-                                     ("selected",load_fit(OUT/f"{lock['winner']}-{seed}.pt"))]:
+                                     ("selected",load_fit(OUT/f"{lock['winner']}-{seed}.pt")),
+                                     ("extended",load_fit(OUT/f"extended-{ext}-{seed}.pt"))]:
                 for edit,idx in perm.items():
                     d=torch.cat([delta(model,kind,x,p,mu,scale) for x,p in zip(h[idx].split(12),b.split(12))])
                     r=y-b

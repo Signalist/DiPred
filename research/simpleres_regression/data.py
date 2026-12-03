@@ -74,7 +74,9 @@ def confirm():
     result = make("confirmation",records,CFG["confirmation_starts"])
     receipt = OUT.parent/"references/cross_Re-cases.json"
     expected = [(r["file"],r["start"],r["slice_sha256"]) for r in json.loads(receipt.read_text())]
-    assert expected == [(r["file"],r["start"],r["source_sha256"]) for r in result[3]]
+    physical = torch.cat([result[0], result[2]], dim=2).cpu().numpy()
+    assert expected == [(r["file"],r["start"],hashlib.sha256(x.tobytes()).hexdigest())
+                        for r,x in zip(result[3],physical)]
     return result
 
 

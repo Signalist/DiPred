@@ -5,13 +5,13 @@ from research.structured_residual.core import Corrector
 
 
 def build(kind):
-    return (Corrector("C") if kind == "flat" else network("cpu")).cuda()
+    return (Corrector("C") if kind in ("flat","flat_common") else network("cpu")).cuda()
 
 
 def delta(model, kind, h, b, mean, scale):
-    if kind == "flat":
+    if kind in ("flat","flat_common"):
         x = (h-mean)/scale
-        return model(x,x,(b-mean)/scale)*scale
+        return model(x,x,(b-mean)/scale)*(scale if kind=="flat" else .02)
     if kind == "local":
         return model((h-mean)/scale,(b-mean)/scale)*.02
     if kind == "relative":

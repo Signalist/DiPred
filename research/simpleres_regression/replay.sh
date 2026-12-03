@@ -22,3 +22,6 @@ run_module diagnose diagnose
 run_module summarize summary
 run_module audit audit
 run_module verify verification
+run_module factorial factorial
+run_module architecture architecture
+run_module contrasts contrasts

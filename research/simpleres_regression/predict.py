@@ -10,7 +10,7 @@ from .model import delta
 
 
 @torch.no_grad()
-def forecast(h, seed=42, family="primary"):
+def forecast(h, seed=42, family="extended"):
     if not isinstance(h,torch.Tensor) or h.ndim!=5 or h.shape[1:]!=(2,20,32,64):
         raise ValueError("Expected a physical [batch,2,20,32,64] history")
     if not torch.isfinite(h).all():
@@ -39,7 +39,7 @@ if __name__=="__main__":
     parser.add_argument("observed")
     parser.add_argument("output")
     parser.add_argument("--seed",type=int,default=42,choices=(42,7,109))
-    parser.add_argument("--family",choices=("primary","extended"),default="primary")
+    parser.add_argument("--family",choices=("primary","extended"),default="extended")
     args=parser.parse_args()
     result=forecast(torch.load(args.observed,map_location="cpu"),args.seed,args.family)
     torch.save({k:v.cpu() for k,v in result.items()},args.output)
