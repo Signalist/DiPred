@@ -86,6 +86,8 @@
 
 直接从单条预报轨迹估计局部平移及其无法解释的有符号变化。自主闭环在主区间相对匹配 Simple 改善 +2.205%，相对同容量速度梯度组 +0.022%，相对同组几何特征乱序重训 +0.0010%。将同样的特征用在固定幅值、真实后续窗反事实训练时，开发相对无改动发布为 −0.104%，相对速度梯度和乱序变化均在 0.01% 之内。局部对齐读出完成整体与方向两种筛查，后续改变观测信息来源，不继续调整这组几何特征的时滞或尺寸。[闭环配对](results/transport_split_corrector_paired.csv) · [真实后窗方向](results/transport_direction_probe_paired.csv)
 
+在同更新、同文件及物理提前量的抽样下，将源文件可用物理起点从 4 个扩至 24 个。同文件未重叠的后段，密集组下一窗 MSE 相对稀疏组降低 +0.398%；换到开发工况，同历史下一窗相对稀疏仅 +0.035%，自主第 21–200 帧为 −0.207%。时间段内分散起点有助于局部迁移，本次覆盖扩展没有带来开发闭环增益。保留同结构三组和不重叠的时间划分。[同历史时间及工况留出](results/phase_coverage_response_paired.csv) · [自主闭环](results/phase_coverage_response_42_rollout_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

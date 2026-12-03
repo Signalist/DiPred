@@ -9,7 +9,7 @@ import torch
 
 from flow import CHECKPOINT, Native, sha
 from .data import Episodes, ROOT
-from .feedback_factor_swap import OFFSETS, PULSES, cases_for, cosine, projected
+from .feedback_factor_swap import PULSES, cases_for, cosine, projected
 from .fixed_norm_future_residual import AMPLITUDE, FRAMES, SPATIAL, build, direction
 from .full_residual_train import atomic_save
 from .local_pulse_credit import Trajectory
@@ -33,11 +33,12 @@ def pack_inputs(ctx, prefix, history, raw, issued):
 
 
 @torch.no_grad()
-def collect(native, core, data, role):
+def collect(native, core, data, role, *, case_batches=None, omitted=()):
     records, prefixes, histories, inputs, targets, children = [], [], [], [], [], []
-    quartets, omitted = cases_for(data, role)
+    if case_batches is None:
+        case_batches, omitted = cases_for(data, role)
     with Trajectory(native) as trace:
-        for batch in quartets:
+        for batch in case_batches:
             seq = data.load(batch, H)
             prefix = seq[:, :, :FRAMES].contiguous()
             ctx = core.prepare(prefix)
@@ -53,11 +54,11 @@ def collect(native, core, data, role):
                     histories.append(h)
                     inputs.append(pack_inputs(ctx, prefix, old, raw, h))
                     records.extend(dict(file=c["file"], condition=c["re"], origin=c["start"], t=t) for c in batch)
-        expected = len(quartets)*len(OFFSETS)*4*H//FRAMES
+        expected = sum(map(len, case_batches))*4*H//FRAMES
         assert trace.calls==expected
     bank = tuple(torch.cat(x) for x in (prefixes, histories, inputs, targets, children))
     assert len({len(x) for x in (*bank, records)})==1
-    return pd.DataFrame(records), bank, dict(role=role, files=len(quartets), omitted=omitted, sample_denoiser_calls=expected)
+    return pd.DataFrame(records), bank, dict(role=role, files=len({item["file"] for item in records}), omitted=omitted, sample_denoiser_calls=expected)
 
 
 def proposed(reader, values, unit, reverse=False):
@@ -79,7 +80,7 @@ def physically_balanced(keys):
     return groups, held
 
 
-def fit(native, core, bank, ids, seed, arm, config, *, reader_factory=None, tag=TAG, reverse_output=True):
+def fit(native, core, bank, ids, seed, arm, config, *, reader_factory=None, tag=TAG, reverse_output=True, steps=STEPS):
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed+19)
     if reader_factory is None:
@@ -88,11 +89,11 @@ def fit(native, core, bank, ids, seed, arm, config, *, reader_factory=None, tag=
     else:
         reader = reader_factory(arm).cuda().train()
     optimizer = torch.optim.AdamW(reader.parameters(), lr=.0015, weight_decay=1.e-5)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, STEPS, eta_min=.00015)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, steps, eta_min=.00015)
     prefixes, histories, inputs, targets, children = bank
     log, curve, start = [], [], perf_counter()
     with Trajectory(native) as trace:
-        for step in range(1, STEPS+1):
+        for step in range(1, steps+1):
             time = int(torch.randint(len(PULSES), (), generator=generator))
             choices = ids[time]
             rows = choices[torch.randint(len(choices), (BATCH,), generator=generator)]
@@ -124,7 +125,7 @@ def fit(native, core, bank, ids, seed, arm, config, *, reader_factory=None, tag=
                 curve.append(row)
                 print(row, flush=True)
                 log.clear()
-        assert trace.calls==8*BATCH*STEPS
+        assert trace.calls==8*BATCH*steps
     stem = f"{tag}_{seed}_{arm}"
     atomic_save(dict(config=dict(**config,arm=arm,parameters=sum(x.numel() for x in reader.parameters())),
                      reader=reader.state_dict(), optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
