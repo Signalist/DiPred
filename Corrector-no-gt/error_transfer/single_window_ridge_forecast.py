@@ -12,10 +12,14 @@ from .reflected_residual_training import Reference
 from .single_window_residual import FRAMES
 from .single_window_ridge_state import MODES, TAG, PatchRidge
 
-ARMS = (*MODES, "ordered_eight")
+ARMS = (*MODES, "ordered_eight", "lead_ordered")
 
 
 def load_probe(arm):
+    if arm == "lead_ordered":
+        from .single_window_lead_state import load_lead
+
+        return load_lead(arm)
     path = ROOT / "weights" / f"{TAG}_{arm}.pt"
     saved = torch.load(path, map_location="cuda")
     assert saved["backbone"] == sha(CHECKPOINT)

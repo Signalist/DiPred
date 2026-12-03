@@ -97,7 +97,7 @@ class PatchRidge:
         return UNIT * reconstruction(((x-self.center)/self.standard) @ self.weight + self.bias)
 
 
-def moments(native, fields, weights, mode):
+def moments(native, fields, weights, mode, *, feature_builder=features):
     xsum = torch.zeros(WIDTH, device="cuda", dtype=torch.float64)
     ysum = torch.zeros(OUTPUT, device="cuda", dtype=torch.float64)
     xtx = torch.zeros((WIDTH, WIDTH), device="cuda", dtype=torch.float64)
@@ -106,7 +106,7 @@ def moments(native, fields, weights, mode):
     for start in range(0, fields.shape[1], BATCH):
         batch = slice(start, start+BATCH)
         h, b, velocity = fields[:, batch].cuda().contiguous()
-        x = features(native, h, b, mode).flatten(1, 2).double()
+        x = feature_builder(native, h, b, mode).flatten(1, 2).double()
         y = as_matrix((velocity-b)/UNIT).transpose(2, 3).flatten(1, 2).double()
         assert x.shape[2] == WIDTH
         w = (weights[batch] / x.shape[1]).view(-1, 1, 1)
@@ -130,11 +130,11 @@ def bank(native, fit_fields, fit_weights, mode):
 
 
 @torch.inference_mode()
-def loss_bank(native, collection, fields, rows):
+def loss_bank(native, collection, fields, rows, *, feature_builder=features):
     weights = stratum_weights(rows)
     error = []
     for h, b, y in fields.cuda().split(BATCH, dim=1):
-        x = features(native, h, b, collection[0].mode)
+        x = feature_builder(native, h, b, collection[0].mode)
         model = collection[0]
         z = (x-model.center)/model.standard
         estimates = []

@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-密集源起点训练的低容量有序读出，在两个翼型档案相对匹配 Simple 的整窗收益为 6.483%、5.988%，相对空间梯度读出为 0.662%、0.578%；后者的四帧差分改善为 2.919%、2.352%。同权重时移干预把影响定位到窗内变化，同域历史整窗相对原生 DiPred 仅降 0.067%。接下来在单窗内对比随预测帧变化的低秩读出与等容量共享读出，检验能否保留外部已识别的物理帧对齐信号，同时改善源内较弱的残差方向估计。按源留出选模并保持主干单轨迹四步去噪。[有序与空间梯度配对](results/single_window_ridge_state_paired.csv) · [外部配对](results/single_window_ridge_transfer_paired.csv) · [同权重检验](results/single_window_ridge_alignment_paired.csv)
+在两个翼型档案，随帧有序读出相对宽 Simple 的整窗 MSE 降 6.581%、6.022%。相对等容量共享读出的整窗增量为 0.104%、0.036%，区间均跨零，四帧差分额外降 3.346%、2.933%。第 16–20 帧改善与第 1–5 帧及窗均误差的退化同时出现。同域历史相对宽 Simple 的 0.294% 降幅区间跨零。保留两个可运行的读出，在下一轮对预测帧调制的特征沿窗正交分解，使窗均估计与窗内变化分开受监督，再按相同容量与输入对照检验能否保留后段增益并恢复前段精度。[源内配对](results/single_window_lead_state_paired.csv) · [翼型配对及分段](results/single_window_lead_transfer_paired.csv) · [同权重时移](results/single_window_ridge_alignment_paired.csv)
 
 ## 既有多窗研究记录
 

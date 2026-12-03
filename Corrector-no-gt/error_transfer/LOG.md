@@ -1,5 +1,24 @@
 # 帧间修正的开发记录
 
+## 单窗随预测帧变化的残差读出 · 2026-12-03
+
+共享读出的两组有符号时间特征改用 4×4 Patch DCT。每组保留两个速度分量各八个低频系数，并将每分量前四个系数分别乘以两个随预测帧变化的余弦基函数。两组输入维度和四组公共场特征保持一致，共 6,272 个训练系数。各岭读出使用相同的 899 个源拟合窗、60 个源留出窗与惩罚选择。宽 Simple 为 6,291 参数，训练样本和留出一致，沿用 480 步监督优化，岭读出以加权正规方程求解。[训练实现](single_window_lead_state.py) · [选模](results/single_window_lead_state_selection.csv) · [权重与回放](results/single_window_lead_state_verification.json)
+
+开发和同域历史的整窗 MSE 相对宽 Simple 分别低 **0.995%、0.294%**，历史区间跨零。相对原始 Simple 分别低 0.930%、0.534%。相对等容量共享读出分别低 0.139%、0.087%，两区间均跨零。相同读出在开发和同域历史分别比同容量逐帧空间梯度对照高 0.056%、0.207% MSE，两区间均跨零。[源内配对](results/single_window_lead_state_paired.csv)
+
+冻结后在两组已研究过的翼型档案分别复核 16 和 8 个文件。相对 No Corrector，整窗 MSE 下降 **9.972%、9.511%**，相对原始 Simple 下降 **8.340%、7.964%**，相对宽 Simple 下降 **6.581%、6.022%**。与共享读出相比，整窗额外降 0.104%、0.036%，两区间均跨零。四帧速度差分 MSE 降 **3.346% [2.878%, 3.822%]、2.933% [2.543%, 3.565%]**。第 16–20 帧 MSE 降 0.876%、1.100%，第 1–5 帧升 1.172%、1.403%。窗均误差也略升，因此整窗收益有限。[冻结清单](results/single_window_lead_transfer_registration.json) · [翼型配对及分段结果](results/single_window_lead_transfer_paired.csv)
+
+相对同容量、同预测帧调制的空间梯度重训，有序组在两个翼型面板的整窗 MSE 低 0.662%、0.451%，四帧差分低 4.893%、4.038%。保持输入场与已拟合权重，只错配调制的预测帧，正确顺序的整窗 MSE 低 0.435%、0.346%。相对以同一错配重训，本结果为 0.394%、0.289%。两组的首次 40 帧数据与既有记录逐文件哈希一致。部署每样本由原生 DiPred 调用四次去噪，A100 热启动中位数为随帧读出 7.470 ms、共享读出 7.326 ms、宽 Simple 7.250 ms。命令行用翼型实测输入复算，输出为 2×20×32×64，指标最大差约 1×10⁻¹⁶。[输入与调用核验](results/single_window_lead_transfer_verification.json) · [延时](results/single_window_lead_state_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_lead_state
+python -m error_transfer.single_window_lead_transfer freeze
+python -m error_transfer.single_window_lead_transfer score
+python -m error_transfer.single_window_ridge_benchmark --lead
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm lead_ordered
+```
+
 ## 单窗物理帧差分的正则化残差读出 · 2026-12-03
 
 从同样的 31 个拟合源文件取 29 个实测起点，保留旧的 8 个起点作为稀疏训练对照。每个起点只取 20 帧历史与紧邻 20 帧未来。以冻结 DiPred 的单轨迹结果和实测历史构造局部 Patch 输入，其中四组公共特征为当帧原生、原生窗均值、实测窗均值和实测末帧。两组匹配附加特征分别读取原生四帧差及实测末端趋势、按能量排序后的同一组帧差，或当帧原生空间梯度。三个共享线性读出均有 6,272 个系数，源留出选择岭惩罚，直接输出双通道完整 Patch 残差。新增 6,291 参数宽 Simple 在相同 899 个训练窗上重训。部署每预测 20 帧使用四次 DiPred 去噪。本报告的数据准备调用 4,220 次样本级去噪，修正脚本入口前另执行过一次同样的准备。[实现](single_window_ridge_state.py) · [岭参数选择](results/single_window_ridge_state_selection.csv) · [权重及调用核验](results/single_window_ridge_state_verification.json)
