@@ -1,5 +1,28 @@
 # 帧间修正的开发记录
 
+## 同文件相邻起点的真实时序差监督 · 2026-12-03
+
+每个源批次取同一文件的四个实测起点，相对起点为 0、4、128、132 帧。四条轨迹只读各自起点的首 20 帧实测历史，再按各自发布自主滚动。相邻组监督间隔 4 帧的两对，远距组监督间隔 128 帧的两对。两组使用完全相同的四条轨迹和单轨迹实测 MSE，辅助项直接监督不同真实未来之间的有符号速度差。它等价于约束对应的真实残差差，训练标签由当前预测和实测速度构成。用 16 个源训练批次上的冻结起始模型定标，使两种辅助项在起始评分时都约占普通 MSE 的 10%。相邻和远距权重分别为 0.34281、0.20412，定标额外消耗 2,128 次样本级去噪。实际两窗梯度核验覆盖了原生去噪和第一窗发布值。[训练和起点选择](origin_pair_training.py) · [源定标](results/origin_pair_training_42_source_scale.json) · [两窗核验](results/origin_pair_training_42_audit.json)
+
+种子 42 各臂训练 160 步、六窗回传及 20,816 次样本级去噪。匹配 Simple 和普通完整模型均使用同一批次日程。相邻配对第 21–200 帧闭环 MSE 相对 Simple 降低 2.337%，相对普通完整续训为 +0.0223%，文件配对区间为 [-0.0896%, +0.0887%]。相对远距组为 +0.0688%。第 201–400 帧相对 Simple 的降幅为 5.45%。[预算](results/origin_pair_training_budget.csv) · [闭环配对](results/origin_pair_training_paired.csv) · [首窗、末段和工况](results/origin_pair_training_summary.csv)
+
+在同一批校准源起点重放，相邻真差 MSE 相对普通完整续训降低 0.055%，固定第 160 步时，相对远距组降低 0.035%。在另外的开发起点四元组上，相邻训练相对普通续训对真实四帧相位差的估计，MSE 降幅为 +0.0504%，相对选中的远距组为 -0.1859%，该对照保留了起始权重。固定在第 160 步比较，真实四帧差的降幅相对远距组为 +0.0268% [+0.0194%, +0.0322%]，相对普通完整续训为 +0.0504%。对应两预测覆盖同一实测帧时，选中检查点的跨起点差异 MSE 相对普通续训降低 2.0261%。这两项分别检验真实不同相位的准确估计及同一物理帧的一致性。相邻实测残差差方向的修正余弦，相邻训练为 -0.0029、普通续训为 -0.0047。[源训练拟合](results/origin_pair_training_source_fit.csv) · [开发真实差与重叠](results/origin_pair_training_phase_paired.csv) · [固定 160 步对照](results/origin_pair_training_phase_fixed_paired.csv) · [有符号补偿](results/origin_pair_training_phase_summary.csv)
+
+各模型部署沿用原架构及每窗 [99,66,33,0] 的单轨迹采样。单样本 A100 上 200 帧中位延迟，相邻组 82.51 ms，普通完整续训 82.51 ms，Simple 73.45 ms。额外源校准和配对机制评分各自计账。[运行成本](results/origin_pair_training_42_runtime.csv) · [源拟合预算](results/origin_pair_training_source_fit_budget.json) · [开发相位预算](results/origin_pair_training_phase_budget.json)
+
+从 `Corrector-no-gt` 运行。
+
+```bash
+source env.sh
+python -m error_transfer.origin_pair_training audit
+python -m error_transfer.origin_pair_training train
+python -m error_transfer.origin_pair_score score
+python -m error_transfer.origin_pair_score summary
+python -m error_transfer.origin_pair_score phase
+python -m error_transfer.origin_pair_score phase-fixed
+python -m error_transfer.origin_pair_score runtime
+```
+
 ## 同一真实未来下的正负历史配对训练 · 2026-12-02
 
 把同一发布窗中的完整模型与匹配 Simple 的零时间均值修正差，正负等量加入下一窗的两个输入历史；两个实际产生的下一窗预测共享同一实测速度。配对子窗之后按预先记录的一条分支继续滚动，主干冻结，后窗损失可以反传到前一窗发布。配对误差分为预测中点的实测 MSE 与两预测半差的能量。权重为 1 时恰等于普通双样本监督。按源集已有的被扰动发布响应定标，对相同扰动的半差取 12.619 倍权重，定标目标是在配对子窗增加约一成误差权重。完整训练后实测增加项相对配对子窗普通误差为 7.41%。[配对目标与训练](paired_history_training.py) · [源集定标](results/paired_history_training_source_weight.json) · [实际后窗梯度](results/paired_history_training_42_audit.json)
