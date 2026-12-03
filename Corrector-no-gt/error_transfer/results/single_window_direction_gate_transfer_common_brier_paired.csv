@@ -1,0 +1,17 @@
+dataset,metric,arm,control,files,groups,delta_pct,p025,p975,better
+external_archive,brier,direction_gate_recurrent,lead_gate_recurrent,16,16,2.214194964456383,2.079453003501047,2.354953511791368,16
+external_archive,brier,direction_gate_recurrent,norm_gate_recurrent,16,16,2.12646515281919,2.0182259605688757,2.2392967101820713,16
+external_archive,brier,direction_gate_recurrent,constant_half,16,16,1.4673502821671347,1.2980157607480136,1.6223070339152679,16
+external_archive,brier,direction_gate_recurrent,constant_source,16,16,1.8165584175047405,1.6976697794017808,1.9284484133245654,16
+external_archive_shifted,brier,direction_gate_recurrent,lead_gate_recurrent,16,16,2.2561103180276887,2.143530141662585,2.3680996676786052,16
+external_archive_shifted,brier,direction_gate_recurrent,norm_gate_recurrent,16,16,2.1675612059987657,2.0813746541773983,2.2539640818891082,16
+external_archive_shifted,brier,direction_gate_recurrent,constant_half,16,16,1.4383930909006248,1.318498387148511,1.5529448186096455,16
+external_archive_shifted,brier,direction_gate_recurrent,constant_source,16,16,1.827678508265081,1.741145288854082,1.904739599595102,16
+separate_foil,brier,direction_gate_recurrent,lead_gate_recurrent,8,7,2.226537688099585,2.026631223322014,2.428525447083583,7
+separate_foil,brier,direction_gate_recurrent,norm_gate_recurrent,8,7,2.1152254709541967,1.9142808754054872,2.3182586779742893,7
+separate_foil,brier,direction_gate_recurrent,constant_half,8,7,1.5170907615718932,1.3686607834091633,1.668482615535427,7
+separate_foil,brier,direction_gate_recurrent,constant_source,8,7,1.8333028553710948,1.6818395327815299,1.996864371365321,7
+separate_foil_shifted,brier,direction_gate_recurrent,lead_gate_recurrent,8,7,2.175288700876236,2.037391371807579,2.3235441425988568,7
+separate_foil_shifted,brier,direction_gate_recurrent,norm_gate_recurrent,8,7,2.0475962027797476,1.9527171390397033,2.164173247869312,7
+separate_foil_shifted,brier,direction_gate_recurrent,constant_half,8,7,1.4891466700044598,1.3350171254093435,1.6507729551845984,7
+separate_foil_shifted,brier,direction_gate_recurrent,constant_source,8,7,1.778492826467903,1.6856499850713726,1.8939904570521704,7

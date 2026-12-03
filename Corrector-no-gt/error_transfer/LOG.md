@@ -1,5 +1,23 @@
 # 帧间修正的开发记录
 
+## 单轨迹残差方向门控 · 2026-12-03
+
+固定源训练的方向读出作为当前残差提案。每个物理帧从前一预测残差经中心和四邻域得到传播候选，或在逐帧对照中从当前残差提案作等容量混合。方向门控读取候选与两段原生去噪变化、当前提案的局部余弦关系。提前量、幅值和固定半权对照使用同一传播构造。每个门控架构有 69 个额外参数，连同固定读出总计 **7,105**，容量匹配 Simple 为 7,103。输出继续排除由原生及修正后场逐帧全场调幅形成的子空间。门控辅助标签为实际局部误差下完整释放当前候选的潜在净收益是否为正，整个预测继续以真实未来速度为监督。每组使用 899 个源拟合窗、两个种子各 480 步，60 个源留出窗选模型。种子 42 均选零传播，种子 7 各组均选 120 步。[训练及输入流](single_window_direction_gate.py) · [训练预算](results/single_window_direction_gate_verification.json)
+
+方向递推相对同容量逐帧版，同域开发与历史整窗 MSE 分别低 **0.0011%、0.0027%**，但相对不加传播的同一方向读出仅改善 0.0035%、0.0055%，区间跨零。相对容量匹配 Simple，开发、历史整窗 MSE 分别降 **1.047%、0.372%**，历史区间跨零。两个翼型档案首次和内段起点，方向递推整窗比逐帧版高 **0.0026%–0.0030%**，相对原方向读出高 **0.0030%–0.0046%**。相对容量匹配 Simple 的档案降幅为 **7.15%–7.85%**，整窗仍落后原完整阶段线性读出。[同域配对](results/single_window_direction_gate_paired.csv) · [翼型配对](results/single_window_direction_gate_transfer_paired.csv)
+
+在种子 7 的同一个非零传播候选及相同真实收益标签上，方向门控在 72 个档案起点的 175,104 个有效补丁帧上得到约 **0.2463–0.2464** 的 Brier 损失。相对源留出正例率常数降 **1.78%–1.83%**，相对提前量和范数门控降约 **2.05%–2.26%**。源留出常数为 0.5099，翼型档案上该门控的平均分数仍约 0.510，实际正例率为 0.455–0.464。概率输出尚未跨域校准。[同候选 Brier 配对](results/single_window_direction_gate_transfer_common_brier_paired.csv) · [分箱计数](results/single_window_direction_gate_transfer_common_confidence.csv.gz)
+
+固定同一传播候选，在源留出用实际 MSE 对门控分数进行偏置和斜率校准。方向分数的最优网格斜率为 **0**，与固定门控发布相同；这种校准后的翼型整窗 MSE 相对原方向读出仍高 **0.014%–0.020%**。因此保留方向分数作为潜在收益观测的证据，发布继续使用已验证的完整阶段线性读出。归档评估的 72 个起点属于已研究的 24 条轨迹，单次发布均使用 20 帧实测历史、单轨迹及四次去噪。[源留出强度校准](results/single_window_direction_calibration_selection.csv) · [校准配对](results/single_window_direction_calibration_paired.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_direction_gate
+python -m error_transfer.single_window_direction_gate_transfer freeze
+python -m error_transfer.single_window_direction_gate_transfer score
+python -m error_transfer.single_window_direction_calibration
+```
+
 ## 末阶段读出、逐帧调幅与正交误差方向 · 2026-12-03
 
 以固定流动条件读出为起点，重新拟合末阶段内部对比量。等容量最终速度对照将该对比量替换为原生两帧速度差，双方共享原生速度、四帧变化、一帧变化、实测末帧和基础修正。各读出 408 个新系数，同一 899 个源窗拟合，以 60 个源留出窗选岭惩罚。末阶段内部版相对最终速度版在源留出差异约 0.0001%，翼型首次及内段起点的整窗 MSE 高 **0.034%–0.060%**，相对上一轮完整阶段线性版高 **1.34%–1.65%**。固定主干、容量匹配 Simple 和已发布线性入口保持同一 20→20 预算。[末阶段重训](single_window_endpoint.py) · [源内配对](results/single_window_endpoint_paired.csv) · [翼型配对](results/single_window_endpoint_transfer_paired.csv)

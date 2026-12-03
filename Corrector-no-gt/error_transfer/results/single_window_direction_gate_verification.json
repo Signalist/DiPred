@@ -1,0 +1,38 @@
+{
+  "code": "98218f6567cd2928aaf10a44384f5d32f3993ecf683a43454610ace35981d484",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "frames": 20,
+  "calls": {
+    "fit": 3596,
+    "source_selection": 240,
+    "development": 192,
+    "historical": 192
+  },
+  "proposal": "6dc2205d71c8616d939344513da148ba8a9eb88c1b8b78e3ae36ad520a076c3d",
+  "source": "d269b5eb4c379c04bfda87cd5a64f332657fc2cbae204b82b7d99666f2ba1c6f",
+  "steps": 480,
+  "batch": 4,
+  "gate_weight": 0.003,
+  "learned_parameters": 69,
+  "output": {
+    "windows": "0b52060769008ef2ff26e27e17db6b04d2d61a89eae5667904c82d20c0a29e7d",
+    "confidence": "e72b4841960d9430831723e944bdbaabd83b3b5bc7940c827b0bcc58aec165a5"
+  },
+  "weights": {
+    "42": {
+      "direction_gate_recurrent": "912638bf3a7959bb75bc22b5446a812ab9e7fcb9e106c89ffca5a49fb10f8963",
+      "direction_gate_direct": "ad3f045e8a1b09732bc50152afae24133b30684635f5e9532bb9bbee08a3672a",
+      "lead_gate_recurrent": "3f545a9e877aeedd31716626cf98037c8afd76660194f3d13ac1219883bbf4d1",
+      "norm_gate_recurrent": "178d609b3881bce71f1a5abec91fb9eaf137f5fad5a4e4737e43d8533e410257",
+      "fixed_gate_recurrent": "2d0f03a39eb0f3d079e84df151cf2072ac461f5be17f082d5794c7815b84ff4c"
+    },
+    "7": {
+      "direction_gate_recurrent": "6fb30e10ebcddc1e9e6ba4e4266f0af7d2572e392d1b22e88bcce644b7abce30",
+      "direction_gate_direct": "802d37faabf90c88a3c90d9fa102a0bcccafd80f7d008b37fc6da8064865669b",
+      "lead_gate_recurrent": "775e346ccf66cf552f6a78a36ea858f7714c9174b807973010340867f213bdc4",
+      "norm_gate_recurrent": "b644fd8f437aa2281b064fb1a1c6d99089a36978da6b18d45cc45197adc40b3a",
+      "fixed_gate_recurrent": "c78d1b75513fb4f7ca392be7d966cb32fc5ca64aa703cc9bad2a026f30c1d80b"
+    }
+  }
+}

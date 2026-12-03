@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-末阶段重拟合没有超过等容量的最终速度版。移除早阶段后在既有翼型档案观察到的 15.9%–16.4% 降幅可由压低原生时间波动解释，在同域历史反升 6.02%。完整阶段线性读出相对宽 Simple 的档案优势仍为 8.66%–9.22%；逐帧拆解显示其相对固定读出的档案增益主要来自全场时变幅值。强制正交于该幅值空间后，源内历史仍可减少少量形状误差，翼型域则净退化。后续保持 20→20 单轨迹，优先寻找可跨域辨认的有符号误差方向，并在候选冻结前把逐帧调幅纳入同预算对照。[末阶段重拟合](results/single_window_endpoint_transfer_paired.csv) · [幅值分解](results/single_window_stage_amplitude_paired.csv) · [正交训练](results/single_window_stage_shape_transfer_paired.csv)
+在正交于逐帧全场调幅的低频误差空间中，方向门控在共享传播候选上的翼型 Brier 损失比提前量、范数与源常数低约 1.8%–2.3%。该分数未转化为整窗净收益；源留出上的固定候选校准选择零斜率。保留完整阶段线性读出作为部署参照。继续 20→20 单轨迹与 Simple 主比较，下一项优先检验将残差方向表示在由实测流向确定的局部坐标中，能否比全局坐标读出更有跨域一致性，并用同权重坐标扰动、无传播重训和逐帧调幅做对照。[整窗与门控](results/single_window_direction_gate_transfer_paired.csv) · [同候选 Brier](results/single_window_direction_gate_transfer_common_brier_paired.csv) · [门控强度](results/single_window_direction_calibration_paired.csv)
 
 ## 既有多窗研究记录
 
