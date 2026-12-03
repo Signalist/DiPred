@@ -71,4 +71,9 @@ def run(seeds):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 7])
-    run(parser.parse_args().seeds)
+    parser.add_argument("--summary", action="store_true")
+    args = parser.parse_args()
+    if args.summary:
+        summarize(args.seeds, TAG, COMPARISONS)
+    else:
+        run(args.seeds)

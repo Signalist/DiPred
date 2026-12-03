@@ -1,5 +1,17 @@
 # 帧间修正的开发记录
 
+## 同预算重分配自主滚动深度 · 2026-12-03
+
+比较同一空间递推模型的短预热和晚预热训练，预热时使用模型发布历史。保留每次更新的监督反传深度、源文件和起点、360 次更新及总预热步数。短组最晚在已发布 160 帧后开始监督，晚组的两个种子分别有 24、25 次更新在已发布至少 400 帧后开始，最晚到 640 帧。晚组同时训练等容量逐点递推和宽 Simple。各臂每种子实际训练去噪数为 29,648 和 31,120，部署协议相同。[预算核验 42](results/unbounded_patch_rollout_curriculum_42_audit.json) · [预算核验 7](results/unbounded_patch_rollout_curriculum_7_audit.json)
+
+匹配短组后，晚窗空间组在开发第 21–200 帧 MSE 升 **1.192%** [0.480%, 2.911%]，留出源升 **1.194%** [0.194%, 2.148%]。开发第 401–800 帧两种子分别升 4.446% 和降 4.265%，合并只降 **0.046%** [−2.514%, 1.726%]。晚训空间相对同晚训 Simple 在第 21–200 帧降低 **1.934%**，第 401–800 帧降低 1.480%，后段区间跨零。相对同晚训逐点重训，后段降低 2.985% [1.313%, 4.367%]，相对已有正常训练的公平宽 Simple 则升 0.433%，区间跨零。继续保留原空间模型用于主比较。[双种子闭环结果](results/unbounded_patch_rollout_curriculum_42_7_paired.csv)
+
+```bash
+source env.sh
+for seed in 42 7; do python -m error_transfer.unbounded_patch_rollout_curriculum --seed "$seed"; done
+python -m error_transfer.score_unbounded_patch_curriculum --seeds 42 7
+```
+
 ## 共同历史上的单窗替换 · 2026-12-03
 
 从各自自主滚动的空间模型和同容量 Simple 历史出发，在已发布 20、180、380、580 帧时共用当前原生预测，只替换接下来的一次修正，然后每组均用同一空间模型继续预测 60 帧。包含逐点重训、同权重逐点更新，以及在逐点模型上取空间与逐点的修正差，只施加窗均或窗内变化的两个诊断分支。两个种子在开发 12 个文件和留出源 13 个可达 800 帧的文件共用 40,800 次样本级诊断去噪。[配对结果](results/unbounded_patch_intervention_paired.csv) · [权重、起点和调用核验](results/unbounded_patch_intervention_verification.json)
