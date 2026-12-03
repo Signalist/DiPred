@@ -1,0 +1,75 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "data": "99c11ea937e952860e0b4d4530a81bcc7a1a1fbc3309876255374b303edc91de",
+  "code": "63c3dd7202e98a00fafb91c2ae484626dee592ee8572132c2a7f2770eef95601",
+  "seeds": [
+    42,
+    7
+  ],
+  "comparisons": [
+    [
+      "spatial_released",
+      "point_released"
+    ],
+    [
+      "spatial_released",
+      "instant_released"
+    ],
+    [
+      "spatial_released",
+      "wide_released"
+    ],
+    [
+      "spatial_released",
+      "free_spatial"
+    ],
+    [
+      "spatial_released",
+      "simple"
+    ],
+    [
+      "spatial_released",
+      "no_corrector"
+    ],
+    [
+      "free_spatial",
+      "wide_released"
+    ],
+    [
+      "free_spatial",
+      "simple"
+    ],
+    [
+      "simple",
+      "no_corrector"
+    ]
+  ],
+  "arms": [
+    "simple",
+    "wide_released",
+    "free_spatial",
+    "spatial_released",
+    "point_released",
+    "instant_released",
+    "no_corrector"
+  ],
+  "weights": {
+    "42": {
+      "simple": "19bbb7ef9ecab574993ee0756dc56633051b1db29736eb613c10425bcb3f6fa4",
+      "wide_released": "338ea3a05bfb5af4946dfd384ca8b84978bf5e573d72d7e8fb0d7d8616e27437",
+      "free_spatial": "02c2f04bc758dffd595b410173544ccc8323be4e554961f589dde619d0e85611",
+      "spatial_released": "f8fa00b4d605990e487b024e1239480cf2af39988452f6c89387a12452757977",
+      "point_released": "0a531b0c6819a88dc2e32ebe949fd1912a44fef07d4dd38e09ce22dee9459772",
+      "instant_released": "3ca945d6a53b77dad67396d6e494c5eacd7d9212e85d65fe4bbe4560ce9f70e1"
+    },
+    "7": {
+      "simple": "4acf50b70d5f0b07dd9332c31be1d18c075d49779ae96c45c6ebb93026bd24f1",
+      "wide_released": "4d0de31929515add704e7b00bda618ee6e05bab928ff5e3fec416081eefd6523",
+      "free_spatial": "cd283c4045d7095cf79b90f0ed95601dabf06ed2ee57fa8627cfe6abcfecf135",
+      "spatial_released": "d9dddbb4646aed861552fda18ca79bacc3d02eea3b04e40b3e06e7cd40c3326a",
+      "point_released": "63f4b61d3eed75ed369ace77f5aec256beed0984fdc2d11aebaf8bdf307bdd5b",
+      "instant_released": "5a5632926df39e36444cb6fa70456adc3d5976f311e4bfe2e9548be361b8c9a5"
+    }
+  }
+}
