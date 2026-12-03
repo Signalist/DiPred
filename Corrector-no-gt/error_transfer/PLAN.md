@@ -106,6 +106,8 @@
 
 训练轻量提前头，把上窗保存的四个五帧预测与本窗单次原生预测按物理时间相减。正确对齐组相对匹配 Simple 的主指标降幅为 2.190%，相对倒序和整窗均值分别为 −0.00058%、−0.00019%，后窗实算也没有显示对齐收益。提前预测的波动与实测有符号误差变化余弦为 0.0240，完整预报差的 0.1577 主要来自当前原生场。暂停同一提前预测读出的调参。[闭环配对](results/learned_forecast_revision_paired.csv) · [预测技能及符号贡献](results/learned_forecast_revision_42_preview_summary.csv)
 
+在最终发布速度上拟合保序时间重采样，两个底座的留出时空点 MSE 平均降低 2.052%，保持窗均值与波动能量后降低 1.474%，实际下一窗改善 0.083% [−0.177%, +0.229%]。等预算学习版相对匹配 Simple 改善 2.208%，相对时间差分、平滑和调幅均在 0.012% 以内。实际预测位移 RMS 为 0.047 帧，真实拟合为 1.016 帧，方向余弦 0.027。把拟合位移缩至同幅后，当窗比已学位移多改善约 0.106%，后窗收益仍落在波动内。暂停继续调整同一校时参数化。[离线门控](results/monotone_time_warp_paired.csv) · [闭环学习](results/output_time_registration_fixed_paired.csv) · [同幅下一窗重放](results/output_time_registration_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
