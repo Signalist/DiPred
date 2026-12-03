@@ -1,5 +1,17 @@
 # 帧间修正的开发记录
 
+## 单窗 20 帧到 20 帧 · 2026-12-03
+
+每个样本只提供连续 20 帧实测速度，以紧邻的后 20 帧为监督。对同一实测输入生成一次原 DiPred 轨迹，在各个 Corrector 之间共用。五组各完成 480 次参数更新、每步四样本。按 Re 和文件配对比较，检查点只用留出源选择。拟合源有 248 个输入窗，留出源 60 个，开发和历史各 48 个。每窗按 99、66、33、0 去噪，单窗实际入口与评分重放核对通过。[训练实现](single_window_residual.py) · [窗口、权重和调用核验](results/single_window_residual_verification.json)
+
+开发第 1–20 帧，空间版相对匹配 Simple 降 **0.010%** [−0.163%, 0.254%]，相对逐点重训升 **0.043%** [−0.025%, 0.217%]，相对原 DiPred 升 **0.103%**，区间跨零。历史复核相对匹配 Simple 降 **0.048%**，区间跨零，相对原 DiPred 升 **0.426%** [0.277%, 0.607%]。两组的四帧差分相对匹配 Simple 均无明确改善。单窗入口使用实测样本核对输出为两个速度分量和 20 帧。[配对结果及四段五帧误差](results/single_window_residual_paired.csv) · [推理入口](single_window_forecast.py)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_residual
+python -m error_transfer.single_window_forecast prefix.npy future.npy --arm spatial --seed 42
+```
+
 ## 后窗发布加权下的匹配空间递推 · 2026-12-03
 
 空间、逐点和逐帧模型从相同初始张量和源样本重训，每臂 6,231 参数，后续可微窗的全场发布损失统一乘 1.5。比较对象是同目标、同算力的 6,291 参数 Simple。空间和逐点保留旧状态，逐点仅允许中心 Patch 接收旧状态，三个版本均读取当前窗口邻域。保留同权重点化和逐帧化干预。[训练](late_release_patch_state.py) · [匹配评估](score_late_release_patch_state.py)
