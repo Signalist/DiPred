@@ -110,6 +110,8 @@
 
 直接监督当窗实测误差的局部时间方向，闭环相对匹配 Simple 改善 2.228%，相对同结构普通场监督为 −0.0063%。当窗实测投影的离线发布使当窗 MSE 降低 0.796%，实际下一窗增加 1.055%。等幅度改用实际下一窗部分测点的导数选向，留出的下一窗测点改善 7.905%。用源文件实际后窗导数训练轻量读出后，标签 MSE 在拟合源改善 5.071%，在留出源 Re 与开发分别恶化 2.996%、5.610%。同历史后窗相对当窗监督改善 0.357%，相对零方向改善 0.169% 且区间跨零。保留这类相位方向对于后窗的可表达性证据，后续测试应优先解决可观测输入中的后窗误差辨识与跨 Re 迁移。[同结构闭环](results/phase_residual_supervision_fixed_paired.csv) · [离线次窗方向](results/phase_child_direction_42_paired.csv) · [实际重放](results/phase_child_observer_42_paired.csv)
 
+按真实后窗收益在学习型全窗方向之间排序，开发后窗的离线全选在留出测点改善 1.293%。可部署输入排序在源拟合 Re 的留出测点改善 0.834%，留出源 Re 为 +0.036%，开发为 −0.109%。同一批候选只纠正符号、只换方向读出、只撤销有害发布时，开发留出点相对清零分别改善 0.911%、0.740%、0.473%。暂停对这个候选排序器继续加深。下一项先在完整源 Re 留出条件下检验，推理时同一次原生采样能够观测到的状态是否能区分相同方向的正负发布收益，再决定是否训练新的跨窗表征。[排序与留出结果](results/phase_candidate_ranking_42_paired.csv) · [分因素验证](results/phase_candidate_ranking_42_factorial_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
