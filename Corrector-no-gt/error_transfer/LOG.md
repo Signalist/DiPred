@@ -1,5 +1,15 @@
 # 帧间修正的开发记录
 
+## 外部翼型档案上的冻结复核 · 2026-12-03
+
+在既有外部档案的 16 个名义 Re 上，从单个 20 帧前缀各滚动 800 帧。当前模型从未在这 16 个文件中拟合或选模，档案有历史使用记录。先核对输入哈希，按档案原来的单文件批次运行。预检发现合批会使裸 DiPred 同样本的最大相对 MSE 差达到 0.405%，单文件重跑后两个种子的最大绝对差为 3.71×10⁻⁹。批次修订单独登记。每种子正式评价 8 组、20,480 次样本级去噪，各自主闭环均为每窗四次原生去噪。[外部登记](results/frozen_moving_patch_external_registration.json) · [批次修订](results/frozen_moving_patch_external_batch_amendment.json) · [重放核验](results/frozen_moving_patch_external_verification.json)
+
+同一名义 Re 只有一个文件。两个种子先按文件配对平均，区间再按全部 16 个 Re 配对重采样。第 21–200 帧，移动系数递推相对匹配 Simple 降低 **1.883%** [1.154%, 2.635%]，14/16 文件改善；相对同基底逐帧重训降低 **4.352%** [3.624%, 5.154%]，16/16 文件改善。与保持旧状态原位传递、只在当帧创新应用位移的重训模型相比，移动系数的 MSE 高 **2.063%**，16 个文件全部退化。同权重把位移置零还可改善 **0.282%**，相对原固定基底空间递推近乎持平。相对 Simple，首窗 MSE 高 3.248%；161–200 和 201–400 帧分别降低 3.489%、4.188%；401–800 帧降低 1.408%，区间跨零。[外部按 Re 配对](results/frozen_moving_patch_external_42_7_across_re_paired.csv) · [逐窗种子 42](results/frozen_moving_patch_external_42_windows.csv.gz) · [逐窗种子 7](results/frozen_moving_patch_external_7_windows.csv.gz)
+
+跨三个评估组，空间状态递推相对逐帧估计的优势有复现。对应的位移方向和作用位置仍高度依赖工况。保留冻结模型作为后续可运行参照；下轮优先区分上一帧递推对窗内状态的贡献与跨窗发布反馈的贡献，按新 Backbone 基准重表达记忆，并使用同预算重训和同权重重置对照。
+
+复现命令为 `source env.sh && python -m error_transfer.frozen_moving_patch_external score && python -m error_transfer.summarize_external_moving_patch`。
+
 ## 冻结权重后的历史测试与推理核验 · 2026-12-03
 
 登记后在原 DiPred 历史测试的 12 个文件上评估，两个种子及全部对照此前只用各自的训练源与留出源选择。该历史组曾用于早期方案复核。两个可用起点各滚动 400 帧，每文件一个起点滚动 800 帧。历史第 21–200 帧相对 Simple 的 MSE 降幅为 **1.758%** [1.094%, 2.359%]，8/12 个文件改善。相对同容量逐帧重训、仅位移创新的递推、前一固定基底空间模型分别改善 **2.644%、0.415%、1.181%**。同权重关闭位移为 +0.116% [−0.058%, +0.357%]。相对 Simple 的首窗、第 161–200、201–400、401–800 帧 MSE 变化为 −0.566%、+2.505%、+3.541%、+6.021%。保留上一物理帧预测状态的模型在两个评估组都优于逐帧对照，位移本身的独立效应仍小。[冻结清单](results/frozen_moving_patch_registration.json) · [历史配对](results/frozen_moving_patch_42_7_paired.csv)
