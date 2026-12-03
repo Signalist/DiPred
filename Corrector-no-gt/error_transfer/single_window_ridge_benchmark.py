@@ -15,13 +15,15 @@ from .train_signed_field import R
 
 
 @torch.inference_mode()
-def run(lead=False):
+def run(lead=False, split=False):
     native = Native()
     prefix = fields([dict(records("development")[0], start=0)], 0, FRAMES).cuda().contiguous()
     simple = load_one("wide_simple", 42, tag=TAG)
     readouts = {"ordered": load_probe("ordered")}
-    if lead:
+    if lead or split:
         readouts["lead_ordered"] = load_probe("lead_ordered")
+    if split:
+        readouts["split_ordered"] = load_probe("split_ordered")
     base = Reference(None)
     names = ("no_corrector", "wide_simple", *readouts)
     rows = []
@@ -43,12 +45,16 @@ def run(lead=False):
                 assert result.shape[2] == FRAMES
         assert trace.calls == 30*len(names)*4
     table = pd.DataFrame(rows)
-    tag = "single_window_lead_state" if lead else TAG
+    tag = {"split_ordered": "single_window_split_state", "lead_ordered": "single_window_lead_state"}.get(
+        next(reversed(readouts)), TAG)
     table.to_csv(R / f"{tag}_runtime.csv", index=False)
     print(table.groupby("arm").ms.median().round(3).to_string())
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lead", action="store_true")
-    run(parser.parse_args().lead)
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--lead", action="store_true")
+    version.add_argument("--split", action="store_true")
+    args = parser.parse_args()
+    run(args.lead, args.split)

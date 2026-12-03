@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-在两个翼型档案，随帧有序读出相对宽 Simple 的整窗 MSE 降 6.581%、6.022%。相对等容量共享读出的整窗增量为 0.104%、0.036%，区间均跨零，四帧差分额外降 3.346%、2.933%。第 16–20 帧改善与第 1–5 帧及窗均误差的退化同时出现。同域历史相对宽 Simple 的 0.294% 降幅区间跨零。保留两个可运行的读出，在下一轮对预测帧调制的特征沿窗正交分解，使窗均估计与窗内变化分开受监督，再按相同容量与输入对照检验能否保留后段增益并恢复前段精度。[源内配对](results/single_window_lead_state_paired.csv) · [翼型配对及分段](results/single_window_lead_transfer_paired.csv) · [同权重时移](results/single_window_ridge_alignment_paired.csv)
+分开学习窗均与窗内变化后，分解读出相对宽 Simple，在翼型首次起点整窗 MSE 降 6.761%、6.174%，在另取的同文件内段起点降 6.861%、6.568%。与原随帧读出相比，四帧差分的额外收益在两类起点均保留，前五帧改善与后五帧的约 1.5% 退化同时出现。同域 MSE 略高于原随帧读出。保留两种读出。后续仍在 20→20 内，优先用预测残差状态显式生成后续帧的修正，并用同容量逐帧空间对照和同权重状态干预检验是否能改善前后段精度。[同域配对](results/single_window_split_state_paired.csv) · [首次起点](results/single_window_split_transfer_paired.csv) · [内段起点](results/single_window_split_origins_paired.csv)
 
 ## 既有多窗研究记录
 

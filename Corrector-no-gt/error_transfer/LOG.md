@@ -1,5 +1,28 @@
 # 帧间修正的开发记录
 
+## 单窗均值与帧内变化的独立读出 · 2026-12-03
+
+同一个 Patch 读出保留 6,272 个系数。114 个输入列在窗内恒定，用于预测窗均残差。81 个输入列使用当帧原生速度、四帧增量和实测历史末端趋势，其中部分低频系数按预测帧调制，沿 20 个物理帧中心化后用于预测残差变化。拟合内积的两组交叉块最大绝对值为 1.91×10⁻⁷。部署分别计算两组输出并相加。窗均和帧内变化共同恢复完整残差。四组均使用同样的 899 个源拟合窗和 60 个源留出窗；留出整窗 MSE 选择岭惩罚。匹配对照包含空间梯度、有序字段按能量重排和错配提前量。同权重只错配提前量时，24 个翼型首次窗口的平均预测场最大绝对变化为 1.19×10⁻⁸。[读出与训练](single_window_split_state.py) · [留出选模](results/single_window_split_state_selection.csv) · [干预与回放](results/single_window_split_transfer_verification.json)
+
+相对容量匹配 Simple，开发和同域历史整窗 MSE 分别降 **0.918%、0.198%**，历史区间跨零；相对原随帧读出分别升 **0.077%、0.096%**。相对同一分解的空间梯度重训，同域整窗无清晰收益。[同域配对](results/single_window_split_state_paired.csv)
+
+两个翼型档案首次起点，整窗 MSE 相对 No Corrector 降 **10.145%、9.658%**，相对原始 Simple 降 **8.517%、8.113%**，相对宽 Simple 降 **6.761%、6.174%**。相对原随帧读出，整窗再降 0.192%、0.162%，仅第一组的区间排除零；四帧差分降 1.081%、0.949%。第 1–5 帧分别改善 1.233%、0.881%，第 16–20 帧分别退化 1.482%、1.496%。相对同容量分解空间梯度组，整窗 MSE 分别低 0.567%、0.423%，四帧差分低 5.767%、4.802%。[首次起点配对](results/single_window_split_transfer_paired.csv)
+
+冻结同一组权重后，每文件再取两个由元数据确定的内段实测起点，共 48 个 20→20 样本。两个档案的整窗 MSE 相对宽 Simple 分别降 **6.861%、6.568%**，相对原随帧读出降 0.218%、0.008%；四帧差分相对原随帧读出降 **1.071%、0.841%**。第 1–5 帧改善 1.288%、0.608%，第 16–20 帧退化 1.511%、1.557%。相对同容量分解空间梯度组，整窗 MSE 降 0.635%、0.374%，四帧差分降 5.529%、4.632%。这些起点来自已研究过的轨迹，用于检验同文件内的结果稳定性。现有 98 个翼型文件按既有使用清单核对，72 个已有档案登记，其余 26 个曾用于训练、校准或评估。[内段起点冻结](results/single_window_split_origins_registration.json) · [内段配对及分帧结果](results/single_window_split_origins_paired.csv)
+
+A100 单样本热启动中位数为分解版 7.000 ms、原随帧版 6.838 ms、宽 Simple 6.660 ms。各次推理使用单轨迹和四次原生去噪。[热启动延时](results/single_window_split_state_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_split_state
+python -m error_transfer.single_window_split_transfer freeze
+python -m error_transfer.single_window_split_transfer score
+python -m error_transfer.single_window_split_origins freeze
+python -m error_transfer.single_window_split_origins score
+python -m error_transfer.single_window_ridge_benchmark --split
+python -m error_transfer.single_window_ridge_forecast prefix.npy future.npy --arm split_ordered
+```
+
 ## 单窗随预测帧变化的残差读出 · 2026-12-03
 
 共享读出的两组有符号时间特征改用 4×4 Patch DCT。每组保留两个速度分量各八个低频系数，并将每分量前四个系数分别乘以两个随预测帧变化的余弦基函数。两组输入维度和四组公共场特征保持一致，共 6,272 个训练系数。各岭读出使用相同的 899 个源拟合窗、60 个源留出窗与惩罚选择。宽 Simple 为 6,291 参数，训练样本和留出一致，沿用 480 步监督优化，岭读出以加权正规方程求解。[训练实现](single_window_lead_state.py) · [选模](results/single_window_lead_state_selection.csv) · [权重与回放](results/single_window_lead_state_verification.json)
