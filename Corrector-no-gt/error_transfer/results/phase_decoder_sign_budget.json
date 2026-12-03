@@ -1,0 +1,42 @@
+{
+  "config": {
+    "code": "2f41d376d4e777d4d827557057c773e03001efbd9434557b326cc3842b8d2cd5",
+    "native": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "reference": "232d23ab7ca4cf83cd262f4aad2f619ef7af2f3774835909806d8fbfc82d841d",
+    "actions": "b31fbe703cb508eb03c5b721fe6b87b9a7a7d0ad2761a449c965cc0066887329",
+    "selections": "b05cdcca50942f23ddef3058a107480a39db807fa27f3ccf255f799927abcc8f",
+    "held_re": [
+      10142.0,
+      16534.0,
+      21647.0
+    ],
+    "pulses": [
+      20,
+      80,
+      160
+    ],
+    "readers": {
+      "current": "a6f02fa0aecfb6f7500fa6e1a76850ff2ee873ad3689be6301d7e1c17fe69687",
+      "early_child": "b4ddabb5d16ae8c9fede0f59b10b8cc63ae1a4dc2d9b5902eefecf6a2fa15ee6",
+      "late_child": "bc1716b18eec97c03c2a9ebc8c7cc0d9c8f2df8b68fe80d102af22470ec7aa13"
+    },
+    "dose": 0.025,
+    "steps": 400,
+    "batch": 12
+  },
+  "seeds": [
+    42,
+    7
+  ],
+  "parameters": 10993,
+  "fit": {
+    "cases": 46,
+    "sample_denoiser_calls": 1656,
+    "reproduced_action_mse": 0.0
+  },
+  "dev": {
+    "cases": 24,
+    "sample_denoiser_calls": 864,
+    "reproduced_action_mse": 0.0
+  }
+}
