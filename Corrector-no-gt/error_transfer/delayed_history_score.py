@@ -22,8 +22,8 @@ DONORS = ("ordered", "shuffled", "recent", "mean", "prefix")
 AXES = (1, 2, 3, 4)
 
 
-def controls(native, dev, seeds):
-    base = R/f"{TAG}_no_corrector_parts.csv.gz"
+def controls(native, dev, seeds, *, tag=TAG, arms=ARMS, loader=model_for):
+    base = R/f"{tag}_no_corrector_parts.csv.gz"
     if not base.is_file():
         existing = R/"boundary_phase_training_no_corrector_parts.csv.gz"
         if existing.is_file():
@@ -38,17 +38,17 @@ def controls(native, dev, seeds):
     for seed in seeds:
         merged = native_rows[KEYS+["mse"]].rename(columns={"mse": "no_corrector"})
         finals = {}
-        for arm in (*ARMS, "simple", "parent"):
-            _, chosen = model_for(native, seed, arm)
-            normal = pd.read_csv(outpath(seed, arm, "normal", "parts", TAG))
+        for arm in (*arms, "simple", "parent"):
+            _, chosen = loader(native, seed, arm, tag=tag)
+            normal = pd.read_csv(outpath(seed, arm, "normal", "parts", tag))
             assert len(normal) == 144 and normal.weight_sha256.eq(chosen["sha256"]).all()
             merged = merged.merge(normal[KEYS+["mse"]].rename(columns={"mse": arm}), on=KEYS, validate="one_to_one")
             if arm == "parent":
                 continue
-            last, config = model_for(native, seed, arm, True)
+            last, config = loader(native, seed, arm, True, tag)
             final = normal
             if chosen["selected"] != config["steps"]:
-                path = outpath(seed, arm, "last", "parts", TAG)
+                path = outpath(seed, arm, "last", "parts", tag)
                 if not path.is_file():
                     vals, _ = rollout_rows(native, dev, last)
                     save(vals, path, config)
@@ -56,7 +56,7 @@ def controls(native, dev, seeds):
                 assert len(final) == 144 and final.weight_sha256.eq(config["sha256"]).all()
             finals[arm] = final.groupby(["condition", "file", "lo", "hi"]).mse.mean()
         for (lo, hi), table in merged.groupby(["lo", "hi"]):
-            by_re = aggregate(table, ["no_corrector", *ARMS, "simple", "parent"])
+            by_re = aggregate(table, ["no_corrector", *arms, "simple", "parent"])
             for condition, values in [("equal_Re", by_re.mean()), *by_re.iterrows()]:
                 summary.append(dict(seed=seed, lo=lo, hi=hi, condition=condition, **values.to_dict()))
         for (lo, hi), table in pd.DataFrame(finals).groupby(level=["lo", "hi"]):
@@ -64,8 +64,8 @@ def controls(native, dev, seeds):
                 rows = (-table).assign(field_energy=table[control])
                 fixed.append(dict(seed=seed, lo=lo, hi=hi, candidate="ordered", control=control,
                                   **gain_difference(rows, "ordered", control)))
-    pd.DataFrame(summary).to_csv(R/f"{TAG}_primary.csv", index=False)
-    pd.DataFrame(fixed).to_csv(R/f"{TAG}_fixed_paired.csv", index=False)
+    pd.DataFrame(summary).to_csv(R/f"{tag}_primary.csv", index=False)
+    pd.DataFrame(fixed).to_csv(R/f"{tag}_fixed_paired.csv", index=False)
 
 
 def losses(issues, target):

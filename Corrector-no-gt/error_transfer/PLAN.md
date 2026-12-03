@@ -74,6 +74,8 @@
 
 直接读取更早的一窗已发布速度，在主指标上相对同预算匹配 Simple 改善 +2.183%，相对近期同容量对照为 −0.014%，相对同一批旧帧乱序重训为 +0.011%。同权重单窗干预后，下一窗相对乱序的改善为 +0.0002%，相对替换为近期历史为 −0.003%。结束这组直接读取旧速度的验证，保留各臂的可恢复权重和逐窗干预结果。[自主闭环](results/delayed_history_paired.csv) · [后窗实算](results/delayed_history_42_probe_paired.csv)
 
+用完整的逐帧估计和学习的有符号边差分共同重建速度残差，相邻连接相对同预算 Simple 改善 +2.204%，相对同参数的逐帧独立为 −0.003%，相对长距离交错为 +0.033%。去掉边差分后，当窗相邻帧速度变化误差略低，下一窗整体误差差值仍在配对波动内。保留完整检查点，结束该固定时间图上的残差重建分支。[自主闭环配对](results/temporal_difference_release_paired.csv) · [下一窗原生采样干预](results/temporal_difference_release_42_probe_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)

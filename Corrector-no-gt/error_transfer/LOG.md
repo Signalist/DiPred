@@ -1,5 +1,26 @@
 # 帧间修正的开发记录
 
+## 用有符号帧间变化重建完整残差 · 2026-12-03
+
+每个预测帧先用初始观测、最近发布速度、当前原生预测及直接残差估计一个全分辨率修正。相同的逐帧特征两两输入有符号变化读出。令 `a` 为逐帧的残差估计，`D` 为所选时间边构成的差分矩阵，`d` 为学习到的差分增量。以 `‖c−a‖² + 0.5‖D(c−a)−d‖²` 的唯一最小解整体重建修正 `c`。无差分增量时逐帧估计原样通过，模型仍可用逐帧读出改变窗均值及每一帧。乱序组以相同输入和参数将前后十帧交错后建边，两端保持首尾物理帧。逐帧组将两路特征都取自本帧，两套读出独立影响本帧。三个模型均用各自实际完整发布场与真值的误差端到端训练。[模型与训练](temporal_difference_release.py)
+
+每组 77,596 个参数，Simple 77,496 个。各组共享源序列、六窗展开、240 次更新及每组 30,656 次训练去噪，并由相同的开发规则选中末步。求解核验的双精度误差低于 9×10⁻¹⁶，单帧干预只在有边连接的模型传播到其他帧。核验第二窗损失经冻结 DiPred 对第一窗实际发布场及变化读出权重的回传，每窗零起始的调用为 99、66、33、0。[调用与结构核验](results/temporal_difference_release_42_audit.json) · [训练预算](results/temporal_difference_release_budget.csv)
+
+在开发种子 42 的独立 400 帧滚动中，第 21–200 帧等 Re MSE，No Corrector 0.00037623，Simple 0.00031175，相邻连接 0.00030488。相邻组相对 Simple 降低 +2.204% [1.761%, 3.087%]，相对逐帧独立组为 −0.003% [−0.033%, +0.037%]，相对乱序重训为 +0.033% [−0.007%, +0.089%]，相对原完整模型为 +0.090% [−0.790%, +0.758%]。相对 Simple 的首窗、第 21–40、第 161–200、第 201–400 帧降幅为 0.221%、2.194%、3.332%、6.176%。三个开发 Re 主区间分别为 14.720%、1.831%、0.920%。[自主闭环配对](results/temporal_difference_release_paired.csv) · [分时段与工况](results/temporal_difference_release_primary.csv)
+
+在已训练相邻模型的共同到达历史上，将变化读出置零、更换边连接或保持同一增量幅值并反转物理顺序。每次仅干预一个窗口，并在第 2、5、9 窗的替代发布后实际重算下一窗。保持真实相邻连接相对置零，使当窗相邻帧变化 MSE 增加 0.0048%，下一窗整体 MSE 降低 +0.0217% [−0.0065%, +0.0538%]，下一窗相邻帧变化 MSE 增加 0.0140%。下一窗全部速度相对等能量反序为 −0.0107%。干预使用 2,112 次样本级去噪，单独计入离线诊断。当前改动未带来可辨别的独立闭环增益。[干预配对](results/temporal_difference_release_42_probe_paired.csv) · [逐轨迹](results/temporal_difference_release_42_probe_files.csv.gz) · [诊断预算](results/temporal_difference_release_42_probe_budget.json)
+
+A100 单样本交错运行 15 次，相邻组 200 帧中位延迟 86.10 ms，逐帧组 85.10 ms，Simple 74.02 ms。相邻组增量峰值显存 20.35 MiB，发布检查点 323,440 字节。[运行成本](results/temporal_difference_release_42_runtime.csv)
+
+从 `Corrector-no-gt` 运行，复用发布的完整模型与同预算 Simple。
+
+```bash
+source env.sh
+python -m error_transfer.temporal_difference_release audit
+python -m error_transfer.temporal_difference_release train
+python -m error_transfer.temporal_difference_release_score all
+```
+
 ## 更早已发布帧的独立贡献 · 2026-12-03
 
 在完整残差模型的全分辨率残差读出中加入较早的自主速度。第三个预测窗开始，原序组读取比当前输入早 20 帧的一整窗发布值。打乱组使用完全相同的 20 帧空间场，按发布时刻改变时间排列。近期对照在对应通道读取最近 20 帧。三组的前两个预测窗都沿用合法初始观测作为这一路输入，保留原网络的初始观测、最近历史及同次主干特征。折叠原网络的固定通道置换后，各组有 77,565 个参数，同容量 Simple 有 77,496 个。训练使用相同起点、240 次更新、六窗回传和每组 30,656 次样本级训练去噪。三组与 Simple 都选中末步。检查验证第三窗确实读取第一窗发布值，打乱逐格保留相同输入，第三窗损失能沿读出回到第一窗，每窗为一次零起始、99、66、33、0 去噪。[实现](delayed_history.py) · [调用和梯度核验](results/delayed_history_42_audit.json) · [训练预算](results/delayed_history_budget.csv)
