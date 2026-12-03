@@ -25,6 +25,8 @@ COMPARISONS = (
     ("wide_native", "wide_simple"), ("wide_released", "wide_simple"),
     ("rate_native", "wide_native"), ("rate_native", "wide_simple"),
     ("rate_native", "free_spatial"), ("rate_native", "simple"), ("rate_native", "no_corrector"),
+    ("rate_released", "wide_released"), ("rate_released", "wide_simple"),
+    ("rate_released", "free_spatial"), ("free_spatial", "wide_released"),
 )
 TERMS = ("mse", "raw_on_policy", "direct_gain", "mean_field", "within", "lag4")
 

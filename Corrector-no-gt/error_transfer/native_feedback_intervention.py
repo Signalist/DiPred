@@ -70,8 +70,9 @@ def summarize(data):
                 per_file = subset.groupby(["condition", "file", "arm"])[metrics].mean().unstack()
                 for metric in metrics:
                     for control in ("plain", "released"):
-                        values = -per_file[metric]
-                        table = values.assign(field_energy=-values[control])
+                        values = per_file[metric]
+                        table = pd.DataFrame({"native": values[control] - values.native,
+                                              "zero": 0., "field_energy": values[control]})
                         results.append(dict(role=role, family=family, anchor=anchor, interval=interval,
                                             metric=metric, control=control, **estimate(table, "native", role)))
     return pd.DataFrame(results)

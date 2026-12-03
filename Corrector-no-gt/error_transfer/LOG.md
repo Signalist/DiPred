@@ -4,6 +4,18 @@
 
 在真实多窗展开的正常发布损失之外，从第二个可微窗起，加权 0.5 的原生预测 MSE。原生调用沿模型自身发布的历史运行，由该损失通过冻结 DiPred 回传到前窗发布。匹配对照仅给同一批后窗的修正后 MSE 加相同权重。增量模型和宽 Simple 分别训练两种目标，保留相同样本、步数、优化器、源选择规则和部署入口。使用源中的实际两窗核验，梯度到达前窗发布和增量提案，后窗直接发布没有接入原生辅助损失，检查过程实际调用八次原生去噪。[训练实现](native_feedback_loss.py) · [梯度核验 42](results/native_feedback_loss_42_gradient.json) · [梯度核验 7](results/native_feedback_loss_7_gradient.json)
 
+四臂每种子均训练 360 次更新、780 个监督窗，其中 420 个后窗使用辅助损失。两个种子每臂分别执行 29,648 和 31,120 次样本级训练去噪。相对增加后窗发布权重，原生监督使开发第 21–200 帧的增量版 MSE 升 **0.134%** [0.040%, 0.221%]，宽 Simple 降 0.160%，区间跨零。外部档案主区间，增量版和宽 Simple 的 MSE 分别升 **1.093%、1.839%**，各自在自主历史上的后续原生误差也更高。增加后窗发布权重使宽 Simple 的外部主区间 MSE 比其普通训练版本低 **1.196%** [0.965%, 1.427%]。原无限幅空间版相对这一更强宽 Simple，开发和外部 MSE 分别低 **2.504%、1.113%**。相同后窗发布目标下，显式增量版相对宽 Simple 在开发低 3.869%，外部高 1.975%。[开发及源留出](results/native_feedback_loss_42_7_paired.csv) · [外部复测](results/native_feedback_loss_external_42_7_paired.csv)
+
+在同一合法历史上替换一次发布，量化由该发布诱发的下一窗原生误差。外部相对等权增加后窗发布损失，原生监督的增量版和宽 Simple 分别使下一窗原生 MSE 升 **0.048%** [0.017%, 0.074%] 和 **0.173%** [0.150%, 0.193%]。相对各自普通训练版，下一窗原生 MSE 分别降 0.399%、0.108%。因此原生监督能改变后续轨迹，后窗发布损失的匹配对照在这项干预中也有更好的外部结果。最终干预回放用 12,800 次样本级去噪，汇总列修复前另执行过同样规模的回放。[同历史结果](results/native_feedback_intervention_paired.csv) · [调用核验](results/native_feedback_intervention_audit.json)
+
+```bash
+source env.sh
+for seed in 42 7; do python -m error_transfer.native_feedback_loss --seed "$seed"; done
+python -m error_transfer.score_native_feedback_loss
+python -m error_transfer.score_native_feedback_loss --external
+python -m error_transfer.native_feedback_intervention
+```
+
 ## 同一 Corrector 内独立输出窗均系数和有符号变化 · 2026-12-03
 
 用当前窗口完整的合法驱动直接预测四个窗均系数。对逐物理帧积分所得系数去除其窗均，再加上直接读出的均值。补空间继续学习完整残差，训练保留各模型自主历史和全速度场监督。匹配重训包含逐点增量和空间隐状态两臂，每臂 6,231 参数、360 次更新、两个种子的实际训练去噪分别为 29,648 和 31,120 次。合成扰动改变有符号变化，窗均系数保持一致。两窗梯度从后窗损失到达前窗发布和增量提案权重。[模型](centered_patch_rate_state.py) · [预算与梯度](results/centered_patch_rate_state_42_audit.json)
