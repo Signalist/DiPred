@@ -2,7 +2,7 @@
 
 当前任务仅为 20 帧实测速度输入到接下来的 20 帧预测。训练、选模和评分均以一个预测窗为单位。每个样本使用原 DiPred 的一条 20 帧原生轨迹和四次原生去噪，从对应实测未来速度直接学习完整残差。主指标为第 1–20 帧全场 MSE，另报四段五帧区间、窗均误差、窗内波动和四帧差分。以相同观测、训练预算和选模规则比较 No Corrector、原始 Simple、容量匹配 Simple 以及空间、逐点、逐帧三个 Patch 版本。[单窗训练与评分](single_window_residual.py)
 
-直接低频状态监督后，同域的递推增益仍接近零，翼型的整窗 MSE 比同容量逐帧重训高 0.008%–0.012%。交换权重定位到联合训练的基础读出使翼型误差增加 1.08%–1.13%，接回原读出的状态分支只改善 0.033%–0.050%。已冻结的流动条件同帧模型仍是档案上的最佳参照，相对宽 Simple 的降幅为 7.44%–8.20%。保持 20→20 单轨迹和同预算的主要 Simple 对照，下一步保持相同直接读出进行分支监督，并对逐帧真实历史编码和局部状态估计分别做匹配消融。[外部配对](results/single_window_supervised_state_transfer_paired.csv) · [交换诊断](results/single_window_supervised_state_factorial_paired.csv)
+固定流动条件读出后，监督短实测历史的注意力观测器在既有翼型档案相对固定读出额外降约 0.05% 整窗 MSE，四帧速度差分约降 0.3%；同域整窗区间跨零。新增空间递推比等容量逐帧版稍弱。保持 20→20 和单轨迹，对后续信息源的优先判别是原生轨迹不同去噪阶段的内部特征，能否独立预测低频误差创新。选模只用源工况，以相同容量的最终速度特征、错位阶段及 Simple 比较，并区分可预测状态和传播增益。[外部整窗配对](results/single_window_frozen_observer_transfer_paired.csv) · [低频状态配对](results/single_window_frozen_observer_transfer_low_paired.csv)
 
 ## 既有多窗研究记录
 

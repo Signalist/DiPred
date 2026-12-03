@@ -1,5 +1,22 @@
 # 帧间修正的开发记录
 
+## 冻结同帧读出后的短历史状态观测 · 2026-12-03
+
+固定已发布的流动条件同帧读出及其所有参数。新观测器使用每个预测帧的原生速度和有符号四帧变化查询实测窗口，将各实测帧速度与相应的有符号变化加权读出。低频状态分支接受实际未来速度相对固定读出的剩余误差监督。四组各有 **708 个可训练参数，7,080 个总参数**。比较前一预测状态的空间递推、当帧空间混合及两者各自的错配实测条件重训。错配保留实测信号的分布并重排查询匹配到的值。复用同一 899 个源拟合窗、60 个源留出窗和两个种子的 480 次更新协议，容量匹配 Simple 为 7,103 参数。种子 42 的四组均选中零更新的初始检查点，种子 7 均选择 120 步。[训练与固定读出](single_window_frozen_observer.py) · [预算与回放](results/single_window_frozen_observer_verification.json)
+
+开发、同域历史的递推版相对固定读出仅改善整窗 MSE **0.00058%、0.00018%**，区间均跨零。相对同容量逐帧版，整窗误差分别高 0.00046%、0.00011%。相对容量匹配 Simple，整窗 MSE 分别降 **0.896%、0.209%**，历史区间跨零。[同域整窗配对](results/single_window_frozen_observer_paired.csv) · [同域低频指标](results/single_window_frozen_observer_low_paired.csv)
+
+在两个已研究翼型面板的首次及内段共 72 个起点，递推版相对固定读出的整窗 MSE 降 **0.044%–0.054%**，四帧速度差分 MSE 降 **0.293%–0.326%**。同容量逐帧版的整窗降幅为 **0.045%–0.055%**；递推相对逐帧的整窗 MSE 高 0.0010%–0.0013%。实测值与其测量帧的正确配对相对错位重训只改善 0.002%–0.003% 的整窗 MSE。同权重改变实测匹配的效果更小。递推版相对容量匹配 Simple 的档案整窗 MSE 降 **7.45%–8.17%**。脉冲核验中种子 7 的前帧状态确实影响邻接 Patch，并由同帧版本保留在原帧。[翼型整窗配对](results/single_window_frozen_observer_transfer_paired.csv) · [低频状态](results/single_window_frozen_observer_transfer_low_paired.csv) · [脉冲及输入](results/single_window_frozen_observer_transfer_verification.json)
+
+所有发布保持单轨迹和四次 DiPred 去噪。同一次 A100 单样本热启动测试的中位延时为容量匹配 Simple 14.843 ms、固定读出 14.833 ms、逐帧观测器 15.217 ms、递推观测器 17.295 ms。现阶段发布继续使用固定读出，观察器保留为状态估计实验。[计时](results/single_window_frozen_observer_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_frozen_observer
+python -m error_transfer.single_window_frozen_observer_transfer freeze
+python -m error_transfer.single_window_frozen_observer_transfer score
+```
+
 ## 单窗显式低频状态监督 · 2026-12-03
 
 在每个 4×4 Patch 的八个固定低频方向上，估计有符号残差状态。新增两层逐 Patch 编码器读取当前原生速度、原生四帧变化、实测窗口统计、逐帧实测速度及实测四帧变化。空间递推使用前一模型预测状态；逐帧对照以当帧状态使用同一空间核。新增监督直接来自真实未来速度投影，对窗内的低频状态和相邻帧变化分别加权 0.125。每个结构均重训只用完整场 MSE 的对应版本，四组各 **7,040 参数**。保持原 Simple 和历史宽 Simple 参照，并新增 **7,103 参数**的同结构 Simple，用相同 899 个源窗、两个种子、每种子 480 次更新。每个候选按 60 个源留出窗整窗 MSE 选检查点。种子 42 的四组均选初始检查点，种子 7 均选 480 步；第 6 帧局部脉冲在种子 7 的其他 Patch 上产生第 7 帧响应。[训练及推理](single_window_supervised_state.py) · [预算与回放](results/single_window_supervised_state_verification.json) · [状态脉冲](results/single_window_supervised_state_pulse.csv)
