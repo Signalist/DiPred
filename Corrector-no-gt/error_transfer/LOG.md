@@ -1,5 +1,18 @@
 # 帧间修正的开发记录
 
+## 冻结权重后的历史测试与推理核验 · 2026-12-03
+
+登记后在原 DiPred 历史测试的 12 个文件上评估，两个种子及全部对照此前只用各自的训练源与留出源选择。该历史组曾用于早期方案复核。两个可用起点各滚动 400 帧，每文件一个起点滚动 800 帧。历史第 21–200 帧相对 Simple 的 MSE 降幅为 **1.758%** [1.094%, 2.359%]，8/12 个文件改善。相对同容量逐帧重训、仅位移创新的递推、前一固定基底空间模型分别改善 **2.644%、0.415%、1.181%**。同权重关闭位移为 +0.116% [−0.058%, +0.357%]。相对 Simple 的首窗、第 161–200、201–400、401–800 帧 MSE 变化为 −0.566%、+2.505%、+3.541%、+6.021%。保留上一物理帧预测状态的模型在两个评估组都优于逐帧对照，位移本身的独立效应仍小。[冻结清单](results/frozen_moving_patch_registration.json) · [历史配对](results/frozen_moving_patch_42_7_paired.csv)
+
+新增预测入口从最初观测的 20 帧生成完整轨迹。两种子在开发集各 24 个起点的 400 帧回放，与研究评分的 960 个发布窗相比，MSE 最大绝对差为 3.49×10⁻¹⁰。每窗核对去噪标签 99、66、33、0。开发的交错同卡 200 帧计时在种子 7 为移动模型 166.94 ms、Simple 75.99 ms。[预测入口](moving_patch_forecast.py) · [逐窗核验](results/moving_patch_state_forecast_verification.json) · [计算计时](results/moving_patch_state_7_runtime.csv)
+
+```bash
+source env.sh
+python -m error_transfer.frozen_moving_patch score
+python -m error_transfer.verify_patch_forecast --moving
+python -m error_transfer.moving_patch_forecast prefix.npy prediction.npy --seed 42 --horizon 200
+```
+
 ## 两种子位移传播的闭环复核与收益路径 · 2026-12-03
 
 开发第 21–200 帧，位移传播相对匹配 Simple 的种子 42、7 改善分别为 1.455% 和 3.738%，按同文件合并为 **2.599%** [1.518%, 6.261%]，有 9/12 个文件改善。三组等 Re MSE 为无 Corrector 0.00037623、Simple 0.00037040、位移传播 0.00036077。相对前一固定基底空间模型改善 1.227% [0.358%, 4.033%]。第 401–800 帧改善 1.679% [−2.913%, 3.956%]。在三个源选择 Re，整体相对 Simple 改善 1.002% [−0.362%, 1.802%]。[双种子配对](results/moving_patch_state_42_7_paired.csv)
