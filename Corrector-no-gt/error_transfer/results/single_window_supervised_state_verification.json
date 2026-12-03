@@ -1,0 +1,36 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "code": "71e170a7a2c414c31aa1d2d780e4923cccb00f43120880018cd503f486dcba2d",
+  "initial": "52dc583a47624d256db559eafbe2cf43f810ef5cf8a1341be0d8c5b833590c36",
+  "frames": 20,
+  "calls": {
+    "fit": 3596,
+    "source_selection": 240,
+    "development": 192,
+    "historical": 192
+  },
+  "training_steps": 480,
+  "batch": 4,
+  "parameters": 7040,
+  "wide_parameters": 7103,
+  "low_weight": 0.125,
+  "max_replay_error": 0.0,
+  "output": "8bd3d85446c61e5ff2de400d41222fb6563e97d7b9c14413f69ca017be63f412",
+  "weights": {
+    "42": {
+      "state_recurrent": "ae0a0667b2fc7e322affaf309ad7893dc1f5312c1013dd48effd937fbc9eb8d4",
+      "state_direct": "6be14a2de69d4cdf6d58957cd89971eefaed33476cd5971fe3180d20b6dc93d3",
+      "recurrent_mse": "25688f6f79e9bcc2d98fbf534f2ef79fba3b304244b6d1453f165e495c6aca96",
+      "direct_mse": "95f39d13f4217fb29718a713da421f51e0ca304f82de7fe9a8d50776305608cf",
+      "capacity_simple": "580674271f0c9c545065c55290f8db079c1418967c36d3f0c0e4ad6518da91e3"
+    },
+    "7": {
+      "state_recurrent": "f67cf4073276b1f76a76748ad78dc03384a20719e28026b90ec723cff566a775",
+      "state_direct": "c8e61726f0acebf8bffc8f1d1b4e2876ba17b6bf650e7270eafd1627ad50d411",
+      "recurrent_mse": "c1a20abefad81f36af6617fcc267e5d41fdb332672b26b60f39f9371a7d41d2f",
+      "direct_mse": "1623dfe36de336f5cd1e1f570a5af9fc57bf3d0df29e9a0ab72b05dec6fd1007",
+      "capacity_simple": "c9c0b31f497cd4c4a66f590b490e37f39531cda1b043cf568a83b9b5f0dd7722"
+    }
+  }
+}

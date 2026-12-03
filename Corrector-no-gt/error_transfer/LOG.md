@@ -1,5 +1,23 @@
 # 帧间修正的开发记录
 
+## 单窗显式低频状态监督 · 2026-12-03
+
+在每个 4×4 Patch 的八个固定低频方向上，估计有符号残差状态。新增两层逐 Patch 编码器读取当前原生速度、原生四帧变化、实测窗口统计、逐帧实测速度及实测四帧变化。空间递推使用前一模型预测状态；逐帧对照以当帧状态使用同一空间核。新增监督直接来自真实未来速度投影，对窗内的低频状态和相邻帧变化分别加权 0.125。每个结构均重训只用完整场 MSE 的对应版本，四组各 **7,040 参数**。保持原 Simple 和历史宽 Simple 参照，并新增 **7,103 参数**的同结构 Simple，用相同 899 个源窗、两个种子、每种子 480 次更新。每个候选按 60 个源留出窗整窗 MSE 选检查点。种子 42 的四组均选初始检查点，种子 7 均选 480 步；第 6 帧局部脉冲在种子 7 的其他 Patch 上产生第 7 帧响应。[训练及推理](single_window_supervised_state.py) · [预算与回放](results/single_window_supervised_state_verification.json) · [状态脉冲](results/single_window_supervised_state_pulse.csv)
+
+相对同容量逐帧版，递推版开发整窗 MSE 降 **0.003%**，同域历史升 **0.010%**。额外状态监督相对同递推结构的仅全场 MSE 训练，在这两组的整窗增益分别为 0.005%、0.001%，区间均跨零。相对新增匹配 Simple，开发降 0.851%，同域历史降 0.180%，历史区间跨零。[同域配对](results/single_window_supervised_state_paired.csv) · [低频残差指标](results/single_window_supervised_state_low_paired.csv)
+
+冻结外部 72 个 20→20 样本后，递推版相对新增匹配 Simple 的翼型整窗 MSE 低 **5.67%–6.33%**，相对原始 Simple 低 **7.66%–8.12%**。递推版相对同容量逐帧版的 MSE 高 **0.008%–0.012%**，相对既有流动条件同帧读出高 **1.75%–1.95%**。状态监督相对同结构的仅全场 MSE 训练，翼型低频误差降 0.19%–0.21%，整窗只降 0.061%–0.064%。翼型复核覆盖同一 24 条已用轨迹的三个观测起点。[整窗配对](results/single_window_supervised_state_transfer_paired.csv) · [低频误差配对](results/single_window_supervised_state_transfer_low_paired.csv)
+
+在同一批翼型样本中交换初始化和联合训练后的读出权重，并分别控制新增状态分支。只保留联合训练后的基础读出，会使 MSE 相对初始化升 **1.08%–1.13%**；把已拟合的状态分支接回初始化读出，整窗 MSE 降 **0.033%–0.050%**。只打乱新编码器中的逐帧实测信号和实测变化时序，整窗变化在 0.004% 以内，区间均跨零。这是同权重和组件交换诊断。保留原同帧发布入口，下一轮先保持同一直接读出，独立训练状态观测分支，避免把基础读出共同漂移误计为状态质量。[组件交换诊断](single_window_supervised_state_factorial.py) · [交换配对结果](results/single_window_supervised_state_factorial_paired.csv)
+
+```bash
+source env.sh
+python -m error_transfer.single_window_supervised_state
+python -m error_transfer.single_window_supervised_state_transfer freeze
+python -m error_transfer.single_window_supervised_state_transfer score
+python -m error_transfer.single_window_supervised_state_factorial
+```
+
 ## 单窗条件化传播与误差状态可观测性 · 2026-12-03
 
 从上一轮的同帧空间读出生成八维局部残差系数。传播核根据固定项、一个预测帧余弦项和当前原生速度的两个局部平均分量变化。备用条件只含四个预测帧基函数。学习空间递推、逐点递推、同帧空间混合及对应的提前量对照，每组有 80 个新系数，总参数 6,372。核的局部绝对行和限于 0.65。训练使用相同 899 个源窗，全源线性响应拟合候选，60 个独立源留出窗用实际发布 MSE 选模。两种空间递推均选中零核；逐点递推的留出 MSE 相对零核降低约 0.000012%。同帧和跨帧各组的输入与参数数目匹配，宽 Simple 为 6,291 参数。[实现](single_window_condition_transport.py) · [源留出及系数](results/single_window_condition_transport_selection.csv) · [逐窗核验](results/single_window_condition_transport_verification.json)
