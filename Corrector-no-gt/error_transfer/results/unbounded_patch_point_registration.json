@@ -1,0 +1,63 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "weights": {
+    "42": {
+      "unbounded_patch_point_free_point_42.pt": "5c5fc0d995bd25fc50e2639aa24656874f558a94c00741ea62a071f23a462b8d",
+      "unbounded_patch_state_free_spatial_42.pt": "02c2f04bc758dffd595b410173544ccc8323be4e554961f589dde619d0e85611",
+      "unbounded_patch_state_free_instant_42.pt": "4cc8f74d682f97342c2f44eea92c8d9590d7445bd9817f156b8f59f74345b078",
+      "gated_patch_state_wide_simple_42.pt": "702e4a661c50f1217614c1297efc13a13e4b799bab639504f89b62c507f32900"
+    },
+    "7": {
+      "unbounded_patch_point_free_point_7.pt": "d5ebb8f998995e13744b06d756d5f1f252225da2deffe0b620e81e4a8103e0d9",
+      "unbounded_patch_state_free_spatial_7.pt": "cd283c4045d7095cf79b90f0ed95601dabf06ed2ee57fa8627cfe6abcfecf135",
+      "unbounded_patch_state_free_instant_7.pt": "0f302c89d5dad6461de4a37b95926c446e5923236d723fb55788d53762ea5cf9",
+      "gated_patch_state_wide_simple_7.pt": "6f5c5f54af8ec3a942021755a2e395626fca6aa9ab998791e94e17b72b7cba5f"
+    }
+  },
+  "references": {
+    "unbounded_patch_state_42_windows.csv.gz": "2d068bf578a31a5a0b10bcf2c275c88fc991de9fa5b379fc84426e31aaa51974",
+    "frozen_unbounded_patch_42_windows.csv.gz": "01d7d08797ce39fc5a769d7b959e08deb3b41ad9cb9fdafec4c860fbabfd9436",
+    "unbounded_patch_state_7_windows.csv.gz": "dfce078f424125aca3b20af84b0e062468337427fe9bff8576925ab6b72c24fa",
+    "frozen_unbounded_patch_7_windows.csv.gz": "297c84b0a8817d30176e81178ffbc63e4935e0b8de8dc46c847d3eae8b2f5e04"
+  },
+  "code": {
+    "score_unbounded_patch_point.py": "93f886d6d1a8036afcf622741d9e58ea6022995ee714050b102f4d058e1ce1f8",
+    "unbounded_patch_point.py": "8f92b5b11895ecc6fde9b039f1ffd16f42d0240d988d16c739d550ffd3711572",
+    "unbounded_patch_state.py": "e03ca5e1302b3ba3be551620f1eccdbfce491ac2c621818ee078ebbffd8fe872",
+    "train_signed_field.py": "7becab1145429bf0e84b1c3d73cb15f366f8cfe569fd87781e1bd26d18d13fae",
+    "score_signed_field.py": "82a6b647409ee39b95310df59c79750a0d04c397392c1c4c31e34f30552aa8cd",
+    "score_patch_tracking.py": "54d56582193f7dcbe7ca6412b29e12a0cabec2b091764b6694cbfb557f055aa5"
+  },
+  "seeds": [
+    42,
+    7
+  ],
+  "comparisons": [
+    [
+      "free_spatial",
+      "free_point"
+    ],
+    [
+      "free_spatial",
+      "same_point"
+    ],
+    [
+      "free_point",
+      "free_instant"
+    ],
+    [
+      "free_spatial",
+      "free_instant"
+    ],
+    [
+      "free_spatial",
+      "wide_simple"
+    ],
+    [
+      "free_point",
+      "wide_simple"
+    ]
+  ],
+  "prior_use": "Development and historical rollout files were used in the previous range comparison. The pointwise control is fitted and selected only on the registered source partitions."
+}
