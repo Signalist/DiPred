@@ -114,6 +114,8 @@
 
 直接学习同幅正负发布的后窗效应后，解码特征对源拟合 Re 的符号有 91.89% 幅值加权同向率，但对源留出 Re 为 44.41%，开发为 53.48%，均未超出等容量最终速度组。开发只换符号相对清零增加 0.071% MSE，相对最终速度差为 −0.012%，相对同文件错起点解码特征改善 0.014%。当前固定候选读出停止扩展。下一轮改变完整残差的训练分布，先检验横向空间反射后，冻结主干自身的变化和实际有符号残差变化各有多少，再决定是否用真实反射后的单轨迹历史做同预算闭环训练。[留出符号技能](results/phase_decoder_sign_skills_summary.csv) · [同历史效果](results/phase_decoder_sign_pooled.csv)
 
+直接横向反射让冻结主干在开发同历史的 MSE 增加 16.853%。训练中使用一半反射物理序列，同训练末步有序模型在反射开发降低 31.600%，原坐标主指标增加 1.098%，单帧及四帧差分仍未改善。逐帧和 Simple 的原坐标末步误差也分别增加 2.183%、3.456%。三个架构的开发选模均回到初始权重。停止扩大直接反射训练。若要检验反射先验能否迁移，优先保持主干使用原生坐标，仅在 Corrector 内变换已生成的速度和残差表达，以分辨空间等变性与反射引起的主干分布偏移。[冻结主干反射诊断](results/transverse_reflection_42_summary.csv) · [固定步数自主闭环](results/reflected_residual_training_42_fixed_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
