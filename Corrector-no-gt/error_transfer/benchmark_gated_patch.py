@@ -1,4 +1,6 @@
 """Interleave simple, moving, and gated predictors on identical single-record inputs."""
+import argparse
+
 import pandas as pd
 import torch
 
@@ -10,7 +12,7 @@ from .train_signed_field import R,load,paths as simple_paths
 
 
 @torch.inference_mode()
-def run():
+def run(unbounded=False):
     native=Native()
     data=fields([dict(records("development")[0],start=0)],0,20).contiguous()
     table=[]
@@ -23,11 +25,18 @@ def run():
                   wide_simple=(wide,wide_meta["weight"],gated_paths("wide_simple",seed)[0].stat().st_size),
                   moving=(moving,moving_meta["weight"],moving_paths("propagate",seed)[0].stat().st_size),
                   simple=(simple,simple_meta["weight"],simple_paths("simple",seed)[0].stat().st_size))
+        if unbounded:
+            from .unbounded_patch_state import UnboundedPatchState,paths as free_paths
+            free,free_meta=load("free_spatial",seed,UnboundedPatchState,free_paths)
+            arms["free_spatial"]=(free,free_meta["weight"],free_paths("free_spatial",seed)[0].stat().st_size)
         table.append(timing_rows(native,seed,arms,data))
     output=pd.concat(table,ignore_index=True)
-    output.to_csv(R/(TAG+"_interleaved_runtime.csv"),index=False)
+    suffix="_plus_unbounded" if unbounded else ""
+    output.to_csv(R/(TAG+"_interleaved_runtime"+suffix+".csv"),index=False)
     print(output.groupby(["seed","arm"])[["h200_ms","extra_peak_mib"]].median().to_string())
 
 
 if __name__=="__main__":
-    run()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--unbounded",action="store_true")
+    run(parser.parse_args().unbounded)

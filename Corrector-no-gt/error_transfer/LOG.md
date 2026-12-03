@@ -1,5 +1,31 @@
 # 帧间修正的开发记录
 
+## 将有符号系数与有界隐状态分开更新 · 2026-12-03
+
+从相同初始权重重新训练。前四个显式系数直接读取线性提案，后四个隐通道继续采用 tanh。状态保留门仍混合上一物理帧与当前提案。其余网络、参数、损失、采样与训练预算均与有界门控模型匹配。两个种子每臂各执行 29,648 和 31,120 次样本级训练去噪。重新限制同一权重的显式系数可运行相同的前向运算，初始化一致性和回夹等价经合成数据验证。[实现和匹配训练](unbounded_patch_state.py)
+
+开发第 21–200 帧，解除限幅的空间模型比原始 Simple 降低 **2.805%** [1.577%, 5.360%]，比等容量 Simple 降低 **2.786%**，比同结构无限幅逐帧重训降低 **1.208%** [0.293%, 2.811%]，比有界空间模型降低 **0.517%** [0.154%, 1.777%]。相同权重恢复限幅后，原版优势为 0.288% [0.230%, 0.331%]。三个留出源 Re 相对原始 Simple 为 +1.317%，相对有界空间为 −0.036%，两区间均跨零。开发长时第 401–800 帧相对原移动系数模型 MSE 升高 2.341% [0.114%, 4.184%]。[开发与留出源](results/unbounded_patch_state_42_7_paired.csv)
+
+历史原测试组在冻结后单独评分。第 21–200 帧相对原始 Simple、等容量 Simple、无限幅逐帧重训的 MSE 降幅分别为 **3.483%、3.158%、1.137%**。比有界空间模型降低 0.172%，比旧移动系数模型降低 1.756%。第 401–800 帧相对旧移动系数模型升高 3.270%，区间跨零。这批文件没有参与本模型拟合或选模，仍保留旧项目使用史。沿用同批次、同起点冻结对照的既有逐窗误差，单独回放新模型、新逐帧对照和同权重回夹，2026-12-03 的新历史评价另执行 23,040 次样本级去噪。[冻结清单](results/frozen_unbounded_patch_registration.json) · [历史验证](results/frozen_unbounded_patch_42_7_paired.csv)
+
+用于发现范围限制的外部档案上，第 21–200 帧相对原始 Simple 为 **+1.841%** [0.984%, 2.693%]，相对有界空间模型 **+1.808%** [1.135%, 2.512%]，相对同权重回夹 **+1.182%**。与同结构无限幅逐帧重训相比降低 8.441%，与既有移动系数模型近乎持平。相对有界空间模型的 1.808 个 MSE 百分点中，1.701 来自窗均值，0.107 来自窗内波动；物理四帧差分的整场 MSE 降低 0.971%。该档案结果属于范围诊断后的复测。[外部诊断复测](results/unbounded_patch_transfer_probe_42_7_paired.csv)
+
+在相同交错计时中，解除限幅版 200 帧单样本的 A100 中位耗时为 103.8、112.8 ms，移动系数版为 157.5、166.6 ms。推理入口从一次 20 帧观测重放两种子的 960 个 20 帧窗，核对每窗去噪序列 99、66、33、0，逐窗 MSE 与评分的最大绝对差约 2.33×10⁻¹⁰。[计时](results/gated_patch_state_interleaved_runtime_plus_unbounded.csv) · [推理核验](results/unbounded_patch_state_forecast_verification.json)
+
+```bash
+source env.sh
+for seed in 42 7; do
+  python -m error_transfer.unbounded_patch_state fit --seed "$seed"
+  python -m error_transfer.unbounded_patch_state score --seed "$seed"
+  python -m error_transfer.unbounded_patch_transfer_probe --seed "$seed"
+done
+python -m error_transfer.unbounded_patch_transfer_probe --summary 42 7
+python -m error_transfer.frozen_unbounded_patch score
+python -m error_transfer.benchmark_gated_patch --unbounded
+python -m error_transfer.verify_patch_forecast --unbounded
+python -m error_transfer.gated_patch_forecast prefix.npy prediction.npy --unbounded --horizon 200
+```
+
 ## 门控状态的外部复核与表示范围 · 2026-12-03
 
 在已登记的 16 个外部翼型文件上，以旧档案的单文件批次从 20 帧观测各自主滚动 800 帧。裸 DiPred 误差与原档案在重放容差内一致。按每个名义 Re 的文件配对，第 21–200 帧的门控空间版相对等容量 Simple 改善 **0.496%** [−0.103%, 1.119%]，相对原始容量 Simple 为 **+0.034%** [−0.428%, 0.545%]。相对同容量逐点与逐帧重训则分别改善 **2.873%、7.132%**，16 个文件逐一改善。空间门控版相对旧移动系数模型退化 **1.884%** [1.104%, 2.737%]；相对原始容量 Simple 的第 401–800 帧为 −2.532%，区间跨零。历史和外部档案有早期使用记录，本阶段冻结的模型与对照只在源文件拟合和选模。[评估登记](results/frozen_gated_patch_external_registration.json) · [外部配对](results/frozen_gated_patch_external_42_7_across_re_paired.csv)

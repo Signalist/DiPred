@@ -1,5 +1,6 @@
 """Check the range change on the same external archive that exposed the original limit."""
 import argparse
+import copy
 import json
 
 import numpy as np
@@ -20,6 +21,9 @@ def compare(seed):
     archive=Archive()
     native=Native()
     active={arm:load_model(arm,seed,UnboundedPatchState,paths) for arm in ARMS}
+    restored=copy.deepcopy(active["free_spatial"][0])
+    restored.cell.bound=True
+    active["free_reclipped"]=(restored,active["free_spatial"][1])
     measures=tracking_metrics(active["free_spatial"][0].basis)
     observations=[]
     for arm,(net,_) in active.items():
@@ -34,7 +38,7 @@ def compare(seed):
     previous=previous.assign(arm=previous.arm.replace({"spatial":"bounded_spatial","instant":"bounded_instant"}))
     frames=pd.concat([*observations,previous],ignore_index=True).assign(seed=seed)
     frames.to_csv(R/f"{TAG}_{seed}_windows.csv.gz",index=False)
-    verify=dict(seed=seed,backbone=sha(CHECKPOINT),source_reference=baseline["sha256"],new_calls=2*16*10*4,
+    verify=dict(seed=seed,backbone=sha(CHECKPOINT),source_reference=baseline["sha256"],new_calls=len(active)*len(archive.rows)*10*4,
                 weights={arm:ledger["weight"] for arm,(_,ledger) in active.items()})
     (R/f"{TAG}_{seed}_audit.json").write_text(json.dumps(verify,indent=2)+"\n")
     summary([seed])
@@ -47,7 +51,8 @@ def summary(seeds):
     frames=pd.concat(tables).reset_index()
     result=[]
     comparisons=(("free_spatial","bounded_spatial"),("free_instant","bounded_instant"),
-                 ("free_spatial","free_instant"),("free_spatial","moving"),("free_spatial","simple"))
+                 ("free_spatial","free_instant"),("free_spatial","moving"),("free_spatial","simple"),
+                 ("free_spatial","free_reclipped"))
     for name,lo,hi in (("first",0,20),("second",20,40),("main",20,200),("tail",160,200)):
         view=frames[(frames.t>=lo)&(frames.t<hi)]
         full=view.groupby(["condition","file","arm"]).mse.mean().unstack().mean()

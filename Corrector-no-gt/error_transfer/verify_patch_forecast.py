@@ -1,5 +1,6 @@
 """Compare the forecast entry point with archived per-origin results and count native stages."""
 import argparse
+from functools import partial
 import json
 
 import numpy as np
@@ -13,11 +14,16 @@ from .patch_coefficient_forecast import Forecast
 
 
 @torch.inference_mode()
-def run(moving=False,gated=False):
+def run(moving=False,gated=False,unbounded=False):
     forecast=Forecast
     tag="source_patch_chart"
     arm="energy_spatial"
-    if gated:
+    if unbounded:
+        from .gated_patch_forecast import Forecast as GatedForecast
+        forecast=partial(GatedForecast,unbounded=True)
+        tag="unbounded_patch_state"
+        arm="free_spatial"
+    elif gated:
         from .gated_patch_forecast import Forecast as GatedForecast
         forecast=GatedForecast
         tag="gated_patch_state"
@@ -67,5 +73,6 @@ if __name__=="__main__":
     model=parser.add_mutually_exclusive_group()
     model.add_argument("--moving",action="store_true")
     model.add_argument("--gated",action="store_true")
+    model.add_argument("--unbounded",action="store_true")
     args=parser.parse_args()
-    run(args.moving,args.gated)
+    run(args.moving,args.gated,args.unbounded)
