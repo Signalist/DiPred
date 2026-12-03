@@ -1,0 +1,61 @@
+{
+  "arm": "k1",
+  "comparisons": [
+    {
+      "batch": 4,
+      "cache_mse": 1.657369648455642e-05,
+      "calls": 16,
+      "entry_shape": [
+        4,
+        2,
+        20,
+        32,
+        64
+      ],
+      "features_live_vs_cache4_max": 0.0,
+      "forecast_vs_cache4_max": 0.0,
+      "live_mse": 1.657369648455642e-05,
+      "native_live_vs_cache4_max": 0.0,
+      "public_cli_vs_live_max": 0.0
+    },
+    {
+      "batch": 1,
+      "cache_mse": 1.524243998574093e-05,
+      "calls": 4,
+      "entry_shape": [
+        2,
+        20,
+        32,
+        64
+      ],
+      "features_live_vs_cache4_max": 0.0003002583980560303,
+      "forecast_vs_cache4_max": 7.1785179898142815e-06,
+      "live_mse": 1.5243432244460564e-05,
+      "native_live_vs_cache4_max": 6.0051679611206055e-06,
+      "public_cli_vs_live_max": 0.0
+    }
+  ],
+  "origins": [
+    {
+      "file": "10125_0.h5",
+      "origin": 0,
+      "re": 10142.0
+    },
+    {
+      "file": "10125_0.h5",
+      "origin": 189,
+      "re": 10142.0
+    },
+    {
+      "file": "10125_0.h5",
+      "origin": 378,
+      "re": 10142.0
+    },
+    {
+      "file": "10125_0.h5",
+      "origin": 567,
+      "re": 10142.0
+    }
+  ],
+  "seed": 42
+}

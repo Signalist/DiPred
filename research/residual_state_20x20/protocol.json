@@ -1,0 +1,13 @@
+{
+  "parent_corr": "28a7423e12a5b507c0d1171dfab95941dcbe2d1d",
+  "remote_pdf": "05b324e2c541afcc466e0ba1f00c59cb6c687a2e",
+  "local_pdf_additional_reading": "70c3c01f852ffbf2f50a569d30b6ec7894b0ea43",
+  "selection": "15 source-selection trajectories, equal trajectory mass. All checkpoints including step zero eligible. Reused development and historical sets are exploratory and kept out of fitting, budget choice and selection.",
+  "input": "Physical X and b and the six raw full/branch-contrast channel fields from the final three original denoising evaluations. Lossless 4x4 pixel unshuffle. Train-only normalization. No learned competitor or labels used in neural inputs.",
+  "target": "Physical target minus actual frozen prediction. For increments subtract the same frozen selected neural direct output. Identity weighting, common scalar 0.02 before squaring.",
+  "screen": "Identical allowed inputs, 16 spatial channels, same free-roll MSE, batch 12 and matched source order per branch seed. One-state, four-state, four-lag feedforward. Train direct to 1600 with checkpoints every 100. Screen incremental heads at 400-800 and extend if results depend on budget.",
+  "statistics": "Average origins and training seeds inside each original trajectory, then ratio of equal-trajectory mean physical MSE. Percentile paired bootstrap by trajectory, 5000 draws, seed 281. Descriptive selection intervals.",
+  "controls": "If either recurrence improves on frozen direct meaningfully, check at least three branch seeds under the same frozen direct, same-weight reset/mismatch, separately trained no-state and truncated-gradient arms for the promising lag order. Treat first-frame, centered and lag errors separately.",
+  "probe": "Fit matched low-dimensional linear readouts to the remaining direct residual from training only. Compare legal current feature with legal propagated state and lead/norm controls on held trajectories. Report fit/held and physical-frame segments. Oracle reads are isolated in diagnostics."
+}
+
