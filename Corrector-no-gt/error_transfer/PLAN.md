@@ -80,6 +80,8 @@
 
 固定增量幅值为前缀波动 3% 后，直接用后续窗实测速度训练完整模型，相对匹配 Simple 的主指标为 +2.214%，相对同容量当窗组为 +0.022%，相对倒序组为 +0.024%。经过实际重算，学得方向相对置零在源和开发的下一窗收益为 −0.074%、−0.031%。同幅值的实测下降方向仍有约 15% 的离线空间。冻结后窗模型的小样本隔离拟合在四个源起点的下一窗改善 +12.00%，同四文件的其他起点为 −0.64%。后续检验应区分对单个起点的拟合能力和合法观测对跨起点方向的辨识能力。[闭环比较](results/fixed_norm_future_residual_paired.csv) · [开发的真实下一窗干预](results/fixed_norm_future_residual_42_dev_ordered_probe_paired.csv) · [源拟合与迁移](results/fixed_norm_future_residual_42_isolated_fit_metrics.csv)
 
+将后窗误差与传播导数分开互换。开发两个底座中，保留本起点的误差，换成同文件 400 帧外的响应，仍改善下一窗 +15.46%、+17.12%；保留本起点响应、换误差则为 −42.34%、−41.02%。用可见速度或同次最终解码隐层直接训练未来误差后，开发误差差分约有 0.9% 的解释增益，实际经本轨迹导数回放的方向余弦为负。转向能辨认当前物理状态及未来误差符号的表征，避免继续扩大这组传播或简单后窗误差读出的试验。[误差与导数互换](results/feedback_factor_swap_paired.csv) · [可见输入误差读出](results/child_error_forecast_probe_intervention_paired.csv)
+
 ## 主要对照与投入门槛
 
 正式比较 No Corrector、Simple Res Corrector 和 Proposed Corrector。唯一主分母是公平匹配的 Simple Res Corrector。原始实现为三层 3D 卷积的 `SimpleCorrector`，同时读入最近 20 帧历史与原生单轨迹预测，直接学习物理速度残差，输出以固定系数 1 加回。其时间卷积已能读取相邻帧。新机制需要证明超出这一能力的独立作用。[原始实现](../../research/corrector_simple_baseline/model.py) · [训练协议](../../results/corrector_simple_baseline/PROTOCOL.md)
