@@ -1,0 +1,9 @@
+{
+ "seeds":[42,7,109],"lengths":[20,40,100,200,600],"block":20,"dt":0.02,"unit":0.02,
+ "registered_starts":[0,40,220,400,580,760],"A":"20 uses all nonoverlapping true history blocks. Longer A uses all legal registered starts. Common panel uses starts legal at all five lengths. Fit/selection/assessment are disjoint original files.",
+ "widths":[48,144,272],"lrs":[0.0004,0.0012],"screen":"Seed 42, first twelve fit files and all five validation files, 5 shuffled epochs, lengths 20 and 200. Choose width/LR minimizing mean relative validation MSE over these two lengths. Same LR screen for old model. Shared width avoids across-length capacity confounding.",
+ "training":"Without replacement every epoch. Fixed validation cadence one epoch. Keep best including zero initialization where applicable, and best through epoch 2 as short-budget control. At epoch 20 or 50 extend if best recent quarter improves over all preceding epochs by at least 0.25% relative physical MSE; cap at 100. Constant LR first 20 epochs, then x0.4 at each extension. Loss is raw physical residual MSE divided by 0.02 squared.",
+ "C":"20 plus best validation gain among 40 and 100, plus 200 (4 assessment rounds). 600 has one historical round. All supervised streams start at zero and use full nonoverlapping issues; all methods refresh together. One last complete issued block window, capacity one replay, initial optimizer reset per file. Select online lr on validation seed 42 across direct and DY, one AdamW update per reveal.",
+ "B":"After A, deploy A weights blockwise with prefix input. Same initial H and cached first block, each next raw block computed on the preceding issued block. Score instantaneous and inherited effects separately.",
+ "CI":"5000 whole-file paired resamples; training seeds fixed. No assessment tuning."
+}

@@ -35,6 +35,11 @@ def make():
     def flush():
         name = 'weights-%02d.tar.gz' % (len(parts) + 1)
         path = BUNDLE / name
+        if path.exists():
+            with tarfile.open(path, 'r:gz') as old:
+                if old.getnames() == pending:
+                    parts.append({'name': name, 'sha256': sha(path.read_bytes())})
+                    return
         with tarfile.open(path, 'w:gz', compresslevel=3) as archive:
             for h in pending:
                 blob = content[h].read_bytes()
