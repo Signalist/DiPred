@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import torch
 from .predict import Session
+from research.structured_residual.core import Native
 from .common import *
 
 
@@ -15,7 +16,7 @@ def measure(fn):
 def run():
     lock=read_json(OUT/'freeze.json')
     (h,b,y),ids,prev,t=stream('selection');rows=[]
-    for arm in ['C0']+lock['arms']:
+    for arm in ['C0']+lock['arms']+(['map'] if (OUT/'map-freeze.json').exists() else []):
         for adapt in ([False,True] if lock['allow_A1'] and arm in ('none','always','GF','latent','single','two','four') else [False]):
             s=Session(arm,42,adapt);p=[];r=[];peak=[]
             for i,case in enumerate(ids):

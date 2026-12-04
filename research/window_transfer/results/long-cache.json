@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "file": "cylinder-1781.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 2.513475675943302e-06,
+      "sha": "c6099437c30f827bf90e4e2032caf15b6f1c503d57f18c8b699cac73f35fae20"
+    },
+    {
+      "file": "cylinder-3843.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 1.9351895579332582e-05,
+      "sha": "78d122ccffec4bb7b49ba43c17be217534eff55d9cd3344c1e072cbcab91b250"
+    },
+    {
+      "file": "cylinder-5625.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 7.044923051424103e-05,
+      "sha": "bb339e6eac3a229995f18bd84a69c7618ae9ad4863d57feadf6cc53266846e57"
+    },
+    {
+      "file": "cylinder-8343.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0002255645495874187,
+      "sha": "160a74550eff155719fc041a81a1de0a81699ec748dd6ea70b0bc3e84f4703bd"
+    },
+    {
+      "file": "cylinder-10125.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0004220633350172919,
+      "sha": "dc0c157a6d98b6fe3159f98400ff34179358d69e143a409f63964e1360e58235"
+    },
+    {
+      "file": "cylinder-11812.h5",
+      "domain": "cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0006173513275309101,
+      "sha": "c84465281ff81bf01e49fdb89244cf2af25c43f2629be8121b318b42fcde7384"
+    },
+    {
+      "file": "controlled_cylinder-1781_0.5.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 3.5521451058602033e-06,
+      "sha": "c54379a879b1647c0c1f214094f5dbf21bd93606e08f75ad03383d48447fa391"
+    },
+    {
+      "file": "controlled_cylinder-3562_0.5.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 1.7133246305586434e-05,
+      "sha": "f137a7eb406a205cca7870d816bdb230774c2790a8de7fbf5b95e541a0fc4b31"
+    },
+    {
+      "file": "controlled_cylinder-4406_1.4.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.00014421250209520787,
+      "sha": "55255e9a29fafb8bb6ad35322bd4017186aa086f8ccb4aeee09a3a16186730c3"
+    },
+    {
+      "file": "controlled_cylinder-6281_1.4.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0001921294369778476,
+      "sha": "747fce837525349ac20577d2ee2400552c047ac3cb7363ce1b896adafe65acd2"
+    },
+    {
+      "file": "controlled_cylinder-8062_1.4.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0004144845621297023,
+      "sha": "7a52e8aa4552f5bcc4e21c5faf1b383cc371c22833b7123c1c72cd1f1788145b"
+    },
+    {
+      "file": "controlled_cylinder-9843_1.3.h5",
+      "domain": "controlled_cylinder",
+      "t0": 0.05,
+      "frames": 998,
+      "rounds": 4,
+      "movement": 0.0004664005253208345,
+      "sha": "5ed06645ed5990863c2e6afef906a0c3c5f9f10d3b68c5bf90d3e5eb1196ed89"
+    }
+  ],
+  "backbone": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "c669b780221c082edc01c4ae263fe936e7230a75",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+}

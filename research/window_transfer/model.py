@@ -12,7 +12,7 @@ SPECS={
     'PD':('P','D','signed','direct',1),'PF':('P','F','signed','direct',1),
     'GD':('G','D','signed','direct',1),'GF':('G','F','signed','direct',1),
     'bias':('G','F','bias','direct',1),'observed':('G','F','observed','direct',1),
-    'oldB':('G','F','oldB','direct',1),'none':('G','F','none','direct',1),
+    'map':('G','F','map','direct',1),'oldB':('G','F','oldB','direct',1),'none':('G','F','none','direct',1),
     'always':('G','F','none','direct',1),'latent':('G','F','signed','latent',1),
     'linear':('G','F','signed','linear',1),'single':('G','F','signed','nonlinear',1),
     'two':('G','F','signed','nonlinear',2),'four':('G','F','signed','nonlinear',4),
@@ -70,6 +70,7 @@ class Increment(nn.Module):
         if intervention=='zero':mr=torch.zeros_like(mr)
         if intervention=='reverse':mr=mr.flip((1,3))
         if intervention=='bias':mr=mr.mean((1,3,4,5),keepdim=True).expand_as(mr)
+        if intervention=='spatialmean' or self.representation=='map':mr=mr.mean((1,3),keepdim=True).expand_as(mr)
         if intervention in ('early','late'):
             mr=mr.clone()
             if intervention=='early':mr[:,:N//2]=0

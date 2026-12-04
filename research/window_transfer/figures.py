@@ -31,9 +31,10 @@ def run():
         m=restored('GF',seed)
         for i in torch.where(prev>=0)[0].split(4):
             hh,bb,mb,mr,valid,clock=(v[i] for v in args)
-            z=m.current(hh,bb)
-            _,w=m.read(z,m.source(hh,bb,mb,mr,None),clock,True)
-            maps.extend(w.cpu().numpy())
+            with torch.autocast(device_type="cuda",dtype=torch.bfloat16):
+                z=m.current(hh,bb)
+                _,w=m.read(z,m.source(hh,bb,mb,mr,None),clock,True)
+            maps.extend(w.float().cpu().numpy())
     maps=np.stack(maps)
     np.savez_compressed(OUT/'attention.npz',mean=maps.mean(0),sd=maps.std(0))
     fig,ax=plt.subplots(figsize=(6,5),layout='constrained')

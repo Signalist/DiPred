@@ -58,6 +58,13 @@ def access_interactions(w):
 
 def run(role):
     lock=read_json(OUT/'freeze.json');root=OUT/'scores'/role
+    dest=OUT/'analysis'/role;dest.mkdir(parents=True,exist_ok=True)
+    receipts={str(p.relative_to(root)):digest(p) for p in sorted(root.glob('*/*')) if p.is_file()}
+    signature=dict(inputs=receipts,code=digest(Path(__file__)))
+    done=dest/'complete.json'
+    expected=4+len(lock['arms'])+11+(6+int('four' in lock['arms']) if lock['allow_A1'] else 0)
+    assert len(receipts)==expected*len(SEEDS)*2
+    if done.exists() and read_json(done)==signature:return
     frames=[];leads=[]
     for p in sorted(root.glob('*/*.npz')):
         arm=p.parent.name;seed=int(p.stem)
@@ -109,6 +116,7 @@ def run(role):
                 ax.set(xlabel='Forecast lead (frames)',ylabel=units,title=cohort+' | '+group,xlim=(1,L))
                 ax.grid(alpha=.2);ax.legend(ncol=4,fontsize=8)
                 fig.savefig(dest/f'{cohort}-{group}-{key}.png',dpi=160);plt.close(fig)
+    save_json(done,signature)
     print('analyzed',role,flush=True)
 
 

@@ -21,11 +21,12 @@ def statistics(z,b,base,y,h):
     return out[0].cpu().numpy()
 
 
-def run_arm(role,src,arm,seed,adapt=False,intervention=None):
+def run_arm(role,src,arm,seed,adapt=False,intervention=None,supplement=False):
     (h,b,y),ids,prev,clock=src
     tag=arm+('-A1' if adapt else '')+('-'+intervention if intervention else '')
-    out=OUT/'scores'/role/tag;out.mkdir(parents=True,exist_ok=True)
-    saved=CACHE/'issued'/role/tag;saved.mkdir(parents=True,exist_ok=True)
+    namespace='supplement' if supplement else 'scores'
+    out=OUT/namespace/role/tag;out.mkdir(parents=True,exist_ok=True)
+    saved=CACHE/('issued-supplement' if supplement else 'issued')/role/tag;saved.mkdir(parents=True,exist_ok=True)
     filename=saved/(str(seed)+'.f32')
     if (out/(str(seed)+'.csv.gz')).exists() and filename.exists() and filename.stat().st_size==len(ids)*L*32*64*2*4:
         return

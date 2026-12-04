@@ -1,0 +1,150 @@
+{
+  "registration": {
+    "fit": [
+      "10125_0.h5",
+      "10125_10.h5",
+      "10125_15.h5",
+      "10125_20.h5",
+      "10125_5.h5",
+      "11400_0.h5",
+      "11400_10.h5",
+      "11400_15.h5",
+      "11400_20.h5",
+      "11400_5.h5",
+      "12675_0.h5",
+      "12675_10.h5",
+      "12675_15.h5",
+      "12675_20.h5",
+      "12675_5.h5",
+      "17775_10.h5",
+      "17775_15.h5",
+      "17775_20.h5",
+      "17775_5.h5",
+      "20325_0.h5",
+      "20325_10.h5",
+      "20325_15.h5",
+      "20325_20.h5",
+      "20325_5.h5",
+      "21600_0.h5",
+      "21600_10.h5",
+      "21600_15.h5",
+      "21600_20.h5",
+      "21600_5.h5",
+      "24150_0.h5",
+      "24150_10.h5",
+      "24150_15.h5",
+      "25425_0.h5",
+      "25425_10.h5",
+      "25425_15.h5",
+      "25425_20.h5",
+      "8850_0.h5",
+      "8850_10.h5",
+      "8850_15.h5",
+      "8850_20.h5",
+      "8850_5.h5"
+    ],
+    "selection": [
+      "16500_0.h5",
+      "16500_10.h5",
+      "16500_15.h5",
+      "16500_20.h5",
+      "16500_5.h5"
+    ],
+    "assessment": [
+      "26700_0.h5",
+      "26700_10.h5",
+      "26700_15.h5",
+      "6300_0.h5",
+      "6300_10.h5",
+      "6300_15.h5",
+      "6300_20.h5",
+      "6300_5.h5",
+      "7575_10.h5",
+      "7575_15.h5",
+      "7575_20.h5",
+      "7575_5.h5"
+    ],
+    "external": [
+      "foil-13906_10.0.h5",
+      "foil-13906_15.0.h5",
+      "foil-13906_5.0.h5",
+      "foil-17812_0.0.h5",
+      "foil-3750_15.0.h5",
+      "foil-7656_0.0.h5",
+      "foil-7656_15.0.h5",
+      "foil-7656_20.0.h5"
+    ],
+    "long": [
+      "controlled_cylinder-1781_0.5.h5",
+      "controlled_cylinder-3562_0.5.h5",
+      "controlled_cylinder-4406_1.4.h5",
+      "controlled_cylinder-6281_1.4.h5",
+      "controlled_cylinder-8062_1.4.h5",
+      "controlled_cylinder-9843_1.3.h5",
+      "cylinder-10125.h5",
+      "cylinder-11812.h5",
+      "cylinder-1781.h5",
+      "cylinder-3843.h5",
+      "cylinder-5625.h5",
+      "cylinder-8343.h5"
+    ]
+  },
+  "backbone": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "1e79b899789dcacb5f51cb525f75ef4a91ebac87",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "fit_norm": {
+    "mean": [
+      0.17110904111433933,
+      -0.0005765264811593109
+    ],
+    "sd": [
+      0.11433041212758745,
+      0.016825517077620967
+    ],
+    "pixels": 70901760,
+    "files": 41
+  },
+  "parent_locks": {
+    "fit-cache.json": "f249fb124d820a82fc70f2bf503c8e31b233741252fa51317135841ccc1dd40a",
+    "selection-cache.json": "d7d0cc817419d050330052687c02d8532c9d82fc562c5a396d8da487fd108430",
+    "assessment-cache.json": "57199772f2fb1aec6886884fe2a4760a141644dcac8fe03eb3253bf5cf7b0a98",
+    "external-cache.json": "507a71c510c5d395e4217d9f657f288ea59c6704fbe6522c471207e90ee58a30",
+    "external-stream.json": "bacf775d5f820d5ed43f81968f77f90aef8eb2491579e854f8eed0bda976194d",
+    "selection.json": "716b5a3b12ccb5af53504ab9f0935c4d1e19e8b5d48ac02ca4bb452b65b11b98",
+    "C-lock.json": "3f6c752e6141d4e819b7e7a0d52f7ddfafbf3740723dd8a1f249fe1e91ed7f0b"
+  }
+}

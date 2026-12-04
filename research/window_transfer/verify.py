@@ -12,6 +12,10 @@ from .train import path
 def check_fits():
     lock=read_json(OUT/'freeze.json')
     assert lock['protocol']==digest(HERE/'protocol.json') and lock['panels']==digest(OUT/'panels.json')
+    if (OUT/'map-freeze.json').exists():
+        extra=read_json(OUT/'map-freeze.json')
+        assert extra['original']==digest(OUT/'freeze.json')
+        lock['arms']=lock['arms']+['map'];lock['weights'].update(extra['weights'])
     receipts=[];curves=[]
     for arm in lock['arms']:
         for seed in SEEDS:

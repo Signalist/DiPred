@@ -1,0 +1,131 @@
+{
+  "boundaries": [
+    {
+      "arm": "linear",
+      "repeat_spread": 1.1657341758564144e-15,
+      "schedule": [
+        0
+      ],
+      "physical_end_anchored": true
+    },
+    {
+      "arm": "single",
+      "repeat_spread": 0.10830231261067101,
+      "schedule": [
+        0
+      ],
+      "physical_end_anchored": true
+    },
+    {
+      "arm": "two",
+      "repeat_spread": 0.1178605592430844,
+      "schedule": [
+        0,
+        100
+      ],
+      "physical_end_anchored": true
+    },
+    {
+      "arm": "latent",
+      "repeat_spread": 0.09404704925020282,
+      "schedule": [
+        0
+      ],
+      "physical_end_anchored": false
+    }
+  ],
+  "sessions": [
+    {
+      "arm": "PD",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "PF",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "GD",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "GF",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "none",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "always",
+      "cold_equals_base": false,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 1,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "bias",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "observed",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "oldB",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "latent",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "linear",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "single",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    },
+    {
+      "arm": "two",
+      "cold_equals_base": true,
+      "future_does_not_change_issue": true,
+      "first_reveal_steps": 0,
+      "issued_second_changed": true
+    }
+  ],
+  "backbone_calls": 20
+}

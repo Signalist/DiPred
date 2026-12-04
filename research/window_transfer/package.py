@@ -10,9 +10,18 @@ from .verify import mmap
 
 def weights(mode):
     lock=read_json(OUT/'freeze.json')
+    if (OUT/'map-freeze.json').exists():
+        extra=read_json(OUT/'map-freeze.json')
+        assert extra['original']==digest(OUT/'freeze.json')
+        lock['arms']=lock['arms']+['map'];lock['weights'].update(extra['weights'])
     for arm in lock['arms']:
         pkg=OUT/'models'/(arm+'.tar.gz')
-        if mode=='create':
+        matches=False
+        if mode=='create' and pkg.exists():
+            with tarfile.open(pkg) as a:
+                matches=all(hashlib.sha256(a.extractfile(rel).read()).hexdigest()==lock['weights'][rel]
+                            for rel in (f'fits/{arm}/{s}/best.pt' for s in SEEDS))
+        if mode=='create' and not matches:
             pkg.parent.mkdir(exist_ok=True)
             with tarfile.open(pkg,'w:gz',compresslevel=3) as a:
                 for s in SEEDS:
