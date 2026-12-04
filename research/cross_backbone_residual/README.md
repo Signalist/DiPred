@@ -43,6 +43,9 @@ python -m "$pkg.study"
 python -m "$pkg.budget_extension"
 python -m "$pkg.evaluate"
 python -m "$pkg.rollout"
+python -m "$pkg.long_fit"
+python -m "$pkg.rollout_summary"
+python -m "$pkg.audit_rollout"
 python -m "$pkg.mechanism" dev test
 python -m "$pkg.shared_error" dev test
 python -m "$pkg.summary"
@@ -61,3 +64,5 @@ python -m "$pkg.audit"
 ## 20→200 连续外推
 
 只给初始 20 帧。分块滚动时把全部 20 帧预测回填；逐帧滚动时只发布并回填第一个提前量，再移入下一步。每种步幅均独立跑原始主干、只修正输出、修正输出并回填三条路径。采用相同源验证选好的 3×3 无历史残差读出。三次起报互相独立，同一文件内等权，再按完整文件等权。训练仍是原来的 20 帧任务。仓库附逐提前量物理误差及全场 SHA，本机完整归档在 `.cache/cross-backbone-residual/rollout`。[长滚动实现](rollout.py) · [汇总](results/rollout-matrix.csv) · [分块曲线](results/rollout.png)
+
+另在三个主要主干上用训练轨迹拟合十段 1×1 读出。每段在所属策略自己生成的历史上训练，以该段真值监督。整个 200 帧的验证 MSE 选择共同岭系数。逐段修正权重、原始训练和验证误差、逐文件长滚动误差均可复核。[长滚动训练](long_fit.py) · [权重](results/rollout-weights) · [对比矩阵](results/rollout-trained-matrix.csv) · [独立全场审计](results/rollout-audit.json)

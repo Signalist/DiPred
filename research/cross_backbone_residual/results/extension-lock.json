@@ -1,0 +1,75 @@
+{
+  "weights": {
+    "dipred-conv3-42-adam.pt": "9050ceb5380a2c52159b28e8f98f9ece2030233c8a8f1c582990950093b6f784",
+    "dipred-conv3_state-42-adam.pt": "8b0249a2dded276061b8a5587624277159f8a54f1277f2c6721739c8ddb037f4",
+    "dipred-conv3_none-42-adam.pt": "cc9efabaabcf96db62272b9daeb482cf4c09de72bd253f24f0a728bb981d72f1",
+    "dipred-conv3-7-adam.pt": "044a9c06fc9b9813a89b7df24f28279034adf1c831e92d8985f780ac4cef2448",
+    "dipred-conv3_state-7-adam.pt": "42d195a11d56175e31cea774c75568ea66d61de477d3ac9e1f560c767cbece16",
+    "dipred-conv3_none-7-adam.pt": "729db5cba571b46c8aa611e8a5750f8def626a576062513be074d01c77f3f581",
+    "dipred-conv3-109-adam.pt": "b9caf39a53c8ed31be0fe6b02b46b2b4a2d433029adb619d4ee9fce89f940799",
+    "dipred-conv3_state-109-adam.pt": "490059789d4066f13d4d06311ca28103263ad33a46a39aa8478dc76568fc3623",
+    "dipred-conv3_none-109-adam.pt": "b7ceb260ac2e7a500eb06700bcefd4fa8c198a383785ae66011f10a0d641d260",
+    "dipred-attention-42-long.pt": "498d426da4c39d13d65de607fa6cc5960199215782a9c4ffae916a2549e6d318",
+    "dipred-conv3-42-long.pt": "3b2e5bc710c17946bffbd80579b00c9ad468adc860244a3671cc2d4414348a8c",
+    "delta_fourstep-conv3-42-adam.pt": "3f1d5c0b77c98673ca36f17b398553ab9025013680954c1b3f6a135916de1759",
+    "delta_fourstep-conv3_state-42-adam.pt": "6618402aad9ad115b9b4ea45881765ea68321ee310b8944df2b6ad3cf81079da",
+    "delta_fourstep-conv3_none-42-adam.pt": "00bfabb1d694c59519d2edcc531245e25bb35cdbbfce2453a7f3daa76c615143",
+    "delta_fourstep-conv3-7-adam.pt": "cf08fd6bfe707fc6259b451b2aec28a8cf1f883448a06a05fa88789e29fe66c2",
+    "delta_fourstep-conv3_state-7-adam.pt": "286bf9185eeed7e3cbe25cab2102ccb69a5f38315b5b289130ba151f1f30c1c9",
+    "delta_fourstep-conv3_none-7-adam.pt": "858905fc38b482b723da3ceac76012d505ccc3055ee818c2d0e23ab5b50d4407",
+    "delta_fourstep-conv3-109-adam.pt": "d192e7e9609e3d8fa2b1b32d360a03f1f57652bb3797e099d5e4458a8fcaff7a",
+    "delta_fourstep-conv3_state-109-adam.pt": "ef2e00463d38d0e7cc43dc75a9209c6a26894d2d52ee2c3dcefca42b7fbb8e68",
+    "delta_fourstep-conv3_none-109-adam.pt": "b0261913326efaea54a7bce59405b593f7bdfacbbfb4777bf0884e13b2047500",
+    "delta_fourstep-attention-42-long.pt": "03dfee52d7e768a637a83a3af42585f2015bf68ce2ff6aed846571a957233e0c",
+    "delta_fourstep-conv3-42-long.pt": "4b0a1464dde827c19df7bf0b61ebcba96eed4ea56a05d9cdd66d6f13cc9dc188",
+    "delta_cnn-conv3-42-adam.pt": "ea2e3415e77e8c13b55dd581226181d23c7fd621135abae681959c927dc02e76",
+    "delta_cnn-conv3_state-42-adam.pt": "cbfdfab492c5b93fedd735ba3c13c72a5216637d0adf70e9e1b5a4fa121a4f17",
+    "delta_cnn-conv3_none-42-adam.pt": "76bb2ab136bd6ce9de410688865a1f7591e8f25e2c657d33ae2700a8aff17398",
+    "delta_cnn-conv3-7-adam.pt": "4f868e940105ae65c3f7adfafb8264d57f1a3c9ba5e63c534f4371997d8f88f2",
+    "delta_cnn-conv3_state-7-adam.pt": "8d11731ad7d0ed8229acb25794d86a16d51b05c6bd3fb165d0b9168e4f4efe3d",
+    "delta_cnn-conv3_none-7-adam.pt": "fc35e91813caceeaeabb88dd319177c9e04666d2ff5322ef51f8f485b5bd8525",
+    "delta_cnn-conv3-109-adam.pt": "2fe741ca8afd45d7b9a841e649c2bd651f97329207ca8229785ced01558aba2c",
+    "delta_cnn-conv3_state-109-adam.pt": "15286bd97a48e167a06d8d26f4b554a455207876cce61f48d6278a6cb81ef801",
+    "delta_cnn-conv3_none-109-adam.pt": "0f70eaa949b16947c918ce3ff95bf7ed48246bbbadb54c9a06ad21e05ce3c49c",
+    "delta_cnn-attention-42-long.pt": "2c844d3bdcb3848fb252d3d32db7a6bffde8124368e4ae7554bba1720babde7a",
+    "delta_cnn-conv3-42-long.pt": "3f956f8b251f4367dc5bcaf0ddc5f82dd9cb940abf9d510a23b2c42693f80363"
+  },
+  "decisions": [
+    {
+      "back": "dipred",
+      "kind": "attention",
+      "more_seeds": false,
+      "validation_gain_points": -0.09229348198559569
+    },
+    {
+      "back": "dipred",
+      "kind": "conv3",
+      "more_seeds": false,
+      "validation_gain_points": 0.33358868810771974
+    },
+    {
+      "back": "delta_fourstep",
+      "kind": "attention",
+      "more_seeds": false,
+      "validation_gain_points": -0.4039354555218791
+    },
+    {
+      "back": "delta_fourstep",
+      "kind": "conv3",
+      "more_seeds": false,
+      "validation_gain_points": 0.19742818331060819
+    },
+    {
+      "back": "delta_cnn",
+      "kind": "attention",
+      "more_seeds": false,
+      "validation_gain_points": -0.18116072906071773
+    },
+    {
+      "back": "delta_cnn",
+      "kind": "conv3",
+      "more_seeds": false,
+      "validation_gain_points": 0.22894454694488986
+    }
+  ]
+}

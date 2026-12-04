@@ -45,5 +45,15 @@
     ],
     "corrector": "locked source-only spatial_none ridge on each backbone, three arms share weights, 20-frame fit, no new observations or residual labels during any rollout",
     "averaging": "equal channel, lead, origin, file; dev and test separate"
+  },
+  "long_fit": {
+    "scope": "Exploratory follow-up after the original 20-frame readouts had been evaluated on DiPred 20-to-200. Freeze the following design before examining its held results.",
+    "backbones": [
+      "dipred",
+      "delta_fourstep",
+      "delta_cnn"
+    ],
+    "data": "same source trajectories, fit starts at frame 200, every 40 frames within the cached 30-window tape where a full 200-frame future exists; independent source validation file set; held origins and raw predictions exactly as the stride-20 rollout",
+    "fit": "ten sequential 1x1 residual regressions per policy. Each individual network sees only its own simulated 20-frame history and the raw next block. Train labels supervise each block; never feed a future truth back. output_only trains on the raw path; feedback trains on its own corrected path. Common ridge over ten blocks picked on whole-horizon validation MSE from {0.0001,0.01,1} separately per backbone and policy."
   }
 }

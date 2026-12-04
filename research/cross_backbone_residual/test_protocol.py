@@ -90,3 +90,22 @@ def test_feedback_uses_only_issued_frames():
         assert torch.equal(out["output_only"].flatten(),20+lead)
         assert torch.equal(out["feedback"].flatten(),20+lead+(lead-1)//stride)
     assert initial.flatten().tolist()==list(range(20))
+
+def test_grouped_issuance_preserves_independent_file_histories(tape):
+    from .evaluate import predict_group
+    from .linear import FOLDER, LinearHead
+    w=tape["w"][:6].cuda()
+    net=predictor("dipred")
+    head=LinearHead(torch.load(FOLDER/"dipred-spatial_r-0-ridge.pt")).cuda().eval()
+    models={"spatial":(head,0)}
+    def streams():
+        return [Stream(w[j:j+1],str(j),net,models) for j in (0,2)]
+    grouped, separate=streams(),streams()
+    for i in (0,1,2):
+        outputs=predict_group(grouped)
+        for j,(g,s) in enumerate(zip(grouped,separate)):
+            reference=s.predict()
+            assert torch.equal(outputs["raw"][j:j+1],reference["raw"])
+            torch.testing.assert_close(outputs["spatial"][j:j+1],reference["spatial"],atol=1e-6,rtol=2e-5)
+            y=w[i+2*j+1:i+2*j+2]
+            assert torch.equal(s.reveal(y),g.reveal(y))
