@@ -66,13 +66,15 @@ def path_stats(back,role,fold):
     return WORK/f"{back}-{role}-{fold}.pt"
 
 @torch.no_grad()
-def collect(back,role):
+def collect(back,role,benchmark=False):
     ids=folds()
     ck=previous(back);mu=ck["mu"].cuda();s=ck["scale"]
-    bank=Bank(role,back)
+    load_start=time.perf_counter();bank=Bank(role,back);torch.cuda.synchronize()
+    load_seconds=time.perf_counter()-load_start;times=[]
     for fold in (range(5) if role=="fit" else [0]):
         path=path_stats(back,role,fold)
-        if path.exists():continue
+        if path.exists() and not benchmark:continue
+        t=time.perf_counter()
         # Intercept, Z 720, previous residual 360, earlier observation 360,
         # spatially averaged previous residual 40, supervised target 40.
         gram=torch.zeros(1521,1521,dtype=torch.float64,device="cuda")
@@ -85,7 +87,15 @@ def collect(back,role):
             spatial=pixels(r.mean((-1,-2),keepdim=True).expand_as(h))
             v=add_bias(torch.cat([local,spatial,pixels((bank.y[group]-b)/s)],1)).double()
             gram.addmm_(v.T,v)
-        torch.save(gram.cpu(),path);print("moments",back,role,fold,len(indices),flush=True)
+        torch.cuda.synchronize()
+        times.append(dict(back=back,role=role,fold=fold,windows=len(indices),seconds=time.perf_counter()-t,
+                          bank_load_seconds=load_seconds))
+        if benchmark:
+            saved=torch.load(path,map_location="cuda")
+            torch.testing.assert_close(saved,gram,rtol=2e-12,atol=1e-6)
+        else:torch.save(gram.cpu(),path)
+        print("moments",back,role,fold,len(indices),flush=True)
+    return times
 
 def verify():
     paired=pd.read_csv(PRIOR/"paired.csv");matrix=pd.read_csv(PRIOR/"matrix.csv")

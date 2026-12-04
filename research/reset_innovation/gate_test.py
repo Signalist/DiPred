@@ -9,6 +9,14 @@ from .innovation import flow,aux_fields
 from .matched import spatial
 from .evaluate import metrics
 
+def correction(ck,h,b,r,state=None):
+    if state is None:state=int(torch.bucketize(flow(h),ck["bounds"]))
+    z=base_features(h,b,ck["mu"],ck["scale"])
+    a,g0=aux_fields(ck["aux"],z);u=r/ck["scale"]-a
+    w=ck["weights"][state]
+    t=spatial(u.flatten(1,2),w[1:])+w[0][None,:,None,None]
+    return (g0+t.reshape_as(b))*ck["scale"]
+
 @torch.inference_mode()
 def panel(back,role):
     ck=torch.load(OUT/f"gate-{back}.pt",map_location="cuda")
@@ -29,11 +37,7 @@ def panel(back,role):
                 assert fingerprint(h)==ticket.history and fingerprint(b)==ticket.raw
                 state=int(torch.bucketize(flow(h),ck["bounds"]));p=b
                 if j:
-                    z=base_features(h,b,ck["mu"],ck["scale"])
-                    a,g0=aux_fields(ck["aux"],z);u=(h-old)/ck["scale"]-a
-                    w=ck["weights"][state]
-                    t=spatial(u.flatten(1,2),w[1:])+w[0][None,:,None,None]
-                    p=b+(g0+t.reshape_as(b))*ck["scale"]
+                    p=b+correction(ck,h,b,h-old,state)
                 pred[j]=p[0].cpu().numpy();pred.flush()
                 rec.append(dict(file=file,window=j+1,history=ticket.history,raw=ticket.raw,published=fingerprint(p)))
                 y=field(src,start+(j+1)*20)[None].cuda()

@@ -19,7 +19,7 @@ def paired(q,extra=()):
     outputs=[]
     for key,v in q.groupby(cols):
         x=v.pivot(index="file",columns="arm",values="mse")
-        ids=np.random.default_rng(7342).integers(len(x),size=(5000,len(x)))
+        ids=np.random.default_rng(2419).integers(len(x),size=(5000,len(x)))
         for name,y in x.items():
             for ref in ("raw","base_none","base_full","old_joint","g0","earlier_observation"):
                 a=y.to_numpy();b=x[ref].to_numpy()

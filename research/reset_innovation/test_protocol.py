@@ -49,3 +49,31 @@ def test_equivalent_coordinate_identity(example):
     direct=apply(h,wh+wr)+apply(b,wb)-apply(old,wr)+c[None,:,None,None]
     expected=sum(components(h,b,h.double()-old.double(),(wh,wb,wr,c)))
     torch.testing.assert_close(direct.reshape_as(b),expected,rtol=1e-9,atol=1e-12)
+
+def test_recreated_reference_fields_match_historical_archive():
+    import h5py
+    import numpy as np
+    import pandas as pd
+    from .common import CACHE,RAW,PRIOR,rows,field,predictor,layout,WORK
+    from .references import reference_models
+    from .evaluate import reference_labels
+    from research.cross_backbone_residual.evaluate import Stream,predict_group
+    back="dipred";role="dev";group=rows(role)[:6];net=predictor(back)
+    labels=reference_labels();models=reference_models(back);streams=[]
+    for r in group:
+        start,_=layout(role,r)
+        with h5py.File(RAW/r["file"]) as f:h=field(f,start)[None].cuda()
+        streams.append(Stream(h,r["file"],net,models))
+    receipts=pd.read_csv(PRIOR/f"issues-{role}-{back}.csv.gz").set_index(["file","window"])
+    for j in (0,1):
+        fields=predict_group(streams)
+        for i,st in enumerate(streams):
+            path=CACHE/"issued"/role/back/(st.file+".npy")
+            if path.is_file():
+                names=receipts.loc[(st.file,j+1),"methods"].split()
+            else:
+                path=WORK/"references"/role/back/(st.file+".npy");names=list(labels.values())
+            expected=np.load(path,mmap_mode="r")
+            for label in labels.values():
+                np.testing.assert_array_equal(fields[label][i].cpu().numpy(),expected[j,names.index(label)])
+            with h5py.File(RAW/st.file) as f:st.reveal(field(f,start+(j+1)*20)[None].cuda())

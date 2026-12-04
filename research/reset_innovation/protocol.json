@@ -1,0 +1,30 @@
+{
+  "reference": "8b30333dddf6ec1c016045a351ac21e84ad47814",
+  "roles": {
+    "fit": "47 prior backbone training trajectories strictly after the first 200 fitted frames",
+    "val": "10 calibration trajectories",
+    "dev": "12 historically exposed development trajectories",
+    "test": "12 historically exposed test trajectories, also development evidence"
+  },
+  "stream": "20 observed, 20 predicted, archive raw and corrected before truth, dt 0.02, 32x64, raw cold; carry raw error Y-B",
+  "weights": "uniform pixels/channels/leads and warm windows in source fit; equal complete files on evaluation, matched 5000-file bootstrap draws",
+  "ridges": [
+    0,
+    0.00001,
+    0.001,
+    0.01
+  ],
+  "baseline": "locked historical validation winners; unpenalized OLS reported separately",
+  "sources": [
+    "current observed history",
+    "current frozen forecast",
+    "one of previous raw residual, previous frozen forecast, earlier physical observation",
+    "intercept"
+  ],
+  "folds": "whole files, five folds, permutation seed 4317; nested auxiliary and incremental fits exclude outer file",
+  "auxiliary": "fixed ridge .001, scaled using own fit folds; predicts previous R and next R from Z",
+  "conditional": "rank-one and full spatial transfer first; three issue-time flow-energy strata with source-only boundaries. Advance conditional rank-one if lower source validation MSE than best fixed rank-one and >=4/5 nested fold wins",
+  "followup": "evaluate joint old observation and R because the source-only earlier-observation model was competitive. Fixed foreign transfer maps are diagnostics; no held calibration",
+  "history": "no fresh RealPDE trajectory; simulation trajectories outside the physical data protocol",
+  "candidate_scope": "deterministic closed form; no new neural network, TS sampling or autonomous rollout"
+}

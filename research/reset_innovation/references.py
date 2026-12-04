@@ -10,8 +10,7 @@ from research.cross_backbone_residual.evaluate import Stream,predict_group
 from research.cross_backbone_residual.linear import LinearHead
 from research.cross_backbone_residual.train import restore
 
-@torch.inference_mode()
-def run(back,role):
+def reference_models(back):
     base=reference_labels();models={}
     locked=loadjson(PRIOR/"lock.json")["weights"]
     for name,label in base.items():
@@ -22,6 +21,11 @@ def run(back,role):
             assert digest(path)==locked[path.name];model=restore(path)
         else:model=LinearHead(previous(back,kind,tag)).cuda().eval()
         models[label]=(model,int(seed))
+    return models
+
+@torch.inference_mode()
+def run(back,role):
+    base=reference_labels();models=reference_models(back)
     net=predictor(back);files=rows(role)
     dest=WORK/"references"/role/back;dest.mkdir(parents=True,exist_ok=True)
     rec=pd.read_csv(PRIOR/f"issues-{role}-{back}.csv.gz").set_index(["file","window"])
