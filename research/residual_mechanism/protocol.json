@@ -1,0 +1,8 @@
+{
+ "seeds":[42,7,109], "base":"extended-distributed (paired model seed)",
+ "information":"20 measured H plus actual four-evaluation, zero-initial-noise frozen B only; F=B+restored SimpleRes is derived from H,B. No extra observed frames.",
+ "fit":"41 whole files times 29 registered origins", "selection":"5 source-selection files, 2 origins", "confirmation":"unchanged 22 previously studied files, original starts and nonoverlapping full-track windows; never used to rank new heads",
+ "oracle":"fit/selection only, 8x8 spatial cells, local output channel and shared factor over the 20 leads; remove pointwise temporal means before amplitude/phase analysis; separate 5-lead summaries",
+ "pilot":"seed42. Same physical supervised extra readout budget for each head. Advance a candidate on source validation evidence; include an identically trained direct and retrained correspondence control. Compare to three independently optimized released SimpleRes weights.",
+ "statistic":"equal original file weight, averaging seeds within file before a 5000-draw paired trajectory bootstrap. Never count windows as independent files."
+}

@@ -1,0 +1,37 @@
+{
+  "pilot": [
+    "direct",
+    "gain",
+    "time",
+    "scrambled",
+    "time_only",
+    "transport",
+    "stationary",
+    "old_anchor",
+    "transport_only"
+  ],
+  "pilot_steps": 450,
+  "full_steps": 2400,
+  "validation_interval": 150,
+  "batch": 12,
+  "selector": "For each family compare joint time and transport on seed42 source-validation minimum (including zero); select smaller positive-step minimum irrespective of ties to identity. Continue chosen structure and its matched controls plus strong direct from the same pilot trajectory. Select best nonzero or zero on source validation; keep fixed last-step diagnosis. Scores of previously used final cohorts are not inputs to this rule.",
+  "family_controls": {
+    "time": [
+      "direct",
+      "time",
+      "gain",
+      "scrambled",
+      "time_only"
+    ],
+    "transport": [
+      "direct",
+      "transport",
+      "stationary",
+      "old_anchor",
+      "transport_only"
+    ]
+  },
+  "optimizer": "AdamW lr .001 through 450, .0004 through 1200, .0002 thereafter; clip 1, wd .0001; physical MSE/.02^2",
+  "initialization": "all incremental heads emit zero at step 0; same random minibatch order per seed, identical shared trunk initialization; paired frozen baseline selected independently by source validation",
+  "screen": "Before seeing new model confirmation scores: if neither full mechanism lowers seed42 pilot validation MSE by at least 1% vs restored baseline, stop at 1200 total updates for the selected family and its matched controls. Use the three seeds to check the explanatory bottleneck. Otherwise allow 2400."
+}

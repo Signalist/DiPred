@@ -1,0 +1,18 @@
+42 single_direct 0 0.026937436312437057
+42 single_direct 1 0.00028917810413986444
+42 single_direct 2 0.002017505234107375
+42 single_direct 3 0.00027034207596443594
+42 single_anchor 0 0.026937436312437057
+42 single_anchor 1 nan
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-TS/research/residual_mechanism/long200/single.py", line 115, in <module>
+    if __name__=="__main__": main()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-TS/research/residual_mechanism/long200/single.py", line 108, in main
+    torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/utils/clip_grad.py", line 45, in clip_grad_norm_
+    raise RuntimeError(
+RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`

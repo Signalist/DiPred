@@ -1,0 +1,19 @@
+{
+  "basis": "A scalar direction estimated on training trajectories transferred to the five source validation files on the common path. The larger detached local-regression anchor did not transfer to its closed path on seed 42. Test the same physical direction under the actual cumulative objective.",
+  "input": "Only H0 and its own issued histories. Compute the original frozen native.sample with zero initial noise, equivalent to Native.forward. Backpropagate through frozen parameters into histories.",
+  "arms": [
+    "trajectory_direct",
+    "trajectory_anchor",
+    "trajectory_recent"
+  ],
+  "controls": "Same pixelwise direct network, learned convex time pooling, spatial channels, minibatches and 64 updates of 4 independent starts. Anchor adds learned gain times observed drift, recent replaces only this multiplicative input for matched retraining. Validate at 0,16,32,64 on full own 200-frame objective; retain lowest MSE. Use own frozen SimpleRes for each of three seeds. Also test removing/replacing learned operator at fixed weights.",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "lr": 0.003,
+  "units": "Each supervised update differentiates 10 sequential calls, all 200 outputs with equal physical weight.",
+  "gradient_isolation": "Additional matched retraining for trajectory_direct and trajectory_anchor. Detach only the published history between windows during differentiation. Forward fields, minibatch draws, seed, loss and validation rule match; frozen native weights identical. Fixed contrast and all three seeds.",
+  "matched_initial_control": "Additional exploratory intervention on the successful direct head. Replace its explicit initial-reference feature by its already available current-history reference. Fit a matched arm with the exact replacement, seeds, gradient path and budget. Also score the replacement with the original direct weights. Model selection remains on source files; this contrast was added after the main family runs."
+}

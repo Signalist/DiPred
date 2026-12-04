@@ -1,0 +1,21 @@
+{
+  "decision": "Source selection exhibited large instability for the frozen stride-one native and published first-lead correction. Fit two matched stride-one heads from scratch before evaluating any of their issued confirmation fields.",
+  "models": [
+    "single_direct",
+    "single_anchor"
+  ],
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "epochs": [
+    300,
+    600,
+    900
+  ],
+  "fit": "Each stage rolls the current model 200 issued frames from one origin per 41 fit files (rotating source-only random origin), saving every fourth current state. Labels attached afterwards. Optimize the emitted first frame, batch 32 AdamW, lr .001/.0005/.00025, clip 1. Identical draws in paired heads. Steps 0/300/600/900 compared on all selection leads by autonomous rollout.",
+  "inputs": "The same observed H0, actual current history, current native block and current 3D SimpleRes. Full20 reference stays separate; each stride-one call emits only its first corrected output.",
+  "comparison": "Direct and conditional gain head share spatial-temporal encoder and legal reference drift, with 2 extra learned gain channels. Only the additional readout is trained. Score both all seeds versus stride-one and stride-20 baselines. No final truth for checkpoints.",
+  "source_only_revision": "Unbounded multiplicative first-frame head seed42 overflowed at its first nonzero checkpoint on the five source-selection files. Use tanh for the learned two-channel gain (zero initialized); retain the additive direct control and all original seeds, draws and budgets. Stop an arm if its own source path becomes nonfinite; keep best finite validation checkpoint. Complete 200-frame evaluation on the frozen selection."
+}

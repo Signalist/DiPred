@@ -1,0 +1,34 @@
+[
+  {
+    "horizon": 20,
+    "stride": 20,
+    "method": "simple",
+    "calls": 1,
+    "max_score_error": 5.820766091346741e-11,
+    "history_verified": true
+  },
+  {
+    "horizon": 20,
+    "stride": 20,
+    "method": "transport",
+    "calls": 1,
+    "max_score_error": 5.820766091346741e-11,
+    "history_verified": true
+  },
+  {
+    "horizon": 200,
+    "stride": 20,
+    "method": "trajectory_direct",
+    "calls": 10,
+    "max_score_error": 0.0,
+    "history_verified": true
+  },
+  {
+    "horizon": 200,
+    "stride": 1,
+    "method": "single_direct",
+    "calls": 200,
+    "max_score_error": 0.0,
+    "history_verified": true
+  }
+]

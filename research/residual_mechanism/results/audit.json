@@ -1,0 +1,57 @@
+{
+  "python": "3.8.10",
+  "torch": "1.14.0a0+44dac51",
+  "numpy": "1.22.2",
+  "pandas": "1.5.2",
+  "h5py": "3.11.0",
+  "short_window_channel_lead_scores": 1562400,
+  "long_window_channel_lead_scores": 2808000,
+  "independent_trajectories": [
+    41,
+    5,
+    12,
+    22
+  ],
+  "measured_dt_range": [
+    0.019998550415039062,
+    0.020000457763671875
+  ],
+  "validated_feedback_calls": [
+    1,
+    10,
+    200
+  ],
+  "bootstrap_resamples": 5000,
+  "implementation_sha256": {
+    "audit.py": "b9036afe7b1ee8e9fad202eecb4a5a85cc45bfad7426fc7669ce7da80bcaad65",
+    "common.py": "ca0ac60830d00855f3636627ec370568531d5593e6ad650e618262f654de9b58",
+    "costs.py": "015814494dcb7caf2eb39f3cf87f6187714e018cdd0051b0b0d4f764ee15518c",
+    "deploy.py": "49b8208d1a8194be0e604433c5f7d3a5e32ca7ae158a7bff955c4bf9908b54df",
+    "diagnostics.py": "920774c19024977332b681d4037356d74bac7603a737cac224413a1d47520b61",
+    "evaluate.py": "57e01c00521bad5391d156d4671b5b6147b284c589f02b06f4543825ad43b4af",
+    "evolution.py": "c8da0107f4195dad36fcc9cd6d26b357f85f314879dfa2b1e28b45f1a5d63f7d",
+    "identifiability.py": "596fdb015bb50f832852c2a128d2d9e43d5121858484b2fe5bfd51a005cda1a0",
+    "long200/data.py": "30dfaf5dab86982a1f647d5ae49ba64965f55697ef24a8b93ba81bd09f1d5580",
+    "long200/drift.py": "0492709596afe848716cd9dc6e2ca0f65d8574f3f8a642cf1c6a293d8735b844",
+    "long200/evaluate.py": "16e2a29e10cd3f60b7c9875f60ff7750e13f3f86c70e52ae9a6412af36a6fee4",
+    "long200/historical.py": "045747e6570e94bdfc02ededa0147ddefb74601edfc7b95cbacbabc27ffc5419",
+    "long200/model.py": "84c87cc8f42bcc75e9c1e4484906ec8660fa8d685c2c0e104c535eea5b12a9a1",
+    "long200/parallel.py": "ecda01a1ba52e01fd38ac0cfde11f2abd55fa657c5e2c7d3df85ca90c599620d",
+    "long200/protocol.json": "7aac9487e03ce5c213d74efa7b68f0382cc66ad0e0e68e0d90a5c70403da6315",
+    "long200/roll.py": "65f207e26840644728ca3acb379091c62d69201a01124d52fdac033bb32b878f",
+    "long200/select.py": "d90ce472e24d26090cd81846e98a5e137b5dab1deae27d1e8ac6d063fadaab80",
+    "long200/single-protocol.json": "068e1cb8115b7fa71db2dc8c012a692b183198cdddcf8a65a659639aa5847eda",
+    "long200/single.py": "d2b49b1258e799e79b78af418b5802c98b84d8d89bc7b7706793c1c4fccd262f",
+    "long200/summarize.py": "ffa31d774b692b68e762d313c41873295a019468f37d387bd658ca4f9b08e831",
+    "long200/train.py": "8177cb75755fe0c5e7e89c1214dfc5a03dab128bc26f229ef760bda9d9b2e5bd",
+    "long200/trajectory-protocol.json": "843573090c4c7027ae053045dce622da9e4746c62bfbaa3eee0293443aa0ec9c",
+    "long200/trajectory.py": "a972eed992b31d9a5494435b10c18517f8b26b04d6d451ec5a1cff96e0fa40d2",
+    "model.py": "31e7c2f2f2cf9948da27129056aa8b5ce4a2e9920a56e9a39ba467c948991682",
+    "null_test.py": "2b17c8156dbfa78b66f680ab2115e2c94c6b50636097729fd5503a3bc157870a",
+    "protocol.json": "efad47646597be84f70d90312d6d1b750859d39e6084f76a3611835ec56dc3d1",
+    "summarize.py": "b79ecbf6bdc0f9890f6d28d6ae85e1e8f2231799bdeb051a75997e324157bfbf",
+    "train.py": "f1176ffae20a922e71f05346df3431de0ce076e9930517dda1771213b2f8a807",
+    "training.json": "1cf1a902ed0ff86e632ce437552248ea9ce526ceacdb5e68d1b74165b0ba9a9b",
+    "transport_probe.py": "f89a7fafb650912a611aad601ca5da04df542d07c84edfb7c0e0f5a8cd369477"
+  }
+}
