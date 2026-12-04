@@ -1,0 +1,5 @@
+{
+ "trigger":"On selection5, seed42 two-step single-draw validation favored the untrained TS whose zero readouts cannot carry reconstruction guidance. No held streams had been opened.",
+ "rule":"Keep the zero-step score and weight as fallback. For the method comparison use an actually trained TS. For each seed and each (2 or 4 steps, 1 or 4 draws), select its best positive checkpoint among 150,300,450,600 on source validation, then select one common step/draw recipe by mean of the three seed scores. Score the same chosen weights on single and four draws, and paired guidance 0/.05/.2. Record the exact winner when zero is eligible. No change to data, optimization, sampler noise or architecture. Seed42 TS repeated once to recover all original training checkpoints. The direct baseline sees all 5 checkpoints and gets 600 steps; TS has more validation opportunities.",
+ "stageII":"Use selected B3 (unguided) with the same sampler to isolate the effect of updating parameters. Always show a positive-rate arm plus the validation-selected option including no update."
+}

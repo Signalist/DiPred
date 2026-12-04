@@ -1,0 +1,13 @@
+{
+ "source":"8eb28a408e9a59cde73716ad56e26210d9de1931",
+ "primary":"physical MSE after cold start, first 30 issued windows, equal file, spatial point, lead and u/v weights. Entire stream and cold also reported. Bootstrap files paired with all seeds, 5000 resamples.",
+ "roles":"TS fit41 selection5; locked12 historical development unused for selection; historical22 separately; short_extra previously backbone training, single shorter stream. Start 40 for evaluation except short start 0. Fit starts at 0, up to 40 targets/file.",
+ "cold":"All methods publish the uncorrected frozen native; no R0 exists.",
+ "seeds":[42,7,109],
+ "stages":"First train and select seed42, then repeat both direct and TS with seeds 7 and 109. Freeze stage I on selection5, run fixed evaluation, then tune stage II on selection5 only. No checkpoint or optimizer selection by held outcomes.",
+ "training":"Every arm has 600 AdamW updates, batch12. Source-file split. Validation at 0/150/300/450/600; warm started B1 uses restored SimpleRes, all readouts share that seed's validated B1. Match full-time field width and update draws. Physical squared error, shared whole-field scalar residual RMS; TS equally weights known and future clean loss.",
+ "sampler":"DDIM, x0 prediction, known residual forward-noised at every level, future starts at independent Gaussian. Candidate steps 2/4, draws 1/4, gain 0/.05/.2. Select step/draw on source validation unguided; select guidance at fixed count and noise. Always score single, fixed four-sample mean, unguided and B4.",
+ "online":"Per-trajectory independent Adam, readout of future outputs only. Candidates 0, .0001/1 step/1 revealed pair, .0003/1 step/1 pair, .0001/2 steps/4 recent pairs. Same options for direct and TS. Select minimal source MSE, report fixed and best positive separately, no early stopping on held. One backbone per actual issued window.",
+ "noise":"Independent seeded Gaussian pairs for each trajectory, window and draw. Predictive sampler consumes no target. Online loss noise is independent of deployment noise.",
+ "failure":"Mark nonfinite or peak >100 times initial observation maximum as failures. Keep all files; failed method not eligible."
+}
