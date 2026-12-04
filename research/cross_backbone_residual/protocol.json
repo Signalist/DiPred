@@ -55,5 +55,6 @@
     ],
     "data": "same source trajectories, fit starts at frame 200, every 40 frames within the cached 30-window tape where a full 200-frame future exists; independent source validation file set; held origins and raw predictions exactly as the stride-20 rollout",
     "fit": "ten sequential 1x1 residual regressions per policy. Each individual network sees only its own simulated 20-frame history and the raw next block. Train labels supervise each block; never feed a future truth back. output_only trains on the raw path; feedback trains on its own corrected path. Common ridge over ten blocks picked on whole-horizon validation MSE from {0.0001,0.01,1} separately per backbone and policy."
-  }
+  },
+  "long_direct_control": "Additional supervised reference on exactly the long-fit's trajectories and origins: initial 20 frames only, one shared per-pixel linear map directly predicts 200 absolute physical frames; no backbone or residual input, full training Gram, ridge in {0.0001,0.01,1} chosen by source validation MSE. Exploratory after evaluation of the rollout-trained policies."
 }

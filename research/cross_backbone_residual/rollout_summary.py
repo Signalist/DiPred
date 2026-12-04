@@ -1,28 +1,52 @@
-"""Paired whole-trajectory intervals and physical error curves for long rollout training."""
-from .data import OUT as d,PRIMARY
+"""Whole-trajectory intervals and physical error curves for the 200-frame task."""
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+from .data import OUT, PRIMARY
 
 def main():
-    f=pd.read_csv(d/'rollout-trained-files.csv');pairs=[];rng=np.random.default_rng(2419)
-    for (k,r),v in f.groupby(['back','role']):
-     x=v.pivot(index='file',columns='method',values='mse');ix=rng.integers(len(x),size=(5000,len(x)))
-     for model,ref in [('feedback','raw'),('output_only','raw'),('feedback','output_only')]:
-      m=x[model].to_numpy();base=x[ref].to_numpy()
-      lo,hi=np.quantile(100*(1-m[ix].mean(1)/base[ix].mean(1)),[.025,.975])
-      pairs.append(dict(back=k,role=r,method=model,reference=ref,gain=100*(1-m.mean()/base.mean()),lo=lo,hi=hi,wins=int((m<base).sum()),files=len(x)))
-    p=pd.DataFrame(pairs);p.to_csv(d/'rollout-trained-paired.csv',index=False)
-    g=pd.read_csv(d/"rollout-blocks.csv")
-    trained_blocks=pd.read_csv(d/"rollout-trained-blocks.csv")
-    fig,axes=plt.subplots(1,3,figsize=(12.5,3.7),constrained_layout=True)
-    for ax,k in zip(axes,PRIMARY):
-     for v,mode,name in [(g,'raw','raw'),(g,'feedback','20-frame training, feedback'),(trained_blocks,'output_only','rollout training, output only'),(trained_blocks,'feedback','rollout training, feedback')]:
-      v=v.query("role=='test' and back==@k and method==@mode")
-      if 'stride' in v:v=v[v.stride==20]
-      ax.plot(v.block*20,v.mse*1e6,label=name,marker='.')
-     ax.set_title(k);ax.set_xlabel('End lead of 20-frame block')
-    axes[0].set_ylabel('Test MSE × 1e6');axes[0].legend(fontsize=7)
-    fig.savefig(d/'rollout-training.png',dpi=145);plt.close(fig)
+    files = pd.read_csv(OUT / "rollout-trained-files.csv")
+    direct = pd.concat([
+        pd.read_csv(OUT / f"rollout-direct-{role}.csv.gz").assign(role=role)
+        for role in ("dev", "test")
+    ])
+    direct["block"] = (direct.lead - 1) // 20 + 1
+    pairs = []
+    rng = np.random.default_rng(2419)
+    for (back, role), group in files.groupby(["back", "role"]):
+        errors = group.pivot(index="file", columns="method", values="mse")
+        errors["direct200"] = direct[direct.role == role].groupby("file").mse.mean()
+        assert errors.notna().all().all()
+        samples = rng.integers(len(errors), size=(5000, len(errors)))
+        for method, ref in [("feedback", "raw"), ("output_only", "raw"),
+                            ("feedback", "output_only"), ("feedback", "direct200")]:
+            value = errors[method].to_numpy()
+            base = errors[ref].to_numpy()
+            gains = 100 * (1 - value[samples].mean(1) / base[samples].mean(1))
+            low, high = np.quantile(gains, [.025, .975])
+            pairs.append(dict(back=back, role=role, method=method, reference=ref,
+                              gain=100*(1-value.mean()/base.mean()), lo=low, hi=high,
+                              wins=int((value < base).sum()), files=len(value)))
+    pd.DataFrame(pairs).to_csv(OUT / "rollout-trained-paired.csv", index=False)
 
-if __name__=="__main__":main()
+    transferred = pd.read_csv(OUT / "rollout-blocks.csv").query("stride == 20")
+    trained = pd.read_csv(OUT / "rollout-trained-blocks.csv")
+    direct_curve = direct.query("role == 'test'").groupby("block").mse.mean()
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.7), constrained_layout=True)
+    for ax, back in zip(axes, PRIMARY):
+        ax.plot(20*direct_curve.index, direct_curve*1e6, "--", label="direct 20 to 200")
+        for source, mode, label in [(transferred, "raw", "raw"),
+                                    (transferred, "feedback", "20-frame fit, feedback"),
+                                    (trained, "output_only", "rollout fit, output only"),
+                                    (trained, "feedback", "rollout fit, feedback")]:
+            v = source.query("role=='test' and back==@back and method==@mode")
+            ax.plot(v.block*20, v.mse*1e6, marker=".", label=label)
+        ax.set_title(back)
+        ax.set_xlabel("End lead of 20-frame block")
+    axes[0].set_ylabel("Test MSE × 1e6")
+    axes[0].legend(fontsize=7)
+    fig.savefig(OUT / "rollout-training.png", dpi=145)
+    plt.close(fig)
+
+if __name__ == "__main__":
+    main()

@@ -1,20 +1,20 @@
 """Independent checks against the archived physical fields and original measurements."""
 import hashlib
+import time
 import h5py
 import numpy as np
 import pandas as pd
 import torch
-from .evaluate import read_frames
+from .evaluate import frame_paths, read_frames
 from .data import ARMS,CACHE,OUT,RAW,MAN,configure,digest,field,fingerprint,layout,loadjson,rows,tape_file,write_json
 from .train import TRACES,WEIGHTS
 
 def sha(x):
     return hashlib.sha256(x.tobytes()).hexdigest()
 
-def main():
+def main(follow=False):
     from .published import main as published_replay
     configure()
-    published_replay()
     lock=loadjson(OUT/"lock.json");source=loadjson(OUT/"sources.json")
     files=[r for role in ("fit","val","dev","test") for r in rows(role)]
     assert len({r["file"] for r in files})==len({r["sha256_first200"] for r in files})==81
@@ -34,8 +34,10 @@ def main():
                     if j<n:assert z["ids"][j]==[fingerprint(z["w"][j])]+[fingerprint(z["b"][k][j]) for k in ARMS]
             source_windows+=n
     summaries=[]
-    for role in ("dev","test"):
-        for back in ARMS:
+    for back in ARMS:
+        for role in ("dev","test"):
+            while follow and not all(p.is_file() for p in frame_paths(role,back)):
+                time.sleep(5)
             q=read_frames(role,back).set_index(["file","window","model","channel","lead"]).sort_index()
             receipt=pd.read_csv(OUT/f"issues-{role}-{back}.csv.gz").set_index(["file","window"])
             err=gain=0.;total=0
@@ -62,6 +64,7 @@ def main():
             summaries.append(dict(role=role,back=back,rows=total,max_mse_difference=err,max_AQ_difference=gain,
                                       failed_rows=int(q.failed.sum())))
             print(role,back,total,flush=True)
+    published_replay()
     for p in WEIGHTS.glob("*.pt"):
         q=pd.read_csv(TRACES/(p.stem+"-loss.csv.gz"));assert np.array_equal(q.step,np.arange(1,len(q)+1))
         assert np.isfinite(q[["grad_norm","loss"]]).all().all()
@@ -72,4 +75,6 @@ def main():
                neural_weights=len({**lock["weights"],**loadjson(OUT/"extension-lock.json")["weights"]}),
                analytic_weights=len(loadjson(OUT/"linear-lock.json"))+len(loadjson(OUT/"spatial-lock.json")),frame_rows=sum(x["rows"] for x in summaries),
                failed_rows=sum(x["failed_rows"] for x in summaries),tests=(OUT/"causality.log").read_text().strip()))
-if __name__=="__main__":main()
+if __name__=="__main__":
+    import sys
+    main("--follow" in sys.argv)
