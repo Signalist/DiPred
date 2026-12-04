@@ -1,0 +1,50 @@
+{
+  "historical_corr": {
+    "files": 46,
+    "eligible_origins": 184,
+    "physical_blocks_per_path": 10,
+    "training_minibatch_exposures": 13200,
+    "updates": 1100,
+    "native_and_refreshed_samples": 3680,
+    "source_validation_checks": 0,
+    "selected": "fixed round 1, second 550-step stage"
+  },
+  "archived_direct": {
+    "steps": 900,
+    "training_minibatch_exposures": 14400,
+    "source_checks": [
+      0,
+      450,
+      900
+    ],
+    "source_training_log": "research/residual_mechanism/results/long-train.log"
+  },
+  "mean318": {
+    "steps": 64,
+    "training_block_exposures": 2560,
+    "source_checks": [
+      0,
+      16,
+      32,
+      64
+    ]
+  },
+  "stride_native_calls": {
+    "1": 200,
+    "20": 10
+  },
+  "old_step1_transplant_mse": {
+    "42": 0.0006545053041319093,
+    "7": 8788.619638025864,
+    "109": 4.914972753689218e+18
+  },
+  "native_stride_mse": {
+    "1": 0.0041276377886033154,
+    "20": 0.00023788780666188523
+  },
+  "no_initial_mse": {
+    "42": 0.00022461359025519943,
+    "7": 0.00021655994861847914,
+    "109": 0.00022261209369001475
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "A source-validation step-zero winner for a full direct arm could make the split head look stronger than the actual archived competitor. Use the frozen prior common-trained full direct on closed feedback as a second starting point, chosen from the prior TS release before any current held scoring.",
+  "experiment": "Fit a centered and an unrestricted readout over this same strong full-field prediction. Both get H0,Hk,Bk,Fk,318 mean, age and the full archived correction. Same 41 x 8 sources, 400+400 steps, identical draws, two origins per file in refresh, nine 200-frame source evaluations, all three seeds. No joint update.",
+  "decision": "Compare each split to its own same-information free readout, also both strongest families and historical CORR42. Rank the two starts and two direct routes only on three-seed source validation. Promote split only if >2% over best competing direct, lower centered MSE and better than best eligible baseline. Below gate retain best source-validated non-split baseline. All final held scores follow this lock.",
+  "simplicity": "If the split promotion gate fails, record the exact source-score winner separately. For the deployed recommendation retain the fewest corrector parameters among non-split baselines within 1% of that winner, breaking equal costs by source MSE. Fixed before opening current held scores."
+}
