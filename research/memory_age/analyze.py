@@ -41,6 +41,7 @@ def paired(table,comparisons,meta):
         xv=x.to_numpy();yv=y.to_numpy()
         boot=100*(1-xv[draw].mean(1)/yv[draw].mean(1))
         lo,hi=np.quantile(boot,[.025,.975],axis=0)
+        if n<2:lo[:]=np.nan;hi[:]=np.nan
         gains=100*(1-xv.mean(0)/yv.mean(0))
         for j,band in enumerate(x.columns):
             rows.append(dict(**meta,band=band,arm=a,ref=b,files=n,gain=gains[j],lo=lo[j],hi=hi[j],
