@@ -1,0 +1,24 @@
+{
+  "parent": "c669b780221c082edc01c4ae263fe936e7230a75",
+  "L": 200,
+  "dt": 0.02,
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "width": 64,
+  "batch": 16,
+  "lr": 0.0004,
+  "task": "20 observed frames, 10 autonomous P20 blocks, one irrevocable Open issue, score then reveal all 200. Fixed three seed-matched fully trained direct0 C0 checkpoints.",
+  "training": "Full shuffled epochs, identical order by seed. Validate file-balanced physical MSE every epoch starting at zero, retain best; stop or extend at 20/50 when best recent quarter improves by 0.25% over earlier optimum, x0.4 LR for extension; cap 100. AdamW 1e-4 decay, grad clip 2. Data all original 41/5 source files.",
+  "access": "Independently mask current forecast tokens and old memory keys. Four grid cells first seed 42, then repeat on 7/109 to quantify both factors and interaction. No validation capacity search.",
+  "memory": "Full frame-to-frame learned cross-window reader, full signed B/R; B plus global channel bias; B plus observed Y; B only; matched global no-history reader reuses H and B. Round id, source lead, target lead, source/target issue clocks, physical age and lag.",
+  "decoder": "Primary matched GF current/full history. Direct, free unconstrained spatial latent, single anchored linear I, single anchored nonlinear I and independently fitted two-round nonlinear IF. Two rounds are the bounded diagnostic. Only extend to four if three-seed nonlinear single beats both direct and latent on mean validation MSE. No oracle, no distillation, no additional loss.",
+  "baselines": "Fixed C0. No-memory delta with identical valid gate and stronger global no-memory delta available at all issues. Select fair no-memory reference among these by three-seed mean validation MSE. All feedback branches exactly return C0 when invalid.",
+  "adaptation": "Evaluate A0 representation first. Enable A1 only if full signed GF direct beats strongest no-memory reference by >=0.25% in validation and improves >=2/3 seeds. If passed, branch from same A0 weights, one AdamW step at previously frozen 1e-5, no replay beyond previous snapshot, skip invalid feedback updates; compare under identical permissions.",
+  "panels": "12 historical development trajectories, all 8 previous external foil files. Additional real PIV cylinder and controlled cylinder: metadata-only census, prefer >=5 whole 200-frame rounds at true dt .02, otherwise >=4 and longer than the 868-frame historical panel. Six evenly spaced rank positions per domain by Reynolds/file ordering, excluding exact names in tracked parent text; evaluate all registered after weight lock. No velocity-based inclusion.",
+  "motion": "Constant per-pixel linear velocity from first and last of 20 observed frames extrapolated at all 200 leads; last-frame persistence separate. Both diagnostics only.",
+  "metrics": "Primary equal physical trajectory weighted ratio of MSE means, 5000 paired whole-trajectory bootstrap draws fixed three seeds. Cold, second issue, remaining/all post and full, four nonoverlapping lead bands. Geometry of deployed increment vs E0, per-frame per-channel temporal difference error includes first difference from last H.",
+  "transfer_fallback": "Metadata census returned zero fresh names. Before decoding fields, also registered six evenly spaced Reynolds ranks in each of the two longer, previously catalogued domains as separate historical transfer panels. Preserve fresh count zero. Do not infer sustained adaptation from four rounds."
+}
