@@ -1,0 +1,151 @@
+{
+  "arm": "direct",
+  "width": 48,
+  "L": 20,
+  "seed": 42,
+  "lr": 0.0004,
+  "mode": "M1",
+  "n": 1690,
+  "files": 41,
+  "coverage": 1.0,
+  "epochs": 20,
+  "exposures": 33800,
+  "updates": 1060,
+  "orders": [
+    "739fd36b8496f510bd0cb8797f3b2837e9aa155c9b9a86f737ba20e11e0acaaa",
+    "f822c338d729ab17e43cf6bc1d447073d852ab278356a06c0a5f95a9174cc4a8",
+    "efd1ff612e74d61920aec280a0dee0922916c6c2da6fc92de7c677442c020b70",
+    "c553b2dae87534338112743113266053917cb75fb35715ee2f05fefedc21b04d",
+    "8752c61628f8f82cfdc81b0667b2f5a2eb28a22c489bd997a79d33eb060df25c",
+    "48d5edef8936fb3ea87e40b147c15a3419b8212de571fd11a1b9704721cf52db",
+    "7a6f28cb5c898c5f5fcf97112a4989e460cb38569b5ca0b9bac0918adc316526",
+    "aac98ae5e0994d8adb958c98f8b9c4fff1f0d2e4b59832e98d3f31f21821dc2c",
+    "9ccc928e34071ff57753215ea954c06df7189983f972d1a032473869080cafdc",
+    "9e1aa87199c17dc2e7926ebc69eb844d3ad0fd35593f029f6f6cf020fd99007a",
+    "ac30f554dd913df0ae43b3eac0127a82a2d13ca4ac0bcabf24bae79ef91fd625",
+    "ee187060aab6f5855806181436c1b7d5c4524e9db4ea41ef427de4719c5866dc",
+    "a60a15c70996875310164d384c7005d718d320b5e8fcf3c614500e2545856870",
+    "e6d7a084b805c419879af7efe8aaf637101cd9da42c27ba8bbda75db2231ab4e",
+    "ff25d5758d13cf24fe662982b4fd3666b4eb86a671b57b10abb29b3cb1b3631f",
+    "9f7947024e83086a0fb368d69a003aaf97d4af3f4bc6a3cafc2b3dbf1bf3cccc",
+    "01fae63bdcc073203aec317335fad1bac77b42da7393e574d0f494476251c60a",
+    "4859e7225b093cae73e4a67666fd3257ab0761bf5a56fb1f7d410e10d4f1e17d",
+    "bb6c9bbde17d893b23d0263f60444be2475cb532b06537dcb1e9f9d827cdd7fb",
+    "8ab9b67f0603257f9a07c9500b963ad1d9c84cfbc1d1ea3fb8da440b783f3505"
+  ],
+  "curve": [
+    {
+      "epoch": 0,
+      "validation": 0.00010993769498911984
+    },
+    {
+      "epoch": 1,
+      "validation": 0.00010926296366787504,
+      "train_online_mse": 0.00016532506818602073
+    },
+    {
+      "epoch": 2,
+      "validation": 0.00010907604179616708,
+      "train_online_mse": 0.00016444626305935653
+    },
+    {
+      "epoch": 3,
+      "validation": 0.00010871223342595231,
+      "train_online_mse": 0.00016391793696838018
+    },
+    {
+      "epoch": 4,
+      "validation": 0.000108912153917204,
+      "train_online_mse": 0.00016347491563424558
+    },
+    {
+      "epoch": 5,
+      "validation": 0.00010886392369034833,
+      "train_online_mse": 0.00016308843669101333
+    },
+    {
+      "epoch": 6,
+      "validation": 0.00010834057158631151,
+      "train_online_mse": 0.00016271702512481512
+    },
+    {
+      "epoch": 7,
+      "validation": 0.00010845648106450902,
+      "train_online_mse": 0.0001623267612795858
+    },
+    {
+      "epoch": 8,
+      "validation": 0.0001084865134977181,
+      "train_online_mse": 0.00016202932865661983
+    },
+    {
+      "epoch": 9,
+      "validation": 0.0001084663808796904,
+      "train_online_mse": 0.00016150416628143491
+    },
+    {
+      "epoch": 10,
+      "validation": 0.00010850496560340702,
+      "train_online_mse": 0.00016146055323132397
+    },
+    {
+      "epoch": 11,
+      "validation": 0.00010844562841070696,
+      "train_online_mse": 0.00016101779192862427
+    },
+    {
+      "epoch": 12,
+      "validation": 0.00010840214795496735,
+      "train_online_mse": 0.00016062735472910502
+    },
+    {
+      "epoch": 13,
+      "validation": 0.00010864533867875469,
+      "train_online_mse": 0.0001602445884569157
+    },
+    {
+      "epoch": 14,
+      "validation": 0.00010806680692483148,
+      "train_online_mse": 0.00016027327859190088
+    },
+    {
+      "epoch": 15,
+      "validation": 0.0001087614487741597,
+      "train_online_mse": 0.00015972865719767013
+    },
+    {
+      "epoch": 16,
+      "validation": 0.00010855680770224094,
+      "train_online_mse": 0.00015938881055843195
+    },
+    {
+      "epoch": 17,
+      "validation": 0.00010881165268247493,
+      "train_online_mse": 0.00015909951114090237
+    },
+    {
+      "epoch": 18,
+      "validation": 0.00010874967445575054,
+      "train_online_mse": 0.00015881411219489645
+    },
+    {
+      "epoch": 19,
+      "validation": 0.00010836058337147171,
+      "train_online_mse": 0.0001584555577385355
+    },
+    {
+      "epoch": 20,
+      "validation": 0.00010887850139191695,
+      "train_online_mse": 0.00015821499976886093
+    }
+  ],
+  "selected": 14,
+  "mse": 0.00010806680692483148,
+  "native": 0.00010993769498911984,
+  "seconds": 6.02051642164588,
+  "peak_memory": 2005215744,
+  "parameters": 191968,
+  "best": "f259f4feb2dcd9765b80d945e99f9dd0c6f90d9c5429558d9c92f3532d4b518f",
+  "short": "10cb77efad340beceb983602b4e7c4ca05a68ac8c8f020fd467bc6e168852fcd",
+  "stop": "validation plateau"
+}

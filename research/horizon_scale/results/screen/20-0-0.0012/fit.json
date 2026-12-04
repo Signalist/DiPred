@@ -1,0 +1,61 @@
+{
+  "arm": "old",
+  "width": 0,
+  "L": 20,
+  "seed": 42,
+  "lr": 0.0012,
+  "mode": "A",
+  "n": 504,
+  "files": 12,
+  "coverage": 1.0,
+  "epochs": 5,
+  "exposures": 2520,
+  "updates": 80,
+  "orders": [
+    "5be31c1ed2f3255f94a1947a00d1afe95fd892bc7cb2764cfa224691258b4958",
+    "32397e52a78aa55b89970d9ed32b32be90576a9bb966b9abd5a705a41467dbe1",
+    "019649e4e6610bdd4b5841a6454b7410f4c81d4e1f37c735ffd34ea17ac47650",
+    "f1c21a268657f1324f0b278d0af613cc28c89dadc524e813a4afb52506e71e20",
+    "521e160527aa154df8ca566f409b49ada3a94028590d38e27a0b98d07dfd90f2"
+  ],
+  "curve": [
+    {
+      "epoch": 0,
+      "validation": 0.0001099376953789033
+    },
+    {
+      "epoch": 1,
+      "validation": 0.00010994890594052515,
+      "train_online_mse": 0.00013780833653041294
+    },
+    {
+      "epoch": 2,
+      "validation": 0.00010996201822092103,
+      "train_online_mse": 0.00013769037155877977
+    },
+    {
+      "epoch": 3,
+      "validation": 0.00010992106454068564,
+      "train_online_mse": 0.0001376493908110119
+    },
+    {
+      "epoch": 4,
+      "validation": 0.00010994023278250273,
+      "train_online_mse": 0.00013762369307260665
+    },
+    {
+      "epoch": 5,
+      "validation": 0.00010998239366537226,
+      "train_online_mse": 0.00013760903979104661
+    }
+  ],
+  "selected": 3,
+  "mse": 0.00010992106454068564,
+  "native": 0.0001099376953789033,
+  "seconds": 0.4174786116927862,
+  "peak_memory": 919677440,
+  "parameters": 3042,
+  "best": "43142bbdab1b7e2908dbed0bb6c8e028b7f6f4466d1ee38bc4dd687f5ec233a4",
+  "short": "72dfd8ddbd5f9bae7b9443184f6de3d90951e36d1fc6a24cbee404eba151b16f",
+  "stop": "screen"
+}
