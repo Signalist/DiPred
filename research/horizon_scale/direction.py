@@ -26,7 +26,8 @@ def run(role):
                      parallel=gains[0],orthogonal=gains[1],last_frame=gains[2],total=gains[3]))
     t=pd.DataFrame(rows);t.to_csv(OUT/('direction-'+role+'.csv.gz'),index=False)
     g=t.groupby(['file','L'])[['before','parallel','orthogonal','last_frame','total']].mean().groupby('L').mean()
-    print((100*g.div(g.before,axis=0)).round(2).to_string())
+    table=(100*g.div(g.before,axis=0)).round(2).to_string()
+    print('\n'.join(line.rstrip() for line in table.splitlines()))
 
 
 if __name__=='__main__':setup();run(sys.argv[1])

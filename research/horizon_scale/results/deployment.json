@@ -1,0 +1,195 @@
+{
+  "file": "16500_0.h5",
+  "checks": [
+    {
+      "L": 20,
+      "route": "open",
+      "native_calls": 1,
+      "first_u": 0.23377078771591187,
+      "mse": 3.179336538758466e-05
+    },
+    {
+      "L": 20,
+      "route": "closed",
+      "native_calls": 1,
+      "first_u": 0.23377078771591187,
+      "mse": 3.179336538758466e-05
+    },
+    {
+      "L": 20,
+      "arm": "single1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 20,
+      "arm": "dy1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          0.10000000149011612
+        ],
+        [
+          0.5,
+          0.20000000298023224
+        ],
+        [
+          0.75,
+          0.30000001192092896
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 40,
+      "route": "open",
+      "native_calls": 2,
+      "first_u": 0.233210027217865,
+      "mse": 4.53911345793342e-05
+    },
+    {
+      "L": 40,
+      "route": "closed",
+      "native_calls": 2,
+      "first_u": 0.233210027217865,
+      "mse": 4.745894102379723e-05
+    },
+    {
+      "L": 100,
+      "route": "open",
+      "native_calls": 5,
+      "first_u": 0.2345089316368103,
+      "mse": 4.742809867457671e-05
+    },
+    {
+      "L": 100,
+      "route": "closed",
+      "native_calls": 5,
+      "first_u": 0.2345089316368103,
+      "mse": 5.111083828046639e-05
+    },
+    {
+      "L": 100,
+      "arm": "single1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 100,
+      "arm": "dy1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          0.75,
+          1.5
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 200,
+      "route": "open",
+      "native_calls": 10,
+      "first_u": 0.23311847448349,
+      "mse": 5.7281612257156137e-05
+    },
+    {
+      "L": 200,
+      "route": "closed",
+      "native_calls": 10,
+      "first_u": 0.23311847448349,
+      "mse": 7.25465138121156e-05
+    },
+    {
+      "L": 200,
+      "arm": "single1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 200,
+      "arm": "dy1",
+      "times": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.25,
+          1.0
+        ],
+        [
+          0.5,
+          2.0
+        ],
+        [
+          0.75,
+          3.0
+        ]
+      ],
+      "zero_boundary": true,
+      "endpoint_exact": true,
+      "full_session_reset_equal": true,
+      "second_issue_finite": true
+    },
+    {
+      "L": 600,
+      "route": "open",
+      "native_calls": 30,
+      "first_u": 0.2374386191368103,
+      "mse": 5.18471470100279e-05
+    },
+    {
+      "L": 600,
+      "route": "closed",
+      "native_calls": 30,
+      "first_u": 0.2374386191368103,
+      "mse": 6.356799935307704e-05
+    }
+  ]
+}

@@ -73,7 +73,9 @@ def issued(suite,role):
                         assert row.label==array_hash(x[k+1:k+n+1]-b[k][:n])
                         if int(row.source)>=0:
                             assert int(row.source)==row.k-1
-                            assert row.old_b==array_hash(b[k-n][:n]) and row.old_r==array_hash(x[k-n+1:k+1]-b[k-n][:n])
+                            r_prev=x[k-n+1:k+1]-b[k-n][:n]
+                            expected=torch.zeros_like(r_prev) if role=='zero-residual' else r_prev
+                            assert row.old_b==array_hash(b[k-n][:n]) and row.old_r==array_hash(expected)
                         if not row.k:assert int(row.source)==-1
                     # float64 spatial reductions, deterministic spot lead per window plus endpoints.
                     for j in set([0,l-1,(i*17)%l]):

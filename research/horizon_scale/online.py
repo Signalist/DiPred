@@ -11,9 +11,10 @@ ARMS={'direct0':('direct','M0'),'direct1':('direct','M1'),'single1':('single','M
 
 
 class Stream:
-    def __init__(self,net,memory,lr,withhold=False):
+    def __init__(self,net,memory,lr,withhold=False,zero_residual=False):
         self.net,self.memory,self.lr=net,memory,lr
         self.withhold=withhold
+        self.zero_residual=zero_residual
         self.initial={k:v.detach().clone() for k,v in net.state_dict().items()} if net else {}
         self.reset()
 
@@ -32,7 +33,7 @@ class Stream:
             if self.mem and not self.withhold:
                 prev,old_r,source=self.mem
                 assert source==self.k-1
-                args=(prev,old_r,h.new_ones(1))
+                args=(prev,torch.zeros_like(old_r) if self.zero_residual else old_r,h.new_ones(1))
             else:
                 zero=torch.zeros_like(b)
                 args=(zero,zero,h.new_zeros(1))
@@ -65,12 +66,12 @@ def epoch_fits():
                     fit(kind,choice['w'],choice['lr'],seed,l,tr,va,path,mode=mode)
 
 
-def stream_run(data,role,l,arm,seed,lr,tag=None,use_memory=None):
+def stream_run(data,role,l,arm,seed,lr,tag=None,use_memory=None,zero_residual=False):
     (h,b,y),ids,prev=data
     modelpath=OUT/'C'/str(l)/arm/str(seed)
     net=restore(modelpath) if arm!='Native' else None
     init=read_json(modelpath/'fit.json')['best'] if net else 'Native'
-    s=Stream(net,arm.endswith('1'),lr,withhold=use_memory is False)
+    s=Stream(net,arm.endswith('1'),lr,withhold=use_memory is False,zero_residual=zero_residual)
     rec=Record('online',role,l,tag,seed,ids) if tag else None
     losses=[];costs=[];old_file=None
     for i,(name,re,start,common) in enumerate(ids):
@@ -87,7 +88,7 @@ def stream_run(data,role,l,arm,seed,lr,tag=None,use_memory=None):
         z=s.predict(current,base)
         sync();predict_ms=1000*(time.perf_counter()-tic)
         if rec:
-            memory_h=('-' if not (s.memory and not s.withhold and k) else array_hash(s.mem[1].cpu()))
+            memory_h=('-' if not (s.memory and not s.withhold and k) else array_hash(s.pending[3].cpu()))
             old_b=('-' if not (s.memory and not s.withhold and k) else array_hash(s.mem[0].cpu()))
             rec.issue([i],base,z,k=k,source=k-1 if s.memory and not s.withhold and k else -1,old_b=old_b,old_r=memory_h,
                       h=array_hash(current.cpu()),state=init+'/'+name+'/'+str(s.steps),

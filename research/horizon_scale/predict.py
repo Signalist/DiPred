@@ -49,6 +49,9 @@ class Session:
 if __name__=='__main__':
     setup();p=argparse.ArgumentParser();p.add_argument('input');p.add_argument('output')
     p.add_argument('--length',type=int,choices=CFG['lengths'],required=True);p.add_argument('--route',choices=['open','closed'],default='open')
+    p.add_argument('--head',choices=['direct','frame'],default='direct')
     p.add_argument('--seed',type=int,choices=CFG['seeds'],default=42);a=p.parse_args()
-    net=restore(basepath(a.length,'direct')/str(a.seed))
+    if a.head=='frame' and a.length!=200:p.error('frame head was fitted at length 200')
+    root=OUT/'z-frame' if a.head=='frame' else basepath(a.length,'direct')
+    net=restore(root/str(a.seed))
     torch.save(forecast(torch.load(a.input,map_location=DEVICE),a.length,net,Native(device=DEVICE),a.route=='closed').cpu(),a.output)
