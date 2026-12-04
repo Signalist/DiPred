@@ -6,7 +6,26 @@ from .analyze import compare,STAGES
 from .metrics import PARTS,SPEC
 
 
+def curves():
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    arms=w.read_json(OUT/'A0-freeze.json')['arms']
+    fig,axes=plt.subplots(3,3,figsize=(12,8),sharex=True)
+    for a,ax in zip(arms,axes.flat):
+        for seed in SEEDS:
+            rec=w.read_json(OUT/'fits'/a/str(seed)/'fit.json')
+            points=rec['curve'];line=ax.plot([r['epoch'] for r in points],[1e4*r['mse'] for r in points],lw=1.25,label=str(seed))[0]
+            best=points[rec['selected']];ax.scatter(best['epoch'],1e4*best['mse'],color=line.get_color(),s=15)
+        ax.set_title(a);ax.grid(alpha=.15)
+    axes[0,0].legend(fontsize=8)
+    fig.text(.015,.5,'Validation physical MSE × 10⁴',rotation=90,va='center')
+    fig.text(.5,.016,'Complete training epochs',ha='center')
+    fig.tight_layout(rect=(.04,.035,1,1));fig.savefig(OUT/'learning-curves.png',dpi=120);plt.close(fig)
+
+
 def run():
+    curves()
     dest=OUT/'analysis'
     raw=pd.concat([pd.read_csv(f) for f in sorted(OUT.glob('decomp-*.csv.gz'))])
     rows=[]
@@ -33,7 +52,9 @@ def run():
             diagnostics.append(dict(cohort=dom,arm=a,mu_net=r.net_mean,var_net=r.net_var,dyn_direction=r.dir_var,
                                     dyn_energy=r.delta_var,mu_direction=r.dir_mean,mu_energy=r.delta_mean,
                                     motion_cos=r.motion_dot/np.sqrt(r.motion_pred*r.motion_truth) if r.motion_pred>0 else np.nan,
-                                    motion_power=r.motion_pred/r.motion_truth,fluctuation_power=r.forecast_var/r.truth_var))
+                                    motion_power=r.motion_pred/r.motion_truth,fluctuation_power=r.forecast_var/r.truth_var,
+                                    centered_skill_vs_constant=100*(1-r.target_var/r.truth_var),
+                                    fluctuation_cos=(r.truth_var+r.forecast_var-r.target_var)/(2*np.sqrt(r.truth_var*r.forecast_var)) if r.forecast_var>0 else np.nan))
     pd.DataFrame(spec).to_csv(dest/'frequency-paired.csv',index=False)
     pd.DataFrame(diagnostics).to_csv(dest/'direction-motion.csv',index=False)
     registry=w.read_json(OUT/'registry.json')['pairs'];donors=[]
