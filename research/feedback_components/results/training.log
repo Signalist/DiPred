@@ -1,0 +1,44 @@
+own 42 20 19 0.0002161537
+constant 42 100 100 0.0002131408
+equivY 42 20 20 0.0002172342
+Yonly 42 20 17 0.0002174526
+publicFit 42 20 2 0.0002206437
+Dmean 42 20 10 0.0002140081
+Dfull 42 20 10 0.0002139759
+extraMean 42 20 20 0.000213526
+own 7 50 49 0.0002136818
+constant 7 50 49 0.0002129619
+equivY 7 50 44 0.0002156022
+Yonly 7 50 49 0.0002155279
+publicFit 7 20 0 0.0002205466
+Dmean 7 20 9 0.0002135576
+Dfull 7 20 9 0.0002135677
+extraMean 7 20 20 0.0002130155
+own 109 50 48 0.0002145158
+constant 109 50 48 0.0002138489
+equivY 109 20 18 0.0002175321
+Yonly 109 20 19 0.000217569
+publicFit 109 20 3 0.0002205134
+Dmean 109 20 10 0.0002143565
+Dfull 109 20 10 0.0002143741
+extraMean 109 20 19 0.0002141063
+pool 42 20 2 0.0002136009
+pool 7 20 0 0.0002132468
+pool 109 20 0 0.0002139313
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/research/feedback_components/train.py", line 153, in <module>
+    if __name__=='__main__':w.setup();main()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/research/feedback_components/train.py", line 147, in main
+    registry=w.digest(OUT/'registry.json'),arms=active,weights={f'{a}/{s}':results[a,s]['sha'] for a in active for s in SEEDS},
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/research/residual_20to20/data.py", line 19, in digest
+    with path.open('rb') as handle:
+  File "/usr/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib/python3.8/pathlib.py", line 1078, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/research/feedback_components/results/registry.json'
+locked True False [ 1.64752641e-04 -5.19873691e-05 -8.99366864e-05] Dfull True

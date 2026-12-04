@@ -1,0 +1,76 @@
+{
+  "protocol": "04e42a20f0e795dd26ebeb9c1ceff288c4228c8e5ac1dd55638af3368b78aaa9",
+  "reference": "3183979439045b659e02102325c627beb74f2154972558a39beb818a05be5e4e",
+  "registry": "993f2a44196496bd3db286b8c0dfbec823f800abc8ae718fbff1354f5c7c061a",
+  "arms": [
+    "own",
+    "constant",
+    "equivY",
+    "Yonly",
+    "publicFit",
+    "Dmean",
+    "Dfull",
+    "extraMean",
+    "pool"
+  ],
+  "weights": {
+    "own/42": "dd85ccfcef2850855cb0134ec13c67875dc29cf0b9ed4932aabdd46db43abab7",
+    "own/7": "ed867f5171cc08f9e7a4aba04d97263ba6d1bfed1b0bc473b83d65fafb9c1031",
+    "own/109": "4f08cd0a90d19abf49c2e0f6b18a44d48d8be00b432a3aaf70144cc3bb84150b",
+    "constant/42": "cc1ec0d6a140601155dc98f4fcb3281944f65be2fa5dc381f218be0b6c4581d0",
+    "constant/7": "a02131274c2d499a3c08e408eea661e622212483cd19cfb7f03f323aafa9b0f3",
+    "constant/109": "82e45532e4a798807022368e6f283bc19c4ca6b180f548cc0dfe3daa731ffdc4",
+    "equivY/42": "544a351e1a56686c0388846e19eb4426a91bb35f7f3ea5ae152a9288a76706fc",
+    "equivY/7": "bb1bc7b23c78ccac39105aeabbb88c306539032d95c60ba542ff0af09301e152",
+    "equivY/109": "94e4d63037f404a2e3b05c033451b21752486abfa7bb8fe5ad4cffe229ed3e1b",
+    "Yonly/42": "de4941794d8624efbaf8dd893663bd043562f7443c4442659a3679ccf52b29ce",
+    "Yonly/7": "7c42522e8ec426e54b5458c71d1824598dac7171fe95170c20e2d2faa7cd6c1a",
+    "Yonly/109": "9497a4d4b5c703226319cb7ad50532325cee20b6097e991ccc47e6a69bb518ef",
+    "publicFit/42": "f7ad529fa75d46382fac5a796513e85614f172f9c2a74d7b2ffd4a1b251672a0",
+    "publicFit/7": "aa5839b8aa2cacac983e1ed79778ff4237eb6c449881fe36493840395c6047c3",
+    "publicFit/109": "ddf81d12a5914dcbd7202afe7b1f06602e8c3f869c0168e03d6dc7342c73a1d4",
+    "Dmean/42": "7267e1e09090fb7e0f75f80a42fac1cffffd4e7c6e53e200ccc75a215b37452b",
+    "Dmean/7": "3e5ff004a0cec98085eac58f43277821d8b74d97f3c41ec2b35a1ba084f30b69",
+    "Dmean/109": "c813c0fe0e552e3365f9a658dcb55b67094e175407b933711a2267babcaf484e",
+    "Dfull/42": "59bb5080d66c4a06beaf9d2299137eea1765de0901884fe20a4a71c09dc896d5",
+    "Dfull/7": "b3f22b8b1a5f41527578c330c6be13f0439deeefdb6a913866d2dbc200ba2339",
+    "Dfull/109": "e3bcd4e3985ba1078b42ca22c6988e015953a5e7277b8f9ab592a74e3c626aac",
+    "extraMean/42": "25a53c69040ba9e2f4075a1228af6e25e9970ed9fa4becd0ae73de6947af0c64",
+    "extraMean/7": "1c835ee9278a2b97dea3ff4732daf833f0a71022a5f1bf1ffdb7e70ab55f02e3",
+    "extraMean/109": "7dc50c664b7f74f2396e75faeb6613dba1b17abe130727a0179319adf3d9e99e",
+    "pool/42": "3737e10b039d090e01590ccbec4abdf3172627b80fe58d0e4d8963dba3579627",
+    "pool/7": "ec97bbaad51238f9ad69dfa590f5db2e0efe17f9273290e58dee1c6d79f04910",
+    "pool/109": "c4f06841eb6227599b02741437a0f5ed2f63215c5e24e06ae18bd19cf26a4772"
+  },
+  "validation_map_parts": [
+    {
+      "seed": 42,
+      "mu": 6.906657816301539e-06,
+      "var": -3.090133747476388e-07
+    },
+    {
+      "seed": 7,
+      "mu": 7.163113381209754e-06,
+      "var": -2.899843318993873e-07
+    },
+    {
+      "seed": 109,
+      "mu": 6.532891480567255e-06,
+      "var": -4.2412432995700175e-07
+    }
+  ],
+  "compact": false,
+  "center_gain": [
+    0.00016475264080539898,
+    -5.1987369108497106e-05,
+    -8.993668640733254e-05
+  ],
+  "adaptation": true,
+  "best_dynamic": "Dfull",
+  "joint": true,
+  "joint_validation": [
+    0.00021339484845955535,
+    0.0002129096822409529,
+    0.00021403402652107406
+  ]
+}
