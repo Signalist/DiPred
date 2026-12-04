@@ -1,0 +1,24 @@
+{
+  "files": {
+    "fit": 41,
+    "selection": 5,
+    "assessment": 12,
+    "cross22": 22,
+    "foil": 13
+  },
+  "previous_labels_max_abs_error": {
+    "selection-first": 1.7675205916944936e-16,
+    "selection-next": 1.7249656564244376e-16,
+    "assessment-first": 5.661703744719304e-16,
+    "assessment-next": 6.750242725894751e-16
+  },
+  "tests": [
+    "all source files disjoint",
+    "two arms and all three seeds",
+    "physical MSE identity",
+    "old per-window benefit signs reproduced",
+    "independent held-out AUC",
+    "patch correspondence on known shifts",
+    "fit weights, sample panels and prediction functions locked before evaluation"
+  ]
+}

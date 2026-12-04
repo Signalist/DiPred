@@ -1,0 +1,43 @@
+{
+  "parent": "c6cb1e700cb7451f8c4f1b8f09d65b5a9821bd2f",
+  "arms": [
+    "SimpleRes",
+    "Tangent"
+  ],
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "target": "Strictly positive physical mean squared error reduction at leads 21-40, after exactly one frozen 20-frame correction and no second correction.",
+  "fit": "Original 41 fitting files, every complete nonoverlapping 60-frame record from offset 0. All windows of each file sum to equal training weight.",
+  "selection": "Original 5 files with original starts 40 and 220. No hyperparameter selection.",
+  "evaluation": [
+    "assessment",
+    "cross22",
+    "foil"
+  ],
+  "cohorts": "Use both previously registered origins in every original file. Keep 12 historical, 22 additional cross-Re and 13 external foil files separate.",
+  "primary": "H-motion versus fit-only prevalence and H-state. Estimate each correction kind and frozen seed separately. Primary transfer claim requires lower trajectory-bootstrap 95% bound for AUC above 0.5 and for paired AUC advantage over H-state above zero in both cross22 and foil for that kind.",
+  "motion": "Track 8x8 patches across disjoint observed halves using mean of adjacent frames, normalized correlation, radius four grid cells. Trace the second half backwards, then bridge its start to the end of the first half before estimating the first displacement.",
+  "controls": [
+    "prevalence",
+    "H-state",
+    "H-motion",
+    "mispaired-motion",
+    "H-plus-proposal",
+    "swap-window"
+  ],
+  "fit_rule": "Ridge logistic regression with intercept, train-only weighted feature standardization and fixed penalty 0.1 on mean binary cross entropy. Decision threshold 0.5. No pooled fit across seeds or correction types.",
+  "metrics": [
+    "AUC",
+    "balanced accuracy",
+    "accuracy",
+    "Brier score",
+    "offline selected next-block MSE gain",
+    "within-file opposite-label concordance"
+  ],
+  "secondary": "Conditional on actually beneficial first block, separately assess persistent sign. This uses offline truth only for subgroup scoring. Fit a separate identically specified judge for total leads 1-40; also audit next-block cases with absolute gain greater than 0.1 percent of raw MSE.",
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 22041
+}
