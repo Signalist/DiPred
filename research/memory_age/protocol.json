@@ -1,0 +1,13 @@
+{
+  "parent": "b01d5f831a8c18548c227c8747489b3ca2c6adde",
+  "task": "Open 20->200, dt=.02, physical u/v MSE, fixed P20 and C0, full issue then reveal. No online optimization.",
+  "seeds": [42,7,109],
+  "arms": ["oldB","map","tail","GF"],
+  "training": "Identical initialized architecture and full issue permutation per seed. One legal source per target per epoch. Cycle through ages in random initial phase per issue; equal exposure within each cycle. Validation averages all legal ages per target, then targets per trajectory, then files. Same selection opportunities and stopping rule as window_transfer.",
+  "tail": "Average last 20 frames of the source residual at each pixel, paired with the entire old B. Use this same input for every target lead.",
+  "primary": "Fourth issue only, paired on identical file, seed, H, B and current origin. Compare source lags 1,2,3. Positive gain = 100*(1 - mean(method MSE)/mean(reference MSE)), average seeds then files. Compare map vs same-age independently trained oldB and against published strongest no-memory always.",
+  "secondary": "Report postfeedback by age; cold, second and full using latest source. Compare full signed residual and tail vs map, same-weight map-zero and GF-spatialmean, and published lag-one heads. Include Native, C0, hold and linear motion. Three fixed seeds, paired whole-file percentile bootstrap 5000 resamples. Intervals descriptive, unadjusted.",
+  "near": "Predeclared bands 1-5,6-10,11-20,1-20,21-40,41-100,101-200 and last frame. Stratify legal sources by fit-only median temporal residual power fraction (sum pixelwise temporal variance / total residual power). Stratify near lags on same fourth target. No outcome-based gating.",
+  "panels": "Previous assessment and external, previous 6+6 transfer, plus 12 per geometry from remaining exact-dt inventory sorted as previous panel and equally spaced across ranks. No selection by field or outcome. Distinct held files, previously catalogued, same facilities. Source-age support requires whole unoverlapped windows.",
+  "issued": "Store exact float32 issued fields locally and raw channel/lead metrics, source and issued hashes. Strictly complete all variants for a target before revealing its label."
+}
