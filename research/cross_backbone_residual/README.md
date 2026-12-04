@@ -25,7 +25,7 @@ next_fields = stream.predict()
 
 ## 复现
 
-使用 Python 3.8、仓库的 PyTorch/CUDA 环境、RealPDEBench 原始 u/v HDF5。原始权重的来源审计另需历史 Forecast 运行目录。设置 `DIPRED_DATA_ROOT`、`DIPRED_FORECAST_RUNS` 可更改数据及历史运行位置。恢复后的四套确定性权重、归一化和新修正器均随结果提供。当前 DiPred 复用上游仓库已有的冻结点预测权重。独立重训可在同一提交的新工作副本中将本目录的 results 移到备份目录后从头运行。已完整训练且有逐步及验证日志的试验会被跳过。全场发布归档在仓库的 `.cache/cross-backbone-residual/issued`。
+使用 Python 3.8、仓库的 PyTorch/CUDA 环境、RealPDEBench 原始 u/v HDF5。原始权重的来源审计另需历史 Forecast 运行目录。设置 `DIPRED_DATA_ROOT`、`DIPRED_FORECAST_RUNS` 可更改数据及历史运行位置。恢复后的四套确定性权重、归一化和新修正器均随结果提供。当前 DiPred 复用上游仓库已有的冻结点预测权重。独立重训可在同一提交的新工作副本中将本目录的 results 移到备份目录后从头运行。已完整训练且有逐步及验证日志的试验会被跳过。独立文件最多六条成批运行修正器，主干逐文件以 batch=1 起报。每个文件本地临时归档刷新后才读取真值，整组完成后持久化到共享存储。全场发布归档在仓库的 `.cache/cross-backbone-residual/issued`。
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/../Forecast/Runtime/.deps"
@@ -58,7 +58,7 @@ python -m "$pkg.audit"
 
 - 原始 FP32 对照在首次日志中曾使用 screen 标签，归档时统一标作 legacy。后续 screen 是共同训练精度的横向筛选。
 - [优化记录](results/traces)中，loss 文件逐次记录训练目标和裁剪前的梯度范数；直接模型另记录当批物理 MSE、A、Q。curve 文件记录固定训练探针、完整验证集、训练起终点和所选检查点的训练集成绩。TS 同时记录两段损失、独立未来噪声的单样本及四样本均值预测。
-- [逐帧 CSV](results/frames)依评价队列和主干分文件，每份再按完整轨迹分成两半。file、window、model、channel、lead 是行键。修正对应正式发布场减同窗的 raw。A 和 Q 以同窗该主干的原始误差为参照，均值及动态分量沿 20 帧窗划分。首帧增量误差以最后一个已观测真值为共同起点。
+- [逐帧 CSV](results/frames)依评价队列和主干分文件，每份再按完整轨迹分成两半。file、window、model、channel、lead 是行键。修正对应正式发布场减同窗的 raw。A 和 Q 以同窗该主干的原始误差为参照，均值及动态分量沿 20 帧窗划分。均值、动态两部分的方向项与能量项在整窗平均后分别相加回到 A、Q；单个提前量还可能包含交叉项。首帧增量误差以最后一个已观测真值为共同起点。
 - [完整矩阵](results/matrix.csv)、[逐文件与通道](results/files.csv.gz)、[完整提前量](results/leads.csv)、[逐窗](results/windows.csv.gz)与[配对区间](results/paired.csv)均使用等轨迹权重。seed 表示独立的训练种子。线性最小二乘结果为确定性拟合，用 0 标识。
 - [实际训练成本](results/budget.csv)、[部署计时](results/timing.csv)、[扩散噪声级](results/noise-levels.csv)与[物理全场核验](results/audit.json)用于复核机制和代价。
 

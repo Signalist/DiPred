@@ -1,0 +1,146 @@
+[
+  {
+    "stage": "rollout",
+    "role": "dev",
+    "back": "dipred",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "dev",
+    "back": "dipred",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.996344030316351e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "dev",
+    "back": "delta_fourstep",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "dev",
+    "back": "delta_fourstep",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.996344030316351e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "dev",
+    "back": "delta_cnn",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "dev",
+    "back": "delta_cnn",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.997699283031958e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "dev",
+    "back": "state_fourstep",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "dev",
+    "back": "state_cnn",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.996344030316351e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "test",
+    "back": "dipred",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "test",
+    "back": "dipred",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.996344030316351e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "test",
+    "back": "delta_fourstep",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "test",
+    "back": "delta_fourstep",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "test",
+    "back": "delta_cnn",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.997699283031958e-17
+  },
+  {
+    "stage": "rollout-trained",
+    "role": "test",
+    "back": "delta_cnn",
+    "forecasts": 36,
+    "frame_rows": 43200,
+    "failed": 0,
+    "max_mse_difference": 9.996344030316351e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "test",
+    "back": "state_fourstep",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  },
+  {
+    "stage": "rollout",
+    "role": "test",
+    "back": "state_cnn",
+    "forecasts": 72,
+    "frame_rows": 86400,
+    "failed": 0,
+    "max_mse_difference": 9.999054535747565e-17
+  }
+]

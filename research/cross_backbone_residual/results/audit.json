@@ -1,0 +1,91 @@
+{
+  "train_val_windows": 1655,
+  "panels": [
+    {
+      "role": "dev",
+      "back": "dipred",
+      "rows": 1238400,
+      "max_mse_difference": 4.999776200692585e-12,
+      "max_AQ_difference": 1.2999999839634346e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "test",
+      "back": "dipred",
+      "rows": 1238400,
+      "max_mse_difference": 4.9999190985389186e-12,
+      "max_AQ_difference": 1.0099999870195712e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "dev",
+      "back": "delta_fourstep",
+      "rows": 1166400,
+      "max_mse_difference": 4.999946420433665e-12,
+      "max_AQ_difference": 1.3999999835638544e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "test",
+      "back": "delta_fourstep",
+      "rows": 1166400,
+      "max_mse_difference": 4.999940348901499e-12,
+      "max_AQ_difference": 1.000000016332988e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "dev",
+      "back": "delta_cnn",
+      "rows": 1166400,
+      "max_mse_difference": 4.9999203995815256e-12,
+      "max_AQ_difference": 1.3000000056474781e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "test",
+      "back": "delta_cnn",
+      "rows": 1166400,
+      "max_mse_difference": 4.999945336231493e-12,
+      "max_AQ_difference": 1.0199999997189887e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "dev",
+      "back": "state_fourstep",
+      "rows": 360000,
+      "max_mse_difference": 4.999954443529742e-12,
+      "max_AQ_difference": 1.0999999847625952e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "test",
+      "back": "state_fourstep",
+      "rows": 360000,
+      "max_mse_difference": 4.99803193623749e-12,
+      "max_AQ_difference": 1.0000000041357135e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "dev",
+      "back": "state_cnn",
+      "rows": 360000,
+      "max_mse_difference": 4.999257952054137e-12,
+      "max_AQ_difference": 1.0000000176882406e-11,
+      "failed_rows": 0
+    },
+    {
+      "role": "test",
+      "back": "state_cnn",
+      "rows": 360000,
+      "max_mse_difference": 4.997292944036724e-12,
+      "max_AQ_difference": 9.899999927915487e-12,
+      "failed_rows": 0
+    }
+  ],
+  "files": 81,
+  "neural_weights": 214,
+  "analytic_weights": 60,
+  "frame_rows": 8582400,
+  "failed_rows": 0,
+  "tests": ".........                                                                [100%]\n9 passed in 18.57s"
+}
