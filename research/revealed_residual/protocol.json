@@ -1,0 +1,12 @@
+{
+ "seeds":[42,7,109],"offline_steps":480,"batch":4,"checkpoints":[60,120,240,480],
+ "offline_lr":0.0018,"end_lr":0.00012,"unit":0.02,"buffer":1,
+ "online_lr":[0.0001,0.0005],"online_steps":[1,5],
+ "selection":"Choose shared AdamW rate and updates minimizing equally weighted family mean validation physical MSE for Simple and DY M1, seed 42 on full selection streams. Prefer fewer steps then lower rate in a tie. Buffer one, all parameters, no momentum carry across files. Apply same rule/setting to every arm.",
+ "cohort":"All complete nonoverlapping windows from frame zero to end, per original 41/5/12 disjoint files. No windows bridged. Assessment is historical development.",
+ "pilot":"First eight windows on first two validation trajectories, four fixed M/A arms plus Native, seed 42.",
+ "mechanism":"Compare independently trained last-frame and raw-history representations for Simple; validation-only foreign residual substitution and frozen-I online ablation for DY.",
+ "capacity_control":"Before assessment add a widened direct M1A1 head (30/31 hidden channels) to approximately match IF parameter count. Same streams, loss, selection and update permission.",
+ "scope":"One revealed block only; one- and four-round IF trained independently. All methods observe same refreshed H. No holdout checkpoint selection.",
+ "bootstrap":{"draws":5000,"seed":731}
+}

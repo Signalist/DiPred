@@ -1,0 +1,16 @@
+{
+  "tests": {
+    "Simple-M0": "modified second unrevealed label; pre-issue weights and outputs identical through second issue; next changed",
+    "Simple-M1": "modified second unrevealed label; pre-issue weights and outputs identical through second issue; next changed",
+    "DY-M0": "modified second unrevealed label; pre-issue weights and outputs identical through second issue; next changed",
+    "DY-M1": "modified second unrevealed label; pre-issue weights and outputs identical through second issue; next changed",
+    "IF-single-M1": "modified second unrevealed label; pre-issue weights and outputs identical through second issue; next changed"
+  },
+  "normalization": "exact equality to frozen checkpoint",
+  "cold_valid": 0,
+  "reset": "weights, optimizer, pending, replay, memory, counters",
+  "predict_arguments": [
+    "h",
+    "b"
+  ]
+}
