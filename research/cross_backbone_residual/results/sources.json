@@ -1,0 +1,353 @@
+{
+  "hashes": {
+    "delta_fourstep": "5a3e49837b1e895145d0a1edc586383b5453081ce369dfb65d9b27ac640ea8a4",
+    "delta_cnn": "d481c7ade66ad3444ecaedb22efd3cfd3eba385ff2faf5a92d64f01e5245ecf4",
+    "state_fourstep": "bb7c2ca9ab68ef5f17d3f2ca5d7a85010e308368735a9991092eabb90abbd812",
+    "state_cnn": "abff49c6a702318eb7132845cb39916d45ea42b8d963ea20507b5def2053f48b",
+    "dipred": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe"
+  },
+  "manifest": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+  "normalization": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+  "native": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "c84602c30074a06c78e130ffca4d0c64cce77b73",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "native_training": {
+    "time": 1794219402.582227,
+    "arms": [
+      "augmented_diffusion",
+      "augmented_cnn"
+    ],
+    "seed": 42,
+    "updates": 6000,
+    "batch": 8,
+    "fit_pairs": 1551,
+    "fit_trajectories": 47,
+    "fit_frames": [
+      0,
+      200
+    ],
+    "hypothesis": "Retain raw history and append normalized differences with zero-added input weights, preserving the original unfitted function.",
+    "conditioning": "Original40history+40noisyfuture channels, plus40 observed-difference channels (first frame zero), train-only RMS scale.",
+    "target": "Unchanged full physical future state; all20 frames jointly at each of4 cosine DDIM steps.",
+    "controls": "Matched augmented-condition one-call CNN; frozen original full-history CNN and Diffusion. Historical replacement-condition results kept separately.",
+    "initialization": "Seed42 unfitted original weights retained; extra first-block columns zero.1616872params vs1597672 original (+1.2%). No fitted predictor or representation module.",
+    "fitting": "Only47train trajectories first200frames; scale and physical mean/std train only. No development/test normalization or fitting.",
+    "selection": "Fixed6000 endpoints; both frozen before any held-out history read. Report all arms; no dev selection, crossfolds, distillation or extra training seeds.",
+    "sampling": "Diffusion32paths500000:500032 plus zero initial noise; all predictions saved before target access.",
+    "metrics": "Per-window and per-lead raw/standardized MSE, frequency power and phase-sensitive error, marginal90% intervals.",
+    "scope": "Historically reused data; exploratory. Reparameterizing history adds no information or independent novelty claim.",
+    "manifest_sha256": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+    "normalization_sha256": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+    "code_sha256": {
+      "experiment_physical20_augmented_dynamics.py": "96ae22f598d297b8249df7742f73ab82f0bd3b41cb70fa01f5e26326a0f076ae",
+      "physical20_augmented_dynamics.py": "56497c4611917445694175b58f6170ce299830e2d32551f7588b4f0e60cd0db3"
+    }
+  },
+  "roles": {
+    "fit": [
+      "10125_0.h5",
+      "10125_10.h5",
+      "10125_15.h5",
+      "10125_20.h5",
+      "10125_5.h5",
+      "11400_0.h5",
+      "11400_10.h5",
+      "11400_15.h5",
+      "11400_20.h5",
+      "11400_5.h5",
+      "12675_0.h5",
+      "12675_10.h5",
+      "12675_15.h5",
+      "12675_20.h5",
+      "12675_5.h5",
+      "16500_0.h5",
+      "16500_10.h5",
+      "16500_15.h5",
+      "16500_20.h5",
+      "16500_5.h5",
+      "17775_10.h5",
+      "17775_15.h5",
+      "17775_20.h5",
+      "17775_5.h5",
+      "20325_0.h5",
+      "20325_10.h5",
+      "20325_15.h5",
+      "20325_20.h5",
+      "20325_5.h5",
+      "21600_0.h5",
+      "21600_10.h5",
+      "21600_15.h5",
+      "21600_20.h5",
+      "21600_5.h5",
+      "24150_0.h5",
+      "24150_10.h5",
+      "24150_15.h5",
+      "24150_20.h5",
+      "25425_0.h5",
+      "25425_10.h5",
+      "25425_15.h5",
+      "25425_20.h5",
+      "8850_0.h5",
+      "8850_10.h5",
+      "8850_15.h5",
+      "8850_20.h5",
+      "8850_5.h5"
+    ],
+    "val": [
+      "19050_0.h5",
+      "19050_10.h5",
+      "19050_15.h5",
+      "19050_20.h5",
+      "19050_5.h5",
+      "5025_0.h5",
+      "5025_10.h5",
+      "5025_15.h5",
+      "5025_20.h5",
+      "5025_5.h5"
+    ],
+    "dev": [
+      "26700_0.h5",
+      "26700_10.h5",
+      "26700_15.h5",
+      "6300_0.h5",
+      "6300_10.h5",
+      "6300_15.h5",
+      "6300_20.h5",
+      "6300_5.h5",
+      "7575_10.h5",
+      "7575_15.h5",
+      "7575_20.h5",
+      "7575_5.h5"
+    ],
+    "test": [
+      "13950_0.h5",
+      "13950_10.h5",
+      "13950_15.h5",
+      "13950_20.h5",
+      "13950_5.h5",
+      "22875_0.h5",
+      "22875_10.h5",
+      "22875_15.h5",
+      "3750_0.h5",
+      "3750_10.h5",
+      "3750_20.h5",
+      "3750_5.h5"
+    ]
+  },
+  "historical_training": {
+    "delta_fourstep": {
+      "arms": [
+        "state_fourstep",
+        "delta_fourstep"
+      ],
+      "seed": 42,
+      "steps": 6000,
+      "batch": 8,
+      "pairs": 1551,
+      "hypothesis": "Test whether physical diffusion point gains survive a deterministic same-four-step inference graph.",
+      "architecture": "Exactly physical zero-noise4step graph, tied weights, same time embeddings and coefficients; entire20frame tensor each stage.",
+      "fitting": "Only47train trajectories first200frames; same training-only normalization; fresh seed42 initialization matching previous models.",
+      "objective": "Only terminal true-future standardized physical MSE, backpropagated through all4calls. No denoising loss or random-noise training.",
+      "coordinates": "State output, or last observed normalized physical frame + full20increment output.",
+      "initialization": "No old fitted weights loaded by new training. Old diffusion is used only after freezing in independent audits/comparisons.",
+      "selection": "Fixed6000steps; no development/test selection, cross-validation, distillation or multiple training seeds.",
+      "inference_compute": "4netcalls and1,597,672parameters, same as zero-noise diffusion; 32path diffusion costs128calls, onepassCNN costs1call.",
+      "training_compute": "6000updates each, but4forward/backprop stages per update versus1denoising call for native diffusion; not equal training FLOPs.",
+      "evaluation": "All forecasts saved from observed history before target access; no online weight fitting or new intervals.",
+      "scope": "Exploratory attribution control on historically reused groups; not fresh external confirmation or exhaustive deterministic optimization.",
+      "source_sha256": {
+        "runs/clean_direct20_20261107/manifest.json": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+        "runs/clean_direct20_20261107/normalization.pt": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+        "runs/clean_physical_direct20_20261109/independent_audit.json": "6e2c86414b5c9c02ae74affc874222e7d7f2244b2c97f227633abcc4b59497dc",
+        "runs/clean_physical_direct20_20261109/state_diffusion/model.pt": "37b50a993551cf54460b2fdd68240e09c845d704fccfe84ef10b316a7e1e84ef",
+        "runs/clean_physical_direct20_20261109/state_cnn/model.pt": "abff49c6a702318eb7132845cb39916d45ea42b8d963ea20507b5def2053f48b",
+        "runs/clean_physical_direct20_20261109/delta_cnn/model.pt": "d481c7ade66ad3444ecaedb22efd3cfd3eba385ff2faf5a92d64f01e5245ecf4",
+        "runs/clean_physical_direct20_20261109/delta_diffusion/model.pt": "3fc12535bc9c7ee0b53725dddbddbb460936a1f305e47bb3765372359f46a430",
+        "runs/clean_direct20_20261107/ae/representation.pt": "8436ad266518fb4868749bf2bb5dea54bbff708659a990ae1b8674fcc89f5eb0",
+        "runs/clean_direct20_20261107/ae/diffusion.pt": "05a956a455c19d585ca71588b6826ccfc836b1c69712d638c965c5dfeafeeda8",
+        "runs/clean_direct20_20261107/vae/representation.pt": "7676e803aaf399dd9b98defaefddddb6a8781fdd7dea72147050b75790fe5034",
+        "runs/clean_direct20_20261107/vae/diffusion.pt": "f9897f08161a3563a47ca8ffd332a34d2a6a76d741b8fdc6ff6c97e82489faad"
+      },
+      "code_sha256": {
+        "experiment_clean_deterministic_fourstep.py": "de5fae1f051d47a7fcfb1c373042b465be87060b2b8a71dc4396f7c391a11c0f",
+        "joint20_physical_meanrisk.py": "9b30285e739d3f1aadd904af48767023783b1ee8ebeb14e2b5b05f61ce5d38b7",
+        "joint20_data_head_diffusion.py": "c4cb6946f81da3945982c89a0937187483d4b03a892e8decafc1e89e2617c4ad",
+        "joint20_state_grid_diffusion.py": "2b3246d722ef0f38b94c6586f67d0e8a610c6b8b4ee807f625b5de7b6e29c78a",
+        "fullblock_diffusion_parameterization.py": "a6a54dd9eaa6ee729a71539cd4ca9b5f072f93652e570472d4f6d35903fe66c3",
+        "retrain_clean_direct20.py": "bc0e5827feb166affc389262627d1774ecb9969368b642efd93ad5776c8b838e"
+      }
+    },
+    "delta_cnn": {
+      "seed": 42,
+      "arms": [
+        "state_diffusion",
+        "delta_diffusion",
+        "state_cnn",
+        "delta_cnn"
+      ],
+      "steps": 6000,
+      "batch": 8,
+      "fit_pairs": 1551,
+      "task": "20 observed physical frames ->20 jointly generated physical future frames; no10+10 or5frame recursion.",
+      "fitting": "Only47train trajectories first200frames; reuse audited train-only mean/std; no codec, pretrained predictor or teacher labels.",
+      "hypothesis": "Remove learned state compression and compare physical last-state increments against physical state prediction.",
+      "coordinates": "State:y_normalized. Delta:y_normalized-last_observed_normalized, with the same original field scale. No increment-RMS fitting.",
+      "objectives": "Diffusion:unchanged native clean-state error/(1-alpha_bar),4noise levels. CNN:standardized physical MSE on same target coordinates.",
+      "initialization": "All4 identical net weights after seed42 fresh initialization; no loading old fitted model weights.",
+      "selection": "Fixed6000 endpoints; no development/test selection. All4 frozen before held-out field access.",
+      "sampling": "32paths500000:500032,4DDIM steps, entire20frame tensor; additionally one zero-initial-noise path.",
+      "intervals": "Per-channel q90 calibrated only on2calibration Re groups first200; raw sigma floor trainstd*1e-4. Online sqrt(scale*q90) update after entire current20truth, affecting next window.",
+      "compute": "Physical network runs at32x64 vs codec latents16x32; same width, different input/output channels and larger spatial compute. Not an equal-FLOP representation comparison.",
+      "scope": "Historically reused groups, exploratory. New train excludes all protected dev/test/calibration groups. No cross-validation, distillation or multiple training seeds.",
+      "source_sha256": {
+        "runs/clean_direct20_20261107/manifest.json": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+        "runs/clean_direct20_20261107/normalization.pt": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+        "runs/clean_direct20_20261107/ae/representation.pt": "8436ad266518fb4868749bf2bb5dea54bbff708659a990ae1b8674fcc89f5eb0",
+        "runs/clean_direct20_20261107/ae/diffusion.pt": "05a956a455c19d585ca71588b6826ccfc836b1c69712d638c965c5dfeafeeda8",
+        "runs/clean_direct20_cnn_controls_20261108/ae/model.pt": "d24d8916bc0a8cdce7757f28bb18ff5d0e6a687e79c7f655f7f9ae6f494b5b85",
+        "runs/clean_direct20_delta_20261108/ae/diffusion/model.pt": "ef62a80b91f1ff02de0727155400368f6ef8f3ad86b1e59485f5ae963a3d9cba",
+        "runs/clean_direct20_20261107/vae/representation.pt": "7676e803aaf399dd9b98defaefddddb6a8781fdd7dea72147050b75790fe5034",
+        "runs/clean_direct20_20261107/vae/diffusion.pt": "f9897f08161a3563a47ca8ffd332a34d2a6a76d741b8fdc6ff6c97e82489faad",
+        "runs/clean_direct20_cnn_controls_20261108/vae/model.pt": "60a424f358863812b13541931a68afcba7d23d0acf7007f85b2b41af251f5b36",
+        "runs/clean_direct20_delta_20261108/vae/diffusion/model.pt": "334c2d4b166af076383dbce48923ee612304009311eb3b9ec6d119b81fc07b19"
+      },
+      "code_sha256": {
+        "experiment_clean_physical_direct20.py": "dbe1c3c6edb8b66260f74d5d3b95bc82770c121915f0b9a9dbd359e8dfe21a93",
+        "joint20_physical_meanrisk.py": "9b30285e739d3f1aadd904af48767023783b1ee8ebeb14e2b5b05f61ce5d38b7",
+        "joint20_data_head_diffusion.py": "c4cb6946f81da3945982c89a0937187483d4b03a892e8decafc1e89e2617c4ad",
+        "joint20_state_grid_diffusion.py": "2b3246d722ef0f38b94c6586f67d0e8a610c6b8b4ee807f625b5de7b6e29c78a",
+        "fullblock_diffusion_parameterization.py": "a6a54dd9eaa6ee729a71539cd4ca9b5f072f93652e570472d4f6d35903fe66c3",
+        "retrain_clean_direct20.py": "bc0e5827feb166affc389262627d1774ecb9969368b642efd93ad5776c8b838e"
+      }
+    },
+    "state_fourstep": {
+      "arms": [
+        "state_fourstep",
+        "delta_fourstep"
+      ],
+      "seed": 42,
+      "steps": 6000,
+      "batch": 8,
+      "pairs": 1551,
+      "hypothesis": "Test whether physical diffusion point gains survive a deterministic same-four-step inference graph.",
+      "architecture": "Exactly physical zero-noise4step graph, tied weights, same time embeddings and coefficients; entire20frame tensor each stage.",
+      "fitting": "Only47train trajectories first200frames; same training-only normalization; fresh seed42 initialization matching previous models.",
+      "objective": "Only terminal true-future standardized physical MSE, backpropagated through all4calls. No denoising loss or random-noise training.",
+      "coordinates": "State output, or last observed normalized physical frame + full20increment output.",
+      "initialization": "No old fitted weights loaded by new training. Old diffusion is used only after freezing in independent audits/comparisons.",
+      "selection": "Fixed6000steps; no development/test selection, cross-validation, distillation or multiple training seeds.",
+      "inference_compute": "4netcalls and1,597,672parameters, same as zero-noise diffusion; 32path diffusion costs128calls, onepassCNN costs1call.",
+      "training_compute": "6000updates each, but4forward/backprop stages per update versus1denoising call for native diffusion; not equal training FLOPs.",
+      "evaluation": "All forecasts saved from observed history before target access; no online weight fitting or new intervals.",
+      "scope": "Exploratory attribution control on historically reused groups; not fresh external confirmation or exhaustive deterministic optimization.",
+      "source_sha256": {
+        "runs/clean_direct20_20261107/manifest.json": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+        "runs/clean_direct20_20261107/normalization.pt": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+        "runs/clean_physical_direct20_20261109/independent_audit.json": "6e2c86414b5c9c02ae74affc874222e7d7f2244b2c97f227633abcc4b59497dc",
+        "runs/clean_physical_direct20_20261109/state_diffusion/model.pt": "37b50a993551cf54460b2fdd68240e09c845d704fccfe84ef10b316a7e1e84ef",
+        "runs/clean_physical_direct20_20261109/state_cnn/model.pt": "abff49c6a702318eb7132845cb39916d45ea42b8d963ea20507b5def2053f48b",
+        "runs/clean_physical_direct20_20261109/delta_cnn/model.pt": "d481c7ade66ad3444ecaedb22efd3cfd3eba385ff2faf5a92d64f01e5245ecf4",
+        "runs/clean_physical_direct20_20261109/delta_diffusion/model.pt": "3fc12535bc9c7ee0b53725dddbddbb460936a1f305e47bb3765372359f46a430",
+        "runs/clean_direct20_20261107/ae/representation.pt": "8436ad266518fb4868749bf2bb5dea54bbff708659a990ae1b8674fcc89f5eb0",
+        "runs/clean_direct20_20261107/ae/diffusion.pt": "05a956a455c19d585ca71588b6826ccfc836b1c69712d638c965c5dfeafeeda8",
+        "runs/clean_direct20_20261107/vae/representation.pt": "7676e803aaf399dd9b98defaefddddb6a8781fdd7dea72147050b75790fe5034",
+        "runs/clean_direct20_20261107/vae/diffusion.pt": "f9897f08161a3563a47ca8ffd332a34d2a6a76d741b8fdc6ff6c97e82489faad"
+      },
+      "code_sha256": {
+        "experiment_clean_deterministic_fourstep.py": "de5fae1f051d47a7fcfb1c373042b465be87060b2b8a71dc4396f7c391a11c0f",
+        "joint20_physical_meanrisk.py": "9b30285e739d3f1aadd904af48767023783b1ee8ebeb14e2b5b05f61ce5d38b7",
+        "joint20_data_head_diffusion.py": "c4cb6946f81da3945982c89a0937187483d4b03a892e8decafc1e89e2617c4ad",
+        "joint20_state_grid_diffusion.py": "2b3246d722ef0f38b94c6586f67d0e8a610c6b8b4ee807f625b5de7b6e29c78a",
+        "fullblock_diffusion_parameterization.py": "a6a54dd9eaa6ee729a71539cd4ca9b5f072f93652e570472d4f6d35903fe66c3",
+        "retrain_clean_direct20.py": "bc0e5827feb166affc389262627d1774ecb9969368b642efd93ad5776c8b838e"
+      }
+    },
+    "state_cnn": {
+      "seed": 42,
+      "arms": [
+        "state_diffusion",
+        "delta_diffusion",
+        "state_cnn",
+        "delta_cnn"
+      ],
+      "steps": 6000,
+      "batch": 8,
+      "fit_pairs": 1551,
+      "task": "20 observed physical frames ->20 jointly generated physical future frames; no10+10 or5frame recursion.",
+      "fitting": "Only47train trajectories first200frames; reuse audited train-only mean/std; no codec, pretrained predictor or teacher labels.",
+      "hypothesis": "Remove learned state compression and compare physical last-state increments against physical state prediction.",
+      "coordinates": "State:y_normalized. Delta:y_normalized-last_observed_normalized, with the same original field scale. No increment-RMS fitting.",
+      "objectives": "Diffusion:unchanged native clean-state error/(1-alpha_bar),4noise levels. CNN:standardized physical MSE on same target coordinates.",
+      "initialization": "All4 identical net weights after seed42 fresh initialization; no loading old fitted model weights.",
+      "selection": "Fixed6000 endpoints; no development/test selection. All4 frozen before held-out field access.",
+      "sampling": "32paths500000:500032,4DDIM steps, entire20frame tensor; additionally one zero-initial-noise path.",
+      "intervals": "Per-channel q90 calibrated only on2calibration Re groups first200; raw sigma floor trainstd*1e-4. Online sqrt(scale*q90) update after entire current20truth, affecting next window.",
+      "compute": "Physical network runs at32x64 vs codec latents16x32; same width, different input/output channels and larger spatial compute. Not an equal-FLOP representation comparison.",
+      "scope": "Historically reused groups, exploratory. New train excludes all protected dev/test/calibration groups. No cross-validation, distillation or multiple training seeds.",
+      "source_sha256": {
+        "runs/clean_direct20_20261107/manifest.json": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+        "runs/clean_direct20_20261107/normalization.pt": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+        "runs/clean_direct20_20261107/ae/representation.pt": "8436ad266518fb4868749bf2bb5dea54bbff708659a990ae1b8674fcc89f5eb0",
+        "runs/clean_direct20_20261107/ae/diffusion.pt": "05a956a455c19d585ca71588b6826ccfc836b1c69712d638c965c5dfeafeeda8",
+        "runs/clean_direct20_cnn_controls_20261108/ae/model.pt": "d24d8916bc0a8cdce7757f28bb18ff5d0e6a687e79c7f655f7f9ae6f494b5b85",
+        "runs/clean_direct20_delta_20261108/ae/diffusion/model.pt": "ef62a80b91f1ff02de0727155400368f6ef8f3ad86b1e59485f5ae963a3d9cba",
+        "runs/clean_direct20_20261107/vae/representation.pt": "7676e803aaf399dd9b98defaefddddb6a8781fdd7dea72147050b75790fe5034",
+        "runs/clean_direct20_20261107/vae/diffusion.pt": "f9897f08161a3563a47ca8ffd332a34d2a6a76d741b8fdc6ff6c97e82489faad",
+        "runs/clean_direct20_cnn_controls_20261108/vae/model.pt": "60a424f358863812b13541931a68afcba7d23d0acf7007f85b2b41af251f5b36",
+        "runs/clean_direct20_delta_20261108/vae/diffusion/model.pt": "334c2d4b166af076383dbce48923ee612304009311eb3b9ec6d119b81fc07b19"
+      },
+      "code_sha256": {
+        "experiment_clean_physical_direct20.py": "dbe1c3c6edb8b66260f74d5d3b95bc82770c121915f0b9a9dbd359e8dfe21a93",
+        "joint20_physical_meanrisk.py": "9b30285e739d3f1aadd904af48767023783b1ee8ebeb14e2b5b05f61ce5d38b7",
+        "joint20_data_head_diffusion.py": "c4cb6946f81da3945982c89a0937187483d4b03a892e8decafc1e89e2617c4ad",
+        "joint20_state_grid_diffusion.py": "2b3246d722ef0f38b94c6586f67d0e8a610c6b8b4ee807f625b5de7b6e29c78a",
+        "fullblock_diffusion_parameterization.py": "a6a54dd9eaa6ee729a71539cd4ca9b5f072f93652e570472d4f6d35903fe66c3",
+        "retrain_clean_direct20.py": "bc0e5827feb166affc389262627d1774ecb9969368b642efd93ad5776c8b838e"
+      }
+    }
+  },
+  "warm_sources": {
+    "origin": "research/simpleres_regression/results",
+    "selection_rule": "Secondary historical-budget replication. Seed42 selection minimum across 80 checks and two coverage designs, then two more seeds. No changes to primary.",
+    "sha256": {
+      "42": "6c21d0bd468ba5091b82850189fec3be79b887d18bfa9fc973dc5ee72cfd6194",
+      "7": "53f1e8a936e8fbcbd403e7f519496948e69786c342c8b956b7f6519940fea47e",
+      "109": "75ba556b588571fef6eedd6fc10b83e8aa30c093fd15034f0416cbd4bab6b225"
+    },
+    "kind": "local"
+  }
+}

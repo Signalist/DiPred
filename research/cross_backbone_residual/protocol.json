@@ -1,0 +1,49 @@
+{
+  "source": "c84602c30074a06c78e130ffca4d0c64cce77b73",
+  "backbones": [
+    "dipred",
+    "delta_fourstep",
+    "delta_cnn",
+    "state_fourstep",
+    "state_cnn"
+  ],
+  "primary": [
+    "dipred",
+    "delta_fourstep",
+    "delta_cnn"
+  ],
+  "source_data": "Recover all historically trained 6000-update arms with identical 47 files, first 200 frames, 1551 pairs, shared train-only normalization. Restore frozen point predictor only. Source fit correctors on same 47 files from frame 200, up to 30 truth-refreshed windows; exclude first window of each trajectory from training. Calibration 10 files for corrector choice; development 12 and test 12 held separately, 30 consecutive issues from start 40. Prior historical exposure disclosed.",
+  "cold": "All methods publish raw until the first complete truth is revealed; memory lengths are masked independently. No learned parameters update on held streams.",
+  "diagnostics": "Per-step training loss and unclipped gradient norm; direct physical MSE/A/Q per minibatch. Checkpoints on stratified 96 fit examples plus full validation; full fit at endpoints and selected checkpoint. For diffusion add history/future supervised errors at t=.1,.5,1 plus physical deployment single / four fixed noise draws. Tiny-set evaluation on entire 1/4/16 fixed real warm examples, no validation-based selection.",
+  "selection": "Seed42 500-update screen, 1500-update confirmation of strongest residual architecture and fixed comparators; three seeds. Select among positive checkpoints on validation physical MSE, publish raw separately. Source-only choice of residual organisation; matched-none is identical chosen architecture without past residuals. Clean-history comparison against matched joint noising if selected direct beats raw on validation. History only through same direct prior and known residual. Both diffusion arms 900 steps, 2 DDIM steps, fixed 4-draw mean. Also diagnose previously published joint-noise topology anchored to the restored three-layer corrector.",
+  "ablation": "Source subsets 25%, 50%, 100% whole files (seed512), same 1500 steps. Widths 16,32,64; same seeds, loss, coverage and native physical units. Relative file weighting for evaluation, paired whole-file bootstrap across three seeds. No held-data threshold, selection, template or distillation.",
+  "failure": "Retain all files and log any nonfinite/extreme outputs (max absolute field > 100 times maximum initial true field).",
+  "precision": "Original-architecture and tiny-fit diagnostics use IEEE float32. To make the main matrix practical on the shared A100, all screen and confirmation correctors use channels-last convolution weights and allow TF32 only in optimization. Raw forecasts, selection and deployment use strict float32. Diffusion paths use the same indexed Gaussian draws.",
+  "matched_state": "Same source-selected architecture, depth of memory, normalization and training opportunities, output in physical state coordinates instead of residual skip. Additional joint increment-target comparator anchored at last observed state.",
+  "source_only_extension": {
+    "trigger": "One-pixel exact supervised head on source validation improved DiPred more than the 500-update neural screen. Before any scored held stream, enlarge the learned linear kernel to 3x3; compare exact vs gradient training to isolate optimization within a fixed function class.",
+    "closed_form": "Independent full-data training Gram matrices in float64; intercepted 1x1 and 3x3 learned filters. Ridge values 0,1e-5,.001,.01 chosen only on validation; also publish unregularized residual and direct-state solutions.",
+    "matched_training": "3x3 convolution, residual/no residual/direct state, 1500 gradient steps and the same three seeds on each primary predictor. Source-only 3600-step check of selected organization and convolution, repeat seeds if validation gain grows by at least .5 percentage points versus 1500.",
+    "ts_prior": "Choose the common prior of B3/clean TS by average validation MSE among joint, screen-selected confirmed network and 3x3 full-R ridge. Same two-step sampler/four draws, fresh noise for unknown future, matched trainable readout, keep standalone prior. The original-style DiPred joint-noise diagnostic separately uses the restored SimpleRes."
+  },
+  "rollout_20to200": {
+    "initial_frames": 20,
+    "forecast_frames": 200,
+    "origin_indices": [
+      40,
+      240,
+      440
+    ],
+    "strides": [
+      20,
+      1
+    ],
+    "arms": [
+      "raw feedback",
+      "corrected output with raw feedback",
+      "corrected output with corrected feedback"
+    ],
+    "corrector": "locked source-only spatial_none ridge on each backbone, three arms share weights, 20-frame fit, no new observations or residual labels during any rollout",
+    "averaging": "equal channel, lead, origin, file; dev and test separate"
+  }
+}
