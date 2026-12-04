@@ -1,0 +1,23 @@
+{
+  "dipred": {
+    "weight": "d3c04d847af41b5bc8f4557d007f80e86521d99710b58fe0a9a853de9391fbbd",
+    "promote": false,
+    "nested_wins": 2,
+    "selected_ridge": 0.0,
+    "rule": "Advance on lower source validation MSE than best fixed rank one and at least four of five nested fold wins."
+  },
+  "delta_fourstep": {
+    "weight": "54addc5d28acbee50b2606338b520af74f3ad40523930a6d51692ec9affd5460",
+    "promote": true,
+    "nested_wins": 4,
+    "selected_ridge": 0.001,
+    "rule": "Advance on lower source validation MSE than best fixed rank one and at least four of five nested fold wins."
+  },
+  "delta_cnn": {
+    "weight": "5950c6205091bd83f02a269d29ea1e1d5d948b29774f82288b5839ec8d57d0a0",
+    "promote": true,
+    "nested_wins": 4,
+    "selected_ridge": 0.01,
+    "rule": "Advance on lower source validation MSE than best fixed rank one and at least four of five nested fold wins."
+  }
+}
