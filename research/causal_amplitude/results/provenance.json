@@ -1,0 +1,45 @@
+{
+  "source": "d9d48ad51ce52a1cc6546c292ebacec94e71f299",
+  "manifest": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+  "backbone_provenance": "60f5689811cb0673169a325c69a5051e65210dab44d23620dde2c5fed8e9981d",
+  "source_weights": "211fdab3d54d44a851d0e56557fd2a102c182ddaa88f25daf8b000bd506c1a7c",
+  "extra_train_real": [
+    "7575_0.h5"
+  ],
+  "outer_Re": {
+    "fit": [
+      8863.0,
+      10142.0,
+      11420.0,
+      12698.0,
+      16534.0,
+      17812.0,
+      20369.0,
+      21647.0,
+      24204.0,
+      25482.0
+    ],
+    "val": [
+      5028.0,
+      19090.0
+    ],
+    "dev": [
+      6306.0,
+      7585.0,
+      26761.0
+    ],
+    "test": [
+      3750.0,
+      13977.0,
+      22926.0
+    ]
+  },
+  "physical_units": "Native stored velocity units; no SI unit attributes in the supplied HDF5.",
+  "excluded_example_generator": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/OLD/REALPDE/realpde_t2_starting_kit_v6/example_data/make_example.py",
+  "example_proof": "3296f60318f9ec06a73cbb37b48aa04e71a17ac45c23b1d723370c4c7794c4cc",
+  "excluded_examples": [
+    "2968_0.h5",
+    "5025_5.h5"
+  ],
+  "missing_external": "Accessible project .h5 inventory; no independent comparable measured cohort verified. Some unrelated project subdirectories inaccessible."
+}

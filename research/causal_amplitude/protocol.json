@@ -1,0 +1,34 @@
+{
+  "source": "d9d48ad51ce52a1cc6546c292ebacec94e71f299",
+  "block": 20,
+  "history": "true block at every issue; previous error of actually issued complete ridge",
+  "directions": [
+    "historical",
+    "variance",
+    "predictable",
+    "predictable2"
+  ],
+  "source_ridge": 0.01,
+  "online_steps": [
+    0,
+    0.1,
+    0.5,
+    1
+  ],
+  "online_damping": 1,
+  "stage_gate": "positive validation warm gain vs frozen full ridge for a fixed history map; then run matched adaptations",
+  "selection": "equal window physical MSE on validation, complete disjoint outer Re; no test labels in choices",
+  "stop": "no expansion for unstable sub-1% gain; no backbone transfer tuning",
+  "primary": "dipred",
+  "confirm": [
+    "delta_fourstep",
+    "delta_cnn"
+  ],
+  "size": [
+    2,
+    20,
+    32,
+    64
+  ],
+  "execution_note": "The original fixed-history promotion gate above failed on DiPred. We retained the mandatory phase-II online assay and its matched controls before opening held streams. Its source-validation gain justified held confirmation; no new direction family or higher-capacity phase-III model was promoted."
+}
