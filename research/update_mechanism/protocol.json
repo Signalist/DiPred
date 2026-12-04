@@ -1,0 +1,53 @@
+{
+  "parent": "f8f16000add015081f165b4b1a32800336f31560",
+  "window": 20,
+  "first_pair": 2,
+  "first_equal_age_issue": 14,
+  "first_equal_span_issue": 15,
+  "joint_ridge": [
+    0.03,
+    0.3,
+    1,
+    3,
+    10
+  ],
+  "ridge_selection": "warm validation score for prefix_all sets the common ridge for all support sets",
+  "meta_prior": [
+    0,
+    0.1,
+    1
+  ],
+  "meta_support": "choose recent or prefix_all using warm validation MSE",
+  "meta_groups": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      44
+    ],
+    [
+      44,
+      84
+    ]
+  ],
+  "meta_channels": [
+    "u",
+    "v"
+  ],
+  "selection": "file-equal physical MSE; fixed source priors and OOF full-ridge errors; unchanged outer Re",
+  "confirmation": "at least 1% validation gain of joint or query model over the ordinary online reference, or a replicated source age/count mechanism in both validation Re",
+  "count_sets": [
+    3,
+    4,
+    7,
+    13
+  ],
+  "phase": "cold 1; early 2-5; middle 6-15; late 16-30; age common 14-30; count common 15-30",
+  "augmentation_trigger": "if 13 samples beat 4 at the same mean age by >=1% of physical MSE on source validation, test one half-window offset; otherwise retain original pairs"
+}

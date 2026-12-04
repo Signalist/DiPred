@@ -1,0 +1,34 @@
+{
+  "commit": "f8f16000add015081f165b4b1a32800336f31560",
+  "data_dir": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/OLD/REALPDE/realpdebench-competition/data/train_real",
+  "verified": 81,
+  "inaccessible_scan_entries": 31,
+  "search_status": 2,
+  "duplicates": [
+    {
+      "excluded": "7575_0.h5",
+      "retained": "6300_0.h5",
+      "sha256_first200": "3cb43ed86be46a3de4a354226e6dc17e72d55d9269428750dd4679440f1f9785"
+    }
+  ],
+  "example_generator_sha256": "3296f60318f9ec06a73cbb37b48aa04e71a17ac45c23b1d723370c4c7794c4cc",
+  "normalization": "81b7d8cfe540fff6bb2fae140a7d3b8befb4feb05a97a5c6e62adff8aa77726a",
+  "native_training": "Only47train trajectories first200frames; scale and physical mean/std train only. No development/test normalization or fitting.",
+  "historical_backbone_sha256": {
+    "delta_fourstep": "5a3e49837b1e895145d0a1edc586383b5453081ce369dfb65d9b27ac640ea8a4",
+    "delta_cnn": "d481c7ade66ad3444ecaedb22efd3cfd3eba385ff2faf5a92d64f01e5245ecf4",
+    "state_fourstep": "bb7c2ca9ab68ef5f17d3f2ca5d7a85010e308368735a9991092eabb90abbd812",
+    "state_cnn": "abff49c6a702318eb7132845cb39916d45ea42b8d963ea20507b5def2053f48b",
+    "dipred": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe"
+  },
+  "input_hashes": {
+    "research/causal_amplitude/results/audit.json": "fe43b101e904dfa9a0f93abc3ac85c73659eb5afdb2f6c462d2366aa4b957ca7",
+    "research/causal_amplitude/results/validation-dipred.csv.gz": "cac613050c0cde9b489395714626ab09781f4dc6ce41ab65d25e66e5a2e0246b",
+    "research/reset_innovation/results/lock.json": "211fdab3d54d44a851d0e56557fd2a102c182ddaa88f25daf8b000bd506c1a7c",
+    "research/cross_backbone_residual/results/sources.json": "60f5689811cb0673169a325c69a5051e65210dab44d23620dde2c5fed8e9981d",
+    "metadata/manifest.json": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+    "research/causal_amplitude/results/source-delta_fourstep.pt": "a9f580df8983c704877022cbfcde1cf83866eaf35451f0aad2073c523cdd2ad2",
+    "research/causal_amplitude/results/source-dipred.pt": "d998b53c80fe4f96ec30e62a023848df48e363e0490a12a4eb22712e0bb11fd7",
+    "research/causal_amplitude/results/source-delta_cnn.pt": "49aa7ab1b56daed72d619dde51a5c14eebba6ce6480c6062ad1639e8f1f1874a"
+  }
+}
