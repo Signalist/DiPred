@@ -1,0 +1,92 @@
+{
+  "panels": [
+    {
+      "protocol": "cross",
+      "role": "fit",
+      "files": 41,
+      "windows": 123,
+      "rows": 241080
+    },
+    {
+      "protocol": "cross",
+      "role": "selection",
+      "files": 5,
+      "windows": 10,
+      "rows": 19600
+    },
+    {
+      "protocol": "cross",
+      "role": "assessment",
+      "files": 12,
+      "windows": 24,
+      "rows": 47040
+    },
+    {
+      "protocol": "cross",
+      "role": "cross22",
+      "files": 22,
+      "windows": 44,
+      "rows": 86240
+    },
+    {
+      "protocol": "cross",
+      "role": "foil",
+      "files": 13,
+      "windows": 26,
+      "rows": 50960
+    },
+    {
+      "protocol": "cross",
+      "role": "fresh",
+      "files": 2,
+      "windows": 4,
+      "rows": 7840
+    },
+    {
+      "protocol": "same",
+      "role": "fit",
+      "files": 23,
+      "windows": 69,
+      "rows": 135240
+    },
+    {
+      "protocol": "same",
+      "role": "selection",
+      "files": 9,
+      "windows": 27,
+      "rows": 52920
+    },
+    {
+      "protocol": "same",
+      "role": "assessment",
+      "files": 9,
+      "windows": 27,
+      "rows": 52920
+    },
+    {
+      "protocol": "long",
+      "role": "selection",
+      "files": 5,
+      "windows": 10,
+      "rows": 100000
+    },
+    {
+      "protocol": "long",
+      "role": "assessment",
+      "files": 12,
+      "windows": 24,
+      "rows": 240000
+    }
+  ],
+  "archived_checkpoints": 48,
+  "common_baseline_relative_tolerance": 1e-08,
+  "passing": [
+    "training and weights freeze",
+    "physical energy identity",
+    "per-seed and lead coverage",
+    "file disjointness within protocol",
+    "full physical curves 1600x640",
+    "persistence orthogonal decomposition",
+    "closed-loop inherited plus immediate decomposition"
+  ]
+}

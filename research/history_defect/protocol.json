@@ -1,0 +1,12 @@
+{
+  "parent":"139c9b8647215bb9578347cc23aacb4132703312",
+  "seeds":[42,7,109],
+  "primary":"Response-physical",
+  "arms":{"Response-physical":["matched","physical",true],"Response-standard":["matched","standard",true],"Mispaired-physical":["mispaired","physical",true],"Filter-physical":["matched","physical",false]},
+  "tile":8, "relative_ridge":0.1, "history_transitions":18, "filter_length":20,
+  "selection":"Match the residual_mechanism 480-step optimizer, learning-rate schedule, examples and seven candidate times, minimize physical two-channel full-20 MSE on selection files. Seed 42 pilot precedes remaining seeds.",
+  "hypothesis":"Observed one-step dynamics transfer within history. If backbone persistently departs from those dynamics in a predictable direction, a trainable causal response to these defects should improve held physical MSE beyond direct SimpleRes and Native.",
+  "falsifiers":"Misalign observed state-increment pairs during fitting, swap local operators at inference, disable the response, replace the backbone inputs in the correction path. Judge against original-sized and widened direct baselines, including a separately trained pure defect filter.",
+  "panels":"Two prior disjoint-file protocols plus registered cross22 and foil13. Also register all remaining measured foil files satisfying the original temporal/spatial/Re and exclusion rules, before opening their speeds. Show this small panel separately.",
+  "criterion":"Seek >=5% over both Native and fair SimpleRes with positive whole-file paired 95% intervals on independent trajectories. Consider shape/reconstruction or unstable <1% diagnostic only."
+}
