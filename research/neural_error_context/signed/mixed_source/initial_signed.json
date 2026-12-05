@@ -1,0 +1,28 @@
+{
+  "candidate": "mixed_signed_42_1500",
+  "models": {
+    "mixed_signed_42_1500": {
+      "tag": "mixed_signed_42_1500",
+      "filename": "mixed_signed_42_1500.pt",
+      "sha256": "157b36a91575746471ab2f839a4257fdc8443e91b51b283217ec959e56945b66",
+      "arm": "signed",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00014365535025717688,
+        "sim_validation": 0.001551928639693756
+      }
+    }
+  },
+  "allowed_panels": [
+    "confirm",
+    "reserve",
+    "foil",
+    "settings",
+    "paired"
+  ],
+  "provisional": true,
+  "references": "frozen_references.json"
+}
