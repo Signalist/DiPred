@@ -1,0 +1,3 @@
+# Claim ledger
+
+The P endpoint is complete 20-frame physical error. Primary claim of genuinely useful backbone information remains open until a fixed model beats a matched refitted X-only model where the reference is useful, competes with empirical and learned forecast combinations, and passes independent review. The earlier observed-prefix risk result is historical development evidence. A favorable support-error classification or a drop when q is scrambled cannot on its own validate the claim. Signed and adapted models will be compared at equal raw information with strong baselines and full original-file errors.

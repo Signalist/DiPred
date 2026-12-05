@@ -1,0 +1,6756 @@
+{
+  "available_before_partition": {
+    "controlled_cylinder": {
+      "real": 1,
+      "numerical": 92
+    },
+    "cylinder": {
+      "real": 0,
+      "numerical": 82
+    },
+    "fsi": {
+      "real": 16,
+      "numerical": 42
+    },
+    "foil": {
+      "real": 30,
+      "numerical": 89
+    }
+  },
+  "panels": {
+    "confirmation": [
+      {
+        "domain": "real_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "real",
+        "file": "6281_0.6.h5",
+        "group": "6281",
+        "shard": "data-00024-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "6281_0.6.h5",
+        "group": "6281",
+        "shard": "data-00049-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "6562.h5",
+        "group": "6562",
+        "shard": "data-00062-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10031.h5",
+        "group": "10031",
+        "shard": "data-00000-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9468.h5",
+        "group": "9468",
+        "shard": "data-00087-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10500.h5",
+        "group": "10500",
+        "shard": "data-00005-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5343.h5",
+        "group": "5343",
+        "shard": "data-00054-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11250.h5",
+        "group": "11250",
+        "shard": "data-00013-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "6843.h5",
+        "group": "6843",
+        "shard": "data-00064-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "7500.h5",
+        "group": "7500",
+        "shard": "data-00069-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10406.h5",
+        "group": "10406",
+        "shard": "data-00004-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5250.h5",
+        "group": "5250",
+        "shard": "data-00053-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3937.h5",
+        "group": "3937",
+        "shard": "data-00039-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3545_20.8_0.8_3.h5",
+        "group": "3545",
+        "shard": "data-00011-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3545_20.8_0.8_3.h5",
+        "group": "3545",
+        "shard": "data-00011-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "6682_20.8_0.8_2.h5",
+        "group": "6682",
+        "shard": "data-00043-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "6682_20.8_0.8_2.h5",
+        "group": "6682",
+        "shard": "data-00043-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "4091_18.2_0.8_3.h5",
+        "group": "4091",
+        "shard": "data-00020-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4091_18.2_0.8_3.h5",
+        "group": "4091",
+        "shard": "data-00020-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "9068_20.8_0.8_1.h5",
+        "group": "9068",
+        "shard": "data-00048-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "9068_20.8_0.8_1.h5",
+        "group": "9068",
+        "shard": "data-00048-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3955_20.8_0.8_1.h5",
+        "group": "3955",
+        "shard": "data-00015-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3955_20.8_0.8_1.h5",
+        "group": "3955",
+        "shard": "data-00015-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "5318_18.2_0.8_1.h5",
+        "group": "5318",
+        "shard": "data-00033-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5318_18.2_0.8_1.h5",
+        "group": "5318",
+        "shard": "data-00033-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "5045_18.2_0.8_3.h5",
+        "group": "5045",
+        "shard": "data-00029-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5045_18.2_0.8_3.h5",
+        "group": "5045",
+        "shard": "data-00029-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3272_18.2_0.8_2.h5",
+        "group": "3272",
+        "shard": "data-00001-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3272_18.2_0.8_2.h5",
+        "group": "3272",
+        "shard": "data-00001-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "6093_15.0.h5",
+        "group": "6093",
+        "shard": "data-00076-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6093_15.0.h5",
+        "group": "6093",
+        "shard": "data-00076-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "2968_0.0.h5",
+        "group": "2968",
+        "shard": "data-00054-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "2968_0.0.h5",
+        "group": "2968",
+        "shard": "data-00054-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "9218_10.0.h5",
+        "group": "9218",
+        "shard": "data-00094-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "9218_10.0.h5",
+        "group": "9218",
+        "shard": "data-00095-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "6875_10.0.h5",
+        "group": "6875",
+        "shard": "data-00079-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6875_10.0.h5",
+        "group": "6875",
+        "shard": "data-00080-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "17812_10.0.h5",
+        "group": "17812",
+        "shard": "data-00050-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17812_10.0.h5",
+        "group": "17812",
+        "shard": "data-00050-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "10000_5.0.h5",
+        "group": "10000",
+        "shard": "data-00004-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10000_5.0.h5",
+        "group": "10000",
+        "shard": "data-00004-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "15468_15.0.h5",
+        "group": "15468",
+        "shard": "data-00036-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "15468_15.0.h5",
+        "group": "15468",
+        "shard": "data-00036-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "11562_10.0.h5",
+        "group": "11562",
+        "shard": "data-00011-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "11562_10.0.h5",
+        "group": "11562",
+        "shard": "data-00011-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "10781_20.0.h5",
+        "group": "10781",
+        "shard": "data-00008-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10781_20.0.h5",
+        "group": "10781",
+        "shard": "data-00008-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "5312_10.0.h5",
+        "group": "5312",
+        "shard": "data-00070-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "5312_10.0.h5",
+        "group": "5312",
+        "shard": "data-00070-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "17031_5.0.h5",
+        "group": "17031",
+        "shard": "data-00048-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17031_5.0.h5",
+        "group": "17031",
+        "shard": "data-00048-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "13125_10.0.h5",
+        "group": "13125",
+        "shard": "data-00021-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13125_10.0.h5",
+        "group": "13125",
+        "shard": "data-00021-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "16250_20.0.h5",
+        "group": "16250",
+        "shard": "data-00042-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "16250_20.0.h5",
+        "group": "16250",
+        "shard": "data-00042-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "12343_20.0.h5",
+        "group": "12343",
+        "shard": "data-00018-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "12343_20.0.h5",
+        "group": "12343",
+        "shard": "data-00018-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "4531_5.0.h5",
+        "group": "4531",
+        "shard": "data-00068-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "4531_5.0.h5",
+        "group": "4531",
+        "shard": "data-00068-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      }
+    ],
+    "sim_validation": [
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9000_0.7.h5",
+        "group": "9000",
+        "shard": "data-00079-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9000_0.6.h5",
+        "group": "9000",
+        "shard": "data-00078-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "1781_1.1.h5",
+        "group": "1781",
+        "shard": "data-00006-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "1781_0.8.h5",
+        "group": "1781",
+        "shard": "data-00003-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "8062_0.8.h5",
+        "group": "8062",
+        "shard": "data-00070-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "8062_1.1.h5",
+        "group": "8062",
+        "shard": "data-00073-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5318_18.2_0.8_2.h5",
+        "group": "5318",
+        "shard": "data-00034-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5318_20.8_0.8_1.h5",
+        "group": "5318",
+        "shard": "data-00036-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "6682_20.8_0.8_1.h5",
+        "group": "6682",
+        "shard": "data-00042-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "6682_18.2_0.8_1.h5",
+        "group": "6682",
+        "shard": "data-00039-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3955_20.8_0.8_3.h5",
+        "group": "3955",
+        "shard": "data-00017-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3955_18.2_0.8_2.h5",
+        "group": "3955",
+        "shard": "data-00013-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17812_15.0.h5",
+        "group": "17812",
+        "shard": "data-00051-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17812_0.0.h5",
+        "group": "17812",
+        "shard": "data-00049-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6875_5.0.h5",
+        "group": "6875",
+        "shard": "data-00083-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6875_20.0.h5",
+        "group": "6875",
+        "shard": "data-00082-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13125_5.0.h5",
+        "group": "13125",
+        "shard": "data-00024-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13125_15.0.h5",
+        "group": "13125",
+        "shard": "data-00022-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6093_5.0.h5",
+        "group": "6093",
+        "shard": "data-00078-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6093_10.0.h5",
+        "group": "6093",
+        "shard": "data-00075-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10781_10.0.h5",
+        "group": "10781",
+        "shard": "data-00006-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10781_0.0.h5",
+        "group": "10781",
+        "shard": "data-00005-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      }
+    ],
+    "sim_fit": [
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "6281_1.1.h5",
+        "group": "6281",
+        "shard": "data-00054-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "6281_1.3.h5",
+        "group": "6281",
+        "shard": "data-00056-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "6281_1.0.h5",
+        "group": "6281",
+        "shard": "data-00053-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "6281_0.7.h5",
+        "group": "6281",
+        "shard": "data-00050-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "4406_1.2.h5",
+        "group": "4406",
+        "shard": "data-00036-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "4406_1.1.h5",
+        "group": "4406",
+        "shard": "data-00035-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "4406_1.4.h5",
+        "group": "4406",
+        "shard": "data-00038-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "4406_0.9.h5",
+        "group": "4406",
+        "shard": "data-00033-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "5343_1.4.h5",
+        "group": "5343",
+        "shard": "data-00047-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "5343_1.3.h5",
+        "group": "5343",
+        "shard": "data-00046-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "5343_1.2.h5",
+        "group": "5343",
+        "shard": "data-00045-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "5343_0.8.h5",
+        "group": "5343",
+        "shard": "data-00042-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "3562_1.3.h5",
+        "group": "3562",
+        "shard": "data-00027-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "3562_1.4.h5",
+        "group": "3562",
+        "shard": "data-00028-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "3562_1.2.h5",
+        "group": "3562",
+        "shard": "data-00026-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "3562_0.5.h5",
+        "group": "3562",
+        "shard": "data-00019-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "2625_1.0.h5",
+        "group": "2625",
+        "shard": "data-00014-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "2625_0.8.h5",
+        "group": "2625",
+        "shard": "data-00012-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "2625_1.2.h5",
+        "group": "2625",
+        "shard": "data-00016-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "2625_0.7.h5",
+        "group": "2625",
+        "shard": "data-00011-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9843_1.0.h5",
+        "group": "9843",
+        "shard": "data-00092-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9843_1.3.h5",
+        "group": "9843",
+        "shard": "data-00095-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9843_0.6.h5",
+        "group": "9843",
+        "shard": "data-00088-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "9843_1.2.h5",
+        "group": "9843",
+        "shard": "data-00094-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "7125_1.1.h5",
+        "group": "7125",
+        "shard": "data-00063-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "7125_0.8.h5",
+        "group": "7125",
+        "shard": "data-00061-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "7125_1.3.h5",
+        "group": "7125",
+        "shard": "data-00065-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "geometry": "controlled_cylinder",
+        "modality": "numerical",
+        "file": "7125_1.2.h5",
+        "group": "7125",
+        "shard": "data-00064-of-00096.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "1781.h5",
+        "group": "1781",
+        "shard": "data-00020-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "7031.h5",
+        "group": "7031",
+        "shard": "data-00065-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2062.h5",
+        "group": "2062",
+        "shard": "data-00022-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "6093.h5",
+        "group": "6093",
+        "shard": "data-00060-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8250.h5",
+        "group": "8250",
+        "shard": "data-00074-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5718.h5",
+        "group": "5718",
+        "shard": "data-00057-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10312.h5",
+        "group": "10312",
+        "shard": "data-00003-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2812.h5",
+        "group": "2812",
+        "shard": "data-00029-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4593.h5",
+        "group": "4593",
+        "shard": "data-00046-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11062.h5",
+        "group": "11062",
+        "shard": "data-00011-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9375.h5",
+        "group": "9375",
+        "shard": "data-00086-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3187.h5",
+        "group": "3187",
+        "shard": "data-00033-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3375.h5",
+        "group": "3375",
+        "shard": "data-00035-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11437.h5",
+        "group": "11437",
+        "shard": "data-00015-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9281.h5",
+        "group": "9281",
+        "shard": "data-00085-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4312.h5",
+        "group": "4312",
+        "shard": "data-00043-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9187.h5",
+        "group": "9187",
+        "shard": "data-00084-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2156.h5",
+        "group": "2156",
+        "shard": "data-00023-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4406.h5",
+        "group": "4406",
+        "shard": "data-00044-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8437.h5",
+        "group": "8437",
+        "shard": "data-00076-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5906.h5",
+        "group": "5906",
+        "shard": "data-00058-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8156.h5",
+        "group": "8156",
+        "shard": "data-00073-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2250.h5",
+        "group": "2250",
+        "shard": "data-00024-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4125.h5",
+        "group": "4125",
+        "shard": "data-00041-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2531.h5",
+        "group": "2531",
+        "shard": "data-00027-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11625.h5",
+        "group": "11625",
+        "shard": "data-00017-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10968.h5",
+        "group": "10968",
+        "shard": "data-00010-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "7125.h5",
+        "group": "7125",
+        "shard": "data-00066-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11812.h5",
+        "group": "11812",
+        "shard": "data-00019-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3843.h5",
+        "group": "3843",
+        "shard": "data-00038-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9937.h5",
+        "group": "9937",
+        "shard": "data-00091-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "6187.h5",
+        "group": "6187",
+        "shard": "data-00061-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4968.h5",
+        "group": "4968",
+        "shard": "data-00050-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11156.h5",
+        "group": "11156",
+        "shard": "data-00012-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2343.h5",
+        "group": "2343",
+        "shard": "data-00025-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2437.h5",
+        "group": "2437",
+        "shard": "data-00026-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "6656.h5",
+        "group": "6656",
+        "shard": "data-00063-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "2906.h5",
+        "group": "2906",
+        "shard": "data-00030-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4500.h5",
+        "group": "4500",
+        "shard": "data-00045-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "4781.h5",
+        "group": "4781",
+        "shard": "data-00048-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10218.h5",
+        "group": "10218",
+        "shard": "data-00002-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3093.h5",
+        "group": "3093",
+        "shard": "data-00032-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5531.h5",
+        "group": "5531",
+        "shard": "data-00055-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "5625.h5",
+        "group": "5625",
+        "shard": "data-00056-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9093.h5",
+        "group": "9093",
+        "shard": "data-00083-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3281.h5",
+        "group": "3281",
+        "shard": "data-00034-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "7218.h5",
+        "group": "7218",
+        "shard": "data-00067-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10125.h5",
+        "group": "10125",
+        "shard": "data-00001-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4091_20.8_0.8_2.h5",
+        "group": "4091",
+        "shard": "data-00022-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4091_20.8_0.8_1.h5",
+        "group": "4091",
+        "shard": "data-00021-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4091_20.8_0.8_3.h5",
+        "group": "4091",
+        "shard": "data-00023-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3272_20.8_0.8_1.h5",
+        "group": "3272",
+        "shard": "data-00003-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3272_18.2_0.8_1.h5",
+        "group": "3272",
+        "shard": "data-00000-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3272_18.2_0.8_3.h5",
+        "group": "3272",
+        "shard": "data-00002-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "9068_18.2_0.8_3.h5",
+        "group": "9068",
+        "shard": "data-00047-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "9068_18.2_0.8_1.h5",
+        "group": "9068",
+        "shard": "data-00045-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "9068_20.8_0.8_2.h5",
+        "group": "9068",
+        "shard": "data-00049-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5045_20.8_0.8_3.h5",
+        "group": "5045",
+        "shard": "data-00032-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5045_18.2_0.8_2.h5",
+        "group": "5045",
+        "shard": "data-00028-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5045_20.8_0.8_1.h5",
+        "group": "5045",
+        "shard": "data-00030-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4636_18.2_0.8_2.h5",
+        "group": "4636",
+        "shard": "data-00025-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4636_18.2_0.8_3.h5",
+        "group": "4636",
+        "shard": "data-00026-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3545_18.2_0.8_1.h5",
+        "group": "3545",
+        "shard": "data-00006-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3545_20.8_0.8_2.h5",
+        "group": "3545",
+        "shard": "data-00010-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3545_18.2_0.8_2.h5",
+        "group": "3545",
+        "shard": "data-00007-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "7656_15.0.h5",
+        "group": "7656",
+        "shard": "data-00086-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "7656_0.0.h5",
+        "group": "7656",
+        "shard": "data-00084-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "7656_20.0.h5",
+        "group": "7656",
+        "shard": "data-00087-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "7656_5.0.h5",
+        "group": "7656",
+        "shard": "data-00088-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "5312_0.0.h5",
+        "group": "5312",
+        "shard": "data-00069-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "5312_5.0.h5",
+        "group": "5312",
+        "shard": "data-00073-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "5312_15.0.h5",
+        "group": "5312",
+        "shard": "data-00071-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "11562_5.0.h5",
+        "group": "11562",
+        "shard": "data-00014-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "11562_0.0.h5",
+        "group": "11562",
+        "shard": "data-00010-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "12343_0.0.h5",
+        "group": "12343",
+        "shard": "data-00015-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "12343_10.0.h5",
+        "group": "12343",
+        "shard": "data-00016-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "3750_5.0.h5",
+        "group": "3750",
+        "shard": "data-00063-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "3750_10.0.h5",
+        "group": "3750",
+        "shard": "data-00060-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "3750_20.0.h5",
+        "group": "3750",
+        "shard": "data-00062-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "3750_15.0.h5",
+        "group": "3750",
+        "shard": "data-00061-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "15468_0.0.h5",
+        "group": "15468",
+        "shard": "data-00034-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "15468_5.0.h5",
+        "group": "15468",
+        "shard": "data-00038-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "4531_0.0.h5",
+        "group": "4531",
+        "shard": "data-00064-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "4531_15.0.h5",
+        "group": "4531",
+        "shard": "data-00066-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "4531_20.0.h5",
+        "group": "4531",
+        "shard": "data-00067-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "2968_5.0.h5",
+        "group": "2968",
+        "shard": "data-00058-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "2968_10.0.h5",
+        "group": "2968",
+        "shard": "data-00055-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "14687_20.0.h5",
+        "group": "14687",
+        "shard": "data-00033-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "14687_10.0.h5",
+        "group": "14687",
+        "shard": "data-00031-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "14687_15.0.h5",
+        "group": "14687",
+        "shard": "data-00032-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "14687_0.0.h5",
+        "group": "14687",
+        "shard": "data-00030-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13906_20.0.h5",
+        "group": "13906",
+        "shard": "data-00028-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13906_15.0.h5",
+        "group": "13906",
+        "shard": "data-00027-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13906_5.0.h5",
+        "group": "13906",
+        "shard": "data-00029-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "13906_10.0.h5",
+        "group": "13906",
+        "shard": "data-00026-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "8437_20.0.h5",
+        "group": "8437",
+        "shard": "data-00092-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "8437_10.0.h5",
+        "group": "8437",
+        "shard": "data-00090-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "8437_0.0.h5",
+        "group": "8437",
+        "shard": "data-00089-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "8437_15.0.h5",
+        "group": "8437",
+        "shard": "data-00091-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "16250_15.0.h5",
+        "group": "16250",
+        "shard": "data-00041-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "16250_10.0.h5",
+        "group": "16250",
+        "shard": "data-00040-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "16250_0.0.h5",
+        "group": "16250",
+        "shard": "data-00039-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10000_20.0.h5",
+        "group": "10000",
+        "shard": "data-00003-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10000_15.0.h5",
+        "group": "10000",
+        "shard": "data-00002-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10000_10.0.h5",
+        "group": "10000",
+        "shard": "data-00001-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17031_10.0.h5",
+        "group": "17031",
+        "shard": "data-00045-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17031_20.0.h5",
+        "group": "17031",
+        "shard": "data-00047-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "9218_20.0.h5",
+        "group": "9218",
+        "shard": "data-00097-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "9218_15.0.h5",
+        "group": "9218",
+        "shard": "data-00096-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "9218_0.0.h5",
+        "group": "9218",
+        "shard": "data-00094-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      }
+    ],
+    "replication": [
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9000.h5",
+        "group": "9000",
+        "shard": "data-00082-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "10781.h5",
+        "group": "10781",
+        "shard": "data-00008-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "11531.h5",
+        "group": "11531",
+        "shard": "data-00016-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "7875.h5",
+        "group": "7875",
+        "shard": "data-00071-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "3656.h5",
+        "group": "3656",
+        "shard": "data-00037-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8531.h5",
+        "group": "8531",
+        "shard": "data-00077-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8718.h5",
+        "group": "8718",
+        "shard": "data-00079-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "8343.h5",
+        "group": "8343",
+        "shard": "data-00075-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9656.h5",
+        "group": "9656",
+        "shard": "data-00089-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_cylinder",
+        "geometry": "cylinder",
+        "modality": "numerical",
+        "file": "9843.h5",
+        "group": "9843",
+        "shard": "data-00090-of-00092.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3545_20.8_0.8_1.h5",
+        "group": "3545",
+        "shard": "data-00009-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3545_20.8_0.8_1.h5",
+        "group": "3545",
+        "shard": "data-00009-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "6682_18.2_0.8_3.h5",
+        "group": "6682",
+        "shard": "data-00041-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "6682_18.2_0.8_3.h5",
+        "group": "6682",
+        "shard": "data-00041-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "4091_18.2_0.8_2.h5",
+        "group": "4091",
+        "shard": "data-00019-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "4091_18.2_0.8_2.h5",
+        "group": "4091",
+        "shard": "data-00019-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "9068_20.8_0.8_3.h5",
+        "group": "9068",
+        "shard": "data-00050-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "9068_20.8_0.8_3.h5",
+        "group": "9068",
+        "shard": "data-00050-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3955_18.2_0.8_1.h5",
+        "group": "3955",
+        "shard": "data-00012-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3955_18.2_0.8_1.h5",
+        "group": "3955",
+        "shard": "data-00012-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "5318_20.8_0.8_3.h5",
+        "group": "5318",
+        "shard": "data-00038-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5318_20.8_0.8_3.h5",
+        "group": "5318",
+        "shard": "data-00038-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "5045_18.2_0.8_1.h5",
+        "group": "5045",
+        "shard": "data-00027-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "5045_18.2_0.8_1.h5",
+        "group": "5045",
+        "shard": "data-00027-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_fsi",
+        "geometry": "fsi",
+        "modality": "real",
+        "file": "3272_20.8_0.8_2.h5",
+        "group": "3272",
+        "shard": "data-00004-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_fsi",
+        "geometry": "fsi",
+        "modality": "numerical",
+        "file": "3272_20.8_0.8_2.h5",
+        "group": "3272",
+        "shard": "data-00004-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "origins": [
+          0,
+          2153
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "6093_20.0.h5",
+        "group": "6093",
+        "shard": "data-00077-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6093_20.0.h5",
+        "group": "6093",
+        "shard": "data-00077-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "2968_15.0.h5",
+        "group": "2968",
+        "shard": "data-00056-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "2968_15.0.h5",
+        "group": "2968",
+        "shard": "data-00056-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "9218_5.0.h5",
+        "group": "9218",
+        "shard": "data-00097-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "9218_5.0.h5",
+        "group": "9218",
+        "shard": "data-00098-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "6875_15.0.h5",
+        "group": "6875",
+        "shard": "data-00080-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "6875_15.0.h5",
+        "group": "6875",
+        "shard": "data-00081-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "10000_0.0.h5",
+        "group": "10000",
+        "shard": "data-00000-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10000_0.0.h5",
+        "group": "10000",
+        "shard": "data-00000-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "15468_10.0.h5",
+        "group": "15468",
+        "shard": "data-00035-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "15468_10.0.h5",
+        "group": "15468",
+        "shard": "data-00035-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "11562_20.0.h5",
+        "group": "11562",
+        "shard": "data-00013-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "11562_20.0.h5",
+        "group": "11562",
+        "shard": "data-00013-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "10781_5.0.h5",
+        "group": "10781",
+        "shard": "data-00009-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "10781_5.0.h5",
+        "group": "10781",
+        "shard": "data-00009-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "5312_20.0.h5",
+        "group": "5312",
+        "shard": "data-00072-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "5312_20.0.h5",
+        "group": "5312",
+        "shard": "data-00072-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "17031_15.0.h5",
+        "group": "17031",
+        "shard": "data-00046-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "17031_15.0.h5",
+        "group": "17031",
+        "shard": "data-00046-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "12343_5.0.h5",
+        "group": "12343",
+        "shard": "data-00019-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "12343_5.0.h5",
+        "group": "12343",
+        "shard": "data-00019-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "real_foil",
+        "geometry": "foil",
+        "modality": "real",
+        "file": "4531_10.0.h5",
+        "group": "4531",
+        "shard": "data-00065-of-00098.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      },
+      {
+        "domain": "numerical_foil",
+        "geometry": "foil",
+        "modality": "numerical",
+        "file": "4531_10.0.h5",
+        "group": "4531",
+        "shard": "data-00065-of-00099.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "origins": [
+          0,
+          479
+        ],
+        "rates": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "scope": "Additional simulations are a separately labeled supervised source; zero target measurement labels. No external outcome used in assignment. Existing development five panels permanently used. Content and original-file overlaps audited before interpreting results. Calibration vs fit separated by Re within numerical source; confirmation is new setting, not necessarily unseen Re. Nominal plus twice sample interval for within-file tests, identical original file assigned to one role only."
+}
