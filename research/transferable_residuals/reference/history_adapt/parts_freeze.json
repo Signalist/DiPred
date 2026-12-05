@@ -1,0 +1,18 @@
+{
+  "preceding_freeze": "c8a5698b2c1ada31e28a204c402f8c8b472c1f690edcb814de0993956d7ec959",
+  "formulation_after_initial_transfer": true,
+  "external_scoring": "used development panels only; all six neurals were trained and frozen exclusively on source before this comparison",
+  "code": {
+    "readout_parts.py": "63b724943d7a74eb8726732a3c504054211796b4da9771e04986545b65d08ae1",
+    "score_parts.py": "2cd3b4570f55b6fe52d7c2d1698300911d6177138b00e9579f633ce530d7031b",
+    "PARTS_PROTOCOL.md": "1b0878b63e110feb25adf00dade12b3cc18ba70222620b28d6ad0ff2ffa4ae97"
+  },
+  "weights": {
+    "explicit_only_42.pt": "c3a262ed952dac54fdaf203716e048e9b84dec118748130d4a3925dc9bdc6e39",
+    "explicit_only_7.pt": "1f5e0927a39c568e9bcb531261b20ec585f552567d77c764cafa35bf66c1d632",
+    "explicit_only_109.pt": "8c3254d8b1c25fd6357e291cd71a57f7b3cd7b61365d7eda09f7079c853d9e4d",
+    "learned_risk_42.pt": "e21fce5da547b9dea14d8230d1e18c1f7566d6774caf934245de7d6871932bc3",
+    "learned_risk_7.pt": "4cdf3fe26847fec62867ff60f88f188f8e870d59e31a48fcf2facc75d54f0f74",
+    "learned_risk_109.pt": "6002ce731dcdec73fc5bcb5eb0abe141c3104a91594cdefa47d116a090268112"
+  }
+}

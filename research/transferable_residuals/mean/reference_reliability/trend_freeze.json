@@ -1,0 +1,49 @@
+{
+  "advance": true,
+  "candidate": "trend_free",
+  "source_step": 1800,
+  "first_family": "free",
+  "first_composite": -0.12369547247617779,
+  "models": {
+    "trend_42": {
+      "filename": "trend_42.pt",
+      "sha256": "f658f881d2f7a1621515b5e6f954d2105cb17b35c43412e5c0f66ba943febd28",
+      "arm": "trend",
+      "seed": 42,
+      "step": 1800,
+      "metrics": [
+        1.0114083542843628,
+        0.6562281187721306,
+        0.7122998306715033
+      ],
+      "source_score": -0.18445390366923747
+    },
+    "trend_free_42": {
+      "filename": "trend_free_42.pt",
+      "sha256": "025a36e05e35c222df6a7a05c4fac4989d18888ac32166117343c6535eb3dad7",
+      "arm": "trend_free",
+      "seed": 42,
+      "step": 1650,
+      "metrics": [
+        1.0045102396387042,
+        0.614582560021454,
+        0.6709492299997182
+      ],
+      "source_score": -0.21921840398013348
+    },
+    "trend_plain_42": {
+      "filename": "trend_plain_42.pt",
+      "sha256": "3153a38f820acef657f0fd92f522040176804d31d414530cb2e925c4a0a77593",
+      "arm": "trend_plain",
+      "seed": 42,
+      "step": 0,
+      "metrics": [
+        2.081607720430023,
+        0.8145924874956703,
+        0.8195827134893654
+      ],
+      "source_score": 0.2655634537376666
+    }
+  },
+  "frozen_before_seed_replication": true
+}

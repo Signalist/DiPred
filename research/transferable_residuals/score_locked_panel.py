@@ -119,7 +119,7 @@ def tables(phase):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil']);p.add_argument('--tables-only',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil','settings']);p.add_argument('--tables-only',action='store_true')
     a=p.parse_args()
     if not a.tables_only:run(a.phase)
     tables(a.phase)

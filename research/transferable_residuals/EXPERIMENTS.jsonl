@@ -10,3 +10,6 @@
 {"route": "E", "state": "ARCHIVE", "source": "factor_train.log", "result": "Five linear-query source CRPS gains vs fixed separable 2.48% innovations, 2.29% static, 1.81% raw. No substantial independent innovation factor evidence."}
 {"route": "B", "state": "REFINE", "source": "reference/foil_reference_primary.csv", "result": "Nominal boundary correction for foil much better than raw; weaker than history mean and simple energy rescaling."}
 {"route": "F", "state": "REFINE", "source": "PREFIX_RELIABILITY.md", "result": "Learned augmentation dramatically reduces foil error yet loses to mean; FSI also loses to persistence. Test actual prefix-based risk and dynamics."}
+{"route": "F-prefix", "state": "PROCEED", "source": "settings_registered_pairs.csv", "result": "Pure neural measured prefix errors improve physical and centered MSE over matched network on foil and FSI; simple inverse-risk wins on FSI."}
+{"route": "F-alert", "state": "REFINE", "source": "settings_radius_windows.csv", "result": "All 52 warnings correct but 53/53 for simpler variance rule; FSI risk coverage fails."}
+{"route": "G-signed", "state": "PROCEED", "source": "DIRECTIONAL_COORDINATES.md", "result": "Predeclared signed residual projection and sparse vs soft controls for new measured/numerical files; no new-panel outcomes yet."}

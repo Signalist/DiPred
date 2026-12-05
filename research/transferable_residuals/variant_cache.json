@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "file": "0.20_0.60.pt",
+      "sha256": "19b46288734e33b3ca6ca065cdabc3cce10e6333f47f1043de2e94efe26369ad",
+      "gains": [
+        0.2,
+        0.6
+      ]
+    },
+    {
+      "file": "0.60_0.20.pt",
+      "sha256": "4b49d2116159c338a48764857550f24cf8c18ecd3341a8b54995ff25ee18fcf8",
+      "gains": [
+        0.6,
+        0.2
+      ]
+    },
+    {
+      "file": "1.80_1.80.pt",
+      "sha256": "a95d5e9c242d11658a633a4dacce3d41d0ae39fcc3442d9b4b15cf127c18b171",
+      "gains": [
+        1.8,
+        1.8
+      ]
+    }
+  ],
+  "source_role": "fit",
+  "source_cache": "23550fd1638f3a56003086185722936078c4d3e1cd7d0edbcf8ba0797b4821cb",
+  "model": "1b796d85bd133568f757aa30dbcce77405a97a09dbbabd46228a10b88a6ef0c0",
+  "strong": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+  "physical_targets": "unchanged actual y; no forecast supervision",
+  "backbone_calls": 2697,
+  "denoising_evaluations": 10788,
+  "original_normalization": true
+}

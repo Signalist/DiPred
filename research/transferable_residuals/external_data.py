@@ -19,7 +19,7 @@ CACHE=Path(os.environ.get('DIPRED_NEW_PANEL_CACHE','/tmp/dipred-transferable-res
 
 
 def read_window(r,origins):
-    path=ARCH/r['domain']/'hf_dataset/real'/r['shard']
+    path=ARCH/r.get('geometry',r['domain'])/'hf_dataset'/r.get('modality','real')/r['shard']
     with pa.memory_map(str(path)) as f:
         reader=pa.ipc.open_stream(f,options=pa.ipc.IpcReadOptions(included_fields=[0,1,2,13]))
         for _ in range(r['batch']+1):batch=reader.read_next_batch()
@@ -38,7 +38,7 @@ def read_window(r,origins):
 def build(phase):
     device();cache=CACHE/phase;cache.mkdir(parents=True,exist_ok=True)
     lock=json.loads((ROOT/f'freeze_{phase}.json').read_text())
-    registry=ROOT/(phase+'_reservation.json' if phase in ('foil','settings') else 'reservation.json')
+    registry=ROOT/(phase+'_reservation.json' if phase in ('foil','settings','paired') else 'reservation.json')
     assert file_hash(registry)==lock['reservation_sha256']
     for path,h in lock['weights'].items():assert file_hash(ROOT/path)==h,path
     panel=json.loads(registry.read_text())
@@ -71,4 +71,4 @@ def build(phase):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil','settings']);build(p.parse_args().phase)
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil','settings','paired']);build(p.parse_args().phase)
