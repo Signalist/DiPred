@@ -1,3 +1,6 @@
 {"run_id":"mean-registration","status":"registered","source":"../reference_error_states/inputs.json","parent":"3e02c4bb","selection":"whole held-out source Reynolds numbers","metrics":null}
 {"run_id":"reference-registration","status":"registered","source":"../reference_error_states/inputs.json","parent":"3e02c4bb","selection":"whole held-out source Reynolds numbers","metrics":null}
 {"run_id":"utility-registration","status":"registered","source":"../reference_error_states/inputs.json","parent":"3e02c4bb","selection":"whole held-out source Reynolds numbers","metrics":null}
+{"route": "A", "stage": "E3", "status": "PROCEED", "panel": "confirm", "evidence": "confirm_point_pairs.csv", "gain_vs_strong_pct": [6.91, 4.35, 3.45], "domains": ["controlled_cylinder", "cylinder", "fsi"], "decision": "Test BIV and centred disjoint-origin training variances against the same full-field comparators."}
+{"route": "D", "status": "INVALID", "measurement": null, "reason": "First process imported a different train.py before first update. Fixed module namespace and reran."}
+{"route": "E", "status": "REFINE", "hypothesis": "Predict dependence conditional on errors strictly within the observed prefix while holding all 81920 marginal means and variances fixed.", "protocol": "INNOVATION_DEPENDENCE.md", "outcomes": "source_selection only"}
