@@ -15,3 +15,15 @@
 | 实测流固耦合 | 8 | 2424.78 | 2287.22 | 509.51 | 359.73 | 315.53 | 345.21 | -9.41% |
 
 [原始逐帧 MSE](unified_confirmation_point.csv.gz) · [文件配对区间](confirmation_file_pairs.csv) · [同一轨迹的采样间隔对照](confirmation_within_file_cadence.csv) · [动态分解](confirmation_absolute.csv) · [概率指标](confirmation_probability.csv)
+
+## 独立复现
+
+| 工况 | 原始文件数 | SimpleRes | 强直接 q | 经验逆误差 | 等预算神经组合 | 重训纯历史 | 完整模型 | 主干独立改善 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 数值普通圆柱 | 10 | 7413.78 | 7233.88 | 7046.18 | 2444.42 | 1602.69 | 1517.60 | +5.31% |
+| 数值翼型 | 12 | 1025.18 | 947.44 | 377.46 | 336.87 | 316.40 | 328.26 | -3.75% |
+| 数值流固耦合 | 8 | 3972.96 | 3638.44 | 1420.04 | 892.14 | 699.26 | 624.13 | +10.74% |
+| 实测翼型 | 12 | 702.10 | 613.58 | 18.36 | 36.49 | 15.90 | 20.90 | -31.42% |
+| 实测流固耦合 | 8 | 2650.95 | 2480.51 | 547.54 | 381.90 | 330.21 | 360.27 | -9.10% |
+
+[原始逐帧 MSE](unified_replication_point.csv.gz) · [文件配对区间](replication_file_pairs.csv) · [同一轨迹的采样间隔对照](replication_within_file_cadence.csv) · [动态分解](replication_absolute.csv) · [概率指标](replication_probability.csv)
