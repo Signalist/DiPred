@@ -1,0 +1,62 @@
+[
+  {
+    "held": "selection",
+    "kind": "prior-grid",
+    "chosen": "('separate', 0.1, 0.1)",
+    "tag": "('separate', 0.1, 0.1)",
+    "score": 1.0077153841157294,
+    "domains": {
+      "selection": -0.7715384115729362
+    }
+  },
+  {
+    "held": "selection",
+    "kind": "methods",
+    "chosen": "prior",
+    "tag": "prior",
+    "score": 1.0037853785639845,
+    "domains": {
+      "selection": -0.37853785639845317
+    }
+  },
+  {
+    "held": "confirm_controlled_cylinder",
+    "kind": "prior-grid",
+    "chosen": "('separate', 1.0, 0.1)",
+    "tag": "('separate', 1.0, 0.1)",
+    "score": 0.9019803735979378,
+    "domains": {
+      "confirm_controlled_cylinder": 9.801962640206218
+    }
+  },
+  {
+    "held": "confirm_controlled_cylinder",
+    "kind": "methods",
+    "chosen": "prior",
+    "tag": "prior",
+    "score": 0.8966530936961281,
+    "domains": {
+      "confirm_controlled_cylinder": 10.33469063038719
+    }
+  },
+  {
+    "held": "confirm_cylinder",
+    "kind": "prior-grid",
+    "chosen": "('separate', 1.0, 0.1)",
+    "tag": "('separate', 1.0, 0.1)",
+    "score": 0.8309468890429871,
+    "domains": {
+      "confirm_cylinder": 16.905311095701293
+    }
+  },
+  {
+    "held": "confirm_cylinder",
+    "kind": "methods",
+    "chosen": "prior",
+    "tag": "prior",
+    "score": 0.8245593822942285,
+    "domains": {
+      "confirm_cylinder": 17.544061770577144
+    }
+  }
+]
