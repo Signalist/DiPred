@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "issue_audit.py", line 50, in <module>
+    if __name__=='__main__':main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "issue_audit.py", line 44, in main
+    assert torch.allclose(z,expected[name],atol=1e-5,rtol=4e-5),(name,dif)
+AssertionError: ('fixed', 1.2910924851894379e-05)
