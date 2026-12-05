@@ -107,6 +107,14 @@ def replay(cfg,raw):
     out.to_csv(ROOT/'first_counter_summary.csv',index=False)
     return dict(verified_lead_losses=len(scored),maximum_absolute_field_mse_difference=float(gap.max()),maximum_relative_field_mse_difference=float((gap/scored.mse.clip(lower=1e-18)).max()),arms=sorted(scored.arm.unique()))
 
+def probability_scope(raw):
+    law=pd.read_csv(P/'unified_confirmation_law.csv.gz')
+    labels=raw[['domain','file','unique']].drop_duplicates()
+    law=law.merge(labels,on=['domain','file'],validate='many_to_one')
+    metrics=['crps','normalized_crps','pin95','cov90','width90']
+    table=law[law.unique].groupby(['domain','file','arm','query'])[metrics].mean().groupby(['domain','arm','query']).mean().reset_index()
+    table.to_csv(ROOT/'first_unique_probability.csv',index=False)
+
 if __name__=='__main__':
-    device();cfg,raw,ck=read();comparisons(cfg,raw);ck.update(replay(cfg,raw));ck['primary']=cfg['primary']
+    device();cfg,raw,ck=read();comparisons(cfg,raw);probability_scope(raw);ck.update(replay(cfg,raw));ck['primary']=cfg['primary']
     (ROOT/'first_independent_receipt.json').write_text(json.dumps(ck,indent=2)+'\n');print(json.dumps(ck,indent=2))
