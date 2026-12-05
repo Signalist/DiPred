@@ -89,9 +89,6 @@ def run(phase):
             ev.scalar(meta,s,e);scalar32(ev,meta,s,e,rng())
             ev.ensemble(meta,'separable',noise,e,[32])
             ev.ensemble(meta,'axis_pair',ev.priors['joint'].sample(s,32,rng()),e,[32])
-            if phase=='reserve':
-                from reserve_method import predict_reserved
-                fields.update(predict_reserved(d,z,b,v,s,reference))
             for name,pred in fields.items(): point.extend(point_rows(meta,name,pred,d['y'],v))
     for name,records in [('point',point),('queries',ev.out),('fields',ev.fields),('single',singles)]:
         pd.DataFrame(records).to_csv(ROOT/f'{phase}_{name}.csv.gz',index=False)
