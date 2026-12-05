@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "audit_solver.py", line 28, in <module>
+    if __name__=='__main__':main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "audit_solver.py", line 26, in main
+    with patch('torch.linalg.solve',spy):m(*p)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/adapt/process.py", line 84, in __call__
+    return self.model(self.context.packed(x,model_b,q))[0]
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/adapt/process.py", line 68, in forward
+    solved=torch.linalg.solve(lhs.float(),rhs.float())
+  File "audit_solver.py", line 19, in spy
+    xx=torch.linalg.solve(A.cpu(),B.cpu());aa=A.cpu();bb=B.cpu()
+  File "audit_solver.py", line 19, in spy
+    xx=torch.linalg.solve(A.cpu(),B.cpu());aa=A.cpu();bb=B.cpu()
+  File "audit_solver.py", line 19, in spy
+    xx=torch.linalg.solve(A.cpu(),B.cpu());aa=A.cpu();bb=B.cpu()
+  [Previous line repeated 986 more times]
+  File "audit_solver.py", line 15, in spy
+    x=old(a,b)
+RecursionError: maximum recursion depth exceeded while calling a Python object

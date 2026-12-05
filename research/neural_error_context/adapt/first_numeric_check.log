@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "check_cost.py", line 60, in <module>
+    if __name__=='__main__':main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "check_cost.py", line 41, in main
+    if observed:assert max(observed)<2e-4
+AssertionError
