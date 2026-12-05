@@ -24,10 +24,10 @@ def assess(net,cache,roles):
         df=pd.DataFrame(vals);scores[r]=float(probabilities(meta)@df.mse.to_numpy());records+=vals
     return float(np.mean(list(scores.values()))),scores,records
 
-def train(arm,seed,mixture,steps,loaded):
+def train(arm,seed,mixture,steps,loaded,model_class=MixedField,model_source="field.py",output_dir=HERE):
     torch.manual_seed(seed);rng=np.random.default_rng(seed);tr=['fit']+(['sim_fit'] if mixture=='mixed' else []);va=['source_selection']+(['sim_validation'] if mixture=='mixed' else []);bs=8//len(tr)
-    ids={r:rng.choice(len(loaded[r][1]),(steps,bs),p=probabilities(loaded[r][1])) for r in tr};net=MixedField(arm).cuda().to(memory_format=torch.channels_last);opt=torch.optim.AdamW(net.parameters(),lr=.0008,weight_decay=.0001);start=time.perf_counter();tag=f'{mixture}_{arm}_{seed}_{steps}';dest=HERE/(tag+'.pt');best=float('inf');crew=[]
-    with (HERE/(tag+'_curve.csv')).open('w') as f:
+    ids={r:rng.choice(len(loaded[r][1]),(steps,bs),p=probabilities(loaded[r][1])) for r in tr};net=model_class(arm).cuda().to(memory_format=torch.channels_last);opt=torch.optim.AdamW(net.parameters(),lr=.0008,weight_decay=.0001);start=time.perf_counter();tag=f'{mixture}_{arm}_{seed}_{steps}';dest=output_dir/(tag+'.pt');best=float('inf');crew=[]
+    with (output_dir/(tag+'_curve.csv')).open('w') as f:
         cols=['update','mse','early','late','value_grad','grad','energy','dot','q_weight','state_var','source_selection','sim_validation','criterion','seconds'];log=csv.DictWriter(f,fieldnames=cols);log.writeheader()
         for k in range(steps+1):
             row=dict(update=k)
@@ -42,8 +42,8 @@ def train(arm,seed,mixture,steps,loaded):
                 er=(p-y).square().mean((0,1,3,4));loss=er.mean()/(.02**2);opt.zero_grad(set_to_none=True);loss.backward();grad=torch.nn.utils.clip_grad_norm_(net.parameters(),3);opt.param_groups[0]['lr']=.0008 if k<steps*2/3 else .0002;opt.step();row.update(mse=float(er.mean()),early=float(er[:5].mean()),late=float(er[-5:].mean()),value_grad=float(net.value[0].weight.grad.norm()),grad=float(grad),energy=float(d.square().mean()),dot=float((d*(y-c)).mean()),q_weight=float(g[:,:,:,0].mean()),state_var=float(z.var()))
             row['seconds']=time.perf_counter()-start;log.writerow(row)
             if k%150==0:f.flush()
-    pd.DataFrame(crew).to_csv(HERE/(tag+'_source.csv'),index=False)
-    with (HERE/'runs.jsonl').open('a') as fh:fh.write(json.dumps(dict(tag=tag,train_roles=tr,validation_roles=va,samples_per_update={r:bs for r in tr},weights=hashlib.sha256(dest.read_bytes()).hexdigest(),seconds=time.perf_counter()-start,params=sum(a.numel() for a in net.parameters()),budget=steps,code=hashlib.sha256((HERE/'field.py').read_bytes()).hexdigest()))+'\n')
+    pd.DataFrame(crew).to_csv(output_dir/(tag+'_source.csv'),index=False)
+    with (output_dir/'runs.jsonl').open('a') as fh:fh.write(json.dumps(dict(tag=tag,train_roles=tr,validation_roles=va,samples_per_update={r:bs for r in tr},weights=hashlib.sha256(dest.read_bytes()).hexdigest(),seconds=time.perf_counter()-start,params=sum(a.numel() for a in net.parameters()),budget=steps,code=hashlib.sha256((HERE/model_source).read_bytes()).hexdigest()))+'\n')
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('mixture',choices=['original','mixed']);a.add_argument('--arms',nargs='+',default=['signed','raw','generic','xonly','blend','mispair','square']);a.add_argument('--seeds',nargs='+',type=int,default=[42]);a.add_argument('--steps',type=int,default=1500);args=a.parse_args();device();rr=['fit','source_selection']+(['sim_fit','sim_validation'] if args.mixture=='mixed' else []);data={r:get(r) for r in rr};(HERE/(args.mixture+'_identities.json')).write_text(json.dumps({r:d['identity'] for r,d in data.items()},indent=2)+'\n');loaded={r:(todev(d),d['rows']) for r,d in data.items()}
     for seed in args.seeds:

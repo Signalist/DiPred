@@ -3,11 +3,11 @@ import argparse,json,hashlib
 import pandas as pd,numpy as np
 from io_mixed import HERE,torch,get,device
 from fit_mixed import assess,todev,probabilities
-from field import MixedField
+from issue_mixed import make_model
 
 ARMS=['signed','raw','generic','xonly','blend','mispair','square']
 def load_tag(tag):
-    path=HERE/(tag+'.pt');ck=torch.load(path,map_location='cpu');d=pd.read_csv(HERE/(tag+'_curve.csv'));assert d['update'].max()==ck['steps'];n=MixedField(ck['arm']).cuda().eval().requires_grad_(False);n.load_state_dict(ck['weights']);return n,dict(tag=tag,filename=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),arm=ck['arm'],mixture=ck['mixture'],seed=ck['seed'],update=ck['update'],training_budget=ck['steps'],selected_scores=ck['scores'])
+    path=HERE/(tag+'.pt');ck=torch.load(path,map_location='cpu');d=pd.read_csv(HERE/(tag+'_curve.csv'));assert d['update'].max()==ck['steps'];n=make_model(ck['arm']).cuda().eval().requires_grad_(False);n.load_state_dict(ck['weights']);return n,dict(tag=tag,filename=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),arm=ck['arm'],mixture=ck['mixture'],seed=ck['seed'],update=ck['update'],training_budget=ck['steps'],selected_scores=ck['scores'])
 def main(stage):
     device();roles=['source_selection','sim_validation'];cache={}
     for r in roles:

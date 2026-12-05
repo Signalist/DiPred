@@ -11,8 +11,14 @@ from field import MixedField
 from issue import Issue
 from state_data import UNIT
 
+def make_model(arm):
+    if arm in ('tenblend', 'tenfield'):
+        from wide_library import TenField
+        return TenField(arm)
+    return MixedField(arm)
+
 def restore_mixed(tag=None,registry='first_freeze.json'):
-    d=json.loads((HERE/registry).read_text());tag=tag or d['candidate'];r=d['models'][tag];ck=HERE/r['filename'];assert hashlib.sha256(ck.read_bytes()).hexdigest()==r['sha256'];obj=torch.load(ck,map_location='cpu');assert obj['update']==r['update'];net=MixedField(r['arm']).cuda().eval().requires_grad_(False);net.load_state_dict(obj['weights']);return net
+    d=json.loads((HERE/registry).read_text());tag=tag or d['candidate'];r=d['models'][tag];ck=HERE/r['filename'];assert hashlib.sha256(ck.read_bytes()).hexdigest()==r['sha256'];obj=torch.load(ck,map_location='cpu');assert obj['update']==r['update'];net=make_model(r['arm']).cuda().eval().requires_grad_(False);net.load_state_dict(obj['weights']);return net
 class MixedFields:
     def __init__(self,tag=None,registry='first_freeze.json'):
         self.model=restore_mixed(tag,registry);self.ref=References(self.model.arm!='xonly')

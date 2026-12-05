@@ -1,0 +1,33 @@
+                          source_selection  sim_validation  criterion
+tag                                                                  
+original_signed_42_1500             123.45         4112.21    2117.83
+original_raw_42_1500                123.45         4104.64    2114.04
+original_generic_42_1500            123.50         4101.11    2112.31
+original_xonly_42_1500              169.82         2707.22    1438.52
+original_blend_42_1500              123.01         4167.46    2145.23
+original_mispair_42_1500            123.45         4109.23    2116.34
+original_square_42_1500             123.56         4111.88    2117.72
+mixed_signed_42_1500                143.66         1551.93     847.79
+mixed_raw_42_1500                   146.80         1564.37     855.59
+mixed_generic_42_1500               147.12         1547.18     847.15
+mixed_xonly_42_1500                 182.63         1652.94     917.79
+mixed_blend_42_1500                 126.10         2088.90    1107.50
+mixed_mispair_42_1500               145.62         1548.62     847.12
+mixed_square_42_1500                144.70         1551.67     848.18
+go True
+role                      sim_validation  source_selection  primary_mixed_risk
+tag                                                                           
+mixed_mispair_42_1500            1548.62            145.62              847.12
+mixed_generic_42_1500            1547.18            147.12              847.15
+mixed_signed_42_1500             1551.93            143.66              847.79
+mixed_square_42_1500             1551.67            144.70              848.18
+mixed_raw_42_1500                1564.37            146.80              855.59
+mixed_xonly_42_1500              1652.94            182.63              917.79
+mixed_blend_42_1500              2088.90            126.10             1107.50
+original_xonly_42_1500           2707.22            169.82             1438.52
+original_generic_42_1500         4101.11            123.50             2112.31
+original_raw_42_1500             4104.64            123.45             2114.04
+original_mispair_42_1500         4109.23            123.45             2116.34
+original_square_42_1500          4111.88            123.56             2117.72
+original_signed_42_1500          4112.21            123.45             2117.83
+original_blend_42_1500           4167.46            123.01             2145.23
