@@ -1,0 +1,110 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --------------------------------------------------------------- %
+% ------------- Data supporting the publication ----------------- %
+% - Turbulence-induced anti-Stokes flow: experiments and theory - %
+% ------------------------- Experiment 3 ------------------------ %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+article DOI:10.1017/jfm.2026.11163
+
+Olav Rømcke
+13.01.2026
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Each flow case with PIV data is divided into 10Gb folders.
+Wave proe data is in a separat folder
+The naming convention corresponds to that of the article referenced above
+3.A
+3.B
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+List of PIV folders and subfolders:
+-------------------------------------------------------------------
+Main Folder				List of subfolder
+-------------------------------------------------------------------
+3A_NoWave\Background			-
+3A_e011_I\HighTurb_LowWave_1		A050_1,  A050_2,  A050_3,  A050_4,  A050_5,  A050_6
+3A_e011_II\HighTurb_LowWave_2		A050_7,  A050_8,  A050_9,  A050_10, A050_11, A050_12
+3A_e011_III\HighTurb_LowWave_3		A050_13, A050_14, A050_15, A050_16, A050_17, A050_18
+3A_e011_IV\HighTurb_LowWave_4		A050_19, A050_20, A050_21, A050_22, A050_23, A050_24
+3A_e011_V\HighTurb_LowWave_5		A050_25, A050_26, A050_27, A050_28, A050_29, A050_30
+3A_e011_VI\HighTurb_LowWave_6		A050_31, A050_32
+3A_e018_I\HighTurb_HighWave_1		A100_1,  A100_2,  A100_3,  A100_4,  A100_5,  A100_6
+3A_e018_II\HighTurb_HighWave_2		A100_7,  A100_8,  A100_9,  A100_10, A100_11, A100_12
+3A_e018_III\HighTurb_HighWave_3		A100_13, A100_14, A100_15, A100_16, A100_17, A100_18
+3A_e018_IV\HighTurb_HighWave_4		A100_19, A100_20, A100_21, A100_22, A100_23, A100_24
+3A_e018_V\HighTurb_HighWave_5		A100_25, A100_26, A100_27, A100_28, A100_29, A100_30
+3A_e018_VI\HighTurb_HighWave_6		A100_31, A100_32
+3B_NoWave\Background				-
+3B_e011_I\MedTurb_LowWave_1		A050_1,  A050_2,  A050_3,  A050_4,  A050_5,  A050_6			 
+3B_e011_II\MedTurb_LowWave_2		A050_7,  A050_8,  A050_9,  A050_10, A050_11, A050_12
+3B_e011_III\MedTurb_LowWave_3		A050_13, A050_14, A050_15, A050_16, A050_17, A050_18
+3B_e011_IV\MedTurb_LowWave_4		A050_19, A050_20, A050_21, A050_22, A050_23, A050_24
+3B_e011_V\MedTurb_LowWave_5		A050_25, A050_26, A050_27, A050_29, A050_30
+3B_e011_VI\HighTurb_LowWave_6		A050_31, A050_32, A050_33
+3B_e018_I\MedTurb_HighWave_1		A100_1,  A100_2,  A100_3,  A100_4,  A100_5,  A100_6			 
+3B_e018_II\MedTurb_HighWave_2		A100_7,  A100_8,  A100_9,  A100_10, A100_11, A100_12
+3B_e018_III\MedTurb_HighWave_3		A100_13, A100_14, A100_15, A100_16, A100_17, A100_18
+3B_e018_IV\MedTurb_HighWave_4		A100_19, A100_20, A100_21, A100_22, A100_23, A100_24
+3B_e018_V\MedTurb_HighWave_5		A100_25, A100_26, A100_27, A100_28, A100_29, A100_30
+3B_e018_VI\HighTurb_HighWave_6		A100_31, A100_32
+-------------------------------------------------------------------	
+
+
+Each subfolderfolder (AXX0_Y) contains data for one time series.
+Each .mat file in the subfolder contains a Ny x Nx x Nt matrix (unless otherwise indicated) with calculated or derived data. 
+Velocity gradients are calculated by third order central difference scheme.
+Wave phase and amplitude
+
+-------------------------------------------------------------------------------------
+Name	Description				Units		Array size
+-------------------------------------------------------------------------------------
+X:  	streamwise coordinates    		m		(1 x Nx array) 
+Y:  	vertical coordinates    		m		(Ny x 1 array)
+T:  	time stamps        			s		(Nt x 1 array)
+U:  	streamwise velocity			m/s		(Ny x Nx x Nt matrix)
+V:  	vertical velocity			m/s		(Ny x Nx x Nt matrix)
+dU: 	streamwise velocity uncertainty		m/s		(Ny x Nx x Nt matrix)
+dV: 	vertical velocity uncertainty		m/s		(Ny x Nx x Nt matrix)
+CR: 	cross correlation value			-		(Ny x Nx x Nt matrix)
+PR:	Peak ratio				-		(Ny x Nx x Nt matrix)
+PH:	Wave velocity phase (Hilbert)		rad		(Ny x Nx x Nt matrix)
+AH:	Wave velocity amplitude (Hilbert)	m/s		(Ny x Nx x Nt matrix)
+dUdx:  	dU/dx velocity gradient			1/s		(Ny x Nx x Nt matrix)
+dVdx:  	dV/dx velocity gradient			1/s		(Ny x Nx x Nt matrix)
+dUdy:  	dU/dy velocity gradient			1/s		(Ny x Nx x Nt matrix)
+dVdy:  	dV/dy velocity gradient			1/s		(Ny x Nx x Nt matrix)
+w_z:  	vorticity (out of plane) 		1/s		(Ny x Nx x Nt matrix)
+WaveGroupSteadyStateIndex: 			-		(1)
+	Indicates number of snapshots in time 
+	after which the wave is uniform in 
+	height.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+List of WaveProbe folders:
+-------------------------------------------------------------------
+Main Folder				
+-------------------------------------------------------------------
+3A_e011
+3A_e018
+3B_e011
+3B_e018
+-------------------------------------------------------------------
+
+each folder contains the following .mat files
+-------------------------------------------------------------------------------------
+Name	Description						Type	
+-------------------------------------------------------------------------------------
+ENSxx:  	The variable ENSxx contains height 		Struct
+		measurements from wave probes located
+		at different centerline positions.
+		xx is a number corresponding a timeseries
+		xx ranges from 1 to 33. 
+		
+ProbePos: 	Probe positions. Units in meters from		Array 
+		inlet (active grid)
+-------------------------------------------------------------------------------------

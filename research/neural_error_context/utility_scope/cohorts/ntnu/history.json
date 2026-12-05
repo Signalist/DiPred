@@ -1,0 +1,18 @@
+{
+  "roots": [
+    "TransPDE",
+    "DiPred+ResCrct",
+    "NHP-PDE",
+    "DPOT+VAE+Di",
+    "OLD"
+  ],
+  "patterns": {
+    "mgn_exact": "dm-meshgraphnets|meshgraphnets.{0,80}cylinder|cylinder.{0,80}meshgraphnets|cylinder_flow[/\\\\\\\\]test\\.tfrecord|GeorgAUT/cylinder_flow_refined|OneScience-Group/cylinder_flow",
+    "mgn_broad": "\\bmeshgraphnets?\\b|\\bcylinder_flow\\b|\\bcylinderflow\\b",
+    "ntnu_exact": "10\\.18710/ZZPUNJ|00_ReadMe_Exp3|3[AB]_e0(?:11|18)_(?:I|II|III|IV|V|VI)\\.zip|Turbulence-induced anti-Stokes flow"
+  },
+  "eligible": "source and methodology text <=15MB; skips this campaign, hidden/system/vendor caches, weights and missing paths; prior undocumented training/foreign pretraining may remain",
+  "rg_exit": 2,
+  "matching_file_counts": {},
+  "files": []
+}

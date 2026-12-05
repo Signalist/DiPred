@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "archive_registration.py", line 41, in <module>
+    if __name__=='__main__':main()
+  File "archive_registration.py", line 35, in main
+    with ThreadPoolExecutor(4) as pool: rows=list(pool.map(read_record,specs))
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 619, in result_iterator
+    yield fs.pop().result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 444, in result
+    return self.__get_result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 389, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.8/concurrent/futures/thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "archive_registration.py", line 11, in read_record
+    f,condition,target=spec;size=f['filesize'];url='https://dataverse.no/api/access/datafile/'+str(f['id']);names=entries(url,size)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/cohorts/ntnu/range_zip.py", line 25, in entries
+    locator=bounded(url,size-42,20,size);magic,disk,zpos,nd=struct.unpack('<4sIQI',locator);assert magic==b'PK\x06\x07' and disk==0 and nd==1
+AssertionError
