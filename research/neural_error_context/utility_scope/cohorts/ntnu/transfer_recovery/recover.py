@@ -6,6 +6,7 @@ import requests
 HERE=Path(__file__).resolve().parent;NTNU=HERE.parent;sys.path.insert(0,str(NTNU));sys.path.insert(0,str(NTNU.parent));PREF=4<<20
 from new_panel import verified
 from velocity_sources import RAW
+from coordinate_transport import present,stage_axes
 
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def crc_file(path):
@@ -25,7 +26,7 @@ def inventory():
     return out
 
 def progress(status):
-    report=inventory();verified_files=sum(all(r['complete_crc'] for r in report if r['file']==a) for a in set(r['file'] for r in report));print(now(),status,'complete_archives',verified_files,'components',sum(r['complete_crc'] for r in report),'verified-length partial bytes',sum(r['partial_compressed'] for r in report),flush=True);out=dict(time=now(),status=status,archives=verified_files,components=report);tmp=HERE/'state.partial';tmp.write_text(json.dumps(out,indent=2)+'\n');tmp.replace(HERE/'state.json')
+    report=inventory();verified_files=sum(all(r['complete_crc'] for r in report if r['file']==a) for a in set(r['file'] for r in report));print(now(),status,'complete_archives',verified_files,'components',sum(r['complete_crc'] for r in report),'verified-length partial bytes',sum(r['partial_compressed'] for r in report),flush=True);out=dict(time=now(),status=status,archives=verified_files,components=report);out['archives_with_coordinate_triplets']=sum(present(a) for a in json.loads((NTNU/'reservation.json').read_text())['records']);tmp=HERE/'state.partial';tmp.write_text(json.dumps(out,indent=2)+'\n');tmp.replace(HERE/'state.json')
 
 class Cooldown(Exception): pass
 class Denied(Exception): pass
@@ -83,15 +84,17 @@ def main():
     attempt=0
     while attempt<opt.attempts:
         current=inventory();by={(r['file'],r['component']):r for r in current};pending=[r for r in plan if any(not by[r['file'],k]['complete_crc'] for k in 'UV')]
-        if not pending:progress('complete: sixteen publisher-CRC-verified components');return
+        pending.extend(r for r in plan if r not in pending and not present(r))
+        if not pending:progress('complete: sixteen publisher-CRC-verified components and twenty-four preregistered coordinate files');return
         # First finish near-complete components already staged by the frozen loader.
         try:
             for rec in pending:
                 url=grant(session,rec)
+                stage_axes(session,url,rec,public_range)
                 for k in 'UV':
                     if not by[rec['file'],k]['complete_crc']:stage(session,url,rec,k)
-                progress('an original archive completed')
-            progress('complete: sixteen publisher-CRC-verified components');return
+                progress('an original archive and coordinates completed');attempt=0
+            progress('complete: sixteen publisher-CRC-verified components and twenty-four preregistered coordinate files');return
         except (Cooldown,Expired,requests.RequestException) as e:
             attempt+=1;progress('waiting for public service: '+(str(e) if isinstance(e,(Cooldown,Expired)) else type(e).__name__))
             if attempt==opt.attempts:break
