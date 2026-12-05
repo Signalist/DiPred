@@ -1,0 +1,32 @@
+binding 07649f086b95becece5faf1a3be562f27622548112e77b559b782183786598eb
+3A_e011_I.zip U 120912442
+Traceback (most recent call last):
+  File "prefetch_ntnu.py", line 17, in <module>
+    if __name__=='__main__':main()
+  File "prefetch_ntnu.py", line 16, in main
+    with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(fetch,records))
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 619, in result_iterator
+    yield fs.pop().result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 444, in result
+    return self.__get_result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 389, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.8/concurrent/futures/thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "prefetch_ntnu.py", line 14, in fetch
+    f=read_member_verified(url,record['file_bytes'],record['members'][component],RAW/Path(record['file']).stem)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/cohorts/ntnu/velocity_sources.py", line 42, in read_member_verified
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:list(pool.map(fetch,indexes))
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 619, in result_iterator
+    yield fs.pop().result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 437, in result
+    return self.__get_result()
+  File "/usr/lib/python3.8/concurrent/futures/_base.py", line 389, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.8/concurrent/futures/thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/cohorts/ntnu/velocity_sources.py", line 41, in fetch
+    b=bounded(url,start+off,s,size);tmp=p.with_suffix('.partial');tmp.write_bytes(b);tmp.replace(p)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/cohorts/ntnu/range_zip.py", line 15, in bounded
+    if r.status_code!=206 or r.headers.get('Content-Range')!=f'bytes {start}-{end}/{size}':raise ValueError((r.status_code,r.headers.get('Content-Range')))
+ValueError: (403, None)

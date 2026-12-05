@@ -35,3 +35,5 @@
 ## NTNU 实测水槽
 
 8 次采集、4 个实验条件、每次 2 个登记起点。只使用 15 Hz 的实测速度；两分量都有限且每个目标格子的实测面积达到预定值才评分。发布平台的 HTTP 403 曾中断部分公开速度文件传输；失败的传输没有对应 MSE。[数据与固定覆盖协议](../cohorts/ntnu/sampling_protocol.json) · [公开数据记录](https://doi.org/10.18710/ZZPUNJ)
+
+首轮公共接口获取在已下载部分 ZIP byte ranges 后遇到发布平台网关 403。低并发恢复流通过正常公开入口取得正式对象地址，重用原 ZIP 的字节范围、CRC 和登记的 X/Y/T 哈希。额外并行预取已停止，它没有贡献独立轨迹或预测。冻结坐标和评分实现没有修改。[首轮失败记录](ntnu_download.log) · [传输恢复与离线坐标核对](../cohorts/ntnu/transfer_recovery/README.md)
