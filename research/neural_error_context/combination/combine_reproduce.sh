@@ -38,8 +38,11 @@ case "$track" in
     python check_fast.py multi
     python fast_score.py multi source_selection sim_validation confirm reserve foil settings paired
     python exact_budget.py --seeds 42 7 109
-    python report_exact.py first source_selection sim_validation confirm reserve foil settings paired --seeds 42
+    python report_exact.py replicated source_selection sim_validation confirm reserve foil settings paired --seeds 42 7 109 43 44
+    python independent_stats.py
+    python hull_audit.py source_selection sim_validation confirm reserve foil settings paired
     python smooth_refuter.py multi
+    python score_projection_control.py source_selection sim_validation confirm reserve foil settings paired
     python coefficient_opportunity.py
     python timing_extended.py multi
     ;;
