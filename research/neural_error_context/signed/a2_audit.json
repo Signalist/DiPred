@@ -1,0 +1,32 @@
+{
+  "backbone_calls": 4,
+  "trajectory": 1,
+  "xonly_calls": 0,
+  "xonly_permutation_delta": 0.0,
+  "cache_vs_reissue_max": 0.0,
+  "shape": [
+    1,
+    2,
+    20,
+    32,
+    64
+  ],
+  "checkpoint": {
+    "file": "proxy_signed_42_1200.pt",
+    "sha256": "567c8ab9b2dac904ca255defba39b52108352002a760297edffe72c6c8be97a0",
+    "arm": "proxy_signed",
+    "seed": 42,
+    "budget": 1200,
+    "update": 1050,
+    "ratios": [
+      1.0103820282087754,
+      0.5982373593535643,
+      0.5538681752417446
+    ],
+    "score": -0.2709848107475036
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "micro_start": 1.9424916899879463e-05,
+  "micro_end": 4.58898921351647e-06,
+  "first_step_grad": 2.8759834094671533e-05
+}

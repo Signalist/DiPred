@@ -1,0 +1,32 @@
+{
+  "backbone_calls": 4,
+  "trajectory": 1,
+  "xonly_calls": 0,
+  "xonly_permutation_delta": 0.0,
+  "cache_vs_reissue_max": 0.0,
+  "shape": [
+    1,
+    2,
+    20,
+    32,
+    64
+  ],
+  "checkpoint": {
+    "file": "signed_42_900.pt",
+    "sha256": "c547ed6ee4a7db6876fbdb2b57284f07d2d7abe3011cb7e6d2947dd6f336e046",
+    "arm": "signed",
+    "seed": 42,
+    "budget": 900,
+    "update": 900,
+    "ratios": [
+      1.0158702662863666,
+      0.5637703291049644,
+      0.4282409554883788
+    ],
+    "score": -0.34742157233493043
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "micro_start": 1.720654108794406e-05,
+  "micro_end": 5.061549472884508e-06,
+  "first_step_grad": 3.6918024193255405e-07
+}

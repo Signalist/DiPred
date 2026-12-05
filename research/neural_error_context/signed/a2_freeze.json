@@ -1,0 +1,139 @@
+{
+  "candidate": "proxy_signed_42_1200",
+  "advance": false,
+  "models": {
+    "proxy_signed_42_1200": {
+      "file": "proxy_signed_42_1200.pt",
+      "sha256": "567c8ab9b2dac904ca255defba39b52108352002a760297edffe72c6c8be97a0",
+      "arm": "proxy_signed",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0103820282087754,
+        0.5982373593535643,
+        0.5538681752417446
+      ],
+      "score": -0.2709848107475036
+    },
+    "proxy_square_42_1200": {
+      "file": "proxy_square_42_1200.pt",
+      "sha256": "96b1e0210a6204775578a530411ac077dd797acc81fcfd8be5c3a83765f88064",
+      "arm": "proxy_square",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0099526338941482,
+        0.5587516334868446,
+        0.40624110990144313
+      ],
+      "score": -0.36576294331287207
+    },
+    "proxy_raw_42_1200": {
+      "file": "proxy_raw_42_1200.pt",
+      "sha256": "e6fe85f10fc0690738c7f37dd923fcfaaaddf5d12b4fb5430b730b9649ddd5c8",
+      "arm": "proxy_raw",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0105148435745217,
+        0.5380864081479353,
+        0.5609907044914302
+      ],
+      "score": -0.29421679268169443
+    },
+    "proxy_mispair_42_1200": {
+      "file": "proxy_mispair_42_1200.pt",
+      "sha256": "04b2860f36bd3c5b3f9f7cf5f09a5075c119051ee9d7c2aeeeac917a689f454d",
+      "arm": "proxy_mispair",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0055886938775658,
+        0.9019724402819724,
+        0.610317504527513
+      ],
+      "score": -0.14645025031489375
+    },
+    "proxy_blend_42_1200": {
+      "file": "proxy_blend_42_1200.pt",
+      "sha256": "17fbfd1e2fe0e77852dd65f62ac0b294e648cc99f682c4e569dcd7e58a3cab2f",
+      "arm": "proxy_blend",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0040953068136347,
+        0.9195240165897008,
+        0.6224759336964034
+      ],
+      "score": -0.13744388511880465
+    },
+    "proxy_xonly_42_1200": {
+      "file": "proxy_xonly_42_1200.pt",
+      "sha256": "6ab032a0201f5839d8fe66fa6aa993a19ea0cd22e9e5abbfa77a6cfeaf143bb5",
+      "arm": "proxy_xonly",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.4917735335683877,
+        0.653318145228992,
+        0.586357464323775
+      ],
+      "score": -0.039896331145892
+    },
+    "proxy_direct_42_1200": {
+      "file": "proxy_direct_42_1200.pt",
+      "sha256": "d01ca9dd727c34fbb22371ec77ff418a57cc29f21d33deef878cf10ff84274b1",
+      "arm": "proxy_direct",
+      "seed": 42,
+      "budget": 1200,
+      "update": 1050,
+      "ratios": [
+        1.0186634349942647,
+        0.5460739953655384,
+        0.39256795878470635
+      ],
+      "score": -0.3757658956907778
+    }
+  },
+  "relative_vs": {
+    "raw": [
+      0.000131433364478295,
+      -0.11178678794854768,
+      0.01269634094230232
+    ],
+    "square": [
+      -0.00042516282468763045,
+      -0.07066775916217383,
+      -0.363397651646129
+    ],
+    "mispair": [
+      -0.004766694733536081,
+      0.3367454119035558,
+      0.092491742194859
+    ],
+    "xonly": [
+      0.3226974433633386,
+      0.08430928526578974,
+      0.05540867313678555
+    ],
+    "blend": [
+      -0.0062610803501221834,
+      0.34940540044588886,
+      0.1102175276837618
+    ]
+  },
+  "allowed_panels": [
+    "confirm",
+    "foil",
+    "reserve",
+    "settings",
+    "paired"
+  ],
+  "selection": "whole source validation only"
+}
