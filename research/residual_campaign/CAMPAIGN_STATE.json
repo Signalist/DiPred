@@ -1,0 +1,23 @@
+{
+  "status": "ACTIVE",
+  "parent": "1db2baf9cbb73a8ef2a44f10b22ae677fec56bf3",
+  "branch": "residual-mechanism-campaign",
+  "resource": {
+    "gpu": "One shared A100 80GB visible, no jobs terminated",
+    "maximum_new_optimizer_updates": {
+      "coupled": 45000,
+      "fine": 45000,
+      "budget": 28000,
+      "objectives": 12000
+    },
+    "panel": "12+12 files x 2 origins",
+    "outside_compute": "none"
+  },
+  "selection": "fit + source_selection only; historical/development exploratory",
+  "panel_sha256": "4d23c27066b4aec27f506b6b9c3bc8cb62caff49b3756e1d64a06bfa6d0d2547",
+  "decisions": [
+    "PROCEED stage-1 diagnosis",
+    "PROCEED P and D matched experiments",
+    "PROCEED objective test"
+  ]
+}
