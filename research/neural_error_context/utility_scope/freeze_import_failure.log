@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "freeze_scope.py", line 7, in <module>
+    from score_panel import ROOT,Suite,PROTOCOL
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/score_panel.py", line 14, in <module>
+    from scope_issue import restore
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/dynamics/scope_issue.py", line 10, in <module>
+    from train import HERE
+ImportError: cannot import name 'HERE' from 'train' (/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/train.py)

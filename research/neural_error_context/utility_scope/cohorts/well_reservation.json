@@ -1,0 +1,561 @@
+{
+  "panels": {
+    "confirmation": [
+      {
+        "file": "shear_flow_Reynolds_5e5_Schmidt_5e-1.hdf5",
+        "group": "500000",
+        "Re": 500000,
+        "Sc": 0.5,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 0,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e5_Schmidt_5e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_5e5_Schmidt_5e0.hdf5",
+        "group": "500000",
+        "Re": 500000,
+        "Sc": 5.0,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 1,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e5_Schmidt_5e0.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_5e5_Schmidt_2e-1.hdf5",
+        "group": "500000",
+        "Re": 500000,
+        "Sc": 0.2,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 2,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e5_Schmidt_2e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e5_Schmidt_1e0.hdf5",
+        "group": "100000",
+        "Re": 100000,
+        "Sc": 1.0,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 2,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e5_Schmidt_1e0.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e5_Schmidt_5e-1.hdf5",
+        "group": "100000",
+        "Re": 100000,
+        "Sc": 0.5,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 3,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e5_Schmidt_5e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e5_Schmidt_2e-1.hdf5",
+        "group": "100000",
+        "Re": 100000,
+        "Sc": 0.2,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 0,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e5_Schmidt_2e-1.hdf5"
+      }
+    ],
+    "replication": [
+      {
+        "file": "shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5",
+        "group": "50000",
+        "Re": 50000,
+        "Sc": 0.2,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 1,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_5e4_Schmidt_1e1.hdf5",
+        "group": "50000",
+        "Re": 50000,
+        "Sc": 10.0,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 3,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e4_Schmidt_1e1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_5e4_Schmidt_1e-1.hdf5",
+        "group": "50000",
+        "Re": 50000,
+        "Sc": 0.1,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 0,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_5e4_Schmidt_1e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e4_Schmidt_1e0.hdf5",
+        "group": "10000",
+        "Re": 10000,
+        "Sc": 1.0,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 0,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e4_Schmidt_1e0.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e4_Schmidt_2e-1.hdf5",
+        "group": "10000",
+        "Re": 10000,
+        "Sc": 0.2,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 1,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e4_Schmidt_2e-1.hdf5"
+      },
+      {
+        "file": "shear_flow_Reynolds_1e4_Schmidt_1e-1.hdf5",
+        "group": "10000",
+        "Re": 10000,
+        "Sc": 0.1,
+        "shard_size": 1694498816,
+        "raw_dims": [
+          4,
+          200,
+          256,
+          512,
+          2
+        ],
+        "axes": [
+          "x",
+          "y"
+        ],
+        "coord_bounds": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "coord_sha": {
+          "x": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+          "y": "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+          "time": "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+        },
+        "field_path": "t1_fields/velocity",
+        "dt": 0.09999999999999999,
+        "domain": "numerical_periodic_shear",
+        "modality": "numerical",
+        "geometry": "periodic_shear",
+        "member": 2,
+        "origins": [
+          0,
+          160
+        ],
+        "key": "well/shear_flow/test/shear_flow_Reynolds_1e4_Schmidt_1e-1.hdf5"
+      }
+    ],
+    "unassigned": [
+      "shear_flow_Reynolds_5e5_Schmidt_1e0.hdf5",
+      "shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5",
+      "shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5",
+      "shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5",
+      "shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5",
+      "shear_flow_Reynolds_5e4_Schmidt_1e0.hdf5",
+      "shear_flow_Reynolds_5e4_Schmidt_5e-1.hdf5",
+      "shear_flow_Reynolds_5e4_Schmidt_5e0.hdf5",
+      "shear_flow_Reynolds_1e5_Schmidt_1e1.hdf5",
+      "shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5",
+      "shear_flow_Reynolds_1e5_Schmidt_5e0.hdf5",
+      "shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5",
+      "shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5",
+      "shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+      "shear_flow_Reynolds_1e4_Schmidt_2e0.hdf5",
+      "shear_flow_Reynolds_1e4_Schmidt_5e0.hdf5"
+    ]
+  },
+  "readme_sha": "9e319cfaad917d39cc163bcf21029fd6c73c30c4ed68382f7e433ba3ba3ff244",
+  "schema_sha": "28573c7024b31112a234b118ac8d5e7c793a09d9b4d6b96113812e2aa760fab7",
+  "usage": "No speed field, tracer or target accessed. Four Re split between stages by predetermined hash. Three distinct files within each Re each contribute a different embedded member; do not equate Schmidt with an independent change of velocity physics. Six original files and 12 disjoint windows per stage; remaining 16 files are unassigned. Identical velocity checks after weights frozen.",
+  "physical": "Native velocities in dataset/simulation units; no per-file gain fit, physical axis x is image width, y image height. Transpose [T,X=256,Y=512,C=2] to [T,C,Y,X], 16x4 nonoverlap areal means to 32 rows by 64 columns. Original checkpoint normalization stays unchanged. Times native dt 0.1 in simulation units; no mapping to RealPDE seconds.",
+  "source": "https://huggingface.co/datasets/polymathic-ai/shear_flow",
+  "license": "CC BY 4.0, The Well / Rudy Morel, Flatiron Institute; local official test data.",
+  "known_membership": "Not identified in audited DiPred corrector/protocol registries; upstream opaque backbone training cannot be certified."
+}
