@@ -28,7 +28,7 @@ def weights_paths():
         V5/'anchor_x_only_multi_42.pt',V5/'band_signed_42.pt',V5/'spec_x_only_orig_42.pt',V5.parent/'transferable_residuals/reference/history_adapt/learned_risk_42.pt',
         V5.parent/'transferable_residuals/mean/biv_42_2250.pt',V5.parent/'residual_joint_law/law_all.pt',V5.parent/'full_field_context/risk_Lwide_42.pt']
 def identity(role):
-    files=[*weights_paths(),Path(__file__),V5/'dataset_v5.py',V5/'signed/mixed_source/field.py',V5/'anchored_transfer.py',V5/'band_transfer.py']
+    files=[*weights_paths(),Path(__file__).resolve(),V5/'dataset_v5.py',V5/'signed/mixed_source/field.py',V5/'anchored_transfer.py',V5/'band_transfer.py']
     if role in ('fit','source_selection'):files+=[V5.parent/'residual_state_20x20/results/cache.json',V5.parent/'residual_state_20x20/weights/direct_long_42_best.pt',V5.parent/'residual_state_20x20/weights/normalization.pt']
     else:files += [V5/f'{role}_cache.json',V5/f'{role}_lineage.json']
     return {str(p.relative_to(V5.parent)):file_hash(p) for p in files}
