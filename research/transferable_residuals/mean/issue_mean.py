@@ -1,4 +1,16 @@
 """Issue a physical velocity prediction with one frozen four-evaluation DiPred trajectory."""
+import os
+import sys
+from pathlib import Path
+
+if __name__=='__main__' and os.environ.get('DIPRED_MEAN_CLI_READY')!='1':
+    # Use the versioned DiPred runtime even when called from a clean shell.
+    entry=Path(__file__).resolve()
+    setup=entry.parents[2]/'residual_campaign'/'setup.sh'
+    environment=dict(os.environ,DIPRED_MEAN_CLI_READY='1')
+    os.execvpe('bash',['bash','-c','source "$1" && shift && exec "$@"',
+                        'dipred-mean',str(setup),sys.executable,str(entry),*sys.argv[1:]],environment)
+
 import argparse
 import numpy as np
 from mean_model import restore,torch

@@ -493,5 +493,22 @@
     }
   ],
   "inherited_source": "conditional-residual-transport@1db2baf9; immutable source records retained",
-  "reused_from": "3e02c4bb; historical source implementations and working prompt paths retained"
+  "reused_from": "3e02c4bb; historical source implementations and working prompt paths retained",
+  "protocol_neighbors": [
+    {
+      "name": "Batch Inverse-Variance Weighting",
+      "url": "https://arxiv.org/abs/2107.04497",
+      "implementation": "mean/train.py: minibatch normalization and stabilized diagonal denominator; stated variance is estimated from physical source residuals."
+    },
+    {
+      "name": "Correcting Weather and Climate Models by Machine Learning Nudged Historical Simulations",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GL092555",
+      "adoption": "Counterclaim for learned tendency correction. Coupled simulator vs checking an already-issued frozen path."
+    },
+    {
+      "name": "High-dimensional multivariate forecasting with low-rank Gaussian Copula Processes",
+      "url": "https://proceedings.neurips.cc/paper/2019/hash/0b105cf1504c4e241fcc6d519ea962fb-Abstract.html",
+      "adoption": "Nearest baseline for conditional low-rank dependence, with fixed pointwise marginals and static-factor control."
+    }
+  ]
 }

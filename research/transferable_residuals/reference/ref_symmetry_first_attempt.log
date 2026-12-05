@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "ref_symmetry.py", line 42, in <module>
+    if __name__=='__main__':main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "ref_symmetry.py", line 37, in main
+    assert delta.max()<3e-6 and (rank==2).all()
+AssertionError

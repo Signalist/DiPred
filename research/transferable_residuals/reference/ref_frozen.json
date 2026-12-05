@@ -1,0 +1,85 @@
+{
+  "selection": "Original fit and held source only. Pre-opened 24-file legacy panel for exploratory transfer after this lock.",
+  "rows": [
+    {
+      "arm": "boundary_law",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2200,
+      "source_mse": 0.0001282589170538,
+      "sha256": "c5a534dac1ea3b643d5daee89e13921eb083a36ff90615b2a8775f962ceb8247"
+    },
+    {
+      "arm": "boundary_raw",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 1900,
+      "source_mse": 0.0001330869029819,
+      "sha256": "7711fb04c942ef5dac1c327ee390f73de7cbf9b364af82d1adce1c7de3d035c3"
+    },
+    {
+      "arm": "boundary_affine",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2400,
+      "source_mse": 0.0001284590834984,
+      "sha256": "d4af5f9f63f7d64df9ed7cb29a1e53fdfe1a08842145d582cb4eafb290c3d246"
+    },
+    {
+      "arm": "boundary_cov",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2400,
+      "source_mse": 0.0001286057910571,
+      "sha256": "f672d7e563dce166bb7642d18a0b379392fddb4ce77a02904299f32889e39114"
+    },
+    {
+      "arm": "boundary_afflast",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2200,
+      "source_mse": 0.000129180640215,
+      "sha256": "2d6d85b860eea58237fd10a9f89ecad977e5a5d7645e1746bec06e4b5f904cc1"
+    },
+    {
+      "arm": "boundary_last",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2200,
+      "source_mse": 0.0001285344575687,
+      "sha256": "196947744516f4a602fb980b7dd6681a1816b1713935900d699b0b44f3e97ea4"
+    },
+    {
+      "arm": "boundary_energy",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2400,
+      "source_mse": 0.0001321790380946,
+      "sha256": "92bbc34648040e5c771305bb6ee6e0b646e0729e1e5c1c7c010595c9f281d950"
+    },
+    {
+      "arm": "boundary_frame",
+      "input": "X,q",
+      "train": "direct-only",
+      "seed": 42,
+      "steps": 2400,
+      "best": 2200,
+      "source_mse": 0.0001321047457167,
+      "sha256": "19435ceb75ed2b3398f36d970b2da67553646a6ce11f92e9dcf921db09a958fc"
+    }
+  ]
+}

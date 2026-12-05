@@ -1,0 +1,3 @@
+{"run":"initial_tiny_check","status":"invalid","metrics":null,"reason":"The tiny-check harness reused a differentiable frozen scale tensor across backwards. No evaluated model was trained by this harness. Detach the scale once, then rerun checks.json."}
+{"run":"initial_cross_moments_import","status":"invalid","metrics":null,"reason":"An imported upstream train module shadowed the route trainer name. The corrected runner loads its own train.py by absolute sibling path."}
+{"run":"clean_shell_cli_import_check","status":"invalid","metrics":null,"reason":"Without the versioned DiPred environment the physical backbone dependency was missing. The direct CLI now loads setup.sh automatically, and verify_cli.py compares the real default call in a clean child environment."}

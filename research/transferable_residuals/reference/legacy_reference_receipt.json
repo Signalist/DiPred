@@ -1,0 +1,25 @@
+{
+  "phase": "legacy",
+  "source_trained": true,
+  "files": 24,
+  "starts": 48,
+  "weights": {
+    "ref_boundary_law_42_nominal.pt": "c5a534dac1ea3b643d5daee89e13921eb083a36ff90615b2a8775f962ceb8247",
+    "ref_boundary_law_7_nominal.pt": "7ec4d8e02ec709d173f1c0fd5a8a39b09299c864b7eabbe3dacfa1f48f5ad4b0",
+    "ref_boundary_law_109_nominal.pt": "b68472a1abbbc38276b9ad6c3ca5ac1bf2952566dbe19fdd77b7e37e619bdc64",
+    "ref_boundary_raw_42_nominal.pt": "7711fb04c942ef5dac1c327ee390f73de7cbf9b364af82d1adce1c7de3d035c3",
+    "ref_boundary_raw_7_nominal.pt": "dfd7c9e130b225120c4d98b57df2c011c81ff38c9d51f4d190231b235828d222",
+    "ref_boundary_raw_109_nominal.pt": "bc24566a3a313472eb4eeabf60e09cc1e296fbdc1c9da547526ed0ca8cb6c0c9",
+    "ref_boundary_energy_42_nominal.pt": "92bbc34648040e5c771305bb6ee6e0b646e0729e1e5c1c7c010595c9f281d950"
+  },
+  "foil_freeze": null,
+  "cache_manifest": "2d276306b70342840a9c7de627cecaf94522a4920e995359dfcda82a06728cad",
+  "inputs": "X and exactly one q on all heads",
+  "interventions": [
+    "ordinary",
+    "gain_135",
+    "component_gain",
+    "time_gain"
+  ],
+  "aggregation": "average origins and seed scores per file, equally weight files; paired bootstrap resamples files"
+}
