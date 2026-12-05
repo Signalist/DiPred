@@ -1,0 +1,77 @@
+{
+  "weights": {
+    "combine_constants.json": "5128f4e38715d9660a1be2d5f813279c66188e250ed02cbf4c6511953a8f0144",
+    "combine_fforma11.json": "ca82005e7b6f0ef1a29872e286bbbe9c4902deadbb2f868ec8f5a9c2de7edd3b",
+    "combine_fforma12.json": "78958795a1801f6e9836d1874e5a446e761ef7c1a9c0950930af3cbfd783a7d1",
+    "combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+    "combine_stack11.json": "e35eaec53894ab3908530c072995367572424fb98d92c917c4457affb8bba625",
+    "combine_stack12.json": "a1f4344ed7152b2adef2b6eb3f8ca87ac5afa500a6e49fb13cdfb733f5f7a2ab",
+    "combine_stack6.json": "1b115304cd905bfde19f21ce84e917318060c275503339cef2684cf1905197fb"
+  },
+  "source_references": {
+    "fit/numerical_controlled_cylinder": {
+      "files": 28,
+      "windows": 224,
+      "mass": 0.12499999999999996,
+      "physical_biv_mse": 0.006127343493842223
+    },
+    "fit/numerical_cylinder": {
+      "files": 48,
+      "windows": 384,
+      "mass": 0.125,
+      "physical_biv_mse": 0.0042402759068901705
+    },
+    "fit/numerical_foil": {
+      "files": 45,
+      "windows": 360,
+      "mass": 0.125,
+      "physical_biv_mse": 0.0011166668323615643
+    },
+    "fit/numerical_fsi": {
+      "files": 17,
+      "windows": 136,
+      "mass": 0.125,
+      "physical_biv_mse": 0.0033302101137986243
+    },
+    "fit/original": {
+      "files": 31,
+      "windows": 899,
+      "mass": 0.5,
+      "physical_biv_mse": 0.00015155697499548
+    },
+    "validation/numerical_controlled_cylinder": {
+      "files": 6,
+      "windows": 48,
+      "mass": 0.12499999999999999,
+      "physical_biv_mse": 0.008254462330114622
+    },
+    "validation/numerical_cylinder": {
+      "files": 8,
+      "windows": 64,
+      "mass": 0.125,
+      "physical_biv_mse": 0.003974281055661777
+    },
+    "validation/numerical_foil": {
+      "files": 10,
+      "windows": 80,
+      "mass": 0.12499999999999999,
+      "physical_biv_mse": 0.0011774054011766566
+    },
+    "validation/numerical_fsi": {
+      "files": 6,
+      "windows": 48,
+      "mass": 0.12499999999999999,
+      "physical_biv_mse": 0.0032669498165584327
+    },
+    "validation/original": {
+      "files": 15,
+      "windows": 60,
+      "mass": 0.5,
+      "physical_biv_mse": 0.00012302141282513428
+    }
+  },
+  "source_pool_hashes": {
+    "sim_fit": "828bcb6b34f33c952de3cb05fdbd33d662993c22b301f8e3e84d723ee425fe77",
+    "sim_validation": "9b212346752da5f94ac21c9776d9936c77112dd385d723b6db7a14d52a0feeca"
+  }
+}
