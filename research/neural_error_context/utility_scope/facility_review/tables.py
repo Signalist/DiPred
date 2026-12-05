@@ -24,6 +24,14 @@ def panel(role):
         for met in ['mse','mean_field','dynamic','lag1','lag4','first']:
             import numpy as np
             assert np.allclose(a[met+'_new'],a[met+'_original'],rtol=1e-9,atol=1e-14),met
+    refs=[(PRIMARY,'obs_expanded_history_42_1200'),(PRIMARY,'obs_expanded_library_42_1200'),(PRIMARY,'obs_expanded_power_42_1200'),(SPATIAL,'spatial_none_42_1200'),(SPATIAL,'spatial_history_42_1200'),('phase_time_42_900','phase_direct_42_900')]
+    attribution=[]
+    for scope,group in z.groupby('scope'):
+        m=group.set_index('arm')[['mse','mean_field','dynamic','energy','dot']]
+        for c,reference in refs:
+            d=m.loc[c]-m.loc[reference]
+            attribution.append(dict(scope=scope,candidate=c,reference=reference,**d.to_dict(),mean_fraction=d.mean_field/d.mse))
+    pd.DataFrame(attribution).to_csv(HERE/f'{role}_decomposition.csv',index=False)
     queries=pd.read_csv(HERE/f'{role}_query_means.csv')
     metrics=[]
     for (scope,query),grp in queries.groupby(['scope','query']):
