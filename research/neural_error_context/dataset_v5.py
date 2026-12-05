@@ -46,7 +46,12 @@ def iterdata(role):
             rows=[dict(file=a['file'],origin=a['origin'],group=str(a['re']),domain='source',modality='real',rate=1) for a in raw['rows'][i:i+8]]
             yield ({k:raw[k][i:i+8] for k in ('x','b','y','v')},rows)
         return
+    exclude=set()
+    if role in ('sim_fit','sim_validation'):
+        ledger=json.loads((ROOT/f'{role}_lineage.json').read_text())
+        exclude={(rec['domain'],rec['file']) for rec in ledger['files'] if not rec['unique']}
     for path,r,ph in pathset(role):
+        if (r['domain'],r['file']) in exclude:continue
         assert file_hash(path)==r['sha256']
         raw=torch.load(path,map_location='cpu')
         rows=[dict(file=r['file'],origin=o,group=r['group'],domain=r['domain'],modality=r['domain'].split('_')[0] if ph=='paired' or role not in OLD_PHASES else 'real',rate=r.get('rate',1)) for o in r['origins']]

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "spectral_train.py", line 107, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--tag',choices=['orig','multi'],default='orig');p.add_argument('--steps',type=int,default=1500);p.add_argument('--arms',nargs='+',default=['signed','square','x_only']);p.add_argument('--seeds',type=int,nargs='+',default=[42]);train(p.parse_args())
+  File "spectral_train.py", line 74, in train
+    tr={r:prepare(r,arm=='x_only') for r in roles};va={r:prepare(r,arm=='x_only') for r in hold}
+  File "spectral_train.py", line 74, in <dictcomp>
+    tr={r:prepare(r,arm=='x_only') for r in roles};va={r:prepare(r,arm=='x_only') for r in hold}
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "spectral_train.py", line 25, in prepare
+    for raw,ids in iterdata(role):
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/dataset_v5.py", line 44, in iterdata
+    raw=source(role)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/dataset_v5.py", line 40, in source
+    return {k:data[k] for k in ('x','b','y','rows')}|{'v':torch.cat(predictions)}
+TypeError: unsupported operand type(s) for |: 'dict' and 'dict'
