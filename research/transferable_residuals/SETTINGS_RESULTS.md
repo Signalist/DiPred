@@ -19,3 +19,7 @@
 相同窗口另存区域 Q1–Q6、0.95 分位 pinball、覆盖率和区间宽度。把位置预测换成历史神经网络时，比较使用同一份分离协方差采样噪声；改善的分布分数不能独立证明学到了额外依赖结构。[查询](settings_registered_queries.csv.gz) · [完整场](settings_registered_fields.csv.gz) · [宽 flow 与简单分布对照](settings_query_pairs.csv)
 
 从本目录执行 `source setup.sh`，依次运行 `python external_data.py settings`、`python score_settings.py settings`、`python radius.py settings`、`python mechanism_curves.py settings`。原始流场位于授权的挂载目录。每张图绘制 20 个完整提前量。
+
+将原架构 SimpleRes 的源训练预算延长至 8,000 步并按源验证冻结后，历史神经预测相对这一对照的整窗 MSE 在受控圆柱降低 3.62% [−1.86, 8.28]、翼型降低 96.58% [95.10, 97.79]、流固耦合降低 87.42% [84.09, 91.65]。这项补充对照使用同一批起点；上表的 SimpleRes 列使用原发布权重。[充分训练 SimpleRes 的配对结果](settings_refit_simple_pairs.csv)
+
+后续内容审计发现，19 个翼型登记文件中有 1 个与更早批次内容重复。上表为完整原登记结果。按内容排重后，18 个翼型文件上相对同容量网络的整窗收益为 16.50%，去窗均动态收益为 8.76%。[单独复算的区间](settings_content_unique_pairs.csv) · [跨批次文件别名](field_content_matches.csv)

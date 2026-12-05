@@ -11,3 +11,11 @@ Common protocol: one issued trajectory from frozen DiPred, four native denoising
 | E, P/T | Predictable signal vs measurement innovations can be estimated inside the 20 measured frames and transferred as a per-episode coordinate system. | History-only reconstruction, stationary scale, time-order controls, fair direct model with the same inputs. | Multiple source environments and a newly frozen cross-system test; increase investment on directional or tail signal, or substantial cost reduction. |
 
 A/B/C were launched first. Later route D/E changes have their own registrations and source evidence. A branch may close while the campaign continues.
+
+## After opening the foil reference counterexample
+
+F1 tests whether space- and lead-specific candidate forecast errors measured twice inside X improve future prediction. Train the same convolutional readout with and without these errors, cross with explicit inverse-risk bias, and include the untrained inverse-risk baseline. Advance on independent multi-point improvement in true field MSE and centered dynamics. Training receipts and budget extensions are in reference/history_adapt/runs.csv.
+
+F2 tests a pre-issue compatibility signal based on the distance between an issued reference and a history forecast. Calibrate a risk radius using source only. Variance-only, activity-independent and matched masked alternatives can disprove a need for hindcasts in the alarm. A lack of coverage invalidates interval certification even when an alarm appears precise.
+
+G tests whether signed reference directions are sufficient despite unreliable amplitudes. Compare three spatial coordinates with amplitude-only, raw directions and X-only refits. Follow a negative case with a whole-field reference-reliability estimator that can suppress a coherent forecast mismatch. Each selected source head trains for 2,400 updates under the same fit/validation split. Matched soft, sparse, binary and masked variants, file-registered modal contrasts and actual four-call deployment checks accompany this test.
