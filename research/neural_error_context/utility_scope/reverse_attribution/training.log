@@ -1,0 +1,10 @@
+observed -0.4204632170230254
+self -0.4201931724043371
+Traceback (most recent call last):
+  File "fit_parts.py", line 106, in <module>
+    if __name__=='__main__':main()
+  File "fit_parts.py", line 105, in main
+    (HERE/'identity.json').write_text(json.dumps(dict(source={r:file_hash(base.HERE/(r+'_identity.json')) for r in raw},heads=identities,center=file_hash(base.HERE/'expanded_affine_42_1200.pt'),reverse=file_hash(base.HERE/'reverse_expanded.pt'),code=file_hash(__file__)),indent=2)+'\n')
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/residual_state_20x20/state_data.py", line 33, in file_hash
+    with path.open("rb") as f:
+AttributeError: 'str' object has no attribute 'open'
