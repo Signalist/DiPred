@@ -1,0 +1,71 @@
+{
+  "strong": {
+    "latency_ms": 7.627555169165134,
+    "singleton_vs_cache_max": 6.618909537792206e-06
+  },
+  "difference": {
+    "latency_ms": 8.273089304566383,
+    "singleton_vs_cache_max": 6.429851055145264e-06,
+    "trainable": 3314
+  },
+  "unrestricted": {
+    "latency_ms": 7.890356704592705,
+    "singleton_vs_cache_max": 6.577000021934509e-06,
+    "trainable": 3314
+  },
+  "regional_scalar": {
+    "latency_ms": 8.066580630838871,
+    "singleton_vs_cache_max": 6.618909537792206e-06
+  },
+  "independent": {
+    "latency_ms": 8.136953227221966,
+    "singleton_vs_cache_max": 6.618909537792206e-06,
+    "ms_8": 8.658329024910927,
+    "ms_32": 8.240185678005219,
+    "ms_128": 8.753785863518715,
+    "mc2048_sd_ratio": 0.9939628839492798
+  },
+  "separable": {
+    "latency_ms": 8.19334015250206,
+    "singleton_vs_cache_max": 6.618909537792206e-06,
+    "ms_8": 8.24336800724268,
+    "ms_32": 8.304785937070847,
+    "ms_128": 8.756767958402634,
+    "mc2048_sd_ratio": 0.9901549220085144
+  },
+  "joint": {
+    "latency_ms": 8.15712008625269,
+    "singleton_vs_cache_max": 6.618909537792206e-06,
+    "ms_8": 8.275570347905159,
+    "ms_32": 8.369700983166695,
+    "ms_128": 8.8143739849329,
+    "mc2048_sd_ratio": 1.0030674934387207
+  },
+  "native_stochastic_ms": {
+    "1": 6.098850630223751,
+    "4": 7.780919782817364,
+    "8": 11.305704712867737,
+    "32": 23.174493573606014
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cli_exact": true,
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "direct": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+  "simple": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4",
+  "normalization": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+  "scale_head": "3937be879d5c81161f894222b69749e2c2088a32ea51de0743e90b523aa09e07",
+  "inputs": "aedc560431138048e05b46da148130fcefb0bbb24673422931e79166566fcc55",
+  "files": {
+    "law_omit0.pt": "fbb10c14b93aea2905dea78b19acdb36e7b2e9b48e7e70efa76f48d9280bf6c3",
+    "unrestricted_7.pt": "e52fafa67d7dd331e3ad44e9b4c3d84950b7eeb220c3e9f6de5dc34304535fc4",
+    "law_omit2.pt": "85142fca52fe2820f4f3334d17afa24130b794a6512d4fbc9fec86a2cd5fb754",
+    "difference_109.pt": "001ac399a0f7c1cd078c42aaaeb514d2554967a5877406ada79b8c635315d265",
+    "difference.pt": "ea41766c83de99fb9bf6723ab9dd23f7163ab9bc0d0d6672dbca834b1e3f2c70",
+    "region.pt": "7e68b7346db7b75093f48be921c69769738da2eedbeba419270d05fbdedcec9b",
+    "law_all.pt": "41afc8c5132cdfa561b7cffc2c4662a156fdde471e0c67440699bc6cb144f7f1",
+    "law_omit1.pt": "07abb7f1e5459331f2ab471dd63b1a9bc40721038324fd4ba2f77c901de377e1",
+    "unrestricted_109.pt": "dfeff226cca66f06d6e15fb58c9978b29ecc9066fa7d68bbfeee5f64f8339aaf",
+    "difference_7.pt": "d98a783abb30a6480d0137f1899068c8e0dcf107a38a3531a9a5cb109832404e",
+    "unrestricted.pt": "04a878c770a21147f411aaa635929c893e51d36f55d6d435d55ae02b01b9883e"
+  }
+}
