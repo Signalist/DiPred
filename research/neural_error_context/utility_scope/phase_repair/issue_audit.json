@@ -1,0 +1,51 @@
+{
+  "file": {
+    "file": "10125_0.h5",
+    "origin": 0,
+    "group": "10142.0",
+    "domain": "source",
+    "modality": "real",
+    "rate": 1
+  },
+  "checks": {
+    "time": {
+      "backbone_labels": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "from_library_live_max": 9.544193744659424e-06,
+      "from_fields_cache_max": 8.356408216059208e-06
+    },
+    "direct": {
+      "backbone_labels": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "from_library_live_max": 9.79006290435791e-06,
+      "from_fields_cache_max": 8.373172022402287e-06
+    },
+    "warp": {
+      "backbone_labels": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "from_library_live_max": 8.826842531561852e-06,
+      "from_fields_cache_max": 7.4265990406274796e-06
+    },
+    "time_history": {
+      "backbone_labels": [],
+      "from_library_live_max": 1.0019168257713318e-05,
+      "from_fields_cache_max": 1.0019168257713318e-05
+    }
+  },
+  "identity_warp_exact": true,
+  "identity_clock_exact": true,
+  "integer_time_shift_exact": true,
+  "device": "NVIDIA A100-SXM4-80GB"
+}
