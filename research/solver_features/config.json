@@ -1,0 +1,18 @@
+{
+  "parent": "f8845daff670eb30c740e9e758d267fff9b813d6",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "width": 16,
+  "support": 4,
+  "steps": 800,
+  "batch_episodes": 4,
+  "lr": 0.002,
+  "ridge": 0.1,
+  "validate_every": 100,
+  "selection": "minimum complete source validation warm physical MSE under same 4-window solver; select each seed separately; never select outer seed",
+  "confirm": "C gains >=3% vs full3 on full flow in both historical outer cohorts, improves over B and D in both with positive trajectory paired lower bound vs full3. Otherwise stop backbone expansion.",
+  "retrieval": "all eligible prior warm pairs from issue 14, squared Euclidean source-standardized channelwise spatial mean and RMS of the 84 legal features, stratified companion one per chronological quartile and matched central index"
+}
