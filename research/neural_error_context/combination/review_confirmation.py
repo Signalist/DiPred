@@ -45,12 +45,15 @@ def comparisons(cfg,raw):
     out=[];cad=[]
     base=['BIV','H','empirical','spectral_history','exact12_42','weighted12_42','stack12','fforma12','scalar_full','dense_multi',
           *[c for c in cfg['candidates'] if c.startswith('neural/mixed')]]
-    for (dom,rate),f in data.groupby(['domain','rate']):
-        tbl=f.groupby(['file','arm']).mse.mean().unstack()
-        for ref in base:
-            if ref in tbl and ref!=main:
-                vals=compare(tbl[main].values,tbl[ref].values,np.random.default_rng(25155))
-                out.append(dict(domain=dom,rate=rate,reference=ref,**vals))
+    for dom,subset in data.groupby('domain'):
+        for rate,f in [(0,subset),*list(subset.groupby('rate'))]:
+            for metric in ('mse','mean_field','dynamic','lag1','lag4'):
+                tbl=f.groupby(['file','arm'])[metric].mean().unstack()
+                for ref in base:
+                    if ref in tbl and ref!=main:
+                        vals=compare(tbl[main].values,tbl[ref].values,np.random.default_rng(25155))
+                        vals['gain_percent']=vals.pop('rate')
+                        out.append(dict(domain=dom,rate=rate,metric=metric,reference=ref,**vals))
     for dom,f in data.groupby('domain'):
         ff=f.groupby(['file','rate','arm']).mse.mean().unstack()
         native_use=(ff.BIV<ff.spectral_history).unstack()

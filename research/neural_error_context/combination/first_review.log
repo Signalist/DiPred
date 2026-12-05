@@ -1,0 +1,30 @@
+{
+  "registered_fair_aggregation_maxabs": 1.0061396160665481e-16,
+  "unique_fair_aggregation_maxabs": 1.0061396160665481e-16,
+  "registered_files": 59,
+  "unique_files": 58,
+  "unique_by_domain": {
+    "numerical_controlled_cylinder": 1,
+    "numerical_cylinder": 11,
+    "numerical_foil": 15,
+    "numerical_fsi": 8,
+    "real_controlled_cylinder": 1,
+    "real_foil": 14,
+    "real_fsi": 8
+  },
+  "frozen_identities_verified": 91,
+  "verified_lead_losses": 56640,
+  "maximum_absolute_field_mse_difference": 9.237575530895992e-10,
+  "maximum_relative_field_mse_difference": 5.930675031895259e-08,
+  "arms": [
+    "BIV",
+    "H",
+    "empirical",
+    "exact12_42",
+    "native",
+    "neural/mixed/signed/42",
+    "spectral_history",
+    "weighted12_42"
+  ],
+  "primary": "neural/mixed/signed/42"
+}
