@@ -1,0 +1,66 @@
+{
+  "G": {
+    "head_params": 66632,
+    "max_velocity_diff": 1.4901161193847656e-08,
+    "median_ms": 8.48266202956438
+  },
+  "L": {
+    "head_params": 21104,
+    "max_velocity_diff": 2.9802322387695312e-08,
+    "median_ms": 8.170497603714466
+  },
+  "Lwide": {
+    "head_params": 66608,
+    "max_velocity_diff": 2.9802322387695312e-08,
+    "median_ms": 8.464987389743328
+  },
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "cli_exact": true,
+  "direct": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "input_manifest_sha256": "aedc560431138048e05b46da148130fcefb0bbb24673422931e79166566fcc55",
+  "native": {
+    "head_params": 0,
+    "max_velocity_diff": 0.0,
+    "median_ms": 7.471922785043716
+  },
+  "normalization": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+  "parent_wide_max_velocity_delta": 5.456386134028435e-07,
+  "sampler": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "simple": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4",
+  "strong": {
+    "head_params": 0,
+    "max_velocity_diff": 1.4901161193847656e-08,
+    "median_ms": 7.931469939649105
+  },
+  "weights": {
+    "anchor_Ganch_42.pt": "e8043e3a617e03baf4713e0637c79eaf626f2b58569853f36b0793c70aec896b",
+    "anchor_Panch_42.pt": "89df0bd43a8190194fd2fcabe45fc47dc6efac348e634a569e45ee9bb84bb18e",
+    "direct_fold0.pt": "96e246afc839f5b28dfd0afef4da1a2ac9a5b9aa1acc49354261f3fd7a8fd8f8",
+    "direct_fold1.pt": "c63910fcfe19d4d0272dbe25d2e4201b5230e2bf0ca0cb95a9b420affe21300e",
+    "direct_fold2.pt": "2f1b8e90455ef2e8823f9d3fd36488259f2ce2c99a9a9bc861abf77c15fe5593",
+    "extended_G_42.pt": "d20291c15ec1465acfd0e5d0bbe863c62e6b42acc3ae477e803af1b0600259d9",
+    "extended_Lwide_42.pt": "b5ddf6df999c31a5ef2331401121d5129eef775b22d31a55410d9b4e40c4d801",
+    "infit_G_42.pt": "75d675e52cdd27e95ddb233bc5813463cdad5fedbb8451cdd6f435107848df10",
+    "infit_Lwide_42.pt": "91119568812f89bfe6ce81e4eb7926a9ae7b580ab76db4a370f691de124ad3de",
+    "last_G_42.pt": "fc651eac7b3af9a4cadbd5aae9cea5d8be29b9b96f7f6e6a04f8471238caa7ae",
+    "last_Lwide_42.pt": "7c0645cdb2f80e87c3a420fdf89b00bf915fee7b6a80fd8a128858801e3ff17d",
+    "mean_G_42.pt": "15f9e89cb171fe4076de079bb68b91e73ecf6fd9a65a64790c17d55d1c7c5ba2",
+    "mean_L_42.pt": "b5c1294d702b8208c2370a511e8488d2f69da6545b85931d9a70077ea1e538e9",
+    "mean_Lwide_42.pt": "bdc544cbb7ff96b94699a4408295cc0cb3c79b9d6f82a9596f5dbd2ecca46edd",
+    "nonzero_G_42.pt": "9b70fec7641616af95ccc3a1a1883caa9e6bd1e295005813cbb29015bbc9f6ee",
+    "nonzero_Lwide_42.pt": "5c771adfbaa812622ccaffe269be40d9f9ab9d4fece6293b33b4ba02ef365221",
+    "oof_G_42.pt": "f288074cd9ebbd6f11df39ae878120d09a729394cac18e745dc7d1d98eff9a7f",
+    "oof_Lwide_42.pt": "c21f777eaf0e9772c1976bc3f0b8f45684819b97a0e48490f4896ac14ad6bd33",
+    "probe_weights.pt": "c8dccaed774d6491639be45e20edbce10260e83350a91180018d42a0d11b99f4",
+    "raw_G_42.pt": "5242bda0c68329d6222facb17cc483f440237452314a7a83d8617329f660d4b5",
+    "raw_Lwide_42.pt": "af2a166225c908089d1de35f624e40fee4cd2a1f75a2a112647b58cb22ae1768",
+    "risk_G_42.pt": "816e097c0965bf30bcc0b4c1482497add0348692c750f3eed0d3e289f604bd9d",
+    "risk_Lwide_42.pt": "3937be879d5c81161f894222b69749e2c2088a32ea51de0743e90b523aa09e07"
+  }
+}
