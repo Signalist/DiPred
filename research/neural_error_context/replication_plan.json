@@ -72,7 +72,14 @@
     "combination/exact_budget.py",
     "combination/exact12_multi_42.csv",
     "cadence_test.py",
-    "activity_lock.json"
+    "activity_lock.json",
+    "band_replication_freeze.json",
+    "band_score.py",
+    "band_transfer.py",
+    "band_signed_42.pt",
+    "band_band_42.pt",
+    "band_blend_42.pt",
+    "band_square_42.pt"
   ],
   "replication_policy": "Same frozen seed-42 primary; extra seeds 7,109 supervised on the original and simulation fit only. If added later, require their own dated weight lock before replication. Do not rank on confirmation."
 }
