@@ -30,7 +30,7 @@ def register():
         'feedback_components/results/registry.json': ['pairs', 'library'],
         'identified_state/results/registry.json': ['new', 'pairs'],
         'output_calibration/results/register.json': ['selected'],
-        'window_transfer/results/panels.json': ['selected'],
+        'window_transfer/results/panels.json': ['selected', 'previously_catalogued_transfer'],
     }
     blocked = set()
     for path, keys in exclusion.items():
