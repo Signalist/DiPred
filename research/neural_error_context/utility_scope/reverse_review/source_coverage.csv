@@ -1,0 +1,15 @@
+domain,n_windows,n_files,n_origins,n_members,n_param_groups,role
+source,899,31,29,31,7,fit
+numerical_controlled_cylinder,224,28,7,28,7,sim_fit
+numerical_cylinder,384,48,7,48,48,sim_fit
+numerical_foil,360,45,7,45,15,sim_fit
+numerical_fsi,136,17,7,17,6,sim_fit
+rayleigh_benard,120,10,4,30,5,train
+shear_flow,76,8,4,19,4,train
+source,60,15,10,15,3,source_selection
+numerical_controlled_cylinder,48,6,7,6,3,sim_validation
+numerical_cylinder,64,8,7,8,8,sim_validation
+numerical_foil,80,10,7,10,5,sim_validation
+numerical_fsi,48,6,7,6,3,sim_validation
+rayleigh_benard,40,10,4,10,5,valid
+shear_flow,32,8,4,8,4,valid
