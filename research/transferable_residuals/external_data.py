@@ -38,9 +38,10 @@ def read_window(r,origins):
 def build(phase):
     device();cache=CACHE/phase;cache.mkdir(parents=True,exist_ok=True)
     lock=json.loads((ROOT/f'freeze_{phase}.json').read_text())
-    assert file_hash(ROOT/'reservation.json')==lock['reservation_sha256']
+    registry=ROOT/('foil_reservation.json' if phase=='foil' else 'reservation.json')
+    assert file_hash(registry)==lock['reservation_sha256']
     for path,h in lock['weights'].items():assert file_hash(ROOT/path)==h,path
-    panel=json.loads((ROOT/'reservation.json').read_text())
+    panel=json.loads(registry.read_text())
     native=Native();direct=restored('direct_long',42)
     norm=torch.load(WEIGHTS/'normalization.pt',map_location='cuda')
     linear=LinearStageRelease();simple=load_one('simple',42)
@@ -49,8 +50,10 @@ def build(phase):
     mi,mt,si,st=[a.cuda() for a in torch.load(KIT/'example_data/mean_std_real.pt')]
     si=torch.where(si==0,torch.ones_like(si),si);st=torch.where(st==0,torch.ones_like(st),st)
     records=[]
-    for r in panel['panels'][phase]:
-        uv,t=read_window(r,panel['origins']);x=uv[:,:,:20].cuda().contiguous()
+    panel_rows=panel['records'] if phase=='foil' else panel['panels'][phase]
+    for r in panel_rows:
+        origins=r['origins'] if phase=='foil' else panel['origins']
+        uv,t=read_window(r,origins);x=uv[:,:,:20].cuda().contiguous()
         b,f,lin,calls=acquire(native,x,linear);assert calls==4*len(x)
         simple_pred=predict_cached(simple,native,x,b)
         v=b+UNIT*unpack(direct((f-norm['mean'])/norm['scale'])[0])
@@ -59,7 +62,7 @@ def build(phase):
         payload=dict(x=x.cpu(),y=uv[:,:,20:].contiguous(),b=b.cpu(),v=v.cpu(),fno=alt.cpu(),simple=simple_pred.cpu(),linear=lin.cpu())
         assert all(a.isfinite().all() for a in payload.values()),r['file']
         fname=r['domain']+'-'+r['file']+'.pt';torch.save(payload,cache/fname)
-        records.append(dict(domain=r['domain'],file=r['file'],group=r['group'],origins=panel['origins'],t=t,dt=r['dt'],
+        records.append(dict(domain=r['domain'],file=r['file'],group=r['group'],origins=origins,t=t,dt=r['dt'],
             cache=fname,sha256=file_hash(cache/fname),x_sha256=hashlib.sha256(x.cpu().numpy().tobytes()).hexdigest(),
             y_sha256=hashlib.sha256(payload['y'].numpy().tobytes()).hexdigest(),denoising_evaluations=calls))
     (ROOT/f'{phase}_cache.json').write_text(json.dumps(dict(records=records,DiPred=file_hash(CHECKPOINT),FNO=file_hash(ALT),
@@ -68,4 +71,4 @@ def build(phase):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve']);build(p.parse_args().phase)
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil']);build(p.parse_args().phase)

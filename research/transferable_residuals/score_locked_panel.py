@@ -17,7 +17,7 @@ from point import Local
 from queries import query,proxy
 from scoring import empirical_crps
 from state_data import file_hash
-from transfer import point_metrics
+from physical_metrics import rows as point_rows
 from transport import draw
 from external_data import CACHE,ROOT
 from mean.mean_model import restore
@@ -38,14 +38,6 @@ def scalar32(ev,meta,s,e,rng):
     draws=ev.stat['scalar_values'].T.gather(1,loc).reshape(6,32,len(s)).permute(1,2,0)*proxy(s)
     lo,hi=torch.quantile(draws,draws.new_tensor([.05,.95]),dim=0)
     ev.scores(meta,'scalar32',32,q,empirical_crps(draws,q),lo,hi)
-
-
-def point_rows(meta,name,pred,y,v):
-    ret=point_metrics(meta,name,pred,y,v)
-    err=pred-y
-    extra=[dict(lag1=float(i.diff(dim=1).square().mean()),lag4=float((i[:,4:]-i[:,:-4]).square().mean())) for i in err]
-    for i,row in enumerate(ret):row.update(extra[i//20])
-    return ret
 
 
 @torch.inference_mode()
@@ -127,7 +119,7 @@ def tables(phase):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve']);p.add_argument('--tables-only',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil']);p.add_argument('--tables-only',action='store_true')
     a=p.parse_args()
     if not a.tables_only:run(a.phase)
     tables(a.phase)
