@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+**数据使用史更正。** 两批输出都在本轮候选权重冻结后计分。跨仓旧评分记录表明，第一批 59 个文件中有 12 个已用于 Corrector 评分，另有 1 个用于拟合；第二批 50 个中有 8 个已用于 Corrector 评分。剩余文件也有其他评估或官方训练池使用史，严格按整个项目首次接触计，目前可认证的文件数为零。下列原始分数保留为冻结重放结果。实际训练池成员身份不能证明该文件曾产生过梯度。[逐文件使用史](utility_scope/cohorts/v5_history_files.csv) · [重新筛选后的结果](utility_scope/cohorts/v5_history_sensitivity.csv)
+
 Use `source setup.sh` in this directory. The five v4 field panels are development evidence. Source and simulation splits, file-equivalence ledgers and all target-free model identities are versioned. The first prospective archive was opened after the SHA-256 lock had been generated and verified by the reader. The local Git commit recording that lock completed after the cache writer had begun, following a concurrent Git index lock. The model and evaluator digests were already fixed, and are reverified by each scorer.
 
 ```bash

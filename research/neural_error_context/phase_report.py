@@ -16,9 +16,9 @@ def result(role):
         lines.append('| '+' | '.join(map(str,cols))+' |')
     return '\n'.join(lines)
 def main():
-    out=['# 冻结主干的独立贡献','',
+    out=['# 冻结主干的独立贡献','','**数据使用史更正。** 两批输出都在本轮候选权重冻结后计分。跨仓旧评分记录表明，第一批 59 个文件中有 12 个已用于 Corrector 评分，另有 1 个用于拟合；第二批 50 个中有 8 个已用于 Corrector 评分。剩余文件也有其他评估或官方训练池使用史，严格按整个项目首次接触计，目前可认证的文件数为零。下列原始分数保留为冻结重放结果。实际训练池成员身份不能证明该文件曾产生过梯度。[逐文件使用史](utility_scope/cohorts/v5_history_files.csv) · [重新筛选后的结果](utility_scope/cohorts/v5_history_sensitivity.csv)','',
     '输入为已观测的 20 帧速度。每个窗口只调用一次冻结 DiPred，共四次原生去噪。所有点预测都覆盖后续 20 帧，按原始轨迹等权。下表为排除内容重复后的物理 MSE × 10⁶，数值越低越好。主干独立改善以同架构、同来源、同预算的纯历史重训模型为分母。完整模型固定为种子 42，单独列出的其他种子用于复现。','']
-    for role,name in [('confirmation','首次独立确认'),('replication','独立复现')]:
+    for role,name in [('confirmation','首次冻结重放'),('replication','第二批冻结重放')]:
         if not (ROOT/f'{role}_absolute.csv').exists():continue
         out+=['## '+name,'',result(role),'',f'[原始逐帧 MSE](unified_{role}_point.csv.gz) · [文件配对区间]({role}_file_pairs.csv) · [同一轨迹的采样间隔对照]({role}_within_file_cadence.csv) · [动态分解]({role}_absolute.csv) · [概率指标]({role}_probability.csv)','']
     (ROOT/'PROSPECTIVE_RESULTS.md').write_text('\n'.join(out).rstrip()+'\n')

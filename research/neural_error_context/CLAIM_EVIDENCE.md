@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+**数据使用史更正。** 两批输出都在本轮候选权重冻结后计分。跨仓旧评分记录表明，第一批 59 个文件中有 12 个已用于 Corrector 评分，另有 1 个用于拟合；第二批 50 个中有 8 个已用于 Corrector 评分。剩余文件也有其他评估或官方训练池使用史，严格按整个项目首次接触计，目前可认证的文件数为零。下列原始分数保留为冻结重放结果。实际训练池成员身份不能证明该文件曾产生过梯度。[逐文件使用史](utility_scope/cohorts/v5_history_files.csv) · [重新筛选后的结果](utility_scope/cohorts/v5_history_sensitivity.csv)
+
 | Claim | Direct evidence | Counterexample or remaining test |
 |---|---|---|
 | Training a spatial neural field can improve over simply changing the weights on twelve frozen fields. | Matched original and additional simulation source, equal-budget neural 12-member mixing, A's own blend retrain and prospective per-file results. On first-confirmation numerical cylinder, A 1113.97 and exact12 1854.15 in physical MSE ×10⁶. | Original validation and measured foil favor other models. In many domains an oracle with pixelwise access to the true future still has room within the larger library. The projection test does not establish a universal lower bound on every learned combination. |
