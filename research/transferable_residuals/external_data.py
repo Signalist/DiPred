@@ -38,7 +38,7 @@ def read_window(r,origins):
 def build(phase):
     device();cache=CACHE/phase;cache.mkdir(parents=True,exist_ok=True)
     lock=json.loads((ROOT/f'freeze_{phase}.json').read_text())
-    registry=ROOT/('foil_reservation.json' if phase=='foil' else 'reservation.json')
+    registry=ROOT/(phase+'_reservation.json' if phase in ('foil','settings') else 'reservation.json')
     assert file_hash(registry)==lock['reservation_sha256']
     for path,h in lock['weights'].items():assert file_hash(ROOT/path)==h,path
     panel=json.loads(registry.read_text())
@@ -50,9 +50,9 @@ def build(phase):
     mi,mt,si,st=[a.cuda() for a in torch.load(KIT/'example_data/mean_std_real.pt')]
     si=torch.where(si==0,torch.ones_like(si),si);st=torch.where(st==0,torch.ones_like(st),st)
     records=[]
-    panel_rows=panel['records'] if phase=='foil' else panel['panels'][phase]
+    panel_rows=panel['records'] if 'records' in panel else panel['panels'][phase]
     for r in panel_rows:
-        origins=r['origins'] if phase=='foil' else panel['origins']
+        origins=r['origins'] if 'origins' in r else panel['origins']
         uv,t=read_window(r,origins);x=uv[:,:,:20].cuda().contiguous()
         b,f,lin,calls=acquire(native,x,linear);assert calls==4*len(x)
         simple_pred=predict_cached(simple,native,x,b)
@@ -71,4 +71,4 @@ def build(phase):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil']);build(p.parse_args().phase)
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['confirm','reserve','foil','settings']);build(p.parse_args().phase)
