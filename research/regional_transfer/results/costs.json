@@ -1,0 +1,30 @@
+{
+  "separable_analytic_ms": 62.83325422555208,
+  "separable_projection_ms": 11.071179062128067,
+  "separable_sample_only_4_ms": 7.324238307774067,
+  "separable_sample_only_32_ms": 10.086409747600555,
+  "separable_sample_only_128_ms": 8.218706585466862,
+  "joint_analytic_ms": 56.67534563690424,
+  "joint_projection_ms": 9.118118323385715,
+  "joint_sample_only_4_ms": 9.98713169246912,
+  "joint_sample_only_32_ms": 7.048808969557285,
+  "joint_sample_only_128_ms": 9.227696806192398,
+  "six_analytic_ms": 67.58936028927565,
+  "six_projection_ms": 9.540153667330742,
+  "frozen_base_plus_direct_ms": 67.5794705748558,
+  "center_ms": 8.88359360396862,
+  "scale_ms": 9.32019017636776,
+  "native_4_ms": 50.65183900296688,
+  "native_32_ms": 138.34827858954668,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "weights_bytes": {
+    "base-held.pt": 13187745,
+    "base-inside.pt": 13187767,
+    "adjusted-held.pt": 13187789,
+    "simple-difference.pt": 15067,
+    "heads.pt": 269441,
+    "adjusted-inside.pt": 13187811,
+    "simple-unrestricted.pt": 15079,
+    "legacy.pt": 6596027
+  }
+}
