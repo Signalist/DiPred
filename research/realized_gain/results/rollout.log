@@ -1,0 +1,14 @@
+dev rollout 20 36 replayed
+dev rollout 1 36 replayed
+dev rollout-trained 20 36 replayed
+test rollout 20 36 replayed
+test rollout 1 36 replayed
+test rollout-trained 20 36 replayed
+method                       feedback  output_only       raw  gain_vs_raw
+role stage           stride
+dev  rollout         1       0.001017     0.008664  0.008926    88.601484
+                     20      0.000306     0.000300  0.000302    -1.524061
+     rollout-trained 20      0.000243     0.000259  0.000302    19.542161
+test rollout         1       0.000709     0.004791  0.004927    85.614500
+                     20      0.000262     0.000252  0.000253    -3.297292
+     rollout-trained 20      0.000197     0.000212  0.000253    22.138906

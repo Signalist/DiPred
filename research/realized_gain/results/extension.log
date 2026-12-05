@@ -1,0 +1,44 @@
+dipred B 42 1 8.846279451972805e-05
+dipred B 42 100 8.827062956697773e-05
+dipred B 42 200 8.860973439368535e-05
+dipred B 42 300 8.818087499093963e-05
+dipred B 42 400 8.831668801576598e-05
+dipred B 42 500 8.821715573503752e-05
+dipred B 42 600 8.825652694213204e-05
+dipred B 42 700 8.823307107377331e-05
+dipred B 42 800 8.810007802821929e-05
+dipred B 42 900 8.818744981908822e-05
+dipred B 42 1000 8.811574552964885e-05
+dipred B 42 1100 8.834504051264957e-05
+dipred B 42 1200 8.81486635080364e-05
+dipred B 42 1300 8.8199162746605e-05
+dipred B 42 1400 8.82033767993562e-05
+dipred B 42 1500 8.815178534860024e-05
+dipred B 42 1600 8.814642624201951e-05
+dipred C 42 1 8.843285913826549e-05
+dipred C 42 100 8.836918887027423e-05
+dipred C 42 200 8.791559293968021e-05
+dipred C 42 300 8.816049830784323e-05
+dipred C 42 400 8.81221993950021e-05
+dipred C 42 500 8.80219481587119e-05
+dipred C 42 600 8.80995748048008e-05
+dipred C 42 700 8.800008736216114e-05
+dipred C 42 800 8.776901777309831e-05
+dipred C 42 900 8.806549158180133e-05
+dipred C 42 1000 8.83877806700184e-05
+dipred C 42 1100 8.809065739114885e-05
+dipred C 42 1200 8.796128067842802e-05
+dipred C 42 1300 8.814185130177066e-05
+dipred C 42 1400 8.794575014690054e-05
+dipred C 42 1500 8.803861546766712e-05
+dipred C 42 1600 8.78995452694653e-05
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-TS/research/realized_gain/extension.py", line 48, in <module>
+    if __name__=="__main__":configure();run()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-TS/research/realized_gain/extension.py", line 45, in run
+    assert (a.val.iloc[:800]-b.val).abs().max()<1e-10
+AssertionError

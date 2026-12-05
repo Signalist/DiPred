@@ -1,0 +1,34 @@
+{
+  "parent": "36e101625141b6725fe2671f7c1b01e234bfbc66",
+  "candidates": [
+    "base_full",
+    "full3",
+    "direct_free"
+  ],
+  "source_ref": "full3",
+  "encoder": {
+    "seed": 42,
+    "steps": 1600,
+    "promote": "at least 3% better than locked full3 on source validation"
+  },
+  "gate": "source validation full-stream trajectory-equal window-oracle MSE improvement >=1% over P1",
+  "model": "Two linear logits and a simplex softmax, fitted to realized convex-combination MSE. A separate ridge readout predicts the net gain of each expert.",
+  "supervised_ridge": [
+    0.1,
+    1,
+    10
+  ],
+  "boa_eta": [
+    0,
+    0.1,
+    0.5,
+    1,
+    3
+  ],
+  "boa_discount": [
+    1,
+    0.8
+  ],
+  "aggregation": "full-information realized expert losses; centered on weighted expert loss; fixed common scale from source fit; uniform initial prior",
+  "statistics": "complete trajectory paired bootstrap, 5000 draws; files then windows equally weighted"
+}
