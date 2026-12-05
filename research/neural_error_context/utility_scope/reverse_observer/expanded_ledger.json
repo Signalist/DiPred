@@ -1,0 +1,2686 @@
+{
+  "identity": {
+    "code": "483ffc19b310d0312f25e0f4e2f87264457cb7eb2e7c0afb90894d5e7035e73b",
+    "plan": "dfd2cfd84c383376168f40037214fbcb0246e40cffcfa647ba392bf9191407ac",
+    "native": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "norm": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+    "direct": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+    "denoises": [
+      99,
+      66,
+      33,
+      0
+    ]
+  },
+  "record": [
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_2e0.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_1e4_Schmidt_2e0.hdf5/3",
+      "cache": "024.pt",
+      "velocity": "07b012ff9486e412ef956d96b992f9d4c15ab402e28f90a6ab5e4cb4109cef66",
+      "excluded": false,
+      "matches": [],
+      "input": "23064447913a6db58050197f90cb7c75441a69b118eec97c3d7fce6825837863",
+      "target": "8fd2ba329fe367af4614c1f8c4c7b6e19f879c1487d7935c76380b598b845966",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "79348bffb208d0a7f10dca070c1cbebfdd9890ae4f57319cf0176e660b74c6f4"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_5e0.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 1,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_1e4_Schmidt_5e0.hdf5/1",
+      "cache": "025.pt",
+      "velocity": "82b66fe0fe848b90654ab8edc13d5e43dab2da2a8632c8ef25094b09317d5fc5",
+      "excluded": false,
+      "matches": [],
+      "input": "d7c9722648a8e3a5f30406423fa98cfa4240623e7616d2e367f555f8f33917fd",
+      "target": "dfdbdaa2708210ee993fb9a87f4e54f0ffa8cbaba95cca9f15a2b02d85818ada",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "98452e84587e988831ccbfe179f5f8ebe21331737e29d0581c18b8789aad3ded"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_1e1.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 1,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_5e4_Schmidt_1e1.hdf5/1",
+      "cache": "026.pt",
+      "velocity": "80eef78e2f6e0d24a2d4157f416025a6aca37424ec53e2b9d57a6e8869f7c6cd",
+      "excluded": false,
+      "matches": [],
+      "input": "2f141ff83b32b9617adf1298a44473fefc5382982f1f6fa6b543bb2c457830b5",
+      "target": "6b1ced1a09df783620af3416518175f2671ccd2276ce778fdc3a77800b2a551b",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "45a2bf639df814e287ba3ed03c47790d4996dfd2708633257c8f3efc3ecf01e8"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_5e-1.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 1,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_5e4_Schmidt_5e-1.hdf5/1",
+      "cache": "027.pt",
+      "velocity": "68f5f9da840a1b1a35674aaa03398db670d39207dc53254a581af7939711c4b2",
+      "excluded": false,
+      "matches": [],
+      "input": "b1907ff4dbaed2e479bd830e3089fa56feedb7db9f5dd16a6073815687625cf0",
+      "target": "a5f5fd3df80b3e45d3391272d4415f351d8601c74486014a001ee0196fafb49e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "990e4e8b434bbce8d15c6778d33e459ca65d0cd44bce2ecdffe148a48687a2d1"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_5e0.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_1e5_Schmidt_5e0.hdf5/3",
+      "cache": "028.pt",
+      "velocity": "a6c4d2650edfd7158429bcbb1dfc0f57ab238b99306dda913b62e3b919dc0403",
+      "excluded": false,
+      "matches": [],
+      "input": "f07c5ea842c4dfa0ff7d0c5d78c0dc0a25340cd34eb07d76bf3c45af97d7fcdf",
+      "target": "a808b0542b3351888c57c92e2b66376715fa54684d407da7cf05bde73478b980",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "ba3f7ae5c3a2004aa358080b5212977c5c98104221eecafb926ef698c1c01114"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_1e0.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_1e5_Schmidt_1e0.hdf5/3",
+      "cache": "029.pt",
+      "velocity": "7bfa2c8a4eb5669050282709e71e99116352573dc9c3a6822e922eef228f5ff0",
+      "excluded": false,
+      "matches": [],
+      "input": "da8a8b3aafcf594a22b7ab3afc930bcda918f4539f85dd981531c01a62332081",
+      "target": "59cd644210be79c47032d4ac24f34aa3f3accc3bcf58c66cd5f4261324c6fe6e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "ef5235b009f3c2f0f1f71a5c6aec71d72ad19db2b5cc5c1ea6fd067d3aad3851"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_5e0.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_5e5_Schmidt_5e0.hdf5/3",
+      "cache": "030.pt",
+      "velocity": "d060b22828750755135d6161079e5a7a29190b951945bdde4e8325977cc03926",
+      "excluded": false,
+      "matches": [],
+      "input": "afa66b537343f4902ec1c2bdd3b6915eeef4e1bb32473b27ad49c1c557d5522d",
+      "target": "f6593757660391253072fd6376437f7ab4c30c2d90f983149272cc25aba62285",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "e8bdc3f09b70964691cc7afb3769bd56112321b6d8ecd041f48e0479924414ea"
+    },
+    {
+      "group": "shear_flow",
+      "split": "valid",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5",
+      "shape": [
+        4,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 1694498816,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/valid/shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5/2",
+      "cache": "031.pt",
+      "velocity": "b05e621dc33c1ad3482324cd33e5755feed14f1890bfd8cebe8461fa007d1eda",
+      "excluded": false,
+      "matches": [],
+      "input": "ac8725b3245ee1b59eae6b0ec593c73486d44f52309f36e30e9275405186389e",
+      "target": "71aa53f17aa01c0a14162d79f89db73c0323b1d73ee463210ac9f3102c1912a6",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "3951ef6935ffed2ae6f06b110803402372f5ed76d221edd3681ed7ccc5802841"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_10.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "864120a56d70361e8fc13a73204dc60a4cf64353c3935884f0063a47a9602cff"
+      ],
+      "dt": 0.25,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e6_Prandtl_10.hdf5/4",
+      "cache": "062.pt",
+      "velocity": "5e10105414d044909dc0a397805e8ba0684ef671609efa83c6db971e16735055",
+      "excluded": false,
+      "matches": [],
+      "input": "e4fcdb350ae2ba7c088bad1f10003f53d92cc63aceb9468889f22d75b02a230e",
+      "target": "7277b5562db437e85c60134e04f029f561cadd89559b71f6f2e30dc2498afe52",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0965ddaa913e1ed02acceea9b7687a532324418496daccb2d19dcbefeae3925f"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_2.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "9f38cbcb73a1a0699f241f08eeb68580f1de4db8fae05358d965cc32562bf00d"
+      ],
+      "dt": 0.25,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e6_Prandtl_2.hdf5/2",
+      "cache": "063.pt",
+      "velocity": "d6d9a67dbe732b3d972b30684272efff8fecd3ff37dc7111b9c361bfbf666035",
+      "excluded": false,
+      "matches": [],
+      "input": "b29e465c15fccd630ec8758ad3b3c984e7ef54d97682562f3fa513a3b888c069",
+      "target": "c236abdb7e9d7fa07a6599e3fce499b91dea42e74a2b54ef6122ebcfca4cd67e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "d177beabed2b07c2fafddeaf727b9d8b0414493f34c55a9ce8da69074a8cadee"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_5e-1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "447905580861c6e14e1307a3f0b6c0ccb66164862ebfd9ce827399fac98fb8b3"
+      ],
+      "dt": 0.25,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e7_Prandtl_5e-1.hdf5/4",
+      "cache": "064.pt",
+      "velocity": "6da8892ffb0ae3da0516feafe33fd6b0cd11a910302ce6be6026cdad4b0dccb5",
+      "excluded": false,
+      "matches": [],
+      "input": "d2440064d1e763137d3d5e05278e06dde5c171857666b679aca0aa61d23a038f",
+      "target": "a38c06f5f1abc45d99a747efd81096fcd00721630625423362e9df7624e633fb",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "ac45a6bfdd36190250874435f3f42e553eeb33225de52be4534a74bf0cfc5992"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_1e-1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "b430835b565715d4c165daafe075c80db7d7073da2f1451d2c5aea1bf33477d6"
+      ],
+      "dt": 0.25,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e7_Prandtl_1e-1.hdf5/2",
+      "cache": "065.pt",
+      "velocity": "2a7e58af615cee9fb06f52c3c1159a1c70b66bc78cb83d0d13b40bbc553167f2",
+      "excluded": false,
+      "matches": [],
+      "input": "95e68e0180facc2c7a813cd4e1f259b9ae259a7d463a5c538149c9a47f8465c9",
+      "target": "7025abbc3b81f3d2a92bfe774a8e733398679d2016da089405b3760e95d1ba9d",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "a0c293c1a0dbf1486aa90624d954bb6d3a513bbdb6490bccf239961b2b9373ee"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "48839005b00d6fff89f2a444d59a61009d3aa216fa84b3351090b898f3ac90e1"
+      ],
+      "dt": 0.25,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e8_Prandtl_1.hdf5/3",
+      "cache": "066.pt",
+      "velocity": "178533be9a2682ba7a8d090f9912fa29a72bd09c645b09bdd39514f3f3f079a7",
+      "excluded": false,
+      "matches": [],
+      "input": "7f419f34e2c4e29752d4b0223a21691806add79129fba1d06c00ac412bfdf82b",
+      "target": "398a7925c339c3f27bc852d58652ea23715eae4da514f33bc63096bcb7631b8e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "77adea4b167ec80486587514c0687f4a2ca0655463bb0ec3bba0ad19b412167e"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_10.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "e24017a267d31fd3217462d0aa7df4e353f58d7610a6b6ab200e6eb65275267b"
+      ],
+      "dt": 0.25,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e8_Prandtl_10.hdf5/4",
+      "cache": "067.pt",
+      "velocity": "30e79c08e390a1c1b7bf96a8b6eab1311ec4a3b460c92cc95fda226780097de8",
+      "excluded": false,
+      "matches": [],
+      "input": "05db341436299dc4211f4059fa93ba52c53dc1d0cb431aff10f83785ab9dc167",
+      "target": "97f50c446ace1179df072813adde84355b5cfc56e642091382d0b39ef51bdfd2",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "c3d8d90c9fa334fc08847cb250eafae82847137949fe1be54deb761649267d75"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_2.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "9972c9755473383b9b0ffaa27814e67aeffa1dcb6203e0e387a04822d9805db5"
+      ],
+      "dt": 0.25,
+      "member": 3,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e9_Prandtl_2.hdf5/3",
+      "cache": "068.pt",
+      "velocity": "68f6eb8e72814e498fffda8b53f2e6681ffb5aaf93adfa6836c52b5a1ce4ed6e",
+      "excluded": false,
+      "matches": [],
+      "input": "05e77dc4629c167dcf820a22fdf1974731590e2ae6986d095ebb832de13dff8b",
+      "target": "2f85820f5142f9422ae27777ec845930750f44f0effebed3a3898bb1634ea98d",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0568ba71ae3fd29eb8f9939fc4865720c6d2b266b57fbe11f8eaaab7333dc8d6"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_1e-1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "38d6b9a7f0c7c70de38c54f108ca1ec3a5549afb7e882a7b6b054d39082182a8"
+      ],
+      "dt": 0.25,
+      "member": 0,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e9_Prandtl_1e-1.hdf5/0",
+      "cache": "069.pt",
+      "velocity": "dff7965eb3c472ca21d6e99080fe20c11317224b7bbdeabc4c3d5e7e8ae0597c",
+      "excluded": false,
+      "matches": [],
+      "input": "3af67aa6332f6ba48b4745947213352a73199a326f9813850570f4e3917c1728",
+      "target": "e72edecdb9e432905d749084061aab667271a5497f9c5293b65d273b4702ca0f",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "e012c7644948ebf1a6f6a5f0302b5fbb707244bb1cfcbe742524ac8fbc515dbb"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "4b50e8871cbffe96b97edf73e2b88ba0d8b8a2db3535a4a8f0f53b3ba0f397af"
+      ],
+      "dt": 0.25,
+      "member": 0,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e10_Prandtl_1.hdf5/0",
+      "cache": "070.pt",
+      "velocity": "4ccc66eccdea0897881468522c4db7ac91ceb4245ed5fe222d4af5fbc679ff27",
+      "excluded": false,
+      "matches": [],
+      "input": "f1f96417df492b689e625d1a82911f81e29488e531f303beb10cd6ebb3ddd5b8",
+      "target": "d1d9049f71ac4e70f067b6fa9016c4acbcfb852719ef750f1fa383383441dc59",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "37989bc44c8aa751ef256d131e6293fb951c55f6be1c6d37e521e831f3282169"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "valid",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_2e-1.hdf5",
+      "shape": [
+        5,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 1082130432,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "dcb88c0dc03692b10ae725d708b98e32eea8543b2d49f983b0a78c64a3c520cf"
+      ],
+      "dt": 0.25,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/valid/rayleigh_benard_Rayleigh_1e10_Prandtl_2e-1.hdf5/2",
+      "cache": "071.pt",
+      "velocity": "7c9f107d94748632f4c430547881be4c448892270486408b37b90537ef824d66",
+      "excluded": false,
+      "matches": [],
+      "input": "a67139c4fdba02c10a8601df04198fdc241048a3942bd6cb8821f328487fcdc2",
+      "target": "355a8b9a69b7043b911621a9af45b26378760e22c198f855ce5364cc783c8da2",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "ef2404d1bd17830ab25ac7c9b5ef4fe905053cd03918df16aa38dc336bcaf112"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 24,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5/24",
+      "cache": "000.pt",
+      "velocity": "41998df1bd80f525f8efcc76d394c3227ec9c107e433b96b12684c276d91475c",
+      "excluded": true,
+      "matches": [
+        [
+          "shear_flow/valid/shear_flow_Reynolds_1e4_Schmidt_2e0.hdf5/3",
+          39,
+          4.3538484686271026e-14
+        ]
+      ]
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5/4",
+      "cache": "001.pt",
+      "velocity": "403d01d8592c91efd3107fd66547ecd3751a1a62acd063afbf0fe7a1e203513a",
+      "excluded": false,
+      "matches": [],
+      "input": "186e7ae6f6640caaef26e8604d2f26ec8aa6f88b30a6ab13df9483d2902701f4",
+      "target": "92bd25f0d253791201e8d40ca354e5ca05a081d5a95bd116de26864165156f2e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "c1f3638929459ee3f506aad55df55d0aff224ce6e4462bdf6f257e7b280d4d56"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 26,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_1e1.hdf5/26",
+      "cache": "002.pt",
+      "velocity": "f55a09c39bdf4cc4f775c03cd75d9f11339022c7a41cd0f65299f8d3cef11096",
+      "excluded": false,
+      "matches": [],
+      "input": "b8732abb5ec2b5046c51e40372c8c92f94cad90f5328bdad557891f2ab96d831",
+      "target": "978f29987b3d964574cfa37efa4d9aaa7a083ba2fe768b7bffb11e37f8ba16d6",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "811cf29bf04011e3d5d18e2e3dc5227d84ef4f96c1c22b9b212005c1e582a0f9"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 7,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5/7",
+      "cache": "003.pt",
+      "velocity": "d1fabab8aff1dea8ff8968f4f8be95ed14e4834b275edd539fb45c8cb9b50be9",
+      "excluded": false,
+      "matches": [],
+      "input": "1e7393213ac61b6ce7712069885586b9ab1a7d4b3881f652b3c5390c7f00d509",
+      "target": "9d54978841407666c2ea952d854404d5c7df7089f75e96ad3c12c21ce57780aa",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "3071eb3984762e9a86ea2059c59eaf21dcf8facef154a703d5ecd51fa1caffe8"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 20,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5/20",
+      "cache": "004.pt",
+      "velocity": "6ea26ce802e4fe9d43471a361b76538ac0230a63e1ff50352b16a1f287ffd96f",
+      "excluded": false,
+      "matches": [],
+      "input": "206222969a094422020d1cb874a1748ad1a017daa572c05bf60aea9f04faa9e6",
+      "target": "0550ed1b5a3293669a56b74daf64cb8f886ae1495334ef358eca6b7ca3f012bc",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "45b929b7d6a5b8f366198745ae7cd02d989954840ec2035c558c354a4a326332"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 10000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 16,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e4_Schmidt_5e-1.hdf5/16",
+      "cache": "005.pt",
+      "velocity": "051a666eda74926b060b30e49a0dc298caad8a09a7a10a118262aa5f571e8041",
+      "excluded": false,
+      "matches": [],
+      "input": "a3c4f0d0f9bd0e86850cdcd494761a71566581de56db3af915cccab5f111aa4a",
+      "target": "3efd20008e3e01f4846eebd499e7a0e4abde28301475ec076aaa99956f65462f",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "90bf751011db22f117ba8d92864ff9756690b74c4ac4ee241e6a221d08e2a4d0"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 11,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5/11",
+      "cache": "006.pt",
+      "velocity": "10f1b7bb15e8abbdd820eb8c26edcf7b967432be3aaa41690391dd3ab8d944d7",
+      "excluded": false,
+      "matches": [],
+      "input": "4e483c462bab34d44007ea803f6db26bc491ace6abdac7aa79da522910e6beae",
+      "target": "3c9023172e88c7d2d27d463bde54621b44b2f815231ef2cbd3ab498d11143c8d",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "56b35d7f4ea74b23b2bbfb4b3af62270e47edb88af2136e2070cb4d3a8078059"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 15,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5/15",
+      "cache": "007.pt",
+      "velocity": "ed9c4a37c0b563152553b2110edc6bbd31b55b6f04f03b006a05fdc639189eb3",
+      "excluded": true,
+      "matches": [
+        [
+          "well_replication/002.pt",
+          35,
+          2.109618194616348e-09
+        ]
+      ]
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 18,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e-1.hdf5/18",
+      "cache": "008.pt",
+      "velocity": "6d833b1e0415a4cabda090ec79de9f92427baebb624aba594491ce41ecc1f91d",
+      "excluded": false,
+      "matches": [],
+      "input": "86f7bf61fee636680f0067f7bd9b7f0dece59d1ec2bce7bccfbed3b2e0893807",
+      "target": "d1635eb877dccad4c56f4f1651a37b360d0b9dd58bf80c7860cdeb55c3983731",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "735750b0d563346af44d735a8998e4d3b102384ad1a733d413e625c6f8bd86ab"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 20,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5/20",
+      "cache": "009.pt",
+      "velocity": "66e04048effced143a7745326937c827c6675273e2c6fd96a00a06b112cf303f",
+      "excluded": false,
+      "matches": [],
+      "input": "4de3111c765918070244d5c5ad67a640cbad5792dbd3407af20df8f04dd511e5",
+      "target": "001dac9304d39ace0a3f5818f2ccde5e5a3612a8d811615fa13cf9c962af2249",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0423cc8e5d3ca2cbe7215432dd1426aef0ff71eca4121989b26ac1ba686c4c0c"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 9,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5/9",
+      "cache": "010.pt",
+      "velocity": "db4f1d6d33e8a53bf45d953d3282de1ce3b9d248b6fef91385984d2cfd208edb",
+      "excluded": false,
+      "matches": [],
+      "input": "81245c6f164ae2ba5becc9cd7aaae8e6c710b74f874c38a6ed0b6b0f25d0af94",
+      "target": "09897db59d671e4e6a4790788a18f614b0c2166d693ba7793047548cba26a25e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "b92bb6c9fe11ab5d73d183d912912fd98aa1dc0cef53e5b8a860560e0ad70853"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 50000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 1,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e4_Schmidt_2e0.hdf5/1",
+      "cache": "011.pt",
+      "velocity": "4eded17d053fd06b5bed09dc35dc5a8f64921e8191521691b1fbb3e3d2e6cda0",
+      "excluded": false,
+      "matches": [],
+      "input": "839693b22e48864fdde1cf8e9a29b23b071a4d9e9d0fc412897d4d36224a5724",
+      "target": "12b9bba041a767755aa8f496c56b1c81a3db71e9c98e26e362526fffbd70cc1c",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "2a953d04f3189e87fb718319aa6967a5e824a6ae28c8f2c0ccb3cfd8ff662b90"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 1,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5/1",
+      "cache": "012.pt",
+      "velocity": "8ce65f807c5be1770a03d69057d929c6d57cc563c570b475a7198d41013f6ec0",
+      "excluded": false,
+      "matches": [],
+      "input": "3e753904e4e8cf55807a8a8d842ccb2078562ea2f56a0755331f747c4728e0a7",
+      "target": "456e9db7917715ea4ca9359d93b2679c49085f8d8bead3bdac4a0fd60761376c",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "d5fa65c2a176ef08334cb88b0d9d1a42263af9c6d35d8f88b0ea4b75c7a75db1"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 18,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5/18",
+      "cache": "013.pt",
+      "velocity": "a665898f4778b4a7e97e864780a8dc871795f5a55c17d3769d36709df366491c",
+      "excluded": false,
+      "matches": [],
+      "input": "b062d71f65df693ae04a24f6618ea82d8875d2bd7e225a8480937557570ab3e2",
+      "target": "51cc12e97464f5c422fb9589f59c3078edcf5bdb5802a70308035adcffa260bc",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "413158fb81dfebabb2157526d1875470d6cbbe25778366cd05ba1bc58777ab25"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 5,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5/5",
+      "cache": "014.pt",
+      "velocity": "a6dbc2eb2610fff9fdf11a8cbe65c033334994ef42d7088df5baa01b5d747473",
+      "excluded": false,
+      "matches": [],
+      "input": "9fdecd5dd3bb33c79946be23ba3405db479e5e741142e1f0d7c5d10cdabb4da2",
+      "target": "3ada5788ce137714184601781146d81cbe4215c1109d4c70171351334545a9e1",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "6e46c0ff33fbadce3001ae02344b347a921a1b20bb9197795145b5f5931d4083"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 20,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5/20",
+      "cache": "015.pt",
+      "velocity": "865bc892bb1bbce2b17f3108b4fa60944c88f92a8cf7ce2e9d639b8abd82622c",
+      "excluded": true,
+      "matches": [
+        [
+          "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_2e0.hdf5/5",
+          27,
+          2.3618230218944428e-09
+        ]
+      ]
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5/4",
+      "cache": "016.pt",
+      "velocity": "964cd0b9f8d628f363f413f6c1ab60bc028b691d144a0ccf34d9dc05b44030ef",
+      "excluded": false,
+      "matches": [],
+      "input": "4396a11a41213637f1c4fdba7a9fefe60cb410758fddcc74b577a3e0f8b5962f",
+      "target": "eb49d982e937493f62da910548ddd26fa9a4400e9ffc66b6ed4d71b3da56c811",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "4263c076fabd954595a5594c1fdc2502c53c88cefcce5c27840507e3c3014267"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 100000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 14,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_1e5_Schmidt_1e-1.hdf5/14",
+      "cache": "017.pt",
+      "velocity": "60a09d00f06dd6ce90807cbcdcb4136f6401dae126cd5d975f680dae7eb98a78",
+      "excluded": false,
+      "matches": [],
+      "input": "14a6c951cbb6d4b5f75b5a4d15aa9b2bff551b749da4d1617f101af1e9def632",
+      "target": "bb81600b804d052cf71e9d4d39a306fe9ae71084487f6262d6e1168ea53deb0b",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "7c55db6f488c13dd628a0c1c1bc786d1bdf7464bbccf4f67901a974e7b5725aa"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 5,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5/5",
+      "cache": "018.pt",
+      "velocity": "7ffdd9c5cce87c7c61d234d90c61190fadf1cdfcb196e754965bdb3b4351ec43",
+      "excluded": false,
+      "matches": [],
+      "input": "1b5ac5ab7fdbfe3dd2c026d29b58e4921d0ccf80f481f4de390fa0df1567733c",
+      "target": "37405d5bbbbe85dfbcbf1815a1032e0b16fabac5b9444451758a7443b556c0d4",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "816614309e9e665c83fef7152a2bdc010a36ba4fad2e373eb376463a12ae934f"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 17,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5/17",
+      "cache": "019.pt",
+      "velocity": "ab8bc83233dca9384abaf30e8b0543f63ed527d86cd3f0e2228769d0a3f990c3",
+      "excluded": false,
+      "matches": [],
+      "input": "636bbeba4faa4af580c487a5a648db76d085968da619bac169ecd927560e73c5",
+      "target": "6fbf64a47a73392460f54c38c7789becfa06441c009a0a9456deff56fa348bab",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "a2abf91919e849cabd727b37762f7802afec88cce43b6af83f77360810c3a903"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 8,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_2e0.hdf5/8",
+      "cache": "020.pt",
+      "velocity": "00cf7200692df50487c8b6d44c64eff9073c52699b545aac2851e0643b4b3093",
+      "excluded": false,
+      "matches": [],
+      "input": "8bf1a110dfb9024ae1d31f00735e6a86abdd9bdda1c2c77905323b9f8bbb3a6a",
+      "target": "9d329cbb4dd0149fbe50ec4395a48201068f0249b6e31a1c4b83af4b3a0183a4",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0750979a1cc681104248b893343acd26db056b9401d597c2f490176b6cc1cd8f"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 6,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5/6",
+      "cache": "021.pt",
+      "velocity": "ed8a7bb891e9f7bd0658fc0f29f229691d84b489ed08d0ea29308b281bad0366",
+      "excluded": false,
+      "matches": [],
+      "input": "3b923045aff81cf95b77d2df5fccde94cc4db20b774b810028f0ecffd803cd63",
+      "target": "9b5fcf080d932c396afc8276e9a26fc58dfa19f7428306f5c7b9d8246edd8b0a",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "362311ef119738656715f7673c472e8d1f1090dea437abcdbcf58af1d83a84c2"
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 19,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5/19",
+      "cache": "022.pt",
+      "velocity": "a79d1039c3b62a1ce9411dc7307afb3e7b0d306b9b073abb0708adfedcb9acc5",
+      "excluded": true,
+      "matches": [
+        [
+          "well_confirmation/002.pt",
+          36,
+          4.21780730137986e-12
+        ]
+      ]
+    },
+    {
+      "group": "shear_flow",
+      "split": "train",
+      "file": "shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5",
+      "shape": [
+        32,
+        200,
+        256,
+        512,
+        2
+      ],
+      "param": 500000.0,
+      "size": 13438550016,
+      "coord_hash": [
+        "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+        "2e4af278feb77f7c78667d2f03f6a8b1d66c19396d9014f7de374dff86e9cd8c",
+        "9af47f7e8ee4053123c0801f9d8aa92e4a90dead02e5ebbe9d4710ba9cbd46eb"
+      ],
+      "dt": 0.09999999999999964,
+      "member": 10,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "shear_flow/train/shear_flow_Reynolds_5e5_Schmidt_1e1.hdf5/10",
+      "cache": "023.pt",
+      "velocity": "dc17fc4bd5d845ee6b542e75eff106634a37adfeb0c04ea53bbf594b130cae57",
+      "excluded": true,
+      "matches": [
+        [
+          "shear_flow/valid/shear_flow_Reynolds_5e5_Schmidt_1e-1.hdf5/2",
+          38,
+          0.0002840088419669151
+        ]
+      ]
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "c2a9f2ca5da2df89086a71db6b9c167497f195c695254c99bb8c883c132bf06e"
+      ],
+      "dt": 0.25,
+      "member": 13,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5/13",
+      "cache": "032.pt",
+      "velocity": "1fc9c7bb21d39377e46c75361863ee9394fbc7dc94912a32415529acae7a4ac0",
+      "excluded": false,
+      "matches": [],
+      "input": "354fdacb4bd28323e7435227b82332990964718ceea5fc758ddf28bec4e25104",
+      "target": "9924bf0605683487d2fd45bb25eb3f5696ab8811ea771a2be0b972f66713f7e8",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "524ba91517d6cf379b14fa5d9a7995a7c097dedb94587fd81f8392cb50ae2fca"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "c2a9f2ca5da2df89086a71db6b9c167497f195c695254c99bb8c883c132bf06e"
+      ],
+      "dt": 0.25,
+      "member": 27,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5/27",
+      "cache": "033.pt",
+      "velocity": "25f1aed852a37e84ce5131b554731688cc926f6e4f5004a4bca38c185dc16263",
+      "excluded": false,
+      "matches": [],
+      "input": "0dacd0c971ffec203c54ff657c9ca9892cbcd0d5aaca03f1f142b0197140e77e",
+      "target": "e81f6d4d72dfd624ff20f54f451235cca9cc2af3b3f43afdef34b39f06ae9b5b",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "6f8c2638ec6109899ad4f7751c051ab9e2a509fbf39548e0959742c587ce20b1"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "c2a9f2ca5da2df89086a71db6b9c167497f195c695254c99bb8c883c132bf06e"
+      ],
+      "dt": 0.25,
+      "member": 26,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_1e-1.hdf5/26",
+      "cache": "034.pt",
+      "velocity": "1897e5e9122bd8ae26681e29c6621fc62d94b9a7ae52258b8403d2c0ca1afe2e",
+      "excluded": false,
+      "matches": [],
+      "input": "1654c2c3d98111dec39ae833eb22a96512966fac6b7e789a5e4d749b38391cf2",
+      "target": "baa60f83d5ba831b46f3182236b42217add10542599a0ac38a64946fc80c9674",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "d40f98e6d2efecc4bac246307a3c884a1b7cc5c353e3d9a0593908db6ab8cb3c"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f4ba8b6b609e9c76e51ef400d66f8e5cd0dae50526148cc64d9a579f6b9ad5d0"
+      ],
+      "dt": 0.25,
+      "member": 21,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5/21",
+      "cache": "035.pt",
+      "velocity": "c153ff85a9628310650a908c1d6c092117cd9b26e5897f50e256e72226c9a952",
+      "excluded": false,
+      "matches": [],
+      "input": "d034eab6e8fa571e8d9caa37f5e063378ac6b50f685279698558cccb828291f0",
+      "target": "c7d2435b7b646a1ee0a1777cabafa44f3cbc447839d7c471fc541e13b4549ca6",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "61d43219a062bdb7fb1360745f8f9865990db1715c81dbdf973d7c64ae3ad05b"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f4ba8b6b609e9c76e51ef400d66f8e5cd0dae50526148cc64d9a579f6b9ad5d0"
+      ],
+      "dt": 0.25,
+      "member": 11,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5/11",
+      "cache": "036.pt",
+      "velocity": "a5b420812d2bf8541a78a9521030816ae3551d610b4f5fb17d642e4a4359f013",
+      "excluded": false,
+      "matches": [],
+      "input": "d2f9da1ddfcde9c98c1cc2f6b9e14562b32d834b343822783fe8d5d78a78ae3c",
+      "target": "29fbf3b0f9ea81ab55aa15cffee62d3adacb8f355af94b99edfa7bdc2ea22662",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "ecdc7e54edee3d051d12eb374f1fb8f41cccfb8b70bb5ab285761d1952966d62"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f4ba8b6b609e9c76e51ef400d66f8e5cd0dae50526148cc64d9a579f6b9ad5d0"
+      ],
+      "dt": 0.25,
+      "member": 15,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e6_Prandtl_5e-1.hdf5/15",
+      "cache": "037.pt",
+      "velocity": "e5305c808b38bcfb5eb0aa58a13bd567ec6d32ebcb251386f4f4614e5f39b298",
+      "excluded": false,
+      "matches": [],
+      "input": "f51aed5d07afd823e5fef831f40945e8c47aea602f5e24175afa8e91a4f2c24a",
+      "target": "748c6f4a4f6647e214706612d794800b396fa5dc265468c41aa8a1a3aef51c28",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0fd1546776d72380bd00917c35fdc03bc5bcd8c3c7fa032519e4e3f3ab90f4a4"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "dcbb161202b413a561f8d25a4ffe65af7701bc34cb62edce1f55556e650ba431"
+      ],
+      "dt": 0.25,
+      "member": 8,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5/8",
+      "cache": "038.pt",
+      "velocity": "8addaecec64a762490aff70a8d52083b47aa92186bb7cd93276032718402e26f",
+      "excluded": false,
+      "matches": [],
+      "input": "a8dbc07133c21be37ff67178a0229c43909541c42e55e849a3eb1ad0d4070ee0",
+      "target": "d01a12f8964678d3c15ea417dab8d69facd81d7d90ec28e7334b7e719c84addb",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "e33801fb7cfa956e098c578367235e3953c5b4528647911bdbed3169236ab5dc"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "dcbb161202b413a561f8d25a4ffe65af7701bc34cb62edce1f55556e650ba431"
+      ],
+      "dt": 0.25,
+      "member": 31,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5/31",
+      "cache": "039.pt",
+      "velocity": "fead7d219dd3232d5705a8a6c4ca43cafb0d99c697908b381c002b8fd3f20254",
+      "excluded": false,
+      "matches": [],
+      "input": "fe3494668f42b41fb0238079fac51eb4fe36a98475ad47bb760e83f93892cf2e",
+      "target": "bd85e4bc087acbe8a0257635b162ed4280f75dbfa1de305a5bbc53ceadbc26a6",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "39df93088362d578b5f79f2ad8262e812531709fc8ac57f1e947e339a35e60d2"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "dcbb161202b413a561f8d25a4ffe65af7701bc34cb62edce1f55556e650ba431"
+      ],
+      "dt": 0.25,
+      "member": 6,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2.hdf5/6",
+      "cache": "040.pt",
+      "velocity": "55cd008dd4a17fb9db0ad82ada99b993f651f392a577c697def51e4a4e4cb468",
+      "excluded": false,
+      "matches": [],
+      "input": "dda42b722cdb3afdb03c93c31faaae72e78532822fba83622b436e93b73a4e9b",
+      "target": "d950a43ec3a421db1566046a2436e843c749208c8943e678428bad16527cb8ed",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0eefc5fbfbd26c049929d01e0b0cd1a88db029d25551acfbe04fd538d0a8a556"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bd967d0d28c60a00f23ca30331acb1e7cc495254d67602dbd3ba6ac25a53e47b"
+      ],
+      "dt": 0.25,
+      "member": 38,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5/38",
+      "cache": "041.pt",
+      "velocity": "e77b2e6d3172253d60cacdb6b95e491074450d165e9a8ced96b744c20427a83a",
+      "excluded": false,
+      "matches": [],
+      "input": "929d3dd4523c70b34236fbe5f16d8013749f5ed2bc9f9b64913e16bd2d595350",
+      "target": "b44aca7b7d4c236d47c765ef5d058be788dc59af932389ed2218cf2cdd208701",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "6f61ce81bd777c7446f946ab2fe114e50bd95893f5207cfde5bdb7bfbe935611"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bd967d0d28c60a00f23ca30331acb1e7cc495254d67602dbd3ba6ac25a53e47b"
+      ],
+      "dt": 0.25,
+      "member": 13,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5/13",
+      "cache": "042.pt",
+      "velocity": "42e2f9a9138802132b6714afc38a629a760a6f4548c253f45ee3b02fa500324e",
+      "excluded": false,
+      "matches": [],
+      "input": "dd28127b9aa5b536deea8a73e83ea0de0b8f65c84a4a3a7bde78849108e17ca8",
+      "target": "01d4b5d8196364feb6c9b51c2e9b54b468547c7529c76b64d7c6bd355fb2cfc2",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "38401663afffd7ca5fbca94a44632475c004cc02211306fe52822dab5a0d09d3"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bd967d0d28c60a00f23ca30331acb1e7cc495254d67602dbd3ba6ac25a53e47b"
+      ],
+      "dt": 0.25,
+      "member": 20,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e7_Prandtl_2e-1.hdf5/20",
+      "cache": "043.pt",
+      "velocity": "4f3f591d0216f20b1833e1c13d8e21ee87d4131b4dd592edf44e18d7167bb07d",
+      "excluded": false,
+      "matches": [],
+      "input": "6a2f04e69ae3f5defe853cb0a2c69f129cbb3b240513eb573eecf9b5809c8dbf",
+      "target": "c172f4eeadf5c5049828536f53536d8303b2ccf6d04be89e7e5c0094b8552697",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "d9942a3890e0f3b1019c49a68d3d4ed90a34eb039ad480226208d7da46d5151a"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "fe6ba827dc8c5bfac9dd626ca0a688a1feb67315ed6390eb4e3bd825d2891ca0"
+      ],
+      "dt": 0.25,
+      "member": 11,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5/11",
+      "cache": "044.pt",
+      "velocity": "06c415ce55805da63be2647cfeff62fb836657f5cd50562fe4a350857d60e823",
+      "excluded": false,
+      "matches": [],
+      "input": "18778aa9d26c9b7284023ca3a934c6d7346c0bf73710404b84f8d14185d1b842",
+      "target": "44125f78a5d0dd02cec08594fee9c9e6675c8ef15a30d2f7a087efbfc5e17023",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "065e940fd7252b6005f0ee6fd7344d2c4259ba0c508f533a00741c77d406b810"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "fe6ba827dc8c5bfac9dd626ca0a688a1feb67315ed6390eb4e3bd825d2891ca0"
+      ],
+      "dt": 0.25,
+      "member": 22,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5/22",
+      "cache": "045.pt",
+      "velocity": "f2a85f85aad02cb7ee1677b908ec3e97d1f024016bd731a0ed93dc091ec4b2fa",
+      "excluded": false,
+      "matches": [],
+      "input": "fea36cf8aebfdeb484029d32ac0220732dd985228f21d4c3502123d5f6d7e083",
+      "target": "d00475f16daeb5d030797a422f2af0ca09782992fae4a2dde68b06f61187580e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "cda3abe2923be932c88be7473d9f5853081278068496d206b9fd68eff3300ff2"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "fe6ba827dc8c5bfac9dd626ca0a688a1feb67315ed6390eb4e3bd825d2891ca0"
+      ],
+      "dt": 0.25,
+      "member": 14,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_1e-1.hdf5/14",
+      "cache": "046.pt",
+      "velocity": "13321ec5e95db332993d5bcb0a106e3891308f182b8fd79e3b81a8d120f515d6",
+      "excluded": false,
+      "matches": [],
+      "input": "4234b22bb853e8ba7a8ff533d079f95c82aa903871368b2a2126085f20b4b62d",
+      "target": "9f1fed9eb38144e43bb8b8bd078a93eb648974a5156bd5915b6c370825b2307c",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0daacc87316f604a40f1c34b0936c3917a7827f571a0fcdadf36212f37ab9cb7"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bb96edc4e907643abd5f193f61036a41996905a8f14ae3a83e9ca7aff0326b14"
+      ],
+      "dt": 0.25,
+      "member": 21,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5/21",
+      "cache": "047.pt",
+      "velocity": "aa7f65f6e6f2cc34ca58eb245f5aa96f3d6f4400d509d5f7299df1ac247b96ff",
+      "excluded": false,
+      "matches": [],
+      "input": "bcc05ec1252fe9a15784a041f9b1e2f9f9cf814414b770834984772e81e959b2",
+      "target": "78e5f3adc5325e0188286a42bfe917d25bb858d81c07f68edfcc6f3075d61565",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "30049adeda2ef5d74b0c9b2534c221f571ab7a9702c2e0fffdc7362775d20ae8"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bb96edc4e907643abd5f193f61036a41996905a8f14ae3a83e9ca7aff0326b14"
+      ],
+      "dt": 0.25,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5/2",
+      "cache": "048.pt",
+      "velocity": "95da4cd534ec7c8dd31cf8d06561583ef12a8e668609f76ae8adcc09b46f18ce",
+      "excluded": false,
+      "matches": [],
+      "input": "64b7e041bd70923dbafbf626699b80905ae305f41051c644e8cc590ac8951cb5",
+      "target": "e6cec493b5ed918a50543c0e50c6245bdf2ce43b164f9818f8fb8685f597c6a0",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "623d8aa0814fcfdf47fa77b18eb58a54f90f849db56ee69d28f5a9851c3d4ae2"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 100000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "bb96edc4e907643abd5f193f61036a41996905a8f14ae3a83e9ca7aff0326b14"
+      ],
+      "dt": 0.25,
+      "member": 32,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e8_Prandtl_2e-1.hdf5/32",
+      "cache": "049.pt",
+      "velocity": "3297c72e7eeff931b754fcfc1ab055941aafe251e6f262a368a7a83677b7a8e7",
+      "excluded": false,
+      "matches": [],
+      "input": "e70455a4d485f2253ece97670b163f772df038f79e455ab60f7e09428f84c58b",
+      "target": "0b92306b6aa6b86aef3fa69ef5f3a2542da6f36b133d6a1141c08bacb3fd003d",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "2c131d5972d43e36562dd302f859ed61aa83ed58c20e310c1b881b9f6418e379"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f787bc80ec2bfe88dbb55980aef1044abd7e51af5c8ea4c6fdf9a875c4e2493e"
+      ],
+      "dt": 0.25,
+      "member": 34,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5/34",
+      "cache": "050.pt",
+      "velocity": "375b05bd6f2003677e1c8c77e18b8e68386e8961596046875ef905b5a1e4e04b",
+      "excluded": false,
+      "matches": [],
+      "input": "a1bff98f98c7873c3ea10f45c1e154de9e993b84bf44c1b2224d0aaf302a2069",
+      "target": "674a5625ffab4c07b6c0537366c171087c296d24842086d16ac2a42a455ed803",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0fc92d3e3b6bf4dc08d830eada3dbef4f754b09f5f89be06de9284a1e4892166"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f787bc80ec2bfe88dbb55980aef1044abd7e51af5c8ea4c6fdf9a875c4e2493e"
+      ],
+      "dt": 0.25,
+      "member": 14,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5/14",
+      "cache": "051.pt",
+      "velocity": "b5dd416b1930997d7ab35ff486d659c82f2ef400438a5647fa3cf575c4d86597",
+      "excluded": false,
+      "matches": [],
+      "input": "e08bdf53f76359cc072d506659efd8bec696a3670ef862b8f6ec40b8d33e6ec2",
+      "target": "8ff1f3491f8c714beaa1dc51336c98f548fb6c78b8c4014ad66eee052d1ae9fc",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "28ff750cff23d870a0aa84579728e6ab02133d7a5ba0f12f5be43c870225597f"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "f787bc80ec2bfe88dbb55980aef1044abd7e51af5c8ea4c6fdf9a875c4e2493e"
+      ],
+      "dt": 0.25,
+      "member": 2,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_5.hdf5/2",
+      "cache": "052.pt",
+      "velocity": "0fbe5b27ae5a94b7f2680f2e73b5424670fc18056bf954f26e96e7a0f61efdcb",
+      "excluded": false,
+      "matches": [],
+      "input": "6ef496bb5623396b4ea9ace7602fae3442453523b10620947a2aed8fbf0e247f",
+      "target": "b232cd4c82466c6d63d5f5fa4b06124e6d38ade4c7a7294b8b73290e09798c36",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "7b7c0cf70fb76353a98286df0169fdead9f1281bad54be9a98239d26a15ebf78"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "67c750662a293d97189c11e9220ec718f673f489af5fcc1440ded8c0a7f33028"
+      ],
+      "dt": 0.25,
+      "member": 39,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5/39",
+      "cache": "053.pt",
+      "velocity": "52e30ac73c7b02a1143bc47df1f42f0bad1b038986554c4c432124c228f7a327",
+      "excluded": false,
+      "matches": [],
+      "input": "baa036399b71dc89cd32b50f81514933f9fde73382dd253244fbebbdfbc044d6",
+      "target": "bb45df0b5dd3cd47c9daef11ad029ddbe19ee64034420e889c4aaf350c3d2679",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "edea75d68c439970a455e8051899cbff63c5ff8dc9f76a0b0614a09c672cbfb5"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "67c750662a293d97189c11e9220ec718f673f489af5fcc1440ded8c0a7f33028"
+      ],
+      "dt": 0.25,
+      "member": 38,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5/38",
+      "cache": "054.pt",
+      "velocity": "f7a27e91263c1cdd1a3e329add8d731102cf623ecdc8c03402534f84bb8371b5",
+      "excluded": false,
+      "matches": [],
+      "input": "56c2e049fecfe68af0f825c2d8297c165d2769d260f1a902acf33b8b4e09c1c5",
+      "target": "db1b18b9f218d9044b486c4950547cdd64903e7a17aeece51d858d4cf4e5150d",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "6282462f0386f89da0a0ec62dc36c37a3ee7f71b4892359420908e685629e3ba"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 1000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "67c750662a293d97189c11e9220ec718f673f489af5fcc1440ded8c0a7f33028"
+      ],
+      "dt": 0.25,
+      "member": 11,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e9_Prandtl_10.hdf5/11",
+      "cache": "055.pt",
+      "velocity": "d02864def6df06c0ff5b1d169488813f033239e36fd492cec866045de580cd48",
+      "excluded": false,
+      "matches": [],
+      "input": "b1bd5d8ade53cce74b988bca1e058caf725f227907506209e182adb06bd264d4",
+      "target": "ba4553c4183061a405fa6addf26946d435f5a9f4ef5c7fcefcd8621b44f69978",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "6241cc7dcb8ae0b9e1b9688f901a90c8c3858bd19c1c15d9d59e3a03f51204a3"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "0897ca7d02960d37c52b1c2bb55825f288d81474c25c5c65c432c6d006b27ea8"
+      ],
+      "dt": 0.25,
+      "member": 21,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5/21",
+      "cache": "056.pt",
+      "velocity": "6f94d2a99efa8130911eb39b9402f327c7b804a4f2ec632616392353f8d14d79",
+      "excluded": false,
+      "matches": [],
+      "input": "c7cd983a2b9424593d9517969eaa180b42924ba299f607e59c224a9f16b6a09e",
+      "target": "70d123ec5a9600bc1dc11834a6690e38d9eda0e2bbd72288aefa89807f66ab7a",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "f009e26b9b4a79d2bdab4a46451f7c8a4b087b6c61513776f958c7cccb605e8f"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "0897ca7d02960d37c52b1c2bb55825f288d81474c25c5c65c432c6d006b27ea8"
+      ],
+      "dt": 0.25,
+      "member": 26,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5/26",
+      "cache": "057.pt",
+      "velocity": "90094127a131c2c3b79c79184f7b2673be0c16301f296045084e1041807fc46b",
+      "excluded": false,
+      "matches": [],
+      "input": "4b922dd99b68b913bdd9be043025c8b90526a6009693790525a6b3d9da7ae94a",
+      "target": "c12baaad01fa31d0f9d4e9927d0ed97b19b1358770ed1a2b85a464f16ce2a5cc",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "b05d8e186833766d5e78a40aef7b16b739101ac623d531c537839951268a86fa"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "0897ca7d02960d37c52b1c2bb55825f288d81474c25c5c65c432c6d006b27ea8"
+      ],
+      "dt": 0.25,
+      "member": 4,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_1e-1.hdf5/4",
+      "cache": "058.pt",
+      "velocity": "a028a6e362e68848ca6ede65c7851d613087a40e2db201f5caa0452b1531e53d",
+      "excluded": false,
+      "matches": [],
+      "input": "023c9918e9c558166a4a7c8d451baa27e7ab756b72cd4ed19221568209112c4b",
+      "target": "ba5bd728bde7d2a63983e4cb83b5283db5a751597c1b494f1ef0e3ad1c5f1b53",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "fb156cacdd35a9ce924e4673f2937c799b7dafac8883b4ae846c20dc73767a9f"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "3caf7993254ed03e8e699a88b5824d63458ecf7937d73d2cf7e3ae83df708307"
+      ],
+      "dt": 0.25,
+      "member": 37,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5/37",
+      "cache": "059.pt",
+      "velocity": "205e12ec0e72096b45b75e82e77ac11cf388f4e064412b22edb2e827f9ad54a2",
+      "excluded": false,
+      "matches": [],
+      "input": "32bde30c45efbf13b15bf2d1074c2062791f23e506f90ff5881d13ee3ed145da",
+      "target": "267928d35b4f750da02735b07d8f8456c3a1ede600ca20fd4b6e6a8e747cc376",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "5928a75c05ce79bf6ff2764d0d520fa154793f2162ec604c596ef8915185ebec"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "3caf7993254ed03e8e699a88b5824d63458ecf7937d73d2cf7e3ae83df708307"
+      ],
+      "dt": 0.25,
+      "member": 24,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5/24",
+      "cache": "060.pt",
+      "velocity": "c8b6932fbed7178d51732492b985e754403cc8c8fca5e05f63152716dc5097d8",
+      "excluded": false,
+      "matches": [],
+      "input": "489fb4757b8e9414a55fe1274718c49b5f5ffeadec29e539bd5c84be3d120e87",
+      "target": "9ce01aad59c48b68c59135d69993c753a57df4aab414b3a58b702761d34188f2",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "d598a15d0a77b967db48348f6f78c46310138c5468e311b71574ee90bb74d8d6"
+    },
+    {
+      "group": "rayleigh_benard",
+      "split": "train",
+      "file": "rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5",
+      "shape": [
+        40,
+        200,
+        512,
+        128,
+        2
+      ],
+      "param": 10000000000.0,
+      "size": 8405385216,
+      "coord_hash": [
+        "680b8049c0c5661a257e70f3335c4ee20a60a4f77ac8aeecaa98b59962241d5d",
+        "2e7800667d4ae3e49ac70e26b3c2631385158fa9aa31755904a651566fb1dc7d",
+        "3caf7993254ed03e8e699a88b5824d63458ecf7937d73d2cf7e3ae83df708307"
+      ],
+      "dt": 0.25,
+      "member": 10,
+      "origins": [
+        0,
+        48,
+        96,
+        160
+      ],
+      "key": "rayleigh_benard/train/rayleigh_benard_Rayleigh_1e10_Prandtl_5.hdf5/10",
+      "cache": "061.pt",
+      "velocity": "7917219f6fa3625a1b21fb35134fd2882f03b98645e56c170f2e4f3490b08a8d",
+      "excluded": false,
+      "matches": [],
+      "input": "b40c85fcc3d40a6656c5d0aec88d104b8bc6102c764b1ad8ab3ec7d817aa320f",
+      "target": "d802298c9d40e8cfae0710b5b7d4f1aca94e126b29939033bc9b022e1b279e8e",
+      "native_calls": 4,
+      "denoises": 16,
+      "sha": "0aa6e9675543c636aaa3e6635a23cd10fcaf4ee3b6732ea4c730218086c31760"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+fit 899
+sim_fit 1104
+source_selection 60
+sim_validation 240
+train 196
+valid 72
+well_confirmation 12
+well_replication 12
+seoul 8
+Traceback (most recent call last):
+  File "issued.py", line 77, in <module>
+    for r in a.roles:bundle(r)
+  File "issued.py", line 67, in bundle
+    for obs,rows in stream(role):
+  File "issued.py", line 41, in stream
+    from cohorts.rayleigh.rb_panel import iteration
+ModuleNotFoundError: No module named 'cohorts'
