@@ -1,0 +1,100 @@
+{
+  "role": "convection",
+  "windows": 20,
+  "arms": [
+    "affine",
+    "direct_seven",
+    "direction_signed",
+    "fforma6",
+    "history_affine",
+    "last",
+    "linear",
+    "logit",
+    "mean",
+    "native",
+    "plain_no_update",
+    "ridge",
+    "simple",
+    "simple_refit",
+    "spatial_absolute_42",
+    "spatial_drift_42",
+    "spatial_history_42",
+    "spatial_mismatch_42",
+    "spatial_none_42",
+    "spatial_signed_42",
+    "strong_direct"
+  ],
+  "bundle": "0b92aa7c2b03889f7c5ec677cb0df36c97c892eb3cdb4853398fc7a915f1c1d0",
+  "time_seconds": 3.2480558212846518,
+  "extra_native_calls": 0,
+  "weights": {
+    "spatial_signed_42_1200.pt": {
+      "sha": "c847f4b3d710b72a4273c861e3b8c80ad735517b927f3073b029a66977714fef",
+      "selected": 900,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "spatial_absolute_42_1200.pt": {
+      "sha": "e8f7eebbb6c8917fbbe8793de9040d663bbdadb4c47d6dfb5112db7bc75939f7",
+      "selected": 900,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "spatial_none_42_1200.pt": {
+      "sha": "83ee79a93bd3a18fa3ee4d5c32425d3b75671d89a97f6c038257277494467a87",
+      "selected": 900,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "spatial_mismatch_42_1200.pt": {
+      "sha": "6d58b49a2c412027a9ea1ddf4cc982d55f4cbda8dedbad4d01dbe1538d1cca2e",
+      "selected": 900,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "spatial_drift_42_1200.pt": {
+      "sha": "83b7c0d16fb358ff66b430590392cf300e8c2db06e07f28e9591fc1c80ab16ca",
+      "selected": 900,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "spatial_history_42_1200.pt": {
+      "sha": "97ae56879e0f784164180a70d76a5b495b40a4b07bbd8781b606888065f202a6",
+      "selected": 1050,
+      "budget": 1200,
+      "parameters": 24658
+    },
+    "expanded_affine_42_1200.pt": {
+      "sha": "e224bdb8dd268bba15b78b5810504a35832253ac0968f5fde9c5a6ca0c62cd75"
+    },
+    "expanded_hist_affine_42_1200.pt": {
+      "sha": "703315aaceb23cc3e00a54c386c34c26909f77a1d02026415b7739b09bd1b76d"
+    },
+    "expanded_direct_42_1200.pt": {
+      "sha": "d502532f78b2a124f7c927b908353789c6a3147e16e7e3ed89632d3e466f4ebf"
+    },
+    "expanded_signed_42_1200.pt": {
+      "sha": "39ff1fa941d6874b904d3b4d81f5921389444359c839e31daa1ebe58015e1d77"
+    },
+    "reverse_expanded.pt": {
+      "sha": "162b37b211aecff19cdb12ed9d7319ba6a3642e1b2c33271b56db562ff7dee24"
+    },
+    "simple_fit_42_best.pt": {
+      "sha": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4"
+    },
+    "direct_long_42_best.pt": {
+      "sha": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d"
+    },
+    "no_update_42_900.pt": {
+      "sha": "3ce0aa296ded87e311bc3bc5980ea51cc7a85bcf66d4de437ebf665edb548f96"
+    },
+    "expanded_logit.pt": {
+      "sha": "1cce41cacabccd636c9cb9bf34ae72734b3b2b7c0851de0a98a7ca37d738f050"
+    },
+    "expanded_ridge.pt": {
+      "sha": "255e51c21c3190a400f01f486dc42679336cb69a04b66f3545b6bd972b88ff5e"
+    }
+  },
+  "batch_limit": 12,
+  "joined_stream_batches": true
+}

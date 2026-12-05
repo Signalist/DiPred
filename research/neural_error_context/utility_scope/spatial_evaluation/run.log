@@ -1,0 +1,29 @@
+source_selection 60 20 100.2
+sim_validation 240 21 151.0
+valid 72 20 263.4
+Traceback (most recent call last):
+  File "evaluate.py", line 77, in <module>
+    y=y.cuda();pred,c=suite(x,z,observed);outrows=[]
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "evaluate.py", line 66, in evaluate
+    lib=Library() if ref is None else None
+  File "evaluate.py", line 39, in __call__
+    self.spatial={};self.ids={};self.controls=controls
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/reverse_observer/spatial_cycle.py", line 31, in residual_image
+    back=inv(q).reshape(n,5,2,16,32,64)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/reverse_observer/spatial_cycle.py", line 20, in <lambda>
+    inv=lambda q: q[:,:,:1].expand(-1,-1,16,-1,-1) if mode=='drift' else reverse(q)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/reverse_observer/reverse_net.py", line 21, in forward
+    for layer in self.blocks:h=h+F.silu(layer(h))
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/conv.py", line 463, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/conv.py", line 456, in _conv_forward
+    return F.conv2d(F.pad(input, self._reversed_padding_repeated_twice, mode=self.padding_mode),
+KeyboardInterrupt
