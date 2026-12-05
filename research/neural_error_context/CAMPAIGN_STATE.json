@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Frozen-centre transfer scored on distinct thermal convection after two shear panels and one laboratory run",
+  "phase": "Source cross-fitting, signed reverse-forecast images and a prospectively locked two-facility falsification",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -90,5 +90,20 @@
       ]
     }
   },
-  "latest_bottleneck": "Bounded one-coefficient whole-window oracle on the current history-orthogonal full-minus-history field: numerical source cylinder +8.22%, first/second shear +3.19%/+0.45%, measured Seoul +0.16%, thermal convection +0.32%, all vs fixed FFORMA6 MSE. Earned by source-trained coefficient on external sets: -0.43%, -46.25%, -14.17%, -18.64%. Exploratory diagnostic after external inspection."
+  "latest_bottleneck": "The learned inverse recovers measured history, but down-stream backcast directions barely improve equally informed ordinary source combinations. Fully spatial signed errors show small validation gains, often through window means, with opposite late-lead effects of self-reference in convection and cylinder.",
+  "next_facility_freeze": {
+    "git": "f1611c24",
+    "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
+    "dependencies": 509,
+    "primary": "obs_expanded_signed_42_1200",
+    "spatial_comparison": [
+      "spatial_signed_42_1200",
+      "spatial_none_42_1200"
+    ],
+    "cohorts": [
+      "ntnu",
+      "meshgraphnets"
+    ],
+    "results": "await evaluator and independent review"
+  }
 }

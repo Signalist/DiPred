@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+逆向重建的源增益为 23.48% 至 63.97%，方向受限的修正预测则与仅允许候选组合的解码器相差不到 0.2%。按来源正交拆开残差图后，热对流与圆柱末段的优劣相反。独立的有符号传播仍待证实。 [源数据、模型及匹配对照](utility_scope/reverse_observer/RESULTS.md) · [成对误差来源诊断](utility_scope/reverse_attribution/RESULTS.md)
+
 **固定基础预测的后续检验。** 在新登记的 10 条热对流轨迹上，三个种子相对固定仿射中心的改善为 −0.16% 至 +0.83%，全部落后于纯历史重训。主种子的整窗微升来自窗均场，末五帧和去均动态误差上升。[训练、独立验证与复现入口](utility_scope/fixed_center/RESULTS.md)
 
 **更新。** 周期剪切流两批与首尔实测的冻结结果均已完成。在这三组上，使用 DiPred 的完整候选未超过容量匹配的纯历史重训。[新数据、全部对照与逐帧曲线](utility_scope/RESULTS.md)
