@@ -1,0 +1,26 @@
+{
+  "finished": [
+    "mixed_xonly_7_1500",
+    "mixed_signed_7_1500",
+    "mixed_raw_7_1500"
+  ],
+  "purpose": "seal third independent full and X-only seeds early",
+  "archived": [
+    "mixed_generic_7_1500_curve.csv"
+  ],
+  "split": {
+    "priority109": [
+      "signed",
+      "xonly"
+    ],
+    "remaining7": [
+      "generic",
+      "blend"
+    ],
+    "remaining109": [
+      "raw",
+      "generic",
+      "blend"
+    ]
+  }
+}

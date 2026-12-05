@@ -1,0 +1,96 @@
+{
+  "candidate": "mixed_signed_42_1500",
+  "models": {
+    "mixed_signed_42_1500": {
+      "tag": "mixed_signed_42_1500",
+      "filename": "mixed_signed_42_1500.pt",
+      "sha256": "157b36a91575746471ab2f839a4257fdc8443e91b51b283217ec959e56945b66",
+      "arm": "signed",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00014365535025717688,
+        "sim_validation": 0.001551928639693756
+      }
+    },
+    "original_signed_42_1500": {
+      "tag": "original_signed_42_1500",
+      "filename": "original_signed_42_1500.pt",
+      "sha256": "37bb39ac3726222c6a2babdd2c5b830524b16da877d9ba49d66a0c45c9df5514",
+      "arm": "signed",
+      "mixture": "original",
+      "seed": 42,
+      "update": 300,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00012345176736137847
+      }
+    },
+    "mixed_xonly_42_1500": {
+      "tag": "mixed_xonly_42_1500",
+      "filename": "mixed_xonly_42_1500.pt",
+      "sha256": "07e22e59c76bb542de9340d7c27d992d425d86f2cd660b9db7b295a013efb28d",
+      "arm": "xonly",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00018263480790968364,
+        "sim_validation": 0.0016529369308348882
+      }
+    },
+    "mixed_raw_42_1500": {
+      "tag": "mixed_raw_42_1500",
+      "filename": "mixed_raw_42_1500.pt",
+      "sha256": "3a5c431ed76c97a8e7efaee310f70cc75ff2be3e51614019b960d8edca7c2a3b",
+      "arm": "raw",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.0001468013062852454,
+        "sim_validation": 0.0015643729855459771
+      }
+    },
+    "mixed_plain_s_42_1500": {
+      "tag": "mixed_plain_s_42_1500",
+      "filename": "mixed_plain_s_42_1500.pt",
+      "sha256": "b266169dc418459143fee49d4e1c45373f91b8a5cde0c2eef2549cddf9945ce7",
+      "arm": "plain_s",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00016316286784482753,
+        "sim_validation": 0.0016951624401049987
+      }
+    },
+    "mixed_blend_42_1500": {
+      "tag": "mixed_blend_42_1500",
+      "filename": "mixed_blend_42_1500.pt",
+      "sha256": "1cfee1852a1cdea53915ecce752807a551be8d23b2ea57b13c8b52242b058fea",
+      "arm": "blend",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00012610373776927492,
+        "sim_validation": 0.0020888983075697826
+      }
+    }
+  },
+  "allowed_panels": [
+    "confirm",
+    "reserve",
+    "foil",
+    "settings",
+    "paired"
+  ],
+  "status": "source-frozen priority comparison"
+}
