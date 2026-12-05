@@ -104,6 +104,20 @@
       "ntnu",
       "meshgraphnets"
     ],
-    "results": "await evaluator and independent review"
+    "results": {
+      "meshgraphnets": {
+        "metric": "physical full-20 MSE, file equal",
+        "n": 8,
+        "windows": 16,
+        "content_unique_against_available": 8,
+        "spatial_signed": 0.001038296,
+        "no_image": 0.001074892,
+        "history_only_retrained": 0.0007703,
+        "plain_strong": 0.000739808,
+        "source_scores_selected": false,
+        "receipt": "utility_scope/reverse_observer/meshgraphnets_absolute.csv"
+      },
+      "ntnu": "Measurement files being acquired with public publisher grants and CRC validation; no eligible scoring status until the coverage receipt."
+    }
   }
 }
