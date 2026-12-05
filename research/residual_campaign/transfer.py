@@ -14,7 +14,7 @@ from common import legal
 from evaluate_v2 import Evaluator
 from fit_state import WEIGHTS, device, restored
 from point import Local
-from state_data import CHECKPOINT, Native, UNIT, acquire, file_hash, unpack
+from state_data import LinearStageRelease, load_one, predict_cached, CHECKPOINT, Native, UNIT, acquire, file_hash, unpack
 from transport import draw, load_flow
 
 ROOT = Path(__file__).resolve().parent
@@ -52,6 +52,8 @@ def issue_panel():
     CACHE.mkdir(exist_ok=True)
     registry=json.loads(PANEL.read_text())
     native=Native()
+    linear=LinearStageRelease()
+    simple=load_one('simple',42)
     direct=restored('direct_long',42)
     norm=torch.load(WEIGHTS/'normalization.pt',map_location='cuda')
     sys.path.insert(0,str(KIT))
@@ -65,14 +67,15 @@ def issue_panel():
     for r in registry['selected']:
         uv,times=source(r,registry['origins'])
         x=uv[:,:,:20].cuda().contiguous()
-        b,feat,_,calls=acquire(native,x)
+        b,feat,lin,calls=acquire(native,x,linear)
+        sim=predict_cached(simple,native,x,b)
         assert calls==4*len(x)
         v=b+UNIT*unpack(direct((feat-norm['mean'])/norm['scale'])[0])
         three=torch.cat((x,torch.zeros_like(x[:,:1])),1).permute(0,2,3,4,1)
         pred=(alt((three-mi)/si)*st+mt)[...,:2].permute(0,4,1,2,3)
         assert torch.isfinite(pred).all() and torch.isfinite(v).all()
         name=r['domain']+'-'+r['file']+'.pt'
-        payload=dict(x=x.cpu(),b=b.cpu(),v=v.cpu(),f=feat.cpu(),fno=pred.cpu(),y=uv[:,:,20:].contiguous())
+        payload=dict(linear=lin.cpu(),simple=sim.cpu(),x=x.cpu(),b=b.cpu(),v=v.cpu(),f=feat.cpu(),fno=pred.cpu(),y=uv[:,:,20:].contiguous())
         torch.save(payload,CACHE/name)
         records.append(dict(domain=r['domain'],file=r['file'],times=times,origins=registry['origins'],
                             cache=name,sha256=file_hash(CACHE/name),input_sha256=hashlib.sha256(x.cpu().numpy().tobytes()).hexdigest(),
@@ -116,12 +119,13 @@ def score():
     mixed=MixedPrior()
     triangular={a:load_generator(a,42) for a in ['haarscore','pixelscore']}
     temporal=Temporal()
+    independent_native=Native()
     point=[]
     # Optional routes enter only at predeclared weights named in the freeze.
     extra=lock.get('fine',[])
     if extra:
         from fine_point import load_fine
-        fine={a:load_fine(a,seed,tag=tag) for a,seed,tag in extra}
+        fine={a+tag:load_fine(a,seed,tag=tag) for a,seed,tag in extra}
     for j,r in enumerate(release['rows']):
         path=CACHE/r['cache']
         assert file_hash(path)==r['sha256']
@@ -135,6 +139,15 @@ def score():
             meta=[dict(split=r['domain'],file=r['file'],origin=o,reference=ref) for o in r['origins']]
             for name,field in [('native',b),('reference',v),('difference',v+diff(z))]:
                 point+=point_metrics(meta,name,field,p['y'],v)
+            if ref=='dipred_direct':
+                for label in ['linear','simple']:
+                    point+=point_metrics(meta,label,p[label],p['y'],v)
+                h=(p['x']-independent_native.mean)/independent_native.std
+                native_members=[]
+                for rep in range(4):
+                    rollout=independent_native.net.rollout(h.repeat(8,1,1,1,1),seed=200000+4*j+rep,sign=1)
+                    native_members.append((rollout*independent_native.std+independent_native.mean).reshape(8,*h.shape)-v)
+                evaluator.ensemble(meta,'stochastic_native',torch.cat(native_members),e,[16,32])
             if extra and ref=='dipred_direct':
                 for name,m in fine.items():
                     point+=point_metrics(meta,'fine_'+name,v+m(z,p['f']),p['y'],v)
@@ -156,12 +169,14 @@ def score():
                 prior=law0.sample(s,32,torch.Generator(device='cuda').manual_seed(30014+j))
                 evaluator.ensemble(meta,name,prior,e,[32])
                 if name=='separable':
+                    evaluator.ensemble(meta,'spatial_mean_separable',prior+diff(z),e,[32])
                     for label in ['pooled','rbf','conditional_time']:
                         evaluator.ensemble(meta,label,temporal.sample(label,z,s,prior),e,[32])
                     for label,(model,nfe) in nets.items():
                         samples=draw(model,z,s,prior,nfe)
                         evaluator.ensemble(meta,label,samples,e,[32])
                         if label=='corr_w72':
+                            evaluator.ensemble(meta,'wide_mean_prior',prior-prior.mean(0)+samples.mean(0),e,[32])
                             point+=point_metrics(meta,'wide_iid',v+samples.mean(0),p['y'],v)
                             alt=draw(model,z,s,torch.cat((prior[:16],-prior[:16])),nfe)
                             point+=point_metrics(meta,'wide_antithetic',v+alt.mean(0),p['y'],v)
