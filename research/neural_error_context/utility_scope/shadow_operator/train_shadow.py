@@ -1,4 +1,4 @@
-import argparse,json,time,os
+import argparse,fcntl,json,time,os
 import numpy as np,pandas as pd,torch
 from shadow_data import HERE,get,ROLES,weights,sha,device
 from shadow_net import Shadow,ARMS
@@ -37,7 +37,18 @@ def train(arm,seed,steps,data,folder=HERE,model_class=Shadow):
             row.update(mse=err.mean().item(),first5=err[:5].mean().item(),last5=err[-5:].mean().item(),inner=inner.item(),update_energy=(hh-raw).square().mean().item(),parameter_rms=z.square().mean().sqrt().item(),step_size=net.step.item(),inner_product=((hh-raw)*(y-raw)).mean().item(),gradient=gn.item(),op_gradient=net.op[0].weight.grad.norm().item(),native_weight=gate.tanh().mean().item())
         row['seconds']=time.perf_counter()-start;history.append(row)
         if step%150==0:pd.DataFrame(history).to_csv(folder/(tag+'_curve.csv'),index=False)
-    with (folder/'runs.jsonl').open('a') as out:out.write(json.dumps(dict(tag=tag,arm=arm,steps=steps,params=sum(x.numel() for x in net.parameters()),seconds=time.perf_counter()-start,weights=sha(folder/(tag+'.pt')),code=sha(HERE/'shadow_net.py')))+'\n')
+    receipt = dict(tag=tag, arm=arm, steps=steps, params=sum(x.numel() for x in net.parameters()),
+                   seconds=time.perf_counter()-start, weights=sha(folder/(tag+'.pt')),
+                   code=sha(HERE/'shadow_net.py'))
+    with (folder/'runs.jsonl').open('a+') as out:
+        fcntl.flock(out, fcntl.LOCK_EX)
+        out.seek(0)
+        previous = [json.loads(line) for line in out if line.strip()]
+        out.seek(0)
+        out.truncate()
+        for row in [entry for entry in previous if entry['tag'] != tag] + [receipt]:
+            out.write(json.dumps(row)+'\n')
+        out.flush()
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--seeds',nargs='+',type=int,default=[42]);ap.add_argument('--arms',nargs='+',default=ARMS);ap.add_argument('--steps',type=int,default=900);a=ap.parse_args()
     device();d={}
