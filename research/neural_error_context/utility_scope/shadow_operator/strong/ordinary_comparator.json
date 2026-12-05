@@ -1,0 +1,32 @@
+{
+  "center": "strong",
+  "models": {
+    "no_update_42_900": {
+      "sha256": "3ce0aa296ded87e311bc3bc5980ea51cc7a85bcf66d4de437ebf665edb548f96",
+      "step": 900,
+      "arm": "no_update",
+      "budget": 900
+    }
+  },
+  "source_only": true,
+  "weights_file": "no_update_42_900.pt",
+  "source_risks": {
+    "source_selection": 0.0001385907770175739,
+    "sim_validation": 0.0013287893670868318
+  },
+  "common": 0.0007336900720522028,
+  "equivalence_full_vs_no_support": 0.0,
+  "ff6_not_used": true,
+  "implementation": {
+    "shadow_net.py": "245e6603ea3a6e98747f478be0c4b54d30f698f734844059226aa91bff6503d3",
+    "no_support.py": "e16fb8ab13eaec84e618823989c13f05efc6769062f25ebb117de6ea1724f158",
+    "issue_shadow.py": "d1be937a8adbb80b3d25249a4bcb1aea960c7e84b05e9cfdd7656ae5680a696b",
+    "core.py": "8bd663f0da517c57e52f80353ac3e7e964f6df9c6837bea614ea61e87ff7fe94"
+  },
+  "history_checkpoint_ids": {
+    "signed_42_1200.pt": "b5910177c7f2f260ac1bd46a6c30be72402a39853a3004a0c09f7db40c273494",
+    "affine_matched_42_1200.pt": "9b247daab54ca0f4af4a55d1975638b3828fdf7615a9660538f9eaf94d80840d",
+    "bank": "e4d2525993a23cd73d4eba1d719f3bca8ecb6e1d1352afc0b84d736389e6f0b5",
+    "implementation": "83b353da3229fc0700f85fad8c43b7372244bfdb0cf2ad3327f4040457ed854f"
+  }
+}
