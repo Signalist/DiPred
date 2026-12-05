@@ -71,6 +71,7 @@ class CoupledGenerator(nn.Module):
         super().__init__()
         self.haar = arm.startswith('haar')
         self.static = arm.endswith('static')
+        self.risk_only = arm.endswith('risk')
         self.decoupled = arm.endswith('uncoupled')
         self.encoder = nn.Sequential(nn.Conv2d(162,width,2,stride=2),nn.SiLU(),
                                      nn.Conv2d(width,width,3,padding=1),nn.SiLU())
@@ -83,7 +84,13 @@ class CoupledGenerator(nn.Module):
             nn.init.zeros_(head.bias)
 
     def context(self,z,s):
-        return self.encoder(torch.cat((z, s.flatten(1,2).clamp_min(1e-7).log()),1))
+        log_scale=s.clamp_min(1e-7).log()
+        if self.risk_only:
+            t=log_scale-log_scale.mean(2,keepdim=True)
+            dx=F.pad(log_scale[...,1:]-log_scale[...,:-1],(1,0))
+            dy=F.pad(log_scale[...,1:,:]-log_scale[...,:-1,:],(0,0,1,0))
+            z=torch.cat((log_scale.mean(2),t.flatten(1,2),dx.flatten(1,2),dy.flatten(1,2)),1)
+        return self.encoder(torch.cat((z,log_scale.flatten(1,2)),1))
 
     def apply_transform(self,x,ctx,inverse):
         n, _, h, w = ctx.shape

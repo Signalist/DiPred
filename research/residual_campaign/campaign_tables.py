@@ -22,7 +22,7 @@ def paired(a,b):
 
 def pairs(data,keys,metric,comparisons):
     out=[]
-    for labels,g in data.groupby(keys):
+    for labels,g in data.groupby(keys if len(keys)>1 else keys[0]):
         labels=(labels,) if isinstance(labels,str) else labels
         values=g.groupby(['arm','file'])[metric].mean().unstack(0)
         for candidate,comparator in comparisons:

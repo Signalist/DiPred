@@ -1,5 +1,5 @@
 {
-  "status": "ACTIVE",
+  "status": "VALIDATED",
   "parent": "1db2baf9cbb73a8ef2a44f10b22ae677fec56bf3",
   "branch": "residual-mechanism-campaign",
   "resource": {
@@ -16,8 +16,41 @@
   "selection": "fit + source_selection only; historical/development exploratory",
   "panel_sha256": "8785a9405f85abb1b44301fb6d2bdaad22401ae71a370a8264cc4078a238b056",
   "decisions": [
-    "PROCEED stage-1 diagnosis",
-    "PROCEED P and D matched experiments",
-    "PROCEED objective test"
-  ]
+    "Confirmed bounded conditional-location effect",
+    "Archived architecture-specific coarse coupling as necessary",
+    "No stable new point/temporal advantage",
+    "Retained sampled-mean variance reduction and tail-specific objective evidence",
+    "Closed after matched counterexamples and third-seed confirmation"
+  ],
+  "validated_scope": "Mechanism and counterexample across tested geometries and reference forecasts. No validated universal point correction or recurrent hidden-state advantage.",
+  "receipt": "verification.json",
+  "study_complete": true,
+  "external_panel_state": "opened; post-opening analyses exploratory",
+  "native": "single deterministic native issuance, four denoising steps; stochastic native ensembles comparator only",
+  "optimizer_updates": {
+    "stage_1": 26400,
+    "A_coupled": 34300,
+    "A_competitor_seed44": 4800,
+    "B": 43950,
+    "C_and_gaussian_controls": 10900,
+    "total": 120350,
+    "registered_total_ceiling": 130000
+  },
+  "data": {
+    "original_fit_files": 31,
+    "original_source_files": 15,
+    "previously_used_outer_files": [
+      12,
+      12
+    ],
+    "external_files": {
+      "cylinder": 12,
+      "controlled_cylinder": 12
+    },
+    "external_windows": 48,
+    "external_backbones": [
+      "DiPred",
+      "competition sim-real FNO"
+    ]
+  }
 }

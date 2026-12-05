@@ -1,0 +1,18 @@
+{
+  "model": "correlated_72_full",
+  "advance": true,
+  "reference": "correlated_prior",
+  "step": 4800,
+  "width": 72,
+  "nfe": 4,
+  "members": 32,
+  "source_gain": 12.66816982715817,
+  "lo": 5.887337810598036,
+  "hi": 19.67192827663249,
+  "seeds": [
+    42,
+    43
+  ],
+  "select": "minimum source Q1\u20133 among full widths at 4800; no transfer or outer labels used",
+  "compare": "K32 matched priors and old analytic scalar; paired file intervals; no outer retuning"
+}

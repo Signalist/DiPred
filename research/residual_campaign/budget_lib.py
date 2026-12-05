@@ -4,14 +4,18 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OLD = Path(os.environ.get('DIPRED_BUDGET_RESEARCH', HERE.parents[2] / 'DiPred-observed-wake-modes' / 'research'))
-if not (OLD / 'conditional_residual_transport' / 'transport.py').exists():
-    OLD = HERE.parent
+# In a complete checkout, use its versioned historical modules. Sparse
+# experiment worktrees use a sibling full checkout or an explicit override.
+OLD = Path(os.environ.get('DIPRED_BUDGET_RESEARCH', HERE.parent))
+if not (OLD/'conditional_residual_transport'/'transport.py').is_file():
+    if 'DIPRED_BUDGET_RESEARCH' in os.environ:
+        raise FileNotFoundError(OLD/'conditional_residual_transport'/'transport.py')
+    OLD = HERE.parents[2]/'DiPred-observed-wake-modes'/'research'
 for folder in ['conditional_residual_transport', 'residual_joint_law', 'full_field_context',
                'reference_error_states', 'local_wave_crossings', 'signed_error_dynamics',
                'local_error_source', 'observed_wake_modes', 'residual_state_20x20'][::-1]:
     sys.path.insert(0, str(OLD / folder))
-sys.path.append(str(OLD.parent.parent))
+sys.path.extend([str(OLD.parent),str(OLD.parent.parent)])
 import torch
 from torch import nn
 from transport import ResidualVelocity, ROOT, draw

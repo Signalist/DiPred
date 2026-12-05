@@ -1,10 +1,11 @@
 """Lock an issue-only panel by metadata without opening either field or outcome."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DY = ROOT.parents[3] / 'DiPred-DY/research'
+DY = Path(os.environ.get('DIPRED_DY_RESEARCH', ROOT.parents[3] / 'DiPred-DY/research'))
 DOMAINS = ['cylinder', 'controlled_cylinder']
 
 

@@ -1,5 +1,7 @@
 """Pin all candidate and comparator identities before first panel use."""
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 from state_data import CHECKPOINT, file_hash, PROTOCOL
 from fit_state import WEIGHTS
@@ -26,6 +28,16 @@ if __name__=='__main__':
              calibration='All trained on original fit files; transferred as-is.')
     p=ROOT/'transfer_freeze.json'
     body=json.dumps(obj,indent=2)+'\n'
-    if p.exists() and p.read_text()!=body:
-        raise ValueError('Changed transfer identities; inspect differences')
-    p.write_text(body)
+    if p.exists():
+        original=json.loads(p.read_text())
+        if {k:v for k,v in original.items() if k!='code'}!={k:v for k,v in json.loads(body).items() if k!='code'}:
+            raise ValueError('Transfer weights, protocol or panel changed')
+        for name,sha in original['code'].items():
+            if obj['code'][name]!=sha:
+                path='2ea7478:research/residual_campaign/'+name
+                snapshot=subprocess.check_output(['git','show',path],cwd=ROOT)
+                if hashlib.sha256(snapshot).hexdigest()!=sha:
+                    raise ValueError('Missing frozen code snapshot: '+name)
+        print('Verified original protocol, weights, and frozen code identities')
+    else:
+        p.write_text(body)

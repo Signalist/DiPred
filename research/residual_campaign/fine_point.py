@@ -5,9 +5,9 @@ from torch import nn
 from torch.nn import functional as F
 ROOT = Path(__file__).resolve().parent
 UNIT=.02
-ARMS=('physical','fine','coarse','unsigned','amplitude','contrast','detail','unrestricted','magnitude','fine_time','physical_time','coarse_time','probe_joint','probe_detached')
+ARMS=('physical','fine','coarse','unsigned','amplitude','contrast','detail','unrestricted','magnitude','fine_time','physical_time','coarse_time','probe_joint','probe_detached','aware_physical','aware_coarse','aware_fine','static')
 
-def fields(z, f):
+def fields(z, f,absolute=False):
     n=len(z)
     hist, ref, cor=z[:,2:].reshape(n,3,2,20,32,64).unbind(1)
     lag=hist[:,:,[19,18,15,11]].flatten(1,2).unsqueeze(2).expand(-1,-1,20,-1,-1)
@@ -15,6 +15,10 @@ def fields(z, f):
     t=torch.linspace(0,1,20,device=z.device)[None,None,:,None,None].expand(n,1,20,32,64)
     phys=torch.cat((lag,ref,cor,diff,t),1).transpose(1,2).reshape(-1,15,32,64)
     stages=F.pixel_shuffle(f[...,128:].permute(0,1,4,2,3).reshape(-1,192,8,16),4)
+    if absolute:
+        obsmean=z[:,:2,None].expand(-1,-1,20,-1,-1).transpose(1,2).reshape(-1,2,32,64)
+        raw=F.pixel_shuffle(f[...,:128].permute(0,1,4,2,3).reshape(-1,128,8,16),4)
+        phys=torch.cat((phys,obsmean,raw),1)
     return phys, stages
 
 def local_part(h):
@@ -30,7 +34,7 @@ class FinePoint(nn.Module):
         super().__init__()
         if arm not in ARMS: raise ValueError(arm)
         self.arm=arm
-        self.mode=arm.split('_time')[0]
+        self.mode=arm.split('_time')[0].replace('aware_','')
         if arm.endswith('_time'):
             from point import Local,ROOT as JOINT
             self.prior=Local('difference')
@@ -38,7 +42,7 @@ class FinePoint(nn.Module):
             self.prior.requires_grad_(False)
         self.register_buffer('mean',torch.zeros(1,12,1,1))
         self.register_buffer('scale',torch.ones(1,12,1,1))
-        self.encoder=nn.Sequential(nn.Conv2d(27,16,1),nn.SiLU(),
+        self.encoder=nn.Sequential(nn.Conv2d(37 if arm.startswith('aware_') else 27,16,1),nn.SiLU(),
             ReplicatedConv(16,16,3),nn.SiLU())
         self.head=nn.Conv2d(16,2,1)
         nn.init.zeros_(self.head.weight)
@@ -53,11 +57,16 @@ class FinePoint(nn.Module):
             s=(clock-clock.mean(1,keepdim=True)).flatten(0,1)
         if self.mode=='physical':
             q=p[:,8:14]
+            if self.arm.startswith('aware_'):
+                q=torch.cat((p[:,17:21],p[:,10:12]),1)
             pad=F.pad(q,(1,1,1,1),mode='replicate')
             s=torch.cat(((pad[:,:,1:-1,2:]-pad[:,:,1:-1,:-2])*.5,
                          (pad[:,:,2:,1:-1]-pad[:,:,:-2,1:-1])*.5),1)
         elif self.mode=='coarse':
             s=F.interpolate(F.avg_pool2d(s,4,4),scale_factor=4,mode='nearest')
+        elif self.arm=='static':
+            clock=s.reshape(-1,20,12,32,64)
+            s=clock.mean(1,keepdim=True).expand_as(clock).flatten(0,1)
         elif self.arm=='unsigned':
             s=s.abs()
         elif self.arm=='magnitude':
@@ -82,7 +91,7 @@ class FinePoint(nn.Module):
         return UNIT*out,hidden
 
     def forward(self,z,f):
-        p,s=fields(z,f)
+        p,s=fields(z,f,self.arm.startswith('aware_'))
         with torch.autocast(z.device.type,dtype=torch.bfloat16,enabled=z.device.type=='cuda'):
             d,_=self.from_fields(p.half().float(),s.half().float())
         pred=d.reshape(len(z),20,2,32,64).transpose(1,2)

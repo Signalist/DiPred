@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "fine_checks.py", line 75, in <module>
+    replay(a)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "fine_checks.py", line 50, in replay
+    assert errors['output_physical_max']<1.e-5
+AssertionError

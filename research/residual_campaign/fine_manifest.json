@@ -1,0 +1,101 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "batch": 4,
+  "code": {
+    "fine_checks.py": "d95afad0da3cea238eff0ae846934cb8a073f122b325a6db83fd9d224cfaf5cf",
+    "fine_cost.py": "03146bc6f937f6423cff0f55435a388cbad319be84351e90f715d0839fe9090e",
+    "fine_eval.py": "8d62334ab8b9ebfcc84c4c40d3d8ed9fb818ead8bd024bca969fd7310fad6f8f",
+    "fine_infer.py": "2cb90d14eb589edd8e4c80687955bcdd2eabd89d500e2c81b995760f2fd7390f",
+    "fine_phase.py": "311b9d77580b1aecc941d64f93b3cae4c104db142b8c2730c667119dc63388fd",
+    "fine_point.py": "ac34e412132fb8f5f1d368a5c4186e07abb5d43a647be2f8abba4ca1ea6b7ba9",
+    "fine_stage_overlap.py": "c57baaf7df956b00df4a92c047b22e4285b96495074eca568df615143e9ddfa8",
+    "fine_tables.py": "c042ac613736026af93e03590a57f88082be92dc011e9ddf75d43dac63569bd8",
+    "fine_train.py": "37d24a4b856249ee63055f3d060a53c4360e332b7aa6e7b94e30b04e528efa7b"
+  },
+  "cuda": "12.0",
+  "direct_normalizer": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+  "direct_weights": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+  "fit_files": 31,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "max_per_window_mean_mse_change_centered_model": 2.0000000001399107e-11,
+  "micro_steps": 150,
+  "normalization": {
+    "mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ]
+  },
+  "output_frames": 20,
+  "parent": "1db2baf9cbb73a8ef2a44f10b22ae677fec56bf3",
+  "parent_code": {
+    "common": "12cb8f8e38cb7e2a1f4187eb0a4908c78e663bded283d8e8fabe7ce1d23aeca5",
+    "evaluate": "5abe918152c2dcd9e3272344fe05a48e6019a912c7af0e7dddb32e287ab491cb",
+    "fit_state": "78e97328c65629c6dea37a92403f9c14e40a11995181b488768f1c629011b8ae",
+    "flow": "ad4f1e5635a1b51dfd578d7ac85f9df334a4044e84e6dd9fd81905a7d2f42f96",
+    "point": "59d09b00070614cb0bcbb128ba38a3cc6230ffe754ac8736e3afc6fc1bac4f6e",
+    "state_data": "a728a2d29b474d8bd9a425ea7168b63033516dd1c8f14fc04232fea4cf287721"
+  },
+  "raw_caches": {
+    "development": "d3b89f43968ff8c79201b81fce11336cd4ec77bc8028899b58183c2d197d230d",
+    "fit": "0c867817c3cb8bae0dbff026b3ffe6c258595132bf8fb8bba69f526214996c5f",
+    "historical": "6195066301a2b8cbaebc6cee21a980df51a53d3b36084557e5787959500112c6",
+    "source_selection": "614dea6d5652038659c35397bea83747e0961bfbac12365a043b5fc960d62ae9"
+  },
+  "reference_caches": {
+    "development": "3cbce2a18ff69b7249b2ab2f5f3163c92c00fbbdb6fbc8dd10de57aa4c098670",
+    "fit": "23550fd1638f3a56003086185722936078c4d3e1cd7d0edbcf8ba0797b4821cb",
+    "historical": "7890138a4e717cdbfa27143ee049eb382e1ba897b7216e254c5a8c942120e0d3",
+    "source_selection": "8429cf241469bfec29d326fb47c1296244ffc322b53d8f9d8e663cf0c6d3280e"
+  },
+  "sampler": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "source_head_at_verification": "2ea74787f8b99c1e97bade1f54caf1a41c78abce",
+  "spatial_shape": [
+    32,
+    64
+  ],
+  "split_hashes": {
+    "development": "d65a33eef5ede4066f27d96966ebfac3ff9cfe5d3163cff763885dadb35da203",
+    "fit": "f75a06ae06a20830d0bfde2945dd3895a719de5e105262225d8ac7efce52af93",
+    "historical": "2eb5bd829548fcd482bda7f054758bb4adfb115008af980439b83797ddbb209a",
+    "source_selection": "175e097bc9db7c228db7b7d841e9c22f095edcbcc92e35b385c3ca2523a453b5"
+  },
+  "steps": 43800,
+  "torch": "1.14.0a0+44dac51",
+  "train_windows": 899,
+  "weights": {
+    "fine_amplitude_42.pt": "76ec01904d0a0b8e8802681db06dd290baa663d36dedbc5914dbf71d91f958dc",
+    "fine_aware_coarse_42.pt": "1df3be2f72fb4827377e6e77d4cfba5a0dd966deb1777b0d955a13b1e93b1848",
+    "fine_aware_fine_42.pt": "8f7be5ad514bfa7738039ceae233858e9dee907df4a81c0ed80e8d2f8c3e17a9",
+    "fine_aware_physical_42.pt": "191c6d77c5164e03c12bc4d1eaf64dfc3800973dc5ab88eba4b1a7c04e4e7ea0",
+    "fine_coarse_109_long.pt": "7b9cbe472ddd5062086dbef99231241ac888fdb03a6ed4ddf120e191ee42f6fa",
+    "fine_coarse_42.pt": "9d33a0c8282459da60c4f2d9890a5bed476604392cd30a5e79f1a7049c6b7a1c",
+    "fine_coarse_42_long.pt": "36d429108908b753072f506eb404a057d123bd7ad267ce9a1d7b56b64b4e9a99",
+    "fine_coarse_7_long.pt": "da383319021b8d714843bf588aab6861cb090f8790f28262926035c567e55e39",
+    "fine_coarse_time_42.pt": "2d486ae939537675ce3336cad9f8071840606f1b172392f0d120e0436e434c6d",
+    "fine_contrast_42.pt": "9ba57b61c28ae300efd95174d9aa6ea2675980d62bc70dad0e5a075ddc448fee",
+    "fine_fine_109_long.pt": "1dad16fb2e1fb8737b3fa177631981857b1c7cc9b648c1942c23016ba67e46b2",
+    "fine_fine_42.pt": "cd5458c873258be23b1ab5baa72f04a2595e491f2606c4f6ffcd6938c22006b3",
+    "fine_fine_42_long.pt": "be15e2e44d1b666513144a36d1c47f934ec826461ddbacd570a6f5d5c49cabf9",
+    "fine_fine_7_long.pt": "2c9e87ba54b0e78e4417215c4a07fd03ba934691d6a1993b044f3bdc6f82025a",
+    "fine_fine_time_42.pt": "eecf0f6a48601f60f9291403b55468f2948134b3e52c98cbb1d0e7d80909468b",
+    "fine_magnitude_42.pt": "2ec11d85decbb0aefd1b6ac640e68ff5ad4d24a1d2a044a738d1f966432b04d1",
+    "fine_physical_109_long.pt": "a69273e60bc2a3a96f27a3134b6a6de955b7875ffa84b63bfaab6027777997d1",
+    "fine_physical_42.pt": "d02a171ee776e0643211d26d9d4f745acfe14873fc05eda4cf6e1b8f49053ba1",
+    "fine_physical_42_long.pt": "12773eb5358dbb0e0488960681a1a558b609bc998078a99920973eb86e96308e",
+    "fine_physical_7_long.pt": "270f3a60a7b78ce3088a4700d622dd639c5e11c16eb7b7de384114747a813111",
+    "fine_physical_time_42.pt": "3549ad208bc86885bb61c5c1aa099ca613210937296424f78fc24214c57f5802",
+    "fine_probe_detached_42.pt": "26a7c1b2054266f279fcf1109cc2effed45fdc9aee01bb19c2e9f9c543de5a11",
+    "fine_probe_joint_42.pt": "fe8790e115d8a31f427805f58b2ae2252c4d35310d9d3e04ca67fb7f1a91f334",
+    "fine_static_42.pt": "9bd26fc36852c1a732322cb843231acd4ddeba0b7ba1f48bff29fdfa404dcbc8",
+    "fine_unsigned_42.pt": "cb9c17e3f4277aef7312ab4110e16724d9b9f9fac19adbb7f4613d9281660ac7"
+  }
+}

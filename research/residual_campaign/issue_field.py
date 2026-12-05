@@ -1,4 +1,4 @@
-"""Issue physical velocity from observed fields for endpoint and Gaussian controls."""
+"""Issue physical velocity for endpoint-score and temporal Gaussian controls."""
 import argparse
 import numpy as np
 import torch
@@ -12,24 +12,38 @@ from temporal_control import Temporal
 from transport import draw
 
 
-@torch.inference_mode()
-def issue(x,arm,model_seed,members,draw_seed):
-    if x.ndim!=5 or x.shape[1:]!=(2,20,32,64) or members<1: raise ValueError('Invalid issue shape or members')
-    device()
-    norm=torch.load(WEIGHTS/'normalization.pt',map_location=x.device)
-    b,f,_,calls=acquire(Native(),x.contiguous())
-    assert calls==4*len(x)
-    v=b+UNIT*unpack(restored('direct_long',42)((f-norm['mean'])/norm['scale'])[0])
-    z=legal(x,b,v)
-    law=Law('separable'); s=law.scale(z)
-    e0=law.sample(s,members,torch.Generator(device=x.device).manual_seed(draw_seed))
-    if arm in ('joint','local'):
-        e=draw(objective(arm,model_seed),z,s,e0,2)
-    elif arm in ('pixel','regions'):
-        e=model_from(arm,model_seed)(z,s)[None]+e0
-    else:
-        e=Temporal().sample(arm,z,s,e0)
-    return v[None]+e
+class FieldIssue:
+    def __init__(self,arm,model_seed=42):
+        device()
+        self.native=Native()
+        self.direct=restored('direct_long',42)
+        self.norm=torch.load(WEIGHTS/'normalization.pt',map_location='cuda')
+        self.law=Law('separable')
+        self.arm=arm
+        if arm in ('joint','local'):
+            self.net=objective(arm,model_seed)
+        elif arm in ('pixel','regions'):
+            self.net=model_from(arm,model_seed)
+        elif arm in ('pooled','rbf','conditional_time'):
+            self.temporal=Temporal()
+        else:
+            raise ValueError(arm)
+
+    @torch.inference_mode()
+    def predict(self,x,members=32,draw_seed=42):
+        if x.ndim!=5 or x.shape[1:]!=(2,20,32,64) or members<1: raise ValueError('Invalid issue shape or members')
+        b,f,_,calls=acquire(self.native,x.contiguous())
+        assert calls==4*len(x)
+        v=b+UNIT*unpack(self.direct((f-self.norm['mean'])/self.norm['scale'])[0])
+        z=legal(x,b,v);s=self.law.scale(z)
+        e0=self.law.sample(s,members,torch.Generator(device=x.device).manual_seed(draw_seed))
+        if self.arm in ('joint','local'):
+            e=draw(self.net,z,s,e0,2)
+        elif self.arm in ('pixel','regions'):
+            e=self.net(z,s)[None]+e0
+        else:
+            e=self.temporal.sample(self.arm,z,s,e0)
+        return v[None]+e
 
 
 if __name__=='__main__':
@@ -41,4 +55,5 @@ if __name__=='__main__':
     p.add_argument('--draw-seed',type=int,default=42)
     a=p.parse_args()
     x=torch.as_tensor(np.load(a.observed,allow_pickle=False),device='cuda',dtype=torch.float32)
-    np.save(a.output,issue(x[None] if x.ndim==4 else x,a.arm,a.model_seed,a.members,a.draw_seed).cpu().numpy())
+    forecast=FieldIssue(a.arm,a.model_seed).predict(x[None] if x.ndim==4 else x,a.members,a.draw_seed)
+    np.save(a.output,forecast.cpu().numpy())
