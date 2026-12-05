@@ -46,7 +46,7 @@ def train():
     z,s,a,rows=prepare('fit',law)
     x,vscale,va,vr=prepare('source_selection',law)
     weight=linear_weights('cuda')[:3]
-    unit=torch.load(ROOT.parent/'conditional_residual_transport/audit_scalar.pt')['query_unit'][:3]
+    unit=torch.load(ROOT.parent/'conditional_residual_transport/audit_scalar.pt')['query_unit'][:3].cuda()
     with torch.no_grad():
         w=matrix(vscale[:,None]*weight)
         sd=((law.cy@w@law.tx)*w).sum((-1,-2)).clamp_min(1e-16).sqrt()
