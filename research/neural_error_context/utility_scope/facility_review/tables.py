@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 from review_facility import HERE,PRIMARY,SPATIAL,gain,REV
-ORDINARY=['native','simple_refit','plain_strong_900','linear','fforma6','empirical','H','T','wide_antithetic32','mix_expanded_global','mix_expanded_ridge','mix_expanded_logit','obs_expanded_affine_42_1200','obs_expanded_direct_42_1200']
+ORDINARY=['native','simple','simple_refit','strong','plain_strong_900','linear','fforma6','empirical','H','T','wide_antithetic32','mix_expanded_global','mix_expanded_ridge','mix_expanded_logit','obs_expanded_affine_42_1200','obs_expanded_direct_42_1200']
 def panel(role):
     folder=HERE/f'{role}_paired.csv.gz'
     if not folder.exists():return
