@@ -1,0 +1,35 @@
+{
+  "scope": "Source fitting and validation, before evaluating five previously used cohorts",
+  "candidates": [
+    "mean",
+    "last",
+    "drift",
+    "level_ar",
+    "increment_ar",
+    "spectral",
+    "native",
+    "strong",
+    "H",
+    "empirical",
+    "BIV"
+  ],
+  "artifacts": {
+    "combine_stack11.json": "cb65343ee125340b9c03b73640f8161a0b58471a789a19174899f304b2a40e7e",
+    "combine_stack6.json": "ccb7a5892a748c49785d180adc5a8c2eccc8e4bb968f340f0d8b02dadbda8c25",
+    "combine_fforma6.json": "956edb541b5c839c8c0a97bc0cd7307712e1e15fcc63dd4b6e8b60057bdaec82",
+    "combine_fforma11.json": "483274dfe4bd91fb5f0dd2dbd2ff215aa10c7081fdb56ca9bbbb00cc62d01f80",
+    "combine_constants.json": "77a26653fc55ea07e5fc775f35e113f80a344006c780d5536c16660b82621e21",
+    "combine_model.py": "ad5b85e96f95e6b80b2421dab0a0d5a20a0a1ee2cd32c9513f3262276c8459f9",
+    "combine_data.py": "3697e569702bd0e87e054d46db5a123feafbd7a6d85f2fa6b8a4e36ce12ae1cc",
+    "combine_fit.py": "bf1b7811671ef241b7c3b0c4af71cbda89c915e669f84ba3e57072ef86714ba3",
+    "combination_cache.json": "0176641ec192ec07d2a2e8cc547a3a0c14ac6805befda80dbe8781b8a89ed24f",
+    "COMBINATION_PROTOCOL.md": "e4d1bf57d489344c75c4875ccb8a6651e470267b932418280ba455ba5d7d8a57"
+  },
+  "frozen_dependencies": {
+    "reference/history_adapt/history.py": "97d1b60d3e457b00757251b1c43c58ce92b022e72714cf45f0697dc57bacf486",
+    "reference/history_adapt/readout_parts.py": "63b724943d7a74eb8726732a3c504054211796b4da9771e04986545b65d08ae1",
+    "reference/history_adapt/learned_risk_42.pt": "e21fce5da547b9dea14d8230d1e18c1f7566d6774caf934245de7d6871932bc3",
+    "mean/mean_model.py": "bc9e31ad3decc61af37b81da36f40ef20ad7f74f31b37fe50b45e66868dfacf7",
+    "mean/biv_42_2250.pt": "1b796d85bd133568f757aa30dbcce77405a97a09dbbabd46228a10b88a6ef0c0"
+  }
+}

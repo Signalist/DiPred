@@ -1,0 +1,32 @@
+{
+ "max_cached_meta_deviation": 0.0,
+ "fforma6_risk_error": 0.0,
+ "stack6_risk_error": 3.637978807091713e-12,
+ "fforma11_risk_error": 1.8189894035458565e-12,
+ "stack11_risk_error": 2.7284841053187847e-12,
+ "fforma6_standalone_deviation": 0.0,
+ "stack6_standalone_deviation": 0.0,
+ "median6_standalone_deviation": 0.0,
+ "synapse6_standalone_deviation": 0.0,
+ "cov6_standalone_deviation": 0.0,
+ "H_standalone_deviation": 0.0,
+ "empirical_standalone_deviation": 0.0,
+ "measured_inputs": {
+  "cuts": [
+   10,
+   12
+  ],
+  "horizon": 8,
+  "total_observed": 20
+ },
+ "empirical_vs_q_mse": 8.483190867991652e-06,
+ "stack_logit_gradient_finite_difference_max": 8.656850362693137e-16,
+ "dependencies": {
+  "residual_joint_law/law_all.pt": "41afc8c5132cdfa561b7cffc2c4662a156fdde471e0c67440699bc6cb144f7f1",
+  "full_field_context/risk_Lwide_42.pt": "3937be879d5c81161f894222b69749e2c2088a32ea51de0743e90b523aa09e07",
+  "residual_state_20x20/weights/direct_long_42_best.pt": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+  "residual_state_20x20/weights/normalization.pt": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+  "reference_error_states/inputs.json": "aedc560431138048e05b46da148130fcefb0bbb24673422931e79166566fcc55",
+  "residual_state_20x20/results/cache.json": "cca9df15060f7ec101376d3989a42a3e6fe5d4180570f16d7642cb9f757514d8"
+ }
+}
