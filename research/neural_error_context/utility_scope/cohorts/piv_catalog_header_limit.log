@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "piv_catalog.py", line 45, in <module>
+    if __name__=='__main__':run()
+  File "piv_catalog.py", line 37, in run
+    records=inspect_zip(url,size)
+  File "piv_catalog.py", line 17, in inspect_zip
+    magic,disk,cdisk,nlocal,n,size_cd,offset,comment=struct.unpack('<4s4H2IH',e);assert magic==b'PK\x05\x06' and comment==0 and size_cd<1_500_000
+AssertionError

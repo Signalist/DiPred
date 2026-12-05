@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "seoul_issue.py", line 102, in <module>
+    x,y,rows=seoul_iteration();print(rows[0],x['x'].shape,y.shape)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "seoul_issue.py", line 81, in seoul_iteration
+    lock=verify_seoul();dst=LOCAL/'seoul'/'issued.pt';met=dst.with_suffix('.json');plan=json.loads((ROOT/'seoul_reservation.json').read_text())
+  File "seoul_issue.py", line 37, in verify_seoul
+    for ph,v in spec['registered_roles'].items():assert verified(ph)==v
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/cohorts/panel_data.py", line 34, in verified
+    if file_hash(REPO/p)!=h:raise ValueError('Changed model or protocol: '+p)
+ValueError: Changed model or protocol: research/neural_error_context/utility_scope/cohorts/reserve_panel.py
