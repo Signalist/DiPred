@@ -66,9 +66,9 @@ def run(role):
     w=wins.reset_index();w.to_csv(HERE/f'{role}_window_means.csv.gz',index=False)
     base=w.query("arm=='fforma6'")[['file','origin','mse']].rename(columns={'mse':'base'})
     check=w.merge(base,on=['file','origin'],validate='many_to_one')
-    rebuilt=check.base+check.energy-2*check.dot
+    rebuilt=check.base+check.energy-2*check['dot']
     max_rel=((rebuilt-check.mse).abs()/check.mse.clip(lower=1e-16)).max()
-    assert np.max(abs(rebuilt-check.mse)/np.maximum(check.base+check.energy+2*abs(check.dot),1e-12))<1e-5
+    assert np.max(abs(rebuilt-check.mse)/np.maximum(check.base+check.energy+2*abs(check['dot']),1e-12))<1e-5
     ident.update(arms=ns,law_arms=q.arm.nunique(),max_mse_decomposition_rel=float(r.max()),max_rel_to_mse_algebra=float(max_rel))
     assert not q.duplicated(['file','origin','arm','query']).any()
     assert q.groupby(['file','origin','arm'])['query'].nunique().eq(6).all()
