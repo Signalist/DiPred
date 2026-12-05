@@ -26,6 +26,13 @@ def run(phase):
     assert points[METRICS].notna().all().all()
     assert points.groupby(['file','origin','arm']).lead.apply(lambda s:sorted(s)==list(range(1,21))).all()
     assert laws.groupby(['file','origin','arm'])['query'].nunique().eq(6).all()
+    primary='fixed_signed_42' if phase=='convection' else 'field_42'
+    display=DISPLAY if phase!='convection' else {'native':'DiPred','fforma6':'FFORMA (6)','empirical':'Inverse error','fixed_history_42':'History refit','matched_affine_1200':'Matched affine','fixed_signed_42':'Frozen center + signed update'}
+    if phase=='convection':
+        # The source lineage receipt records overlap independently of any score.
+        import json
+        receipt=json.loads((ROOT/'cohorts/rayleigh/content.json').read_text())
+        if receipt['unique_after_rule']!=receipt['originals_registered']:raise ValueError('Use reviewed convection alias list before scoring sensitivity')
     whole=[];ratios=[];regimes=[];probs=[];curves=[]
     for scope in ('registered','content_screened'):
         df=points if scope=='registered' else points[~points.file.isin(excluded)]
@@ -38,7 +45,7 @@ def run(phase):
         core['windows']=df[['file','origin']].drop_duplicates().shape[0]
         whole.append(core.reset_index().assign(scope=scope))
         tab=f.mse.unstack()
-        a=tab.field_42
+        a=tab[primary]
         for k in tab:
             ref=tab[k];d=dict(percent=100*(1-a.mean()/ref.mean()),wins=int((a<ref).sum()),files=len(ref))
             # Descriptive paired file resampling. Re condition is not independently resampled.
@@ -58,7 +65,7 @@ def run(phase):
     for what in ('mse','native_gain'):
         fig,ax=plt.subplots(figsize=(10,4),layout='constrained')
         z=cs if what=='mse' else 100*(1-cs.div(cs.native,axis=0))
-        for k,title in DISPLAY.items():
+        for k,title in display.items():
             ax.plot(z.index,z[k],label=title,marker='o',ms=2.6,lw=1.7)
         ax.set(xlabel='Forecast lead (frames)',ylabel=('Physical velocity MSE' if what=='mse' else 'MSE reduction vs DiPred (%)'),xticks=[1,4,8,12,16,20],xlim=(.8,20.2))
         ax.grid(axis='y',alpha=.2);ax.legend(ncol=3,frameon=False,fontsize=8)

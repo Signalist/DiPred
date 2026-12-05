@@ -49,3 +49,5 @@ python summarize_panel.py well_confirmation well_replication seoul
 python action_audit.py source_selection sim_validation well_confirmation well_replication seoul
 python issue_audit.py
 ```
+
+固定基础预测后，在新登记的热对流上，3 个种子的改善介于 −0.16% 与 +0.83%，均落后于纯历史重训。相同四步采样的原生 VJP、JVP 在源验证的整窗优势分别为 0.20%、0.03%，均未稳定超过匹配的物理输入对照。[固定中心试验](fixed_center/RESULTS.md) · [原生灵敏度及实际推理成本](native_sensitivity/RESULTS.md)
