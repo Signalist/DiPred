@@ -1,0 +1,24 @@
+parent: 3a26fa7b40dd250e32920b6a90ae5fed27d60062
+protocol: frozen DiPred sign=0; single trajectory; four native denoising evaluations; 20 observed to 20 future frames; no feedback
+roles: {fit: 899 windows in 31 original files, source_selection: 60 in 15, development: 48 in 12, historical: 48 in 12}
+use_history: all evaluation files have prior project use; no blind confirmation
+target: e = y-v, v = strong direct field, raw residual mean prediction includes v-b
+primary_P: full-window physical MSE of v+d; segmented dynamic and signed band contributions secondary
+primary_D: equally weighted query CRPS divided by the fit-file-weighted mean absolute observed query, then aggregated by original file
+queries_on_e_zero_based_exclusive:
+  Q1: u mean(t=0:5,y=12:20,x=8:16)
+  Q2: u mean(t=15:20,y=12:20,x=28:36)
+  Q3: v mean(t=15:20,y=8:24,x=40:56)
+  Q4: u mean(t=0:5,y=12:20,x=40:48) minus Q1
+  Q5: v mean(t=15:20,y=12:20,x=28:36) minus same region mean at t=0:5
+  Q6: maximum absolute u error over t=15:20,y=8:24,x=40:56
+selection_queries: [Q1,Q2,Q3]
+transfer_queries: [Q4,Q5,Q6]
+selection: fit and source_selection only; before scoring development or historical freeze checkpoints and integrator; transfer query results withheld from selection
+sampling: {primary_members: 32, sensitivity_members: [8,32,64], euler_steps: 4, native_stochastic_control: [1,4,8,32]}
+scores: [empirical_CRPS, regional_pin95, q05_q95_coverage_width, physical_marginal_CRPS_pin95, eight_class_order1_variogram, point_sample_mean_MSE, member_MSE]
+marginal_control: train score independent vs separable vs axis-pair; flow vs its own prior; rank-recouple marginal/shape vs prior; same seed and members
+scalar_control: each query separately fit conditional location-scale via its scale proxy and empirical standardized quantile function on training files; also fit zero-location Gaussian for linear queries
+bias_audit: estimate per-component-time-site standardized mean only on training; decompose file-equal second moments, recompute centered axis correlations; test centered factors with same field scales and mean, isolate conditional mean diagnostics
+case: first file and first origin on source_selection
+threshold: advance for material effect against strongest matched comparator across cohorts or clear query-transfer evidence; do not tune on old outer labels
