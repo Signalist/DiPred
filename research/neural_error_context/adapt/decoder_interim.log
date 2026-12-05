@@ -1,0 +1,24 @@
+       arm             mode      mse    first     late
+       BIV       as_trained 0.000123 0.000012 0.000174
+    Linear       as_trained 0.000130 0.000018 0.000181
+    Native       as_trained 0.000131 0.000018 0.000182
+         S       as_trained 0.000181 0.000016 0.000247
+    Simple       as_trained 0.000131 0.000018 0.000182
+    Strong       as_trained 0.000128 0.000018 0.000180
+         q       as_trained 0.000123 0.000012 0.000174
+q_internal       as_trained 0.000123 0.000012 0.000174
+q_internal mismatch_weights 0.000123 0.000012 0.000174
+q_mismatch       as_trained 0.000123 0.000012 0.000174
+x_internal       as_trained 0.000165 0.000023 0.000226
+x_internal mismatch_weights 0.000168 0.000023 0.000233
+x_mismatch       as_trained 0.000166 0.000022 0.000230
+    x_only       as_trained 0.000166 0.000023 0.000230
+readout        arm                     control metric  files  wins  candidate  baseline     gain       lo        hi
+ neural x_internal           x_only@as_trained    mse     15     9   0.000165  0.000166 0.853699 0.373457  1.202108
+ neural x_internal       x_mismatch@as_trained    mse     15    11   0.000165  0.000166 0.688303 0.225783  0.944926
+ neural x_internal x_internal@mismatch_weights    mse     15    15   0.000165  0.000168 1.752621 1.256060  2.263949
+ neural x_internal                S@as_trained    mse     15    15   0.000165  0.000181 8.728081 6.607058 10.105923
+ neural q_internal                q@as_trained    mse     15     0   0.000123  0.000123 0.000000 0.000000  0.000000
+ neural q_internal       q_mismatch@as_trained    mse     15     0   0.000123  0.000123 0.000000 0.000000  0.000000
+ neural q_internal q_internal@mismatch_weights    mse     15     0   0.000123  0.000123 0.000000 0.000000  0.000000
+ neural q_internal              BIV@as_trained    mse     15     0   0.000123  0.000123 0.000000 0.000000  0.000000

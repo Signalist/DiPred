@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "decoder_eval.py", line 117, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--final',action='store_true');run(p.parse_args().final)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "decoder_eval.py", line 91, in run
+    assert maxdiff < 3e-6,(arm,maxdiff)
+AssertionError: ('x_only', 8.646398782730103e-06)
