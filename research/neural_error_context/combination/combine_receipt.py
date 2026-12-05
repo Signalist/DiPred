@@ -18,7 +18,7 @@ def record():
             d=pd.read_csv(p);c=[v for v in d if v not in ('round','seconds')][0]
             ri=d.loc[d[c].idxmin()]
             fits.append(dict(run=str(p.relative_to(ROOT)),budget=int(d['round'].max()),selected=int(ri['round']),criterion=c,value=float(ri[c]),training_seconds=float(d.seconds.max()),error=None))
-    for glob in ['dense_*.pt','weighted12_*.pt']:
+    for glob in ['dense_*.pt','weighted12_*.pt','exact12_*.pt']:
         for p in sorted(ROOT.glob(glob)):
             ck=torch.load(p,map_location='cpu');state=ck['weights']
             d=pd.read_csv(p.with_suffix('.csv'));count=sum(v.numel() for v in state.values())
@@ -27,6 +27,9 @@ def record():
     for role in ['sim_fit','sim_validation']:
         p=ROOT.parent/f'{role}_cache.json'
         if p.exists():sources[role]=file_hash(p)
+    for role in ('sim_fit','sim_validation'):
+        path=ROOT.parent/f'{role}_lineage.json'
+        if path.is_file():sources[role+'_lineage']=file_hash(path)
     score=pd.read_csv(ROOT/'combo_source_selection_unique.csv').set_index('arm')
     orig={k:float(score.loc[k,'mse']) for k in ['native','strong','H','empirical','BIV','stack11','fforma11','synapse11','oracle11_window']}
     report=dict(original_source=orig,existing_five_phases='development_only',new_target_fields_read=False,artifacts=arts,fits=fits,cache_manifests=sources)
