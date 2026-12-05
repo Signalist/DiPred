@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "rayleigh/content.py", line 101, in <module>
+    if __name__=='__main__':run()
+  File "rayleigh/content.py", line 37, in run
+    for i, (r, receipt) in enumerate(zip(rows, issued['records'], strict=True)):
+TypeError: zip() takes no keyword arguments
