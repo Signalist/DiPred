@@ -44,3 +44,6 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 
 
 保留竞争中心之后的约束帧间方向作为可复核的源内数值机制。按预登记补足三种子、三种等秩方向和高雷诺数留出。把高尾部退化的主要靶点改为跨工况下系数可用性与幅值估计。符号和幅值上限只用作诊断，冻结预测的输入仍限于当前窗口。 [证据链](utility_scope/competitive_directions/RESULTS.md)
+
+
+归档当前三类校准试验作为完整的负对照。保留组间样本数相同的证据、四帧到十二帧的回测反例和预登记末步分数。当前给定有符号二轴的方法在同族有效，幅值调节可减少高尾误差但目前未胜固定中心。独立确认记录继续封存。 [该阶段结果](utility_scope/episodic_calibration/RESULTS.md)
