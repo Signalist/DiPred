@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured clock feedback preserves a stable first-frame benefit; overlapping observed-support coefficients do not generalize to the true 20-frame residual",
+  "phase": "Measured flow-aligned representations and a truly supervised cross-fitted auxiliary do not improve full-window residuals over frozen SimpleRes",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,21 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Controlled midpoint-orthogonal native corrections have not beaten the matched query controls. Measured local clock controls replicate the first-frame benefit; the three-seed legal model does not establish a 20-frame gain. Coherent oracle timing leaves measurable room, with transfer limited to nearby physical origins."
+    "scope": "The controlled Native midpoint branch has no robust advantage over matched query controls. Measured local coordinate rotations fail residual alignment, and their useful transition signal over observed motion does not beat the frozen reference. A neural short auxiliary reduces its own risk and file exclusion does not recover downstream full-window improvement."
   },
-  "next_experiment": "On previously used measured files, test error representations aligned to the local observed deformation and mean velocity. Compare against equal-dimensional fixed and displaced coordinates, with the identical frozen SimpleRes and strong forecast combinations. Keep the twelve independent confirmation files sealed.",
+  "next_experiment": "Decompose the remaining frozen-SimpleRes error into orthogonal spatial bands. On previously used measured split files compare signed dynamic predictability from legal observed support, observed motion and the same Native issue, and match scale energy and origin. Preserve the strong ordinary combination and keep the twelve independent confirmation files sealed.",
+  "local_frame_and_auxiliary": {
+    "training_files_by_stage": [31, 28],
+    "development_files": 15,
+    "strain_transition_mse_gain_over_matched_motion_percent": 2.21,
+    "strain_transition_gain_over_simple_percent": -2.73,
+    "auxiliary_folds": 4,
+    "auxiliary_files_per_fold": 21,
+    "auxiliary_first_four_gain_at_eight_frame_prefix_percent": 16.53,
+    "downstream_auxiliary_transition_gain_over_simple_percent": -6.19,
+    "coordinates": "utility_scope/residual_analogues/neural/flow_frame/RESULTS.md",
+    "crossfit": "utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md"
+  },
   "observed_clock_bridge": {
     "training_files": 31,
     "development_files": 15,
@@ -124,7 +136,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Measured forecasts retain a 5.58% oracle opportunity for a shared five-frame clock on activity transitions. Their legal matched phase head and the aligned coefficients from verified overlapping observed supports do not lower full-window SimpleRes risk or win matched controls. Sign correlation in observed targets does not carry enough calibrated correction amplitude to the prospective targets. Leave the local-clock representation archived while testing a distinct flow-aligned error coordinate.",
+  "latest_bottleneck": "Measured true residuals at common physical times do not become more aligned when represented in observed flow or strain coordinates. At matched correction energy the strain head can improve on observed motion in transitions but cannot improve upon a frozen SimpleRes or the matched history query. Changing the auxiliary family and controlling its training-file exposure improves the auxiliary short-lead task without reliably improving the actual future residual. Local signed calibration remains unresolved after the auxiliary forecast improvement.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",

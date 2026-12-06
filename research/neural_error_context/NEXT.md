@@ -234,3 +234,13 @@ The next discriminating experiment is a local direction calibration trained on t
 共同观测目标上的早晚系数中度一致，迁移到较晚短发行乃至未来均未优于匹配对照。固定 SimpleRes 上真实未来整窗高 0.14%。 [原始文件配对与证据](utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md)
 
 下一项更换剩余误差的坐标表示。用合法观测的局部形变和平均流向建立带符号的速度坐标，检查跨实测起点展开的旋转分量能否被留出文件的同次预报预测。先比较同维固定坐标、等能量错位坐标和只含观测运动的方向。固定 SimpleRes，强普通组合并列计分，避免只比较绝对值或局部几何重建。12 条独立确认继续封存。
+
+### 已完成实测局部速度坐标与同能量核验
+
+在相同物理目标，形变坐标降低了跨起点的真实剩余方向一致性。实测转态的形变读出相对等范数观测运动产生了局部收益，仍比固定 SimpleRes 高 2.73%。等能量并未解决真正的独立方向差距。 [七臂、条件对齐和完整真实发报](utility_scope/residual_analogues/neural/flow_frame/RESULTS.md)
+
+### 已拟合新辅助并验证真实未来迁移
+
+辅助在最短观测前缀上比 FFORMA 低 16.53% 的随后四帧 MSE。等容量出文件回测读出未优于固定 SimpleRes 或见过同文件的辅助误差读出，转态头高 6.19%。 [完整结果及使用身份](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)
+
+后续检查已发冻结点的误差尺度和可辨识性。复用三层正交 Haar 工具，把真实完整 20 帧后剩余场的风险和方向拆到正交空间尺度，按原始文件留出测量合法短程误差、观测运动及同次 Native 查询是否有独立的动态项增益。旧结果只比较了原生与历史候选的尺度替换。新评价固定 SimpleRes，并区分剩余误差中的符号和可稳定选择的幅度；同目标及空间错位置只用来排除共享真值和局部共线解释。独立确认继续封存。没有明确局部信号时，不追加各频带完整神经训练。

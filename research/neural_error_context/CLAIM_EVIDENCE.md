@@ -121,3 +121,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **实测时间奇偶与三种子读出。** 固定 SimpleRes，逐块逐帧合法插值的真值系数上限是 6.97%，排除局部空间位移后纯奇项仍有 3.49%。较早真值系数用于同物理目标的另一发行，起点差 4 帧减少 2.14%，差 8 帧未改善。神经整窗转态只低 0.41%，区间跨零，不胜错时或历史替代；首帧低 11.12%，等容量偶项对照保留该收益。公布已发符号与幅度的独立诊断、三个种子、强发布对照和一次四去噪在线记录。 [实测时间方向和全部包](utility_scope/residual_analogues/neural/phase_identification/RESULTS.md)
 
 **观测内两个前缀预测同一真实目标。** 两起点的短时钟符号余弦超过 0.61，晚发行使用自己同目标系数可低 7.20%–8.15%，直接迁移早期系数却使风险升高。等维读出用两类有符号时钟预测真实 20 帧余量，开发误差比冻结 SimpleRes 高 0.14%，并落后空间错位。首帧下降 3.68%，前五帧和两个增量指标退化。 [同目标诊断及真实整窗](utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md)
+
+**观测流向和形变坐标。** 1,288 个共同物理目标上，早晚残差的平均全场余弦在形变坐标中相对固定分量降低，平均流坐标几乎不变。等容量形变读出在实测转态比等范数观测运动对照低 2.21%，相对固定 SimpleRes 高 2.73%。控制实际输出能量后仍未超过 SimpleRes 或匹配历史查询，错开起点整窗高 1.10%。真值只全窗调幅的余量为 0.42%，局部符号和尺度有更多空间。 [原始训练、同能量比较和在线核验](utility_scope/residual_analogues/neural/flow_frame/RESULTS.md)
+
+**变长神经辅助及原文件交叉拟合。** 仅用真实速度监督的辅助从 8/12/16 帧发出的随后四帧，相对 FFORMA 低 16.53%/8.24%/4.05%。用出文件辅助误差训练的读出仍比固定 SimpleRes 高 3.90%–6.19%；转态比同容量观测运动高 5.05%。训练文件排除相对包含的区间全跨零，短程精度改善未带来可靠的未来校准差异。 [四折及真实 20 帧结果](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)

@@ -125,3 +125,11 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，观测内短时钟的跨发行辨识
 
 保留同目标符号相似的诊断，但早发行的真值时间系数未能降低较晚的观测回放 MSE。训练文件内拟合、原始文件留出的前瞻读出没有独立价值。归档当前局部时钟表示，后续检验基于观测局部形变方向对齐后的速度残差是否比固定阵列坐标中的同维状态更可预测。 [短回测及未来读出证据](utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md)
+
+### 2026-12-06，局部流向和形变速度分量
+
+归档固定在观测坐标上的残差读出。转态有小幅方向成分可区别于匹配观测运动，但同能量历史查询和错配限制了机制解释，固定 SimpleRes 在所有面板更强。下一条把假设改为合法支持误差的产生过程。用真实速度直接监督变长神经辅助预报，匹配训练原始文件的交叉拟合与重合情形。 [形变坐标结果](utility_scope/residual_analogues/neural/flow_frame/RESULTS.md)
+
+### 2026-12-06，真实速度监督的变历史辅助
+
+保留该辅助的短期预测改进及原始文件暴露干预。该改进未在冻结 SimpleRes 的有符号未来修正出现，且排除当前文件的结果与匹配包含组无法区分。避免单独提高回测预测器精度作为后续目标，先检查未来剩余误差在哪些波动尺度有稳定、可识别的短程方向成分。 [辅助和实际整窗](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)
