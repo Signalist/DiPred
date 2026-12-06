@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 
+from analyze_alignment import paired
 from episode_data import Support
 from fit_modal import weights
 from history_basis import native_defaults
@@ -14,7 +15,7 @@ from local_data import load_pool
 from projected_phase import report, select, slices, weighting
 from readout_data import FIT, VALID
 from signed_transition import ARMS, design, previous_errors, regularized, tiles, untile
-from transition_probe import HERE, LABELS, construct, features, field_scores, independent_reports, trials
+from transition_probe import HERE, LABELS, construct, features, field_scores, trials
 
 
 OUT = HERE/"innovation"
@@ -90,6 +91,22 @@ def scores(index,data,helper,fit,existing):
     return {k:pd.DataFrame(v) for k,v in records.items()}
 
 
+def paired_innovations(table,root):
+    keys = ["role","domain","file","rate","stratum","arm"]
+    metrics = ["mse","dynamic","mean_field","lag1"] + (["lag4"] if "lag4" in table else [])
+    f = table.groupby(keys)[[*metrics,"energy","dot"]].mean().reset_index()
+    f.to_csv(root/"files.csv",index=False)
+    contrast = []
+    for (domain,stratum),block in f.groupby(["domain","stratum"]):
+        for arm in ARMS:
+            for ref in sorted(set(block.arm)-{arm}):
+                for m in metrics:
+                    p = paired(block[block.arm.isin((arm,ref))],m,"arm",arm,ref)
+                    if p:
+                        contrast.append(dict(domain=domain,stratum=stratum,arm=arm,reference=ref,metric=m,**p))
+    pd.DataFrame(contrast).to_csv(root/"paired.csv",index=False)
+
+
 def main():
     device()
     native_defaults()
@@ -105,6 +122,8 @@ def main():
              coefficients={"/".join(k):v.tolist() for k,v in fit.items()},scale=scale,
              canonical_train=src,activity_issue=act["cache_sha"],panels={},new_native_calls=0,
              confirmation_opened=0,supplied_is_offline_only=True,integrated_uses_only_observation_and_issue=True)
+    OUT.mkdir(exist_ok=True)
+    (OUT/"fit_receipt.json").write_text(json.dumps(doc,indent=2)+"\n")
     label=dict(LABELS,level_ordered="Direct level readout")
     for panel in ("activity","canonical"):
         if panel=="activity":
@@ -125,7 +144,7 @@ def main():
             if kind=="integrated":
                 report(table,root,panel,mode,arms=ARMS,labels=label)
             else:
-                independent_reports(table,root)
+                paired_innovations(table,root)
         print("Scored both innovation tasks on",len(index),panel,"windows.",flush=True)
     (OUT/"receipt.json").write_text(json.dumps(doc,indent=2)+"\n")
 
