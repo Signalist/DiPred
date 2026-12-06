@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+固定共同窗均值后的三种子动态核验已经完成，综合源验证相对无图像的独立改善只有 0.10%–0.36%。下一个判别问题是可观测的流动特征时间能否在同几何内识别主干修正收益，并在整文件或整族留出上超过仅用原采样间隔或持续性的模型。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
+
 已完成 96 个同轨迹不同采样间隔的 20→20 窗口。调整采样使水槽上相对纯历史的输赢反转，数值圆柱却维持历史领先。现在检验固定基础预测的窗均值，回推图是否仍能改善真正的动态误差。[配对采样实验](utility_scope/sampling_transfer/RESULTS.md) · [去窗均控制登记](utility_scope/dynamic_isolation/PROTOCOL.md)
 
 两处冻结评价均已完成。后续把同一采集中最后观测帧固定，再改变 20 帧样本的间隔，检验主干相对历史的落后是否在短时距已存在。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)

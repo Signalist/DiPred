@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Two facilities scored and paired cadence completed; sourcing a mean-preserving diagnostic",
+  "phase": "Two prospectively frozen facilities, paired cadence and three-seed dynamic-only source controls complete",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Frozen added mechanisms fail strong history references on both new facilities; verified local gain concentrated in window mean. No candidate ready for independent paper evaluation."
   },
-  "next_experiment": "Isolate prediction dynamics by fitting signed, magnitude, no-image and genuine X-only decoders over the identical frozen history mean.",
+  "next_experiment": "On source-only matched cadence/geometry and with unchanged heads, test whether an observed turnover time can predict the signed benefit of the native component beyond raw cadence or persistence, using file and family holdout. Preserve the frozen facility results as scored evidence.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Direction-limited signed repair tied equal-information candidate-bank repair. Spatial images transferred a modest within-architecture mean-field improvement but lost strong history. Both new facilities had 0/16 positive band-over-history endpoint gains.",
+  "latest_bottleneck": "Two prospective facilities primarily improved window means versus the no-image control and still lost to same-architecture history-only forecasts. Fixing the mean preserved only 0.10–0.36% selected-source gain across three seeds. Paired cadence changes have opposite effects across the two facilities.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -134,5 +134,20 @@
     "ntnu_stride2_gain_vs_matched_history_pct": 15.01,
     "mesh_stride2_gain_vs_matched_history_pct": -83.62,
     "receipt": "utility_scope/sampling_transfer/RESULTS.md"
+  },
+  "last_mean_control": {
+    "source_seeds": [
+      42,
+      7,
+      109
+    ],
+    "grouped_gain_percent_vs_no_image": [
+      0.361,
+      0.101,
+      0.117
+    ],
+    "trained_heads": 10,
+    "updates": 12000,
+    "receipt": "utility_scope/dynamic_isolation/RESULTS.md"
   }
 }

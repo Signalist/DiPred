@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+在保持窗均值固定的三种子实测源筛查中，空间符号图相对无图像的源增益只有 0.10%–0.36%；原实测域的三种子整窗改善仅 0.02%。普通数值圆柱的末五帧信号仍有 1.13%，但分母为绝对值图，而非实际最强模型。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
+
 两处设施的空间图像头在主种子均优于无图像头（3.40% 与 2.07%），但均输同架构纯历史重训（34.79% 与 18.20%）。回推方向与候选库消融近似相同。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
 
 新数值圆柱上，相对无图像头的 3.40% 改善以窗均分量为主；相对同结构纯历史，预测误差增加 34.79%。这两个分母回答不同的问题。[独立设施结果](utility_scope/reverse_observer/FACILITIES.md)

@@ -1,5 +1,7 @@
 # Decisions
 
+归档当前固定窗均的图像头作为机制对照。原实测源中的动态收益主要已经由合法七场无图像网络取得，尚无跨设施可推广的独立纠正。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
+
 双设施正式结果拒绝当前方向受限回推作为主方法。保留全空间有符号图的窗均收益及其去窗均反例。向前可信度评分的导数无法超过匹配直接头和简单时差，也归档。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
 
 跨系统调整训练风险的目标已完成三种子整族留出。它降低已见组最差误差，但在 24 个留出源文件上的三族汇总 MSE 高 1.43%。本轮归档此训练目标。[整族留出、机制对照与原始回执](utility_scope/risk_balance/RESULTS.md)
