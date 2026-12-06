@@ -128,3 +128,9 @@ The next discriminating experiment is a local direction calibration trained on t
 在固定的单轨迹、两条冻结中心和四个同容量对照下，已记录去噪阶段的跨帧关系只带来约 0.13% 的额外整窗 MSE 收益，强基准对照未通过。对两条强预报直接学习效用时，联合阶段与只用最终场同分。真值诊断揭示逐空间区块明显优于只允许全场按提前量变化，且每块仍有独立的逐提前量余量。 [在线审计、逐帧和嵌套分辨率分解](utility_scope/native_joint_reliability/RESULTS.md)
 
 下一机制优先预测局部强历史与原生相关预报的互补成分。先冻结两条参照，使用匹配的真实观测与预测特征，在原始文件留出上比较全场提前量读出、每块静态读出及局部可跨步更新的自由残差场。将配对位置错置及相同候选的普通学习型组合保留为对照。复现从 `cd utility_scope/native_joint_reliability && source joint_env.sh && python verify_joint.py` 开始。12 条独立速度继续封存。
+
+### 局部跨步优势对抽样分布敏感
+
+首轮局部跨步实测相对全场逐帧下降 8.77%，仍落后普通组合 25.86%。只增加实测抽样后，距普通组合缩至 2.20%，局部跨步落后静态及错配对照。平衡抽样下，替换短回测误差图的匹配重训未确认对齐信号。 [全部原始评分和成分交换](utility_scope/local_complementarity/RESULTS.md)
+
+下一项优先检验训练得到的观测内创新状态。先让同一局部状态单元在已观测前缀内发出一步真实速度预测，再从随后实际观测的有符号创新更新状态，并沿用该单元读取冻结 DiPred 的未来预测来修正未来 20 帧。历史阶段的预测和未来阶段都用真实速度监督。对照保持相同状态及训练预算，分别替换为观测增量、绝对创新和位置错配创新。将冻结普通组合与纯历史、已登记的经验和数值强方向方法放在同一原始文件表中。现有区内短回测预训练和冻结转移证据应先核对，区别于需要跨样本未来反馈的在线更新。当前复核从 `cd utility_scope/local_complementarity && source local_env.sh && python verify_local.py --output balanced` 开始。12 条独立速度继续封存。

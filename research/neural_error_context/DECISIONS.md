@@ -63,3 +63,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档单轴线性估计和最新四帧误差图的稠密解码配方。保留固定物理尺度修复，以免将观测近静止造成的权重尖峰误记为神经结构失败。修复后真实配对输入仍未同时通过绝对和机制要求，故不对这份配置展开多种子或确认文件。 [固定两中心与同期抽样对照](utility_scope/signed_residual_estimability/RESULTS.md)
 
 归档显式阶段关系的符号输出。匹配最终场、逐帧阶段及时间错配的可复核结果都未形成绝对强方法与机制对照的联合优势。保留两条强预报在同窗口的离线互补性诊断，按空间和物理提前量分解上限，选择下一条不同的预测机制。没有开启独立留存速度。 [本轮分解与物理配对证据](utility_scope/native_joint_reliability/RESULTS.md)
+
+归档使用固定短回测误差图的局部配对和自由速度场。保留首轮同容量结构效应，同时记录了训练抽样改变后该效应消失的反例。自由分支实测能量减小而对齐维持近零，重复增加局部容量或修改幅值的优先级低。下一阶段改变状态获得方式，使用观测内可真实核验的创新量训练状态，而非仅把固定预测误差作为图像交给后验输出头。 [局部比较和同源换件](utility_scope/local_complementarity/RESULTS.md)

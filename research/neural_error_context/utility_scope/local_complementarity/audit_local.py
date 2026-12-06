@@ -1,6 +1,8 @@
 """Audit one-issue parity, local shape and chronological dependence on real windows."""
 
+import argparse
 import json
+from pathlib import Path
 import time
 
 import numpy as np
@@ -54,12 +56,12 @@ def test_role(model, role, ids):
                 direct_native_input_intervention_rms=rms, free_pair_dot=oriented, a100_ms=speed(model, x))
 
 
-def main():
+def main(root):
     native_defaults()
     sim, _ = real_samples()
-    issue = LocalIssue(SCREEN, "local_dynamic")
+    issue = LocalIssue(root, "local_dynamic")
     rows = [test_role(issue, "sim_validation", sim), test_role(issue, "source_selection", list(range(4)))]
-    audit = HERE / "issue_audit.csv"
+    audit = (HERE if root == SCREEN else root) / "issue_audit.csv"
     pd.DataFrame(rows).to_csv(audit, index=False)
     audit.with_suffix(".json").write_text(json.dumps(dict(
         one_native_trajectory=True, denoises_per_sample=4, causal_change_preserves_first_10=True,
@@ -70,4 +72,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output", type=Path, default=SCREEN)
+    main(p.parse_args().output.resolve())

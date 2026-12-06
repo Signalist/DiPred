@@ -1,0 +1,13 @@
+{
+  "one_native_trajectory": true,
+  "denoises_per_sample": 4,
+  "causal_change_preserves_first_10": true,
+  "pure_input_future_label_absent": true,
+  "sample_shape": [
+    2,
+    20,
+    32,
+    64
+  ],
+  "same_weight_intervention_replaces_only_direct_native_tensor_and_preserves_native_in_combo": true
+}

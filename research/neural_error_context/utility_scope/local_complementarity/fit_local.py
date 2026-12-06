@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -39,17 +40,30 @@ def statistics(predicted, truth, h, alpha, pair, extra, state, loss, gradient):
                 orientation=float((effective * (truth - h)).mean()))
 
 
-def run_arm(root, pool, frame, provenance, mode, seed, steps, unit):
+def draw_schedule(frame, seed, source_balanced):
+    if not source_balanced:
+        cohort = SampleWindows(frame, np.arange(len(frame)), seed)
+        return lambda: cohort.draw()[::4]
+    measured = frame.domain.eq("source").to_numpy()
+    source = SampleWindows(frame, np.flatnonzero(measured), seed)
+    other = SampleWindows(frame, np.flatnonzero(~measured), seed + 109)
+    return lambda: np.concatenate((source.draw()[::4][:3], other.draw()[::4][:3]))
+
+
+def run_arm(root, pool, frame, provenance, mode, seed, steps, unit, source_balanced):
     torch.manual_seed(seed)
     fraction = initial_fraction()
     model = LocalResidual(mode, fraction, unit).cuda()
     trainable = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(trainable, lr=.0015, weight_decay=.0005)
-    sampler = SampleWindows(frame, np.arange(len(frame)), seed)
+    sample = draw_schedule(frame, seed, source_balanced)
+    domains = frame.domain.to_numpy()
+    counts = Counter()
     hash_ = hashlib.sha256()
     trace = []
     for step in range(steps):
-        idx = sampler.draw()[::4]
+        idx = sample()
+        counts.update(domains[idx])
         hash_.update(idx.tobytes())
         field, context, h, combo, y = data_step(pool, idx, mode)
         with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -76,6 +90,7 @@ def run_arm(root, pool, frame, provenance, mode, seed, steps, unit):
         trainable=sum(v.numel() for v in trainable), updates=steps, sampled_windows=len(frame),
         sampled_draws_sha=hash_.hexdigest(), centre_initialization=fraction, velocity_scale=unit,
         initial_fraction_record=digest(COMPETENCE), fit_native_calls=0, selected_with_validation=False,
+        source_balanced=source_balanced, draw_counts_by_domain=dict(counts),
     ), indent=2) + "\n")
 
 
@@ -98,7 +113,7 @@ def main(args):
     assert unit > 3e-6
     for n in args.seeds:
         for arm in args.arms:
-            run_arm(args.output, pool, frame, provenance, arm, n, args.steps, unit)
+            run_arm(args.output, pool, frame, provenance, arm, n, args.steps, unit, args.source_balanced)
 
 
 if __name__ == "__main__":
@@ -107,4 +122,5 @@ if __name__ == "__main__":
     p.add_argument("--seeds", nargs="+", type=int, default=(42,))
     p.add_argument("--steps", type=int, default=900)
     p.add_argument("--arms", nargs="+", choices=MODES, default=MODES)
+    p.add_argument("--source-balanced", action="store_true")
     main(p.parse_args())
