@@ -11,7 +11,6 @@ import pandas as pd
 import torch
 
 from analyze_alignment import paired
-from history_basis import native_defaults
 from issue_panel import cases, load_panel, read_selected, take_list
 from kinematics_data import device, digest
 from oracle_panel import metrics, patch, projection
@@ -35,11 +34,13 @@ def issue_offline():
     x,ids=read_selected(selected,original,0,20)
     assert ids==selected.history_sha.tolist()
     native=Native()
-    native_defaults()
+    # Native() selects the released precision. The historical corrector helper
+    # enables cuDNN TF32 and would change the benchmark trajectory here.
     code=dict(code=digest(Path(__file__)),weights=digest(CHECKPOINT),registered=prior["origins"],
               shape=list(x.shape),history_sha=ids,seeds=list(SEEDS),
               sampler=digest(Path(inspect.getfile(type(native.net)))),
-              signs=[1,-1],schedule=[99,66,33,0])
+              signs=[1,-1],schedule=[99,66,33,0],
+              cudnn_tf32=torch.backends.cudnn.allow_tf32,cudnn_deterministic=torch.backends.cudnn.deterministic)
     name=hashlib.sha256(json.dumps(code,sort_keys=True).encode()).hexdigest()[:22]
     name=CACHE/f"{name}.pt"
     if name.is_file():
@@ -107,7 +108,7 @@ def evaluate(rec):
     raw=pool["native"][use]
     zeros=rec["zero"].cuda()
     drift=float((raw-zeros).abs().max())
-    assert torch.allclose(zeros,raw,atol=2e-5,rtol=2e-5),drift
+    assert torch.equal(zeros,raw),drift
     results,variance=[],[]
     for s in slices(len(table),batch=6):
         ix=use[s]
