@@ -1,4 +1,5 @@
 """Predict true final-forecast utility from longer observed-only support residuals."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -112,10 +113,20 @@ def criterion(rows,value,baseline):
     return float(np.log(scored.e/scored.b).mean())
 
 
-def run():
-    OUT.mkdir(exist_ok=True)
+def bound_cache(role):
+    receipt=json.loads((OUT/f"{role}_identity.json").read_text())
+    p=CACHE/receipt["cache"]
+    assert file_hash(p)==receipt["sha"]
+    data=torch.load(p,map_location="cpu")
+    assert data["identity"]==receipt["identity"]
+    return data
+
+
+def run(interior=False,seed=42):
+    output=HERE/"horizon_interior"/str(seed) if interior else OUT
+    output.mkdir(exist_ok=True,parents=True)
     device()
-    data={r:pack(r) for r in TRAIN+VALID}
+    data={r:(bound_cache(r) if interior else pack(r)) for r in TRAIN+VALID}
     train,valid=[registered_meta(r,data) for r in (TRAIN,VALID)]
     tr,va=[join(data,r,"features") for r in (TRAIN,VALID)]
     m,n=[join(data,r,"mse") for r in (TRAIN,VALID)]
@@ -129,11 +140,12 @@ def run():
     variants={"fixed_history":torch.zeros(len(valid)), "fixed_native_query":torch.ones(len(valid)),
               "training_constant":torch.full((len(valid),),const)}
     for j,name in enumerate(ARMS):
-        torch.manual_seed(42)
-        rng=np.random.default_rng(42)
+        torch.manual_seed(seed)
+        rng=np.random.default_rng(seed)
         mo=nn.Sequential(nn.Linear(tr.shape[-1],24),nn.SiLU(),nn.Linear(24,24),nn.SiLU(),nn.Linear(24,1))
         nn.init.zeros_(mo[-1].weight)
-        nn.init.constant_(mo[-1].bias,float(np.log(np.clip(const,1e-4,.9999)/np.clip(1-const,1e-4,.9999))))
+        initial=.5 if interior else const
+        nn.init.constant_(mo[-1].bias,float(np.log(np.clip(initial,1e-4,.9999)/np.clip(1-initial,1e-4,.9999))))
         x,z=tr[:,j],va[:,j]
         mean=x.mean(0)
         sd=x.std(0,unbiased=False).clamp_min(1e-6)
@@ -154,7 +166,7 @@ def run():
                         best=value
                         variants[name]=accepted.clone()
                         torch.save(dict(weights=mo.state_dict(),mean=mean,sd=sd,quality=value,step=s,
-                                   arm=name,seed=42,budget=900,constant=const),OUT/f"{name}.pt")
+                                   arm=name,seed=seed,budget=900,constant=const,initial=initial),output/f"{name}.pt")
             if s<900:
                 idx=rng.choice(len(train),size=32,p=weights,replace=True)
                 pred=mo(x[idx]).sigmoid().flatten()
@@ -164,7 +176,7 @@ def run():
                 opt.step()
                 rec["loss"]=float(loss)
             curves.append(rec)
-        pd.DataFrame(curves).to_csv(OUT/f"{name}_training.csv",index=False)
+        pd.DataFrame(curves).to_csv(output/f"{name}_training.csv",index=False)
         print(name,best,flush=True)
     scores=[]
     wins=[]
@@ -178,13 +190,20 @@ def run():
         scores.append(frame)
         wins.append(valid[KEYS].assign(arm=a,alpha=coef.numpy()))
     out=pd.concat(scores,ignore_index=True)
-    out.to_csv(OUT/"physical_leads.csv.gz",index=False)
+    out.to_csv(output/"physical_leads.csv.gz",index=False)
     f=out.groupby(STRATUM+["arm","file"])[["mse","dynamic"]].mean()
-    f.to_csv(OUT/"files.csv")
-    f.groupby(level=STRATUM+["arm"]).mean().to_csv(OUT/"domains.csv")
-    pd.concat(wins).to_csv(OUT/"coefficients.csv.gz",index=False)
-    (OUT/"receipt.json").write_text(json.dumps(dict(constant=const,step=900,seed=42,code=file_hash(Path(__file__)),
+    f.to_csv(output/"files.csv")
+    f.groupby(level=STRATUM+["arm"]).mean().to_csv(output/"domains.csv")
+    pd.concat(wins).to_csv(output/"coefficients.csv.gz",index=False)
+    (output/"receipt.json").write_text(json.dumps(dict(constant=const,initial=initial,step=900,seed=seed,code=file_hash(Path(__file__)),
             names=ARMS,scope={r:file_hash(OUT/f"{r}_identity.json") for r in data}),indent=2)+"\n")
 
 if __name__=="__main__":
-    run()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--interior",action="store_true")
+    p.add_argument("--seeds",type=int,nargs="+",default=[42])
+    a=p.parse_args()
+    for seed in a.seeds:
+        if not a.interior and seed!=42:
+            raise ValueError("Use the separate sensitivity output for additional seeds")
+        run(a.interior,seed)

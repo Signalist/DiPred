@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Differential field, exact-value masking, budget and same history-center development tests complete",
+  "phase": "Matched conditional denoising-stage field, additive residual and extended observed-horizon tests complete",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The differential decoder learns additional directions in some source conditions, but matching error-value removal and prior facility stress rule out promotion. Twelve untouched numerical mesh records are registered at metadata only."
+    "scope": "No source stage or extended backtest variant beat its strongest lawful same-input control. The 12 prospective mesh velocity records remain unopened."
   },
-  "next_experiment": "Test whether intermediate single-trajectory native denoising features carry incremental predictive information when the decoder generates unrestricted local fields over one fixed history center. Condition on final b and exact history, fit matched final-only, stage-aware, spatially mismatched and pure-history arms, use actual stage fields cached from the same four native denoises. Existing study showed stage correlations did not improve a fixed correction direction. Hold the learned free vector readout and center equal; only go to untouched cohorts after evidence over matched controls and under held-cadence facility stress.",
+  "next_experiment": "Build real same-file cadence pairs with a common physical observation endpoint in officially assigned source fit trajectories. Require each member to use one frozen native trajectory and verify both real target sequences. Compare a matched history-anchored neural vector correction trained on ordinary sampled risk with a paired objective that penalizes unjustified native impact while retaining improvement in the physically useful case. Do not learn geometry labels or select an external cadence gate. Open held velocity only when a fixed model clears strong history and ordinary combinations consistently.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Three-seed source physical gain 4.28% over actual ridge. Signed errors tie an otherwise identical no-error fit, and two previously opened external facilities greatly favor the pure-history refit. A common X-only center reduces the external loss but same-weight removal of the native query reduces it much further. It is the harmful use of issued native cues under shift, in addition to center error, that must be resolved.",
+  "latest_bottleneck": "Giving fresh velocity readouts the original latent-stage tensors did not beat equally sized final-only cues, even when the emitted final-only forecast is frozen as the same physical center. Target-informed aligned stage directions give a 2.09 percentage point local coarse advantage over displaced directions that does not carry over to the existing predictor. Extending verified observed-only targets from 4 to 12 frames at the same prefix gives no independent utility gain at three unsaturated seeds.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -273,5 +273,52 @@
     "receipt": "utility_scope/differential_residual/RESULTS.md",
     "followup": "utility_scope/differential_residual/FOLLOWUP_RESULTS.md",
     "decision": "ARCHIVE_SIGNED_STATE_AND_PIVOT"
+  },
+  "last_stage_field": {
+    "source_files": 63,
+    "source_test_windows": 372,
+    "fit_windows": 2199,
+    "cadence_strata": 11,
+    "native_cached": 959,
+    "same_trajectory_numeric_replay": 1612,
+    "native_replay_denoises": 6448,
+    "max_native_replay_delta": 0.0,
+    "models": 14,
+    "updates": 17100,
+    "physical_horizon": [
+      20,
+      20
+    ],
+    "stage_gain_vs_final_point_900_pct": -1.2881,
+    "stage_gain_vs_final_point_1800_pct": -2.2774,
+    "stage_gain_vs_final_control_at_fixed_final_center_pct": -0.8365,
+    "oracle_coarse_block_aligned_pct": 22.919,
+    "oracle_coarse_block_displaced_pct": 20.832,
+    "development_closed_again": true,
+    "new_velocity_records_read": 0,
+    "decision": "ARCHIVE_AND_PIVOT",
+    "receipt": "utility_scope/stage_field/RESULTS.md"
+  },
+  "last_observed_horizon": {
+    "prefix": 8,
+    "observed_targets": [
+      4,
+      12
+    ],
+    "models": 16,
+    "updates": 14400,
+    "interior_seeds": [
+      42,
+      7,
+      109
+    ],
+    "gain_12_vs_raw_pct": [
+      -0.01815,
+      -0.01693,
+      -0.0076
+    ],
+    "curve_receipts": "utility_scope/stage_field/horizon_interior/paired.csv",
+    "receipt": "utility_scope/stage_field/HORIZON_RESULTS.md",
+    "decision": "ARCHIVE_RELIABILITY_READOUT"
   }
 }

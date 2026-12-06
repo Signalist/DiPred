@@ -1,0 +1,39 @@
+{
+  "static": {
+    "path": "differential_residual/repeated/physical_leads.csv.gz",
+    "sha": "f48e1c16cba21d3912f273ca4f1128895005975411550d25cdcfca00fce201a7",
+    "arms": [
+      "ridge",
+      "native",
+      "strong_direct",
+      "fforma6",
+      "empirical",
+      "logit",
+      "simple_refit",
+      "persistence",
+      "mean",
+      "plain_no_update",
+      "linear",
+      "direction_signed",
+      "spatial_signed_42",
+      "phase_time"
+    ]
+  },
+  "latest": {
+    "path": "differential_residual/budget1800/physical_leads.csv.gz",
+    "sha": "81d0622bbb68be4ed51bcda9a424a107b74ca12e81ad3ac87ba0d117db85805b",
+    "arms": [
+      "diff_field_1800",
+      "vector_field_1800",
+      "historical_1800_reference"
+    ]
+  },
+  "anchor": {
+    "path": "differential_residual/anchor/physical_leads.csv.gz",
+    "sha": "2efd2fc4e394bdcff387194f76e36126cbabc17ed1b16fae2c277af81153865c",
+    "arms": [
+      "no_error_diff_900",
+      "pure_center_native_900"
+    ]
+  }
+}

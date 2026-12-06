@@ -40,12 +40,13 @@ def validate(model, data, rows, base, count):
     return skill(out,base,rows),out
 
 
-def train(arms,seed,steps,batch_size):
+def train(arms,seed,steps,batch_size,loader=prepare,output=HERE):
     device()
     torch.backends.cudnn.allow_tf32=True
     torch.backends.cuda.matmul.allow_tf32=True
     roles=TRAIN+VALID
-    data={r:prepare(r) for r in roles}
+    output.mkdir(exist_ok=True,parents=True)
+    data={r:loader(r) for r in roles}
     tr,fit=join(TRAIN,data)
     va,valid=join(VALID,data)
     del data
@@ -75,10 +76,10 @@ def train(arms,seed,steps,batch_size):
                 row["criterion"]=val
                 if val<best:
                     best=val
-                    dest=HERE/f"{name}.pt"
+                    dest=output/f"{name}.pt"
                     torch.save(dict(weight=model.state_dict(),arm=arm,seed=seed,budget=steps,step=step,
                                     validation=val,amp="float16"),dest)
-                    valid[KEYS].assign(mse=pred,center=base).to_csv(HERE/f"{name}_windows.csv.gz",index=False)
+                    valid[KEYS].assign(mse=pred,center=base).to_csv(output/f"{name}_windows.csv.gz",index=False)
                     checkpoint=dict(step=step,criterion=val,sha=file_hash(dest))
                 print(name,step,val,round(time.time()-started,2),flush=True)
             if step<steps:
@@ -113,14 +114,16 @@ def train(arms,seed,steps,batch_size):
                 row.update(zip(keys,torch.stack(vals).tolist()))
                 row.update(grad=size,adapter_grad=grad,history_memory_grad=fgrad)
             log.append(row)
-        pd.DataFrame(log).to_csv(HERE/f"{name}_training.csv",index=False)
+        pd.DataFrame(log).to_csv(output/f"{name}_training.csv",index=False)
         rec=dict(arm=arm,seed=seed,budget=steps,batch=batch_size,windows=len(fit),validation=len(valid),
                  files=valid[["domain","file"]].drop_duplicates().shape[0],
                  params=sum(t.numel() for t in model.parameters()),selected=checkpoint,time=time.time()-started,
                  first_adapter_grad_step=first_adapter_step,amp_scale=4096,
                  code={p:file_hash(HERE/p) for p in ("stage_data.py","stage_model.py","train_stage.py")},
-                 roles={r:file_hash(HERE/f"{r}_identity.json") for r in roles})
-        (HERE/f"{name}_identity.json").write_text(json.dumps(rec,indent=2)+"\n")
+                 roles={r:file_hash(HERE/f"{r}_identity.json") for r in roles},
+                 center={r:file_hash(output/f"{r}_center_identity.json") for r in roles}
+                 if output!=HERE else "H-only 42 / 1800")
+        (output/f"{name}_identity.json").write_text(json.dumps(rec,indent=2)+"\n")
 
 
 if __name__=="__main__":

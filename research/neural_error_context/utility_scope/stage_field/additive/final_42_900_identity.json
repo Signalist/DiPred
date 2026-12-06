@@ -1,0 +1,39 @@
+{
+  "arm": "final",
+  "seed": 42,
+  "budget": 900,
+  "batch": 12,
+  "windows": 2199,
+  "validation": 372,
+  "files": 63,
+  "params": 39888,
+  "selected": {
+    "step": 900,
+    "criterion": -0.02808292955160141,
+    "sha": "d9dc7fa1e20485d630b759d32a6ab43b580a126fe0dc32a8a70b4ca3f253f6d5"
+  },
+  "time": 38.76232075691223,
+  "first_adapter_grad_step": 1,
+  "amp_scale": 4096,
+  "code": {
+    "stage_data.py": "196ffa87616f4f6adc7c2380f27b245b3843ea0ffb7e5fb9f5ba94b7e80612c7",
+    "stage_model.py": "459a451ae6cdf284a3e01f5a16574a7050899c621e666eec298a939f3c8176f5",
+    "train_stage.py": "9a6dcbf7094f48f5b7de55aafa4d5b330ee6ec2124fea00606184bfce800c1ea"
+  },
+  "roles": {
+    "fit": "443c25dabeda33c28ee9cb8166c288e6fe1b36392e8a43eef2e3ebdb12dd6a5c",
+    "sim_fit": "5e1d0a897a362f5256c4e2180b58a4e4c4666db38e9f46c5493168780aff8e78",
+    "train": "a99dc8aa305687e9e8ed0dcc7c0e9e1d5359a0d7c651263b167455440b9f19e9",
+    "source_selection": "0d238dca5bdb50a4acaae2264c208ae6940d4b36b693408cf08007bd7329eb41",
+    "sim_validation": "fc4efcdb3cad168b7fb278f15560b4b8350007b2c3ae6a81d75efdc2ce20d5a1",
+    "valid": "33509c472e4529612a61f26b6de3bad9bf78a7a2bd2bd60d0208ab37e87402ba"
+  },
+  "center": {
+    "fit": "061902834eecd2a116913bb4d541ad7b76fa0c91252be3b71f44984618c191e7",
+    "sim_fit": "b9e65a48e74da928bb403ee192138e700a4c663093063c461e95ce760d20e6c7",
+    "train": "08cd7088dff1d734179c0e9ecd2f346c59b4a888010689ac330256ad559814f1",
+    "source_selection": "f967ebe505b4aa5d5d77c0638b49a175db889e03bdb9b8d6e2c554ea8a7234c3",
+    "sim_validation": "2f456932457832be5b2457f0e78b5da89e2f9c4b7b6c9a8f27abba06d03c02e4",
+    "valid": "2cf5620f9237345d8d094106bf0c704c28b41c7f13fb86143ce2cb42298d0aa4"
+  }
+}

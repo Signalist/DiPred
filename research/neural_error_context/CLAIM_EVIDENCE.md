@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+以同一冻结历史预测为中心，显式阶段比等容量最终点预测组完整20帧误差高1.29%（900更新）和2.28%（1,800更新）。末阶段和错位对照几乎持平。局部粗网格上真值辅助仍有额外空间，但实际网络未兑现。4帧改到12帧的同前缀合法验证，在三个非饱和初始化的种子中未胜原始运动。旧两处设施仍有更强简单或纯历史方法，无新增外部速度读入。[阶段证据](utility_scope/stage_field/RESULTS.md) · [时长证据](utility_scope/stage_field/HORIZON_RESULTS.md)
+
 局部差分场使源整窗物理误差相对同一冻结普通岭下降4.28%，数值圆柱优于等容量直接向量头，但双倍预算缩小了总体领先。删除观测内误差值的严格重训几乎持平。已开封 MeshGraphNets 和 NTNU 的候选 MSE 则约为匹配纯历史的3.24和2.73倍。固定同一个纯历史预测作为中心可减轻失败，同权重仅换历史查询进一步消去大部分损失。阶段只支持局部方向和泛化反例。[主研究留痕](utility_scope/differential_residual/RESULTS.md) · [匹配去误差和同中心](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)
 
 扣除五条纯历史方向后，Native 的真值择优给原实测纯历史重训带来 23.45% 整窗修正空间；源训练固定系数实际取得 22.59%。同窗普通岭收益 27.26%，进一步扣除它使用的既有候选后，原实测真值上限只有 1.72%，而 11 个源域–时距单元的可部署新主干方向只在冻结岭上实现约 0.019%。有符号接口对齐在匹配活动量和能量后没有稳定改善。 [真实预测逐帧](utility_scope/fixed_operating/RESULTS.md) · [最强组合后的窗均与动态](utility_scope/fixed_operating/RIDGE_RESULTS.md)

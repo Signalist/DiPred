@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+中间去噪学习、固定最终中心补充对照，以及前缀相同的4/12帧观测验证均已完成。显式阶段或更多短误差都未胜过匹配强参照。下一项改变学习问题，先在官方源训练轨迹上构造共享观测终点的不同真实采样间隔，并始终为每个触发窗口只运行一次原生主干。比较同中心普通物理MSE与按同轨迹两种时距匹配的稳健修正。以前开封队列保留开发角色，12个新队列速度保持未开封。[阶段完整复现](utility_scope/stage_field/RESULTS.md) · [4/12帧时长与三种子](utility_scope/stage_field/HORIZON_RESULTS.md)
+
 本轮差分速度头能从源数据学出真实库外修正，但删除观测内误差后收益几乎不变。两处已开封设施上，即使都固定同一强历史参考，保留全部主干输入仍明显输纯历史。下一项把现有单轨迹四步的中间去噪表示引入可学习的新速度残差，保持中心及场解码结构公用，同先前固定方向的阶段相关实验区分。先核对旧 score_covariance 的合法特征与冻结身份，再构造配对最终场、阶段特征、错配、历史重训。12个未开封网格记录保持元数据状态。[差分源结果](utility_scope/differential_residual/RESULTS.md) · [残差与主干在同中心后的归因](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)
 
 固定工况与强普通组合后的实验都已完成。原实测的主干超出纯历史候选，但普通组合之后能实现的额外物理收益很小。下一项试新学习方向，固定强岭中心，比较从有符号回测学习的涡量／散度局部速度修正、同容量直接向量预测和独立 X-only 重训。先用受控圆柱及原实测源检查是否降低帧差误差，外部队列保持保留。上一实验的复现从 `python operating_data.py source_selection sim_validation valid fit sim_fit train` 开始。[固定工况](utility_scope/fixed_operating/RESULTS.md) · [强组合后的方向](utility_scope/fixed_operating/RIDGE_RESULTS.md)

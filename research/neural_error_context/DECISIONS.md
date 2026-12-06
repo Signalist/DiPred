@@ -1,5 +1,7 @@
 # Decisions
 
+归档把原始中间阶段加入局部速度读出的当前方案。显式阶段在相同纯历史基准上比最终预测对照高1.29%至2.28%，固定最终物理预测再加一层也高0.84%。真值可选择的粗网格局部方向仍有差异，保留作信息上限。12帧合法回测未改善原始运动对照。推进真实同观测终点的时距配对训练，维持原强组合和独立历史重训为主对照。[阶段结果](utility_scope/stage_field/RESULTS.md) · [长回测](utility_scope/stage_field/HORIZON_RESULTS.md)
+
 保留差分场在数值源上的方法证据，归档当前有符号回测机制和同中心强行使用主干的实现。三个种子对齐符号与完全去除误差值的差为 −0.21% 至 +0.12%；两处旧设施纯历史重训仍决定可用性。进入新的单轨迹阶段特征自由场检验，未开封队列仍保留。[三种子](utility_scope/differential_residual/RESULTS.md) · [补充对照](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)
 
 归档固定工况下的符号连续性读出及强岭之后的双系数修正。原实测 Native 在历史正交方向上有可复核的潜力，训练集固定系数又强于更灵活的读出。岭组合之后，带符号主干方向的实际收益约 0.019%，普通历史方向对照约 0.200%。保留受控圆柱时距反转与近静止剪切失效，下一项改变残差方向生成机制。[同工况配对](utility_scope/fixed_operating/RESULTS.md) · [强岭中心对照](utility_scope/fixed_operating/RIDGE_RESULTS.md)
