@@ -1,0 +1,3 @@
+# Identify the time and space resolution required by the oracle
+
+The competence probe fails to estimate the weight that reconciles the two strong forecasts, although its joint patch and lead oracle improves each domain's leading reference. Refit no model. Decompose the observed oracle opportunity with one coefficient per window, one per physical lead, one per spatial patch throughout the window, and the unrestricted combination of lead and patch. Use the same fields and constraints. Quantify the marginal gain from resolving lead and space before choosing the representation for the next legal method. Every fitted value in this check uses future data solely for the offline headroom decomposition.
