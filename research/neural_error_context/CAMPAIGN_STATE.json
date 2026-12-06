@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Observed vorticity phase misses held slow-cadence coefficients; feasible knot refits quantify the local predictive gap",
+  "phase": "Equal-file three-seed neural intervention isolates interpolation support from recurrent state effects",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Vorticity-phase screen archived after divergence across cadences on two high-band files. None of the new branches qualified for the 12 reserved confirmation records, whose velocities were not opened."
+    "scope": "An independently scored but already used pair of numerical cylinder files benefits consistently when adjacent conditions are present. Whole high-band exclusion still fails at matched count. The 12 confirmation velocity records remain closed."
   },
-  "next_experiment": "Replace one window-level coefficient decoder with a shared lead-conditioned decoder of the same bounded spatial correction. Use legal per-lead local changes of the issued and history fields and a causal observed-error state, with matched nonrecurrent, history and spatially displaced support fits. Start with shared physical targets and test complete 20-frame risk at both cadences. Reference the previous strong state and learned phase, and keep the 12 reserved records sealed.",
+  "next_experiment": "Measure whether the new support dependence predicts failures beyond the two high-tail records. Construct blocked source cross-fits over multiple matched cylinder condition gaps and rates, and train signed lead-local correction conditionally on legally observable flow similarity to the source. Compare against the unchanged prefix reader with the same train coverage, a matched history/no-backbone query, and ordinary learned combination. Verify both absolute risk and dynamic benefit before opening reserved velocities.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "On the two high-band records, local vorticity phase gains 0.80% at the fast cadence and loses 10.35% at the slow cadence, including a 3.37% loss on exact common times. The slow issued correction has 2.18 times the energy and 0.75 times the alignment. Truth-selected nonnegative whole-window scaling recovers only 0.72% over the frozen centre, while a feasible truth fit of the same local bounded coefficients and knots gains 8.73%. Forecasting the lead-specific signed correction is the bottleneck for this model.",
+  "latest_bottleneck": "Under the same validation set, architecture, training count and budgets the prefix reader is 9.50% better than the frozen centre with neighbouring source conditions and 4.29% worse when the high band is omitted. Equal-count coefficient retrieval from distinct source records reproduces the support dependence. Observation-only retrieval nearly ties the additional issued-lead description when adjacent conditions are available. Recurrent state helps some source dynamics but cannot restore the missing range; both versions still lose on the excluded band.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -574,5 +574,31 @@
     "new_prospective_records_opened": 0,
     "disposition": "ARCHIVE_VORTICITY_PHASE_REFOCUS_LEAD_CONDITIONED_COEFFICIENTS",
     "receipt": "utility_scope/vorticity_phase/RESULTS.md"
+  },
+  "last_lead_conditioned": {
+    "window": [20, 20],
+    "heads": 22,
+    "updates": 20400,
+    "matched_head_parameters": 21554,
+    "coverage_seeds": [42, 7, 109],
+    "physical_rows": 230640,
+    "state_reset_rows": 59520,
+    "retrieval_rows": 10240,
+    "equal_fit_windows": 2087,
+    "equal_selection_windows": 356,
+    "high_band_files": 2,
+    "source_cylinder_four_vs_prefix_pct": 1.0485284,
+    "slow_band_four_vs_frozen_excluded_pct": -6.065,
+    "in_band_vs_frozen_pct": [9.0862, 9.9207],
+    "excluded_vs_frozen_pct": [-1.4206, -7.2312],
+    "covered_vs_frozen_both_pct": 9.5044,
+    "excluded_vs_frozen_both_pct": -4.2854,
+    "covered_vs_excluded_pct": 13.2232,
+    "covered_vs_covered_phase_pct": 2.7933,
+    "new_native_denoises_for_fitting": 0,
+    "native_denoises_per_issue": 4,
+    "new_prospective_records_opened": 0,
+    "disposition": "KEEP_INTERPOLATION_EVIDENCE_TEST_COVERAGE_CONDITIONING",
+    "receipt": "utility_scope/lead_conditioned/RESULTS.md"
   }
 }

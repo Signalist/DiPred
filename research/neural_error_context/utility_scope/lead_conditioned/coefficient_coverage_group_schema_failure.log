@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "coefficient_coverage.py", line 140, in <module>
+    run()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "coefficient_coverage.py", line 127, in run
+    held = means[targets(means, "cylinder_high")]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/observed_kinematics/fit_probe.py", line 53, in targets
+    domain = frame.domain
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'DataFrame' object has no attribute 'domain'

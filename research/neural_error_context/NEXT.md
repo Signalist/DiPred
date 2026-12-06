@@ -98,3 +98,9 @@ The next discriminating experiment is a local direction calibration trained on t
 慢采样的错误修正集中于长物理时距，公共时刻仍退化。在与现有模型相同的切向、节点及系数上限内，离线真值拟合留下 8.73% 的慢倍率整窗余量，整窗缩放只能有 0.72%。 [全过程与复现](utility_scope/vorticity_phase/RESULTS.md)
 
 下一项保留固定中心和空间切向，学习一个跨提前量共享的读出，利用当前预测帧附近的原生及强历史变化和因果观测误差状态，逐提前量更新局部系数。对照同输入无递推读出、只用历史查询及错位回测，并保留三个时间节点的旧读出。先测共同物理时刻，再检验两个倍率完整 20 帧物理风险，特别是慢倍率末段。可在 `utility_scope/vorticity_phase` 运行 `source phase_env.sh && python verify_vorticity.py` 核对本阶段身份。
+
+### 逐提前量读出完成，工况覆盖的效应已复现
+
+在两个已登记的高尾文件上，三种子相对冻结中心的整窗 MSE 随相近工况覆盖从增多 4.29% 改为下降 9.50%。旧切向节点头保留相近工况后仍落后同覆盖的非递推头 2.79%。当前外推反例仍在。 [代码、波形和逐文件结果](utility_scope/lead_conditioned/RESULTS.md)
+
+下一轮用多个已有圆柱工况的整组交叉拟合，等量控制训练文件与采样倍率，建立从合法观测估出的工况覆盖量。比较其能否在完整物理 MSE 下改善有符号修正，同时保留当前非递推、只读强历史查询、无附加原生特征及普通组合。区分相近工况内插值、整工况缺口及下游停用主干的价值。先运行 `cd utility_scope/lead_conditioned && source lead_env.sh && python verify_leads.py`核对现有证据，12 条保留速度暂不读取。
