@@ -1,0 +1,11 @@
+Retrying a transient external connection SSLError
+Retrying a transient external connection SSLError
+Retrying a transient external connection SSLError
+Traceback (most recent call last):
+  File "probe_observed.py", line 99, in <module>
+    main()
+  File "probe_observed.py", line 62, in main
+    response=attempt(lambda:requests.get(NOTEBOOK,timeout=(12,20)))
+  File "probe_observed.py", line 54, in attempt
+    raise OSError("external connection failed after four attempts") from None
+OSError: external connection failed after four attempts

@@ -173,3 +173,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，训练底座对齐后的冻结增量
 
 将全拟合底座训练的历史消息头保留为同设施强竞争点。追加文件上的实际增益和首帧改善可复核。归档当前同次 Native 正序消息的独立优势主张，保留当前帧、历史和保幅错时的匹配比较。平均增益并非旧运动增量的简单幅值放缩。开放前先冻结过三个种子和所有控制，未从 13 文件拟合。下一轮优先拆分训练残差目标和合法条件的作用，并以完全匹配的新增 Native 输入消融检验必要贡献。外部实测数据读取了公开文件头。 [残差读出实证](utility_scope/material_innovation/vorticity_balance/aligned_innovations/RESULTS.md) · [外部数据资格](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
+
+### 2026-12-06，残差目标交叉与严格零 Native 重训
+
+保留全拟合底座和共用输入的训练匹配证据。把独立校准的严格零 Native 残差头视为新的强历史参照，它已超过上一轮 Native 冻结点 1.13%。完成匹配重训后，Native 的端到端贡献在两时距均存在，同底座的显式贡献主要出现在密时距。优先在真实可见的短回测上实验能否估计这项互补收益，继续保留经验组合及普通直接神经对照。 [配对结果与完整曲线](utility_scope/material_innovation/vorticity_balance/reference_exposure_factorial/RESULTS.md) · [外部观测时钟](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)

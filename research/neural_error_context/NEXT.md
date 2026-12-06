@@ -300,3 +300,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已验证部署底座训练匹配与新残差的同设施转移
 
 固定相同留出底座，训练上使用实际部署全拟合底座比组外底座改善 3.38%–8.73%。冻结历史消息头在 13 条追加激励文件上超旧强点 6.12%，首帧低 4.47%，但当前帧和 Native 正序消息的整窗差异落在配对噪声内。下一项用已发拟合窗口交叉两个选择。一个选择只决定监督误差 (y-v) 和训练加回点，另一个只决定 (b-v) 等条件输入，部署统一用全拟合冻结点。保持同尺度、同抽样和同结构，分析首帧与帧间动态，以及中心方向和正交方向。随后对新强点做只替换新增 Native 输入的等参训练，完全零 Native 的历史竞争继续入表。Caltech 两个低雷诺数组的文件头已验证，适合规划静止圆柱的单独压力测试。12 条独立确认仍封存。 [残差读出实证](utility_scope/material_innovation/vorticity_balance/aligned_innovations/RESULTS.md) · [外部数据资格](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
+
+### 已完成训练底座四格与严格 Native 消融
+
+目标和条件只在训练分开，所有四格统一用部署底座评价。全拟合目标是主效应，目标与条件匹配还有显著交互。追加 13 文件中，完整预测比严格零 Native 的等容量重训低 5.04%，比同底座历史替代低 1.01%；后者在 0.02 低 1.81%，在 0.04 低 0.52% 且区间跨零。下一项固定同一套全拟合强 Native 与强历史参考。按过去 20 帧的多个合法截点，预测已观测后缀，对比真实回测有符号误差、范数与错配向量。用两条强点的实际未来残差训练有符号空间修正，并检验短回测能否提升相对固定 Native、纯历史、经验权重和等容量普通直接头的收益，特别保留粗时距的失败例。Caltech Re 1890 的实测可见片段换算时距 0.08267 秒，与已训练时距不同，作为独立压力测试单列。12 条独立确认文件处于封存状态。 [配对结果与完整曲线](utility_scope/material_innovation/vorticity_balance/reference_exposure_factorial/RESULTS.md) · [外部观测时钟](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
