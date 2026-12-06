@@ -75,3 +75,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档同文件差分监督、精确整窗修正目标和观测输运相容性。热对流的排序可以改善，强参照面前具有用处的可施加方向和按起点决策余量均小。相同几何下一步先用仅由 X 得到的活动和转态指标选择不同合法起点，检查真实动态风险差距能否在新时间段扩展，避免再对少量真实反转调排序网络。 [同文件真实损失](utility_scope/within_file_utility/RESULTS.md)、[输运匹配与方向反例](utility_scope/observed_transport/RESULTS.md)
 
 归档按观测活动配对的原生 20 帧回放与模态时序读出。固定空间后，自由未来系数的上限远高于幅值上限，已学修正方向的真值调幅也无法接近这一余量。保留符号干预和等变读出的负结果。下一项固定中心和等秩投影，在物理空间比较合法观测短回测误差的时序相位与同能量错时对照。12 条独立确认速度继续封存。 [转态证据和复现](utility_scope/activity_transitions/RESULTS.md)
+
+归档投影空间内按时间检索有符号观测回测的路线。圆柱可复核的独立效应未越过强纯历史，冻结该基准后还剩的动态方向余量小。热对流用真值只改变查询核时出现收益，合法查询与较大模型未兑现。后续改变误差进入模型的方式，先区分可验证时段之间的有符号误差变化是否在控制当前已发场后仍有跨步可预测性。保持 12 条确认记录封存。 [完整开发证据](utility_scope/projected_hindcast_phase/RESULTS.md)

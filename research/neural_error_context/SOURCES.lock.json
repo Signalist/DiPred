@@ -302,6 +302,11 @@
       "name": "Dynamic mode decomposition of numerical and experimental data (Schmid)",
       "url": "https://doi.org/10.1017/S0022112010001217",
       "use": "Related setting for separating spatial flow modes and temporal evolution. The present diagnostic only uses orthogonal local spatial projections and directly measured time-coefficient bounds. No code or weights reused."
+    },
+    {
+      "name": "Dynamic mode decomposition with control (Proctor, Brunton and Kutz)",
+      "url": "https://arxiv.org/abs/1409.6358",
+      "use": "Related reduced-coordinate state and input characterization. The DiPred test uses orthogonal projectors and actual causal auxiliary forecast errors at verified times, not DMDc coefficients, code or weights."
     }
   ]
 }
