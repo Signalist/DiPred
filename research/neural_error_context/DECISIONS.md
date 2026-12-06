@@ -109,3 +109,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，九条冻结复放和仅实测的逐帧支持读取
 
 在相邻使用池九条圆柱上保留三种子强点优势和受控慢倍率的结构证据；原生查询对历史与错配无稳定优势。同权重重置首帧严格不变，首帧新增能量缺少对齐且主要位于分块内部。仅实测训练不能恢复转态点误差，训练与留出的净对齐落差大；普通实测起点显式支持值相对等能量观测运动有局部贡献。此处先归档直接预测速度块的当前实测读取路线，把剩余试验转向物理场分解的表示与 Native 底座的必要性。 [九文件复放](utility_scope/residual_analogues/neural/frozen_transfer/RESULTS.md) · [实测匹配](utility_scope/residual_analogues/neural/measured_support/RESULTS.md)
+
+### 2026-12-06，交叉底座、普通组合及实测梯度方向
+
+慢倍率的递推收益可由完全零 Native 的模型获得。九文件上原生相关冻结点参与各半组合有绝对互补性，相对采用历史增量的同一底座组合没有稳定的额外查询收益。把各半组合作为后续受控范围的必要强参照，当前结果不支持仅把两个点的混合权变成更复杂的神经权。实测的梯度和正交余量都没有在原文件留出时超过固定 SimpleRes，保留正交分解作为诊断。 [圆柱底座交叉与组合](utility_scope/residual_analogues/neural/anchor_factor/RESULTS.md) · [实测分量](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)

@@ -111,3 +111,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **仅实测训练的支持读取。** 固定 SimpleRes 上，原生查询读取对齐的观测内有符号回测，在普通实测起点的同能量比较比观测运动低 1.45%，实测转态的相同方差比较未复现。实测转态整窗比冻结 SimpleRes 高 3.85%。拟合 MSE 低 4.10%，两倍残差点积占修正能量从拟合 158.48% 降至留出转态 13.41%。拟合全局幅度在转态仍高 2.32%，每块最佳非负幅度的离线余量为 2.18%。六次现场发行保持原生四去噪。 [方向、状态、训练与独立发行](utility_scope/residual_analogues/neural/measured_support/RESULTS.md)
 
 **实测梯度和正交余量的等容量复核。** 离散梯度/正交余量约占实测转态剩余能量 47.53%/52.47%，二者在相同完整速度 MSE 和同一支持状态网络下分别重训，留出相对 SimpleRes 的 MSE 高 3.57%/2.65%。方向在已见训练文件有效，未在原始文件留出时兑现，缩窄输出物理子空间仍不能去除退化。 [全部物理临界指标、同容量历史和在线核对](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)
+
+**底座 × 查询完全交叉与零主干模型。** 三种子只读历史递推在九文件复放相对冻结历史点低 17.58%/11.50%；相对 Native 相关递推快倍率高 2.45%（区间跨零），慢倍率低 1.86%。同真实物理时距的慢倍率，零调用递推在六文件开发/九文件复放比零调用并行低 5.20%/3.44%。Native 条件的局部方向未稳定优于错配。两个不同底座的各半组合在九文件相对两个纯历史成员各半组合低 5.12%/3.98%，使用匹配历史代替新增原生查询后差异只剩 0.70%/0.12%。各半已接近全窗有界混合上限。 [物理配对、同能量、组合和零/四次调用](utility_scope/residual_analogues/neural/anchor_factor/RESULTS.md)

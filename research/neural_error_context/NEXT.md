@@ -210,3 +210,9 @@ The next discriminating experiment is a local direction calibration trained on t
 三种子的冻结网络在九条既有同设施文件相对强直接点低 16.72% 和 10.06%。慢倍率在完全一致物理时刻胜匹配并行 5.99%，原生条件仍不胜历史和错配。首帧退化发生在状态传播前，且主要来自分块内部。仅实测的支持读取在拟合低 4.10%，实测转态高 3.85%；各块用真值选幅上限仅 2.18%。 [九文件](utility_scope/residual_analogues/neural/frozen_transfer/RESULTS.md) · [冻结 SimpleRes 的实测读取](utility_scope/residual_analogues/neural/measured_support/RESULTS.md)
 
 接下来分两个明确问题。实测继续冻结 SimpleRes。在原有实测拟合和开发窗上把剩余场分到相同边界处理下的旋转与梯度方向，配对检查哪些分量在跨原始文件留出仍能由观测与同次原生预报预测。保留未分解速度场作为等容量读出；平面实测的表观散度单独记录，先用实际样本核验表示再决定是否训练。受控圆柱比较匹配历史增量加到完全 X-only 的强点和原使用 Native 的强点，先沿用原文件切分重训，再用已登记九条原始文件冻结复放并计零/四次主干的成本差。后一项区分状态内部的原生增益与冻结底座中继承的原生收益。独立确认仍封存。
+
+### 已完成底座交叉与实测分量重训
+
+受控圆柱慢倍率的状态收益可由零 Native 路径获得，历史与原生相关点的普通各半已拿到几乎全部全窗混合可达收益。实测两种相同容量的物理分量重训各自仍比冻结 SimpleRes 高 3.57% 和 2.65%。 [底座、组合和计算](utility_scope/residual_analogues/neural/anchor_factor/RESULTS.md) · [实测物理投影](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)
+
+下一项固定圆柱各半预测为强竞争参照。先量化在与两个点之差正交的方向上，已有合法信息还能解释多少真实误差。对照相同能量、相同感受野的历史和空间错配，在原始文件留出和九文件两个已用开发组分别核验；任何额外分支始终读取同一次 Native。实测方向改为检验不同物理提前量的局部误差结构可辨识性，优先复用既有同物理目标的错开起点，分开共享测量目标引起的相关性与可从观察得到的预测信号。两条线均以绝对 MSE 和匹配强方法作为主比较，12 条独立确认不参加。
