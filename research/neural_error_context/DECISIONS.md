@@ -157,3 +157,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，冻结空间基线后的正向结果
 
 推进受控圆柱运动递推的条件性证据。运动支胜同容量并行、只读历史的同底座重训及完整零 Native 分支。四状态有符号回测缺乏相对错位和运动的额外收益；只保留回测范数的有限条件优势。首帧大能量诊断通过，不用固定首帧关闭、手工时间衰减或使用评估真值选择系数。下一轮冻结模型和空间底座，在相同 20 帧 MSE 下学习可执行的初始修正可信度，再评估不同动力学与盲确认资格。 [新三种子结果](utility_scope/material_innovation/vorticity_balance/residual_state/RESULTS.md)
+
+### 2026-12-06，三个种子的首帧校准与冻结
+
+将源拟合提前量系数保留为受控圆柱运动状态的正式竞争参照。首帧相对空间底座稳定改善，整窗和动态收益保留。按雷诺数留出的增量分布变化显著，当前局部可信度头在该分布下没有额外改进。保留训练内头的快组收益和其匹配运动、首帧、lag1 反证。固定帧能量后做方向转动和空间重新分配，验证仍不胜当前参照，归档这两种机制。新冻结三种子与评价分母，12 条独立确认未读取。 [实验配对](utility_scope/material_innovation/vorticity_balance/correction_confidence/RESULTS.md) · [冻结身份](utility_scope/material_innovation/vorticity_balance/correction_confidence/transfer_freeze.json)
