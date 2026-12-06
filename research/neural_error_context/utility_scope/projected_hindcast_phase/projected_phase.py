@@ -31,7 +31,7 @@ CUTS = (8, 12, 16)
 ARMS = ("aligned", "mistimed", "motion", "history")
 LABELS = dict(native="Native DiPred", fixed="Frozen combination", prior_final="Strong point",
               simple_refit="SimpleRes refit", aligned="Aligned hindcast", mistimed="Mistimed hindcast",
-              motion="Observed motion", history="History space")
+              motion="Observed motion", history="History space", strong_state_history="Strong history")
 FEATURES = ("x", "h", "combo", "native")
 KEYS = ["role", "domain", "file", "rate", "arm", "stratum"]
 
@@ -128,10 +128,12 @@ def slices(n, batch=12):
     return (slice(j,min(j+batch,n)) for j in range(0,n,batch))
 
 
-def design(pool, part, helper):
+def design(pool, part, helper, anchor):
     x,h,c,q = (pool[k][part] for k in FEATURES)
     support = short_issues(x,helper)
     spaces_ = spaces(x,h,q)
+    if anchor == "strong_history":
+        h,c = c,h
     order = gather_order(x)
     fields = local_design(x,h,c,q,support,spaces_["native"],order)
     fields["history"] = local_design(x,h,c,q,support,spaces_["history"],None)
@@ -148,13 +150,13 @@ def branch_basis(basis, arm):
 
 
 @torch.inference_mode()
-def fit(training, indexes, helper):
+def fit(training, indexes, helper, anchor):
     gram = {}
     policy = weights(training[0],indexes[0])
     for pool,index,mass in zip(training,indexes,(.6,.4)):
         w = weighting(index,policy,mass)
         for s in slices(len(index)):
-            fields,basis,c,*_ = design(pool,s,helper)
+            fields,basis,c,*_ = design(pool,s,helper,anchor)
             error = pool["y"][s]-c
             for arm in ARMS:
                 p = recenter(coordinates(error,branch_basis(basis,arm))).flatten(1).double()
@@ -203,11 +205,11 @@ def audit(x,h,c,q,support,order,basis,readout,fields,helper):
 
 
 @torch.inference_mode()
-def evaluate(index,pool,readout,helper):
+def evaluate(index,pool,readout,helper,anchor):
     output, energy = [], []
     rotation_drift = 0.
     for s in slices(len(index)):
-        fields,basis,c,x,h,q,support,order = design(pool,s,helper)
+        fields,basis,c,x,h,q,support,order = design(pool,s,helper,anchor)
         y = pool["y"][s]
         tags = index.iloc[s].to_dict("records")
         output.extend(physical_rows(tags,"fixed",c,y,c))
@@ -229,9 +231,9 @@ def evaluate(index,pool,readout,helper):
     return raw, pd.DataFrame(energy), rotation_drift
 
 
-def report(raw,path,panel):
+def report(raw,path,panel,anchor):
     data = references(raw,panel)
-    data = data[data.anchor.eq("ordinary")]
+    data = data[data.anchor.eq(anchor)]
     values = [*METRICS[:5],"fluctuation","fluct_corr"]
     f = data.groupby(KEYS)[values].mean()
     for k,m in (("first",data.lead.eq(1)),("early5",data.lead.le(5)),("late5",data.lead.ge(16))):
@@ -252,14 +254,21 @@ def report(raw,path,panel):
     curve = data.groupby([*KEYS,"lead"]).mse.mean().groupby(
         level=["domain","rate","arm","stratum","lead"]).mean().reset_index()
     curve.to_csv(path/"curves.csv",index=False)
+    candidates = dict(LABELS)
+    if anchor == "strong_history":
+        candidates["fixed"] = "Frozen strong history"
+        del candidates["strong_state_history"]
     for (domain,rate,stratum), part in curve.groupby(["domain","rate","stratum"]):
         if domain in ("rayleigh_benard","source","numerical_cylinder"):
-            t = part[part.arm.isin(LABELS)].pivot(index="lead", columns="arm",values="mse")
+            t = part[part.arm.isin(candidates)].pivot(index="lead", columns="arm",values="mse")
             assert len(t)==20 and t.notna().all().all()
-            render(t,LABELS,path/f"{domain}_{stratum}_r{rate}")
+            required = {*ARMS,"fixed","native","simple_refit"}
+            assert required <= set(t.columns)
+            labels = {k:v for k,v in candidates.items() if k in t.columns}
+            render(t,labels,path/f"{domain}_{stratum}_r{rate}")
 
 
-def main(output):
+def main(output,anchor):
     device()
     native_defaults()
     helper = Support()
@@ -267,13 +276,13 @@ def main(output):
     activity, activity_index, prior = select("fit")
     assert len(train)==2199 and len(activity_index)==90
     fit_files = set(zip(train.domain,train.file)) | set(zip(activity_index.domain,activity_index.file))
-    coefs, policy = fit((old,activity),(train,activity_index),helper)
+    coefs, policy = fit((old,activity),(train,activity_index),helper,anchor)
     del old, activity
     output.mkdir(parents=True,exist_ok=True)
     detail = dict(code=digest(Path(__file__)),source_training=source,activity_issue=prior["cache_sha"],
                   fit_windows=[2199,90],coefs={k:v.tolist() for k,v in coefs.items()},
                   domain_loss_variance=policy,native_calls=0,confirmation_opened=0,
-                  fit_window_mass=[.6,.4],penalty=.02,panels={},double_precision_projection=True)
+                  fit_window_mass=[.6,.4],penalty=.02,panels={},double_precision_projection=True,anchor=anchor)
     (output/"fit_only.json").write_text(json.dumps(detail,indent=2)+"\n")
     for panel in ("activity","canonical"):
         if panel == "activity":
@@ -284,12 +293,12 @@ def main(output):
             index["stratum"] = "canonical"
         assert len(index)==(42 if panel=="activity" else 372)
         assert fit_files.isdisjoint(zip(index.domain,index.file))
-        raw,diagnostic,drift = evaluate(index,pool,coefs,helper)
+        raw,diagnostic,drift = evaluate(index,pool,coefs,helper,anchor)
         folder = output/panel
         folder.mkdir(exist_ok=True)
-        raw.assign(anchor="ordinary").to_csv(folder/"physical_leads.csv.gz",index=False)
+        raw.assign(anchor=anchor).to_csv(folder/"physical_leads.csv.gz",index=False)
         diagnostic.to_csv(folder/"alignment.csv.gz",index=False)
-        report(raw.assign(anchor="ordinary"),folder,panel)
+        report(raw.assign(anchor=anchor),folder,panel,anchor)
         detail["panels"][panel] = dict(identity=identity,posts=len(index),records=len(raw),
                                         rotation_max_abs_drift=drift)
         print("Scored all twenty leads",panel,len(index),flush=True)
@@ -299,4 +308,6 @@ def main(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=OUT)
-    main(parser.parse_args().output)
+    parser.add_argument("--anchor",choices=("ordinary","strong_history"),default="ordinary")
+    args = parser.parse_args()
+    main(args.output,args.anchor)
