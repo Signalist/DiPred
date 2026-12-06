@@ -13,3 +13,5 @@ The primary gate compares features on observed-risk track and held-family track 
 The formal 20→20 task uses the original frozen DiPred with one native forecast and exactly four denoising iterations. The source extractor consumes already issued fields and makes no native call. This fit is a diagnostic, not a proposed family-aware gate or a new model release. No distillation.
 
 The PIV integral-time literature motivates testing a statistic of temporal order; this estimator is a finite-sample feature used on an Eulerian field, with separate statistical controls. [Ree and Hwang, integral time scale measured with PIV](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7090099) · [Montero-Manso et al., FFORMA](https://www.sciencedirect.com/science/article/pii/S0169207019300895)
+
+The signed-context sensitivity uses 24 pooled quantities (per-coordinate spatial/lead mean and standard deviation of twelve selected signed reverse features). Run the exact same physical-loss fit both with and without the observed turnover features in this context.
