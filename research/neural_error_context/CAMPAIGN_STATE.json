@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Sampling-context and physical-clock controls localize the scoped readout gain to the frozen forecast query and recurrent architecture; the existing calibrated motion remains stronger.",
+  "phase": "Training on the deployed frozen reference improves matched residual heads. A frozen historical-message head transfers within the facility, with no clear independent cross-frame message advantage over current input.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -1639,5 +1639,23 @@
     ],
     "independent_confirmation_opened": 0,
     "disposition": "ARCHIVE_EXPLICIT_HISTORY_SPAN_AND_SCALAR_SUBSTEP_CONTROLS"
+  },
+  "aligned_innovations": {
+    "development_receipt": "utility_scope/material_innovation/vorticity_balance/aligned_innovations/full_fit_results/receipt.json",
+    "exposure_receipt": "utility_scope/material_innovation/vorticity_balance/aligned_innovations/exposure/receipt.json",
+    "transfer_receipt": "utility_scope/material_innovation/vorticity_balance/aligned_innovations/transfer/historical_message_receipt.json",
+    "independent_data_metadata": "utility_scope/material_innovation/vorticity_balance/external_cylinder/caltech_metadata.json",
+    "transfer_files": 13,
+    "transfer_windows": 52,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "mse_gain_vs_frozen": 6.120614,
+    "first_gain_vs_frozen": 4.4718,
+    "dynamic_gain_vs_frozen": 5.7426,
+    "independent_confirmation_opened": 0,
+    "disposition": "KEEP_STRONG_CONDITIONAL_REFERENCE_AND_TEST_EXPOSURE_MECHANISM"
   }
 }

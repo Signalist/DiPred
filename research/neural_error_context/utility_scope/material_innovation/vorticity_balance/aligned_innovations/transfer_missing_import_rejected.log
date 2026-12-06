@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "transfer_innovations.py", line 155, in <module>
+    record=freeze()
+  File "transfer_innovations.py", line 67, in freeze
+    assert read_json(LOCK)==json.loads(json.dumps(record))
+NameError: name 'json' is not defined

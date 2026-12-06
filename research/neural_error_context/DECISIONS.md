@@ -169,3 +169,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，观测密度、跨度及潜状态子步
 
 归档当前增加独立观察密度、加长显式历史和仅按时距缩放潜状态子步的实现。保留三个种子的完整时窗、独立固定输入重训及 720 步预算敏感性。强冻结校准运动继续作正式比较。新的机制候选应在固定强点之后学习有符号跨帧信息传递，匹配局部时间特征、同能量的时间错位和历史替代，并核对首帧、末段与共同目标时点。 [嵌套观测实证](utility_scope/material_innovation/vorticity_balance/sampling_context/RESULTS.md) · [物理步长对照](utility_scope/material_innovation/vorticity_balance/physical_clock_cell/RESULTS.md)
+
+### 2026-12-06，训练底座对齐后的冻结增量
+
+将全拟合底座训练的历史消息头保留为同设施强竞争点。追加文件上的实际增益和首帧改善可复核。归档当前同次 Native 正序消息的独立优势主张，保留当前帧、历史和保幅错时的匹配比较。平均增益并非旧运动增量的简单幅值放缩。开放前先冻结过三个种子和所有控制，未从 13 文件拟合。下一轮优先拆分训练残差目标和合法条件的作用，并以完全匹配的新增 Native 输入消融检验必要贡献。外部实测数据读取了公开文件头。 [残差读出实证](utility_scope/material_innovation/vorticity_balance/aligned_innovations/RESULTS.md) · [外部数据资格](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)

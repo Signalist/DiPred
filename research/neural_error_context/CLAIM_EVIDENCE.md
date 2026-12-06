@@ -147,3 +147,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **同设施不同激励的冻结对照。** 在既有七个雷诺数组的 13 条追加数值文件上，冻结校准运动状态整窗物理 MSE 相对空间底座低 12.26%，相对同容量非递推低 3.45%，相对同底座匹配历史查询低 4.36%。0.02 与 0.04 相对非递推分别低 7.70% 与 0.56%，后者区间跨零，匹配共同物理时点后仍有明显时距差异。对历史投影档案的精确内容比较返回零匹配。现有设施、邻组训练和未核实预训练身份限制适用范围。 [真实 20 帧、配对及内容核验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)
 
 **受控圆柱显式观测的嵌套检验。** 三种子的同跨度观测疏密对照在绝对 0.07% 内；五帧共同真实输入逐元素匹配时，两倍率共同目标上的递推相对并行差值区间跨零。固定条件重训中，回放全观测与只显式给最后帧的整窗差不到 0.4%，源留出两时距方向不同。固定底座中的历史与 Native 信息仍然可用。Native 查询在部分配置中强于历史查询，所有新读出均落后已有校准运动。物理时距子步的首帧代价给出第二项反例。 [嵌套观测实证](utility_scope/material_innovation/vorticity_balance/sampling_context/RESULTS.md) · [物理步长对照](utility_scope/material_innovation/vorticity_balance/physical_clock_cell/RESULTS.md)
+
+**冻结校准运动上的第二阶段残差。** 同批次、同尺度的配对重训中，全拟合冻结底座相对组外底座训练改善 3.38%–8.73%。冻结历史消息头在 13 条同设施追加激励文件上比强校准点低 6.12%，首帧低 4.47%，去窗均动态低 5.74%。其整窗与当前帧和对齐 Native 头相差不超过 0.11%，组区间跨零。新修正的净收益主要来自与旧运动增量正交的分量。保留旧候选使用史及文件区间。 [残差读出实证](utility_scope/material_innovation/vorticity_balance/aligned_innovations/RESULTS.md) · [外部数据资格](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)

@@ -296,3 +296,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已完成观测密度、跨度和物理步长的匹配检验
 
 使用 28 条训练、6 条源留出和 9 条已登记回放。两倍率共五帧的真实观测输入以及十个共同未来速度逐元素一致。新读出的单容量并行和历史查询对照保留条件性差异，但完整观测与固定仅末帧的绝对差异在回放不足 0.4%。延长至 720 步后仍未超过已有校准运动。按时距缩放的潜更新在 0.04 的源留出整窗高 1.43%，回放低 0.44%，且首帧高 5.62%–5.91%。转向这个冻结强点之上的显式跨帧有向误差消息。先以现有最强点的真实剩余误差作监督，比较同次 Native 创新的当前时点、联合时间坐标和保能量重排。所有分支共享原生轨迹和当前帧输入，重排只用于匹配训练对照。优先查清哪一段的合法信息能预测有符号增量方向，核实任何新模型同时超过重新训练的当前帧解码和强冻结点。独立确认继续封存。 [嵌套观测实证](utility_scope/material_innovation/vorticity_balance/sampling_context/RESULTS.md) · [物理步长对照](utility_scope/material_innovation/vorticity_balance/physical_clock_cell/RESULTS.md)
+
+### 已验证部署底座训练匹配与新残差的同设施转移
+
+固定相同留出底座，训练上使用实际部署全拟合底座比组外底座改善 3.38%–8.73%。冻结历史消息头在 13 条追加激励文件上超旧强点 6.12%，首帧低 4.47%，但当前帧和 Native 正序消息的整窗差异落在配对噪声内。下一项用已发拟合窗口交叉两个选择。一个选择只决定监督误差 (y-v) 和训练加回点，另一个只决定 (b-v) 等条件输入，部署统一用全拟合冻结点。保持同尺度、同抽样和同结构，分析首帧与帧间动态，以及中心方向和正交方向。随后对新强点做只替换新增 Native 输入的等参训练，完全零 Native 的历史竞争继续入表。Caltech 两个低雷诺数组的文件头已验证，适合规划静止圆柱的单独压力测试。12 条独立确认仍封存。 [残差读出实证](utility_scope/material_innovation/vorticity_balance/aligned_innovations/RESULTS.md) · [外部数据资格](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
