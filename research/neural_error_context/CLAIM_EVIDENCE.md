@@ -145,3 +145,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **受控圆柱首帧校准的强提前量参照。** 冻结运动状态后，通过拟合完整 20 帧速度的倍率与提前量系数，首帧相对空间点低 5.85%–12.06%，整窗低 8.88%–18.97%。相对冻结运动整窗只额外低 0.16%–0.29%，快组区间跨零。按雷诺数组留出生成的局部回测头整窗高 0.51%–1.67%，同能量再分配及旋转也没有超过统一提前量系数。训练内头的快组小幅收益可由匹配观察运动重现，且首帧和 lag1 落后。三个运动种子和已拟合提前量参照现已冻结，独立确认仍待评价。 [三种子和同能量证据](utility_scope/material_innovation/vorticity_balance/correction_confidence/RESULTS.md)
 
 **同设施不同激励的冻结对照。** 在既有七个雷诺数组的 13 条追加数值文件上，冻结校准运动状态整窗物理 MSE 相对空间底座低 12.26%，相对同容量非递推低 3.45%，相对同底座匹配历史查询低 4.36%。0.02 与 0.04 相对非递推分别低 7.70% 与 0.56%，后者区间跨零，匹配共同物理时点后仍有明显时距差异。对历史投影档案的精确内容比较返回零匹配。现有设施、邻组训练和未核实预训练身份限制适用范围。 [真实 20 帧、配对及内容核验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)
+
+**受控圆柱显式观测的嵌套检验。** 三种子的同跨度观测疏密对照在绝对 0.07% 内；五帧共同真实输入逐元素匹配时，两倍率共同目标上的递推相对并行差值区间跨零。固定条件重训中，回放全观测与只显式给最后帧的整窗差不到 0.4%，源留出两时距方向不同。固定底座中的历史与 Native 信息仍然可用。Native 查询在部分配置中强于历史查询，所有新读出均落后已有校准运动。物理时距子步的首帧代价给出第二项反例。 [嵌套观测实证](utility_scope/material_innovation/vorticity_balance/sampling_context/RESULTS.md) · [物理步长对照](utility_scope/material_innovation/vorticity_balance/physical_clock_cell/RESULTS.md)

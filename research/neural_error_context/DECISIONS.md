@@ -165,3 +165,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，冻结受控圆柱的追加激励设定
 
 保留 0.02 时距上跨文件、跨种子的匹配重训优势，以及 0.04 的非递推反例。保持当前冻结模型与目标不动，在已有源开发档案中拆分观测跨度、可见采样密度和 Native 查询。源档案只使用真实观测帧，先做共同目标时间的匹配小型读出。正式独立确认仍封存。 [真实 20 帧、配对及内容核验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)
+
+### 2026-12-06，观测密度、跨度及潜状态子步
+
+归档当前增加独立观察密度、加长显式历史和仅按时距缩放潜状态子步的实现。保留三个种子的完整时窗、独立固定输入重训及 720 步预算敏感性。强冻结校准运动继续作正式比较。新的机制候选应在固定强点之后学习有符号跨帧信息传递，匹配局部时间特征、同能量的时间错位和历史替代，并核对首帧、末段与共同目标时点。 [嵌套观测实证](utility_scope/material_innovation/vorticity_balance/sampling_context/RESULTS.md) · [物理步长对照](utility_scope/material_innovation/vorticity_balance/physical_clock_cell/RESULTS.md)

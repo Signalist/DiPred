@@ -1,0 +1,202 @@
+{
+  "code": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+  "confirmation_files_opened": 0,
+  "contexts": {
+    "1": {
+      "dense_long": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "dense_short": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "full": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "last_only": [
+        19
+      ],
+      "sparse_long": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "sparse_short": [
+        11,
+        13,
+        15,
+        17,
+        19
+      ]
+    },
+    "2": {
+      "full": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "last_only": [
+        19
+      ],
+      "sparse_long": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sparse_short": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  "draws": "37ba14ee6d51836c0efc72a6530a58a846f7a17815810f56c874b9f133c2caae",
+  "fixed_contexts": [
+    "sparse_short",
+    "sparse_short"
+  ],
+  "model": "cbf706d1088b6f7cae3233aa13b338ee882b34bf506fde08f7d588da2fb0faa6",
+  "new_native_denoises": 0,
+  "panels": {
+    "fit": {
+      "common_history_contexts": [
+        "sparse_short",
+        "sparse_long"
+      ],
+      "equal_common_history_tensor": true,
+      "equal_common_truth": true,
+      "original_files": 28,
+      "windows": 224
+    },
+    "registered_replay": {
+      "common_history_contexts": [
+        "sparse_short",
+        "sparse_long"
+      ],
+      "equal_common_history_tensor": true,
+      "equal_common_truth": true,
+      "original_files": 9,
+      "windows": 36
+    },
+    "source_held": {
+      "common_history_contexts": [
+        "sparse_short",
+        "sparse_long"
+      ],
+      "equal_common_history_tensor": true,
+      "equal_common_truth": true,
+      "original_files": 6,
+      "windows": 48
+    }
+  },
+  "parent_cylinder_panels": {
+    "fit": {
+      "cache": "dbeebbb415b86f53af85b3c98a2865c1669b36e6b66d46129f1198bc7e16cdf9",
+      "original_files": 28,
+      "previous_lead_mse_max_abs": {},
+      "windows": 224
+    },
+    "registered_replay": {
+      "cache": "f648dca9408cf7202bf7daf7aeb06fe41770f49b2d5a7547363c8f52dcc0ee9c",
+      "original_files": 9,
+      "previous_lead_mse_max_abs": {
+        "spatial_history": 4.51304911844308e-10,
+        "spatial_midpoint": 4.600353240707955e-10
+      },
+      "windows": 36
+    },
+    "source_held": {
+      "cache": "345eccd0561d685c0ac81592c805f6edb6562da4a299c0c9b244734ffcc22a6d",
+      "original_files": 6,
+      "previous_lead_mse_max_abs": {
+        "spatial_history": 4.6180105225945844e-10,
+        "spatial_midpoint": 4.483013144734871e-10
+      },
+      "windows": 48
+    }
+  },
+  "protocol": "5eb624f80acc741263251515201bd32e2065e1b3c42512bb48eb7d9817299212",
+  "seed": 42,
+  "source_archive": "69b1c3e8edcf133568a96f2d0d40ca563919a8a1788455c700cdec13f63edd5d",
+  "training_rate_scales": {
+    "1": 0.0015560515457764268,
+    "2": 0.002290354808792472
+  }
+}

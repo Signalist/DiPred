@@ -1,0 +1,58 @@
+{
+  "arms": {
+    "equal_step": {
+      "artifacts": {
+        "physical_leads.csv.gz": "16974e9ee2d035facf5f58e45b35c38401645e43a5a498025a31166b11878d98",
+        "step120.pt": "7e38660dc9cc86c0397ac4bf9f4d77e30fabbea9786d4f44004ee1980ffad60e",
+        "step360.pt": "7f897b3fb4b0975be5bcaf09bc74c494601fc1b30606068daa3eb47930a5eaf5",
+        "training.csv": "ac353116ef1d9458a4956d9772915f3bdc6644ca59a977142afce7c2bb6f3c57",
+        "validation.csv": "0e3d517fab0bcc39c433575c69ce5b31cbfab63322804b263230f62b65ba83ec"
+      },
+      "code_sha256": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+      "elapsed_seconds": 23.212627386674285,
+      "first_delta_zero": true,
+      "parameters": 24618,
+      "physical_leads": 13440,
+      "seed": 42,
+      "step4_gradients": {
+        "initial_gradient": 3.325288162159268e-06,
+        "observed_gradient": 8.57388658914715e-05,
+        "state_gradient": 1.7575715901330113e-05
+      },
+      "training_steps": 360,
+      "weights": {
+        "120": "7e38660dc9cc86c0397ac4bf9f4d77e30fabbea9786d4f44004ee1980ffad60e",
+        "360": "7f897b3fb4b0975be5bcaf09bc74c494601fc1b30606068daa3eb47930a5eaf5"
+      }
+    },
+    "physical_step": {
+      "artifacts": {
+        "physical_leads.csv.gz": "f8bec7cbeb5869d61b5997062d36cbcbba154301a75fa54207ce44e4c6e0f1f4",
+        "step120.pt": "75742a9ec569f9f1f0dee2a4f65da618f788e1d8cff7dab97789a76d23520f92",
+        "step360.pt": "6094eddb0d7de0354e8cdcaa63274c214c3a0a0f02c0e383e49e8208cb941c56",
+        "training.csv": "dba03f4adaa0927ff47d04100ee9d63480b60394902e55d0053e724ad1dcc6e1",
+        "validation.csv": "2ebfda25e68f1d762b14a5ebb152651d72cbcd8dc6dad83125e613e1e3d003a6"
+      },
+      "code_sha256": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+      "elapsed_seconds": 21.52934825606644,
+      "first_delta_zero": true,
+      "parameters": 24618,
+      "physical_leads": 13440,
+      "seed": 42,
+      "step4_gradients": {
+        "initial_gradient": 2.355570131840068e-06,
+        "observed_gradient": 7.535053737228736e-05,
+        "state_gradient": 1.5967365470714867e-05
+      },
+      "training_steps": 360,
+      "weights": {
+        "120": "75742a9ec569f9f1f0dee2a4f65da618f788e1d8cff7dab97789a76d23520f92",
+        "360": "6094eddb0d7de0354e8cdcaa63274c214c3a0a0f02c0e383e49e8208cb941c56"
+      }
+    }
+  },
+  "confirmation_files_opened": 0,
+  "frozen": "5247f649a9c62c76fbff6e64644c28d41278920e5304934f3dce87f5a1f81add",
+  "new_native_denoises": 0,
+  "references": "1e5b72a174395cd4a5be1737b3c8801d8f63adbe96be3ce9ac2730bcdbf5f51e"
+}
