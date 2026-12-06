@@ -121,3 +121,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，实测局部时间系数
 
 档存逐块奇偶神经读出作为候选，同时保留稳定的首帧收益作为边界现象。偶项和历史查询也修复首帧，不能把这一改善归为独立相位机制。使用真实速度的理想五帧共享系数仍有转态 5.58% 的整窗空间，跨发行可复用性随起点间隔明显衰减。下一项改为在同个观测窗内用两个不同截点对同一已知目标形成成对误差，先核验可辨识的短程误差状态，再考虑学习未来修正。 [三种子与离线归因](utility_scope/residual_analogues/neural/phase_identification/RESULTS.md)
+
+### 2026-12-06，观测内短时钟的跨发行辨识
+
+保留同目标符号相似的诊断，但早发行的真值时间系数未能降低较晚的观测回放 MSE。训练文件内拟合、原始文件留出的前瞻读出没有独立价值。归档当前局部时钟表示，后续检验基于观测局部形变方向对齐后的速度残差是否比固定阵列坐标中的同维状态更可预测。 [短回测及未来读出证据](utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md)

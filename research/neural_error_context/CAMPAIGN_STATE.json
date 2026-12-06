@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured local clock feedback shows an identifiable short-offset offline component and stable first-frame benefit, while full-window legal and Native-specific gains fail matched tests",
+  "phase": "Measured clock feedback preserves a stable first-frame benefit; overlapping observed-support coefficients do not generalize to the true 20-frame residual",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,16 @@
     "status": "ACTIVE",
     "scope": "Controlled midpoint-orthogonal native corrections have not beaten the matched query controls. Measured local clock controls replicate the first-frame benefit; the three-seed legal model does not establish a 20-frame gain. Coherent oracle timing leaves measurable room, with transfer limited to nearby physical origins."
   },
-  "next_experiment": "On previously used measured files, extract signed clock differences from overlapping short forecasts of the same observed target. Compare their short-range reusability and prospective risk with matched timing, observed motion and magnitude using only the current twenty-frame history. Keep the twelve independent confirmation files sealed.",
+  "next_experiment": "On previously used measured files, test error representations aligned to the local observed deformation and mean velocity. Compare against equal-dimensional fixed and displaced coordinates, with the identical frozen SimpleRes and strong forecast combinations. Keep the twelve independent confirmation files sealed.",
+  "observed_clock_bridge": {
+    "training_files": 31,
+    "development_files": 15,
+    "overlapping_observed_prefixes": [[6, 8], [10, 12], [14, 16]],
+    "state_dimension": 24,
+    "held_full_window_mse_gain_percent": -0.14,
+    "held_first_frame_mse_gain_percent": 3.68,
+    "results": "utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md"
+  },
   "latest_measured_phase": {
     "training_files": 31,
     "development_files": 15,
@@ -115,7 +124,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Measured forecasts retain a 5.58% oracle opportunity for a shared five-frame local clock on activity transitions, while a legal matched phase readout only yields a 0.41% full-window estimate across three seeds and fails aligned-query specificity. The stable first-frame improvement is also obtained by matched even smoothing and history query heads. The bottleneck is legal signed and amplitude calibration beyond initialization, rather than absence of a local forecast-timing direction.",
+  "latest_bottleneck": "Measured forecasts retain a 5.58% oracle opportunity for a shared five-frame clock on activity transitions. Their legal matched phase head and the aligned coefficients from verified overlapping observed supports do not lower full-window SimpleRes risk or win matched controls. Sign correlation in observed targets does not carry enough calibrated correction amplitude to the prospective targets. Leave the local-clock representation archived while testing a distinct flow-aligned error coordinate.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",

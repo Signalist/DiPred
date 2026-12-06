@@ -228,3 +228,9 @@ The next discriminating experiment is a local direction calibration trained on t
 时间系数真值在起点差 4 帧时能跨发行转移一部分，差 8 帧时失效。三种子神经整窗效果相对冻结 SimpleRes 不稳定，首帧的稳定改善也由偶项和历史查询复现。 [实测完整包](utility_scope/residual_analogues/neural/phase_identification/RESULTS.md)
 
 下一项固定已有短辅助，改成观测内的重叠发行。两个不同观测截点预测同一物理目标，两个真值都位于当前 20 帧内。先检验已知误差的短时起点变化能否给出比幅度、当前观测运动和单个短发行更稳定的相位状态。保留相同时间错配对照，所有配对均按原始文件成簇。只用开发文件，独立确认保持封存。
+
+### 已完成观测内同目标状态的真实前瞻筛选
+
+共同观测目标上的早晚系数中度一致，迁移到较晚短发行乃至未来均未优于匹配对照。固定 SimpleRes 上真实未来整窗高 0.14%。 [原始文件配对与证据](utility_scope/residual_analogues/neural/observed_clock_bridge/RESULTS.md)
+
+下一项更换剩余误差的坐标表示。用合法观测的局部形变和平均流向建立带符号的速度坐标，检查跨实测起点展开的旋转分量能否被留出文件的同次预报预测。先比较同维固定坐标、等能量错位坐标和只含观测运动的方向。固定 SimpleRes，强普通组合并列计分，避免只比较绝对值或局部几何重建。12 条独立确认继续封存。
