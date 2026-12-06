@@ -1,0 +1,14 @@
+canonical 2199 registered X-only descriptors
+activity 90 registered X-only descriptors
+canonical 372 registered X-only descriptors
+activity 42 registered X-only descriptors
+native_recurrent 360 loss 0.7825450897216797 seconds 2
+native_recurrent 720 loss 0.8791439533233643 seconds 5
+native_parallel 360 loss 0.7903397083282471 seconds 3
+native_parallel 720 loss 0.8982582092285156 seconds 4
+history_recurrent 360 loss 0.7806013822555542 seconds 2
+history_recurrent 720 loss 0.8697853088378906 seconds 5
+displaced_recurrent 360 loss 0.7540119886398315 seconds 2
+displaced_recurrent 720 loss 0.8625962138175964 seconds 5
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)

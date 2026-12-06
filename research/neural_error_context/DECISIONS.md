@@ -101,3 +101,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，学习局部方向与冻结强点复核
 
 实测转态中，投影监督扩大了局部二维诊断空间，实际合法系数仍产生末段退化。允许真值在基中旋转的收益明显大于调整已发方向的幅度和符号。受控圆柱的同参数收益换到冻结强点后缩至零附近且首帧仍退化。保留与底座有关的 Native 独立输入效应，归档这组局部基作为整窗方法。下一项先分开跨原始文件的残差方向可复用性和样本内可辨识性，再选择是否训练新的神经状态。 [冻结 SimpleRes](utility_scope/material_innovation/learned_directions/RESULTS.md) · [冻结既有强点](utility_scope/material_innovation/learned_directions/RECENTER_RESULTS.md)
+
+### 2026-12-06，跨文件方向、实测帧关系及神经复核
+
+实测局部方向的平均余弦提高，等修正能量或真实物理 MSE 均无独立优势。按观察条件检索的滞后相关还落后训练无条件估计。归档将这组局部签名直接用作实测残差方向和可信度的路径。受控圆柱的强底座有真实神经改善，用三个种子保留，并报告慢倍率相对并行的递推证据。匹配历史和空间错配否定目前对 Native 独有作用的归因，首帧仍需保留。条件范围内可继续复核，候选未达到整体晋级条件。 [方向与帧对](utility_scope/residual_analogues/RESULTS.md) · [神经修正的范围和反例](utility_scope/residual_analogues/neural/RESULTS.md)
