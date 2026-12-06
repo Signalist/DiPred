@@ -7,7 +7,6 @@ import torch
 
 
 CUTS = (8, 12, 16)
-PATCHES = (4, 4)
 LIMIT = .95
 ARMS = ("ordered", "mispaired", "isotropic", "motion", "current")
 
@@ -60,9 +59,8 @@ def regularized(a, strength):
 def conditioned(issued,residual):
     """Remove the same issued first-difference drivers from both residual states."""
     tile_size = residual.shape[3:6]
-    pred = residual[:,:,:,:,:, :, :]
-    older = pred[:,:,:,:,(0,1,2)].flatten(3,5).double()
-    newer = pred[:,:,:,:,(1,2,3)].flatten(3,5).double()
+    older = residual[:,:,:,:,:-1].flatten(3,5).double()
+    newer = residual[:,:,:,:,1:].flatten(3,5).double()
     force = torch.cat((issued[:,:,:,:,:-1],issued[:,:,:,:,1:]),dim=-1).flatten(3,5).double()
     fac = regularized(gram(force), .08)
     response = torch.cat((older,newer),dim=-1)
@@ -81,6 +79,7 @@ def operators(issued,motion,error,phase_shift,verify=False):
     older,newer = conditioned(issued,error)
     order = (torch.arange(3,device=issued.device)[None,None]+phase_shift[...,None])%3
     shuffled = newer.gather(4,order[:,None,None,:,:,None,None].expand_as(newer))
+    older = older.flatten(3,5)
     a = regularized(gram(older),.12)
     old = older.transpose(-1,-2)
     cross = old@newer.flatten(3,5)
@@ -89,6 +88,7 @@ def operators(issued,motion,error,phase_shift,verify=False):
     tile_damping = cross.diagonal(dim1=-2,dim2=-1).sum(-1)/a.diagonal(dim1=-2,dim2=-1).sum(-1)
     isotropic = tile_damping[...,None,None]*torch.eye(2,device=a.device,dtype=a.dtype)
     m0,m1 = conditioned(issued,motion)
+    m0 = m0.flatten(3,5)
     motion_map = torch.linalg.solve(regularized(gram(m0),.12),m0.transpose(-1,-2)@m1.flatten(3,5))
     if verify:
         assert not (order==torch.arange(3,device=a.device)).any()
