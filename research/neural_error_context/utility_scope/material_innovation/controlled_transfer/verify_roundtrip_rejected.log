@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "verify.py", line 81, in <module>
+    main()
+  File "verify.py", line 65, in main
+    assert abs(m["gain"]-row.gain)<1e-8 and m["trajectories"]==9
+AssertionError
