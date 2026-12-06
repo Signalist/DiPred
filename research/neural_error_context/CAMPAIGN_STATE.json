@@ -1825,5 +1825,41 @@
     ],
     "independent_confirmation_opened": 0,
     "disposition": "KEEP_FIRST_OBJECTIVE_AND_FITTED_BLEND_TEST_WHOLE_WINDOW_TRANSITION_DIRECTION"
+  },
+  "residual_motion_objective": {
+    "probe": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/probe/receipt.json",
+    "lag": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/lag_results/receipt.json",
+    "frequency": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/band_results/receipt.json",
+    "transfer": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/forcing_extension/receipt.json",
+    "strict": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/strict_results/receipt.json",
+    "next_candidate": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/prospective_candidate.json",
+    "i_o": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/online_full_receipt.json",
+    "external": "utility_scope/material_innovation/vorticity_balance/residual_motion_objective/external_clock_receipt.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "fit_files": 28,
+    "source_held_files": 6,
+    "registered_replay_files": 9,
+    "forcing_replay_files": 13,
+    "full_ratio_vs_low_gain_pct": [
+      1.312123,
+      1.301953,
+      0.911538
+    ],
+    "whole_vs_fit_blend_gain_pct": [
+      3.361404,
+      3.806434,
+      2.679448
+    ],
+    "full_vs_strict_full_gain_pct": [
+      9.561248,
+      6.698791,
+      2.266396
+    ],
+    "independent_confirmation_opened": 0,
+    "disposition": "FREEZE_FULL_BAND_AND_CONTROLS_QUALIFY_NEW_INDEPENDENT_RECORDINGS"
   }
 }

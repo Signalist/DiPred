@@ -197,3 +197,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 局部精度、两头组合与首帧目标
 
 归档当前局部精度联合机制的强主张。保留首帧训练自由场作为无需额外主干调用的边界参照，保留源拟合凸组合作整窗竞争方法。两个目标各有收益，整窗仍需新的方向监督和实测转移证据。[联合读出结果](utility_scope/material_innovation/vorticity_balance/joint_lead_readout/RESULTS.md)
+
+### 帧间监督和完整频带
+
+保留完整频带作为冻结候选，带上等容量低带、完全独立历史及源拟合高带增强的竞争控制。向量 lag 监督保留轻微的源内作用，不作为主方法。显式 Native 细节空间对应未见可归因的稳定收益，已有主干底座贡献由严格零调用比较给出。算法冻结优先于独立文件许可、采集及内容身份检查。[方法和证据](utility_scope/material_innovation/vorticity_balance/residual_motion_objective/RESULTS.md)

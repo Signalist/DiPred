@@ -1,0 +1,71 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+metric    arm             reference  effect_pct  file_lo  file_hi
+   mse vector             fit_blend      -0.183   -0.777    0.189
+   mse vector             magnitude       0.578    0.350    0.755
+   mse vector              low_only      -2.003   -2.608   -1.663
+   mse vector            full_proxy      -2.772   -3.704   -2.230
+   mse vector            full_shift      -2.656   -3.358   -2.213
+   mse vector         shrink_detail      -2.656   -3.219   -2.336
+   mse vector history_linear_detail      -2.670   -3.221   -2.354
+   mse vector         free_boundary       0.090   -0.113    0.249
+   mse   full             fit_blend       2.679    2.279    3.281
+   mse   full             magnitude       3.419    2.957    4.221
+   mse   full              low_only       0.912    0.548    1.357
+   mse   full            full_proxy       0.165    0.093    0.266
+   mse   full            full_shift       0.277   -0.012    0.696
+   mse   full         shrink_detail       0.277   -0.118    0.775
+   mse   full history_linear_detail       0.263   -0.130    0.766
+   mse   full         free_boundary       2.945    2.444    3.743
+ first vector             fit_blend      16.623   14.801   18.542
+ first vector             magnitude       2.032    1.494    2.410
+ first vector              low_only      -1.098   -2.307   -0.478
+ first vector            full_proxy       0.868   -1.586    3.100
+ first vector            full_shift       2.462    0.468    4.133
+ first vector         shrink_detail      -1.319   -2.553   -0.744
+ first vector history_linear_detail      -0.969   -2.006   -0.434
+ first vector         free_boundary      -0.226   -0.897    0.750
+ first   full             fit_blend      16.202   14.809   18.424
+ first   full             magnitude       1.538   -0.246    3.523
+ first   full              low_only      -1.608   -3.050    0.018
+ first   full            full_proxy       0.369   -0.299    1.140
+ first   full            full_shift       1.970    1.512    2.512
+ first   full         shrink_detail      -1.829   -3.264   -0.185
+ first   full history_linear_detail      -1.477   -2.996    0.271
+ first   full         free_boundary      -0.732   -2.375    0.895
+  lag1 vector             fit_blend       0.251   -0.065    0.556
+  lag1 vector             magnitude       0.962    0.533    1.260
+  lag1 vector              low_only      -0.197   -0.703    0.122
+  lag1 vector            full_proxy      -0.164   -1.059    0.380
+  lag1 vector            full_shift      -0.189   -0.983    0.313
+  lag1 vector         shrink_detail      -0.494   -1.020   -0.169
+  lag1 vector history_linear_detail      -0.501   -1.021   -0.179
+  lag1 vector         free_boundary       0.203   -0.006    0.362
+  lag1   full             fit_blend       0.230   -0.135    0.829
+  lag1   full             magnitude       0.941    0.707    1.416
+  lag1   full              low_only      -0.218   -0.504    0.154
+  lag1   full            full_proxy      -0.185   -0.468    0.130
+  lag1   full            full_shift      -0.209   -0.420    0.037
+  lag1   full         shrink_detail      -0.515   -0.859   -0.117
+  lag1   full history_linear_detail      -0.521   -0.862   -0.124
+  lag1   full         free_boundary       0.182   -0.138    0.773
+  lag4 vector             fit_blend      -0.199   -0.959    0.303
+  lag4 vector             magnitude       0.730    0.351    1.024
+  lag4 vector              low_only      -1.213   -1.807   -0.837
+  lag4 vector            full_proxy      -1.804   -2.850   -1.202
+  lag4 vector            full_shift      -1.785   -3.089   -0.942
+  lag4 vector         shrink_detail      -1.545   -2.139   -1.177
+  lag4 vector history_linear_detail      -1.550   -2.139   -1.182
+  lag4 vector         free_boundary       0.167   -0.024    0.365
+  lag4   full             fit_blend       1.799    1.634    2.184
+  lag4   full             magnitude       2.709    2.301    3.452
+  lag4   full              low_only       0.805    0.526    1.348
+  lag4   full            full_proxy       0.226    0.064    0.384
+  lag4   full            full_shift       0.245   -0.085    0.525
+  lag4   full         shrink_detail       0.480    0.156    1.083
+  lag4   full history_linear_detail       0.474    0.147    1.080
+  lag4   full         free_boundary       2.158    1.708    2.967
