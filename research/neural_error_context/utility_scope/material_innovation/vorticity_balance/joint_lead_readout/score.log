@@ -1,0 +1,87 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel            arm metric reference  effect_pct  file_lo  file_hi
+registered_replay          joint    mse  old_free      -0.622   -1.128   -0.093
+registered_replay          joint    mse  old_edge      -0.129   -0.214    0.082
+registered_replay          joint    mse fit_blend      -1.092   -1.276   -0.803
+registered_replay          joint    mse      free      -0.647   -1.223   -0.032
+registered_replay          joint    mse     clock      -0.197   -0.318   -0.002
+registered_replay          joint    mse   shifted      -0.159   -0.244    0.022
+registered_replay  free_boundary    mse  old_free       0.109   -0.542    0.841
+registered_replay  free_boundary    mse  old_edge       0.597   -0.259    1.177
+registered_replay  free_boundary    mse fit_blend      -0.359   -1.164    0.221
+registered_replay  free_boundary    mse      free       0.083   -0.453    0.767
+registered_replay  free_boundary    mse     clock       0.530   -0.489    1.239
+registered_replay  free_boundary    mse   shifted       0.568   -0.322    1.196
+registered_replay  free_boundary    mse     joint       0.726   -0.221    1.347
+registered_replay joint_boundary    mse  old_free       0.070   -0.380    0.785
+registered_replay joint_boundary    mse  old_edge       0.559   -0.034    1.018
+registered_replay joint_boundary    mse fit_blend      -0.398   -0.950    0.105
+registered_replay joint_boundary    mse      free       0.045   -0.368    0.674
+registered_replay joint_boundary    mse     clock       0.491   -0.241    1.059
+registered_replay joint_boundary    mse   shifted       0.529   -0.063    0.982
+registered_replay joint_boundary    mse     joint       0.687    0.048    1.114
+registered_replay          joint  first  old_free       3.804    2.369    5.663
+registered_replay          joint  first  old_edge       1.154    0.575    1.864
+registered_replay          joint  first fit_blend      -0.797   -1.386   -0.238
+registered_replay          joint  first      free       3.390    2.042    5.198
+registered_replay          joint  first     clock       1.057    0.422    1.731
+registered_replay          joint  first   shifted       0.883   -0.024    1.834
+registered_replay  free_boundary  first  old_free      21.804   20.649   24.330
+registered_replay  free_boundary  first  old_edge      19.649   18.818   21.370
+registered_replay  free_boundary  first fit_blend      18.063   17.451   19.514
+registered_replay  free_boundary  first      free      21.467   20.365   23.963
+registered_replay  free_boundary  first     clock      19.570   18.987   20.937
+registered_replay  free_boundary  first   shifted      19.429   18.779   20.758
+registered_replay  free_boundary  first     joint      18.711   17.970   20.066
+registered_replay joint_boundary  first  old_free      23.339   21.680   26.204
+registered_replay joint_boundary  first  old_edge      21.228   19.793   23.518
+registered_replay joint_boundary  first fit_blend      19.672   18.360   21.717
+registered_replay joint_boundary  first      free      23.009   21.357   25.824
+registered_replay joint_boundary  first     clock      21.150   20.030   23.076
+registered_replay joint_boundary  first   shifted      21.011   20.030   22.900
+registered_replay joint_boundary  first     joint      20.308   18.813   22.272
+      source_held          joint    mse  old_free      -0.592   -1.413    0.270
+      source_held          joint    mse  old_edge       0.003   -0.379    0.267
+      source_held          joint    mse fit_blend      -1.068   -1.865   -0.319
+      source_held          joint    mse      free      -0.568   -1.397    0.211
+      source_held          joint    mse     clock       0.012   -0.229    0.266
+      source_held          joint    mse   shifted      -0.040   -0.256    0.244
+      source_held  free_boundary    mse  old_free      -0.056   -0.685    0.515
+      source_held  free_boundary    mse  old_edge       0.536   -0.712    1.639
+      source_held  free_boundary    mse fit_blend      -0.530   -1.383    0.129
+      source_held  free_boundary    mse      free      -0.033   -0.771    0.582
+      source_held  free_boundary    mse     clock       0.544   -0.816    1.797
+      source_held  free_boundary    mse   shifted       0.493   -1.033    1.871
+      source_held  free_boundary    mse     joint       0.532   -0.795    1.873
+      source_held joint_boundary    mse  old_free       0.004   -0.143    0.169
+      source_held joint_boundary    mse  old_edge       0.595   -0.051    1.167
+      source_held joint_boundary    mse fit_blend      -0.469   -0.803   -0.306
+      source_held joint_boundary    mse      free       0.027   -0.182    0.170
+      source_held joint_boundary    mse     clock       0.604   -0.200    1.326
+      source_held joint_boundary    mse   shifted       0.553   -0.370    1.400
+      source_held joint_boundary    mse     joint       0.592   -0.161    1.404
+      source_held          joint  first  old_free       2.523    1.098    4.239
+      source_held          joint  first  old_edge       0.595   -0.013    1.359
+      source_held          joint  first fit_blend      -1.792   -2.259   -0.662
+      source_held          joint  first      free       2.610    1.612    4.096
+      source_held          joint  first     clock       0.840    0.545    0.934
+      source_held          joint  first   shifted       0.572    0.144    0.853
+      source_held  free_boundary  first  old_free      18.989   17.290   20.839
+      source_held  free_boundary  first  old_edge      17.387   17.123   17.865
+      source_held  free_boundary  first fit_blend      15.403   14.551   16.313
+      source_held  free_boundary  first      free      19.062   17.703   20.771
+      source_held  free_boundary  first     clock      17.591   16.749   18.376
+      source_held  free_boundary  first   shifted      17.368   16.538   18.035
+      source_held  free_boundary  first     joint      16.892   16.185   17.645
+      source_held joint_boundary  first  old_free      20.442   18.324   22.961
+      source_held joint_boundary  first  old_edge      18.868   18.036   19.983
+      source_held joint_boundary  first fit_blend      16.920   15.570   18.588
+      source_held joint_boundary  first      free      20.513   18.701   22.941
+      source_held joint_boundary  first     clock      19.069   18.088   20.379
+      source_held joint_boundary  first   shifted      18.850   17.879   20.086
+      source_held joint_boundary  first     joint      18.383   17.369   19.715

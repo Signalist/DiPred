@@ -193,3 +193,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 首帧过冲与同查询控制
 
 历史替代查询下的增量解码保留为首帧竞争方法，整窗优先参照同查询自由场。以共同宽底座的真实已发预测为起点比较。起始边界排序须保留配对不确定性；它没有解释完整首帧差。下一项只在强整窗与首帧对照固定后联合训练，保留冻结 DiPred 的真实路径。[首帧、逐段和在线结果](utility_scope/material_innovation/vorticity_balance/lead_transition/RESULTS.md)
+
+### 局部精度、两头组合与首帧目标
+
+归档当前局部精度联合机制的强主张。保留首帧训练自由场作为无需额外主干调用的边界参照，保留源拟合凸组合作整窗竞争方法。两个目标各有收益，整窗仍需新的方向监督和实测转移证据。[联合读出结果](utility_scope/material_innovation/vorticity_balance/joint_lead_readout/RESULTS.md)

@@ -159,3 +159,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **部署目标没有建立局部梯度的独立优势。** 正确梯度重训相对原始观测在两处分别 −0.25% 和 +0.10%，与保范数错配接近。合并训练的同参数和总更新宽读出在三处开发比较上胜过串联，首帧都退化。相对严格 X-only 宽读出有优势，固定共用底座仅替换显式 Native 查询的差很小。已开封激励回放扩展了工况覆盖，独立评估及首帧改善仍待核实。 [逐帧与配对结果](utility_scope/material_innovation/vorticity_balance/target_aligned_support/RESULTS.md)
 
 **受控圆柱首帧过冲和正交时间解码。** 宽点比串联首帧高约 2.7%–2.9%，修正与剩余方向正对齐但能量超出两倍内积 10.4%–11.3%。冻结宽点后，同历史查询的增量组相对匹配自由场，三处首帧低 1.94%–2.68%，整窗略高。已用追加激励在相同逐帧能量下仍见首帧改善。两类查询共享原 Native-aware 底座，主干路径未改变。 [运行、控制和逐帧证据](utility_scope/material_innovation/vorticity_balance/lead_transition/RESULTS.md)
+
+**受控圆柱的首帧训练信用。** 同容量、同查询、同预算的自由场仅改变训练目标后，首帧 MSE 在三处已用面板低 19.06%–21.47%，整窗差在 −0.03% 至 +0.31%。匹配同一逐帧增量能量后，追加激励首帧仍低 18.39%。局部联合精度未稳定超过时距或错位对照，源拟合两个冻结头的凸组合仍是更强整窗比较。[训练、发出和同能量证据](utility_scope/material_innovation/vorticity_balance/joint_lead_readout/RESULTS.md)
