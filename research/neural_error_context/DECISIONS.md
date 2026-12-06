@@ -153,3 +153,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，受控圆柱输运缺陷和空间控制
 
 归档当前由既有观察背景校准的 Native 涡量输运伴随方向。统一差分并不能放大增益，有限差分核验通过，真值离线桥接定位到合法缺陷与真实误差的弱对齐。保持相同底座和预算，空间竞争读出有实质整窗收益，纯历史底座同样获益。按原文件冻结现有空间比较，下一轮直接检查各半空间读出之后剩余的有符号误差，不把空间平滑或已有端点互补算作新增递推价值。 [完整结果](utility_scope/material_innovation/vorticity_balance/forecast/RESULTS.md)
+
+### 2026-12-06，冻结空间基线后的正向结果
+
+推进受控圆柱运动递推的条件性证据。运动支胜同容量并行、只读历史的同底座重训及完整零 Native 分支。四状态有符号回测缺乏相对错位和运动的额外收益；只保留回测范数的有限条件优势。首帧大能量诊断通过，不用固定首帧关闭、手工时间衰减或使用评估真值选择系数。下一轮冻结模型和空间底座，在相同 20 帧 MSE 下学习可执行的初始修正可信度，再评估不同动力学与盲确认资格。 [新三种子结果](utility_scope/material_innovation/vorticity_balance/residual_state/RESULTS.md)

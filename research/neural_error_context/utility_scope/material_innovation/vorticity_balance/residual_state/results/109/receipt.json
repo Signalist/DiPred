@@ -1,0 +1,122 @@
+{
+  "code": "20a493ba68509d9beb1d8bc3785cb2a00a76b481e0745a479e9e20c8969decee",
+  "model": "1b729a26706157b678a9063d39832d4d810d193326aeba5bdd75fdf0e3ebd720",
+  "archive": "69b1c3e8edcf133568a96f2d0d40ca563919a8a1788455c700cdec13f63edd5d",
+  "seed": 109,
+  "fit_windows": 224,
+  "fit_files": 28,
+  "batches_sha": "2a2a784f677f879435c9612cdb1071349de02719f15d44895bcf04640a321d7e",
+  "batch_size": 8,
+  "scale": {
+    "1": 0.0015560515457764268,
+    "2": 0.002290354808792472
+  },
+  "snapshots": [
+    360,
+    600
+  ],
+  "heads": {
+    "native_k1": {
+      "weights": {
+        "360": "54d4995d14220134edf09b239f44ac3e1442d8e6fff9ba373b5216f086922d44",
+        "600": "018a654c473b85d9db2f3a44b9210b088dd79867a36ee8a922f7fd865146741a"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.6847916413098574e-05,
+        "initial_grad": 1.1707418252626667e-06,
+        "input_grad": 0.0016373081598430872
+      },
+      "train_seconds": 9.555568993091583
+    },
+    "native_k4": {
+      "weights": {
+        "360": "1c1693fa5f6972eb77f8d37be0228336fa98be6db0043cde7e200beec2dc73e0",
+        "600": "1d7fa7f02fb956e6dd9f0406eacf897d5207bece304c6ca7c7c86e99dec87b9a"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.4812085282756016e-05,
+        "initial_grad": 3.446586333666346e-06,
+        "input_grad": 0.0016363952308893204
+      },
+      "train_seconds": 9.180172119289637
+    },
+    "parallel": {
+      "weights": {
+        "360": "7b79f2f2d45b9b628a48c94af26ce51f2aa3868f6871e258ac4c7514ccd492b6",
+        "600": "3ed5eb77007c860572e70fed5dbf15d015d26f6a3f1748272154d49099a06798"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.5039267054817174e-05,
+        "initial_grad": 1.4037435903446749e-05,
+        "input_grad": 0.0016481971833854914
+      },
+      "train_seconds": 3.2773809526115656
+    },
+    "shifted_hindcast": {
+      "weights": {
+        "360": "5aca0a041bcb10d8f78a256e1f8730cdd4f2d71f9b604b90f27c47ea097af970",
+        "600": "30156cb7f9e207b73d25f875e0605584f542982b2371a51a0a39eb6c3ee4dda3"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.3883169231121428e-05,
+        "initial_grad": 4.268243628757773e-06,
+        "input_grad": 0.0015204929513856769
+      },
+      "train_seconds": 10.470148149877787
+    },
+    "motion_support": {
+      "weights": {
+        "360": "53472fa165b891733c33554e61508e51768102099b6b6cb8ddbbc8b079eba72c",
+        "600": "afb95face69a1ffe771d5e4421ac4ded3ea0802475f9df66cb33454b9e55391a"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.4641067537013441e-05,
+        "initial_grad": 3.8133412090246566e-06,
+        "input_grad": 0.0015180115588009357
+      },
+      "train_seconds": 8.680032942444086
+    },
+    "history_query": {
+      "weights": {
+        "360": "2b82037fc5eb3ffc50110725ba35623aadbaa94d7f23d65424f18558b107fc15",
+        "600": "b03a50aed94965bda3cb0826209b296f4c4569624df4d32974d24f5cea6b1c17"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.2085499292879831e-05,
+        "initial_grad": 3.70475845556939e-06,
+        "input_grad": 0.0016672947676852345
+      },
+      "train_seconds": 8.692054541781545
+    },
+    "history_only": {
+      "weights": {
+        "360": "966b75c435313df1d5cc4a05a5bdc3c5a7d684a0c77d22e4f16f2bf8b8daef70",
+        "600": "141fb3aab6220306d857a2515283c36ba83941b2192df2b01051dc1e1bce6e53"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.2889869140053634e-05,
+        "initial_grad": 2.5660133360361215e-06,
+        "input_grad": 0.0017153234221041203
+      },
+      "train_seconds": 10.265868004411459
+    }
+  },
+  "native_calls_fit_or_eval": 0,
+  "independent_confirmation_opened": 0,
+  "physical_leads": 70560,
+  "clock_leads": 35280
+}

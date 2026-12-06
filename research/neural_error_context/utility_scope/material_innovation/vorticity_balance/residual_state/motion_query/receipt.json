@@ -1,0 +1,103 @@
+{
+  "code": "22e92c102bb8012991808caab614dc0f054d470d8d653d13ed0d5d5ad7deb3b3",
+  "motion": "fc997b029149156f9949791cbef92b0a157d7fed463fa1b7e69f88c4d23fa261",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "models": {
+    "motion_history_query": {
+      "42": {
+        "weights": {
+          "360": "97be28aa319593cb605a2d6157dd223b152527fee063ed2343082be1c696e2b1",
+          "600": "77e0b19181ab4c97dd892fccfe664dfd23fccdd933fdec5e8fb1a103b10908a3"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.4337011634779628e-05,
+          "initial_grad": 3.652071200122009e-06,
+          "input_grad": 0.002970571629703045
+        },
+        "train_seconds": 9.53061818704009
+      },
+      "7": {
+        "weights": {
+          "360": "e4132081d82d83e77a9ffd88dffbcf12f6e6be543bbd9d8a42388693e950bd7b",
+          "600": "2601e66376f58f9e9767332e78df0b95712846411c7bf82e6e9c8bf3a31fd302"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.0016661690315232e-05,
+          "initial_grad": 1.0654101743057254e-06,
+          "input_grad": 0.001844277372583747
+        },
+        "train_seconds": 10.253492951393127
+      },
+      "109": {
+        "weights": {
+          "360": "dd3ec5c468a5cbd7fa7a4443dca11143fa100aa63d26759517f636dad4518117",
+          "600": "d3f92a3184ddd9937a0bcafd33358c12c58c5f0894ff651ae3d48087e2ed1899"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.0070925782201812e-05,
+          "initial_grad": 4.87894658363075e-06,
+          "input_grad": 0.0014541154960170388
+        },
+        "train_seconds": 9.030120112001896
+      }
+    },
+    "motion_zero_native": {
+      "42": {
+        "weights": {
+          "360": "b90b5a0e594e119c240c7931b88e78ff67129b8f2a629af062dfec007789000f",
+          "600": "c9261d68b566ff263b18911349b78e1bbcb7a957295623fae4d88729f93d6001"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.0197159099334385e-05,
+          "initial_grad": 4.686099600803573e-06,
+          "input_grad": 0.002720432821661234
+        },
+        "train_seconds": 8.978741770610213
+      },
+      "7": {
+        "weights": {
+          "360": "3379ba2d0890d3c09e9331e8eecd1ffb3e00c31fe4deb8509fd7f30978f0181a",
+          "600": "be3c0735884eab875a2a9c9ce23b51b8648f81960161126fc9a6bf385f330189"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.2088832590961829e-05,
+          "initial_grad": 1.286654196519521e-06,
+          "input_grad": 0.0022074251901358366
+        },
+        "train_seconds": 11.142231777310371
+      },
+      "109": {
+        "weights": {
+          "360": "cca7f4a77864ba1c4425f7f73e032363a2aa06e25fdbd47b5758c447304d4bb2",
+          "600": "e34303e205986f162e900613e23cd3ad1b3b2e26cf9d2750890cf7d7a6c66866"
+        },
+        "params": 29918,
+        "zero_start": true,
+        "step4_gradient": {
+          "state_grad": 1.1946644917770755e-05,
+          "initial_grad": 3.723844656633446e-06,
+          "input_grad": 0.0015185001539066434
+        },
+        "train_seconds": 9.181040288880467
+      }
+    }
+  },
+  "physical_leads": 110880,
+  "common_leads": 55440,
+  "new_native_calls": 0,
+  "independent_confirmation_opened": 0
+}

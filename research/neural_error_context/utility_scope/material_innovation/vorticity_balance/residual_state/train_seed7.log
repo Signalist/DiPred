@@ -1,0 +1,21 @@
+native_k1 360 physical MSE 0.001677652 seconds 6.0
+native_k1 600 physical MSE 0.00107401 seconds 9.6
+native_k4 360 physical MSE 0.001713676 seconds 5.3
+native_k4 600 physical MSE 0.001105032 seconds 9.0
+parallel 360 physical MSE 0.001716951 seconds 4.7
+parallel 600 physical MSE 0.001084319 seconds 6.6
+shifted_hindcast 360 physical MSE 0.001682695 seconds 6.2
+shifted_hindcast 600 physical MSE 0.001089839 seconds 10.3
+motion_support 360 physical MSE 0.001684939 seconds 5.3
+motion_support 600 physical MSE 0.00107343 seconds 8.8
+history_query 360 physical MSE 0.001738287 seconds 5.6
+history_query 600 physical MSE 0.001156643 seconds 10.4
+history_only 360 physical MSE 0.00173917 seconds 5.3
+history_only 600 physical MSE 0.001194675 seconds 8.9
+source_held 48 scored
+registered_replay 36 scored
+70560 genuine physical lead records
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
