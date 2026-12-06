@@ -1,0 +1,5 @@
+# Matched budget check for causal lead readouts
+
+The first complete 600-update fits show a faster-cadence improvement for retained state, a worse slower-cadence result than the non-recurrent prefix model, and continuing reductions on the retained selection data at the last checkpoint. Distinguish the consequence of memory structure from early optimization. Repeat the same full-source and high-condition exclusion fits with the three original temporal structures, the same model widths, seed, sampler, optimizer, features, target, and allowed validation set. Use 1,200 updates with selection every 150. Compare terminal training traces and the original first 600 draws and trajectories. Keep all three readouts in the official report, and retain the original 600-update input ablations.
+
+This extension estimates the sensitivity of the original result to training budget. It does not use the two excluded high-band validation files for selection. Advancement still requires meaningful benefit over fixed and learned competitors at both cadences and an independent matched control against non-recurrence. No confirmation fields are opened.
