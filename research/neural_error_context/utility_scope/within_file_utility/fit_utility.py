@@ -34,19 +34,19 @@ def risk_loss(arm, pred, target):
     return .05*simple+.10*difference,difference
 
 
-def fit_arm(pool, plan, arm, scale, seed, out, info):
+def fit_arm(pool, plan, arm, scale, seed, out, info, target=label, objective=risk_loss):
     torch.manual_seed(seed)
     model = UtilityModel(scale,arm).cuda()
     opt = torch.optim.AdamW(model.parameters(),lr=.0015,weight_decay=.0005)
     stats = []
     for step,idx in enumerate(plan):
         x,h,c,q,e,y = (pool[k][idx] for k in KEYS)
-        true = label(h,c,q,y,scale)
+        true = target(h,c,q,y,scale)
         with torch.autocast("cuda",dtype=torch.bfloat16):
             result, utility, state = model(x,h,c,q,e)
         components = torch.stack([(result[a]-y).square().mean((0,1,3,4)) for a in ANCHORS])
         primary = components.mean()/scale**2
-        auxiliary, contrast = risk_loss(arm,utility["strong_history"],true)
+        auxiliary, contrast = objective(arm,utility["strong_history"],true)
         if step==0:
             assert torch.equal(result["strong_history"],h) and torch.equal(result["ordinary"],c)
         opt.zero_grad(set_to_none=True)
