@@ -149,3 +149,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，首先去噪隐藏特征及物理时钟
 
 归档首次 clean99 加上原卷积分块隐藏对比后的固定各半点读出。两预算、同参控制、首帧方向和等能量均未支持晋级。新方向转向已用受控圆柱中有真实坐标的涡量输运缺陷，作为物理提前量的条件状态。九文件的观测预检已确定真实共享格点与时钟，已验证时间差分对相对判断的影响。暂不引入拟合扩散模型，优先在共同物理时钟上筛选真实未来速度误差的可识别部分。 [隐藏方向](utility_scope/residual_analogues/neural/early_hidden/RESULTS.md) · [输运预检](utility_scope/material_innovation/vorticity_balance/RESULTS.md)
+
+### 2026-12-06，受控圆柱输运缺陷和空间控制
+
+归档当前由既有观察背景校准的 Native 涡量输运伴随方向。统一差分并不能放大增益，有限差分核验通过，真值离线桥接定位到合法缺陷与真实误差的弱对齐。保持相同底座和预算，空间竞争读出有实质整窗收益，纯历史底座同样获益。按原文件冻结现有空间比较，下一轮直接检查各半空间读出之后剩余的有符号误差，不把空间平滑或已有端点互补算作新增递推价值。 [完整结果](utility_scope/material_innovation/vorticity_balance/forecast/RESULTS.md)
