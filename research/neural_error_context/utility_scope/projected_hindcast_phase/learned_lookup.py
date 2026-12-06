@@ -42,14 +42,14 @@ def forecast_inputs(x,h,c,b,support,history_only=False):
     else:
         basis = spaces(x,h,b)["native"]
     frame = x[:, :, -1:].double()
-    projected = [coordinates(z.double()-frame,basis.double()).float().flatten(1,2) for z in (x,h,c,b)]
+    projected = [coordinates(z.double()-frame,basis.double()).flatten(1,2) for z in (x,h,c,b)]
     observed,h,c,b = projected
     shift = lambda u: u-torch.cat((torch.zeros_like(u[...,:1,:]),u[...,:-1,:]),dim=-2)
     vel = observed[...,8:,:]-observed[...,7:-1,:]
     pos = observed[...,8:,:]-observed[...,[7,11,15],:].repeat_interleave(4,dim=-2)
     drift = -observed[...,15:16,:].expand_as(h)
     vectors = torch.stack((h, shift(h), c-h, b-h, shift(c), shift(b), drift),dim=-2)
-    errors = coordinates(support.double(),basis.double()).float().flatten(1,2)
+    errors = coordinates(support.double(),basis.double()).flatten(1,2)
     key = torch.stack((vel,pos),dim=-2)
     scale = vel.square().mean((-2,-1)).sqrt().clamp_min(2e-6)
     return dict(vectors=vectors,errors=errors,key=key,scale=scale),basis
@@ -69,14 +69,14 @@ class LookupCorrector(nn.Module):
         q = normalize(v)
         keys = normalize(k)
         compare = torch.einsum("nptvi,npsji->nptsvj",q,keys)
-        nominal = 1.4*compare[...,1,0]+.7*compare[...,0,1]
+        nominal = (1.4*compare[...,1,0]+.7*compare[...,0,1]).float()
         time = torch.linspace(.05,1,20,device=v.device,dtype=v.dtype).view(1,1,20,1)
         t = time.expand(*v.shape[:3],1)
         n = (v.norm(dim=-1)/u[:,:,None,None]).log1p().clamp(max=6)
         alignment = (q*q[...,1:2,:]).sum(-1)
         condition = torch.cat((n,alignment,t,u.log().clamp(-14,4)[:,:,None,None].expand_as(t)),dim=-1)
         with torch.backends.cudnn.flags(allow_tf32=False):
-            hidden,_ = self.state(condition.flatten(0,1))
+            hidden,_ = self.state(condition.flatten(0,1).float())
         hidden = hidden.unflatten(0,v.shape[:2])
         support_lead = torch.arange(12,device=v.device,dtype=v.dtype)
         stop = (support_lead//4+1)/3
@@ -88,14 +88,14 @@ class LookupCorrector(nn.Module):
         context = torch.cat((key_norm,error_size[...,None],e_key,metadata),dim=-1)
         keys = context[:,:,None].expand(*compare.shape[:4],7)
         z = hidden[:,:,:,None].expand(*compare.shape[:4],hidden.shape[-1])
-        logits = self.matcher(torch.cat((z,compare.flatten(-2),keys),dim=-1)).squeeze(-1)
+        logits = self.matcher(torch.cat((z,compare.flatten(-2),keys),dim=-1).float()).squeeze(-1)
         if fixed:
             logits = logits.mean(-2,keepdim=True)
         p = (logits+nominal).softmax(dim=-1)
-        analog = p @ e
+        analog = p.double() @ e
         analog_energy = (analog.norm(dim=-1)/u[:,:,None]).log1p().clamp(max=6)
         extrap = torch.stack((analog_energy,(p.square()).sum(-1), (p*nominal).sum(-1)),dim=-1)
-        gain = .75*self.direct(torch.cat((hidden,extrap),dim=-1)).tanh()
+        gain = .75*self.direct(torch.cat((hidden,extrap),dim=-1).float()).tanh()
         adjustment = (gain[...,:-1,None]*v).sum(-2)+gain[...,-1,None]*analog
         return adjustment,hidden,p
 
@@ -190,7 +190,7 @@ def audit_invariance(net,pool,data,helper):
     original,_,_ = physical_output(net,fields,basis)
     rng = torch.Generator(device=h.device).manual_seed(11136)
     r,_ = torch.linalg.qr(torch.randn((*basis.shape[:-1],4),device=h.device,dtype=torch.float64,generator=rng))
-    rot = r.float().flatten(1,2)
+    rot = r.flatten(1,2)
     vectors,errors,key,scale = (fields[k] for k in RECEIPT_KEYS)
     f = dict(vectors=torch.einsum("nptvk,npjk->nptvj",vectors,rot),
              errors=torch.einsum("npsk,npjk->npsj",errors,rot),
