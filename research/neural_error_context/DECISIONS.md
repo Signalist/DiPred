@@ -85,3 +85,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，跨预报器带符号迁移和移位诊断
 
 归档当前直接学习跨族有符号误差的表示，冻结强历史已消除多数弱查询读出的绝对差值，时间对应仍无独立优势。保留数值流固耦合的查询价值作为新方向线索。允许真前帧的空间诊断表明，虽存在可用运输，现有原生调制未显著强于历史。接续把共有运输设为共同坐标，检验在已发主干条件下能否学习新产生的误差。 [整族留出](utility_scope/forecaster_family_transfer/RESULTS.md)、[空间传播](utility_scope/native_carrier/RESULTS.md)
+
+### 2026-12-06，移动坐标中的残差新增项
+
+跨步的空间回溯在受控数值圆柱相对等容量控制留下三种子信号。普通圆柱和实测均不满足强点目标。保留为受控圆柱限定假设，先冻结并扩大按原始文件的检查，再考虑改变目标或输入机制。 [实验原件](utility_scope/material_innovation/RESULTS.md)

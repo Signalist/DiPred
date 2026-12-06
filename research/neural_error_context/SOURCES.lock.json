@@ -323,6 +323,16 @@
       "url": "https://www.josstam.com/publications",
       "doi": "10.1145/311535.311548",
       "use": "Backward grid tracing and interpolation for the offline residual-displacement control. No external source code imported."
+    },
+    {
+      "name": "Trajectory GRU (Shi et al.)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/a6db4ed04f1621a119799fd3d7545d3d-Abstract.html",
+      "use": "Nearest recurrent transport comparator; the present study fixes an observed coordinate and learns an additive residual rather than predicting rainfall or motion flow."
+    },
+    {
+      "name": "Learning to Advect",
+      "url": "https://doi.org/10.48550/arXiv.2601.21151",
+      "use": "Nearest neural semi-Lagrangian formulation. The experimental question here is incremental true residual correction from one frozen issue. No third-party implementation or weights reused."
     }
   ]
 }
