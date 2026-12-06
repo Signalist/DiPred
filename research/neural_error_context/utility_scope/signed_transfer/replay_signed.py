@@ -15,9 +15,9 @@ from signed_net import FREE_ARMS
 from replay_development import packets
 
 @torch.inference_mode()
-def run(models_dir,seeds,steps):
+def run(models_dir,seeds,steps,arms):
     device()
-    nets,hashes=models(models_dir,seeds,steps,FREE_ARMS)
+    nets,hashes=models(models_dir,seeds,steps,arms)
     context=Context()
     out=models_dir/"development"
     out.mkdir(exist_ok=True)
@@ -35,7 +35,7 @@ def run(models_dir,seeds,steps):
                 head=[dict(r,seed=seed) for r in meta]
                 for a,net in refs.items():
                     rows.extend(trace(head,a,net,y,h,zeros,zeros))
-                for a in FREE_ARMS:
+                for a in arms:
                     d=physical(nets[a,seed](*model_inputs(z,slice(None),a)))
                     rows.extend(trace(head,a,h+d,y,h,zeros,d))
             print(role,meta[0]["file"],len(meta),flush=True)
@@ -55,6 +55,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seeds",type=int,nargs="+",default=[42,7,109])
     p.add_argument("--steps",type=int,default=1800)
+    p.add_argument("--arms",nargs="+",choices=FREE_ARMS,default=FREE_ARMS)
     p.add_argument("--out",type=Path,default=HERE/"neural_free")
     a=p.parse_args()
-    run(a.out,a.seeds,a.steps)
+    run(a.out,a.seeds,a.steps,a.arms)

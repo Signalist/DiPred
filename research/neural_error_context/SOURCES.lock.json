@@ -191,6 +191,16 @@
       "name": "Distributionally Robust Neural Networks for Group Shifts (Sagawa et al.)",
       "url": "https://arxiv.org/abs/1911.08731",
       "use": "Motivates comparing worst-case risk and ordinary risk on fixed networks. The DiPred experiment pairs individual true forecasts at the same physical endpoint, uses an excess MSE relative to a frozen history forecast, and includes a within-domain shuffled pairing control. No official code or weights reused."
+    },
+    {
+      "name": "Tests of Conditional Predictive Ability (Giacomini and White)",
+      "url": "https://doi.org/10.1111/j.1468-0262.2006.00718.x",
+      "use": "Motivates conditioning held scoring on pre-issue information. This stage uses complete original trajectories for folds and bootstraps and does not use the paper’s asymptotic test."
+    },
+    {
+      "name": "Group Equivariant Convolutional Networks (Cohen and Welling)",
+      "url": "https://proceedings.mlr.press/v48/cohenc16.html",
+      "use": "Related spatial symmetry motivation. The current experiment uses a group average of coordinate-conjugate corrections on a single issued forecast. No official convolution library or weights reused."
     }
   ]
 }

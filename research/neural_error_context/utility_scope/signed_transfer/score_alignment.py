@@ -12,6 +12,7 @@ from fit_cadence import VALID,IDS,REGIMES
 from score_differential import trace
 from signed_net import ARMS,BASE_ARMS,Innovation
 from alignment_inputs import model_inputs
+from reflection_alignment import ReflectionInnovation
 
 METRICS=["mse","dynamic","mean_field","lag1","lag4","fluctuation","fluct_corr","energy","dot"]
 
@@ -23,7 +24,8 @@ def models(out,seeds,budget,arms):
             p=out/f"{a}_{seed}_{budget}.pt"
             st=torch.load(p,map_location="cpu")
             assert (st["training_role"],st["seed"],st["budget"])==(a,seed,budget)
-            net=Innovation(st["width"],a).cuda().eval()
+            cls=ReflectionInnovation if st.get("issue_operator")=="reflection" else Innovation
+            net=cls(st["width"],a).cuda().eval()
             net.load_state_dict(st["weight"])
             collection[a,seed]=net
             hashes[p.name]=file_hash(p)

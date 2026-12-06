@@ -115,7 +115,7 @@ def run(out,arms,seed,steps):
             selected=selected,head=a,source={r:file_hash(HERE/f"{r}_identity.json") for r in FIT+VALID},
             checkpoint_sha=file_hash(out/f"{name}.pt")),indent=2)+"\n")
     pd.concat([tm,vm]).groupby(["role","domain","rate","file"]).size().rename("windows").to_csv(out/"source_scope.csv")
-    
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--arms",nargs="+",choices=ARMS,default=BASE_ARMS)

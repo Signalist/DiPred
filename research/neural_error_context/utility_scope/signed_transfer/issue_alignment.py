@@ -8,6 +8,7 @@ import torch
 from direction_data import HERE,device,features_from,physical
 from cadence_data import AMP,Context,Issue,acquire,UNIT,unpack,q_patch,refill
 from signed_net import Innovation
+from reflection_alignment import ReflectionInnovation
 from alignment_inputs import DIRECTION
 
 class SignedIssue:
@@ -18,7 +19,8 @@ class SignedIssue:
         self.d=DIRECTION.get(self.arm,0)
         self.c=Context(history_only=self.d==1)
         self.native=None if self.d==1 else Issue("strong")
-        self.net=Innovation(st["width"],self.arm).cuda().eval()
+        readout=ReflectionInnovation if st.get("issue_operator")=="reflection" else Innovation
+        self.net=readout(st["width"],self.arm).cuda().eval()
         self.net.load_state_dict(st["weight"])
         self.denoises=None
 

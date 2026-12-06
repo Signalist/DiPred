@@ -25,3 +25,14 @@ To issue a single physical forecast from a float32 NumPy array with shape `[2,20
 ```bash
 python issue_alignment.py observed.npy forecast.npy neural_free/free_42_1800.pt
 ```
+
+## Coordinate reflection
+
+```bash
+python fit_reflection.py
+python verify_reflection.py
+python verify_issue.py --out reflection --arms free history_free --steps 1800
+python replay_signed.py --arms free history_free --seeds 42 --out reflection
+python analyze_reflection.py
+python verify_records.py
+```

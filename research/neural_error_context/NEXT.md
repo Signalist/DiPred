@@ -46,3 +46,9 @@ The next unresolved question is which observable, within one geometry, predicts 
 The paired cadence study used the same numerical observation endpoint at both rates, identical common snapshots and unchanged single-trajectory DiPred. The two new objectives are archived. Verify the matched-budget finding from the saved model identities, file-level intervals and complete lead curves. [Cadence results and reproduction](utility_scope/cadence_train/RESULTS.md)
 
 The next question is whether lawful observed motion identifies a **useful signed backbone direction at a common physical target time**. Keep the whole-window MSE decision and the history-only and learned-combination references. Use a file-cross-fitted diagnostic on common times with native and history forecast directions at equal energy. Separate the conditional signed alignment from estimated amplitude and cross-rate agreement. An interval with no reproducible advantage over equal-capacity observed persistence and ordinary combination stays in development. A fresh independent run requires a fixed model and a preregistered context that does not select trajectories from their future errors.
+
+### Signed-direction and coordinate audit
+
+The common-time experiment established an identifiable source effect of signed correspondence for the free decoder. This effect does not meet the source and external promotion criteria. The reflection constraint also failed to fix the dynamic gap. [Signed experiment data](utility_scope/signed_transfer/RESULTS.md)
+
+The next discriminating comparison is a causal residual-increment state versus a direct full-vector decoder from the same established center. Give each the same local covariates and history refit, and isolate whether the signed channel restores real one- and four-frame dynamics. Check complete physical MSE before introducing any extra dynamical objective.
