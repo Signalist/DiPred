@@ -186,6 +186,11 @@
       "name": "Diffusion Hyperfeatures (Luo et al.)",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/942032b61720a3fd64897efe46237c81-Abstract-Conference.html",
       "use": "Motivates aggregating native stages but addresses a different correspondence task. Our controls use complete physical prediction errors after the same frozen history and then final forecast. No code or weights reused."
+    },
+    {
+      "name": "Distributionally Robust Neural Networks for Group Shifts (Sagawa et al.)",
+      "url": "https://arxiv.org/abs/1911.08731",
+      "use": "Motivates comparing worst-case risk and ordinary risk on fixed networks. The DiPred experiment pairs individual true forecasts at the same physical endpoint, uses an excess MSE relative to a frozen history forecast, and includes a within-domain shuffled pairing control. No official code or weights reused."
     }
   ]
 }

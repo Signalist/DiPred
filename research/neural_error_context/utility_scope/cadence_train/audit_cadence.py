@@ -1,6 +1,7 @@
 """Verify actual physical issue, partner invariance and untouched labels on two measured rates."""
 import argparse
 import json
+from pathlib import Path
 import time
 
 import numpy as np
@@ -35,13 +36,13 @@ def parameter_count(root):
 
 
 @torch.inference_mode()
-def run(steps):
+def run(steps,tested,output):
+    output.mkdir(exist_ok=True,parents=True)
     device()
     pack=prepare("sim_validation")
     x=pack["x"][:8].cuda().contiguous()
     assert torch.equal(x[0,:,-1],x[1,:,-1])
     ok=pack["y"]
-    tested=("erm","paired","agreement","history")
     report=[]
     for arm in tested:
         engine=CadenceIssue(arm,steps=steps)
@@ -79,12 +80,14 @@ def run(steps):
                            exact_same_batch=True,max_delta=float(diff.max()),rms=float(diff.square().mean().sqrt()),
                            relative_cold_mse_delta=fraction,relative_cold_rms=relative_rms,input_sha=digest(x[:1]),
                            window_endpoint=pack["meta"][0]["raw_boundary"],device=torch.cuda.get_device_name()))
-    pd.DataFrame(report).to_csv(HERE/"issue_audit.csv",index=False)
-    (HERE/"input_checks.json").write_text(json.dumps(dict(partner_difference_no_effect_on_selected_window=True,
+    pd.DataFrame(report).to_csv(output/"issue_audit.csv",index=False)
+    (output/"input_checks.json").write_text(json.dumps(dict(partner_difference_no_effect_on_selected_window=True,
         labels_change_no_input=True,identical_observed_endpoint=True,verified_arms=list(tested)),indent=2)+"\n")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--steps",type=int,default=900)
+    p.add_argument("--arms",nargs="+",choices=ARMS,default=["erm","paired","agreement","history"])
+    p.add_argument("--output",type=Path,default=HERE)
     a=p.parse_args()
-    run(a.steps)
+    run(a.steps,a.arms,a.output)
