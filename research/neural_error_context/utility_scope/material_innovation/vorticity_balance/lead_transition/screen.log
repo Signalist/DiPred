@@ -1,0 +1,44 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/lead_transition/decompose_leads.py:64: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:250.)
+  d=ref.new_tensor([v.loc[r].to_numpy() for r in idx.rate])[:,None,:,None,None]
+      panel metric        arm reference  effect_pct  file_lo  file_hi
+source_held    mse     direct      wide       2.438   -0.103    4.797
+source_held    mse     direct  smoothed       0.635    0.211    0.986
+source_held    mse   smoothed      wide       1.814   -0.826    4.009
+source_held    mse   smoothed    direct      -0.639   -0.996   -0.211
+source_held    mse       edge      wide       2.586    0.811    4.285
+source_held    mse       edge    direct       0.152   -0.682    0.916
+source_held    mse       edge  smoothed       0.786    0.013    1.690
+source_held    mse edge_proxy      wide       2.480    0.539    4.385
+source_held    mse edge_proxy    direct       0.044   -0.801    0.666
+source_held    mse edge_proxy  smoothed       0.678   -0.139    1.443
+source_held    mse  fit_clock      wide       0.392    0.070    0.697
+source_held    mse  fit_clock    direct      -2.097   -4.643    0.508
+source_held    mse  fit_clock  smoothed      -1.449   -3.784    1.278
+source_held  first     direct      wide      10.229    8.907   13.463
+source_held  first     direct  smoothed       2.652    1.206    5.878
+source_held  first   smoothed      wide       7.783    7.050    8.570
+source_held  first   smoothed    direct      -2.725   -6.245   -1.221
+source_held  first       edge      wide      14.462   13.484   17.440
+source_held  first       edge    direct       4.715    3.915    5.484
+source_held  first       edge  smoothed       7.243    6.262   10.210
+source_held  first edge_proxy      wide      17.661   15.952   19.731
+source_held  first edge_proxy    direct       8.279    6.131   10.553
+source_held  first edge_proxy  smoothed      10.711    8.193   13.326
+source_held  first  fit_clock      wide       6.751    4.943    7.957
+source_held  first  fit_clock    direct      -3.874   -9.033   -1.640
+source_held  first  fit_clock  smoothed      -1.119   -3.078    0.654
+source_held   lag1     direct      wide       5.433    3.853    6.942
+source_held   lag1     direct  smoothed       3.115    2.257    3.460
+source_held   lag1   smoothed      wide       2.393    0.727    3.796
+source_held   lag1   smoothed    direct      -3.215   -3.584   -2.309
+source_held   lag1       edge      wide       5.125    3.990    6.420
+source_held   lag1       edge    direct      -0.326   -0.940    0.309
+source_held   lag1       edge  smoothed       2.798    2.214    3.428
+source_held   lag1 edge_proxy      wide       5.202    3.738    6.709
+source_held   lag1 edge_proxy    direct      -0.244   -0.580    0.207
+source_held   lag1 edge_proxy  smoothed       2.878    2.293    3.324
+source_held   lag1  fit_clock      wide       1.299    0.794    1.688
+source_held   lag1  fit_clock    direct      -4.372   -6.394   -2.295
+source_held   lag1  fit_clock  smoothed      -1.121   -3.041    0.926

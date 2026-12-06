@@ -189,3 +189,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 直接监督局部梯度与单层合并
 
 归档当前有符号局部梯度的强机制主张。保留单个宽读出作为新的神经竞争参照。其优势通过同总参数、总更新、严格历史和同底座替代查询控制得到限定。实际独立主干线索集中在共享底座；显式查询的条件增益较小。后续对照优先解决首帧和单帧动态，独立确认继续封存。[控制与回放](utility_scope/material_innovation/vorticity_balance/target_aligned_support/RESULTS.md)
+
+### 首帧过冲与同查询控制
+
+历史替代查询下的增量解码保留为首帧竞争方法，整窗优先参照同查询自由场。以共同宽底座的真实已发预测为起点比较。起始边界排序须保留配对不确定性；它没有解释完整首帧差。下一项只在强整窗与首帧对照固定后联合训练，保留冻结 DiPred 的真实路径。[首帧、逐段和在线结果](utility_scope/material_innovation/vorticity_balance/lead_transition/RESULTS.md)

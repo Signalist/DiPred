@@ -1,0 +1,43 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel        arm    reference metric  effect_pct  file_lo  file_hi
+registered_replay edge_proxy direct_proxy    mse      -0.492   -0.979   -0.008
+registered_replay edge_proxy    edge_open    mse       0.307    0.002    0.598
+registered_replay edge_proxy         wide    mse       2.707    1.326    4.142
+registered_replay  edge_open direct_proxy    mse      -0.801   -1.377   -0.140
+registered_replay  edge_open   edge_proxy    mse      -0.308   -0.602   -0.002
+registered_replay  edge_open         wide    mse       2.407    1.052    3.656
+registered_replay edge_proxy direct_proxy  first       2.681    1.032    4.838
+registered_replay edge_proxy    edge_open  first       0.867   -0.174    1.617
+registered_replay edge_proxy         wide  first      14.996   12.929   19.320
+registered_replay  edge_open direct_proxy  first       1.830   -0.387    4.976
+registered_replay  edge_open   edge_proxy  first      -0.875   -1.644    0.173
+registered_replay  edge_open         wide  first      14.253   11.674   19.023
+registered_replay edge_proxy direct_proxy   lag1      -0.380   -0.518   -0.091
+registered_replay edge_proxy    edge_open   lag1       0.322   -0.058    0.660
+registered_replay edge_proxy         wide   lag1       4.407    2.845    6.227
+registered_replay  edge_open direct_proxy   lag1      -0.705   -0.976   -0.291
+registered_replay  edge_open   edge_proxy   lag1      -0.323   -0.664    0.058
+registered_replay  edge_open         wide   lag1       4.098    2.265    5.908
+      source_held edge_proxy direct_proxy    mse      -0.595   -1.162    0.122
+      source_held edge_proxy    edge_open    mse       0.296    0.099    0.509
+      source_held edge_proxy         wide    mse       3.137    1.884    4.613
+      source_held  edge_open direct_proxy    mse      -0.893   -1.315   -0.377
+      source_held  edge_open   edge_proxy    mse      -0.297   -0.512   -0.099
+      source_held  edge_open         wide    mse       2.849    1.573    4.371
+      source_held edge_proxy direct_proxy  first       1.939    0.168    3.722
+      source_held edge_proxy    edge_open  first       1.067   -0.459    2.005
+      source_held edge_proxy         wide  first      16.006   14.771   18.190
+      source_held  edge_open direct_proxy  first       0.882   -1.855    3.666
+      source_held  edge_open   edge_proxy  first      -1.079   -2.046    0.457
+      source_held  edge_open         wide  first      15.100   13.190   18.391
+      source_held edge_proxy direct_proxy   lag1      -0.565   -0.796   -0.245
+      source_held edge_proxy    edge_open   lag1       0.332    0.193    0.501
+      source_held edge_proxy         wide   lag1       5.180    4.016    6.395
+      source_held  edge_open direct_proxy   lag1      -0.900   -1.302   -0.502
+      source_held  edge_open   edge_proxy   lag1      -0.333   -0.504   -0.193
+      source_held  edge_open         wide   lag1       4.865    3.579    6.215
