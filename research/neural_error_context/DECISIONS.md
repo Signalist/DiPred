@@ -93,3 +93,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，冻结受控圆柱的同设施补测
 
 确认此前范围信号，保留首段退化和慢倍率共同目标上输纯历史重训的反例。直接把运输修正加回固定强点能改善早段，但实测仍落后 SimpleRes，受控圆柱上不优于同底座的历史增量。接下来从单次主干创新可识别性入手，不用真实目标选择锚点或前后拼接。 [九文件、共同物理时刻及方向诊断](utility_scope/material_innovation/controlled_transfer/RESULTS.md) · [固定强底座检查](utility_scope/material_innovation/strong_recenter/RESULTS.md)
+
+### 2026-12-06，固定候选的条件效用和两种训练干预
+
+保留受控圆柱结果。固定候选的实测混合上限小，有符号回测相对观测运动没有稳定独立改善。改开移动增量目标和实测权投影也未胜训练量匹配的实测比较。把下一项指向由合法原生特征学习新的局部修正方向，保持同能量历史方向和位置错配的鉴别。 [条件校准和上限](utility_scope/material_innovation/conditional_reliability/RESULTS.md) · [移动目标](utility_scope/material_innovation/material_objective/RESULTS.md) · [梯度续训](utility_scope/material_innovation/gradient_transfer/RESULTS.md)

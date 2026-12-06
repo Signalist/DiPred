@@ -95,3 +95,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **观测位移下的空间残差状态。** 720 步三种子受控圆柱相对匹配并行低 5.45%、相对固定网格低 5.34%。相对已有强点 3.35% 的区间跨零。实测转态相对冻结 SimpleRes MSE 高 1.53%。独立回放四去噪，历史入口零去噪，同物理时间结果及模型哈希已保留。 [实验原件](utility_scope/material_innovation/RESULTS.md)
 
 **受控圆柱的冻结新文件证据。** 在九条同设施数值文件上，移动递推相对同容量并行低 5.59%，相对既有强神经点低 3.00%，相对强历史低 4.54%，但相对强神经点首帧高 89.69%。速度内容未匹配原拟合或开发档案，九个雷诺数均有本项目同组记录。这些文件属于邻组优化池。固定强点复训在原开发窗缩小首帧差距，独立 Native 增量未胜历史。 [九文件、共同物理时刻及方向诊断](utility_scope/material_innovation/controlled_transfer/RESULTS.md) · [固定强底座检查](utility_scope/material_innovation/strong_recenter/RESULTS.md)
+
+**实测移位递推的可辨识性和训练干预。** 同一候选的逐段目标可见组合在实测转态仅低 1.04%，合法条件组合仍比 SimpleRes 高 1.80%。允许局部符号和秩后，Native/历史等秩上限为 6.27%/6.35%；移动误差差目标、梯度投影都未胜同协议基线。 [条件校准和上限](utility_scope/material_innovation/conditional_reliability/RESULTS.md) · [移动目标](utility_scope/material_innovation/material_objective/RESULTS.md) · [梯度续训](utility_scope/material_innovation/gradient_transfer/RESULTS.md)

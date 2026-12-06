@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Controlled-cylinder transfer reproduced; strong re-centering narrows early harm without measured rollout gains",
+  "phase": "Measured fixed directions do not transfer through conditional calibration, a material error objective or gradient projection",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Frozen on nine new same-facility files and fully replayed. Nominal conditions previously seen, independent confirmation remains sealed. Measured advantage and early-frame stability remain open."
+    "scope": "Controlled-cylinder replay evidence remains scoped. Conditional weights and two training interventions did not beat measured SimpleRes. Independent confirmation remains sealed."
   },
-  "next_experiment": "Test observation-conditioned reliability of the native innovation against the matched strong history input. Freeze the measured SimpleRes anchor and retain equal-information controls; train on old sources only.",
+  "next_experiment": "Move beyond weighting the same material candidates. Test a locally generated native correction direction, with true observed support alignment and matched equal-energy history-only directions, before promoting a whole-field fit.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -1278,5 +1278,44 @@
     "source_controlled_gain_vs_history_increment_pct": -0.1998,
     "measured_transition_gain_vs_simple_pct": -15.049,
     "confirmed_files_opened": 0
+  },
+  "last_conditional_material_reliability": {
+    "report": "utility_scope/material_innovation/conditional_reliability/RESULTS.md",
+    "calibration_original_files": 63,
+    "ood_same_facility_exploratory_windows": 36,
+    "score_rows": 261000,
+    "oracle_rows": 90000,
+    "full_frame_20_point_forecast": true,
+    "scored_seeds": [
+      42,
+      7,
+      109
+    ],
+    "measured_transition_pct_vs_simple": -1.8045,
+    "measured_transition_oracle_block_pct_vs_simple": 1.0444,
+    "measured_transition_local_history_span_pct_vs_simple": 6.354,
+    "measured_transition_local_native_span_pct_vs_simple": 6.271,
+    "independent_confirmation_opened": 0
+  },
+  "last_material_auxiliary_objective": {
+    "report": "utility_scope/material_innovation/material_objective/RESULTS.md",
+    "seed": 42,
+    "matched_training_arms": 5,
+    "physical_rows": 248400,
+    "measured_transition_pct_vs_simple": -4.361,
+    "measured_transition_pct_vs_fixed_grid": -2.765,
+    "controlled_pct_vs_fixed_grid": 0.0412,
+    "new_native_calls_train_or_scoring": 0,
+    "confirmation_opened": 0
+  },
+  "last_material_gradient_transfer": {
+    "report": "utility_scope/material_innovation/gradient_transfer/RESULTS.md",
+    "phase": "optimizer_reset_continuation",
+    "frozen_conflict_fraction": 0.65625,
+    "projected_training_conflict_fraction": 0.45278,
+    "measured_transition_pct_vs_matched_continuation": -0.313,
+    "measured_transition_pct_vs_simple": -3.702,
+    "physical_rows": 132480,
+    "confirmation_opened": 0
   }
 }
