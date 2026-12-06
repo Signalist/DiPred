@@ -210,7 +210,7 @@ def summarize(data,path):
         render(x,labels,path/f"{domain}_{stratum}_r{rate}")
 
 
-@torch.inference_mode()
+@torch.no_grad()
 def evaluate(pool,index,source,models,path,helper,native):
     prepared,record=prepare(pool,index,source,True,helper,native)
     for anchor in ANCHORS:
@@ -248,32 +248,61 @@ def evaluate(pool,index,source,models,path,helper,native):
     return record
 
 
-def main(output,seed,steps):
+def restore(save,seed,steps):
+    log=json.loads((save/"fit_receipt.json").read_text())
+    assert log["native"]==digest(CHECKPOINT) and log["sources"]==dependencies()
+    assert log["train_windows"]==[2199,90] and log["anchors"]==list(ANCHORS)
+    models={}
+    for k in SPECS:
+        key="__".join(k)
+        info=log["models"][key]
+        file=save/f"{key}.pt"
+        assert digest(file)==info["weights"] and info["seed"]==seed and info["updates"]==steps
+        model=LocalCoefficient(info["features"]).cuda().eval()
+        model.load_state_dict(torch.load(file,map_location="cpu"))
+        models[k]=model,info
+    log["fit_code"]=log["code"]
+    log["code"]=digest(Path(__file__))
+    return models,log
+
+
+def main(output,seed,steps,resume=False):
     device()
     helper=Support()
     hist=XOnlyCenter()
-    a,ia,da=load_registered(FIT,hist,helper)
-    b,ib,db=load_activity("fit")
-    n=Native()
-    configure()
-    assert (len(ia),len(ib))==(2199,90)
-    s={v:scales(a,ia,v) for v in (*ANCHORS,HISTORY)}
-    allowed=set(zip(ia.domain,ia.file))|set(zip(ib.domain,ib.file))
-    first,ra=prepare(a,ia,da,False,helper,n)
-    second,rb=prepare(b,ib,db,False,helper,n)
-    del a,b
-    schedule_=schedule(ia,ib,steps,seed)
-    digest_draw=hashlib.sha256(b"".join((i.tobytes()+j.tobytes()) for i,j in schedule_)).hexdigest()
     save=output/str(seed)
     save.mkdir(parents=True,exist_ok=True)
-    models={k:train(k,(first,second),(ia,ib),s[k[0]],schedule_,seed,save) for k in SPECS}
-    del first,second
-    log=dict(code=digest(Path(__file__)),sources=dependencies(),native=digest(CHECKPOINT),draw_hash=digest_draw,
-             anchors=list(ANCHORS),train_windows=[len(ia),len(ib)],train_inputs=[da,db],train_cache=[ra,rb],
-             training_risk=s,models={"__".join(k):v[1] for k,v in models.items()},panels={},
-             actual_future_only_for_loss=True,free_field_branch=False,inference_no_native_history=True,
-             confirmation_opened=0)
-    (save/"fit_receipt.json").write_text(json.dumps(log,indent=2)+"\n")
+    if resume:
+        models,log=restore(save,seed,steps)
+        if "fit_files" not in log:
+            a,ia,da=load_registered(FIT,hist,helper)
+            b,ib,db=load_activity("fit")
+            assert log["train_inputs"]==[da,db] and (len(ia),len(ib))==(2199,90)
+            log["fit_files"]=sorted(set(zip(ia.domain,ia.file))|set(zip(ib.domain,ib.file)))
+            del a,b
+        allowed=set(tuple(v) for v in log["fit_files"])
+        n=Native()
+    else:
+        a,ia,da=load_registered(FIT,hist,helper)
+        b,ib,db=load_activity("fit")
+        n=Native()
+        configure()
+        assert (len(ia),len(ib))==(2199,90)
+        s={v:scales(a,ia,v) for v in (*ANCHORS,HISTORY)}
+        allowed=set(zip(ia.domain,ia.file))|set(zip(ib.domain,ib.file))
+        first,ra=prepare(a,ia,da,False,helper,n)
+        second,rb=prepare(b,ib,db,False,helper,n)
+        del a,b
+        schedule_=schedule(ia,ib,steps,seed)
+        digest_draw=hashlib.sha256(b"".join((i.tobytes()+j.tobytes()) for i,j in schedule_)).hexdigest()
+        models={k:train(k,(first,second),(ia,ib),s[k[0]],schedule_,seed,save) for k in SPECS}
+        del first,second
+        log=dict(code=digest(Path(__file__)),sources=dependencies(),native=digest(CHECKPOINT),draw_hash=digest_draw,
+                 anchors=list(ANCHORS),train_windows=[len(ia),len(ib)],train_inputs=[da,db],train_cache=[ra,rb],
+                 training_risk=s,models={"__".join(k):v[1] for k,v in models.items()},panels={},
+                 fit_files=sorted(allowed),actual_future_only_for_loss=True,free_field_branch=False,
+                 inference_no_native_history=True,confirmation_opened=0)
+        (save/"fit_receipt.json").write_text(json.dumps(log,indent=2)+"\n")
     for panel in ("activity","canonical"):
         if panel=="activity":
             pool,i,rec=load_activity("development")
@@ -292,5 +321,6 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,default=OUT)
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--steps",type=int,default=600)
+    p.add_argument("--resume-evaluation",action="store_true")
     a=p.parse_args()
-    main(a.output,a.seed,a.steps)
+    main(a.output,a.seed,a.steps,a.resume_evaluation)

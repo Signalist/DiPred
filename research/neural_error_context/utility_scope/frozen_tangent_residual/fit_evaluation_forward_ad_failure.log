@@ -1,0 +1,33 @@
+Cached 2199 real windows; native drift 5.960464477539062e-07
+Cached 90 real windows; native drift 4.76837158203125e-07
+('simple_refit', 'conditioned') 17425 coefficients trained 0.00040622
+('simple_refit', 'shifted') 17425 coefficients trained 0.00011043
+('simple_refit', 'normal') 17425 coefficients trained 0.00041202
+('simple_refit', 'deterministic') 17425 coefficients trained -0.00010256
+('prior_final', 'conditioned') 17425 coefficients trained -5.166e-05
+('prior_final', 'shifted') 17425 coefficients trained 1.853e-05
+('prior_final', 'normal') 17425 coefficients trained 0.00015238
+('prior_final', 'deterministic') 17425 coefficients trained 2.228e-05
+('strong_state_history', 'history_only_refit') 17425 coefficients trained -0.00040272
+Traceback (most recent call last):
+  File "fit_frozen.py", line 296, in <module>
+    main(a.output,a.seed,a.steps)
+  File "fit_frozen.py", line 285, in main
+    log["panels"][panel]=dict(windows=len(i),input=rec,features=evaluate(pool,i,rec,models,save/panel,helper,n))
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "fit_frozen.py", line 215, in evaluate
+    prepared,record=prepare(pool,index,source,True,helper,native)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "fit_frozen.py", line 80, in prepare
+    native_point,v,w=directions(native,x,error)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/frozen_tangent_residual/frozen_inputs.py", line 143, in directions
+    q,j=jvp(native,cond,d)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/error_transition/latent_tangent_probe.py", line 63, in jvp
+    assert tangent is not None and tangent.isfinite().all()
+AssertionError

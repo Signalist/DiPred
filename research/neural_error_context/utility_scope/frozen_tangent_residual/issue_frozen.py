@@ -12,7 +12,7 @@ import torch
 from cadence_data import Context, Issue
 from episode_data import Support
 from error_transfer.single_window_residual import load_one, predict_cached
-from fit_frozen import HERE, OUT, LocalCoefficient, physical
+from fit_frozen import HERE, OUT, LocalCoefficient, physical, prepare
 from flow import configure
 from frozen_inputs import ANCHORS, ARMS, HISTORY, HISTORY_ARM
 from frozen_inputs import context_fields, direction_descriptor, expansion, history_features, load_activity, shifted
@@ -95,9 +95,14 @@ class FrozenResidualIssue:
 def audit(seed):
     values=[]
     selected=(("simple_refit","conditioned"),("prior_final","conditioned"),(HISTORY,HISTORY_ARM))
-    data,index,_=load_activity("development")
+    data,index,identity=load_activity("development")
+    cached=None
     for name,arm in selected:
         net=FrozenResidualIssue(name,arm,seed=seed)
+        if cached is None:
+            configure()
+            cached,_=prepare(data,index,identity,True,net.helper,net.native)
+        prepared=cached[(name,arm)]
         for domain,g in index.groupby("domain"):
             ix=g.index.to_numpy()[:3]
             x,y=data["x"][ix],data["y"][ix]
@@ -109,9 +114,10 @@ def audit(seed):
             assert net.denoises==expected_calls*len(ix)
             assert (net.native is None)==(not is_native)
             anchor_drift=float((expected-fbase).abs().max())
-            risk_drift=abs(float((result-y).square().mean()/
-                                 ((expected+physical(net.model(f),d)-y).square().mean()))-1)
-            assert anchor_drift<.008 and risk_drift<.008,(name,arm,domain,anchor_drift,risk_drift)
+            cached_term=physical(net.model(prepared["f"][ix]),prepared["dir"][ix])
+            neural_drift=float((result-expected-cached_term).abs().max())
+            risk_drift=abs(float((result-y).square().mean()/((expected+cached_term-y).square().mean()))-1)
+            assert max(anchor_drift,neural_drift)<.008 and risk_drift<.008,(name,arm,domain,anchor_drift,neural_drift,risk_drift)
             times=[]
             for step in range(4):
                 torch.cuda.synchronize()
@@ -122,7 +128,8 @@ def audit(seed):
                     times.append((time.monotonic()-start)*1000)
                 assert net.denoises==expected_calls and p.shape==(1,2,20,32,64)
             values.append(dict(anchor=name,arm=arm,domain=domain,cases=len(ix),denoises=expected_calls,
-                               anchor_drift=anchor_drift,mse_drift=risk_drift,median_a100_ms=np.median(times)))
+                               anchor_drift=anchor_drift,neural_drift=neural_drift,
+                               mse_drift=risk_drift,median_a100_ms=np.median(times)))
     folder=OUT/str(seed)
     ref=pd.DataFrame(values)
     ref.to_csv(folder/"online.csv",index=False)
