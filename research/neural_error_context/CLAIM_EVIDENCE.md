@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+扣除五条纯历史方向后，Native 的真值择优给原实测纯历史重训带来 23.45% 整窗修正空间；源训练固定系数实际取得 22.59%。同窗普通岭收益 27.26%，进一步扣除它使用的既有候选后，原实测真值上限只有 1.72%，而 11 个源域–时距单元的可部署新主干方向只在冻结岭上实现约 0.019%。有符号接口对齐在匹配活动量和能量后没有稳定改善。 [真实预测逐帧](utility_scope/fixed_operating/RESULTS.md) · [最强组合后的窗均与动态](utility_scope/fixed_operating/RIDGE_RESULTS.md)
+
 合法的旧窗误差在观测内最后四帧能支持效用选择，相对活动量对照降低 2.93% MSE；使用同次 DiPred 预测的未来整窗收益缩到 0.26%。等容量局部系数所实现的整窗改善只有 0.027%，并在三个源域退化。真值系数上限、源验证中的微小改善和外部泛化分别保留各自证据范围。[回测因果重跑与真值方向上限](utility_scope/support_match/RESULTS.md) · [合法系数对照](utility_scope/support_basis/RESULTS.md)
 
 原实测源的单轨迹中间相关特征可使残差相关系数估计 MSE 降低 6.44%，但其有符号点修正相对物理相关方向恶化 0.06%。在同一数据选择上，迭代尺度特征和全局相位的阴性结论都保留。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)

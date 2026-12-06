@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+固定工况与强普通组合后的实验都已完成。原实测的主干超出纯历史候选，但普通组合之后能实现的额外物理收益很小。下一项试新学习方向，固定强岭中心，比较从有符号回测学习的涡量／散度局部速度修正、同容量直接向量预测和独立 X-only 重训。先用受控圆柱及原实测源检查是否降低帧差误差，外部队列保持保留。上一实验的复现从 `python operating_data.py source_selection sim_validation valid fit sim_fit train` 开始。[固定工况](utility_scope/fixed_operating/RESULTS.md) · [强组合后的方向](utility_scope/fixed_operating/RIDGE_RESULTS.md)
+
 已完成合法观测内回测、时间跨度桥接和等秩监督拟合。下一个判别优先用旧开发数据固定几何与采样间隔，匹配观测运动幅值，在有登记驱动量时检查驱动条件。同窗比较 DiPred、强纯历史和普通组合，先用候选投影区分「主干本身几乎没有额外方向」和「有额外方向但合法输入没选到」。用整文件留出、固定采样间隔与观测特征对照，保留诊断上限和实际预测的差距。[本轮回测](utility_scope/support_match/RESULTS.md) · [等秩监督对照](utility_scope/support_basis/RESULTS.md)
 
 源时间尺度、频域相位与单轨迹阶段关系的三组实验均结束。当前阶段相关图在原实测有残差结构信号，固定方向不能兑现物理收益。下一实验将共享历史回测和预测端的误差状态表征，先检验合法短回测的局部误差能否支持按原始文件留出时的补偿。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)

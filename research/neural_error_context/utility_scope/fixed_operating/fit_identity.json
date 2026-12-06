@@ -1,0 +1,41 @@
+{
+  "excluded": 196,
+  "train": 2003,
+  "validation": 372,
+  "seed": 42,
+  "budget": 900,
+  "parameters": 1633,
+  "sampled_windows_per_update": 24,
+  "selected": {
+    "signed": {
+      "criterion": -0.012689842842519283,
+      "step": 750,
+      "sha": "70fcc9808acc29c6e29b906970dc462949c630625b69762223210f7cf3489175"
+    },
+    "unsigned": {
+      "criterion": -0.02108026295900345,
+      "step": 750,
+      "sha": "7b2d5328b16172292eaeadb248b4084ea634d9190e2179ebf809a8df702217d9"
+    },
+    "magnitude": {
+      "criterion": -0.00951241422444582,
+      "step": 750,
+      "sha": "a240a45d47fa83cb439235de5783d53b0a534c13ebcfa431375f4483bcd97e23"
+    },
+    "history": {
+      "criterion": -0.004004523623734713,
+      "step": 900,
+      "sha": "f93358282cab1c2ddb915a1c9f69a50f2f6c20936068de2775bb1adbf8c51e13"
+    }
+  },
+  "identities": {
+    "fit_operating.py": "053043853701c25fe6a9d8ac92dddfe727787856bd54d55826f212a8d6a69e8a",
+    "operating_data.py": "4bcd7a96a51bf29cc02314c613943821ee08dd007e674c6faa2a242b6929c692",
+    "fit_identity.json": "2ef2164b8ab67297b171662589541cd3ea00c7126e07be6f30f17c83bc9c193d",
+    "sim_fit_identity.json": "e2047dfe73c5cce4188db4646e6aafb84b5a71d10f659631b952368172189c29",
+    "train_identity.json": "04d2db00a9824721b5bb6203c000579db7035e543ce0b55410bb6b466575ae00",
+    "source_selection_identity.json": "da77b35e84ccc0e52538ff885bb7cedad8df1b57154ab880475ad3f1d185214e",
+    "sim_validation_identity.json": "e018bc64bc529f129ef56c96a31ddead43854242adacc8dfa075d5bb602b293c",
+    "valid_identity.json": "88e2b74f9d5c624530066c4ac17833315d64b0d58f79274cd8c1dbb4492694d2"
+  }
+}

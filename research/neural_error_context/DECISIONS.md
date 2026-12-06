@@ -1,5 +1,7 @@
 # Decisions
 
+归档固定工况下的符号连续性读出及强岭之后的双系数修正。原实测 Native 在历史正交方向上有可复核的潜力，训练集固定系数又强于更灵活的读出。岭组合之后，带符号主干方向的实际收益约 0.019%，普通历史方向对照约 0.200%。保留受控圆柱时距反转与近静止剪切失效，下一项改变残差方向生成机制。[同工况配对](utility_scope/fixed_operating/RESULTS.md) · [强岭中心对照](utility_scope/fixed_operating/RIDGE_RESULTS.md)
+
 归档当前回测误差匹配头与局部系数头。匹配优势未超过汇总或普通组合；同类四帧回测的效用线索在原生 DiPred 的整窗上大部分消失。两个有符号方向在真值择优时存在空间，合法监督只兑现约 0.027% 的源选择风险下降。保留回测因果重跑与源域不利结果，未升级到新外部验证。[回测](utility_scope/support_match/RESULTS.md) · [匹配系数](utility_scope/support_basis/RESULTS.md)
 
 时间尺度读出、频域相位和阶段相关矩阵直接乘原有增量均归档为机制对照。全频复数相位未胜过公平实系数，已验证的非零主干影响限于一些源场。阶段相关的真实残差相关性改善保留为原实测源的局部证据。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)
