@@ -86,3 +86,9 @@ The next discriminating experiment is a local direction calibration trained on t
 同样的源训练窗，在连续工况留出时的交叉拟合提案明显弱于工况交错、数量完全相等的提案。较长观测内回测、双系数校准与稳健分组训练都未把高尾部结果推过冻结中心。 [模型、数据和机制反例](utility_scope/episodic_calibration/RESULTS.md)
 
 下一项从物理时间严格对齐检查方向。利用现有共享观察终点的两种采样倍率，比较快采样的偶数提前量与慢采样的前十帧。先核验方向本身的一致性与各系数误差，再检验按物理时间训练的签名能否保留同族收益并减轻整条件留出退化。旧的配对输出始终保持每次部署一条轨迹与四次去噪。可从 `cd utility_scope/episodic_calibration && source env.sh && python verify.py` 复核本轮的持久化证据。
+
+### 公共物理时刻、空间切向与回测配对完成
+
+已核对双倍率的公共快照及时间坐标。局部等能量互换损害高雷诺数预测，源内空间切向改进方向和增量误差。高尾部正确回测配对减少误差，完整候选仍输冻结强中心。 [结果和训练身份](utility_scope/physical_clock/RESULTS.md)
+
+下一项先固定同一强中心，比较局部涡旋相位坐标、空间错位回测、活动量与纯历史外推对剩余误差有符号方向的可预测性。只在已登记源上按文件与整工况留出。若两个倍率出现同方向的整窗收益，再训练完整速度场并复核逐帧增量。保留 12 条未开封记录。先在 `utility_scope/physical_clock` 执行 `source env.sh && python verify.py` 锁定实际参照场和原始窗口身份。

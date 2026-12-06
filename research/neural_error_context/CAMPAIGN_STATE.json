@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Grouped cross-fitting identifies coverage-dependent coefficient reliability; contextual calibration remains below fixed reference on held conditions",
+  "phase": "Matched physical targets and centre spatial tangents locate cadence-sensitive transfer failure; paired observed errors mitigate the high-band loss",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "No episodic or group-risk candidate promoted. High and low tails have two validation files each. Reserved confirmation data were not opened."
+    "scope": "Source numerical cylinder phase gain replicated. Both proposed spatial and motion-clock arms remain below the frozen centre on the two high-band files. The 12 reserved confirmation records were not opened."
   },
-  "next_experiment": "Use already registered paired cadences to compare exact shared physical target times and direction orientation. Separate direction change due to the geometry of the issued query from signed coefficient error in nominal-frame units. Hold the strong-state and ordinary reference fields fixed, and audit the same observed boundary, high/low cylinder tails and original measured source before another new decoder.",
+  "next_experiment": "From the same frozen centre, test whether observed local vortex phase makes signed error directions more reusable across conditions. First compare file-held-out matched readouts for correctly paired phase versus shifted support, activity features and a history extrapolation reference. Retain exact shared-target diagnostics and full 20-frame tests at both cadences. Keep the 12 reserved records sealed.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Equal-count interleaving of ordinary cylinder Reynolds conditions changes out-of-fold risk from a 2.92% penalty to a 2.60% gain. Learned support gates, 4–12 lead response, and group-risk objective have all failed to improve the fixed strong centre on the high-tail validation. The remaining question is directional validity at a common physical lead rather than adding another amplitude modulator.",
+  "latest_bottleneck": "At exact common target times the high-tail temporal subspace overlap is 0.131. Equal-energy transfer worsens error by 4.03%; fitting both coefficients to truth in the crossed subspace would reduce error by 5.51%. Centre tangents are more coherent across rates and reduce source cylinder MSE by 7.11%. Paired observed errors limit high-band damage relative to a marginal-matched displaced control by 3.30%, yet the complete model has 4.53% greater MSE than the frozen centre. The remaining bottleneck is forecasting the useful signed local correction under condition exclusion.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -531,5 +531,30 @@
     "prospective_records_opened": 0,
     "receipt": "utility_scope/episodic_calibration/RESULTS.md",
     "disposition": "ARCHIVE_CONTEXT_GAIN_AND_REORIENT_TRANSFER_TEST"
+  },
+  "last_physical_clock": {
+    "window": [20, 20],
+    "fit_windows": 2199,
+    "validation_windows": 372,
+    "validation_files": 63,
+    "shared_endpoints": 120,
+    "shared_targets": 10,
+    "shared_numeric_files": 30,
+    "ordinary_cylinder_overlap": 0.0971194,
+    "centre_spatial_overlap": 0.3827164,
+    "high_band_oracle_crossed_gain_pct": 5.5093,
+    "heads": 68,
+    "updates": 81600,
+    "seeds": [42, 7, 109],
+    "phase_gain_vs_frozen_source_cylinder_pct": 7.1145968,
+    "phase_gain_vs_frozen_all_source_pct": 1.7356759,
+    "phase_gain_vs_frozen_high_band_pct": -4.5304434,
+    "phase_gain_vs_mispaired_support_high_band_pct": 3.2974758,
+    "high_band_files": 2,
+    "new_native_denoises_for_fitting": 0,
+    "native_denoises_per_issue": 4,
+    "new_prospective_records_opened": 0,
+    "receipt": "utility_scope/physical_clock/RESULTS.md",
+    "disposition": "KEEP_SOURCE_MECHANISM_ARCHIVE_TRANSFER_CANDIDATE"
   }
 }
