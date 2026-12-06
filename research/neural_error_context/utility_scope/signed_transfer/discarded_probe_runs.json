@@ -1,0 +1,15 @@
+{
+  "drafts_local": "/tmp/dipred-signed-transfer-drafts-40xlblam",
+  "drafts": {
+    "probe": {
+      "weights_sha256": "7b9ecb2fb5799a3d40344bed42052b2cc2b8abc0b61484664e431c9c75f42ee3",
+      "diagnostics_sha256": "9e9f7353d974505c4d38cf63df91d7c4a4268c9d412b48db0fa523d02f3a2254"
+    },
+    "probe_verified": {
+      "weights_sha256": "82511ae889424f51f141c21a22a3c5a8d37486ff79361bf4d6639f017fa6ebd2",
+      "diagnostics_sha256": "ddb7123afc66cf88592d53d24b354143339e01a4381c2523177ab03b46a3feac"
+    }
+  },
+  "first_invalid_reason": "The first cross-fit pooled per-domain target risk across folds to scale training. The rerun uses per-window observed motion only.",
+  "second_reason": "The verified temporary run omitted the explicit raw target-alignment column. The final rerun adds it and preserves fold-safe training."
+}
