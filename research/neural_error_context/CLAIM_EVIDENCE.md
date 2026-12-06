@@ -109,3 +109,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **相邻池九文件冻结复放。** 三种子模型相对冻结强点改善 16.72%/10.06%，慢倍率 180 个物理目标配对中的匹配并行比较改善 5.99%，对齐 Native 仍未胜匹配历史或空间错配。首帧高 35.42%/7.51%；正式、同权重重置的首帧逐值相同，首帧增量能量只有 19.93%/73.69% 被正确对齐抵消。主要 excess 来自块内部。 [九文件原件和首帧分解](utility_scope/residual_analogues/neural/frozen_transfer/RESULTS.md)
 
 **仅实测训练的支持读取。** 固定 SimpleRes 上，原生查询读取对齐的观测内有符号回测，在普通实测起点的同能量比较比观测运动低 1.45%，实测转态的相同方差比较未复现。实测转态整窗比冻结 SimpleRes 高 3.85%。拟合 MSE 低 4.10%，两倍残差点积占修正能量从拟合 158.48% 降至留出转态 13.41%。拟合全局幅度在转态仍高 2.32%，每块最佳非负幅度的离线余量为 2.18%。六次现场发行保持原生四去噪。 [方向、状态、训练与独立发行](utility_scope/residual_analogues/neural/measured_support/RESULTS.md)
+
+**实测梯度和正交余量的等容量复核。** 离散梯度/正交余量约占实测转态剩余能量 47.53%/52.47%，二者在相同完整速度 MSE 和同一支持状态网络下分别重训，留出相对 SimpleRes 的 MSE 高 3.57%/2.65%。方向在已见训练文件有效，未在原始文件留出时兑现，缩窄输出物理子空间仍不能去除退化。 [全部物理临界指标、同容量历史和在线核对](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)
