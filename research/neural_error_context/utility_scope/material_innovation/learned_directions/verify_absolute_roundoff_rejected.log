@@ -1,0 +1,8 @@
+verify_directions.py:33: DtypeWarning: Columns (3,30,39,41) have mixed types. Specify dtype option on import or set low_memory=False.
+  leads = pd.read_csv(path/"physical_leads.csv.gz")
+Traceback (most recent call last):
+  File "verify_directions.py", line 82, in <module>
+    verify(args.out,args.seed)
+  File "verify_directions.py", line 45, in verify
+    assert np.isfinite(shared).all() and np.max(np.ptp(shared,axis=1)) < 2e-9
+AssertionError

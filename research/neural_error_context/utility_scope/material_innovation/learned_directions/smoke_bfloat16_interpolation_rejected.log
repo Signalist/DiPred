@@ -1,0 +1,22 @@
+canonical 2199 registered X-only descriptors
+activity 90 registered X-only descriptors
+canonical 372 registered X-only descriptors
+activity 42 registered X-only descriptors
+Traceback (most recent call last):
+  File "train_directions.py", line 284, in <module>
+    main(parser.parse_args())
+  File "train_directions.py", line 253, in main
+    fit = [train(root,k,pools[:2],divisors,repeated,a.seed,(56,),smoke_ix) for k in ARMS]
+  File "train_directions.py", line 253, in <listcomp>
+    fit = [train(root,k,pools[:2],divisors,repeated,a.seed,(56,),smoke_ix) for k in ARMS]
+  File "train_directions.py", line 71, in train
+    d, q, actions, caps = output(model, f, arm)
+  File "train_directions.py", line 29, in output
+    return model(*f, arm)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/learned_directions/learned_basis.py", line 85, in forward
+    shared = F.interpolate(F.silu(context+window), (h, w), mode="bilinear", align_corners=False)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/functional.py", line 3952, in interpolate
+    return torch._C._nn.upsample_bilinear2d(input, output_size, align_corners, scale_factors)
+RuntimeError: "upsample_bilinear2d_out_frame" not implemented for 'BFloat16'
