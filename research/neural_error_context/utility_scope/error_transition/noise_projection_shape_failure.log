@@ -1,0 +1,17 @@
+Issued 42 histories with six offline perturbations and a separate zero check.
+Traceback (most recent call last):
+  File "noise_span_probe.py", line 188, in <module>
+    main()
+  File "noise_span_probe.py", line 172, in main
+    t,energy,prior,drift=evaluate(rec)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "noise_span_probe.py", line 136, in evaluate
+    spaces={k:basis(remove(bank(values,block),common)) for k,values in bank_data.items()}
+  File "noise_span_probe.py", line 136, in <dictcomp>
+    spaces={k:basis(remove(bank(values,block),common)) for k,values in bank_data.items()}
+  File "noise_span_probe.py", line 95, in remove
+    return [v-(v@common.transpose(-1,-2))@common for v in fields]
+  File "noise_span_probe.py", line 95, in <listcomp>
+    return [v-(v@common.transpose(-1,-2))@common for v in fields]
+RuntimeError: The size of tensor a (6) must match the size of tensor b (4) at non-singleton dimension 1

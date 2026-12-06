@@ -1,5 +1,6 @@
 """Bound extra spatial-temporal room in offline antithetic native noise responses."""
 
+import argparse
 import hashlib
 import inspect
 import json
@@ -92,7 +93,7 @@ def basis(items):
 
 
 def remove(fields,common):
-    return [v-(v@common.transpose(-1,-2))@common for v in fields]
+    return [v-((v.unsqueeze(-2)@common.transpose(-1,-2))@common).squeeze(-2) for v in fields]
 
 
 def bank(directions,block):
@@ -166,16 +167,29 @@ def summary(raw):
     pd.DataFrame(result).to_csv(OUT/"paired.csv",index=False)
 
 
-def main():
+def main(cache=None,cache_sha=None):
     device()
-    rec,cache=issue_offline()
+    if cache is None:
+        rec,cache=issue_offline()
+    else:
+        assert cache_sha and digest(cache)==cache_sha
+        rec=torch.load(cache,map_location="cpu")
+        identity=rec["identity"]
+        _,registered=take_list()
+        assert identity["weights"]==digest(CHECKPOINT)
+        assert identity["registered"]==registered["origins"]
+        assert identity["seeds"]==list(SEEDS) and identity["signs"]==[1,-1]
+        assert identity["schedule"]==[99,66,33,0] and not identity["cudnn_tf32"]
+        assert identity["cudnn_deterministic"] and rec["denoises"]==42*7*4
+        assert rec["noisy"].shape==(42,6,2,20,32,64)
     t,energy,prior,drift=evaluate(rec)
     assert len(t)==42*2*2*6
     OUT.mkdir(exist_ok=True)
     t.to_csv(OUT/"windows.csv.gz",index=False)
     energy.to_csv(OUT/"energy.csv",index=False)
     summary(t)
-    r=dict(offline_cache=cache.name,offline_cache_sha=digest(cache),windows=42,design=rec["identity"],
+    r=dict(scoring_code=digest(Path(__file__)),offline_cache=cache.name,offline_cache_sha=digest(cache),
+           windows=42,design=rec["identity"],
            original_activity_cache=prior["cache_sha"],future_read_only_after_offline_issue=True,
            zero_check_max_abs=drift,zero_identity_denoises=rec["zero_denoises"],
            offline_noise_denoises=rec["noise_denoises"],online_extra_native_denoises=0,
@@ -185,4 +199,8 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--scoring-cache",type=Path)
+    p.add_argument("--cache-sha")
+    a=p.parse_args()
+    main(a.scoring_cache,a.cache_sha)
