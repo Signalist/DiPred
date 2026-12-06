@@ -184,3 +184,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已完成随观察位移的神经状态与三种子
 
 受控数值圆柱在 720 步相对并行和固定网格分别低 5.45% / 5.34%，相对上一强点的 3.35% 区间跨零。实测转态比 SimpleRes 高 1.53%。下一项只冻结现有权重，补九条既有登记的同设施受控圆柱文件，保持相同物理窗口并按雷诺数组配对。已有文件属相邻任务训练池；12 条独立确认继续封存。 [实验原件](utility_scope/material_innovation/RESULTS.md)
+
+### 已完成九文件冻结补测和强底座复跑
+
+同一冻结模型的 36 个窗口在受控圆柱超过主要匹配对照和强点，首帧仍明显退化。新文件的雷诺数与原拟合或开发组有重叠，保留 12 条独立确认。改为固定 prior_final 后，旧数值源首帧差距收窄但原生增量未超历史输入，实测也未超 SimpleRes。下一项固定实测 SimpleRes，验证观测能否辨明原生创新何时有独立价值。 [九文件、共同物理时刻及方向诊断](utility_scope/material_innovation/controlled_transfer/RESULTS.md) · [固定强底座检查](utility_scope/material_innovation/strong_recenter/RESULTS.md)

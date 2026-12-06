@@ -89,3 +89,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，移动坐标中的残差新增项
 
 跨步的空间回溯在受控数值圆柱相对等容量控制留下三种子信号。普通圆柱和实测均不满足强点目标。保留为受控圆柱限定假设，先冻结并扩大按原始文件的检查，再考虑改变目标或输入机制。 [实验原件](utility_scope/material_innovation/RESULTS.md)
+
+### 2026-12-06，冻结受控圆柱的同设施补测
+
+确认此前范围信号，保留首段退化和慢倍率共同目标上输纯历史重训的反例。直接把运输修正加回固定强点能改善早段，但实测仍落后 SimpleRes，受控圆柱上不优于同底座的历史增量。接下来从单次主干创新可识别性入手，不用真实目标选择锚点或前后拼接。 [九文件、共同物理时刻及方向诊断](utility_scope/material_innovation/controlled_transfer/RESULTS.md) · [固定强底座检查](utility_scope/material_innovation/strong_recenter/RESULTS.md)
