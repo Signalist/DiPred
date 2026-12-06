@@ -1,5 +1,7 @@
 # Decisions
 
+双设施正式结果拒绝当前方向受限回推作为主方法。保留全空间有符号图的窗均收益及其去窗均反例。向前可信度评分的导数无法超过匹配直接头和简单时差，也归档。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
+
 跨系统调整训练风险的目标已完成三种子整族留出。它降低已见组最差误差，但在 24 个留出源文件上的三族汇总 MSE 高 1.43%。本轮归档此训练目标。[整族留出、机制对照与原始回执](utility_scope/risk_balance/RESULTS.md)
 
 归档从局部真值上限直接推断跨域符号可学习的解释，以及使用短支持误差作参数适应的当前实现。全场回推图和单调时间重采样进入预先冻结的反驳测试。 [源数据、模型及匹配对照](utility_scope/reverse_observer/RESULTS.md) · [成对误差来源诊断](utility_scope/reverse_attribution/RESULTS.md)

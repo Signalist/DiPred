@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+两处设施的空间图像头在主种子均优于无图像头（3.40% 与 2.07%），但均输同架构纯历史重训（34.79% 与 18.20%）。回推方向与候选库消融近似相同。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
+
 新数值圆柱上，相对无图像头的 3.40% 改善以窗均分量为主；相对同结构纯历史，预测误差增加 34.79%。这两个分母回答不同的问题。[独立设施结果](utility_scope/reverse_observer/FACILITIES.md)
 
 逆向重建的源增益为 23.48% 至 63.97%，方向受限的修正预测则与仅允许候选组合的解码器相差不到 0.2%。按来源正交拆开残差图后，热对流与圆柱末段的优劣相反。独立的有符号传播仍待证实。 [源数据、模型及匹配对照](utility_scope/reverse_observer/RESULTS.md) · [成对误差来源诊断](utility_scope/reverse_attribution/RESULTS.md)

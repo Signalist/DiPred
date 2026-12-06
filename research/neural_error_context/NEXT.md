@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+两处冻结评价均已完成。后续把同一采集中最后观测帧固定，再改变 20 帧样本的间隔，检验主干相对历史的落后是否在短时距已存在。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
+
 本轮从实测与预测参照的切分得到一个具体分叉：自参照在热对流有利于末五帧，在普通圆柱则增加误差。已在查看任一新设施的速度前固定所有 509 个依赖，两设施用同一批发布头分别报告文件等权物理误差。 [源数据、模型及匹配对照](utility_scope/reverse_observer/RESULTS.md) · [成对误差来源诊断](utility_scope/reverse_attribution/RESULTS.md)
 
 **当前研究决策。** 在首尔和热对流上，即使按未来真值逐窗选择一个系数，当前扣除历史预测方向后剩下的一条整窗方向也只能改善 0.16% 和 0.32%。下一项应比较局部可学习方向与等秩历史方向的可达收益，再投入新的主架构。这里的上限只适用于所试方向与系数范围。[已执行的方向投影诊断](utility_scope/fixed_center/RESULTS.md)
