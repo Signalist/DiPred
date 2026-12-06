@@ -70,12 +70,11 @@ def main():
     pool,table,identity = load_roles(ROLES,("y",*REFS))
     learn = np.flatnonzero(table.role.isin(("fit","sim_fit")).to_numpy())
     held = np.flatnonzero(table.role.isin(("source_selection","sim_validation")).to_numpy())
-    models, sums = {}, {}
+    models = {}
     for label,bank in BANKS.items():
         gram,rhs = equations(pool,table,learn,bank)
         models[label+"_global"] = (bank,[solve(sum(gram.values()),sum(rhs.values()))]*4)
         models[label+"_spatial"] = (bank,[solve(gram[k],rhs[k]) for k in BANDS])
-        sums[label]={k:gram[k].tolist() for k in BANDS}
     rows = []
     for off in range(0,len(held),12):
         ids = held[off:off+12]
@@ -101,6 +100,15 @@ def main():
     files = raw.groupby(k)[stats].mean().reset_index()
     files.to_csv(HERE/"files.csv",index=False)
     files.groupby(["role","domain","arm"])[stats].mean().to_csv(HERE/"equal_file_summary.csv")
+    labels = ["role","domain","file"]
+    baseline = files[files.arm.eq(H)].drop(columns="arm")
+    chosen = files[files.arm.isin(("native","ordinary_logit","strong_direct"))]
+    paired = chosen.merge(baseline,on=labels,validate="many_to_one",suffixes=("_source","_H"))
+    replaced = pd.concat([paired[labels+["arm"]].assign(
+        band=band, baseline_mse=paired.whole_mse_H,
+        hybrid_mse=paired.whole_mse_H - paired[f"{band}_H"] + paired[f"{band}_source"])
+        for band in BANDS],ignore_index=True)
+    replaced.to_csv(HERE/"single_band_replacement.csv",index=False)
     (HERE/"receipt.json").write_text(json.dumps(dict(
         code=digest(Path(__file__)),fit_windows=len(learn),validation_windows=len(held),
         axis_preserves_physical_mse=True,caches={k:v["cache_sha"] for k,v in identity.items()},

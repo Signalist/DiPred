@@ -69,3 +69,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档两种观测创新状态路径及其匹配重训。数值圆柱的观测一步技能与末段可达性分别通过独立对照证实，但完整未来误差的强基准和匹配机制要求同时未过。保留同权重重置和固定权重梯度作为诊断，暂不增加状态保留强度或扩展种子。下一项检查观测表示辨识的误差种类能否预报真实未来误差。确认文件仍封存。 [共同原始文件、部署和梯度回执](utility_scope/observed_innovation/RESULTS.md)
 
 归档观测内人工偏差表征。局部离线方向空间明显存在，真实剩余误差的符号和幅值没有充分由该表征估计出来。数值圆柱自由读出通过两个容量机制对照，但强参照仍领先，暂不扩种子。后续改用同一条真实轨迹不同合法起点的预测更新作为证据，每个预测发出时仍只读自己的观测。 [局部方向与合法系数对照](utility_scope/observed_error_types/RESULTS.md)
+
+归档以错开起点真实效用为辅助监督的单窗 corrector，保留三种子、同目标回放和旧项重叠消除后的匹配重训。已测试空间频带也没有足够的独立后处理增益。下一步优先找同一几何、同物理验证尺度内存在主干相对收益反转的窗口，区分可用性条件与几何混杂。接续现有控制圆柱和高低活动记录。12 条独立确认速度继续封存。 [真实更新效用](utility_scope/revision_risk/RESULTS.md)、[空间频带对照](utility_scope/spatial_bands/RESULTS.md)

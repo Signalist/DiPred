@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "diagnose_revision.py", line 116, in <module>
+    main()
+  File "diagnose_revision.py", line 100, in main
+    shared = table[table.shift.eq(0)]
+AttributeError: 'function' object has no attribute 'eq'

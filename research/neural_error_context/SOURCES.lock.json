@@ -277,6 +277,16 @@
       "name": "Ti-MAE: Self-Supervised Masked Time Series Autoencoders (Li et al.)",
       "url": "https://arxiv.org/abs/2301.08871",
       "use": "Neighbour for task alignment of observation-derived features. This experiment supervises geometric error repair and scores independently forecast signed physical residuals. No code or weights reused."
+    },
+    {
+      "name": "Analyzing fixed-event forecast revisions (Chang, de Bruijn, Franses and McAleer)",
+      "url": "https://doi.org/10.1016/j.ijforecast.2013.04.002",
+      "use": "Nearby fixed verification event comparison. The present experiment aligns actual velocity fields at different causal origins and supervises real squared forecast error improvement. No code or weights reused."
+    },
+    {
+      "name": "Multiwavelet-based Operator Learning for Differential Equations (Gupta, Xiao and Bogdan)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/c9e5c2b59d98488fe1070e744041ea0e-Abstract.html",
+      "use": "Neighbour for multiresolution PDE learning. Here a fixed orthogonal Haar decomposition audits true physical MSE and equal-capacity direction readouts. No external implementation or weights reused."
     }
   ]
 }

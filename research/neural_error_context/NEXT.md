@@ -146,3 +146,9 @@ The next discriminating experiment is a local direction calibration trained on t
 偏差预训练相对平移对照在强历史数值圆柱上改善 2.07%，整窗仍比冻结强历史高 5.93%。同一局部方向空间的真值余量约为 23% 至 27%，合法系数探针相对平移对照的改善最多 0.32%。复核从 `cd utility_scope/observed_error_types && source error_type_env.sh && python verify_error_types.py` 开始。 [自由读出、真值投影和合法系数](utility_scope/observed_error_types/RESULTS.md)
 
 在 8 个已登记文件的 24 次真实回放上，已实现等物理时刻的配对，且更新普通组合相对 H 的组成项在两域的 MSE 均低于等能量空间平移。两条实测开发文件上的较晚组合胜 H，两条数值圆柱开发文件则由 H 胜出。先扩展到其余已登记实测与数值圆柱开发原始文件，固定间隔和整窗评估，检查已发组成项的正效用能否仅从当前一窗估计。候选训练只使用训练文件的真实结果，任何跨起点字段只供离线比较和监督。接续原件位于 `utility_scope/staggered_issue`，12 条独立确认数据继续封存。 [同步真实起点、逐文件结果和四次去噪复现](utility_scope/staggered_issue/RESULTS.md)
+
+### 完成更新效用的三种子验证
+
+102 条原始文件完成同目标回放。三种子在数值圆柱原协议相对冻结 H 低 2.07%，相对配对错配效用没有独立收益，仍落后矩阵响应。重设辅助标签锚点后独立增益小于 1%；空间分频的匹配原生方向读出也未通过强参照。复核从 `cd utility_scope/revision_risk && source revision_env.sh && python verify_revision.py` 开始。 [三种子物理误差及回放](utility_scope/revision_risk/RESULTS.md)、[空间分频](utility_scope/spatial_bands/RESULTS.md)
+
+下一项基于现有可用的真实窗口，先按原始文件和共同物理提前量查找同一几何内有原生相对 H 优劣反转的组。当前错开起点面板里，普通组合胜 H 的窗口为实测 44/45、数值圆柱 0/24，跨域收益很容易被几何混杂解释。优先复用受控圆柱、连续多起点及匹配观测活动记录，在保留原始文件留出的前提下，比对合法签名风险读出、普通活动量与同容量原始状态读出，候选仍以完整 20 帧的实际强参照为准。12 条独立确认文件继续封存。
