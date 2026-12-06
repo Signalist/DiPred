@@ -1,0 +1,388 @@
+{
+  "code": "cf0a7970aefad2b59ae43deb21e1994184c427672e9049f1b77c06f778f23cd6",
+  "data_read_for_freeze": 0,
+  "independent_confirmation_opened": 0,
+  "model": "5c6ec2d97555570bb13f6ad89fba38a5e5bbbc0f2fef4754bd844de146ed3df5",
+  "native_checkpoint": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "originally_issued_native_denoises": 144,
+  "protocol": "5df1571daedf27927079930fad2001699626903082ee497b62eaa95a64a262ad",
+  "reference": "prior_final",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "source_checkpoints": {
+    "balanced": "cbea7bf7d05174f6fe4a7f0f86de90d58e4d784b0278fcd0197f1dfd274efac9",
+    "replicate": "44af6fff06a1f25b1fa9c600739769d725e02ab3de3705f043a35b7e84b5ee8d"
+  },
+  "source_data": [
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "6281_0.5.h5",
+      "geometry": "controlled_cylinder",
+      "group": "6281",
+      "modality": "numerical",
+      "panel": "extension_a",
+      "prior_adjacent_training": "TransPDE train: 169 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00048-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_1.2.h5",
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "numerical",
+      "panel": "extension_a",
+      "prior_adjacent_training": "TransPDE train: 206 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00007-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_0.5.h5",
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "numerical",
+      "panel": "extension_a",
+      "prior_adjacent_training": "TransPDE train: 180 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00067-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_0.7.h5",
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "numerical",
+      "panel": "extension_a",
+      "prior_adjacent_training": "TransPDE train: 206 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00060-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_1.1.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "numerical",
+      "panel": "extension_a",
+      "prior_adjacent_training": "TransPDE train: 206 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00093-of-00096.arrow",
+      "shard_size": 1569490920,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_0.7.h5",
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "numerical",
+      "panel": "extension_b",
+      "prior_adjacent_training": "TransPDE train: 206 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00021-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_0.5.h5",
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "numerical",
+      "panel": "extension_b",
+      "prior_adjacent_training": "TransPDE train: 193 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00029-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_1.0.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "numerical",
+      "panel": "extension_b",
+      "prior_adjacent_training": "TransPDE train: 193 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00082-of-00096.arrow",
+      "shard_size": 1569490928,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_0.5.h5",
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "numerical",
+      "panel": "extension_b",
+      "prior_adjacent_training": "TransPDE train: 180 windows",
+      "published_registration_origins": [
+        0,
+        958
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00039-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    }
+  ],
+  "source_freeze": "c193d4b0d8495b7dd15443b122f15f27ec55111f3589db302fad54252da49ae7",
+  "source_issue": "c193d4b0d8495b7dd154-issued.pt",
+  "source_issue_sha256": "794ed57445384c81c97819e9c74ca486613342ad67bcf7b860e97b384e8c30e4",
+  "source_overlap_receipt": "a19dfc5a175b59a5453e997e5e6478f6d5174fa6bd22a44d43d80d84c1d980c9",
+  "source_target_sha256": "ca670c33cd74aa2538cf61d11b2298c1c055cbe5d1b93a4a2a72a876db434c47",
+  "weights": {
+    "109": {
+      "displaced_recurrent": {
+        "path": "replication/109/displaced_recurrent_720.pt",
+        "sha256": "44fe9122a59a0b720b6cbe76ab9ab7ef14da1d24111e48b8da1e98b213081db2"
+      },
+      "history_recurrent": {
+        "path": "replication/109/history_recurrent_720.pt",
+        "sha256": "d5a41f1b8036f182c9927c4a59876147e92f3325bb21f820f3d6a0ebe93a1aab"
+      },
+      "native_parallel": {
+        "path": "replication/109/native_parallel_720.pt",
+        "sha256": "28becd41a8f52c9238e3bac304ce79d629be85fb1df050a1ffca261b2c2f1dbd"
+      },
+      "native_recurrent": {
+        "path": "replication/109/native_recurrent_720.pt",
+        "sha256": "090eb19eb445235f2a2a54b7b5ca7c466425da4adfc9ddd3a8472374a3a04502"
+      }
+    },
+    "42": {
+      "displaced_recurrent": {
+        "path": "lead_balance/balanced/displaced_recurrent_720.pt",
+        "sha256": "af9e1d5fa707ff142b1c0f85bacbd04cf8dce483d15ef123c821b1845a4948f9"
+      },
+      "history_recurrent": {
+        "path": "lead_balance/balanced/history_recurrent_720.pt",
+        "sha256": "4e386caee625d032ce4996be59acedc13946eec6c5be848c65e25c9ee9d0c0e3"
+      },
+      "native_parallel": {
+        "path": "lead_balance/balanced/native_parallel_720.pt",
+        "sha256": "aee3bf0f508ab3909e7612d65451eeb2c883f497a11e0a00e51a613485383984"
+      },
+      "native_recurrent": {
+        "path": "lead_balance/balanced/native_recurrent_720.pt",
+        "sha256": "e16bf3062ec5c869148b56c09ba51aff0c9c1c4f7493295acc63b574918cea14"
+      }
+    },
+    "7": {
+      "displaced_recurrent": {
+        "path": "replication/7/displaced_recurrent_720.pt",
+        "sha256": "df234236000a6c3bd22bf20cb841b58ba5d29f4622212adfaccecfd82aeeda89"
+      },
+      "history_recurrent": {
+        "path": "replication/7/history_recurrent_720.pt",
+        "sha256": "ecf813e09e6f208219da1e391c892666559258f9c5939150ef74ffccc0f5e900"
+      },
+      "native_parallel": {
+        "path": "replication/7/native_parallel_720.pt",
+        "sha256": "182670e7ceda80cfc907a2deb6e4014a18026c781cef6946aba4880764bb4f1d"
+      },
+      "native_recurrent": {
+        "path": "replication/7/native_recurrent_720.pt",
+        "sha256": "4950e5e4b83b02b4fcabbf28269ba749429b2974aeecb748a188765297f0bf3e"
+      }
+    }
+  }
+}
