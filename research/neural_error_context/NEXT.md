@@ -140,3 +140,9 @@ The next discriminating experiment is a local direction calibration trained on t
 逐提前量读取同一观测末状态，让强历史路径数值圆柱的末五帧状态重置差能量增加约 352 倍。实测普通组合相对自身在初始态版和逐提前量版仍退化 9.51% 与 11.05%，全过程观测增量重训在后者也更强。复核从 `cd utility_scope/observed_innovation && source innovation_env.sh && python verify_innovation.py --output persistent` 开始。 [原始配对、梯度和单轨迹回放](utility_scope/observed_innovation/RESULTS.md)
 
 下一项先检验当前 20 帧能否辨识与真实未来基准误差相关的偏差种类。只在真实观测内用局部时移、平滑和剪切等可控操作生成误差辨识样本，监督标签使用该窗已观测的真实速度，匹配扰动能量及协方差但打乱对应关系。从训练文件拟合小型神经辨识器，保持同一原生预测和两条强中心，在原始文件留出上只计分真实未来残差及其帧差。保留原始运动、普通观测内回测及匹配打乱的同容量对照。若在实测和数值圆柱上均无真实剩余量的独立增益，停止该解释；若满足门槛，再用一致预算重训并测试真实二十帧物理 MSE。12 条独立确认数据继续封存。
+
+### 偏差空间有局部余量，真实错开起点回放已启动
+
+偏差预训练相对平移对照在强历史数值圆柱上改善 2.07%，整窗仍比冻结强历史高 5.93%。同一局部方向空间的真值余量约为 23% 至 27%，合法系数探针相对平移对照的改善最多 0.32%。复核从 `cd utility_scope/observed_error_types && source error_type_env.sh && python verify_error_types.py` 开始。 [自由读出、真值投影和合法系数](utility_scope/observed_error_types/RESULTS.md)
+
+在 8 个已登记文件的 24 次真实回放上，已实现等物理时刻的配对，且更新普通组合相对 H 的组成项在两域的 MSE 均低于等能量空间平移。两条实测开发文件上的较晚组合胜 H，两条数值圆柱开发文件则由 H 胜出。先扩展到其余已登记实测与数值圆柱开发原始文件，固定间隔和整窗评估，检查已发组成项的正效用能否仅从当前一窗估计。候选训练只使用训练文件的真实结果，任何跨起点字段只供离线比较和监督。接续原件位于 `utility_scope/staggered_issue`，12 条独立确认数据继续封存。 [同步真实起点、逐文件结果和四次去噪复现](utility_scope/staggered_issue/RESULTS.md)

@@ -267,6 +267,16 @@
       "name": "KalmanNet: Neural Network Aided Kalman Filtering for Partially Known Dynamics (Revach et al.)",
       "url": "https://arxiv.org/abs/2107.10043",
       "use": "Nearby predict-then-update filtering architecture. The DiPred experiment learns one spatial state transition across observation and forecast and contrasts real innovations with matched motion, absolute-value and displaced cues. No state-space matrices, target gains, code or weights reused."
+    },
+    {
+      "name": "Extracting and Composing Robust Features with Denoising Autoencoders (Vincent et al.)",
+      "url": "https://icml.cc/2008/papers/592.pdf",
+      "use": "Neighbour for restoring physically observed corrupted signals. The DiPred audit varies distortion correspondence with preserved energy and validates transfer on independently issued real forecasts. No code or weights reused."
+    },
+    {
+      "name": "Ti-MAE: Self-Supervised Masked Time Series Autoencoders (Li et al.)",
+      "url": "https://arxiv.org/abs/2301.08871",
+      "use": "Neighbour for task alignment of observation-derived features. This experiment supervises geometric error repair and scores independently forecast signed physical residuals. No code or weights reused."
     }
   ]
 }

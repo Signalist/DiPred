@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Causal observed innovation is measurable; persistent state access does not improve the strongest physical forecasts",
+  "phase": "Observation distortion geometry has real residual overlap but legal coefficients barely benefit from the learned representation",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Signed observed innovation improves one-step prediction on development cylinders. Persistent state access increases its influence at late leads but yields no joint advantage over matched controls and strong forecasts. The 12 independent confirmation records remain closed."
+    "scope": "The observation distortion screen and legal coefficient probe are complete. A matched cylinder signal falls below absolute strong forecasts. The next phase examines forecast changes at actual staggered issue times. The 12 independent confirmation records remain closed."
   },
-  "next_experiment": "Test whether observation-only identifiable error types carry task-aligned information for the true residuals after fixed probabilistic-backbone combinations and strong history. Match capacity, observation perturbation statistics and file splits. Score only actual complete forecasts and keep the independent velocities closed.",
+  "next_experiment": "Audit separate same-cadence issues on identical real verification times. Test whether refresh of the native-assisted ordinary combination adds value over a refreshed X-only forecast and whether a useful part can be identified from its one legal issue. Keep the strong baselines and independent velocities closed.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -860,5 +860,69 @@
     "independent_confirmation_opened": 0,
     "disposition": "ARCHIVE_OBSERVED_INNOVATION_AND_STATE_RETENTION_PROBE_TASK_ALIGNED_ERROR_TYPES",
     "receipt": "utility_scope/observed_innovation/RESULTS.md"
+  },
+  "last_observed_error_types": {
+    "protocol_commit": "d9c877b9",
+    "estimability_protocol_commit": "d6268fff",
+    "seed": 42,
+    "fit_windows": 2199,
+    "development_windows": 372,
+    "development_original_files": 63,
+    "encoders": 3,
+    "encoder_updates_each": 600,
+    "encoder_parameters": 3928,
+    "forecast_heads": 4,
+    "forecast_updates_each": 750,
+    "head_trainable_parameters": 18488,
+    "total_parameters_per_issue": 22416,
+    "supervised_updates": 4800,
+    "physical_lead_scores": 74400,
+    "observed_lead_scores": 40176,
+    "numerical_cylinder_history_gain_vs_translated_pct": 2.069,
+    "numerical_cylinder_history_gain_vs_frozen_pct": -5.93,
+    "measured_ordinary_gain_vs_frozen_pct": -5.99,
+    "local_oracle_gain_range_pct": [
+      23.47,
+      27.38
+    ],
+    "legal_coefficient_gain_vs_shift_range_pct": [
+      -0.307,
+      0.32
+    ],
+    "issues_live_replayed": 24,
+    "new_native_calls_for_training": 0,
+    "denoises_per_issue": 4,
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_RESTORATION_COORDINATES_TEST_REAL_STAGGERED_ISSUE_UPDATES",
+    "receipt": "utility_scope/observed_error_types/RESULTS.md"
+  },
+  "last_staggered_issue_pilot": {
+    "fit_and_development_original_files": 8,
+    "original_files_per_role": 2,
+    "windows": 24,
+    "new_calls": 96,
+    "calls_per_window": 4,
+    "shift_observed_frames": [
+      4,
+      8
+    ],
+    "exact_shared_target_frames": [
+      16,
+      12
+    ],
+    "field_lead_scores": 1344,
+    "refreshed_ordinary_increment_gain_vs_stale_pct": {
+      "source_selection": [
+        15.38,
+        19.64
+      ],
+      "sim_validation": [
+        32.03,
+        51.56
+      ]
+    },
+    "independent_confirmation_opened": 0,
+    "disposition": "EXPAND_VALIDATION_BEFORE_TRAINING_SINGLE_ISSUE_UPDATE",
+    "receipt": "utility_scope/staggered_issue/RESULTS.md"
   }
 }
