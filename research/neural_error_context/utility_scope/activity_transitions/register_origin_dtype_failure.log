@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "register.py", line 179, in <module>
+    register(p.parse_args())
+  File "register.py", line 151, in register
+    value = velocity(f,case,origin,origin+20).transpose(0,1).contiguous()
+  File "register.py", line 76, in velocity
+    fields = torch.as_tensor(file["t1_fields/velocity"][case["member"],start:stop],dtype=torch.float32)
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/OLD/REALPDE/WEN/FREE/runtime/py38/h5py/_hl/dataset.py", line 831, in __getitem__
+    selection = sel.select(self.shape, args, dataset=self)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/OLD/REALPDE/WEN/FREE/runtime/py38/h5py/_hl/selections.py", line 82, in select
+    return selector.make_selection(args)
+  File "h5py/_selector.pyx", line 282, in h5py._selector.Selector.make_selection
+  File "h5py/_selector.pyx", line 114, in h5py._selector.Selector.apply_args
+TypeError: slice indices must be integers or None or have an __index__ method

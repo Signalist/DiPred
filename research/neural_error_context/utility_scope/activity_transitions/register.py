@@ -117,8 +117,8 @@ def matched(group,limits):
         gap = (np.log(low.late+ACTIVITY_FLOOR)-np.log(a.late+ACTIVITY_FLOOR)).abs()
         keep = (low.origin-a.origin).abs().ge(40) & gap.le(ACTIVITY_GAP)
         keep &= (np.log(low.dt/a.dt)).abs().le(CLOCK_GAP)
-        valid = low[keep].assign(late_gap=gap)
-        if len(valid):
+        if keep.any():
+            valid = low.loc[keep].assign(late_gap=gap.loc[keep])
             b = valid.sort_values(["late_gap","origin"]).iloc[0].to_dict()
             b["origin"] = int(b["origin"])
             return dict(a._asdict(),stratum="transition",late_gap=b["late_gap"]),dict(b,stratum="stable")
@@ -128,13 +128,28 @@ def matched(group,limits):
 def register(args):
     torch.set_num_threads(4)
     indexed = {}
-    observations = []
     for case in cases():
         key = tuple(case[k] for k in ("phase","domain","file","member"))
         assert key not in indexed
         indexed[key] = case
-        observations.extend(candidates(case))
-    raw = pd.DataFrame(observations)
+    args.output.mkdir(parents=True,exist_ok=True)
+    candidate_path = args.output/"candidates.csv.gz"
+    stamp_path = args.output/"candidates.json"
+    stamp = dict(code=digest(Path(__file__)),measured=digest(SOURCE),expanded=digest(EXPANDED),
+                 earlier_measured={k:digest(OLDER/f"{k}_inventory.csv") for k in ("fit","source_selection")})
+    if candidate_path.is_file() and stamp_path.is_file():
+        existing = json.loads(stamp_path.read_text())
+        assert existing==dict(stamp,candidates=digest(candidate_path))
+        raw = pd.read_csv(candidate_path,float_precision="round_trip")
+    else:
+        observed = []
+        for n,case in enumerate(indexed.values(),1):
+            observed.extend(candidates(case))
+            if n%20==0:
+                print("Read",n,"members' candidate observations.",flush=True)
+        raw = pd.DataFrame(observed)
+        raw.to_csv(candidate_path,index=False)
+        stamp_path.write_text(json.dumps(dict(stamp,candidates=digest(candidate_path)),indent=2)+"\n")
     cuts = thresholds(raw)
     accept,cover = [],[]
     for key,group in raw.groupby(["phase","domain","file","member"],sort=True):
@@ -160,8 +175,6 @@ def register(args):
     for _,s in g.groupby("pair"):
         assert len(s)==2 and s.origin.max()-s.origin.min()>=40
         assert set(s.stratum)=={"transition","stable"}
-    args.output.mkdir(parents=True,exist_ok=True)
-    raw.to_csv(args.output/"candidates.csv.gz",index=False)
     pd.DataFrame(cover).to_csv(args.output/"coverage.csv",index=False)
     g.to_csv(args.output/"origins.csv",index=False)
     record = dict(

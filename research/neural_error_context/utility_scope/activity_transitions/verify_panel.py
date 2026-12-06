@@ -8,7 +8,7 @@ from PIL import Image
 
 from issue_panel import HERE, RESULT
 from kinematics_data import digest
-from register import ACTIVITY_FLOOR, ACTIVITY_GAP, CLOCK_GAP, EXPANDED, REG, SOURCE
+from utility_scope.activity_transitions.register import ACTIVITY_FLOOR, ACTIVITY_GAP, CLOCK_GAP, EXPANDED, REG, SOURCE
 
 
 def read(path):

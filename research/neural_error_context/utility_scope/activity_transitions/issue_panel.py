@@ -13,10 +13,10 @@ import torch
 from cadence_data import lock
 from history_basis import HISTORY_STATE, native_defaults
 from kinematics_data import device, digest, physical
-from register import REG, cases, clock, content, velocity
 from revision_data import REFS, ReferenceIssue
 from revision_refs import compare_simple
 from state_data import OUT as STATE
+from utility_scope.activity_transitions.register import REG, cases, clock, content, velocity
 
 
 HERE = Path(__file__).resolve().parent

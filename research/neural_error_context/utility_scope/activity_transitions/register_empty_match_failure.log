@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "register.py", line 180, in <module>
+    register(p.parse_args())
+  File "register.py", line 142, in register
+    pair = matched(group,cuts[domain])
+  File "register.py", line 123, in matched
+    b["origin"] = int(b["origin"])
+ValueError: cannot convert float NaN to integer
