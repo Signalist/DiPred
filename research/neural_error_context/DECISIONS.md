@@ -113,3 +113,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，交叉底座、普通组合及实测梯度方向
 
 慢倍率的递推收益可由完全零 Native 的模型获得。九文件上原生相关冻结点参与各半组合有绝对互补性，相对采用历史增量的同一底座组合没有稳定的额外查询收益。把各半组合作为后续受控范围的必要强参照，当前结果不支持仅把两个点的混合权变成更复杂的神经权。实测的梯度和正交余量都没有在原文件留出时超过固定 SimpleRes，保留正交分解作为诊断。 [圆柱底座交叉与组合](utility_scope/residual_analogues/neural/anchor_factor/RESULTS.md) · [实测分量](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)
+
+### 2026-12-06，固定混合的正交余量及实测同目标和起点训练
+
+受控圆柱在各半基准之外出现快倍率点改善，首帧和错配对照限制了归因，整文件交叉拟合进一步升高误差。实测的同目标高相关未得到各次合法修正方向的一致性支持。同文件换起点的结果缩小了退化定位范围，短预算扩展起点覆盖未转为固定 SimpleRes 的收益。保留这些模型和结论作为实验边界，暂缓本地增量头的参数和训练覆盖扩扫。 [受控圆柱](utility_scope/residual_analogues/neural/blend_residual/RESULTS.md) · [实测起点](utility_scope/residual_analogues/neural/shared_target/RESULTS.md)

@@ -216,3 +216,9 @@ The next discriminating experiment is a local direction calibration trained on t
 受控圆柱慢倍率的状态收益可由零 Native 路径获得，历史与原生相关点的普通各半已拿到几乎全部全窗混合可达收益。实测两种相同容量的物理分量重训各自仍比冻结 SimpleRes 高 3.57% 和 2.65%。 [底座、组合和计算](utility_scope/residual_analogues/neural/anchor_factor/RESULTS.md) · [实测物理投影](utility_scope/residual_analogues/neural/measured_components/RESULTS.md)
 
 下一项固定圆柱各半预测为强竞争参照。先量化在与两个点之差正交的方向上，已有合法信息还能解释多少真实误差。对照相同能量、相同感受野的历史和空间错配，在原始文件留出和九文件两个已用开发组分别核验；任何额外分支始终读取同一次 Native。实测方向改为检验不同物理提前量的局部误差结构可辨识性，优先复用既有同物理目标的错开起点，分开共享测量目标引起的相关性与可从观察得到的预测信号。两条线均以绝对 MSE 和匹配强方法作为主比较，12 条独立确认不参加。
+
+### 已分离混合余量、共享目标和部分起点覆盖
+
+圆柱正交增量未通过同能量错配和首帧检验，匹配整文件交叉拟合增加误差。实测各起点独立生成的修正方向一致性弱，已有训练文件换起点就出现退化。增加真实起点覆盖的有符号头在 360 步于转态优于同预算重复起点，720 步差异减小且始终未胜固定 SimpleRes。 [圆柱正交增量](utility_scope/residual_analogues/neural/blend_residual/RESULTS.md) · [实测起点和同目标](utility_scope/residual_analogues/neural/shared_target/RESULTS.md)
+
+下一项用已用实测文件检验相位误差能否跨起点复用。固定 SimpleRes，比较合法观测的局部相位和同次 Native 的相位偏移能否预测留出文件共同目标的有符号动态余量，并匹配活动幅度与物理提前量。将已发预测的局部运动配准用作小型读出诊断，比较位置与时间错配后的同容量读出；逐帧记录绝对 MSE、首帧、去窗均动态风险及方向对齐。新实验先用原有数据界定相位可辨识性，再决定是否改状态结构。12 条独立确认保持封存。

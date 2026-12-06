@@ -1,0 +1,12 @@
+canonical 2199 registered X-only descriptors
+activity 90 registered X-only descriptors
+canonical 372 registered X-only descriptors
+activity 42 registered X-only descriptors
+Traceback (most recent call last):
+  File "training_start_identity.py", line 70, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "training_start_identity.py", line 53, in main
+    for shift,sub in [(0, g[g.shift.eq(0)]),(4,g[g.shift.eq(4)]),(8,g[g.shift.eq(8)]),("all",g)]:
+AttributeError: 'function' object has no attribute 'eq'
