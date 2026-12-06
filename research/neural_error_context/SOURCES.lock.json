@@ -333,6 +333,16 @@
       "name": "Learning to Advect",
       "url": "https://doi.org/10.48550/arXiv.2601.21151",
       "use": "Nearest neural semi-Lagrangian formulation. The experimental question here is incremental true residual correction from one frozen issue. No third-party implementation or weights reused."
+    },
+    {
+      "name": "The Combination of Forecasts (Bates and Granger)",
+      "url": "https://doi.org/10.1057/jors.1969.103",
+      "use": "Fixed convex combination as an explicit control for the grouped calibration of archived correction candidates."
+    },
+    {
+      "name": "Gradient Surgery for Multi-Task Learning (Yu et al.)",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html",
+      "use": "Prior for gradient projection. The probe modifies only the numerical contribution opposing measured samples, with a matched fixed measured reweight and no change to the issued method."
     }
   ]
 }

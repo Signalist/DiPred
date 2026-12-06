@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "screen.py", line 235, in <module>
+    main()
+  File "screen.py", line 204, in main
+    w,v,weights=accumulate(a,b,labels,torch.device("cuda"))
+  File "screen.py", line 80, in accumulate
+    predictions[key][si,dst]=measure
+RuntimeError: Index put requires the source and destination dtypes match, got Float for the destination and Double for the source.

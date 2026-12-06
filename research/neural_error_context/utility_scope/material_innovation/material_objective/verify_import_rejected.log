@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "verify.py", line 94, in <module>
+    main()
+  File "verify.py", line 88, in main
+    online=audit(root,rec)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "verify.py", line 52, in audit
+    (out/"online.json").write_text(json.dumps(dict(data=identity,code=digest(Path(__file__)),windows=int(table.windows.sum()),
+NameError: name 'Path' is not defined
