@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "A fitted lead calibration repairs first-frame overcorrection while preserving the scoped controlled-cylinder motion state benefit. Learned local confidence and norm-preserving direction controls lack independent gains.",
+  "phase": "Frozen calibrated motion on 13 additional controlled-cylinder settings improves a matched parallel control at the 0.02 cadence, with weak recurrence evidence at 0.04.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -1595,5 +1595,32 @@
     "online_four_step_issues": 24,
     "independent_confirmation_opened": 0,
     "disposition": "FREEZE_SCOPED_CALIBRATED_BENCHMARK_AND_TEST_TRANSFER"
-  }
+  },
+    "calibrated_cylinder_transfer": {
+      "files": 13,
+      "reynolds_groups": 7,
+      "windows": 52,
+      "seeds": [
+        42,
+        7,
+        109
+      ],
+      "native_window_denoises": 208,
+      "training_updates": 0,
+      "exact_content_matches": 0,
+      "gain_vs_spatial_pct": 12.255263,
+      "gain_vs_parallel_pct": 3.451169,
+      "gain_vs_history_query_pct": 4.355317,
+      "parallel_gain_by_dt_pct": {
+        "0.02": 7.704,
+        "0.04": 0.559
+      },
+      "common_time_parallel_gain_by_dt_pct": {
+        "0.02": 7.596,
+        "0.04": 1.102
+      },
+      "independent_confirmation_opened": 0,
+      "disposition": "REPLICATED_WITHIN_FACILITY_TEST_OBSERVATION_CADENCE_AND_SPAN",
+      "receipt": "utility_scope/material_innovation/vorticity_balance/calibrated_transfer/score.json"
+    }
 }

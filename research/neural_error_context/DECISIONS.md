@@ -161,3 +161,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，三个种子的首帧校准与冻结
 
 将源拟合提前量系数保留为受控圆柱运动状态的正式竞争参照。首帧相对空间底座稳定改善，整窗和动态收益保留。按雷诺数留出的增量分布变化显著，当前局部可信度头在该分布下没有额外改进。保留训练内头的快组收益和其匹配运动、首帧、lag1 反证。固定帧能量后做方向转动和空间重新分配，验证仍不胜当前参照，归档这两种机制。新冻结三种子与评价分母，12 条独立确认未读取。 [实验配对](utility_scope/material_innovation/vorticity_balance/correction_confidence/RESULTS.md) · [冻结身份](utility_scope/material_innovation/vorticity_balance/correction_confidence/transfer_freeze.json)
+
+### 2026-12-06，冻结受控圆柱的追加激励设定
+
+保留 0.02 时距上跨文件、跨种子的匹配重训优势，以及 0.04 的非递推反例。保持当前冻结模型与目标不动，在已有源开发档案中拆分观测跨度、可见采样密度和 Native 查询。源档案只使用真实观测帧，先做共同目标时间的匹配小型读出。正式独立确认仍封存。 [真实 20 帧、配对及内容核验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)

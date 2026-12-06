@@ -288,3 +288,7 @@ The next discriminating experiment is a local direction calibration trained on t
 拟合的倍率与提前量参照使首帧相对冻结空间点低 5.85%–12.06%，保留整窗 8.88%–18.97% 和去窗均动态的收益。按雷诺数组留出的神经回测头不胜统一提前量。冻结相同帧能量后训练空间分配和方向旋转，仍无增益。训练内匹配头的少量整窗收益未改善首帧和 lag1 相对统一提前量的差距。 [结果与实际发行](utility_scope/material_innovation/vorticity_balance/correction_confidence/RESULTS.md)
 
 下一轮按冻结单评价三种子运动状态和统一提前量参照的外推。先用元数据筛选尚未用于本项目逐帧评分的数值受控圆柱工况，要求原始文件及投影场内容排重，明确相邻训练池使用史。如果没有真正独立的同几何来源，继续用明确标记的同设施开发扩展，并寻找有兼容网格、动力学和采样的另一独立受控圆柱设施。冻结两个倍率、完整 20 帧、首帧和无 Native 物理参照，按当前目标分别验证实际收益和主干贡献。12 条现有独立确认保持封存。 [当前冻结单](utility_scope/material_innovation/vorticity_balance/correction_confidence/transfer_freeze.json)
+
+### 已完成同设施追加激励设定的冻结评价
+
+在 13 条数值轨迹的 52 个窗口中，冻结候选比同容量非递推低 3.45%，0.02 有 7.70% 优势，0.04 为 0.56% 且区间跨零。在相同十个真值时间上，差值仍为 7.60% 与 1.10%。下一项用已经开封的源窗，固定同一已发空间底座和 Native，基于实际存档的嵌套时间子序列做匹配读出。同跨度对比密采样和真实子采样，再固定采样间隔比较仅末段和更长历史。现有粗时距输入仅使用其真实观测，两个倍率用共同末段与共同未来作桥接；控制归一、输入掩码、参数和优化。主比较为留出文件整窗、共同物理时间及动态误差。12 条独立确认处于封存状态。 [真实 20 帧、配对及内容核验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)
