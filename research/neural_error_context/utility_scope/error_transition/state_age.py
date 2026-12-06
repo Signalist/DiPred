@@ -11,7 +11,6 @@ from analyze_alignment import paired
 from history_basis import native_defaults
 from kinematics_data import device, digest
 from local_data import load_pool
-from oracle_panel import metrics
 from projected_phase import select, slices
 from readout_data import VALID
 
@@ -53,15 +52,14 @@ def changes(residual):
         yield name,d
 
 
-def error_statistics(e,d,selection):
+def error_statistics(e,d):
     corrected=e-d
     avg=corrected.mean(2,keepdim=True)
     return torch.stack((corrected.square().flatten(1).mean(1),(corrected-avg).square().flatten(1).mean(1),
         avg.square().flatten(1).mean(1),corrected.diff(dim=2).square().flatten(1).mean(1),
         (corrected[:,:,4:]-corrected[:,:,:-4]).square().flatten(1).mean(1),
         corrected[:,:,-5:].square().flatten(1).mean(1),
-        (d*e).square().flatten(1).mean(1),d.square().flatten(1).mean(1),
-        (d*e).flatten(1).mean(1)),dim=-1)
+        d.square().flatten(1).mean(1),(d*e).flatten(1).mean(1)),dim=-1)
 
 
 def score_case(rows,e,early=None):
@@ -71,9 +69,14 @@ def score_case(rows,e,early=None):
         options.append(("native_one_faster",early))
     for name,v in options:
         for filt in ("raw","zero_mean"):
-            d=v if filt=="raw" else v-v.mean(2,keepdim=True)
-            v0 = error_statistics(e,d,None)
-            score_names=(*NAMES,"direction_variability","energy","dot")
+            d=v.clone()
+            if filt=="zero_mean":
+                start=0 if name=="native_one_faster" else 1
+                d[:,:,start:]-=d[:,:,start:].mean(2,keepdim=True)
+            if name!="native_one_faster":
+                assert torch.count_nonzero(d[:,:,0])==0
+            v0 = error_statistics(e,d)
+            score_names=(*NAMES,"energy","dot")
             result.extend(dict(row,arm=name,direction=filt,**dict(zip(score_names,f))) for row,f in zip(rows,v0.tolist()))
     return result
 
