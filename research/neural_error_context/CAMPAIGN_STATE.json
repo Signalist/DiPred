@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "A fixed midpoint explains controlled complementarity; measured shared-target alignment fails and matched origin coverage yields only early utility",
+  "phase": "Measured local clock feedback shows an identifiable short-offset offline component and stable first-frame benefit, while full-window legal and Native-specific gains fail matched tests",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,23 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The zero-Native state retains the controlled slow-rate effect. Native midpoint-orthogonal corrections fail the matched query controls, and matched file cross-fitting increases risk. Measured residuals at the identical target are correlated, while legal increments barely align and more training origins do not recover SimpleRes performance."
+    "scope": "Controlled midpoint-orthogonal native corrections have not beaten the matched query controls. Measured local clock controls replicate the first-frame benefit; the three-seed legal model does not establish a 20-frame gain. Coherent oracle timing leaves measurable room, with transfer limited to nearby physical origins."
   },
-  "next_experiment": "On previously used measured files, test held-file signed phase prediction from local observed motion and the same Native issue, with matched time and position controls against fixed SimpleRes. Keep the twelve independent confirmation files sealed.",
+  "next_experiment": "On previously used measured files, extract signed clock differences from overlapping short forecasts of the same observed target. Compare their short-range reusability and prospective risk with matched timing, observed motion and magnitude using only the current twenty-frame history. Keep the twelve independent confirmation files sealed.",
+  "latest_measured_phase": {
+    "training_files": 31,
+    "development_files": 15,
+    "seeds": [42, 7, 109],
+    "matched_models": 5,
+    "updates_per_fit": 720,
+    "oracle_full20_gain_percent": 6.97,
+    "oracle_four_frame_origin_gap_transfer_gain_percent": 2.14,
+    "oracle_eight_frame_origin_gap_transfer_gain_percent": -1.55,
+    "pooled_transition_full20_gain_percent": 0.41,
+    "pooled_transition_first_frame_gain_percent": 11.12,
+    "independent_confirmation_opened": 0,
+    "results": "utility_scope/residual_analogues/neural/phase_identification/RESULTS.md"
+  },
   "latest_origin_study": {
     "matched_training_files": 31,
     "held_original_files": 15,
@@ -101,7 +115,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Measured true overlap does not transfer to independent corrections. A fitted signed head has 3.13% lower MSE on exactly matched training content and 3.89% higher MSE at new origins in the same files. Holding file exposure and capacity fixed while adding actual staggered training windows improves some early checkpoints and does not beat the frozen reference. Controlled spatial or temporal dynamics can improve on frozen endpoints, while the Native-specific contribution beyond their fixed midpoint remains unestablished.",
+  "latest_bottleneck": "Measured forecasts retain a 5.58% oracle opportunity for a shared five-frame local clock on activity transitions, while a legal matched phase readout only yields a 0.41% full-window estimate across three seeds and fails aligned-query specificity. The stable first-frame improvement is also obtained by matched even smoothing and history query heads. The bottleneck is legal signed and amplitude calibration beyond initialization, rather than absence of a local forecast-timing direction.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",

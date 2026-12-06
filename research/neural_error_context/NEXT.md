@@ -222,3 +222,9 @@ The next discriminating experiment is a local direction calibration trained on t
 圆柱正交增量未通过同能量错配和首帧检验，匹配整文件交叉拟合增加误差。实测各起点独立生成的修正方向一致性弱，已有训练文件换起点就出现退化。增加真实起点覆盖的有符号头在 360 步于转态优于同预算重复起点，720 步差异减小且始终未胜固定 SimpleRes。 [圆柱正交增量](utility_scope/residual_analogues/neural/blend_residual/RESULTS.md) · [实测起点和同目标](utility_scope/residual_analogues/neural/shared_target/RESULTS.md)
 
 下一项用已用实测文件检验相位误差能否跨起点复用。固定 SimpleRes，比较合法观测的局部相位和同次 Native 的相位偏移能否预测留出文件共同目标的有符号动态余量，并匹配活动幅度与物理提前量。将已发预测的局部运动配准用作小型读出诊断，比较位置与时间错配后的同容量读出；逐帧记录绝对 MSE、首帧、去窗均动态风险及方向对齐。新实验先用原有数据界定相位可辨识性，再决定是否改状态结构。12 条独立确认保持封存。
+
+### 已完成时间奇偶、跨起点和三种子复核
+
+时间系数真值在起点差 4 帧时能跨发行转移一部分，差 8 帧时失效。三种子神经整窗效果相对冻结 SimpleRes 不稳定，首帧的稳定改善也由偶项和历史查询复现。 [实测完整包](utility_scope/residual_analogues/neural/phase_identification/RESULTS.md)
+
+下一项固定已有短辅助，改成观测内的重叠发行。两个不同观测截点预测同一物理目标，两个真值都位于当前 20 帧内。先检验已知误差的短时起点变化能否给出比幅度、当前观测运动和单个短发行更稳定的相位状态。保留相同时间错配对照，所有配对均按原始文件成簇。只用开发文件，独立确认保持封存。

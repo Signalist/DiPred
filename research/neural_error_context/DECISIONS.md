@@ -117,3 +117,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，固定混合的正交余量及实测同目标和起点训练
 
 受控圆柱在各半基准之外出现快倍率点改善，首帧和错配对照限制了归因，整文件交叉拟合进一步升高误差。实测的同目标高相关未得到各次合法修正方向的一致性支持。同文件换起点的结果缩小了退化定位范围，短预算扩展起点覆盖未转为固定 SimpleRes 的收益。保留这些模型和结论作为实验边界，暂缓本地增量头的参数和训练覆盖扩扫。 [受控圆柱](utility_scope/residual_analogues/neural/blend_residual/RESULTS.md) · [实测起点](utility_scope/residual_analogues/neural/shared_target/RESULTS.md)
+
+### 2026-12-06，实测局部时间系数
+
+档存逐块奇偶神经读出作为候选，同时保留稳定的首帧收益作为边界现象。偶项和历史查询也修复首帧，不能把这一改善归为独立相位机制。使用真实速度的理想五帧共享系数仍有转态 5.58% 的整窗空间，跨发行可复用性随起点间隔明显衰减。下一项改为在同个观测窗内用两个不同截点对同一已知目标形成成对误差，先核验可辨识的短程误差状态，再考虑学习未来修正。 [三种子与离线归因](utility_scope/residual_analogues/neural/phase_identification/RESULTS.md)
