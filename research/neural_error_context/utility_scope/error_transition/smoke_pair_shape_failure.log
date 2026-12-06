@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "smoke_transition.py", line 34, in <module>
+    main()
+  File "smoke_transition.py", line 19, in main
+    z,driver,a,centre = freeze_inputs(mode,x,h,c,b,helper,verify=True)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/error_transition/signed_transition.py", line 127, in freeze_inputs
+    a = operators(issued,motion,error,offsets(known,len(cuts)),verify=verify)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/error_transition/signed_transition.py", line 82, in operators
+    older = older.flatten(3,5)
+IndexError: Dimension out of range (expected to be in range of [-5, 4], but got 5)

@@ -67,7 +67,7 @@ def conditioned(issued,residual):
     weights = torch.linalg.solve(fac, force.transpose(-1,-2)@response)
     left,right = (response-force@weights).split(2,dim=-1)
     b,_,pixels = tile_size
-    return left,right.unflatten(3,(b,3,pixels))
+    return left.unflatten(3,(b,3,pixels)),right.unflatten(3,(b,3,pixels))
 
 
 def bound(a):
