@@ -72,7 +72,7 @@ def bridge_design(x,c,y,base_phase,support,scrambled,basis,task):
         a = (1.4*motion+.7*position).softmax(-1)@recenter(error)
         b = (2.1*motion).softmax(-1)@recenter(error)
         drift = error[...,4:,:].mean(-2,keepdim=True)-error[...,:4,:].mean(-2,keepdim=True)
-        s = torch.stack([recenter(a),recenter(b),curve*drift,recenter(query)],-1)
+        s = torch.stack([recenter(a),recenter(b),curve*drift,recenter(issued)],-1)
         return torch.cat((s,s*curve.unsqueeze(-1)),dim=-1)
 
     return {
@@ -139,6 +139,26 @@ def evaluate(index,data,readout,helper):
     result = []
     for s in slices(len(index),batch=24):
         tasks,basis = designs(data,s,helper)
+        if s.start == 0:
+            # Neither changing the observed replay target nor the future target can
+            # change any causal feature or the issued-vector columns of the oracle.
+            data_check = {k:data[k][s].clone() for k in ("x","combo","y")}
+            data_check["x"][:,:,16:] += .031
+            data_check["y"] += .031
+            after,basis_after = designs(data_check,slice(None),helper)
+            assert torch.equal(basis,basis_after)
+            for name in TASKS:
+                for arm in CAUSAL:
+                    # Future issue starts at X20, which was perturbed above.
+                    if name == "observed_replay":
+                        assert torch.equal(tasks[name][0][arm],after[name][0][arm])
+            data_check["x"] = data["x"][s]
+            after,_ = designs(data_check,slice(None),helper)
+            for arm in CAUSAL:
+                assert torch.equal(tasks["actual_future"][0][arm],after["actual_future"][0][arm])
+            for name in TASKS:
+                fields = tasks[name][0]
+                assert torch.equal(fields["aligned"][...,[3,7]],fields["true_aligned"][...,[3,7]])
         tags = index.iloc[s].to_dict("records")
         for task,(query,c,y) in tasks.items():
             for fit_task, fitted in readout.items():
