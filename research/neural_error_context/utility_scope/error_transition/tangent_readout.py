@@ -13,13 +13,14 @@ from torch.nn import functional as F
 
 from episode_data import Support
 from fit_modal import schedule, weights
+from flow import configure
 from kinematics_data import device, digest
-from latent_tangent_probe import allowed, generator, jvp
+from latent_tangent_probe import generator, jvp, unit
 from local_data import load_pool
 from noise_span_probe import bank, basis, remove
 from oracle_panel import patch, unpatch
 from physical_metrics import rows
-from projected_phase import report, select, slices
+from projected_phase import report, select, short_issues, slices
 from readout_data import FIT, VALID
 from signed_transition import relative_steps
 from state_data import CHECKPOINT, Native
@@ -27,10 +28,10 @@ from state_data import CHECKPOINT, Native
 
 HERE=Path(__file__).resolve().parent
 OUT=HERE/"tangent_neural"
-ARMS=("conditioned","normal","shifted","point")
+ARMS=("conditioned","normal","shifted","single_difference")
 LABELS=dict(native="Native DiPred",fixed="Frozen combination",prior_final="Strong point",
             simple_refit="SimpleRes refit",conditioned="Observed-error tangent",normal="Normal tangent",
-            shifted="Mistimed tangent",point="Deterministic direction",strong_state_history="Strong history")
+            shifted="Mistimed tangent",single_difference="Deterministic direction",strong_state_history="Strong history")
 
 
 def midpoint(e):
@@ -90,7 +91,10 @@ def pack(data,index,helper,native):
     try:
         for s in slices(len(index),batch=10):
             x,h,c,b=(data[k][s] for k in ("x","h","combo","native"))
-            l=allowed(x,helper)
+            residual=short_issues(x,helper)
+            blocks=residual.unflatten(2,(3,4))
+            increment=(blocks-blocks.mean(3,keepdim=True)).flatten(2,3)
+            l=unit(torch.cat((increment,increment[:,:,4:]),dim=2))
             condition=(x-native.mean)/native.std
             directions=[]
             for arm,t in (("conditioned",l),("normal",generator(condition))):
@@ -104,8 +108,6 @@ def pack(data,index,helper,native):
             distort=e.unflatten(2,(4,5)).roll(2,dims=3).flatten(2,3)
             point=relative_steps(b,x[:,:,-1:])
             common,_=basis(bank([b-c,h-c],5))
-            z=tuple(helper.forecasts(x[:,:,:j].contiguous())[0] for j in (8,12,16))
-            residual=torch.cat(tuple(x[:,:,j:j+4]-p for j,p in zip((8,12,16),z)),dim=2)
             v,scale=field_features(x,h,c,b,residual)
             fields=dict(f=v,scale=scale)
             fields.update({k:usable(d,common,scale) for k,d in zip(ARMS,(e,n,distort,point))})
@@ -210,7 +212,7 @@ def main(steps,output,seed):
             data,idx,identity=load_pool(VALID)
             idx["stratum"]="canonical"
         assert fit_files.isdisjoint(zip(idx.domain,idx.file))
-        Native()
+        configure()
         d,rec=pack(data,idx,helper,native)
         raw=test(models,idx,d)
         p=out/panel
