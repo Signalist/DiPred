@@ -1,0 +1,104 @@
+{
+  "arm": "transport_aligned",
+  "seed": 42,
+  "scale": 0.007184016518294811,
+  "updates": 750,
+  "weights": "501ae74555bea61fcc3872003736fbd46f35887e4693ba604e0f92e22079d99f",
+  "implementation": "31fafec4d2a87172692a6dd6f3cd50826d57b1f25aee3c3b2c281728d329bd2f",
+  "code": "ddb14574f9f94d066cfb18bf032fb8805024f79a8fd0a5e20842535fcd14567b",
+  "data_module": "6b4bb4a4e5c14b8d19ab394a0b05be731d2440e142c42c1c5ffddaad3a5cfe0b",
+  "trainable": 25412,
+  "draws": "af06e2b5cae288329a163ab0dac01cf74a4d88b1f9afa9ac1cb86e6f36677a9a",
+  "fit": {
+    "training": {
+      "sim_fit": {
+        "source": {
+          "role": "sim_fit",
+          "issue": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/sim_fit_identity.json": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "fit": {
+        "source": {
+          "role": "fit",
+          "issue": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/fit_identity.json": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "train": {
+        "source": {
+          "role": "train",
+          "issue": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/train_identity.json": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      }
+    },
+    "available_windows": 2199,
+    "native_calls": 0,
+    "training_order": "first_750_registered_draws",
+    "transport_code": "dd841002fdfcbc285078982eb02e1d32b5ceb30b857db6cee956566f1face5f9",
+    "fit_code": "906b1a948c1ea5db4dadd2c47f93ce688bb87fae1f1a8e2251ac2458c0377772"
+  },
+  "new_denoises": 0,
+  "validation_selection": false
+}

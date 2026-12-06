@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Real fixed-target refresh replicates; three matched seeds do not establish independent correction benefit",
+  "phase": "Within-file utility supervision and observed transport fail to add independent full-window gains",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Completed 102 original-file fixed-target replays, three matched seeds and anchor-relative controls. Staggered utility mostly separates stale forecast quality from efficacy against current H. The 12 independent confirmation records remain closed."
+    "scope": "Completed within-file and exact-risk supervision on matched files, plus transport compatibility, point refits and signed directional limits. The registered heat-convection pairs have some discrimination but very limited single-direction physical headroom. The 12 independent confirmation records remain closed."
   },
-  "next_experiment": "Identify files and physically matched origins with an actual preference reversal between X-only and native-containing forecasts within a single geometry. Use fixed file-disjoint splits to test whether a neural use predictor adds explanatory power beyond activity, persistence and simple contemporaneous risk, then require real 20-frame strong-baseline gains.",
+  "next_experiment": "Register X-only activity and transition based legal starts within the same raw Rayleigh-Benard and measured files. Compare matched stationary starts, physical timing, independent original-file fit and development splits, and achievable meaningful dynamic improvement before fitting another corrector.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -991,5 +991,55 @@
     "cylinder_native_spatial_gain_vs_matched_history_pct": -0.42,
     "confirmation_opened": 0,
     "receipt": "utility_scope/spatial_bands/RESULTS.md"
+  },
+  "last_within_file_utility": {
+    "protocol_commit": "c44d1e1a",
+    "original_fit_code_commit": "29bb63e1",
+    "global_utility_registration": "1a21d3d5",
+    "fit_windows_available": 2199,
+    "training_original_files_drawn": 187,
+    "development_files": 63,
+    "development_windows": 372,
+    "seed": 42,
+    "initial_heads": 5,
+    "global_utility_heads": 2,
+    "updates": 6300,
+    "parameters": 25410,
+    "real_native_concordance_on_rayleigh_pct": 55.0,
+    "disagreement_rayleigh_pct": 68.3333,
+    "real_native_concordance_on_source_pct": 55.5556,
+    "disagreement_source_pct": 65.5556,
+    "physical_rayleigh_gain_vs_ordinary_pct": 2.958,
+    "physical_rayleigh_gain_vs_crossfile_pct": 0.091,
+    "physical_measured_gain_vs_ordinary_pct": -13.6,
+    "within_file_choice_oracle_increment_vs_file_pct": {
+      "rayleigh_benard": 0.96,
+      "source": 0.2
+    },
+    "calibrated_native_calls_for_fit": 0,
+    "live_issue_denoises": 4,
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_UTILITY_RANKING_AND_EXACT_WINDOW_REDUCTION",
+    "receipt": "utility_scope/within_file_utility/RESULTS.md"
+  },
+  "last_observed_transport": {
+    "diagnostic_commit": "92659f61",
+    "physical_protocol_commit": "f56c0c44",
+    "gradient_registration": "53b48245",
+    "heads": 3,
+    "updates": 2250,
+    "seed": 42,
+    "parameters": 25412,
+    "held_windows": 372,
+    "native_concordance_rayleigh_pct": 78.3333,
+    "native_concordance_source_pct": 47.7778,
+    "rayleigh_ordinary_gain_vs_unchanged_pct": 3.156,
+    "rayleigh_gain_vs_matching_misregistration_pct": -0.014,
+    "positive_gradient_oracle_rayleigh_pct": 0.1333,
+    "training_denoises": 0,
+    "issue_denoises": 4,
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_DIRECTION_AND_REGISTER_OBSERVABLE_ACTIVITY_TRANSITION_WINDOWS",
+    "receipt": "utility_scope/observed_transport/RESULTS.md"
   }
 }

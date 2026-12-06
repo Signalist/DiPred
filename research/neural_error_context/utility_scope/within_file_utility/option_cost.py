@@ -39,9 +39,9 @@ def calculate():
         simple = g.candidate_score.transform("mean").lt(g.history.transform("mean"))
         z["oracle_file_choice"] = z.candidate_score.where(simple,z.history)
         z["oracle_start_choice"] = z[["history","candidate_score"]].min(axis=1)
-        z["oracle_file_convex"] = z.history+fixed.square()*z.energy-2*fixed*z.cross
-        z["oracle_start_convex"] = z.history+beta.square()*z.energy-2*beta*z.cross
-        z["native_hindsight_win"] = z.candidate_score.lt(z.history)
+        z["oracle_file_convex"] = z.history+fixed.pow(2)*z.energy-2*fixed*z.cross
+        z["oracle_start_convex"] = z.history+beta.pow(2)*z.energy-2*beta*z.cross
+        z["candidate_hindsight_win"] = z.candidate_score.lt(z.history)
         z["candidate_win_gain"] = (z.history-z.candidate_score).clip(lower=0)
         z["candidate_loss_size"] = (z.candidate_score-z.history).clip(lower=0)
         scores.append(z)
