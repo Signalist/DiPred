@@ -1,0 +1,230 @@
+{
+  "code": "f8c7b39291a49cb716a616b2361ac5eaf0f56eaf8378de79289dd627c08bf95e",
+  "seed": 42,
+  "steps": [
+    120,
+    300
+  ],
+  "frozen_history_weight": "75104f92d212108921f875aa7b3007892164b996148a9212eda862a1411ba520",
+  "frozen_history_log": "f7aab8ac386c95ba7f542ffc23b88c127ff8e00446c44a30a39dd72a39bc27ad",
+  "provenance": [
+    "5b1b9f915bc42a0ef024c84ec59bfb4505bb0d72a0482de48882e7b62692ae5a",
+    "d5aef09f26e2307f2e497401205c78c3d37c766a60afc839eb764d1d12cfbc55",
+    "462d11ba67418066b327208725421b15b4854d6021975f447ba28063ade000aa",
+    "7baa5bc23656ecf2bced4a05cfadd7ec64df9cb9b77c189d357cb00f9d5a29dc"
+  ],
+  "data_audit": {
+    "windows": 4,
+    "changed_suffix_max_prediction_drift": {
+      "8": 0.0,
+      "12": 0.0,
+      "16": 0.0
+    },
+    "readout_withheld_suffix_invariance": [
+      "signed",
+      "unsigned",
+      "shuffled",
+      "disagreement",
+      "motion",
+      "history"
+    ],
+    "shuffled_keeps_each_block_value": true,
+    "all_train_fold_ids_exclude_held": true
+  },
+  "training": {
+    "trend": {
+      "signed": {
+        "schedule": "8cdae2f5f36effcd4132709f7594c1505cf4d0c4f57fed1b22ed5915ec333e12",
+        "weights": {
+          "120": "52e50b3a56ed025274411b1bfe164f42c0baac9ea9a39cb6fd22fab8887faf57",
+          "300": "d3a05d8996bccb530f3e9c197c15c36fa1b1f06e4f3a75f314e2e05793d70ffd"
+        },
+        "stem_gradient": 0.011066945269703865,
+        "trainable": 25112
+      },
+      "motion": {
+        "schedule": "8cdae2f5f36effcd4132709f7594c1505cf4d0c4f57fed1b22ed5915ec333e12",
+        "weights": {
+          "120": "58309e7b88cc0b1e8d01af754079e380671cf5429dfea100f04145d6f4319bd2",
+          "300": "5603097c486eebdb174c6b7dba67351a00707970aa48334f3599b9b6c28a9725"
+        },
+        "stem_gradient": 0.010987848043441772,
+        "trainable": 25112
+      },
+      "shuffled": {
+        "schedule": "8cdae2f5f36effcd4132709f7594c1505cf4d0c4f57fed1b22ed5915ec333e12",
+        "weights": {
+          "120": "7b37147346bb94ba660699cfe241850d4997e294397df43ea6d84ba79c610dd1",
+          "300": "727826f60c06331d6bf17ab4b1710c0ff24e388965cf801b4e9b7eeb72997a34"
+        },
+        "stem_gradient": 0.010951252654194832,
+        "trainable": 25112
+      },
+      "disagreement": {
+        "schedule": "8cdae2f5f36effcd4132709f7594c1505cf4d0c4f57fed1b22ed5915ec333e12",
+        "weights": {
+          "120": "8f559847427f244b42fb3441c908139afd1bdfa0ae73e6cb361e0b48a5f49c4c",
+          "300": "7ad1bfe9af4f929837bf85ab880a26f086b323dcfbc2316b4119f28e1cf4fb22"
+        },
+        "stem_gradient": 0.010576768778264523,
+        "trainable": 25112
+      },
+      "queryless": {
+        "schedule": "8cdae2f5f36effcd4132709f7594c1505cf4d0c4f57fed1b22ed5915ec333e12",
+        "weights": {
+          "120": "b9d57decc5f6331df6691beb9c6a405a549447e2fe63b0f340de327f542a18e9",
+          "300": "0741eb781a93b04b7358333f0db031714e2458b127b6b55d69d2751190cfd2a6"
+        },
+        "stem_gradient": 0.010625232011079788,
+        "trainable": 25112
+      }
+    },
+    "recurrent": {
+      "signed": {
+        "schedule": "33320ea8773c1bb193fc57a704e32047ee15be48b7ae78ddca2bf13d4b471250",
+        "weights": {
+          "120": "6feb8601ed39e6b25280227b5130c2d1074e9065f001b300bd4bcd91e46e276c",
+          "300": "57a43fc1266bf11e9497debc43fded95b24c72ace733892ca1460b856606d0a6"
+        },
+        "stem_gradient": 0.010900049470365047,
+        "trainable": 25112
+      },
+      "motion": {
+        "schedule": "33320ea8773c1bb193fc57a704e32047ee15be48b7ae78ddca2bf13d4b471250",
+        "weights": {
+          "120": "0b90bbb8f2db5689caaf719e891c26bcb57bd84226d9da1c302a9c718a344aa4",
+          "300": "ae0e1a0aa4d052a1a4a995df7a3c7699e335bfa12fb5c81d496c70f1b2bfcd3c"
+        },
+        "stem_gradient": 0.010791453532874584,
+        "trainable": 25112
+      },
+      "shuffled": {
+        "schedule": "33320ea8773c1bb193fc57a704e32047ee15be48b7ae78ddca2bf13d4b471250",
+        "weights": {
+          "120": "14e157efd36eece09ee65ed4ad6137b8b45e9c2dc9cbd52d3e54f2e41903b09f",
+          "300": "fcd2c84a360b88ae54210f20f5cfc9a8adc03802f0d2e5641830a7919c4e579c"
+        },
+        "stem_gradient": 0.011036469601094723,
+        "trainable": 25112
+      },
+      "disagreement": {
+        "schedule": "33320ea8773c1bb193fc57a704e32047ee15be48b7ae78ddca2bf13d4b471250",
+        "weights": {
+          "120": "700d21c5e125b8483236120313fe601c21a8164dd10a307cddc491086d685fac",
+          "300": "1174339916d6875ea3a3e49c00cfe88f83be146297bcffc9f75e49ceb2ec022c"
+        },
+        "stem_gradient": 0.01060677133500576,
+        "trainable": 25112
+      },
+      "queryless": {
+        "schedule": "33320ea8773c1bb193fc57a704e32047ee15be48b7ae78ddca2bf13d4b471250",
+        "weights": {
+          "120": "497a62a94caf9e448e4499148296eb12581dcffb5282518721ab6cfa7007fbb4",
+          "300": "7192f5b281ae089ed684e62aacae9faa345030c2a538a0a2ed7c44d726d2cf4a"
+        },
+        "stem_gradient": 0.010090096853673458,
+        "trainable": 25112
+      }
+    },
+    "fforma": {
+      "signed": {
+        "schedule": "9deba4e06794e1e65684154c5e4a8f57b3465dd9e97b09d654ff36a6b9b96314",
+        "weights": {
+          "120": "9fb0a4b486bf77c6c978fdb239353abbaa1ba7324e82da0e2d14f677675e45da",
+          "300": "fa0a79ce5a89b0d0f0b07a3ea760907222761dabcb22e4ac89ec57abfe2e02c3"
+        },
+        "stem_gradient": 0.010869857855141163,
+        "trainable": 25112
+      },
+      "motion": {
+        "schedule": "9deba4e06794e1e65684154c5e4a8f57b3465dd9e97b09d654ff36a6b9b96314",
+        "weights": {
+          "120": "619d79b12afdebf894ab50fd5c25ba048043f3a36a5f4adce7e6d8241e632060",
+          "300": "9c26bac5cdd9fbd644476e132582537814b3b40c71ba7266e8abf944da06dc51"
+        },
+        "stem_gradient": 0.010969573631882668,
+        "trainable": 25112
+      },
+      "shuffled": {
+        "schedule": "9deba4e06794e1e65684154c5e4a8f57b3465dd9e97b09d654ff36a6b9b96314",
+        "weights": {
+          "120": "0e9b64764aac989a4d7de160e67a4193b7592a3dab1c71e61c263febdc8df0ee",
+          "300": "89c35d44b6f0adbf60818e0eed24c38f0ee2c9019df8d12b1764f91bfc33c00b"
+        },
+        "stem_gradient": 0.01059857476502657,
+        "trainable": 25112
+      },
+      "disagreement": {
+        "schedule": "9deba4e06794e1e65684154c5e4a8f57b3465dd9e97b09d654ff36a6b9b96314",
+        "weights": {
+          "120": "1aad73cd5a6c9fa4edc6ee7a0043ff20e8fb848ef66ec8321dc83d323b732a86",
+          "300": "1bf1e353790a41c4c8515497067dda92000f98837f355bc267dde4338e66a1cf"
+        },
+        "stem_gradient": 0.010266145691275597,
+        "trainable": 25112
+      },
+      "queryless": {
+        "schedule": "9deba4e06794e1e65684154c5e4a8f57b3465dd9e97b09d654ff36a6b9b96314",
+        "weights": {
+          "120": "338cea9f976bf081d34197b8eb7dba90acdb8e5272f7b0cadd2995b55a11f55a",
+          "300": "e3613d72dc2437a58c252fcf8b0a199890b4c408a38577efbb3a696c497c3752"
+        },
+        "stem_gradient": 0.010187127627432346,
+        "trainable": 25112
+      }
+    },
+    "transport": {
+      "signed": {
+        "schedule": "2c14ac8e43e193dd2cd5874531075a06dcf5d6884a5c440760852b99cf1dd013",
+        "weights": {
+          "120": "f87e1e080214074676df4ee7ebac3bfd6de5b93bdb57b336cb57d94ec3a06393",
+          "300": "d7e7458376678ab8595a93f245726c46b03d13a13c9dd73450546dac729cdb04"
+        },
+        "stem_gradient": 0.010532008484005928,
+        "trainable": 25112
+      },
+      "motion": {
+        "schedule": "2c14ac8e43e193dd2cd5874531075a06dcf5d6884a5c440760852b99cf1dd013",
+        "weights": {
+          "120": "2a6e57c81068638f48e20133ef37c940f365f171acc2125e6b6bccf3c8169ec8",
+          "300": "ebfa1f52e68a518fd67568ddd0a00375a2b7ac8442fcc836ebc4a1a9ea2b15d9"
+        },
+        "stem_gradient": 0.010856938548386097,
+        "trainable": 25112
+      },
+      "shuffled": {
+        "schedule": "2c14ac8e43e193dd2cd5874531075a06dcf5d6884a5c440760852b99cf1dd013",
+        "weights": {
+          "120": "f867f31d55a1162353fdedbf157347086e0df76e0bc2aa21bbf259f3c0a4dd38",
+          "300": "8903ea5992dab8b38caf26964cbd47aa65842dafb1d6b885972535fc905d5704"
+        },
+        "stem_gradient": 0.010561581701040268,
+        "trainable": 25112
+      },
+      "disagreement": {
+        "schedule": "2c14ac8e43e193dd2cd5874531075a06dcf5d6884a5c440760852b99cf1dd013",
+        "weights": {
+          "120": "61a42d433dcfc1afb33db0e41882f35c68c6180158e38ccef067a6dc11acf063",
+          "300": "8a05fde2083394d1f8304bd45416d3c1b2281dbc130f931943a2791fad1cc7c4"
+        },
+        "stem_gradient": 0.01065118983387947,
+        "trainable": 25112
+      },
+      "queryless": {
+        "schedule": "2c14ac8e43e193dd2cd5874531075a06dcf5d6884a5c440760852b99cf1dd013",
+        "weights": {
+          "120": "fe62109d725982afb89b0363f8fe9f37074790480d9d868705478fa10be01c46",
+          "300": "84f0e919944b0a05195aec25a4e9584c2f06b0e2c15ed388a1c550ae950e9d66"
+        },
+        "stem_gradient": 0.010173060931265354,
+        "trainable": 25112
+      }
+    }
+  },
+  "fit_original_files": 187,
+  "development_original_files": 63,
+  "queryless_uses_no_held_query": true,
+  "original_future_used": false,
+  "native_calls": 0,
+  "confirmation_records_opened": 0
+}

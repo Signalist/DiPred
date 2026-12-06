@@ -176,3 +176,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已完成冻结神经底座和三种切向方向估计
 
 冻结双神经点的匹配试验已验证。实测转态在固定 SimpleRes 上的切向系数上限约 1.70%，实际却未改善。固定输入幅度的离线伴随可以带来 24.62%，合法方向几乎正交，在中间去噪阶段更新也未胜强基准。转而检验观测内跨辅助预报器族的残差迁移。使用非重叠验证块分别评分可见了真误差的状态、仅预测器分歧和相同信息的运动强参照，避免在当前切向上反复调参。 [本轮实现、真实 20 帧曲线和验证记录](utility_scope/frozen_tangent_residual/RESULTS.md)
+
+### 已完成整辅助预报器族留出与主干空间移位
+
+按趋势、神经递推、FFORMA 和局部平流四个整族留出。在观测内独立目标的实测转态，真实有符号误差没有稳定超过测得运动及块内错时，强历史底座重训后亦然。真实完整 20→20 的离线传递确认空间输运能大幅改善已知误差的简单持续，冻结原生给出的额外位移只比强历史好 0.25%。下一项检验共享移位后新产生的误差是否能够合法估计。固定同一 SimpleRes，读取观察确定的位移及同一次原生场，对照无主干、容量匹配非递推和错时；自身状态展开，主损失仍是完整 20 帧物理 MSE。 [观测验证](utility_scope/forecaster_family_transfer/RESULTS.md)、[实际主干空间对照](utility_scope/native_carrier/RESULTS.md)
