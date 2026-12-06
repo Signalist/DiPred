@@ -61,3 +61,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 固定普通组合中心的首轮真实训练完成。保留数值圆柱中同查询方向的 1.15% 独立改善，记录圆柱仍输给强 H、实测仍输给冻结普通组合。该筛选未同时通过两项预登记要求，不扩充种子或开启保留确认。下一阶段改变剩余误差状态的表征，保留此次空间几何作为诊断对照。 [强中心的固定种子验证](utility_scope/true_history_control/strong_base_learning/paired.csv)
 
 归档单轴线性估计和最新四帧误差图的稠密解码配方。保留固定物理尺度修复，以免将观测近静止造成的权重尖峰误记为神经结构失败。修复后真实配对输入仍未同时通过绝对和机制要求，故不对这份配置展开多种子或确认文件。 [固定两中心与同期抽样对照](utility_scope/signed_residual_estimability/RESULTS.md)
+
+归档显式阶段关系的符号输出。匹配最终场、逐帧阶段及时间错配的可复核结果都未形成绝对强方法与机制对照的联合优势。保留两条强预报在同窗口的离线互补性诊断，按空间和物理提前量分解上限，选择下一条不同的预测机制。没有开启独立留存速度。 [本轮分解与物理配对证据](utility_scope/native_joint_reliability/RESULTS.md)

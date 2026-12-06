@@ -1,0 +1,11 @@
+scored joint development role sim_validation
+scored joint development role source_selection
+scored joint development role valid
+Traceback (most recent call last):
+  File "score_joint.py", line 155, in <module>
+    run(a.output, a.seeds)
+  File "score_joint.py", line 142, in run
+    report(raw, root)
+  File "score_joint.py", line 101, in report
+    assert ((match.mse_x - match.mse_y).abs() <= 2e-8 + .0002 * match.mse_y).all()
+AssertionError

@@ -122,3 +122,9 @@ The next discriminating experiment is a local direction calibration trained on t
 本轮的 40 个源留出系数拟合和两组各三个稠密网络已经核验。统一物理尺度修复了批次尖峰，却没有得到可同时超过强参照和空间错配读出的符号信息。复现从 `cd utility_scope/signed_residual_estimability && source estimability_env.sh && python verify_estimability.py` 开始。 [实验原件](utility_scope/signed_residual_estimability/RESULTS.md)
 
 下一机制转向同一次 DiPred 预测的联合可靠性。先复用现有三阶段缓存，检验裁掉局部幅值与最终预测特征后，阶段间及跨物理提前量的一致性是否能在原始文件留出条件下估计修正的净效用。比较只看最终场、逐提前量独立可靠性、跨帧联合可靠性和时间错配重训。只允许用它改善有符号场修正或学习跨步误差状态，保留最强历史与普通组合的绝对门槛。12 条新确认速度继续封存。
+
+### 联合阶段关系与强预报的局部互补性
+
+在固定的单轨迹、两条冻结中心和四个同容量对照下，已记录去噪阶段的跨帧关系只带来约 0.13% 的额外整窗 MSE 收益，强基准对照未通过。对两条强预报直接学习效用时，联合阶段与只用最终场同分。真值诊断揭示逐空间区块明显优于只允许全场按提前量变化，且每块仍有独立的逐提前量余量。 [在线审计、逐帧和嵌套分辨率分解](utility_scope/native_joint_reliability/RESULTS.md)
+
+下一机制优先预测局部强历史与原生相关预报的互补成分。先冻结两条参照，使用匹配的真实观测与预测特征，在原始文件留出上比较全场提前量读出、每块静态读出及局部可跨步更新的自由残差场。将配对位置错置及相同候选的普通学习型组合保留为对照。复现从 `cd utility_scope/native_joint_reliability && source joint_env.sh && python verify_joint.py` 开始。12 条独立速度继续封存。

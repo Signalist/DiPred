@@ -1,0 +1,25 @@
+{
+  "identity": {
+    "role": "sim_validation",
+    "recipe": "7f5438334afe24a071556ba8ae9bdb6f1b1cd2a8966a7e78f491dc0126215f2d",
+    "paired_forecast_identity": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+    "paired_receipt": "2580cf566f83b62f9ce0d288349cf736ac0bbb24aae0c0c8d197c63504d93039",
+    "upstream_denoiser_and_scaling": {
+      "stage_data.py": "196ffa87616f4f6adc7c2380f27b245b3843ea0ffb7e5fb9f5ba94b7e80612c7",
+      "sim_validation_identity.json": "3bc9c84440462a20abd36e136b8966b8bd5a489a0a963e45db27087d82971ac2",
+      "history_42_1800.pt": "0bbd5e36661b5e05586115083c680ffc2ed1116117182998911895f21de1fe86",
+      "differential_data.py": "83ab64f490c75d9442c1d39a6efef6f5f40c1886708008ee0d9a25f96a1463df",
+      "differential_model.py": "9ebe7f8f7742dfa77e9ca362d5275ec3267c03d0b93c80b0093b0d437e7a3c2f",
+      "state_data.py": "a728a2d29b474d8bd9a425ea7168b63033516dd1c8f14fc04232fea4cf287721",
+      "current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+      "normalization.pt": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+      "direct_long_42_best.pt": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d"
+    }
+  },
+  "archive": "bddc882d2007974603a207480f941fe857db919604fa1b96aef182c34782dbc2",
+  "hashes": "de51c4699b30580ef0529e77e3b2cb8d8ada3a9f21373a47a7216825761b8a7d",
+  "rows": 240,
+  "offline_denoises": 960,
+  "issued_output_is_bitwise_equal": true,
+  "independent_trajectories_added": 0
+}

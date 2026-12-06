@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Matched signed coefficients and dense fields fail to transfer to the strongest centres after a fixed physical-loss control",
+  "phase": "Single-trajectory joint stage cues fail to add reliable signed forecast value over matched controls",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -721,5 +721,45 @@
     "denoises_per_issue": 4,
     "decision": "ARCHIVE_CURRENT_SIGNED_PROBES_AND_DENSE_HEADS_PIVOT_TO_JOINT_NATIVE_CUE",
     "receipt": "utility_scope/signed_residual_estimability/RESULTS.md"
+  },
+  "last_native_joint_reliability": {
+    "window": [
+      20,
+      20
+    ],
+    "fit_windows": 2199,
+    "development_windows": 372,
+    "development_original_files": 63,
+    "stage_packet_archived_windows": 1227,
+    "stage_packet_bit_exact_replays": 1344,
+    "offline_replay_denoises": 5376,
+    "independent_trajectories_added": 0,
+    "per_issue_denoises": 4,
+    "new_calls_in_fit": 0,
+    "signed_heads": 4,
+    "signed_updates_each": 900,
+    "trainable_each": 22851,
+    "seed": 42,
+    "physical_lead_rows": 104160,
+    "competence_lead_rows": 59520,
+    "oracle_resolution_rows": 29760,
+    "joint_vs_frame_all_source_pct": [
+      0.1275,
+      0.1257
+    ],
+    "joint_vs_frame_numeric_cylinder_pct": [
+      0.4155,
+      -0.158
+    ],
+    "joint_vs_frame_measured_pct": [
+      -1.2083,
+      -0.0171
+    ],
+    "competence_joint_vs_final_all_pct": -0.0056,
+    "relative_competence_oracle_source_pct_vs_ordinary": 7.0273,
+    "relative_competence_oracle_cylinder_pct_vs_history": 9.5541,
+    "independent_files_opened": 0,
+    "disposition": "ARCHIVE_EXPLICIT_JOINT_STAGE_CUES_KEEP_COMPLEMENTARITY_HEADROOM",
+    "receipt": "utility_scope/native_joint_reliability/RESULTS.md"
   }
 }
