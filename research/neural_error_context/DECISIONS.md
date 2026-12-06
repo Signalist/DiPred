@@ -185,3 +185,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 观测内代理误差适应
 
 归档直接迁移短预测器一步梯度的主张。保留无更新神经读出作为更强参照；额外滚动标签重训和岭回归说明短回测改善不足以解释新增读出收益。四格诊断把查询状态分布差与实际加回目标不同分开。下一轮先检验直接面向部署目标训练的状态传输，同容量对照保留。[观测内适应](utility_scope/material_innovation/vorticity_balance/prefix_adaptation/RESULTS.md)
+
+### 直接监督局部梯度与单层合并
+
+归档当前有符号局部梯度的强机制主张。保留单个宽读出作为新的神经竞争参照。其优势通过同总参数、总更新、严格历史和同底座替代查询控制得到限定。实际独立主干线索集中在共享底座；显式查询的条件增益较小。后续对照优先解决首帧和单帧动态，独立确认继续封存。[控制与回放](utility_scope/material_innovation/vorticity_balance/target_aligned_support/RESULTS.md)

@@ -1722,5 +1722,37 @@
     ],
     "independent_confirmation_opened": 0,
     "disposition": "KEEP_NO_UPDATE_HEAD_SEPARATE_SURROGATE_AND_REAL_RESIDUAL_TARGET_LEARN_TARGET_ALIGNED_TRANSFER"
+  },
+  "target_aligned_support": {
+    "receipt": "utility_scope/material_innovation/vorticity_balance/target_aligned_support/results/receipt.json",
+    "capacity": "utility_scope/material_innovation/vorticity_balance/target_aligned_support/capacity_results/comparison.json",
+    "forcing_extension": "utility_scope/material_innovation/vorticity_balance/target_aligned_support/forcing_extension/receipt.json",
+    "online": "utility_scope/material_innovation/vorticity_balance/target_aligned_support/capacity_online_receipt.json",
+    "fit_files": 28,
+    "source_held_files": 6,
+    "registered_replay_files": 9,
+    "forcing_replay_files": 13,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "wide_vs_stacked_mse_gain_pct": [
+      5.34209,
+      5.578259,
+      3.798648
+    ],
+    "wide_vs_strict_history_mse_gain_pct": [
+      9.779739,
+      7.209089,
+      2.796231
+    ],
+    "wide_vs_shared_anchor_history_query_gain_pct": [
+      0.00247,
+      0.138071,
+      0.365033
+    ],
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_GRADIENT_SPECIFIC_GAIN_KEEP_CONSOLIDATED_NEURAL_REFERENCE_INVESTIGATE_FIRST_STEP"
   }
 }

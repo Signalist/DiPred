@@ -1,0 +1,28 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+wide_native 7 300 fit MSE 0.00071954 seconds 1.5
+wide_native 7 600 fit MSE 0.00079448 seconds 2.8
+wide_native 7 900 fit MSE 0.00116121 seconds 4.2
+wide_native 7 1200 fit MSE 0.00087321 seconds 5.6
+wide_proxy 7 300 fit MSE 0.00071312 seconds 1.4
+wide_proxy 7 600 fit MSE 0.00079257 seconds 2.8
+wide_proxy 7 900 fit MSE 0.00119519 seconds 4.2
+wide_proxy 7 1200 fit MSE 0.00090767 seconds 5.7
+wide_history 7 300 fit MSE 0.0007865 seconds 1.4
+wide_history 7 600 fit MSE 0.00086147 seconds 2.9
+wide_history 7 900 fit MSE 0.00122999 seconds 4.3
+wide_history 7 1200 fit MSE 0.00104054 seconds 5.8
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+wide_native 109 300 fit MSE 0.00065819 seconds 1.9
+wide_native 109 600 fit MSE 0.00118326 seconds 5.2
+wide_native 109 900 fit MSE 0.00085588 seconds 6.7
+wide_native 109 1200 fit MSE 0.00117677 seconds 8.1
+wide_proxy 109 300 fit MSE 0.00064598 seconds 1.5
+wide_proxy 109 600 fit MSE 0.00115939 seconds 2.9
+wide_proxy 109 900 fit MSE 0.00085589 seconds 4.4
+wide_proxy 109 1200 fit MSE 0.00119624 seconds 5.8
+wide_history 109 300 fit MSE 0.00079809 seconds 1.4
+wide_history 109 600 fit MSE 0.00130306 seconds 2.9
+wide_history 109 900 fit MSE 0.00099254 seconds 4.4
+wide_history 109 1200 fit MSE 0.00130602 seconds 5.8

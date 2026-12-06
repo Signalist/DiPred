@@ -155,3 +155,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **强 Native 和严格历史混合后的短回测。** 源和回放上有符号回测相对冻结 Native 强点低 2.19%–6.08%，相对冻结混合只低 0.18%–1.30%，配对区间均跨零。与原始观测、绝对值及保范数错配的差距未支持回测符号的独立增益。固定混合后学习正交残差，在 13 条同设施追加文件上的原始观测配置比冻结混合低 1.46%，比 Native-aware 和严格历史分别低 5.47% 与 10.24%。正交符号、原始观测和普通直接头近乎同分。 [实验、原始数据与完整曲线](utility_scope/material_innovation/vorticity_balance/relative_hindcast/RESULTS.md)
 
 **观测内优化有局部效用，迁移取决于实际加回点。** 已见文件中用两段优化、留最后一段观测评分，一步梯度改善 9.80%–13.81%。同一合法方向直接施加四帧代理时有正效用，直接加到冻结强点时为负。三种子下匹配无适应仍改善 1.84%–2.03%；梯度相对无更新只有 +0.14% 和 −0.03%，与错配相近。该结论局限冻结受控圆柱及当前短程预测器。[证据与复现](utility_scope/material_innovation/vorticity_balance/prefix_adaptation/RESULTS.md)
+
+**部署目标没有建立局部梯度的独立优势。** 正确梯度重训相对原始观测在两处分别 −0.25% 和 +0.10%，与保范数错配接近。合并训练的同参数和总更新宽读出在三处开发比较上胜过串联，首帧都退化。相对严格 X-only 宽读出有优势，固定共用底座仅替换显式 Native 查询的差很小。已开封激励回放扩展了工况覆盖，独立评估及首帧改善仍待核实。 [逐帧与配对结果](utility_scope/material_innovation/vorticity_balance/target_aligned_support/RESULTS.md)
