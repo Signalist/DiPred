@@ -1,0 +1,106 @@
+{
+  "frozen": {
+    "utility_scope/differential_residual/differential_model.py": "9ebe7f8f7742dfa77e9ca362d5275ec3267c03d0b93c80b0093b0d437e7a3c2f",
+    "utility_scope/differential_residual/differential_data.py": "83ab64f490c75d9442c1d39a6efef6f5f40c1886708008ee0d9a25f96a1463df",
+    "utility_scope/differential_residual/history_42_1800.pt": "0bbd5e36661b5e05586115083c680ffc2ed1116117182998911895f21de1fe86",
+    "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+    "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+    "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+    "utility_scope/stage_field/stage_data.py": "196ffa87616f4f6adc7c2380f27b245b3843ea0ffb7e5fb9f5ba94b7e80612c7",
+    "utility_scope/stage_field/stage_model.py": "459a451ae6cdf284a3e01f5a16574a7050899c621e666eec298a939f3c8176f5",
+    "utility_scope/reverse_review/mix.py": "3f8c563d1295e21d3d4df12f795435a5940def19356826cda85cd99cde978fdd",
+    "utility_scope/reverse_review/expanded_ridge.pt": "255e51c21c3190a400f01f486dc42679336cb69a04b66f3545b6bd972b88ff5e",
+    "utility_scope/reverse_review/expanded_logit.pt": "1cce41cacabccd636c9cb9bf34ae72734b3b2b7c0851de0a98a7ca37d738f050",
+    "utility_scope/reverse_observer/issued.py": "e59a0961f26c9baf9ece0164bca547e500af93ec6efc564bf9d5d77e7d24ff6c",
+    "utility_scope/reverse_observer/expanded_ledger.json": "e0b3ab68eaac5afe5712f215449bb4dfe49d2c6bccec24e82d8512ec7ca1afe9",
+    "utility_scope/reverse_observer/reverse_expanded.pt": "162b37b211aecff19cdb12ed9d7319ba6a3642e1b2c33271b56db562ff7dee24",
+    "utility_scope/reverse_observer/train_repair.py": "0e62db64a6c877dc462a49c2fbdf4f2e32fc5ff0bf5218d93f1f201d9ec51458",
+    "utility_scope/reverse_observer/spatial_history_42_1200.pt": "97ae56879e0f784164180a70d76a5b495b40a4b07bbd8781b606888065f202a6",
+    "utility_scope/reverse_observer/expanded_hist_affine_42_1200.pt": "703315aaceb23cc3e00a54c386c34c26909f77a1d02026415b7739b09bd1b76d",
+    "utility_scope/controls/seven_bank.py": "cf4ed9731e79ace449bc0b8af2c72ac49a57dc79b0a87fb6d74e57e99f3319cf",
+    "utility_scope/dynamics/scope_issue.py": "db6da2b34776902c54e1c20b8611a12bd76bdb6850c791588e45348d24cf9bfa",
+    "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+    "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+    "utility_scope/stage_field/history_42_1800.pt": "ffb21c4619972ddb2917f943ca986323ead032430f8e7a8ec30f13eec5b22b08",
+    "utility_scope/stage_field/final_42_1800.pt": "cc0948dc81f6a6122a9fe1e90b623b7f5d0e7b0713dbac32bb489dcced0b7774",
+    "../../../../Corrector/reliability/checkpoints/current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "../../../../Corrector/results/residual_dynamics/protocol.json": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "../residual_state_20x20/weights/normalization.pt": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+    "../residual_state_20x20/weights/direct_long_42_best.pt": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+    "../residual_state_20x20/weights/simple_fit_42_best.pt": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4"
+  },
+  "dataset": {
+    "sim_fit": {
+      "receipt": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+      "identity": "cf08ed8d83237e0c0fe4c34dec8af38f9335a2c39f4ff82d4a149961063df1c2",
+      "windows": 1104,
+      "denoises": 4416,
+      "raw_physical": "9766451db2e251d3e42564e1764cc3512362c31517ef7603c8c54af41dffa542"
+    },
+    "fit": {
+      "receipt": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+      "identity": "6213b562e4b8c87d6855b74d8c80862faf3502f99579df3dab876a9d7ad06192",
+      "windows": 899,
+      "denoises": 0,
+      "raw_physical": "1afde64aa07f96c12379aa49117a19415d85f098adc788e1824ee57313ef736f"
+    },
+    "train": {
+      "receipt": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+      "identity": "eead4477deff32648821ea153ca7de1e86c509323894f3fe143147d222044c9b",
+      "windows": 196,
+      "denoises": 0,
+      "raw_physical": "c13386937ae2b46a3f300e5820eab929707971d57a0f8d30c18a192750713b31"
+    },
+    "sim_validation": {
+      "receipt": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+      "identity": "589cddd00f24af3450f939ad2ed1677853bc6c01461d08e9aefdee1a87db64f3",
+      "windows": 240,
+      "denoises": 960,
+      "raw_physical": "2580cf566f83b62f9ce0d288349cf736ac0bbb24aae0c0c8d197c63504d93039"
+    },
+    "source_selection": {
+      "receipt": "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+      "identity": "beab311a66a4f76d80e9499dedc465102d9d3c176ce73e2f0770c050a4b1c9fe",
+      "windows": 60,
+      "denoises": 0,
+      "raw_physical": "f37f55f3e0c392980133d96c8e787960441002884f1ca97b5a03d2b2dc097f6a"
+    },
+    "valid": {
+      "receipt": "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+      "identity": "4723e7aa743cf1cc8b5e5135df7cfa58ef3b76a38b7601ba83708c72f6d6a9a0",
+      "windows": 72,
+      "denoises": 0,
+      "raw_physical": "f01d45886f19911a29aa3b17ddcb2c347cefedb2002050313e872c60c07932da"
+    }
+  },
+  "torch": "1.14.0a0+44dac51",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "native_denoising_schedule": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "frames": [
+    20,
+    20
+  ],
+  "normalization": {
+    "mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ]
+  },
+  "registered_roles": [
+    "sim_fit",
+    "fit",
+    "train",
+    "sim_validation",
+    "source_selection",
+    "valid"
+  ]
+}
