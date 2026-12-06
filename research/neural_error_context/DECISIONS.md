@@ -41,3 +41,6 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 
 
 归档直接以观测局部运动聚合 H+ 单方向及当前材料坐标递推作为独立修正机制。保留强普通组合领先真值投影上限的反例、正常及反向位移重训、去递推直接读出、两种预算和高雷诺数尾部结果。普通组合与较强纯历史混合源各有优势，下一轮同时保留其绝对分数。 [证据与复现](utility_scope/observed_kinematics/RESULTS.md)
+
+
+保留竞争中心之后的约束帧间方向作为可复核的源内数值机制。按预登记补足三种子、三种等秩方向和高雷诺数留出。把高尾部退化的主要靶点改为跨工况下系数可用性与幅值估计。符号和幅值上限只用作诊断，冻结预测的输入仍限于当前窗口。 [证据链](utility_scope/competitive_directions/RESULTS.md)

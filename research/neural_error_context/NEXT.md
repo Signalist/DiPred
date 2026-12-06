@@ -72,3 +72,10 @@ The next discriminating experiment is a local direction calibration trained on t
 目前的 H+ 单原生残余方向即便逐块逐帧使用真值选系数，在原实测源也落后于普通凸组合。学得的隐状态输运未超静态坐标或非递推同容量对照，较长期初始扰动保留率低，高雷诺数尾部还出现整窗退化。 [两类机制与共同竞争参照](utility_scope/observed_kinematics/RESULTS.md)
 
 下一步优先从与实际最强竞争参照的差距出发。保持普通凸/岭组合与完整自由场状态各自输出固定，在两个中心后对齐物理提前量并测等秩、等能量的历史库外方向。区分可被组合解释的模态与候选新增跨步方向。先用真值投影定位受限结构的上限，再用同一合法输入学习新增自由场。用已登记源内整组留出做机制选择，继续保留独立记录未打开。复核入口 `cd utility_scope/observed_kinematics && source env.sh && python verify_bundle.py`。
+
+
+### 竞争中心后的帧间方向与幅值
+
+固定此前的强全输入状态，普通数值圆柱存在三种子复现的帧间方向收益。删除高雷诺数训练区间后，原位的真实方向仍有上限，但学习读出的修正过强。原实测源没有得到收益。 [绝对评分、反例和配对分解](utility_scope/competitive_directions/RESULTS.md)
+
+下一项测试能否用真实观测内回测跨工况估计系数可信度。先对旧训练数据原始轨迹做物理工况整组交叉拟合，构造与二级读出独立的训练误差。训练可学习的符号和幅值估计，对比正确回测、错位回测、活动量和只用历史的拟合，在同一方向及冻结中心上检验高尾部。执行入口 `cd utility_scope/competitive_directions && source ../observed_kinematics/env.sh && python verify_trial.py`。正式候选仍需在固定规则下同步保留同族、跨工况、实测及动态指标。
