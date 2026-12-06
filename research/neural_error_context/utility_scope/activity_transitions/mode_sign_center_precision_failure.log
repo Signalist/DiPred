@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "mode_sign.py", line 183, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "mode_sign.py", line 169, in main
+    small = pd.concat((ridge_test("activity",a,b,coeff),ridge_test("canonical",v,d,coeff)),ignore_index=True)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "mode_sign.py", line 132, in ridge_test
+    assert d.mean(2).abs().max()<1e-6
+AssertionError

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Within-file utility supervision and observed transport fail to add independent full-window gains",
+  "phase": "Observed activity transitions isolate a future time-coefficient bottleneck",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Completed within-file and exact-risk supervision on matched files, plus transport compatibility, point refits and signed directional limits. The registered heat-convection pairs have some discrimination but very limited single-direction physical headroom. The 12 independent confirmation records remain closed."
+    "scope": "Frozen same-member activity origins, full real 20-lead physical evaluation, mode time-shape diagnostics and matched neural/sign controls are complete. The 12 independent confirmation records remain closed."
   },
-  "next_experiment": "Register X-only activity and transition based legal starts within the same raw Rayleigh-Benard and measured files. Compare matched stationary starts, physical timing, independent original-file fit and development splits, and achievable meaningful dynamic improvement before fitting another corrector.",
+  "next_experiment": "Test basis-invariant local projected vector histories and phase alignment of causal observed short-hindcast errors against true centred 20-frame forecast residuals. Fix the point centre, use matched mistimed inputs and equal-rank history, and require original-file held physical skill before expanding seeds.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -1041,5 +1041,47 @@
     "independent_confirmation_opened": 0,
     "disposition": "ARCHIVE_DIRECTION_AND_REGISTER_OBSERVABLE_ACTIVITY_TRANSITION_WINDOWS",
     "receipt": "utility_scope/observed_transport/RESULTS.md"
+  },
+  "last_activity_transitions": {
+    "protocol_commit": "13be854e",
+    "origin_registration_commit": "e5b0c414",
+    "cohort": {
+      "eligible_prefixes": 10531,
+      "pairs": 66,
+      "fit_windows": 90,
+      "development_windows": 42,
+      "rayleigh_benard_development_files": 6,
+      "measured_development_files": 15,
+      "rayleigh_benard_unmatched_development_files": 4
+    },
+    "complete_original_physical_rows": 42240,
+    "activity_issue_denoises": 528,
+    "online_replay_windows": 12,
+    "online_denoises_per_window": 4,
+    "neural_heads": 4,
+    "trainable_parameters_per_head": 22982,
+    "updates_per_head": 750,
+    "training_denoises": 0,
+    "seed": 42,
+    "rayleigh_benard_transition": {
+      "target_fluctuation_energy_ratio_vs_stable": 4.87,
+      "ordinary_prediction_to_target_fluctuation_energy_pct": 7.14,
+      "oracle_fixed_time_dynamic_gain_pct": 11.583,
+      "oracle_free_time_dynamic_gain_pct": 34.931,
+      "oracle_native_free_time_vs_equal_rank_history_pct": 3.26,
+      "neural_native_temporal_vs_fixed_dynamic_gain_pct": 0.2194,
+      "neural_native_temporal_vs_fixed_full_gain_pct": 0.116,
+      "neural_native_temporal_vs_strongest_point_full_gain_pct": -2.7049,
+      "neural_native_temporal_vs_native_full_gain_pct": 9.539,
+      "neural_native_temporal_vs_simple_refit_full_gain_pct": 9.4249,
+      "neural_output_nonnegative_scale_oracle_dynamic_gain_pct": 0.7397,
+      "all_mode_signs_flipped_dynamic_gain_pct": -0.3461,
+      "sign_equivariant_ridge_full_gain_pct": -0.157
+    },
+    "measured_transition_native_temporal_vs_simple_refit_full_gain_pct": -3.9669,
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_MODAL_TEMPORAL_READOUTS_AND_TEST_LEGAL_PHASE_PREDICTABILITY",
+    "receipt": "utility_scope/activity_transitions/RESULTS.md",
+    "supervision": "true future velocity only"
   }
 }

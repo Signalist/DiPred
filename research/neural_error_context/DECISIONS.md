@@ -73,3 +73,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档以错开起点真实效用为辅助监督的单窗 corrector，保留三种子、同目标回放和旧项重叠消除后的匹配重训。已测试空间频带也没有足够的独立后处理增益。下一步优先找同一几何、同物理验证尺度内存在主干相对收益反转的窗口，区分可用性条件与几何混杂。接续现有控制圆柱和高低活动记录。12 条独立确认速度继续封存。 [真实更新效用](utility_scope/revision_risk/RESULTS.md)、[空间频带对照](utility_scope/spatial_bands/RESULTS.md)
 
 归档同文件差分监督、精确整窗修正目标和观测输运相容性。热对流的排序可以改善，强参照面前具有用处的可施加方向和按起点决策余量均小。相同几何下一步先用仅由 X 得到的活动和转态指标选择不同合法起点，检查真实动态风险差距能否在新时间段扩展，避免再对少量真实反转调排序网络。 [同文件真实损失](utility_scope/within_file_utility/RESULTS.md)、[输运匹配与方向反例](utility_scope/observed_transport/RESULTS.md)
+
+归档按观测活动配对的原生 20 帧回放与模态时序读出。固定空间后，自由未来系数的上限远高于幅值上限，已学修正方向的真值调幅也无法接近这一余量。保留符号干预和等变读出的负结果。下一项固定中心和等秩投影，在物理空间比较合法观测短回测误差的时序相位与同能量错时对照。12 条独立确认速度继续封存。 [转态证据和复现](utility_scope/activity_transitions/RESULTS.md)

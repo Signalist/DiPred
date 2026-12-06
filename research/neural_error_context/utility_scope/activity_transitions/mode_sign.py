@@ -14,7 +14,7 @@ from history_basis import native_defaults
 from issue_panel import HERE
 from kinematics_data import device, digest
 from local_data import load_pool
-from modal_model import spaces
+from modal_model import center, spaces
 from oracle_panel import metrics
 from readout_data import FIT, VALID
 from space_time import FAMILIES, restore as unpatch
@@ -127,7 +127,7 @@ def ridge_test(panel,table,data,fit):
             value = odd_design(x,h,c,q,unit)@fit[name]
             flipped = -unit
             other = odd_design(x,h,c,q,flipped)@fit[name]
-            d,f = unpatch(value@unit),unpatch(other@flipped)
+            d,f = center(unpatch(value@unit)),center(unpatch(other@flipped))
             assert torch.equal(d,f) or (d-f).abs().max()<1e-6
             assert d.mean(2).abs().max()<1e-6
             result.extend(records(forecast_metrics(c+d,c,y),tags,arm=name,panel=panel))
