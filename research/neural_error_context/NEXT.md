@@ -152,3 +152,5 @@ The next discriminating experiment is a local direction calibration trained on t
 102 条原始文件完成同目标回放。三种子在数值圆柱原协议相对冻结 H 低 2.07%，相对配对错配效用没有独立收益，仍落后矩阵响应。重设辅助标签锚点后独立增益小于 1%；空间分频的匹配原生方向读出也未通过强参照。复核从 `cd utility_scope/revision_risk && source revision_env.sh && python verify_revision.py` 开始。 [三种子物理误差及回放](utility_scope/revision_risk/RESULTS.md)、[空间分频](utility_scope/spatial_bands/RESULTS.md)
 
 下一项基于现有可用的真实窗口，先按原始文件和共同物理提前量查找同一几何内有原生相对 H 优劣反转的组。当前错开起点面板里，普通组合胜 H 的窗口为实测 44/45、数值圆柱 0/24，跨域收益很容易被几何混杂解释。优先复用受控圆柱、连续多起点及匹配观测活动记录，在保留原始文件留出的前提下，比对合法签名风险读出、普通活动量与同容量原始状态读出，候选仍以完整 20 帧的实际强参照为准。12 条独立确认文件继续封存。
+
+已核对原协议全部 372 个起点。原生相对 H 的原始文件内优劣反转出现在 4 条 Rayleigh–Bénard 文件和 3 条实测文件；受控圆柱的两个倍率中，分别有 4/24 和 3/24 个窗的普通组合胜 H，原生单独未胜。优先用具有原生反转的文件测试主干可用性，并把受控圆柱作为只检验组合效用的比较。 [分几何及采样倍率清单](utility_scope/revision_risk/records/preference_inventory.csv)
