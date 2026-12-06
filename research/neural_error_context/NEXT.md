@@ -104,3 +104,9 @@ The next discriminating experiment is a local direction calibration trained on t
 在两个已登记的高尾文件上，三种子相对冻结中心的整窗 MSE 随相近工况覆盖从增多 4.29% 改为下降 9.50%。旧切向节点头保留相近工况后仍落后同覆盖的非递推头 2.79%。当前外推反例仍在。 [代码、波形和逐文件结果](utility_scope/lead_conditioned/RESULTS.md)
 
 下一轮用多个已有圆柱工况的整组交叉拟合，等量控制训练文件与采样倍率，建立从合法观测估出的工况覆盖量。比较其能否在完整物理 MSE 下改善有符号修正，同时保留当前非递推、只读强历史查询、无附加原生特征及普通组合。区分相近工况内插值、整工况缺口及下游停用主干的价值。先运行 `cd utility_scope/lead_conditioned && source lead_env.sh && python verify_leads.py`核对现有证据，12 条保留速度暂不读取。
+
+### 多区间覆盖已复现，观测相似性输入归档
+
+保留相近工况与排除相近工况相比，三种子、八条圆柱开发轨迹的整窗 MSE 下降 7.57%。连续分块让全部查询距离落在新的训练距离第 95 百分位以内，新增距离的有符号读出依然没有收益。 [完整物理验证](utility_scope/coverage_conditioning/RESULTS.md)
+
+下一轮固定同四个缺口、同预算和观测内回测，用独立 X-only 强历史中心重建同容量修正，端到端不计算 DiPred。在相同训练覆盖下和单轨迹主干版、同中心屏蔽原生查询的版本及普通组合比较。主表保留整窗、去均动态、末五帧和匹配物理时刻。首条命令为 `cd utility_scope/coverage_conditioning && source coverage_env.sh && python verify_conditioned.py`。12 条保留速度继续封存。

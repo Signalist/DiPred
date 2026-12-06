@@ -153,6 +153,11 @@
   ],
   "neighbors": [
     {
+      "name": "Distance Matters For Improving Performance Estimation Under Covariate Shift (Roschewitz and Glocker)",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023W/UnCV/papers/Roschewitz_Distance_Matters_For_Improving_Performance_Estimation_Under_Covariate_Shift_ICCVW_2023_paper.pdf",
+      "use": "Related source-distance diagnostic. This PDE experiment makes no confidence-based hard rejection, and tests both risk prediction across held condition pairs and physical MSE after fitted, signed velocity correction. No implementation or weights reused."
+    },
+    {
       "name": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling (Bai, Kolter and Koltun)",
       "url": "https://arxiv.org/abs/1803.01271",
       "use": "Motivates a causal non-recurrent sequence control when testing recurrence. The PDE experiment uses a common trainable state mixer and full-prefix local attention with the same spatial features. No implementation or weights reused."
