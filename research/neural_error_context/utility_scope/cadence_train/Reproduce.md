@@ -11,6 +11,7 @@ python reference_audit.py
 python fit_cadence.py --seed 42 --steps 900
 python score_cadence.py --seed 42 --steps 900
 python analyze_cadence.py
+python analyze_shared_components.py
 python plot_cadence.py
 python audit_cadence.py
 python record_provenance.py
