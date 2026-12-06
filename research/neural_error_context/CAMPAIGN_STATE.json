@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Three seeds isolate measured-source native geometry; strong-centre refit still fails key absolute and matched comparisons",
+  "phase": "Matched signed coefficients and dense fields fail to transfer to the strongest centres after a fixed physical-loss control",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -682,5 +682,44 @@
     "strong_base_cylinder_gain_pct_vs_strong_h": -75.820992,
     "strong_base_source_gain_pct_vs_matched": -0.218455,
     "strong_base_cylinder_gain_pct_vs_matched": 1.148095
+  },
+  "last_signed_residual_estimability": {
+    "window": [
+      20,
+      20
+    ],
+    "source_fit_windows": 2199,
+    "validation_windows": 372,
+    "validation_files": 63,
+    "coefficient_fits": 40,
+    "coefficient_rows": 104640,
+    "dense_heads": 6,
+    "total_updates": 3600,
+    "dense_rows_each_objective": 59520,
+    "fixed_training_velocity": 0.007184016518294811,
+    "linear_signed_cylinder_mse_gain_against_own_centre": [
+      -75.8591,
+      -35.8324
+    ],
+    "linear_signed_measured_mse_gain_against_own_centre": [
+      0.1214,
+      -10.5171
+    ],
+    "fixed_dense_cylinder_mse_gain_against_own_centre": [
+      -0.6119,
+      5.6613
+    ],
+    "fixed_dense_measured_mse_gain_against_own_centre": [
+      -1.2348,
+      -4.0973
+    ],
+    "fixed_dense_ordinary_measured_gain_against_displaced": -0.8599,
+    "fixed_dense_ordinary_cylinder_gain_against_strong_H": -88.5386,
+    "seed": 42,
+    "new_prospective_files_opened": 0,
+    "extra_native_calls_for_training": 0,
+    "denoises_per_issue": 4,
+    "decision": "ARCHIVE_CURRENT_SIGNED_PROBES_AND_DENSE_HEADS_PIVOT_TO_JOINT_NATIVE_CUE",
+    "receipt": "utility_scope/signed_residual_estimability/RESULTS.md"
   }
 }

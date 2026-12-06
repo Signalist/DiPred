@@ -116,3 +116,9 @@ The next discriminating experiment is a local direction calibration trained on t
 全历史中心下，DiPred 查询在实测 MSE 只贡献约 0.6%，但第三条可施加的 DiPred 方向相对同查询的历史方向改善 10.06%。数值圆柱退化 1.68%，实测仍落后普通组合。换到冻结普通组合并允许离线最优系数时，DiPred 第三条相对历史第三条仍有 3.36% 的实测和 5.61% 的数值圆柱可达空间。第一条复现指令为 `cd utility_scope/true_history_control && source history_env.sh && python verify_history.py`。12 条新确认速度保持封存。 [完整对照、曲线和权重](utility_scope/true_history_control/RESULTS.md)
 
 普通组合中心的两个匹配头已完成。数值圆柱相对组合改善 12.02%，但仍明显落后强 H。实测相对组合退化 0.41%，相对同查询历史方向退化 0.22%。归档固定中心的这次配方。下一项优先检查合法误差状态能否同时估计强 H 和普通组合之后的有符号逐帧剩余量。共用两种既有前向基准、同次数的 DiPred 和同一观测内回测，先做源留出匹配线性探针与方向符号误差分解，只有能分辨绝对强基准剩余误差的状态才进入非递推和递推重训。 [强中心配对原始结果](utility_scope/true_history_control/strong_base_learning/paired.csv)
+
+### 固定损失尺度后，真实配对误差信号仍未穿过强基准
+
+本轮的 40 个源留出系数拟合和两组各三个稠密网络已经核验。统一物理尺度修复了批次尖峰，却没有得到可同时超过强参照和空间错配读出的符号信息。复现从 `cd utility_scope/signed_residual_estimability && source estimability_env.sh && python verify_estimability.py` 开始。 [实验原件](utility_scope/signed_residual_estimability/RESULTS.md)
+
+下一机制转向同一次 DiPred 预测的联合可靠性。先复用现有三阶段缓存，检验裁掉局部幅值与最终预测特征后，阶段间及跨物理提前量的一致性是否能在原始文件留出条件下估计修正的净效用。比较只看最终场、逐提前量独立可靠性、跨帧联合可靠性和时间错配重训。只允许用它改善有符号场修正或学习跨步误差状态，保留最强历史与普通组合的绝对门槛。12 条新确认速度继续封存。

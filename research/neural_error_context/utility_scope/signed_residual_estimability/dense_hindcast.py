@@ -132,8 +132,8 @@ def progress(loss, gradient, delta, residual, internal):
                     state_variance=float(internal.float().var(dim=1).mean()))
 
 
-def train(frame, pack, arm, seed, steps):
-    folder = ROOT / str(seed)
+def train(frame, pack, arm, seed, steps, root, loss_scale):
+    folder = root / str(seed)
     folder.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed)
     net = DenseHead().cuda()
@@ -148,7 +148,8 @@ def train(frame, pack, arm, seed, steps):
         with torch.autocast("cuda", dtype=torch.bfloat16):
             d, hid = net(x, state, scale, return_state=True)
         residual = base + d - y
-        loss = (residual / scale).square().mean()
+        divisor = scale if loss_scale is None else loss_scale
+        loss = (residual / divisor).square().mean()
         opt.zero_grad(set_to_none=True)
         loss.backward()
         grad = torch.nn.utils.clip_grad_norm_(net.parameters(), 3)
@@ -164,7 +165,7 @@ def train(frame, pack, arm, seed, steps):
     pd.DataFrame(output).to_csv(folder / f"{arm}_training.csv", index=False)
     record = dict(weight=digest(path), steps=steps, seed=seed, windows=len(frame),
                   sample_hash=sequence.hexdigest(), trainable=sum(p.numel() for p in net.parameters()),
-                  checkpoint="fixed_final", cached_single_native=True)
+                  checkpoint="fixed_final", cached_single_native=True, loss_scale=loss_scale)
     (folder / f"{arm}.json").write_text(json.dumps(record, indent=2) + "\n")
     return net.eval(), record
 
@@ -186,8 +187,8 @@ def score(frame, pack, models, seed):
     return pd.DataFrame(out)
 
 
-def reports(raw, seed):
-    root = ROOT / str(seed)
+def reports(raw, seed, output):
+    root = output / str(seed)
     assert not raw.duplicated(IDS + ["centre", "arm", "lead"]).any()
     raw.to_csv(root / "physical_leads.csv.gz", index=False)
     prior = pd.read_csv(PRIOR, low_memory=False)
@@ -223,22 +224,26 @@ def reports(raw, seed):
             render(pivot, LABELS, root / f"{centre}_{domain}_r{rate}")
 
 
-def run(seed, steps):
+def run(seed, steps, root, fixed_scale):
     device()
     native_defaults()
     support = Support()
     train_frame, train_data = dataset(FIT, support)
     valid_frame, valid_data = dataset(VALID, support)
     assert set(zip(train_frame.domain, train_frame.file)).isdisjoint(zip(valid_frame.domain, valid_frame.file))
-    models = {a: train(train_frame, train_data, a, seed, steps) for a in ARMS}
+    division = float(sample_scale(train_data["x"]).median()) if fixed_scale else None
+    if fixed_scale:
+        assert division > 3e-6
+        print("common fixed training velocity scale", division, flush=True)
+    models = {a: train(train_frame, train_data, a, seed, steps, root, division) for a in ARMS}
     assert len({info["sample_hash"] for _, info in models.values()}) == 1
     raw = score(valid_frame, valid_data, models, seed)
-    reports(raw, seed)
-    (ROOT / str(seed) / "receipt.json").write_text(json.dumps(dict(
+    reports(raw, seed, root)
+    (root / str(seed) / "receipt.json").write_text(json.dumps(dict(
         code=digest(Path(__file__)), seed=seed, models={k: info for k, (_, info) in models.items()},
         rows=len(raw), fit_windows=len(train_frame), validation_windows=len(valid_frame),
         data={r: role_identity(r) for r in FIT + VALID}, new_native_calls=0,
-        target="physical_velocity_minus_fixed_centre", cut=16, units="local observed global velocity scale",
+        target="physical_velocity_minus_fixed_centre", cut=16, loss_velocity_scale=division,
     ), indent=2) + "\n")
     print("completed dense screen", seed, len(raw), "rows", flush=True)
 
@@ -247,5 +252,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--steps", type=int, default=600)
+    p.add_argument("--output", type=Path, default=ROOT)
+    p.add_argument("--fixed-scale", action="store_true")
     args = p.parse_args()
-    run(args.seed, args.steps)
+    run(args.seed, args.steps, args.output, args.fixed_scale)

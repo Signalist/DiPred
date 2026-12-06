@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    "strong_H",
+    "ordinary_logit"
+  ],
+  "observed_frames": 20,
+  "forecast_frames": 20,
+  "unchanged_prefix_under_suffix_intervention": true,
+  "cuts": [
+    8,
+    12,
+    16
+  ],
+  "no_future_fields_in_inference": true,
+  "dense_seed": 42
+}

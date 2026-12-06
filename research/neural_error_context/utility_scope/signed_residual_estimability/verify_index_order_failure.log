@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "verify_estimability.py", line 80, in <module>
+    main()
+  File "verify_estimability.py", line 39, in main
+    assert (residual.min() <= f[f.arm.eq("centre")].set_index(IDS + ["scope", "centre", "lead"]).mse).all()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/common.py", line 72, in new_method
+    return method(self, other)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/arraylike.py", line 54, in __le__
+    return self._cmp_method(other, operator.le)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/series.py", line 6237, in _cmp_method
+    raise ValueError("Can only compare identically-labeled Series objects")
+ValueError: Can only compare identically-labeled Series objects

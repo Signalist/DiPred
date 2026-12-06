@@ -14,10 +14,10 @@ from kinematics_data import digest, physical
 
 
 class DenseIssue(FrozenIssue):
-    def __init__(self, centre, arm, seed=42):
+    def __init__(self, centre, arm, seed=42, root=ROOT):
         super().__init__(centre)
         self.arm = arm
-        weight = ROOT / str(seed) / f"{arm}.pt"
+        weight = root / str(seed) / f"{arm}.pt"
         info = json.loads(weight.with_suffix(".json").read_text())
         assert info["weight"] == digest(weight)
         self.net = DenseHead().cuda().eval()
@@ -41,7 +41,8 @@ if __name__ == "__main__":
     p.add_argument("observed", type=Path)
     p.add_argument("forecast", type=Path)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--output", type=Path, default=ROOT)
     a = p.parse_args()
     obs = torch.as_tensor(np.load(a.observed, allow_pickle=False), dtype=torch.float32, device="cuda")
-    result = DenseIssue(a.centre, a.arm, a.seed)(obs)
+    result = DenseIssue(a.centre, a.arm, a.seed, a.output)(obs)
     np.save(a.forecast, result.cpu().numpy())

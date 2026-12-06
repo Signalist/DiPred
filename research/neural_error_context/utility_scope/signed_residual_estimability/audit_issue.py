@@ -69,12 +69,13 @@ def main():
     log = [measure(probes[c], "probe", obs, y, torch.cat(cached[c])) for c in CENTRES]
     _, train = dataset(("sim_validation",), support)
     assert torch.equal(train["x"][ids], obs)
-    for i, centre in enumerate(CENTRES):
-        candidate = DenseIssue(centre, "signed")
-        base, truth, f, ctx, scale = batch(train, ids, "signed", centre_index=i)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
-            d = candidate.net(f, ctx, scale)
-        log.append(measure(candidate, "dense", obs, truth, base + d))
+    for folder in (ROOT, HERE / "dense_fixed_scale"):
+        for i, centre in enumerate(CENTRES):
+            candidate = DenseIssue(centre, "signed", root=folder)
+            base, truth, f, ctx, scale = batch(train, ids, "signed", centre_index=i)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                d = candidate.net(f, ctx, scale)
+            log.append(measure(candidate, folder.name, obs, truth, base + d))
     path = HERE / "issue_audit.csv"
     pd.DataFrame(log).to_csv(path, index=False)
     path.with_suffix(".json").write_text(json.dumps(dict(
@@ -82,7 +83,7 @@ def main():
         unchanged_prefix_under_suffix_intervention=True, cuts=[8, 12, 16],
         no_future_fields_in_inference=True, dense_seed=42,
     ), indent=2) + "\n")
-    print("Audit checked four online paths, 20 native replay leads and causal hindcasts.", flush=True)
+    print("Audit checked six online paths, 20 native replay leads and causal hindcasts.", flush=True)
 
 
 if __name__ == "__main__":

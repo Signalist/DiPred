@@ -59,3 +59,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 单轨迹查询作为同中心附加输入，在实测仅保留小效应，停止为查询位置继续调参。保留第三条空间方向的实测机制证据以及全部数值反例。更换到相同的、实测更强的普通组合中心后，同样的真值辅助第三方向仍有头寸。先完成同查询神经对照，再根据跨域及强基准决定是否加种子。12 条新确认速度保持封存。 [三种子、移除干预及等秩的比较](utility_scope/true_history_control/RESULTS.md)
 
 固定普通组合中心的首轮真实训练完成。保留数值圆柱中同查询方向的 1.15% 独立改善，记录圆柱仍输给强 H、实测仍输给冻结普通组合。该筛选未同时通过两项预登记要求，不扩充种子或开启保留确认。下一阶段改变剩余误差状态的表征，保留此次空间几何作为诊断对照。 [强中心的固定种子验证](utility_scope/true_history_control/strong_base_learning/paired.csv)
+
+归档单轴线性估计和最新四帧误差图的稠密解码配方。保留固定物理尺度修复，以免将观测近静止造成的权重尖峰误记为神经结构失败。修复后真实配对输入仍未同时通过绝对和机制要求，故不对这份配置展开多种子或确认文件。 [固定两中心与同期抽样对照](utility_scope/signed_residual_estimability/RESULTS.md)
