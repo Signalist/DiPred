@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+合法的旧窗误差在观测内最后四帧能支持效用选择，相对活动量对照降低 2.93% MSE；使用同次 DiPred 预测的未来整窗收益缩到 0.26%。等容量局部系数所实现的整窗改善只有 0.027%，并在三个源域退化。真值系数上限、源验证中的微小改善和外部泛化分别保留各自证据范围。[回测因果重跑与真值方向上限](utility_scope/support_match/RESULTS.md) · [合法系数对照](utility_scope/support_basis/RESULTS.md)
+
 原实测源的单轨迹中间相关特征可使残差相关系数估计 MSE 降低 6.44%，但其有符号点修正相对物理相关方向恶化 0.06%。在同一数据选择上，迭代尺度特征和全局相位的阴性结论都保留。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)
 
 在保持窗均值固定的三种子实测源筛查中，空间符号图相对无图像的源增益只有 0.10%–0.36%；原实测域的三种子整窗改善仅 0.02%。普通数值圆柱的末五帧信号仍有 1.13%，但分母为绝对值图，而非实际最强模型。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)

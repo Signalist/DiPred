@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+已完成合法观测内回测、时间跨度桥接和等秩监督拟合。下一个判别优先用旧开发数据固定几何与采样间隔，匹配观测运动幅值，在有登记驱动量时检查驱动条件。同窗比较 DiPred、强纯历史和普通组合，先用候选投影区分「主干本身几乎没有额外方向」和「有额外方向但合法输入没选到」。用整文件留出、固定采样间隔与观测特征对照，保留诊断上限和实际预测的差距。[本轮回测](utility_scope/support_match/RESULTS.md) · [等秩监督对照](utility_scope/support_basis/RESULTS.md)
+
 源时间尺度、频域相位与单轨迹阶段关系的三组实验均结束。当前阶段相关图在原实测有残差结构信号，固定方向不能兑现物理收益。下一实验将共享历史回测和预测端的误差状态表征，先检验合法短回测的局部误差能否支持按原始文件留出时的补偿。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)
 
 固定共同窗均值后的三种子动态核验已经完成，综合源验证相对无图像的独立改善只有 0.10%–0.36%。下一个判别问题是可观测的流动特征时间能否在同几何内识别主干修正收益，并在整文件或整族留出上超过仅用原采样间隔或持续性的模型。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
