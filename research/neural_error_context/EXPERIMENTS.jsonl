@@ -62,3 +62,7 @@
 {"run_id": "local-direction-cylinder-matched-count", "status": "CONTROL_SAMPLE_COUNT", "heads": 1, "updates": 1800, "seed": 42, "receipt": "utility_scope/direction_adaptation/size_matched/score_receipt.json"}
 {"run_id": "local-direction-low-cylinder-reynolds-exclusion", "status": "EXPLORATORY_CONDITION_GAP", "heads": 1, "updates": 1800, "seed": 42, "receipt": "utility_scope/direction_adaptation/condition_low/score_receipt.json"}
 {"run_id": "local-direction-high-cylinder-reynolds-exclusion", "status": "EXPLORATORY_CONDITION_GAP", "heads": 1, "updates": 1800, "seed": 42, "receipt": "utility_scope/direction_adaptation/condition_high/score_receipt.json"}
+{"run_id": "observed-gradient-transport-projection-matched-controls", "status": "ARCHIVE_KINEMATIC_FEATURE_PAIRING", "heads": 24, "updates": 28800, "seed": 42, "receipt": "utility_scope/observed_kinematics/projection_paired.csv"}
+{"run_id": "observed-material-residual-state-source", "status": "ARCHIVE_MATERIAL_TRANSFER", "heads": 5, "updates": 6000, "seed": 42, "receipt": "utility_scope/observed_kinematics/material_all/scores.json"}
+{"run_id": "observed-material-residual-state-high-re-held", "status": "NEGATIVE_CONDITION_TRANSFER", "heads": 3, "updates": 3600, "seed": 42, "receipt": "utility_scope/observed_kinematics/material_cylinder_high/scores.json"}
+{"run_id": "observed-material-residual-state-matched-longer-budget", "status": "NO_MEANINGFUL_TRANSPORT_GAIN", "heads": 4, "updates": 7200, "seed": 42, "receipt": "utility_scope/observed_kinematics/material_budget_1800/scores.json"}

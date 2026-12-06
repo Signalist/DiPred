@@ -65,3 +65,10 @@ The next discriminating experiment is a local direction calibration trained on t
 已完成等秩诊断、等样本量整族留出和普通圆柱内的雷诺数尾部留出。下游训练的覆盖改变了合法局部修正的方向收益，本轮的自由向量读出和末四帧回测确认均未改善已测到的跨设施迁移。 [当前结果与复现](utility_scope/direction_adaptation/RESULTS.md)
 
 下一项优先用已登记窗口中的物理描述符做跨工况方向可预测性的诊断。固定源预测以及各档采样边界，从观测估计局部平流、涡量与可解析性，和训练覆盖距离及等容量纯历史预测一起做整组留出。元数据只用于定义整组切分。分析逐轨迹动态质量，在外层留出上保留普通强组合的比较。首条命令 `cd utility_scope/direction_adaptation && source ../shadow_operator/env.sh && python verify_records.py` 核对连用的物理分数与冻结读出；逐文件指标及其真实工况索引位于 `condition_files.csv`。
+
+
+### 观测运动与隐状态输运完成
+
+目前的 H+ 单原生残余方向即便逐块逐帧使用真值选系数，在原实测源也落后于普通凸组合。学得的隐状态输运未超静态坐标或非递推同容量对照，较长期初始扰动保留率低，高雷诺数尾部还出现整窗退化。 [两类机制与共同竞争参照](utility_scope/observed_kinematics/RESULTS.md)
+
+下一步优先从与实际最强竞争参照的差距出发。保持普通凸/岭组合与完整自由场状态各自输出固定，在两个中心后对齐物理提前量并测等秩、等能量的历史库外方向。区分可被组合解释的模态与候选新增跨步方向。先用真值投影定位受限结构的上限，再用同一合法输入学习新增自由场。用已登记源内整组留出做机制选择，继续保留独立记录未打开。复核入口 `cd utility_scope/observed_kinematics && source env.sh && python verify_bundle.py`。

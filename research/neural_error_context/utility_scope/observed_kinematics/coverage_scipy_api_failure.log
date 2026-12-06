@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "analyze_coverage.py", line 51, in <module>
+    run()
+  File "analyze_coverage.py", line 46, in run
+    correlations.append(dict(scope=scope, domain=d, files=len(pooled), rho=c.statistic))
+AttributeError: 'SpearmanrResult' object has no attribute 'statistic'

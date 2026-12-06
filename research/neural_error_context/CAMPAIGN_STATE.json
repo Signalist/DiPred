@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Local direction adaptation tested across excluded flow families and cylinder Reynolds bands",
+  "phase": "Observed kinematic descriptors and material residual state tested with matched and held-condition controls",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Local response and chronological validation remain source-scoped. Existing development facilities do not justify prospective confirmation. The 12 reserved mesh records remain unopened."
+    "scope": "No kinematic or material candidate promoted. Whole-condition tests and two training budgets still show a gap on the high Reynolds cylinder band. Previously opened runs remain development and the 12 reserved mesh records remain unopened."
   },
-  "next_experiment": "On archived numerical trajectories, test whether physics-derived descriptors from the input window identify when a correction direction helps, with whole-band leaveout, matched history-only and ordinary combination, and explicit source coverage. Use registered Reynolds metadata only to form legal whole-condition splits.",
+  "next_experiment": "Measure remaining signed direction headroom around registered strong ordinary combination and strong full-input references, with exact file/lead alignment. Use rank- and energy-matched subspaces to separate a new structural correction direction from the existing library span before training a new legal free-field readout.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Observed-prefix local matrix adaptation has a small aggregate source gain that a displaced-label control matches. Its matched-count comparison identifies dependence on downstream operating-condition coverage, including within cylinder geometry.",
+  "latest_bottleneck": "At fixed H+, observed kinematic descriptors do not beat the displaced feature control and the fitted local transport update ties static or direct controls across two budgets. For source measurements, the bounded native projection oracle itself misses the ordinary combination; raw H+-relative signed direction selection is too limited for that comparator.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -448,5 +448,36 @@
     "new_native_denoises_for_fitting": 0,
     "receipt": "utility_scope/direction_adaptation/RESULTS.md",
     "decision": "ARCHIVE_LOCAL_RESPONSE_PRIOR_ESTIMATE_COVERAGE"
+  },
+  "last_kinematic_state": {
+    "fit_windows": 2199,
+    "validation_windows": 372,
+    "validation_trajectories": 63,
+    "heads": 36,
+    "updates": 45600,
+    "seeds": [
+      42
+    ],
+    "budgets": [
+      1200,
+      1800
+    ],
+    "extra_native_denoises_for_training": 0,
+    "native_denoises_per_issue": 4,
+    "kinematic_vs_no_extra_pct": 0.2532,
+    "kinematic_vs_displaced_pct": 0.035,
+    "measured_native_oracle_vs_ordinary_combination_pct": -15.7619,
+    "material_vs_static_pct": [
+      -0.04195,
+      0.02525
+    ],
+    "material_vs_direct_pct": [
+      -0.06829,
+      -0.04507
+    ],
+    "material_high_re_tail_vs_h_plus_pct": -12.3695,
+    "prospective_records_opened": 0,
+    "disposition": "ARCHIVE_FIXED_H_KINEMATIC_RECURRENCE_REFINE_COMPETITOR_CENTER_AND_PROPOSAL",
+    "receipt": "utility_scope/observed_kinematics/RESULTS.md"
   }
 }

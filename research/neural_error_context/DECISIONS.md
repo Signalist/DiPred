@@ -38,3 +38,6 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 
 
 保留局部响应的等秩真值诊断、正确回测的错位重训和样本量控制。归档矩阵响应与末四帧校验作为正式候选的证据。局部响应在同源上微幅改善整窗，短程增量和已使用设施仍有退化。继续保留独立确认轨迹未开启。 [方向与条件留出结果](utility_scope/direction_adaptation/RESULTS.md)
+
+
+归档直接以观测局部运动聚合 H+ 单方向及当前材料坐标递推作为独立修正机制。保留强普通组合领先真值投影上限的反例、正常及反向位移重训、去递推直接读出、两种预算和高雷诺数尾部结果。普通组合与较强纯历史混合源各有优势，下一轮同时保留其绝对分数。 [证据与复现](utility_scope/observed_kinematics/RESULTS.md)
