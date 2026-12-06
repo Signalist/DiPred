@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Matched physical targets and centre spatial tangents locate cadence-sensitive transfer failure; paired observed errors mitigate the high-band loss",
+  "phase": "Observed vorticity phase misses held slow-cadence coefficients; feasible knot refits quantify the local predictive gap",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Source numerical cylinder phase gain replicated. Both proposed spatial and motion-clock arms remain below the frozen centre on the two high-band files. The 12 reserved confirmation records were not opened."
+    "scope": "Vorticity-phase screen archived after divergence across cadences on two high-band files. None of the new branches qualified for the 12 reserved confirmation records, whose velocities were not opened."
   },
-  "next_experiment": "From the same frozen centre, test whether observed local vortex phase makes signed error directions more reusable across conditions. First compare file-held-out matched readouts for correctly paired phase versus shifted support, activity features and a history extrapolation reference. Retain exact shared-target diagnostics and full 20-frame tests at both cadences. Keep the 12 reserved records sealed.",
+  "next_experiment": "Replace one window-level coefficient decoder with a shared lead-conditioned decoder of the same bounded spatial correction. Use legal per-lead local changes of the issued and history fields and a causal observed-error state, with matched nonrecurrent, history and spatially displaced support fits. Start with shared physical targets and test complete 20-frame risk at both cadences. Reference the previous strong state and learned phase, and keep the 12 reserved records sealed.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "At exact common target times the high-tail temporal subspace overlap is 0.131. Equal-energy transfer worsens error by 4.03%; fitting both coefficients to truth in the crossed subspace would reduce error by 5.51%. Centre tangents are more coherent across rates and reduce source cylinder MSE by 7.11%. Paired observed errors limit high-band damage relative to a marginal-matched displaced control by 3.30%, yet the complete model has 4.53% greater MSE than the frozen centre. The remaining bottleneck is forecasting the useful signed local correction under condition exclusion.",
+  "latest_bottleneck": "On the two high-band records, local vorticity phase gains 0.80% at the fast cadence and loses 10.35% at the slow cadence, including a 3.37% loss on exact common times. The slow issued correction has 2.18 times the energy and 0.75 times the alignment. Truth-selected nonnegative whole-window scaling recovers only 0.72% over the frozen centre, while a feasible truth fit of the same local bounded coefficients and knots gains 8.73%. Forecasting the lead-specific signed correction is the bottleneck for this model.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -556,5 +556,23 @@
     "new_prospective_records_opened": 0,
     "receipt": "utility_scope/physical_clock/RESULTS.md",
     "disposition": "KEEP_SOURCE_MECHANISM_ARCHIVE_TRANSFER_CANDIDATE"
+  },
+  "last_vorticity_phase": {
+    "window": [20, 20],
+    "heads": 10,
+    "updates": 6000,
+    "seeds": [42],
+    "physical_lead_rows": 89280,
+    "high_band_files": 2,
+    "high_fast_pct_vs_frozen": 0.803426,
+    "high_slow_pct_vs_frozen": -10.353125,
+    "high_slow_common_pct_vs_frozen": -3.373323,
+    "high_slow_magnitude_oracle_pct": 0.716710,
+    "high_slow_bounded_knot_refit_pct": 8.730935,
+    "new_native_denoises_for_fitting": 0,
+    "native_denoises_per_issue": 4,
+    "new_prospective_records_opened": 0,
+    "disposition": "ARCHIVE_VORTICITY_PHASE_REFOCUS_LEAD_CONDITIONED_COEFFICIENTS",
+    "receipt": "utility_scope/vorticity_phase/RESULTS.md"
   }
 }

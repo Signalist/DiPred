@@ -153,6 +153,12 @@
   ],
   "neighbors": [
     {
+      "name": "Computation of component image velocity from local phase information (Fleet and Jepson)",
+      "url": "https://www.cs.toronto.edu/~jepson/publications.html",
+      "doi": "10.1007/BF00056772",
+      "use": "Motivates spatial quadrature responses. We pair the signed vorticity phase error of a legal within-window extrapolation with an issued velocity query and measure physical MSE. No external code or weights reused."
+    },
+    {
       "name": "Data assimilation by field alignment (Ravela, Emanuel and McLaughlin)",
       "url": "https://texmex.mit.edu/ftp/pub/emanuel/PAPERS/physD-Final.pdf",
       "use": "Motivates distinguishing spatial position errors from amplitude errors. The DiPred experiment tests local linearized predictive tangents and matched controls without iterative field alignment, extra observations, or external code."

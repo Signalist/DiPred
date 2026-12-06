@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "verify_vorticity.py", line 61, in <module>
+    verify(HERE / "screen")
+  File "verify_vorticity.py", line 42, in verify
+    np.testing.assert_allclose(raw.mse, raw.dynamic + raw.mean_field, atol=1e-9, rtol=1e-5)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-05, atol=1e-09
+
+Mismatched elements: 44630 / 44640 (100%)
+Max absolute difference: 0.06431966
+Max relative difference: 6.42774549
+ x: array([0.000302, 0.000598, 0.001118, ..., 0.025992, 0.02626 , 0.027352])
+ y: array([0.004684, 0.004684, 0.004684, ..., 0.023512, 0.023512, 0.023512])

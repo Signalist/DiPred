@@ -92,3 +92,9 @@ The next discriminating experiment is a local direction calibration trained on t
 已核对双倍率的公共快照及时间坐标。局部等能量互换损害高雷诺数预测，源内空间切向改进方向和增量误差。高尾部正确回测配对减少误差，完整候选仍输冻结强中心。 [结果和训练身份](utility_scope/physical_clock/RESULTS.md)
 
 下一项先固定同一强中心，比较局部涡旋相位坐标、空间错位回测、活动量与纯历史外推对剩余误差有符号方向的可预测性。只在已登记源上按文件与整工况留出。若两个倍率出现同方向的整窗收益，再训练完整速度场并复核逐帧增量。保留 12 条未开封记录。先在 `utility_scope/physical_clock` 执行 `source env.sh && python verify.py` 锁定实际参照场和原始窗口身份。
+
+### 涡量相位筛选结束，转向时间局部系数
+
+慢采样的错误修正集中于长物理时距，公共时刻仍退化。在与现有模型相同的切向、节点及系数上限内，离线真值拟合留下 8.73% 的慢倍率整窗余量，整窗缩放只能有 0.72%。 [全过程与复现](utility_scope/vorticity_phase/RESULTS.md)
+
+下一项保留固定中心和空间切向，学习一个跨提前量共享的读出，利用当前预测帧附近的原生及强历史变化和因果观测误差状态，逐提前量更新局部系数。对照同输入无递推读出、只用历史查询及错位回测，并保留三个时间节点的旧读出。先测共同物理时刻，再检验两个倍率完整 20 帧物理风险，特别是慢倍率末段。可在 `utility_scope/vorticity_phase` 运行 `source phase_env.sh && python verify_vorticity.py` 核对本阶段身份。

@@ -49,3 +49,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档当前三类校准试验作为完整的负对照。保留组间样本数相同的证据、四帧到十二帧的回测反例和预登记末步分数。当前给定有符号二轴的方法在同族有效，幅值调节可减少高尾误差但目前未胜固定中心。独立确认记录继续封存。 [该阶段结果](utility_scope/episodic_calibration/RESULTS.md)
 
 保存空间切向在源内数值圆柱的正效应和高尾部配对对照，归档当前运动时钟与空间切向读出作为可执行候选。固定同一强中心的下一步改动针对留出工况下可从已观测局部相位推断的有符号方向。确认数据继续保留。 [本轮证据和待验机制](utility_scope/physical_clock/RESULTS.md)
+
+归档局部涡量相位特征头。保留四个匹配重训、同物理目标和有界真值节点拟合。慢倍率的信号要求观测条件化的逐提前量系数估计，继续扩相位滤波或整窗标量收益有限。下一步测试时间局部读出和可学习状态的独立价值，仍固定基准中心和修正方向。 [两倍率结果、逐窗能量和对齐](utility_scope/vorticity_phase/RESULTS.md)
