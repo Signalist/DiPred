@@ -129,3 +129,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **冻结 SimpleRes 的分频、同目标和匹配直接读出。** 小规模错开起点比冻结 SimpleRes 低 2.37%，同维历史和直接读出同样有效。961 个窗口训练在常规开发上对齐读出低 4.39%，无需短回测的直接头低 4.56%。新收益主要沿普通组合场差。固定各半组合在错开起点比 SimpleRes 和普通组合低 3.47%/1.97%，正交训练的增量使各半点高 1.03%。 [全频带、强点和真实推理](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md)
 
 **原实测格点的同位置重建差。** 2,760 个目标帧与原始均匀抽取逐值相同。抵消二阶曲率的同位置差，与固定各半点最细频带真实剩余的平均余弦为 0.363，差的能量相当于该频带剩余的 41.18%。逐频带给真值非负系数时内部区域全窗最多低 3.85%。这组原始样本支持估计细尺度方向潜力，传感噪声与未解析流场无法单独确定。 [原始文件和物理尺度对照](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)
+
+**合法粗格最细频带与方向归因。** 同次已发 Native 查询可使真实重建差的 MSE 降低 21.83%，但按预测方向加到固定各半后，官方整窗 MSE 上升 1.35%。约 99% 的重建差与真实剩余的内积来自本读出没有对齐到的分量。五种端到端最细神经读出未胜固定各半。转态递推高 0.67%，常规落后等参并行。离线开放同一过去 20 帧原始细格后，整窗只低 0.019%，首帧收益和粗格代理相当。 [可见性、隔离诊断、递推与真实单轨迹](utility_scope/residual_analogues/neural/fine_detail/RESULTS.md)

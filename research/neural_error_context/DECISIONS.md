@@ -137,3 +137,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，分频风险和冻结各半参照
 
 各频带和共享频带权重均改善部分实测窗，等维合法直接头复现了增益。固定各半点推进为强竞争参照，继续保留原任务的主比较 SimpleRes。训练前排除普通组合方向仍未恢复独立增益。原始格点的同位置诊断把新的候选余量定位在最细频带，后续用合法粗格输入检验其可估性。 [主比较](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md) · [同位置重建差](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)
+
+### 2026-12-06，最细尺度可估性与真实预测
+
+归档当前最细频带路线。对真实重建差可预测的部分校准也没有恢复整窗增益。正式神经复核和额外开放真实过去细格的离线读出均无稳定收益。保留固定各半点为已验证强参照。下一项应检验同次原生去噪的有序物理变化能否提供超出当前已发强点和粗格可见重建的方向，保持末阶段、错序和同源场的匹配控制。 [完整最细频带证据](utility_scope/residual_analogues/neural/fine_detail/RESULTS.md)

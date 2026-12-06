@@ -250,3 +250,11 @@ The next discriminating experiment is a local direction calibration trained on t
 固定各半点在错开起点低于 SimpleRes 3.47%，低于普通组合 1.97%。约束在两点组合方向以外的拟合增量使各半点 MSE 高 1.03%。最细频带的真实余量与同位置的对称重建差有 0.363 的余弦，离线真值调幅的全窗内部上限为 3.85%。 [整窗和直接比较](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md) · [原格点诊断](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)
 
 下一项仅用当前 20 帧粗格历史、同次原生预测和既有基线，检验是否能预测离线定义的细尺度方向。按原文件等权拟合和留出，匹配粗网格运动、历史查询及空间相位错配。真实原格点只作为拟合或诊断标签。仍以固定 SimpleRes 和固定各半点的完整官方格点 20 帧 MSE 作为成功条件。独立确认保持封存。
+
+### 已完成粗格可见性、神经细节和离线细格历史
+
+合法读出降低重建差目标的 21.83% MSE，直接加回却使真实整窗增加 1.35%。真实速度 MSE 训练的细尺度空间状态在转态较各半点高 0.67%，并行和历史状态表现相当或更好。开放已观测真实细格的隔离诊断仍未优于粗格对照。 [完整实测证据](utility_scope/residual_analogues/neural/fine_detail/RESULTS.md)
+
+下一项改看同一条原生去噪轨迹中的有序物理增量，在固定各半点和粗格可见方向之外还含哪些可验证误差信号。优先复用原实测已保存的四次采样轨迹。先在匹配档案中复核中间阶段取值与当前 X、Y、最终 B 一致，再显式区分末态差分、空间错位、时间乱序和真正的有符号新增方向。保持同一官方格点和固定 SimpleRes、普通组合及各半点。独立确认继续封存。
+
+档案绑定已经通过。31 个训练原始文件、15 个开发原始文件各有一个可匹配起点。X 和 Y 逐值相同，最终 Native 最大差 1.79 × 10⁻⁷ m/s。其余 92 个已发起点没有内部阶段。下一次读出比较先只用这 46 个可匹配起点，避免重采样。 [对照记录](utility_scope/residual_analogues/neural/fine_detail/stage_binding/matched_windows.csv)
