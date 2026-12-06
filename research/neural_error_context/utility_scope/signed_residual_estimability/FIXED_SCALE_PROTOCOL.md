@@ -1,0 +1,5 @@
+# Separate the dense representation from an unstable training scale
+
+In the first dense screen, the signed run's median normalized loss is 8.63 and step 519 exceeds 334,000 on a batch with physical MSE only about 0.00026. Even its gradient norm exceeds 29,000 before clipping. Motion and displacement controls show the same spikes on the same draws. The normalized objective gives nearly stationary input windows extreme weights even when their forecast error is modest in physical units.
+
+Keep the data, input scaling, architecture, 600 updates, fixed checkpoint choice, seed and sample sequence exactly paired. Replace only the loss divisor with a single fixed velocity scale computed once from the median observed training-window movement scale. This is unweighted physical velocity MSE up to a constant across every sample, reference and arm. Persist both archived training conditions and show which performance differences survive the optimization change. Advancement still requires signed gains over the refit matched controls and the corresponding fixed centre.
