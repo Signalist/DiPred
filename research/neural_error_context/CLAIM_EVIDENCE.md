@@ -153,3 +153,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **冻结底座变化的四格与严格 Native 消融。** 训练阶段全拟合目标的完整 MSE 主效应在已用开发面板为 4.74–10.02 个百分点，在 13 条追加文件为 3.91–7.25 个百分点，后者与条件匹配的交互为 7.03–8.77 个百分点。完整方案相对完全零 Native 的同容量重训低 5.04%。固定同一底座的显式 Native 输入独立改善 1.01%，0.02 时距为 1.81%，0.04 为 0.52% 且区间跨零。 [配对结果与完整曲线](utility_scope/material_innovation/vorticity_balance/reference_exposure_factorial/RESULTS.md) · [外部观测时钟](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
 
 **强 Native 和严格历史混合后的短回测。** 源和回放上有符号回测相对冻结 Native 强点低 2.19%–6.08%，相对冻结混合只低 0.18%–1.30%，配对区间均跨零。与原始观测、绝对值及保范数错配的差距未支持回测符号的独立增益。固定混合后学习正交残差，在 13 条同设施追加文件上的原始观测配置比冻结混合低 1.46%，比 Native-aware 和严格历史分别低 5.47% 与 10.24%。正交符号、原始观测和普通直接头近乎同分。 [实验、原始数据与完整曲线](utility_scope/material_innovation/vorticity_balance/relative_hindcast/RESULTS.md)
+
+**观测内优化有局部效用，迁移取决于实际加回点。** 已见文件中用两段优化、留最后一段观测评分，一步梯度改善 9.80%–13.81%。同一合法方向直接施加四帧代理时有正效用，直接加到冻结强点时为负。三种子下匹配无适应仍改善 1.84%–2.03%；梯度相对无更新只有 +0.14% 和 −0.03%，与错配相近。该结论局限冻结受控圆柱及当前短程预测器。[证据与复现](utility_scope/material_innovation/vorticity_balance/prefix_adaptation/RESULTS.md)

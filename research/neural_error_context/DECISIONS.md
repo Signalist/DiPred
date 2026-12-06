@@ -181,3 +181,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，强 Native 与历史组合后的回测检验
 
 保留冻结共混和额外正交残差的可复核整窗改善，归档当前被动读取短回测符号的独立贡献主张。过去的目标误差差值回归未稳定带来优于固定 Native 的切换收益。下一轮把竞争假设改为观察内的有限参数适应，并与无适应和同支持的经验拟合比较，同时保留正交读出为固定强参照。 [实验、原始数据与完整曲线](utility_scope/material_innovation/vorticity_balance/relative_hindcast/RESULTS.md)
+
+### 观测内代理误差适应
+
+归档直接迁移短预测器一步梯度的主张。保留无更新神经读出作为更强参照；额外滚动标签重训和岭回归说明短回测改善不足以解释新增读出收益。四格诊断把查询状态分布差与实际加回目标不同分开。下一轮先检验直接面向部署目标训练的状态传输，同容量对照保留。[观测内适应](utility_scope/material_innovation/vorticity_balance/prefix_adaptation/RESULTS.md)

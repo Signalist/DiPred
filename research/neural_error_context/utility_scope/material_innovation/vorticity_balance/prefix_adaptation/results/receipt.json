@@ -1,0 +1,124 @@
+{
+  "checkpoints": {
+    "109": "e40b7e73a723aacdeef5a9662e0f4aad92c93ccdc44dd7cdf20a3b302c01825d",
+    "42": "20e9e827f8bd8b6453f5f8805c2db5e7b4558397e587ba3eb9d693270ee8c51d",
+    "7": "881cf9b6d60150c7d2e8a39912f848410e453ba13de25317d520ac1f7f604f8f"
+  },
+  "code": "147750d07bee85965c5331e3560af00bf638c7288e3155d3a4ad4e2b5eacdfeb",
+  "independent_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "physical_leads": 65520,
+  "products": {
+    "curves.csv": "e4d76f8c8af827bd41a1da31d4fbdb79ba453d78bedc257fda2e8342a7728bd5",
+    "directional.csv.gz": "f46ea9ac8e29380b2aeb3644c6755146a78d2f78a6d30e87d31e0e0dd9233ea0",
+    "paired.csv": "049d844f34a87afd648be9e9ffd551009693db5767742b4315cb066f129c20ea",
+    "physical_leads.csv.gz": "dd03292c7431404c7bb9090f497d4e56ae12ff2a3f393b1a77485db6550fad79",
+    "registered_replay_rate1_correction.png": "fcc3bc3a7ee5a07fb714a86d38a77372068292b1c5ae76ffdb8acd16d7d04336",
+    "registered_replay_rate1_mse.png": "fab898fe5f337ff94d57da2ff3ae728ac78da2c4f90c85acb8386df12d09dd38",
+    "registered_replay_rate2_correction.png": "a4cfd370ac1ea3d66b931578d38a51bfb715820194cc9a791082222b798e12d9",
+    "registered_replay_rate2_mse.png": "d476b5dc02383b1f806539ae0896428a91fc33cbc1a2b87f18797caec20ad4b8",
+    "short_support.csv.gz": "053a0f0d5baf07e49832fcff8611a75777813377d7ccb1a0f0ed7bddb698e7a8",
+    "source_held_rate1_correction.png": "8fed68b1da05c9c14898b13fee6aefe00fcbaa0da108359c705c0b239ed5b3f2",
+    "source_held_rate1_mse.png": "7f1ca3fcbb0003a1b850a95cbe5f261816a529dfcdff53e2353c7d2d1eafc631",
+    "source_held_rate2_correction.png": "aeac5bdc37823378d339feb4d924d7a7168af9ae0c039dd498b96de6a3a73176",
+    "source_held_rate2_mse.png": "897e8b43121b209c65978531bbcba2c9fc74250332f642abad4b1048e2b1cfcb"
+  },
+  "proof": {
+    "109/registered_replay": {
+      "issued": {
+        "frozen": "9ead0d226150a5b984f0df9db01cc8cea008146c4e873f8e2514f494ffa132c2",
+        "mispaired": "ab22e2e3ad007358cfba09f03b3b2be5b671ae584e4ee8c3283cbd7b19862c9d",
+        "no_step": "f7c0e6d5eb56c1feca318a9fadade02b966f226bbbe56f45f45ecbabf9042c54",
+        "one_step": "9d07a4ac0a4b5a7a3d1baf0ea37af5e963b8ad8c3759db7a510bf322f17c09e7",
+        "removed": "0e5a6d9848e72369972f9a0d07353d86cd0d54a1d891a146775c04f0a136734b",
+        "ridge": "221e065f195496424487d39882f23ce685c0b17dd0cc5470073e366f4530d5ff"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 1.4159026471149014e-07,
+        "no_step": 1.3133951724603465e-07,
+        "one_step": 1.1887277618969555e-07,
+        "ridge": 1.2905665968373148e-07
+      }
+    },
+    "109/source_held": {
+      "issued": {
+        "frozen": "f53eeb8452515abd51839a3891bbf0e1f07b1ac846b96701222115f95f141873",
+        "mispaired": "e713c390c71566d070cb8ee46c28363b832b7bd0dc21294372ad501b490c68c1",
+        "no_step": "d10eee73fc1c1acad956a1df83e632ae706a7603ad2227f8703007396a896082",
+        "one_step": "38cc453d25f5ca9afc4068d36dd3ca382fbe8dbcb55f348de7ee1719a372c2b3",
+        "removed": "c29d2a2c91b3951ca07401a47e0a41848b34e43c78d32a8ee9495e3762285d45",
+        "ridge": "738dac7fe70236659e7ff2820abd5a6daba96b525d90547efe9e7818e17e8f5f"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 1.0314644299835492e-07,
+        "no_step": 1.2398648898500596e-07,
+        "one_step": 1.0155845867271649e-07,
+        "ridge": 1.4092053728945473e-07
+      }
+    },
+    "42/registered_replay": {
+      "issued": {
+        "frozen": "d6f9911b02b596d37ddbb811a2d307d06f96983157feec70a86d22c9180d274d",
+        "mispaired": "9ed5ff8e2533114451aed6fcbdacb71252ba4c5041266aa850b1b3628ab057bd",
+        "no_step": "c6d504607cc9caf3075371f5f8e10521f905ce0a4fc9c56b83bc9d99cfc6e501",
+        "one_step": "9f0d4d139bed9551f0a7e083e262d8450d3cd97679aef7c3e202ff565e8191ff",
+        "removed": "89253a69fc31dbc3bcbc77bc995a68c2f4fe0ddbb9c742447b3a70f4912cbd0f",
+        "ridge": "0f3659c40159caf2e60452814c67de761bba4d81a3151da10312ad8abaf52235"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 1.0933811538595644e-07,
+        "no_step": 8.485213327164694e-08,
+        "one_step": 1.0347776313041641e-07,
+        "ridge": 1.117580582980431e-07
+      }
+    },
+    "42/source_held": {
+      "issued": {
+        "frozen": "803fd93f29faac663dca87e5f82f578869ded46426a32b50a5b77c63c93a4b2d",
+        "mispaired": "69a5a57a157352a5486b30302afddbd154aa4472add4b7c88edd683c27c507aa",
+        "no_step": "3fa1e1780e03d9396ca18fdd8c23c675011e91a621d4a119af75762808821ef6",
+        "one_step": "a14ee35084be52aa0e88dc371adb7bfc4746aac6e2c37f34836ffe6ab3bd9cb9",
+        "removed": "57dea22c35fb09edb2576739b3166a3e63a7bb1c71699f2058011eda04b0840b",
+        "ridge": "15318aa2015b36b855eee23883f58c22d844807909df45081af4940bd74c1280"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 8.053024823130402e-08,
+        "no_step": 1.0042912682344123e-07,
+        "one_step": 9.663668625500474e-08,
+        "ridge": 9.348145576842837e-08
+      }
+    },
+    "7/registered_replay": {
+      "issued": {
+        "frozen": "6a29d95dc7492f5ae38d41e423648477345b38ca11bde73017548f3720c6d097",
+        "mispaired": "c458a18cf8c83acfb6c10244d1439427973918db972550f10ffb2782a6f5de3e",
+        "no_step": "c659ff914fed04ca298eff7fb01f2fa91519eea3e1beec09cf08db3022677521",
+        "one_step": "0a5c4d830c9e2b0dbcad5eb2cacf2e83223a6a6217a2a0f576806cab11659af4",
+        "removed": "81458c6601e4a8a753346bc6fb23a33c4d41f6a103dcfda34b4f3e93c34dd5e8",
+        "ridge": "e55773df372e3e329109636c1fc09e57edb0738f44a114ff5bdadf1019ae8647"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 1.763265049388636e-07,
+        "no_step": 1.4374850785229634e-07,
+        "one_step": 1.6696230498539996e-07,
+        "ridge": 2.3139315354200787e-07
+      }
+    },
+    "7/source_held": {
+      "issued": {
+        "frozen": "c356b31efad539288b29edbcd3814a741006088c056b1c50ea096933a3b67c8e",
+        "mispaired": "e7ab16457904be2b3af47a24dfa52b4b0c71b566dd4c9bb86ab5e8f39e4047c0",
+        "no_step": "ca15a9f52965479121f40ca7c2d408893d63fd95e139e638015d882b43a1d170",
+        "one_step": "904067b65d2976e39299c0583528ce13e5fda79ce6dfe59ba4f0d4b94a04b5ac",
+        "removed": "4b32fd60e1ee9384625593b805368903989fd337492998de8378a6a97aac5963",
+        "ridge": "3e07c411dac48e4b0170dbaeb57c7c3940ad567b7cf0c38102e7132818d42cec"
+      },
+      "maximum_parallel_cosine": {
+        "mispaired": 2.549572125416387e-07,
+        "no_step": 1.7608762035582693e-07,
+        "one_step": 1.8587668028729022e-07,
+        "ridge": 1.6741480613374214e-07
+      }
+    }
+  }
+}

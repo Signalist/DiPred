@@ -1692,5 +1692,35 @@
     "orthogonal_raw_gain_over_strict_history_pct": 10.236053,
     "independent_confirmation_opened": 0,
     "disposition": "KEEP_ORTHOGONAL_REFERENCE_ARCHIVE_PASSIVE_SIGNED_CONTEXT_TEST_WITHIN_OBSERVATION_ADAPTATION"
+  },
+  "prefix_adaptation": {
+    "receipt": "utility_scope/material_innovation/vorticity_balance/prefix_adaptation/results/receipt.json",
+    "offline_alignment": "utility_scope/material_innovation/vorticity_balance/prefix_adaptation/results/alignment_factorial_receipt.json",
+    "online": "utility_scope/material_innovation/vorticity_balance/prefix_adaptation/online_receipt.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "fit_files": 28,
+    "fit_windows": 224,
+    "source_held_files": 6,
+    "source_held_windows": 48,
+    "registered_replay_files": 9,
+    "registered_replay_windows": 36,
+    "no_step_gain_vs_frozen_pct": [
+      1.838368,
+      2.028592
+    ],
+    "one_step_gain_vs_no_step_pct": [
+      0.142051,
+      -0.028397
+    ],
+    "ridge_gain_vs_no_step_pct": [
+      0.267961,
+      0.220537
+    ],
+    "independent_confirmation_opened": 0,
+    "disposition": "KEEP_NO_UPDATE_HEAD_SEPARATE_SURROGATE_AND_REAL_RESIDUAL_TARGET_LEARN_TARGET_ALIGNED_TRANSFER"
   }
 }
