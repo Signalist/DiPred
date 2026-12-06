@@ -125,3 +125,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **观测流向和形变坐标。** 1,288 个共同物理目标上，早晚残差的平均全场余弦在形变坐标中相对固定分量降低，平均流坐标几乎不变。等容量形变读出在实测转态比等范数观测运动对照低 2.21%，相对固定 SimpleRes 高 2.73%。控制实际输出能量后仍未超过 SimpleRes 或匹配历史查询，错开起点整窗高 1.10%。真值只全窗调幅的余量为 0.42%，局部符号和尺度有更多空间。 [原始训练、同能量比较和在线核验](utility_scope/residual_analogues/neural/flow_frame/RESULTS.md)
 
 **变长神经辅助及原文件交叉拟合。** 仅用真实速度监督的辅助从 8/12/16 帧发出的随后四帧，相对 FFORMA 低 16.53%/8.24%/4.05%。用出文件辅助误差训练的读出仍比固定 SimpleRes 高 3.90%–6.19%；转态比同容量观测运动高 5.05%。训练文件排除相对包含的区间全跨零，短程精度改善未带来可靠的未来校准差异。 [四折及真实 20 帧结果](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)
+
+**冻结 SimpleRes 的分频、同目标和匹配直接读出。** 小规模错开起点比冻结 SimpleRes 低 2.37%，同维历史和直接读出同样有效。961 个窗口训练在常规开发上对齐读出低 4.39%，无需短回测的直接头低 4.56%。新收益主要沿普通组合场差。固定各半组合在错开起点比 SimpleRes 和普通组合低 3.47%/1.97%，正交训练的增量使各半点高 1.03%。 [全频带、强点和真实推理](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md)
+
+**原实测格点的同位置重建差。** 2,760 个目标帧与原始均匀抽取逐值相同。抵消二阶曲率的同位置差，与固定各半点最细频带真实剩余的平均余弦为 0.363，差的能量相当于该频带剩余的 41.18%。逐频带给真值非负系数时内部区域全窗最多低 3.85%。这组原始样本支持估计细尺度方向潜力，传感噪声与未解析流场无法单独确定。 [原始文件和物理尺度对照](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)

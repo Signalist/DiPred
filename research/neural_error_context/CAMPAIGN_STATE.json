@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured flow-aligned representations and a truly supervised cross-fitted auxiliary do not improve full-window residuals over frozen SimpleRes",
+  "phase": "A fixed SimpleRes and ordinary midpoint improves measured forecasts; learned band increments outside the blend do not. Raw grid contrast reveals a fine-scale oracle opportunity",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,22 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The controlled Native midpoint branch has no robust advantage over matched query controls. Measured local coordinate rotations fail residual alignment, and their useful transition signal over observed motion does not beat the frozen reference. A neural short auxiliary reduces its own risk and file exclusion does not recover downstream full-window improvement."
+    "scope": "The controlled Native midpoint branch has no robust advantage over matched query controls. On measured trajectories, matched direct features recover the band readout's gains, and the fixed midpoint improves both its ordinary-combination and SimpleRes endpoints on staggered issues. Constrained fitted increments outside the blend raise midpoint error. The raw-grid experiment measures a separate fine-detail oracle component."
   },
-  "next_experiment": "Decompose the remaining frozen-SimpleRes error into orthogonal spatial bands. On previously used measured split files compare signed dynamic predictability from legal observed support, observed motion and the same Native issue, and match scale energy and origin. Preserve the strong ordinary combination and keep the twelve independent confirmation files sealed.",
+  "next_experiment": "Test whether current coarse history and the single already issued DiPred forecast can predict the identified fine-scale collocated contrast direction across original measured files. Official 20-frame scoring keeps the established measurement grid and compares frozen SimpleRes and the fixed midpoint. Keep the twelve independent confirmation files sealed.",
+  "measured_band_and_grid_contrast": {
+    "training_windows": [93, 961],
+    "development_originals": 15,
+    "staggered_midpoint_gain_over_simple_percent": 3.47,
+    "staggered_midpoint_gain_over_ordinary_percent": 1.97,
+    "staggered_projected_increment_gain_over_midpoint_percent": -1.03,
+    "registered_canonical_signed_gain_over_simple_percent": 4.39,
+    "registered_canonical_direct_gain_over_simple_percent": 4.56,
+    "original_grid_exact_targets": 2760,
+    "oracle_contrast_interior_midpoint_gain_percent": 3.85,
+    "bands": "utility_scope/residual_analogues/neural/band_transfer/RESULTS.md",
+    "collocated_sampling": "utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md"
+  },
   "local_frame_and_auxiliary": {
     "training_files_by_stage": [31, 28],
     "development_files": 15,
@@ -136,7 +149,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Measured true residuals at common physical times do not become more aligned when represented in observed flow or strain coordinates. At matched correction energy the strain head can improve on observed motion in transitions but cannot improve upon a frozen SimpleRes or the matched history query. Changing the auxiliary family and controlling its training-file exposure improves the auxiliary short-lead task without reliably improving the actual future residual. Local signed calibration remains unresolved after the auxiliary forecast improvement.",
+  "latest_bottleneck": "Measured gains of the band regressors come predominantly from updates parallel to the ordinary-combination direction. Direct matched features recover them, while training the orthogonal increment raises risk. Collocated reconstruction from existing raw-grid neighbors aligns with the finest-band remaining error. Whether that spatial contrast can be predicted with the permitted inputs remains open.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",

@@ -244,3 +244,9 @@ The next discriminating experiment is a local direction calibration trained on t
 辅助在最短观测前缀上比 FFORMA 低 16.53% 的随后四帧 MSE。等容量出文件回测读出未优于固定 SimpleRes 或见过同文件的辅助误差读出，转态头高 6.19%。 [完整结果及使用身份](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)
 
 后续检查已发冻结点的误差尺度和可辨识性。复用三层正交 Haar 工具，把真实完整 20 帧后剩余场的风险和方向拆到正交空间尺度，按原始文件留出测量合法短程误差、观测运动及同次 Native 查询是否有独立的动态项增益。旧结果只比较了原生与历史候选的尺度替换。新评价固定 SimpleRes，并区分剩余误差中的符号和可稳定选择的幅度；同目标及空间错位置只用来排除共享真值和局部共线解释。独立确认继续封存。没有明确局部信号时，不追加各频带完整神经训练。
+
+### 已完成分频、正交拟合和原实测格点复核
+
+固定各半点在错开起点低于 SimpleRes 3.47%，低于普通组合 1.97%。约束在两点组合方向以外的拟合增量使各半点 MSE 高 1.03%。最细频带的真实余量与同位置的对称重建差有 0.363 的余弦，离线真值调幅的全窗内部上限为 3.85%。 [整窗和直接比较](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md) · [原格点诊断](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)
+
+下一项仅用当前 20 帧粗格历史、同次原生预测和既有基线，检验是否能预测离线定义的细尺度方向。按原文件等权拟合和留出，匹配粗网格运动、历史查询及空间相位错配。真实原格点只作为拟合或诊断标签。仍以固定 SimpleRes 和固定各半点的完整官方格点 20 帧 MSE 作为成功条件。独立确认保持封存。

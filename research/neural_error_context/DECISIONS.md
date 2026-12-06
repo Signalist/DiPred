@@ -133,3 +133,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，真实速度监督的变历史辅助
 
 保留该辅助的短期预测改进及原始文件暴露干预。该改进未在冻结 SimpleRes 的有符号未来修正出现，且排除当前文件的结果与匹配包含组无法区分。避免单独提高回测预测器精度作为后续目标，先检查未来剩余误差在哪些波动尺度有稳定、可识别的短程方向成分。 [辅助和实际整窗](utility_scope/residual_analogues/neural/support_crossfit/RESULTS.md)
+
+### 2026-12-06，分频风险和冻结各半参照
+
+各频带和共享频带权重均改善部分实测窗，等维合法直接头复现了增益。固定各半点推进为强竞争参照，继续保留原任务的主比较 SimpleRes。训练前排除普通组合方向仍未恢复独立增益。原始格点的同位置诊断把新的候选余量定位在最细频带，后续用合法粗格输入检验其可估性。 [主比较](utility_scope/residual_analogues/neural/band_transfer/RESULTS.md) · [同位置重建差](utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md)
