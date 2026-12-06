@@ -1,0 +1,5 @@
+# Replicate the retained correction on the stronger history center
+
+In the source-only fixed seed pilot, adaptive carry on the stronger frozen X-only center improves the complete-window MSE by about 2.13% relative to that center and about 1.56% relative to the earlier strongest full-input head. It improves lag-one MSE relative to the matching new direct head. Its measured source score still trails the ordinary combination. This motivates the previously registered replication.
+
+At the same 1,800 updates, add seeds 7 and 109 for both decoders in both information sets. Add the parameter-matched fixed-half-retention model with its learned amplitude modulation in all three seeds. Keep the already completed seed-42 heads. Score complete physical forecast risk and the incremental improvement over the exact strong history center with file-level paired uncertainty. Stress-test only the previously opened MeshGraphNets and NTNU records using their cached original forecasts. A promising source result must also retain useful performance against strong comparisons in those existing settings before accessing any unopened holdout.
