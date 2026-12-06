@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured fixed directions do not transfer through conditional calibration, a material error objective or gradient projection",
+  "phase": "Learned direction headroom and frozen strong-center recentering separate alignment from usable residual coefficients",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Controlled-cylinder replay evidence remains scoped. Conditional weights and two training interventions did not beat measured SimpleRes. Independent confirmation remains sealed."
+    "scope": "The 20-frame rank-two Native correction loses to measured SimpleRes and to the frozen strong direct forecast in the controlled cylinder. Aligned Native features help relative to some matched controls on weaker anchors. Twelve independent confirmation trajectories remain sealed."
   },
-  "next_experiment": "Move beyond weighting the same material candidates. Test a locally generated native correction direction, with true observed support alignment and matched equal-energy history-only directions, before promoting a whole-field fit.",
+  "next_experiment": "Check out-of-file predictability of residual orientation at matched observed activity and forecast lead, with Native-query, X-only and displaced-query neighborhoods. Use overlapping known files only to diagnose repeatability and reserve the independent panel.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -533,7 +533,10 @@
     "disposition": "ARCHIVE_CONTEXT_GAIN_AND_REORIENT_TRANSFER_TEST"
   },
   "last_physical_clock": {
-    "window": [20, 20],
+    "window": [
+      20,
+      20
+    ],
     "fit_windows": 2199,
     "validation_windows": 372,
     "validation_files": 63,
@@ -545,7 +548,11 @@
     "high_band_oracle_crossed_gain_pct": 5.5093,
     "heads": 68,
     "updates": 81600,
-    "seeds": [42, 7, 109],
+    "seeds": [
+      42,
+      7,
+      109
+    ],
     "phase_gain_vs_frozen_source_cylinder_pct": 7.1145968,
     "phase_gain_vs_frozen_all_source_pct": 1.7356759,
     "phase_gain_vs_frozen_high_band_pct": -4.5304434,
@@ -558,16 +565,21 @@
     "disposition": "KEEP_SOURCE_MECHANISM_ARCHIVE_TRANSFER_CANDIDATE"
   },
   "last_vorticity_phase": {
-    "window": [20, 20],
+    "window": [
+      20,
+      20
+    ],
     "heads": 10,
     "updates": 6000,
-    "seeds": [42],
+    "seeds": [
+      42
+    ],
     "physical_lead_rows": 89280,
     "high_band_files": 2,
     "high_fast_pct_vs_frozen": 0.803426,
     "high_slow_pct_vs_frozen": -10.353125,
     "high_slow_common_pct_vs_frozen": -3.373323,
-    "high_slow_magnitude_oracle_pct": 0.716710,
+    "high_slow_magnitude_oracle_pct": 0.71671,
     "high_slow_bounded_knot_refit_pct": 8.730935,
     "new_native_denoises_for_fitting": 0,
     "native_denoises_per_issue": 4,
@@ -576,11 +588,18 @@
     "receipt": "utility_scope/vorticity_phase/RESULTS.md"
   },
   "last_lead_conditioned": {
-    "window": [20, 20],
+    "window": [
+      20,
+      20
+    ],
     "heads": 22,
     "updates": 20400,
     "matched_head_parameters": 21554,
-    "coverage_seeds": [42, 7, 109],
+    "coverage_seeds": [
+      42,
+      7,
+      109
+    ],
     "physical_rows": 230640,
     "state_reset_rows": 59520,
     "retrieval_rows": 10240,
@@ -589,8 +608,14 @@
     "high_band_files": 2,
     "source_cylinder_four_vs_prefix_pct": 1.0485284,
     "slow_band_four_vs_frozen_excluded_pct": -6.065,
-    "in_band_vs_frozen_pct": [9.0862, 9.9207],
-    "excluded_vs_frozen_pct": [-1.4206, -7.2312],
+    "in_band_vs_frozen_pct": [
+      9.0862,
+      9.9207
+    ],
+    "excluded_vs_frozen_pct": [
+      -1.4206,
+      -7.2312
+    ],
     "covered_vs_frozen_both_pct": 9.5044,
     "excluded_vs_frozen_both_pct": -4.2854,
     "covered_vs_excluded_pct": 13.2232,
@@ -602,7 +627,10 @@
     "receipt": "utility_scope/lead_conditioned/RESULTS.md"
   },
   "last_coverage_conditioning": {
-    "window": [20, 20],
+    "window": [
+      20,
+      20
+    ],
     "heads": 36,
     "updates": 32400,
     "physical_rows": 72960,
@@ -610,15 +638,30 @@
     "cylinder_query_files": 8,
     "matched_train_windows": 2087,
     "shared_selection_windows": 356,
-    "seeds": [42, 7, 109],
+    "seeds": [
+      42,
+      7,
+      109
+    ],
     "near_vs_blocked_pct": 7.570778,
     "near_vs_frozen_pct": 6.217124,
     "blocked_vs_frozen_pct": -1.464531,
-    "near_vs_blocked_by_rate_pct": [5.15663, 9.923476],
-    "near_vs_blocked_by_band_pct": [1.208355, 5.738306, 7.221348, 9.516558],
-    "append_hashed_profile_vs_zero_pct": -0.610,
+    "near_vs_blocked_by_rate_pct": [
+      5.15663,
+      9.923476
+    ],
+    "near_vs_blocked_by_band_pct": [
+      1.208355,
+      5.738306,
+      7.221348,
+      9.516558
+    ],
+    "append_hashed_profile_vs_zero_pct": -0.61,
     "append_contiguous_profile_vs_zero_pct": -0.802833,
-    "query_outside_training_95_pct": [29.6875, 0.0],
+    "query_outside_training_95_pct": [
+      29.6875,
+      0.0
+    ],
     "new_prospective_records_opened": 0,
     "native_denoises_per_issue": 4,
     "disposition": "KEEP_MATCHED_COVERAGE_BOUNDARY_ARCHIVE_DISTANCE_PROFILE",

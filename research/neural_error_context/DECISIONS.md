@@ -97,3 +97,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，固定候选的条件效用和两种训练干预
 
 保留受控圆柱结果。固定候选的实测混合上限小，有符号回测相对观测运动没有稳定独立改善。改开移动增量目标和实测权投影也未胜训练量匹配的实测比较。把下一项指向由合法原生特征学习新的局部修正方向，保持同能量历史方向和位置错配的鉴别。 [条件校准和上限](utility_scope/material_innovation/conditional_reliability/RESULTS.md) · [移动目标](utility_scope/material_innovation/material_objective/RESULTS.md) · [梯度续训](utility_scope/material_innovation/gradient_transfer/RESULTS.md)
+
+### 2026-12-06，学习局部方向与冻结强点复核
+
+实测转态中，投影监督扩大了局部二维诊断空间，实际合法系数仍产生末段退化。允许真值在基中旋转的收益明显大于调整已发方向的幅度和符号。受控圆柱的同参数收益换到冻结强点后缩至零附近且首帧仍退化。保留与底座有关的 Native 独立输入效应，归档这组局部基作为整窗方法。下一项先分开跨原始文件的残差方向可复用性和样本内可辨识性，再选择是否训练新的神经状态。 [冻结 SimpleRes](utility_scope/material_innovation/learned_directions/RESULTS.md) · [冻结既有强点](utility_scope/material_innovation/learned_directions/RECENTER_RESULTS.md)

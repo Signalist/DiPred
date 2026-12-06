@@ -192,3 +192,9 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已完成有符号校准、方向上限和两项匹配训练干预
 
 冻结三种已发点在实测转态逐段真值选择最多改善 1.04%，合法选择仍落后 SimpleRes 1.80%。允许局部签名、两秩及等能量时原生方向没有超历史控制。移动误差监督和按梯度冲突投影也均未胜相同真实预测。下一项使用固定 SimpleRes 对照，学习本次原生轨迹上的新的局部残差方向，比较同能量历史、位置错配和同容量全场回归。确认资料继续封存。 [条件校准和上限](utility_scope/material_innovation/conditional_reliability/RESULTS.md) · [移动目标](utility_scope/material_innovation/material_objective/RESULTS.md) · [梯度续训](utility_scope/material_innovation/gradient_transfer/RESULTS.md)
+
+### 已学习局部基并在冻结强点上复核
+
+实测转态新分支比冻结 SimpleRes 高 2.24%。同能量的合法方向仍高 0.86%，允许真值选择二维方向时可低 7.52%，纯历史及空间错配的真值上限接近。受控圆柱的匹配收益在冻结强点后消失。 [SimpleRes 匹配结果](utility_scope/material_innovation/learned_directions/RESULTS.md) · [固定强点](utility_scope/material_innovation/learned_directions/RECENTER_RESULTS.md)
+
+下一项沿用固定实测 SimpleRes 和已用源窗，在训练原始文件构建局部观测及已发查询的近邻。匹配运动强度、提前量、位置和采样时距。分别检验只按观测、加入合法同次 Native 创新及同能量错配后的查询，在整个留出原始文件上能否前瞻预测剩余误差的方向和符号。保存各组仅在训练拟合的物理对齐及点预测误差；同一原始轨迹的错开起点只用于比较同目标残差的稳定性。两种近邻已匹配时若方向仍无复用性，优先转向条件分布下的依赖结构诊断；若 Native 邻域可稳定区分方向，才把该表示引入端到端学习并与相同合法信息的直接神经预测比较。12 条独立确认保持封存。

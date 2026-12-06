@@ -99,3 +99,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **实测移位递推的可辨识性和训练干预。** 同一候选的逐段目标可见组合在实测转态仅低 1.04%，合法条件组合仍比 SimpleRes 高 1.80%。允许局部符号和秩后，Native/历史等秩上限为 6.27%/6.35%；移动误差差目标、梯度投影都未胜同协议基线。 [条件校准和上限](utility_scope/material_innovation/conditional_reliability/RESULTS.md) · [移动目标](utility_scope/material_innovation/material_objective/RESULTS.md) · [梯度续训](utility_scope/material_innovation/gradient_transfer/RESULTS.md)
 
 **学习局部二秩方向和系数辨识。** 实测转态同实际能量下，原生、历史和错配的离线可达改善为 7.52%、7.45%、7.71%，使用合法估计的原生分支比冻结 SimpleRes 高 2.24%。受控圆柱相对同容量全场低 1.57%，相对冻结强点高 11.84%。固定已发方向时，允许真值只调整幅度或再翻符号的实测收益为 2.13% 和 3.45%，允许在整个基中选角度才达 6.96%；真实训练文件拟合的缩放仍未胜 SimpleRes。 [匹配试验、方向诊断与真实发报](utility_scope/material_innovation/learned_directions/RESULTS.md)
+
+**同一个局部基的冻结强点试验。** 受控圆柱强点上的实际完整 MSE 高 0.46%，历史增量更好，原生等能量上限与历史差 −0.02%。实测转态相对所用底座低 4.82%，相对历史增量低 3.99%，相对错配低 3.89%，仍比固定 SimpleRes 高 12.76%。主干输入对该弱实测底座有作用，尚未超过实测中实际更强的 SimpleRes。 [原始逐帧、物理强点和真值方向上限](utility_scope/material_innovation/learned_directions/RECENTER_RESULTS.md)
