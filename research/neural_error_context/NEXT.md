@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+源时间尺度、频域相位与单轨迹阶段关系的三组实验均结束。当前阶段相关图在原实测有残差结构信号，固定方向不能兑现物理收益。下一实验将共享历史回测和预测端的误差状态表征，先检验合法短回测的局部误差能否支持按原始文件留出时的补偿。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)
+
 固定共同窗均值后的三种子动态核验已经完成，综合源验证相对无图像的独立改善只有 0.10%–0.36%。下一个判别问题是可观测的流动特征时间能否在同几何内识别主干修正收益，并在整文件或整族留出上超过仅用原采样间隔或持续性的模型。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
 
 已完成 96 个同轨迹不同采样间隔的 20→20 窗口。调整采样使水槽上相对纯历史的输赢反转，数值圆柱却维持历史领先。现在检验固定基础预测的窗均值，回推图是否仍能改善真正的动态误差。[配对采样实验](utility_scope/sampling_transfer/RESULTS.md) · [去窗均控制登记](utility_scope/dynamic_isolation/PROTOCOL.md)

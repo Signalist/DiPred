@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Two prospectively frozen facilities, paired cadence and three-seed dynamic-only source controls complete",
+  "phase": "Observed turnover, supervised Fourier-phase and single-trajectory stage-covariance screens complete",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Frozen added mechanisms fail strong history references on both new facilities; verified local gain concentrated in window mean. No candidate ready for independent paper evaluation."
   },
-  "next_experiment": "On source-only matched cadence/geometry and with unchanged heads, test whether an observed turnover time can predict the signed benefit of the native component beyond raw cadence or persistence, using file and family holdout. Preserve the frozen facility results as scored evidence.",
+  "next_experiment": "Test whether native conditioning changes the optimal assignment across candidate fields at the same location after identifying signed short-prefix transport errors from observed suffixes. Contrast a source-trained operator whose query and support share a normalized prediction-error representation with a full-capacity history-only refit and matched seven-field learner. Use source-only file partitioning and verify held-family utility before locking new facilities.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Two prospective facilities primarily improved window means versus the no-image control and still lost to same-architecture history-only forecasts. Fixing the mean preserved only 0.10–0.36% selected-source gain across three seeds. Paired cadence changes have opposite effects across the two facilities.",
+  "latest_bottleneck": "Readouts using time scale did not improve signed native gain estimates across held source families. Full Fourier phase adds 0.042% over a matched real basis. Single-trajectory stage correlation improves one measured-source residual reconstruction but no more than 0.18% physical point MSE over a matched transported direction.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -149,5 +149,30 @@
     "trained_heads": 10,
     "updates": 12000,
     "receipt": "utility_scope/dynamic_isolation/RESULTS.md"
+  },
+  "last_turnover": {
+    "holdout_validation_windows": 372,
+    "files": 63,
+    "fitting_windows": 2199,
+    "band_extra_gain_pct": -0.19,
+    "spatial_extra_gain_pct": 0.033,
+    "source_choice": "ARCHIVE",
+    "receipt": "utility_scope/turnover_transfer/RESULTS.md"
+  },
+  "last_spectral": {
+    "head_count": 4,
+    "updates_per_head": 900,
+    "params": 20176,
+    "phase_vs_real_source_pct": 0.042,
+    "phase_vs_equal_direct_source_pct": 1.58,
+    "receipt": "utility_scope/spectral_native/RESULTS.md"
+  },
+  "last_stage_probe": {
+    "held_windows": 150,
+    "held_files": 45,
+    "measured_correlation_vs_physical_pct": 6.4373,
+    "largest_point_pct_vs_physical_direction": 0.17698,
+    "source_choice": "ARCHIVE_ACTION",
+    "receipt": "utility_scope/score_covariance/RESULTS.md"
   }
 }

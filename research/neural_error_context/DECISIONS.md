@@ -1,5 +1,7 @@
 # Decisions
 
+时间尺度读出、频域相位和阶段相关矩阵直接乘原有增量均归档为机制对照。全频复数相位未胜过公平实系数，已验证的非零主干影响限于一些源场。阶段相关的真实残差相关性改善保留为原实测源的局部证据。 [时间尺度](utility_scope/turnover_transfer/RESULTS.md) · [频域对照](utility_scope/spectral_native/RESULTS.md) · [去噪阶段](utility_scope/score_covariance/RESULTS.md)
+
 归档当前固定窗均的图像头作为机制对照。原实测源中的动态收益主要已经由合法七场无图像网络取得，尚无跨设施可推广的独立纠正。 [去均控制与复现](utility_scope/dynamic_isolation/RESULTS.md)
 
 双设施正式结果拒绝当前方向受限回推作为主方法。保留全空间有符号图的窗均收益及其去窗均反例。向前可信度评分的导数无法超过匹配直接头和简单时差，也归档。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
