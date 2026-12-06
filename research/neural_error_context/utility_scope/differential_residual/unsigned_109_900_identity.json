@@ -1,0 +1,30 @@
+{
+  "arm": "unsigned",
+  "seed": 109,
+  "budget": 900,
+  "batch": 12,
+  "windows": 2199,
+  "validation": 372,
+  "file_count": 63,
+  "params": 37796,
+  "amp": "float16",
+  "time_s": 16.873556174337864,
+  "selected": {
+    "step": 900,
+    "criterion": -0.04362181946635246,
+    "sha": "4a945aeb5a41a3ae1956b8c4516eb0f0285cbdbee8ded826f2051533bce9f1b5"
+  },
+  "code": {
+    "train_differential.py": "2bb382b615a8c91b333fc59bc5431a7ad367c0b523bd0c2b0c3039979e1fd5db",
+    "differential_model.py": "9ebe7f8f7742dfa77e9ca362d5275ec3267c03d0b93c80b0093b0d437e7a3c2f",
+    "differential_data.py": "83ab64f490c75d9442c1d39a6efef6f5f40c1886708008ee0d9a25f96a1463df"
+  },
+  "cache": {
+    "fit": "7b87c5a0095495714d5f45970401e86bbe9895752f568055ff070e706879f322",
+    "sim_fit": "0f28850952fc03c0733ae2a93a8bf8a84e42544aadb210d53270688e1dd76cd1",
+    "train": "c19e68185fb66be796095c03ee34560ac968a5dc9935f4779c06ae10b116e9c6",
+    "source_selection": "178794ed1051fe0fbf7eb4bba2d0d41c995fdd86de98feb71a2c6c893805f9e2",
+    "sim_validation": "3bc9c84440462a20abd36e136b8966b8bd5a489a0a963e45db27087d82971ac2",
+    "valid": "f886cfec8287588d1dc1ec9b77ce767044862f766779ef0f6cbf61a835ca63de"
+  }
+}

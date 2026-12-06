@@ -8,8 +8,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from differential_data import HERE,TRAIN,VALID,prepare,minibatch,device,file_hash
-from differential_model import ARMS,DefectField
+from differential_data import HERE,TRAIN,VALID,prepare,device,file_hash
+from differential_model import ARMS
+from field_variants import ALL_ARMS, ANCHOR_ARMS, field, features
 from fit_operating import KEYS,STRATUM,meta as registered_meta,sampling
 
 AMP = torch.float16
@@ -35,7 +36,7 @@ def validate(model, data, rows, base, batch):
     model.eval()
     collect = []
     for start in range(0,len(rows),batch):
-        f,y = minibatch(data,slice(start,start+batch),model.arm)
+        f,y = features(data,slice(start,start+batch),model.arm)
         with torch.autocast(device_type="cuda",dtype=AMP):
             pred, c, d, state = model(*f,details=True)
         exact = (pred-y).square().mean((1,2,3,4))
@@ -64,7 +65,8 @@ def run(arms, seed, budget, batch):
     for arm in arms:
         rng = np.random.default_rng(seed)
         torch.manual_seed(seed)
-        model = DefectField(arm).cuda()
+        model = field(arm).cuda()
+        view_rng = np.random.default_rng(seed+31972)
         opt = torch.optim.AdamW(model.parameters(),lr=.001)
         scaler = torch.cuda.amp.GradScaler(init_scale=512)
         name = f"{arm}_{seed}_{budget}"
@@ -77,8 +79,8 @@ def run(arms, seed, budget, batch):
                 score,mse = validate(model,torch_valid,valid,base,batch)
                 row["criterion"] = score
                 if step==0:
-                    field = "history" if arm=="history" else "ridge"
-                    center = (torch_valid[field]-torch_valid["y"]).square().mean((1,2,3,4)).cpu().numpy()
+                    center_field = "history" if arm in ("history",)+ANCHOR_ARMS else "ridge"
+                    center = (torch_valid[center_field]-torch_valid["y"]).square().mean((1,2,3,4)).cpu().numpy()
                     assert np.array_equal(mse,center)
                 if score < best:
                     best = score
@@ -91,7 +93,8 @@ def run(arms, seed, budget, batch):
             if step<budget:
                 model.train()
                 ids = rng.choice(len(train),size=batch,replace=True,p=prob)
-                f,y = minibatch(torch_train,ids,arm)
+                removed = view_rng.random(batch)<.25 if arm=="history_anchor_withdrawal" else None
+                f,y = features(torch_train,ids,arm,withdrawal=removed)
                 with torch.autocast(device_type="cuda",dtype=AMP):
                     prediction, low, diff, memory = model(*f,details=True)
                 error = (prediction-y).square()
@@ -121,14 +124,14 @@ def run(arms, seed, budget, batch):
         identity=dict(arm=arm,seed=seed,budget=budget,batch=batch,windows=len(train),validation=len(valid),
                       file_count=len(holdout_ids),params=sum(p.numel() for p in model.parameters()),amp="float16",
                       time_s=time.perf_counter()-began,selected=selected,
-                      code={p.name:file_hash(p) for p in (Path(__file__),HERE/"differential_model.py",HERE/"differential_data.py")},
+                      code={p.name:file_hash(p) for p in (Path(__file__),HERE/"differential_model.py",HERE/"differential_data.py",HERE/"field_variants.py")},
                       cache={r:file_hash(HERE/f"{r}_identity.json") for r in roles})
         (HERE/f"{name}_identity.json").write_text(json.dumps(identity,indent=2)+"\n")
 
 
 if __name__=="__main__":
     a=argparse.ArgumentParser(description=__doc__)
-    a.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
+    a.add_argument("--arms",nargs="+",choices=ALL_ARMS,default=ARMS)
     a.add_argument("--seed",type=int,default=42)
     a.add_argument("--budget",type=int,default=900)
     a.add_argument("--batch",type=int,default=12)

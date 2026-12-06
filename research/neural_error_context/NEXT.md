@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+本轮差分速度头能从源数据学出真实库外修正，但删除观测内误差后收益几乎不变。两处已开封设施上，即使都固定同一强历史参考，保留全部主干输入仍明显输纯历史。下一项把现有单轨迹四步的中间去噪表示引入可学习的新速度残差，保持中心及场解码结构公用，同先前固定方向的阶段相关实验区分。先核对旧 score_covariance 的合法特征与冻结身份，再构造配对最终场、阶段特征、错配、历史重训。12个未开封网格记录保持元数据状态。[差分源结果](utility_scope/differential_residual/RESULTS.md) · [残差与主干在同中心后的归因](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)
+
 固定工况与强普通组合后的实验都已完成。原实测的主干超出纯历史候选，但普通组合之后能实现的额外物理收益很小。下一项试新学习方向，固定强岭中心，比较从有符号回测学习的涡量／散度局部速度修正、同容量直接向量预测和独立 X-only 重训。先用受控圆柱及原实测源检查是否降低帧差误差，外部队列保持保留。上一实验的复现从 `python operating_data.py source_selection sim_validation valid fit sim_fit train` 开始。[固定工况](utility_scope/fixed_operating/RESULTS.md) · [强组合后的方向](utility_scope/fixed_operating/RIDGE_RESULTS.md)
 
 已完成合法观测内回测、时间跨度桥接和等秩监督拟合。下一个判别优先用旧开发数据固定几何与采样间隔，匹配观测运动幅值，在有登记驱动量时检查驱动条件。同窗比较 DiPred、强纯历史和普通组合，先用候选投影区分「主干本身几乎没有额外方向」和「有额外方向但合法输入没选到」。用整文件留出、固定采样间隔与观测特征对照，保留诊断上限和实际预测的差距。[本轮回测](utility_scope/support_match/RESULTS.md) · [等秩监督对照](utility_scope/support_basis/RESULTS.md)

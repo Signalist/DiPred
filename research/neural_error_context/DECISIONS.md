@@ -1,5 +1,7 @@
 # Decisions
 
+保留差分场在数值源上的方法证据，归档当前有符号回测机制和同中心强行使用主干的实现。三个种子对齐符号与完全去除误差值的差为 −0.21% 至 +0.12%；两处旧设施纯历史重训仍决定可用性。进入新的单轨迹阶段特征自由场检验，未开封队列仍保留。[三种子](utility_scope/differential_residual/RESULTS.md) · [补充对照](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)
+
 归档固定工况下的符号连续性读出及强岭之后的双系数修正。原实测 Native 在历史正交方向上有可复核的潜力，训练集固定系数又强于更灵活的读出。岭组合之后，带符号主干方向的实际收益约 0.019%，普通历史方向对照约 0.200%。保留受控圆柱时距反转与近静止剪切失效，下一项改变残差方向生成机制。[同工况配对](utility_scope/fixed_operating/RESULTS.md) · [强岭中心对照](utility_scope/fixed_operating/RIDGE_RESULTS.md)
 
 归档当前回测误差匹配头与局部系数头。匹配优势未超过汇总或普通组合；同类四帧回测的效用线索在原生 DiPred 的整窗上大部分消失。两个有符号方向在真值择优时存在空间，合法监督只兑现约 0.027% 的源选择风险下降。保留回测因果重跑与源域不利结果，未升级到新外部验证。[回测](utility_scope/support_match/RESULTS.md) · [匹配系数](utility_scope/support_basis/RESULTS.md)
