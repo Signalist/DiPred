@@ -105,3 +105,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，跨文件方向、实测帧关系及神经复核
 
 实测局部方向的平均余弦提高，等修正能量或真实物理 MSE 均无独立优势。按观察条件检索的滞后相关还落后训练无条件估计。归档将这组局部签名直接用作实测残差方向和可信度的路径。受控圆柱的强底座有真实神经改善，用三个种子保留，并报告慢倍率相对并行的递推证据。匹配历史和空间错配否定目前对 Native 独有作用的归因，首帧仍需保留。条件范围内可继续复核，候选未达到整体晋级条件。 [方向与帧对](utility_scope/residual_analogues/RESULTS.md) · [神经修正的范围和反例](utility_scope/residual_analogues/neural/RESULTS.md)
+
+### 2026-12-06，九条冻结复放和仅实测的逐帧支持读取
+
+在相邻使用池九条圆柱上保留三种子强点优势和受控慢倍率的结构证据；原生查询对历史与错配无稳定优势。同权重重置首帧严格不变，首帧新增能量缺少对齐且主要位于分块内部。仅实测训练不能恢复转态点误差，训练与留出的净对齐落差大；普通实测起点显式支持值相对等能量观测运动有局部贡献。此处先归档直接预测速度块的当前实测读取路线，把剩余试验转向物理场分解的表示与 Native 底座的必要性。 [九文件复放](utility_scope/residual_analogues/neural/frozen_transfer/RESULTS.md) · [实测匹配](utility_scope/residual_analogues/neural/measured_support/RESULTS.md)
