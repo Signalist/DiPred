@@ -101,3 +101,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **学习局部二秩方向和系数辨识。** 实测转态同实际能量下，原生、历史和错配的离线可达改善为 7.52%、7.45%、7.71%，使用合法估计的原生分支比冻结 SimpleRes 高 2.24%。受控圆柱相对同容量全场低 1.57%，相对冻结强点高 11.84%。固定已发方向时，允许真值只调整幅度或再翻符号的实测收益为 2.13% 和 3.45%，允许在整个基中选角度才达 6.96%；真实训练文件拟合的缩放仍未胜 SimpleRes。 [匹配试验、方向诊断与真实发报](utility_scope/material_innovation/learned_directions/RESULTS.md)
 
 **同一个局部基的冻结强点试验。** 受控圆柱强点上的实际完整 MSE 高 0.46%，历史增量更好，原生等能量上限与历史差 −0.02%。实测转态相对所用底座低 4.82%，相对历史增量低 3.99%，相对错配低 3.89%，仍比固定 SimpleRes 高 12.76%。主干输入对该弱实测底座有作用，尚未超过实测中实际更强的 SimpleRes。 [原始逐帧、物理强点和真值方向上限](utility_scope/material_innovation/learned_directions/RECENTER_RESULTS.md)
+
+**跨原始文件的局部误差可复用性。** 同尺度匹配下，实测转态的 Native 查询平均方向余弦比纯观测高 0.0114，完整 MSE 相对冻结 SimpleRes 低 0.042%，区间跨零。在同修正能量下不胜纯观测或无符号查询。局部帧间相关相对训练无条件估计在 lag1/lag4 高 7.52%/8.13% MSE。受控圆柱固定强点后，快慢倍率的近邻诊断仍低 15.70%/4.86%，快倍率相对匹配历史和错配低 1.40%/2.80%。容许推进纯神经真实监督试验。 [完整对照、逐帧、逐文件和出处](utility_scope/residual_analogues/RESULTS.md)

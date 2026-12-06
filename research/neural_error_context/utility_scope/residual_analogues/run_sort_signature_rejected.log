@@ -1,0 +1,22 @@
+canonical 2199 registered X-only descriptors
+activity 90 registered X-only descriptors
+canonical 372 registered X-only descriptors
+activity 42 registered X-only descriptors
+Traceback (most recent call last):
+  File "analogue.py", line 294, in <module>
+    main(parser.parse_args().out)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "analogue.py", line 278, in main
+    tmp=group_eval(fields,labels,t,u,descriptor,file_ix)
+  File "analogue.py", line 162, in group_eval
+    crossfit = neighbors(act,obs,same,t,t,file_ix,labels,True)
+  File "analogue.py", line 119, in neighbors
+    records["observed"].append(pool.gather(-1,d.argsort(-1,stable=True)[...,:max(COUNTS)]))
+TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+ * (*, bool stable, int dim, bool descending)
+ * (int dim, bool descending)
+      didn't match because some of the keywords were incorrect: stable
+ * (name dim, bool descending)
+      didn't match because some of the keywords were incorrect: stable
+
