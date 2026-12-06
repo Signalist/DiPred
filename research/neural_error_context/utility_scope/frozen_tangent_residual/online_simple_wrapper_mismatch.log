@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "issue_frozen.py", line 152, in <module>
+    audit(z.seed)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "issue_frozen.py", line 120, in audit
+    assert max(anchor_drift,neural_drift)<.008 and risk_drift<.008,(name,arm,domain,anchor_drift,neural_drift,risk_drift)
+AssertionError: ('simple_refit', 'conditioned', 'rayleigh_benard', 0.07158626616001129, 0.07283781468868256, 0.0028439760208129883)

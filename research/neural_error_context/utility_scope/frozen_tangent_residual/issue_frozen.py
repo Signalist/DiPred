@@ -11,7 +11,7 @@ import torch
 
 from cadence_data import Context, Issue
 from episode_data import Support
-from error_transfer.single_window_residual import load_one, predict_cached
+from fit_state import restored
 from fit_frozen import HERE, OUT, LocalCoefficient, physical, prepare
 from flow import configure
 from frozen_inputs import ANCHORS, ARMS, HISTORY, HISTORY_ARM
@@ -22,7 +22,7 @@ from kinematics_data import device, digest, physical as history_physical
 from latent_tangent_probe import generator
 from projected_phase import short_issues
 from signed_transition import relative_steps
-from state_data import UNIT, acquire, unpack
+from state_data import OUT as STATE_OUT, UNIT, acquire, unpack
 
 
 class FrozenResidualIssue:
@@ -40,7 +40,11 @@ class FrozenResidualIssue:
             self.issue=Issue("strong")
             self.native=self.issue.native
             self.context=Context()
-            self.simple=load_one("simple",42) if anchor=="simple_refit" else None
+            self.simple=restored("simple_fit",42) if anchor=="simple_refit" else None
+            if self.simple is not None:
+                norm=json.loads((STATE_OUT/"cache.json").read_text())["normalization"]
+                self.simple_mean=torch.as_tensor(norm["mean"],device="cuda").reshape(1,2,1,1,1)
+                self.simple_std=torch.as_tensor(norm["std"],device="cuda").reshape(1,2,1,1,1)
         path=root/str(seed)
         rec=json.loads((path/"receipt.json").read_text())
         i="__".join((anchor,arm))
@@ -75,7 +79,11 @@ class FrozenResidualIssue:
         n=self.issue.norm
         strong=b+UNIT*unpack(self.issue.direct((trace-n["mean"])/n["scale"])[0])
         _,q=self.context(x,b,strong,benchmarks=True)
-        anchor=predict_cached(self.simple,self.native,x,b) if self.anchor=="simple_refit" else q["prior_final"]
+        if self.anchor=="simple_refit":
+            mean,std=self.simple_mean,self.simple_std
+            anchor=b+UNIT*self.simple.encoder((x-mean)/std,(b-mean)/std)
+        else:
+            anchor=q["prior_final"]
         h,*_=self.history(x)
         h=history_physical(h)
         f,d=direction_descriptor(direction,*context_fields(x,anchor,b,h,q["ordinary_logit"],e))
