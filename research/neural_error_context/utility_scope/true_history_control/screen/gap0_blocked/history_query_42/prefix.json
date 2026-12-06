@@ -1,0 +1,144 @@
+{
+  "fitter": "f566d9eb9b9ad6b3d751dbffae686660dd101380e0a37d80fca9a1939ace5bcc",
+  "model": "c530ebf144e8a769fb2c12292ad0f58c636bd0f5841e9a288222e986127f608b",
+  "weights": "9166d87626531e6b854d3c559cc5d170189009f2f4e4a102553de086f8c54e5c",
+  "arm": "prefix",
+  "scope": "all",
+  "seed": 42,
+  "steps": 900,
+  "selected": 900,
+  "value": -0.021966129251478065,
+  "fit_windows": 2087,
+  "val_windows": 356,
+  "sampler": "e2c379d4f4ffc84f47d9fe3da022cbe57d7f707bf9eba304b51ce9e45ee05b5b",
+  "fit": {
+    "sim_fit": {
+      "role": "sim_fit",
+      "issue": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/sim_fit_identity.json": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    },
+    "fit": {
+      "role": "fit",
+      "issue": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/fit_identity.json": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    },
+    "train": {
+      "role": "train",
+      "issue": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/train_identity.json": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    }
+  },
+  "validation": {
+    "sim_validation": {
+      "role": "sim_validation",
+      "issue": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/sim_validation_identity.json": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    },
+    "source_selection": {
+      "role": "source_selection",
+      "issue": "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/source_selection_identity.json": "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    },
+    "valid": {
+      "role": "valid",
+      "issue": "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+      "allowed_support": {
+        "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+        "utility_scope/cadence_train/valid_identity.json": "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+        "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+        "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+        "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+        "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+        "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+        "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+        "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+      },
+      "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+      "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+      "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+      "new_native_evaluations": 0,
+      "native_query_source": "registered_native_issue",
+      "history_query_source": "independent_history_forecast"
+    }
+  }
+}

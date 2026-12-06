@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Four paired intervals replicate the source coverage effect; observed distance profiles do not recover extrapolation",
+  "phase": "Three seeds isolate measured-source native geometry; strong-centre refit still fails key absolute and matched comparisons",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -623,5 +623,64 @@
     "native_denoises_per_issue": 4,
     "disposition": "KEEP_MATCHED_COVERAGE_BOUNDARY_ARCHIVE_DISTANCE_PROFILE",
     "receipt": "utility_scope/coverage_conditioning/RESULTS.md"
+  },
+  "last_true_history_control": {
+    "window": [
+      20,
+      20
+    ],
+    "query_heads": 56,
+    "third_direction_heads": 15,
+    "supervised_updates": 65700,
+    "main_train_windows": 2087,
+    "main_selection_windows": 356,
+    "full_train_windows": 2199,
+    "full_selection_windows": 372,
+    "query_lead_rows": [
+      60800,
+      97280
+    ],
+    "third_geometry_lead_rows": [
+      41920,
+      59520
+    ],
+    "oracle_lead_rows": 12400,
+    "third_isolation_lead_rows": 11040,
+    "seeds": [
+      7,
+      42,
+      109
+    ],
+    "original_measured_files": 15,
+    "numerical_cylinder_files": 8,
+    "query_measured_gain_pct_near_and_blocked": [
+      0.570322,
+      0.588709
+    ],
+    "query_cylinder_gain_pct_near_and_blocked": [
+      -0.282725,
+      0.108489
+    ],
+    "matched_third_measured_mse_gain_pct": 10.058463,
+    "matched_third_measured_lag1_gain_pct": 6.423857,
+    "matched_third_cylinder_mse_gain_pct": -1.675459,
+    "measured_gain_vs_ordinary_logit_pct": -19.653,
+    "strong_base_oracle_gain_pct_measured_and_cylinder": [
+      3.359014,
+      5.614233
+    ],
+    "new_prospective_velocities_opened": 0,
+    "extra_native_denoises_in_training": 0,
+    "native_denoises_per_sample": 4,
+    "history_only_denoises_per_sample": 0,
+    "disposition": "KEEP_MEASURED_MECHANISM_ARCHIVE_FIXED_CENTRE_TRANSFER_SCREEN",
+    "receipt": "utility_scope/true_history_control/RESULTS.md",
+    "strong_base_learned_heads": 2,
+    "strong_base_learned_lead_rows": 22320,
+    "strong_base_measured_gain_pct_vs_centre": -0.412399,
+    "strong_base_cylinder_gain_pct_vs_centre": 12.024788,
+    "strong_base_cylinder_gain_pct_vs_strong_h": -75.820992,
+    "strong_base_source_gain_pct_vs_matched": -0.218455,
+    "strong_base_cylinder_gain_pct_vs_matched": 1.148095
   }
 }

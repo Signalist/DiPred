@@ -110,3 +110,9 @@ The next discriminating experiment is a local direction calibration trained on t
 保留相近工况与排除相近工况相比，三种子、八条圆柱开发轨迹的整窗 MSE 下降 7.57%。连续分块让全部查询距离落在新的训练距离第 95 百分位以内，新增距离的有符号读出依然没有收益。 [完整物理验证](utility_scope/coverage_conditioning/RESULTS.md)
 
 下一轮固定同四个缺口、同预算和观测内回测，用独立 X-only 强历史中心重建同容量修正，端到端不计算 DiPred。在相同训练覆盖下和单轨迹主干版、同中心屏蔽原生查询的版本及普通组合比较。主表保留整窗、去均动态、末五帧和匹配物理时刻。首条命令为 `cd utility_scope/coverage_conditioning && source coverage_env.sh && python verify_conditioned.py`。12 条保留速度继续封存。
+
+### 单轨迹贡献区分到了查询和可执行方向
+
+全历史中心下，DiPred 查询在实测 MSE 只贡献约 0.6%，但第三条可施加的 DiPred 方向相对同查询的历史方向改善 10.06%。数值圆柱退化 1.68%，实测仍落后普通组合。换到冻结普通组合并允许离线最优系数时，DiPred 第三条相对历史第三条仍有 3.36% 的实测和 5.61% 的数值圆柱可达空间。第一条复现指令为 `cd utility_scope/true_history_control && source history_env.sh && python verify_history.py`。12 条新确认速度保持封存。 [完整对照、曲线和权重](utility_scope/true_history_control/RESULTS.md)
+
+普通组合中心的两个匹配头已完成。数值圆柱相对组合改善 12.02%，但仍明显落后强 H。实测相对组合退化 0.41%，相对同查询历史方向退化 0.22%。归档固定中心的这次配方。下一项优先检查合法误差状态能否同时估计强 H 和普通组合之后的有符号逐帧剩余量。共用两种既有前向基准、同次数的 DiPred 和同一观测内回测，先做源留出匹配线性探针与方向符号误差分解，只有能分辨绝对强基准剩余误差的状态才进入非递推和递推重训。 [强中心配对原始结果](utility_scope/true_history_control/strong_base_learning/paired.csv)
