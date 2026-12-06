@@ -33,7 +33,7 @@ LABELS = dict(native="Native DiPred", fixed="Frozen combination", prior_final="S
               simple_refit="SimpleRes refit", aligned="Aligned hindcast", mistimed="Mistimed hindcast",
               motion="Observed motion", history="History space")
 FEATURES = ("x", "h", "combo", "native")
-KEYS = ["domain", "file", "rate", "arm", "stratum"]
+KEYS = ["role", "domain", "file", "rate", "arm", "stratum"]
 
 
 def short_issues(x, auxiliary):
@@ -71,7 +71,11 @@ def lookup(query, key):
 
 
 def local_design(x, h, c, q, error, basis, order):
-    x, h, c, q, error = (coordinates(v, basis) for v in (x,h,c,q,error))
+    basis = basis.double()
+    x,h,c,q,error = (v.double() for v in (x,h,c,q,error))
+    origin = x[:, :, -1:]
+    x,h,c,q = (coordinates(v-origin,basis) for v in (x,h,c,q))
+    error = coordinates(error,basis)
     last = x[..., -1:, :]
     pos = x[..., 8:, :] - x[..., [7, 11, 15], :].repeat_interleave(4, dim=-2)
     vel = x[..., 8:, :] - x[..., 7:-1, :]
@@ -96,7 +100,7 @@ def local_design(x, h, c, q, error, basis, order):
         signals = [*standard, mixed@residual, clock@residual,
                    curve*(late-early), bend*support.mean(dim=-2,keepdim=True)]
         f = torch.stack([recenter(v) for v in signals], dim=-1)
-        return torch.cat((f, f*(2*t-1), f*(6*t.square()-6*t+1), f*activity),dim=-1)
+        return torch.cat((f, f*(2*t-1), f*(6*t.square()-6*t+1), f*activity),dim=-1).float()
 
     if order is None:
         return pack(error)
@@ -136,7 +140,7 @@ def design(pool, part, helper):
 
 def apply_readout(fields, basis, readout):
     prediction = fields @ readout
-    return center(restore(prediction @ basis))
+    return center(restore(prediction.double() @ basis.double()))
 
 
 def branch_basis(basis, arm):
@@ -173,8 +177,8 @@ def fit(training, indexes, helper):
 def audit(x,h,c,q,support,order,basis,readout,fields,helper):
     """Check that time controls preserve energies and the actual readout ignores basis coordinates."""
     torch.manual_seed(991)
-    basis = basis["native"]
-    ortho, _ = torch.linalg.qr(torch.randn((*basis.shape[:-1],basis.shape[-2]),device=x.device))
+    basis = basis["native"].double()
+    ortho, _ = torch.linalg.qr(torch.randn((*basis.shape[:-1],basis.shape[-2]),device=x.device,dtype=basis.dtype))
     rotated = ortho @ basis
     alternatives = local_design(x,h,c,q,support,rotated,order)
     maximum = 0.
@@ -184,7 +188,7 @@ def audit(x,h,c,q,support,order,basis,readout,fields,helper):
         error = (d-other).abs().max().item()
         assert error < 2e-6, (a,error)
         maximum = max(maximum,error)
-    proj = coordinates(support,basis)
+    proj = coordinates(support.double(),basis)
     moved = proj.gather(-2,order[:,None,None,:,None].expand_as(proj))
     assert torch.equal(proj.abs().sort(dim=-2).values,moved.abs().sort(dim=-2).values)
     assert torch.allclose(proj.unflatten(-2,(3,4)).square().sum((-1,-2)),
@@ -269,7 +273,8 @@ def main(output):
     detail = dict(code=digest(Path(__file__)),source_training=source,activity_issue=prior["cache_sha"],
                   fit_windows=[2199,90],coefs={k:v.tolist() for k,v in coefs.items()},
                   domain_loss_variance=policy,native_calls=0,confirmation_opened=0,
-                  fit_window_mass=[.6,.4],penalty=.02,panels={})
+                  fit_window_mass=[.6,.4],penalty=.02,panels={},double_precision_projection=True)
+    (output/"fit_only.json").write_text(json.dumps(detail,indent=2)+"\n")
     for panel in ("activity","canonical"):
         if panel == "activity":
             pool,index,r = select("development")
