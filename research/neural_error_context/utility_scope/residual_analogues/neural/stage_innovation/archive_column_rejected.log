@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "screen_stage.py", line 142, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "screen_stage.py", line 112, in main
+    data,idx,verifier,identity=matching_bank()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/residual_analogues/neural/stage_innovation/archive_stage.py", line 46, in matching_bank
+    assert len(match)==len(select) and (match.shift==0).all()
+AttributeError: 'bool' object has no attribute 'all'

@@ -141,3 +141,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，最细尺度可估性与真实预测
 
 归档当前最细频带路线。对真实重建差可预测的部分校准也没有恢复整窗增益。正式神经复核和额外开放真实过去细格的离线读出均无稳定收益。保留固定各半点为已验证强参照。下一项应检验同次原生去噪的有序物理变化能否提供超出当前已发强点和粗格可见重建的方向，保持末阶段、错序和同源场的匹配控制。 [完整最细频带证据](utility_scope/residual_analogues/neural/fine_detail/RESULTS.md)
+
+### 2026-12-06，同次去噪更新方向与自由状态
+
+归档在冻结各半点上读出已有 66、33、0 阶段差的路线。局部真值上限促成完整实测缓存的等参神经复核。正式 MSE、空间错配、同能量和离线调幅的结果未支持有序阶段独立改善，且首帧已有退化。保留一次四去噪的实际推理入口及两个训练预算。相邻噪声差在当前确定性采样中只是相邻 clean 差的缩放。运算坐标更换缺少新的检验价值，下一轮检验首次调用的隐藏空间是否保留了 clean99 压缩掉的物理状态。 [完整结果](utility_scope/residual_analogues/neural/stage_innovation/RESULTS.md)
