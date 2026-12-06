@@ -58,3 +58,10 @@ The next discriminating comparison is a causal residual-increment state versus a
 Causal carry improved one-frame increments over the matched head. Re-centering on the stronger frozen X-only forecast improved aggregate source point risk over both previous references. The existing measured and development counterexamples remain decisive. [State and direction evidence](utility_scope/residual_state/RESULTS.md)
 
 The next discriminating experiment is a local direction calibration trained on the observed-prefix error context and evaluated with whole-file holdouts. Measure how much a coherent alternative direction could recover on replay before spending more updates on scalar amplitude or memory. Keep the stronger frozen center and compare against the ordinary combinations on all 20 physical leads.
+
+
+### 局部矩阵校准与覆盖
+
+已完成等秩诊断、等样本量整族留出和普通圆柱内的雷诺数尾部留出。下游训练的覆盖改变了合法局部修正的方向收益，本轮的自由向量读出和末四帧回测确认均未改善已测到的跨设施迁移。 [当前结果与复现](utility_scope/direction_adaptation/RESULTS.md)
+
+下一项优先用已登记窗口中的物理描述符做跨工况方向可预测性的诊断。固定源预测以及各档采样边界，从观测估计局部平流、涡量与可解析性，和训练覆盖距离及等容量纯历史预测一起做整组留出。元数据只用于定义整组切分。分析逐轨迹动态质量，在外层留出上保留普通强组合的比较。首条命令 `cd utility_scope/direction_adaptation && source ../shadow_operator/env.sh && python verify_records.py` 核对连用的物理分数与冻结读出；逐文件指标及其真实工况索引位于 `condition_files.csv`。

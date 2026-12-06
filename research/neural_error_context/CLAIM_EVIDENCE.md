@@ -41,3 +41,6 @@ Matching the physical observation endpoint changes when an old DiPred-conditione
 | Instance adaptation can fix an identifiable short-horizon error without curing the full forecast. | Strict observed-prefix fits, delayed held observations and actual next-frame/four-frame diagnostics using one original forecast. | One-step/short-law improvements do not establish 20-frame improvements over the strongest empirical competitors; see adapt/ADAPT_RESULTS.md. |
 
 Primary measurements, file counts, immutable locks, raw twenty leads, dynamic errors and prospective intervals appear in PROSPECTIVE_RESULTS.md. The separate conditioning and coverage scores are auxiliary and use fixed iid noise structure. Numerical and measured domains are distinct. The finite file-wise bootstrap intervals are exploratory across the several reported comparisons. The upstream training membership of the released backbone cannot be audited from these flow arrays.
+
+
+**局部方向校准。** 冻结 H+ 后，源验证矩阵修正降低 2.91% MSE，同容量错位回测重训降低 3.34%。整族留出和等样本量对照将圆柱结果归因范围缩小至下游训练覆盖。几何内高雷诺数留出也出现双采样间隔反转，各区间仅两条验证轨迹。相同自由度的错位局部方向在两处开发回放达到更低的真值辅助误差。当前证据支持训练覆盖敏感性，仍需检验合法输入能否在留出工况中识别方向互补。 [原始数据、反例和覆盖控制](utility_scope/direction_adaptation/RESULTS.md)

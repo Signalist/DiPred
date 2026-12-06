@@ -35,3 +35,6 @@ Archive the paired excess-risk and shared-time agreement objectives as predictor
 Keep evidence that signed correspondence improves the full-window source forecast of the matched free decoder. Archive the scalar signed coefficient and the coordinate reflection as main methods. Both the magnitude control and the stronger historical methods remain required. The source one-lag and already-used NTNU degradation prevent release to the unopened mesh records.
 
 Keep the gain over the stronger frozen history center as source-scoped evidence and preserve the matched temporal controls. Adaptive retention consistently improves short-lag error over the fixed-retention head by only several tenths of a percent. A nonnegative whole-window oracle has little external headroom, and both already scored facilities regress. Keep the prospective records unopened.
+
+
+保留局部响应的等秩真值诊断、正确回测的错位重训和样本量控制。归档矩阵响应与末四帧校验作为正式候选的证据。局部响应在同源上微幅改善整窗，短程增量和已使用设施仍有退化。继续保留独立确认轨迹未开启。 [方向与条件留出结果](utility_scope/direction_adaptation/RESULTS.md)

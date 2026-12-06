@@ -1,0 +1,20 @@
+sim_validation 240
+source_selection 60
+valid 72
+adapt_displaced 42 count    3.720000e+02
+mean     5.701430e-09
+std      2.095736e-08
+min      7.451858e-15
+25%      8.209642e-11
+50%      3.710840e-10
+75%      1.898827e-09
+max      2.345874e-07
+dtype: float64
+Traceback (most recent call last):
+  File "score_adaptation.py", line 143, in <module>
+    run(a.out, a.seeds, a.steps, a.arms)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_adaptation.py", line 125, in run
+    assert len(compared) == len(previous) == len(measured) and align
+AssertionError
