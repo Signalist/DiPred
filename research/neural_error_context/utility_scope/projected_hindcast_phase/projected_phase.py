@@ -231,7 +231,7 @@ def evaluate(index,pool,readout,helper,anchor):
     return raw, pd.DataFrame(energy), rotation_drift
 
 
-def report(raw,path,panel,anchor):
+def report(raw,path,panel,anchor,arms=ARMS,labels=LABELS):
     data = references(raw,panel)
     data = data[data.anchor.eq(anchor)]
     values = [*METRICS[:5],"fluctuation","fluct_corr"]
@@ -244,7 +244,7 @@ def report(raw,path,panel,anchor):
         level=["domain","stratum","arm"]).mean().to_csv(path/"absolute.csv")
     result = []
     for (domain,stratum),block in f.groupby(["domain","stratum"]):
-        for arm in ARMS:
+        for arm in arms:
             for ref in sorted(set(block.arm)-{arm}):
                 for metric in METRICS:
                     risk = paired(block[block.arm.isin((arm,ref))],metric,"arm",arm,ref)
@@ -254,15 +254,15 @@ def report(raw,path,panel,anchor):
     curve = data.groupby([*KEYS,"lead"]).mse.mean().groupby(
         level=["domain","rate","arm","stratum","lead"]).mean().reset_index()
     curve.to_csv(path/"curves.csv",index=False)
-    candidates = dict(LABELS)
+    candidates = dict(labels)
     if anchor == "strong_history":
         candidates["fixed"] = "Frozen strong history"
-        del candidates["strong_state_history"]
+        candidates.pop("strong_state_history",None)
     for (domain,rate,stratum), part in curve.groupby(["domain","rate","stratum"]):
         if domain in ("rayleigh_benard","source","numerical_cylinder"):
             t = part[part.arm.isin(candidates)].pivot(index="lead", columns="arm",values="mse")
             assert len(t)==20 and t.notna().all().all()
-            required = {*ARMS,"fixed","native","simple_refit"}
+            required = {*arms,"fixed","native","simple_refit"}
             assert required <= set(t.columns)
             labels = {k:v for k,v in candidates.items() if k in t.columns}
             render(t,labels,path/f"{domain}_{stratum}_r{rate}")
