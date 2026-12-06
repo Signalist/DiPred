@@ -52,3 +52,9 @@ The next question is whether lawful observed motion identifies a **useful signed
 The common-time experiment established an identifiable source effect of signed correspondence for the free decoder. This effect does not meet the source and external promotion criteria. The reflection constraint also failed to fix the dynamic gap. [Signed experiment data](utility_scope/signed_transfer/RESULTS.md)
 
 The next discriminating comparison is a causal residual-increment state versus a direct full-vector decoder from the same established center. Give each the same local covariates and history refit, and isolate whether the signed channel restores real one- and four-frame dynamics. Check complete physical MSE before introducing any extra dynamical objective.
+
+### Causal retained correction
+
+Causal carry improved one-frame increments over the matched head. Re-centering on the stronger frozen X-only forecast improved aggregate source point risk over both previous references. The existing measured and development counterexamples remain decisive. [State and direction evidence](utility_scope/residual_state/RESULTS.md)
+
+The next discriminating experiment is a local direction calibration trained on the observed-prefix error context and evaluated with whole-file holdouts. Measure how much a coherent alternative direction could recover on replay before spending more updates on scalar amplitude or memory. Keep the stronger frozen center and compare against the ordinary combinations on all 20 physical leads.

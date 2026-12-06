@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "verify_state.py", line 85, in <module>
+    verify(a.out, a.arms, a.steps, a.strong)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "verify_state.py", line 49, in verify
+    assert delta_batch < 2.5e-5, (arm, delta_batch)
+AssertionError: ('state_direct', 6.109476089477539e-05)

@@ -201,6 +201,16 @@
       "name": "Group Equivariant Convolutional Networks (Cohen and Welling)",
       "url": "https://proceedings.mlr.press/v48/cohenc16.html",
       "use": "Related spatial symmetry motivation. The current experiment uses a group average of coordinate-conjugate corrections on a single issued forecast. No official convolution library or weights reused."
+    },
+    {
+      "name": "Message Passing Neural PDE Solvers (Brandstetter et al.)",
+      "url": "https://arxiv.org/abs/2202.03376",
+      "use": "Related autoregressive stability and temporal bundling context. This experiment mutates only an additive correction state on a frozen issued trajectory. No teacher forcing on physical states, pushforward training code or external weights reused."
+    },
+    {
+      "name": "PDE-Refiner (Lippe et al.)",
+      "url": "https://arxiv.org/abs/2308.05732",
+      "use": "Related rollout error propagation and fidelity. The DiPred experiment holds the issued backbone fixed and tests physical correction memory without repeated solver or diffusion calls."
     }
   ]
 }

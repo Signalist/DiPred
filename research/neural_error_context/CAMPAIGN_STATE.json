@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "File-cross-fitted signed direction, free-vector controls and coordinate equivariance evaluated",
+  "phase": "Causal residual state and stronger history center tested, source gains separated from direction failure",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Signed information improved source full-window skill over matched history, magnitude and correspondence controls. Earlier strong neural models still win, and prior NTNU replays deteriorate. The 12 reserved mesh velocity records are unopened."
+    "scope": "The H+ adaptive readout improves full-window source risk versus the prior strong full-input readout and pure history. The original measured source still favors the ordinary learned combination and both previously used facilities regress. The 12 reserved mesh records remain unopened."
   },
-  "next_experiment": "Isolate the temporal credit assignment of the useful signed direction under an equal-parameter residual increment state, with independently refitted direct and history controls. Retain complete 20-frame losses, shared physical-time diagnostics and all costs.",
+  "next_experiment": "Test identified local correction direction rather than scalar strength. Evaluate prefix-conditional direction failure on full-file or family holdouts, keeping the stronger X-only center and same-window backbone issue fixed.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -89,7 +89,7 @@
       ]
     }
   },
-  "latest_bottleneck": "Direction availability is cohort dependent. Free signed conditioning adds source point skill but raises lag-one error and falls short of the older strong models. Verified coordinate reflection cannot close this gap.",
+  "latest_bottleneck": "Signed adaptive carry on a frozen stronger X-only center beats existing source references in aggregate, but short-lag gains over fixed carry are small. Its correction has nonpositive target alignment in most windows of both earlier external facilities.",
   "next_facility_freeze": {
     "git": "f1611c24",
     "sha256": "6c7cbee2ba28a5f8029482e74759e343de9ebc01bfc24b75a41e3060ecf098d1",
@@ -385,5 +385,25 @@
     "reflection_numeric_gain_vs_unreflected_pct": 0.041,
     "record": "utility_scope/signed_transfer/RESULTS.md",
     "disposition": "SOURCE_MECHANISM_ONLY_ARCHIVE_INITIAL_GEOMETRIC_CONSTRAINT"
+  },
+  "last_residual_state": {
+    "source_training_windows": 2199,
+    "source_validation_windows": 372,
+    "unique_trained_heads": 42,
+    "updates": 75600,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "total_new_native_denoises_for_fitting": 0,
+    "causal_full_source_lag1_gain_vs_direct_pct": 1.776,
+    "causal_full_source_lag1_gain_vs_fixed_half_pct": 0.526,
+    "stronger_anchor_full_source_gain_vs_h_pct": 2.053,
+    "stronger_anchor_full_source_gain_vs_previous_full_pct": 1.487,
+    "stronger_anchor_numeric_gain_vs_previous_full_pct": 3.82,
+    "stronger_anchor_sign_gain_vs_magnitude_pct": 1.821,
+    "disposition": "KEEP_SOURCE_GAIN_REFINE_TRANSFERRED_DIRECTION",
+    "record": "utility_scope/residual_state/RESULTS.md"
   }
 }
