@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+已完成 96 个同轨迹不同采样间隔的 20→20 窗口。调整采样使水槽上相对纯历史的输赢反转，数值圆柱却维持历史领先。现在检验固定基础预测的窗均值，回推图是否仍能改善真正的动态误差。[配对采样实验](utility_scope/sampling_transfer/RESULTS.md) · [去窗均控制登记](utility_scope/dynamic_isolation/PROTOCOL.md)
+
 两处冻结评价均已完成。后续把同一采集中最后观测帧固定，再改变 20 帧样本的间隔，检验主干相对历史的落后是否在短时距已存在。 [双设施结果](utility_scope/reverse_observer/FACILITIES.md)
 
 本轮从实测与预测参照的切分得到一个具体分叉：自参照在热对流有利于末五帧，在普通圆柱则增加误差。已在查看任一新设施的速度前固定所有 509 个依赖，两设施用同一批发布头分别报告文件等权物理误差。 [源数据、模型及匹配对照](utility_scope/reverse_observer/RESULTS.md) · [成对误差来源诊断](utility_scope/reverse_attribution/RESULTS.md)
