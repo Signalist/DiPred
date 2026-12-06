@@ -1,0 +1,3 @@
+# Repeat the exposure intervention on all four query bands
+
+The registered seed-42 screen finds a benefit of nearby source files in each of the four paired Reynolds bands at both sampling rates. Earlier three-seed evidence concerned just two high-tail files. Repeat the two zero-profile training designs in all four bands with seeds 7 and 109 at the original 900 updates. Use identical train and selection file masks and role identities. The matched count stays 2,087 training windows and 356 selection windows for every case. Retain per-seed risk and average only within original file and cadence before file-paired resampling. This is reproducibility on eight existing development trajectories, with no new confirmation targets.
