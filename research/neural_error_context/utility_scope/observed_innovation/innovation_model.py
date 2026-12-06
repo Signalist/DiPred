@@ -14,10 +14,11 @@ def steps_from(value, last):
 
 
 class InnovationForecast(nn.Module):
-    def __init__(self, mode, scale, width=12):
+    def __init__(self, mode, scale, width=12, persistent=False):
         super().__init__()
         self.mode = mode
         self.scale = scale
+        self.persistent = persistent
         self.measurement = nn.Conv2d(2, width, 5, stride=2, padding=2)
         self.feedback = nn.Conv2d(2, width, 3, stride=2, padding=1)
         self.issued = nn.Conv2d(14, width, 5, stride=2, padding=2)
@@ -79,9 +80,11 @@ class InnovationForecast(nn.Module):
         cues = self.encode_series(self.issued, physical)
         discrepancy = self.encode_series(self.feedback, ((native - selected) / self.scale).asinh())
         state = torch.cat([state] * len(anchors), 0)
+        initial = state
         out = []
         for frame, feature, native_signal in zip(selected.unbind(2), cues.unbind(1), discrepancy.unbind(1)):
-            state = self.update(state, feature, native_signal)
+            signal = native_signal + initial if self.persistent else native_signal
+            state = self.update(state, feature, signal)
             out.append(frame + self.velocity(self.correction, state, feature))
         forecasts = torch.stack(out, dim=2).split(len(q), dim=0)
         return dict(zip(anchors, forecasts)), state

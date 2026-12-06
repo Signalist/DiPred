@@ -20,15 +20,16 @@ from readout_data import FIT
 HERE = Path(__file__).resolve().parent
 SCREEN = HERE / "screen"
 AUXILIARY = .15
+INITIAL_MODEL_SHA = "80925c0c6a5fc428344aa23a449afcc63c3077ee67ba58aeef0065aab7fdb438"
 
 
 def take(data, select):
     return tuple(data[k][select] for k in ("x", "h", "combo", "native", "y"))
 
 
-def run_arm(pool, frame, receipt, mode, seed, budget, root, scale):
+def run_arm(pool, frame, receipt, mode, seed, budget, root, scale, persistent):
     torch.manual_seed(seed)
-    model = InnovationForecast(mode, scale).cuda()
+    model = InnovationForecast(mode, scale, persistent=persistent).cuda()
     opt = torch.optim.AdamW(model.parameters(), lr=.0015, weight_decay=.0005)
     draws = draw_schedule(frame, seed, source_balanced=True)
     key = hashlib.sha256()
@@ -79,7 +80,8 @@ def run_arm(pool, frame, receipt, mode, seed, budget, root, scale):
         code=digest(Path(__file__)), model=digest(HERE / "innovation_model.py"), weight=digest(dest),
         mode=mode, seed=seed, windows=len(frame), updates=budget, trainable=sum(p.numel() for p in model.parameters()),
         draw_hash=key.hexdigest(), draw_count=dict(tally), velocity_scale=scale,
-        auxiliary_weight=AUXILIARY, valid_used_for_selection=False, new_native_calls=0, data=receipt,
+        auxiliary_weight=AUXILIARY, persistent_observation=persistent,
+        valid_used_for_selection=False, new_native_calls=0, data=receipt,
     ), indent=2) + "\n")
 
 
@@ -87,8 +89,11 @@ def restore(root, seed, mode):
     p = root / str(seed) / f"{mode}.pt"
     saved = json.loads(p.with_suffix(".json").read_text())
     assert saved["weight"] == digest(p) and saved["mode"] == mode
-    assert saved["model"] == digest(HERE / "innovation_model.py")
-    net = InnovationForecast(mode, saved["velocity_scale"]).cuda().eval()
+    persistent = saved.get("persistent_observation", False)
+    expected = digest(HERE / "innovation_model.py")
+    allowed = (expected,) if persistent else (expected, INITIAL_MODEL_SHA)
+    assert saved["model"] in allowed
+    net = InnovationForecast(mode, saved["velocity_scale"], persistent=persistent).cuda().eval()
     net.load_state_dict(torch.load(p, map_location="cpu"))
     return net, saved
 
@@ -103,7 +108,7 @@ def main(a):
     assert scale > 1e-5
     for m in a.arms:
         for seed in a.seeds:
-            run_arm(pool, frame, receipt, m, seed, a.steps, a.output, scale)
+            run_arm(pool, frame, receipt, m, seed, a.steps, a.output, scale, a.persistent_observation)
 
 
 if __name__ == "__main__":
@@ -112,4 +117,5 @@ if __name__ == "__main__":
     p.add_argument("--arms", nargs="+", choices=MODES, default=MODES)
     p.add_argument("--seeds", nargs="+", type=int, default=(42,))
     p.add_argument("--steps", type=int, default=900)
+    p.add_argument("--persistent-observation", action="store_true")
     main(p.parse_args())

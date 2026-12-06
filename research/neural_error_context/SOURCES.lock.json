@@ -262,6 +262,11 @@
       "name": "PDE-Refiner (Lippe et al.)",
       "url": "https://arxiv.org/abs/2308.05732",
       "use": "Related rollout error propagation and fidelity. The DiPred experiment holds the issued backbone fixed and tests physical correction memory without repeated solver or diffusion calls."
+    },
+    {
+      "name": "KalmanNet: Neural Network Aided Kalman Filtering for Partially Known Dynamics (Revach et al.)",
+      "url": "https://arxiv.org/abs/2107.10043",
+      "use": "Nearby predict-then-update filtering architecture. The DiPred experiment learns one spatial state transition across observation and forecast and contrasts real innovations with matched motion, absolute-value and displaced cues. No state-space matrices, target gains, code or weights reused."
     }
   ]
 }

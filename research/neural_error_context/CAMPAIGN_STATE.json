@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Local complementarity screens show sampling sensitivity and no independent aligned-error gain",
+  "phase": "Causal observed innovation is measurable; persistent state access does not improve the strongest physical forecasts",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Three seeds and eight used numerical cylinder development files replicate benefits of neighbouring training conditions. Observed distance profiles fail to restore a blocked condition. The 12 independent confirmation records remain closed."
+    "scope": "Signed observed innovation improves one-step prediction on development cylinders. Persistent state access increases its influence at late leads but yields no joint advantage over matched controls and strong forecasts. The 12 independent confirmation records remain closed."
   },
-  "next_experiment": "Rebuild a genuinely history-only pipeline with the same signed spatial-lead head, supervision, matched source counts and original file conditions, including its centre, tangent and feature-cache identities. Contrast it with the single DiPred-conditioned pipeline at the same four condition gaps and the same observed-error support. Measure where DiPred adds independent physical and dynamic value before modifying the coverage representation again or opening reserved velocities.",
+  "next_experiment": "Test whether observation-only identifiable error types carry task-aligned information for the true residuals after fixed probabilistic-backbone combinations and strong history. Match capacity, observation perturbation statistics and file splits. Score only actual complete forecasts and keep the independent velocities closed.",
   "external_history": {
     "earlier_corrector_score": [
       12,
@@ -809,5 +809,56 @@
     "independent_confirmation_opened": 0,
     "disposition": "ARCHIVE_FIXED_HINDCAST_GATING_TRY_SHARED_OBSERVED_INNOVATION_STATE",
     "receipt": "utility_scope/local_complementarity/RESULTS.md"
+  },
+  "last_observed_innovation": {
+    "initial_protocol_commit": "bca28685",
+    "persistent_protocol_commit": "67907c41",
+    "gradient_protocol_commit": "0410c3e0",
+    "seeds": [
+      42
+    ],
+    "heads": 8,
+    "trainable_parameters_per_head": 11356,
+    "optimizer_updates": 7200,
+    "fit_windows": 2199,
+    "development_windows": 372,
+    "development_original_files": 63,
+    "draws_per_fit": 5400,
+    "source_draws_per_fit": 2700,
+    "physical_future_lead_rows": [
+      89280,
+      89280
+    ],
+    "preupdate_observed_lead_rows": [
+      42408,
+      42408
+    ],
+    "initial_observation_gain_vs_motion_pct": {
+      "source": -6.2827,
+      "numerical_cylinder": 22.4896
+    },
+    "source_ordinary_gain_vs_frozen_pct": [
+      -9.5088,
+      -11.0471
+    ],
+    "source_ordinary_gain_vs_motion_pct": [
+      0.4155,
+      -0.8959
+    ],
+    "source_ordinary_gain_vs_reset_pct": [
+      0.9177,
+      4.7057
+    ],
+    "persistent_history_gain_vs_frozen_cylinder_pct": -9.92535,
+    "history_late_state_effect_energy_multiplier": {
+      "source": 112.8,
+      "numerical_cylinder": 352.0
+    },
+    "fixed_weight_gradient_rows": 168,
+    "new_native_calls_for_training": 0,
+    "denoises_per_issue": 4,
+    "independent_confirmation_opened": 0,
+    "disposition": "ARCHIVE_OBSERVED_INNOVATION_AND_STATE_RETENTION_PROBE_TASK_ALIGNED_ERROR_TYPES",
+    "receipt": "utility_scope/observed_innovation/RESULTS.md"
   }
 }

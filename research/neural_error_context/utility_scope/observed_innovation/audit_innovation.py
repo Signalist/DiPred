@@ -1,6 +1,8 @@
 """Verify causality and one-trajectory physical parity on real development windows."""
 
+import argparse
 import json
+from pathlib import Path
 import time
 
 import numpy as np
@@ -55,16 +57,16 @@ def audit(online, pool, role, ids):
                 a100_ms=timing(online, x))
 
 
-def main():
+def main(root):
     native_defaults()
     sim, _ = real_samples()
-    models = {k: InnovationIssue(SCREEN, "signed", k) for k in ANCHORS}
+    models = {k: InnovationIssue(root, "signed", k) for k in ANCHORS}
     rows = []
     for role, keep in (("sim_validation", sim), ("source_selection", list(range(4)))):
         pool, *_ = load_pool((role,))
         for net in models.values():
             rows.append(audit(net, pool, role, keep))
-    dest = HERE / "issue_audit.csv"
+    dest = (HERE if root == SCREEN else root) / "issue_audit.csv"
     pd.DataFrame(rows).to_csv(dest, index=False)
     dest.with_suffix(".json").write_text(json.dumps(dict(
         observe_predicts_each_x_before_assimilation=True, issued_prefix_causal_in_physical_lead=True,
@@ -74,4 +76,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output", type=Path, default=SCREEN)
+    main(p.parse_args().output.resolve())

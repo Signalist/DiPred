@@ -29,6 +29,7 @@ def verify_models(root, control):
         assert model["updates"] == 900 and model["windows"] == 2199
         assert model["draw_count"]["source"] == 2700 and sum(model["draw_count"].values()) == 5400
         assert model["new_native_calls"] == 0 and not model["valid_used_for_selection"]
+        assert model.get("persistent_observation", False) == (root.name == "persistent")
         assert model["draw_hash"] == control["sampled_draws_sha"]
         signatures.add(model["draw_hash"])
         params.add(model["trainable"])
@@ -62,8 +63,8 @@ def verify_forecasts(root):
     assert len(list(root.glob("*.png"))) == 12
 
 
-def audit():
-    file = HERE / "issue_audit.csv"
+def audit(root):
+    file = (HERE if root.resolve() == SCREEN else root) / "issue_audit.csv"
     steps = pd.read_csv(file)
     note = read(file.with_suffix(".json"))
     assert len(steps) == 4 and steps.windows.sum() == 24
@@ -79,5 +80,5 @@ if __name__ == "__main__":
     control = read(HERE.parent / "local_complementarity/balanced/42/local_dynamic.json")
     verify_models(a.output, control)
     verify_forecasts(a.output)
-    audit()
+    audit(a.output)
     print("Verified fixed draws, observed and future physical leads, causal issue and state-only energy.")
