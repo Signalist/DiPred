@@ -1,0 +1,19 @@
+{
+  "arm": "direct",
+  "parameters": 10250,
+  "physical_leads": 5040,
+  "products": {
+    "physical_leads.csv.gz": "0be1218d79427d7a5f937b1d55deea74b6a215d3bd81a72f26bb35b1ff4ed00d",
+    "step240.pt": "ee66a0069a115b8d0fd9a46c10d7705c667f5ee0a647cc7c240e48ec06002b20",
+    "step480.pt": "29c509309463a46e18ca3922dfc03562fd24144cdf9245ca2adf2357fff92620",
+    "step600.pt": "2d1b34e6b16f6d94ed5f04fb32a3e26364e21c617e688389e059cd739984a481",
+    "train.csv": "91c62199d67a024550ef27c2ee4b120f77f6be9cfca6078bb8908c9125809bd2"
+  },
+  "seed": 42,
+  "step4_gradients": {
+    "query_gradient": 0.0005890409229323268,
+    "support_gradient": 0.00026398675981909037
+  },
+  "updates": 600,
+  "zero_readout_at_initialization": true
+}

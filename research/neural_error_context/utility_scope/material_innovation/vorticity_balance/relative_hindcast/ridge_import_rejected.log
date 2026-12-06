@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "run_hindcast.py", line 10, in <module>
+    from sklearn.linear_model import Ridge
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/__init__.py", line 82, in <module>
+    from .base import clone
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/base.py", line 17, in <module>
+    from .utils import _IS_32BIT
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/utils/__init__.py", line 23, in <module>
+    from .class_weight import compute_class_weight, compute_sample_weight
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/utils/class_weight.py", line 7, in <module>
+    from .validation import _deprecate_positional_args
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/utils/validation.py", line 26, in <module>
+    from .fixes import _object_dtype_isnan, parse_version
+  File "/usr/local/lib/python3.8/dist-packages/sklearn/utils/fixes.py", line 28, in <module>
+    from pkg_resources import parse_version  # type: ignore
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 3260, in <module>
+    def _initialize_master_working_set():
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 3234, in _call_aside
+    f(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 3272, in _initialize_master_working_set
+    working_set = WorkingSet._build_master()
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 572, in _build_master
+    ws = cls()
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 565, in __init__
+    self.add_entry(entry)
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 621, in add_entry
+    for dist in find_distributions(entry, True):
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 2096, in find_on_path
+    for dist in factory(fullpath):
+  File "/usr/local/lib/python3.8/dist-packages/pkg_resources/__init__.py", line 2154, in distributions_from_metadata
+    if len(os.listdir(path)) == 0:
+PermissionError: [Errno 13] Permission denied: '/usr/local/lib/python3.8/dist-packages/h5py-3.11.0.dist-info'

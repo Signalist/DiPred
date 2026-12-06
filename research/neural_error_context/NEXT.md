@@ -304,3 +304,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已完成训练底座四格与严格 Native 消融
 
 目标和条件只在训练分开，所有四格统一用部署底座评价。全拟合目标是主效应，目标与条件匹配还有显著交互。追加 13 文件中，完整预测比严格零 Native 的等容量重训低 5.04%，比同底座历史替代低 1.01%；后者在 0.02 低 1.81%，在 0.04 低 0.52% 且区间跨零。下一项固定同一套全拟合强 Native 与强历史参考。按过去 20 帧的多个合法截点，预测已观测后缀，对比真实回测有符号误差、范数与错配向量。用两条强点的实际未来残差训练有符号空间修正，并检验短回测能否提升相对固定 Native、纯历史、经验权重和等容量普通直接头的收益，特别保留粗时距的失败例。Caltech Re 1890 的实测可见片段换算时距 0.08267 秒，与已训练时距不同，作为独立压力测试单列。12 条独立确认文件处于封存状态。 [配对结果与完整曲线](utility_scope/material_innovation/vorticity_balance/reference_exposure_factorial/RESULTS.md) · [外部观测时钟](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
+
+### 已完成强 Native／历史混合与短回测的匹配控制
+
+在同设施 13 条追加文件，两个冻结强点的源拟合混合相对 Native-aware 强点低 4.07%。新增正交原始观测修正较固定混合低 1.46%，三个种子均改善，去窗均动态 MSE 低 1.45%，首帧高 0.61% 且区间跨零。正交符号头与原始观测、普通直接头的整窗差接近零。下一项检验一次合法观察内适应能否直接改变剩余残差方向。先在已用源文件训练一个前缀长度可变的物理速度头，在互不重叠的截点预测短后缀，用真实已观测误差更新少量共享参数；把更新用于两条已冻结的强预测之上的正交残差条件。内层只读取当前 X，同一预算重训无适应和小型经验模型，并用分离的留出文件的完整20帧、首帧预算及共同物理时间评价。独立确认 12 条仍封存。 [实验、原始数据与完整曲线](utility_scope/material_innovation/vorticity_balance/relative_hindcast/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The training-reference factorial identifies target alignment and a matching interaction. The frozen corrected Native stack beats a retrained strictly historical stack on the same-facility extension.",
+  "phase": "The fixed Native/history blend and an orthogonal residual improve the same-facility extension. Signed short hindcast context has no independent benefit over raw observation and direct controls.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -1675,5 +1675,22 @@
     "explicit_head_gain_dt004_pct": 0.52394,
     "independent_confirmation_opened": 0,
     "disposition": "KEEP_MATCHED_NATIVE_AND_STRICT_HISTORY_ANCHORS_TEST_OBSERVED_SUPPORT_UTILITY"
+  },
+  "relative_hindcast": {
+    "receipt": "utility_scope/material_innovation/vorticity_balance/relative_hindcast/transfer/receipt.json",
+    "source": "utility_scope/material_innovation/vorticity_balance/relative_hindcast/results/receipt.json",
+    "files": 13,
+    "windows": 52,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "orthogonal_raw_mse": 0.002474971,
+    "orthogonal_raw_gain_over_fit_blend_pct": 1.459199,
+    "orthogonal_raw_gain_over_strong_native_pct": 5.46876,
+    "orthogonal_raw_gain_over_strict_history_pct": 10.236053,
+    "independent_confirmation_opened": 0,
+    "disposition": "KEEP_ORTHOGONAL_REFERENCE_ARCHIVE_PASSIVE_SIGNED_CONTEXT_TEST_WITHIN_OBSERVATION_ADAPTATION"
   }
 }

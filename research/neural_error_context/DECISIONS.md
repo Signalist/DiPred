@@ -177,3 +177,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，残差目标交叉与严格零 Native 重训
 
 保留全拟合底座和共用输入的训练匹配证据。把独立校准的严格零 Native 残差头视为新的强历史参照，它已超过上一轮 Native 冻结点 1.13%。完成匹配重训后，Native 的端到端贡献在两时距均存在，同底座的显式贡献主要出现在密时距。优先在真实可见的短回测上实验能否估计这项互补收益，继续保留经验组合及普通直接神经对照。 [配对结果与完整曲线](utility_scope/material_innovation/vorticity_balance/reference_exposure_factorial/RESULTS.md) · [外部观测时钟](utility_scope/material_innovation/vorticity_balance/external_cylinder/RESULTS.md)
+
+### 2026-12-06，强 Native 与历史组合后的回测检验
+
+保留冻结共混和额外正交残差的可复核整窗改善，归档当前被动读取短回测符号的独立贡献主张。过去的目标误差差值回归未稳定带来优于固定 Native 的切换收益。下一轮把竞争假设改为观察内的有限参数适应，并与无适应和同支持的经验拟合比较，同时保留正交读出为固定强参照。 [实验、原始数据与完整曲线](utility_scope/material_innovation/vorticity_balance/relative_hindcast/RESULTS.md)
