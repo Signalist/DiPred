@@ -145,3 +145,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 2026-12-06，同次去噪更新方向与自由状态
 
 归档在冻结各半点上读出已有 66、33、0 阶段差的路线。局部真值上限促成完整实测缓存的等参神经复核。正式 MSE、空间错配、同能量和离线调幅的结果未支持有序阶段独立改善，且首帧已有退化。保留一次四去噪的实际推理入口及两个训练预算。相邻噪声差在当前确定性采样中只是相邻 clean 差的缩放。运算坐标更换缺少新的检验价值，下一轮检验首次调用的隐藏空间是否保留了 clean99 压缩掉的物理状态。 [完整结果](utility_scope/residual_analogues/neural/stage_innovation/RESULTS.md)
+
+### 2026-12-06，首先去噪隐藏特征及物理时钟
+
+归档首次 clean99 加上原卷积分块隐藏对比后的固定各半点读出。两预算、同参控制、首帧方向和等能量均未支持晋级。新方向转向已用受控圆柱中有真实坐标的涡量输运缺陷，作为物理提前量的条件状态。九文件的观测预检已确定真实共享格点与时钟，已验证时间差分对相对判断的影响。暂不引入拟合扩散模型，优先在共同物理时钟上筛选真实未来速度误差的可识别部分。 [隐藏方向](utility_scope/residual_analogues/neural/early_hidden/RESULTS.md) · [输运预检](utility_scope/material_innovation/vorticity_balance/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured ordered denoising differences and free recurrent states lack an independent gain over the fixed midpoint and matched phase controls",
+  "phase": "Early denoiser hidden contrasts also fail matched measured controls. Used controlled-cylinder histories establish a cadence-sensitive vorticity-balance preflight.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Measured ordered states improve on SimpleRes but do not give a supported gain over the frozen midpoint or synchronized controls. Matching correction norms does not restore a stage-specific advantage. The first physical forecast frame already worsens."
+    "scope": "First-stage readout-contrast correction gives no independent measured gain after phase and output-energy matching. A distinct pressure-free vorticity diagnostic is feasible on the numerical controlled-cylinder grid, with observed timing effects quantified."
   },
-  "next_experiment": "Compare first-call hidden channels with their own clean99 projection and spatially mismatched controls at the frozen midpoint on matched measured 20-to-20 issues. Capture features during the original four calls and keep the twelve independent confirmation files sealed.",
+  "next_experiment": "Test signed vorticity-transport imbalance as a predictor of physical-velocity residuals at shared clock times in controlled-cylinder development files. Compare fixed strong midpoint, matched shifted defects and motion-only alternatives. Keep the twelve independent confirmation files sealed.",
   "finest_residual_visibility": {
     "auxiliary_contrast_gain_percent": 21.83,
     "unaltered_contrast_official_gain_percent": -1.35,
@@ -1457,5 +1457,36 @@
     "new_backbone_denoises_for_training": 0,
     "independent_confirmation_opened": 0,
     "disposition": "ARCHIVE_ORDERED_CLEAN_UPDATE_STATE_AND_TEST_EARLY_HIDDEN_CONTENT"
+  },
+  "last_early_native_hidden_contrast": {
+    "report": "utility_scope/residual_analogues/neural/early_hidden/RESULTS.md",
+    "fit_windows": 899,
+    "development_windows": 60,
+    "development_files": 15,
+    "seed": 42,
+    "neural_heads": 6,
+    "updates": 2880,
+    "neural_mse_gain_simple_pct": 4.296798,
+    "neural_mse_gain_midpoint_pct": -0.452244,
+    "neural_gain_first_pct": -4.5437,
+    "equalized_gain_first_pct": -1.884747,
+    "scorer_denoises_per_issue": 4,
+    "date": "2026-12-06",
+    "confirmation_opened": 0,
+    "disposition": "ARCHIVE_FIRST_CALL_READOUT_CONTRAST"
+  },
+  "last_observed_vorticity_balance": {
+    "preflight": "utility_scope/material_innovation/vorticity_balance/RESULTS.md",
+    "used_numerical_files": 9,
+    "observed_windows": 36,
+    "common_clock_rows": 144,
+    "observed_common_clock_advective_gain_percent": [
+      35.549321,
+      -21.342657
+    ],
+    "common_clock_absolute_balance_wide_increase_pct": 5.638685,
+    "future_targets_read": 0,
+    "independent_confirmation_opened": 0,
+    "disposition": "TEST_FUTURE_RESIDUAL_ASSOCIATION_WITH_STENCIL_AND_MOTION_CONTROLS"
   }
 }
