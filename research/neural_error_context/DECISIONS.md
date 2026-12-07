@@ -327,3 +327,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 固定数值幅值对照，归档当前四状态增量
 
 先前较弱成对参照上的快时距优势已复算，强点上的匹配实验未复现。保留等数据量校准为竞争参照，不追加这个四状态头的种子。切换到同一更强纯历史参考，区分 Native 预测窗均与去窗均时序输入的贡献。 [证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)
+
+### 归档当前回测状态的独立整窗主张
+
+慢时距保留 Native 动态输入的机制证据，用原件及 Reynolds 组两种区间。实际三读出与纯历史需要继续作强竞争参照。局部回测自由头和状态增量都退化，停止此结构加种子。下一项优先量化误差方向失配由时间段外推还是原件改变所致。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)

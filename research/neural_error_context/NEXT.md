@@ -470,3 +470,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在相同强历史参考上拆开 Native 窗均与动态
 
 直接从现有数值缓存读取单轨迹 Native，为训练中段取得相同发布纯历史读出的平均预测。固定同一历史参考与匹配预测头，分别使用原生查询、只替换窗均后保留 Native 动态、只替换去窗均动态后保留 Native 窗均，以及全纯历史查询。保持原件留出、完整 20 帧、同等训练覆盖，以发布三读出和此次幅值校准作竞争参照。12 条独立确认保持封存。本项尚未发报。 [上一轮证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)
+
+### 等预算分开原件跨时间与跨原件的方向迁移
+
+固定已发最强 V 与 38、956 两个端点评价，新增 120、300、500、700 保留为合法有监督的开发时间段。在严格外折与添加留出同一原件的中段监督之间保持文件数、更新、每次时距和端点目标相同。首次主指标保留全部 20 帧，另外报告状态增量相对真余差的有符号内积与能量。看到评估同原件的训练是离线归因，真正的外折部署结果独立报告。独立确认仍封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)

@@ -20,6 +20,9 @@ from score_external import GZIP
 from train_prefix import configure
 
 OUT = ROOT/"fit"
+DIFFERENCE = ROOT/"context_difference"
+INITIAL_TRAINER = "82a1bb741d93c46fb8fc52cc074a4f1cb1ee019d1729251acb0d8c095af5dbfd"
+INITIAL_MODEL = "89378fe33c20fdd1ca4c4855e9ff7b88778b18c42f07a31131499bc72bbdc68b"
 STEPS = (160,480)
 CENTER = "full_ensemble"
 HISTORY = "strict_full_ensemble"
@@ -59,7 +62,7 @@ def subset(old,new,ids,more):
                 rows=pd.concat((old["rows"].iloc[ids],new["rows"].iloc[more]),ignore_index=True))
 
 
-def train_model(p, arm, seed, order, folder, stamp):
+def train_model(p, arm, seed, order, folder, stamp, difference):
     folder.mkdir(parents=True,exist_ok=True)
     saved = folder/"receipt.json"
     if saved.exists():
@@ -68,7 +71,7 @@ def train_model(p, arm, seed, order, folder, stamp):
         assert all(sha_file(folder/k)==v for k,v in old["products"].items())
         return
     torch.manual_seed(seed)
-    net = LocalContextOperator().cuda()
+    net = LocalContextOperator(difference).cuda()
     optimizer = torch.optim.AdamW(net.parameters(),lr=.0008,weight_decay=.001)
     log=[]
     for j,idx in enumerate(order,1):
@@ -101,10 +104,10 @@ def train_model(p, arm, seed, order, folder, stamp):
         products={p.name:sha_file(p) for p in folder.iterdir() if p!=saved}))
 
 
-def restore(folder,j):
+def restore(folder,j,difference=False):
     weight = folder/f"step{j}.pt"
     assert sha_file(weight)==read_json(folder/"receipt.json")["products"][weight.name]
-    net = LocalContextOperator().cuda().eval()
+    net = LocalContextOperator(difference).cuda().eval()
     net.load_state_dict(torch.load(weight,map_location="cpu",weights_only=True))
     return net
 
@@ -119,18 +122,23 @@ def predict(net,source,held,arm):
     return torch.cat(out)
 
 
-def run(seed,audit):
+def run(seed,audit,difference=False):
     configure()
     old,new,note = datasets()
-    output = OUT/str(seed)
+    output = (DIFFERENCE if difference else OUT)/str(seed)
+    arms = ARMS[:-1] if difference else ARMS
+    protocol = "DIFFERENCE_PROTOCOL.md" if difference else "FIT_PROTOCOL.md"
     output.mkdir(parents=True,exist_ok=True)
     definition = output/"definition.json"
     spec = dict(code=sha_file(__file__), model=sha_file(inspect.getfile(LocalContextOperator)),
-                protocol=sha_file(ROOT/"FIT_PROTOCOL.md"),issued=sha_file(ISSUE),
+                protocol=sha_file(ROOT/protocol),issued=sha_file(ISSUE),
                 data_registration=sha_file(REGISTER),target=sha_file(TARGET),previous=note,
-                seed=seed,folds=[list(g) for g in FOLDS],arms=list(ARMS),steps=list(STEPS))
+                seed=seed,folds=[list(g) for g in FOLDS],arms=list(arms),steps=list(STEPS))
     if definition.exists():
-        assert read_json(definition)==spec
+        prior = read_json(definition)
+        if not difference and (prior["code"],prior["model"]) == (INITIAL_TRAINER,INITIAL_MODEL):
+            spec.update(code=INITIAL_TRAINER,model=INITIAL_MODEL)
+        assert prior==spec
     else:
         write(definition,spec)
     stamp = sha_file(definition)
@@ -146,20 +154,26 @@ def run(seed,audit):
         p = inputs(old,h)
         for label,v in old["refs"].items():
             scores.extend(readouts(p,v[h],label,0,seed,"numerical",fold))
-        for arm in ARMS:
+        for arm in arms:
             if audit:
-                net = LocalContextOperator().cuda()
+                net = LocalContextOperator(difference).cuda()
                 delta,state = net(*(v[:2] for v in source["features"]),arm)
                 assert delta.count_nonzero().item()==0 and state.isfinite().all()
                 (source["c"][:2]+delta-source["y"][:2]).square().mean().backward()
                 assert net.output.weight.grad.norm().item()>0
+                if difference:
+                    example,error,query,direct = (v[:2] for v in source["features"])
+                    with torch.no_grad():
+                        net.output.weight.normal_()
+                        null,_ = net(example,torch.zeros_like(error),query,direct,arm)
+                        assert null.count_nonzero().item()==0
                 print(fold,arm,"verified finite zero increment and gradient",flush=True)
                 continue
             folder = output/str(fold)/arm
-            train_model(source,arm,seed,order,folder,stamp)
+            train_model(source,arm,seed,order,folder,stamp,difference)
             receipt[str(folder.relative_to(output))] = sha_file(folder/"receipt.json")
             for j in STEPS:
-                y = predict(restore(folder,j),old,h,arm)
+                y = predict(restore(folder,j,difference),old,h,arm)
                 scores.extend(readouts(p,y,arm,j,seed,"numerical",fold))
                 parts.extend(terms(p,old["c"][h].cpu(),y,arm,j,seed,fold))
             print(seed,fold,arm,"fit and evaluated",flush=True)
@@ -182,5 +196,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--audit",action="store_true")
+    parser.add_argument("--difference",action="store_true")
     args=parser.parse_args()
-    run(args.seed,args.audit)
+    run(args.seed,args.audit,args.difference)

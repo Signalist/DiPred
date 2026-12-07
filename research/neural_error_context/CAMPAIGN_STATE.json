@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The numerical 20-to-20 cylinder screen did not reproduce recurrence gains with a matched six-window readout. Three calibration seeds improved over the new parallel readout while remaining behind the released full-band point estimate.",
+  "phase": "Three numerical seeds isolate a slow-cadence Native temporal feature effect, while the strongest frozen release remains ahead. A learned local observed-error operator and its state-only correction both lose to that actual release; its state-only direction reverses on held originals.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "On already scored numerical cylinders, test the independent value of the Native future temporal field with matched raw, mean, dynamic, and pure-history query retrains from the same stronger history reference. Use cached Native, equal source windows, and the released three-readout field average for the strongest comparison. Keep the twelve independent originals sealed.",
+  "next_experiment": "On the same scored cylinder originals and disjoint clocks, hold out the original endpoints and contrast an equal-budget operator exposed to disjoint periods of the evaluation original with one trained only on other originals. Treat the same-original arm as an offline attribution test and retain the full-band released point and the independent 12-file seal. Test whether direction failure is primarily cross-original transfer or persists across time periods within the same original.",
   "finest_residual_visibility": {
     "auxiliary_contrast_gain_percent": 21.83,
     "unaltered_contrast_official_gain_percent": -1.35,
@@ -2660,5 +2660,46 @@
       -2.79
     ],
     "offline_segment_oracle_vs_released_ensemble_gain_pct": -5.4273
+  },
+  "numerical_native_window_components": {
+    "results": "utility_scope/material_innovation/vorticity_balance/native_window_components/RESULTS.md",
+    "status": "REPLICATED_SLOW_NATIVE_FEATURE_SIGNAL_BELOW_STRONG_RELEASE",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "development_originals": 16,
+    "training_updates": 25920,
+    "new_native_denoises_training": 0,
+    "new_native_denoises_online_audit": 8,
+    "new_confirmation_opened": 0,
+    "slow_native_dynamics_vs_history_mse_pct": 3.933746,
+    "slow_native_dynamics_vs_history_decentered_mse_pct": 3.514348,
+    "slow_native_dynamics_vs_history_lag4_pct": 5.942505,
+    "slow_native_dynamics_no_support_vs_history_decentered_mse_pct": 2.71014,
+    "full_query_vs_actual_release_mse_pct": -23.472221
+  },
+  "released_point_local_observed_error_operator": {
+    "results": "utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md",
+    "status": "CONDITIONAL_STATE_DIRECTION_FAILS_ON_HELD_ORIGINALS",
+    "seeds": [
+      42
+    ],
+    "new_training_windows": 128,
+    "new_native_denoises_training": 512,
+    "new_native_denoises_online_audit": 16,
+    "training_updates": 10080,
+    "new_confirmation_opened": 0,
+    "free_operator_vs_actual_release_mse_pct": -12.123302,
+    "state_difference_vs_actual_release_mse_pct": -13.975906,
+    "state_difference_source_direction_cosines": [
+      0.19349058,
+      0.3172997
+    ],
+    "state_difference_held_direction_cosines": [
+      -0.00611208,
+      -0.0159539
+    ]
   }
 }

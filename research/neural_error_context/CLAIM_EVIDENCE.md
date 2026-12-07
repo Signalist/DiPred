@@ -293,3 +293,11 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 强数值圆柱点上的四状态与幅值
 
 在原件留出和整窗物理 MSE 下，新增四状态在种子 42 落后匹配六窗并行 4.50%，也落后同一 Native 单轨迹上的已发布三读出 26.35%。真实调幅复核三个种子后仍落后冻结单读出 2.79%。离线逐窗分段真值比例也未补足四状态方向到三读出的差距。证据只覆盖已使用数值原件与本轮的状态实现。 [证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)
+
+### 数值慢时距的主干帧间效应
+
+三种子在匹配历史查询后的慢时距去均和 lag4 降幅 3.51% 和 5.94%。按 Reynolds 组重采样仍跨零，去掉短回测保留了大部分效应，全部新头落后于冻结三读出全频带。 [证据和复现](utility_scope/material_innovation/vorticity_balance/native_window_components/RESULTS.md)
+
+### 在真实发布强点上，回测状态的方向跨原件失配
+
+固定真实 V，观察短回测求解的自由头在留出高 12.12%，抵消直接查询分支后高 13.98%。状态增量在训练原件对齐为正，在两个留出时距都转负，留出真值的非负整窗最优比例也仅能恢复约 0.30% 和 1.38%。单种子未证明对其它表征普遍成立。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)

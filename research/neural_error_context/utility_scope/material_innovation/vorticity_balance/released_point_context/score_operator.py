@@ -6,7 +6,7 @@ from PIL import Image
 
 from acquire_poitiers import sha_file, write
 from analyze_alignment import render
-from fit_operator import ARMS, CENTER, HISTORY, OUT as FIT, ROOT, STEPS
+from fit_operator import ARMS, CENTER, DIFFERENCE, HISTORY, OUT as FIT, ROOT, STEPS
 from score_components import PREVIOUS, checked, views
 from score_coverage import compare
 from score_external import METRICS
@@ -22,8 +22,8 @@ PAIRS = [("solve_aligned",r) for r in (*ARMS[1:],*REF)]
 PAIRS.extend((a,r) for a in ARMS[1:] for r in (CENTER,HISTORY))
 
 
-def main(seed):
-    saved = FIT/str(seed)
+def main(seed,difference=False):
+    saved = (DIFFERENCE if difference else FIT)/str(seed)
     raw = checked(saved,"physical_leads.csv.gz")
     terms = checked(saved,"signed_leads.csv.gz")
     previous = PREVIOUS/str(seed)
@@ -38,7 +38,15 @@ def main(seed):
     scale = prior[prior.arm.eq("global_scale") & prior.checkpoint.eq(600)]
     assert len(scale)==64*20
     data = pd.concat((raw,scale.assign(checkpoint=0)),ignore_index=True)
-    dest = ROOT/"score"/str(seed)
+    pairs = PAIRS
+    if difference:
+        free = checked(FIT/str(seed),"physical_leads.csv.gz")
+        extra = free[free.arm.isin(("solve_aligned","solve_blank"))].copy()
+        extra["arm"] = extra.arm.map({"solve_aligned":"free_aligned","solve_blank":"free_blank"})
+        data = pd.concat((data,extra),ignore_index=True)
+        pairs = [(a,b) for a,b in pairs if "solve_blank" not in (a,b)]
+        pairs += [("solve_aligned",k) for k in ("free_aligned","free_blank")]
+    dest = (DIFFERENCE if difference else ROOT)/"score"/str(seed)
     dest.mkdir(exist_ok=True,parents=True)
     reports = []
     for view,frame,metrics in views(data):
@@ -46,7 +54,7 @@ def main(seed):
             subset = frame[frame.checkpoint.isin((0,step))]
             q = subset.assign(clock=subset.rate,label=subset.arm).groupby(
                 ["domain","group","file","clock","label"],as_index=False)[list(metrics)].mean()
-            for a,b in PAIRS:
+            for a,b in pairs:
                 for m in metrics:
                     bounds,n = grouped_bounds(q,m,a,b)
                     for r in compare(q,m,a,b):
@@ -63,7 +71,7 @@ def main(seed):
     for rate,part in data[data.arm.isin(NAMES)&data.checkpoint.isin((0,STEPS[-1]))].groupby("rate"):
         values = part.groupby(["file","arm","lead"]).mse.mean().groupby(level=["arm","lead"]).mean().unstack("arm")
         assert values.index.tolist()==list(range(1,21))
-        render(values,NAMES,dest/f"point_rate{rate}")
+        render(values,{k:v for k,v in NAMES.items() if k in values},dest/f"point_rate{rate}")
         plots.append(values.reset_index().assign(rate=rate))
     pd.concat(plots,ignore_index=True).to_csv(dest/"curves.csv",index=False)
     imgs = list(dest.glob("*.png"))
@@ -79,4 +87,6 @@ def main(seed):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--seed",type=int,default=42)
-    main(cli.parse_args().seed)
+    cli.add_argument("--difference",action="store_true")
+    args = cli.parse_args()
+    main(args.seed,args.difference)

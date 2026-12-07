@@ -42,15 +42,17 @@ def query_features(x, center, history, native, rate):
 
 
 class LocalContextOperator(nn.Module):
-    def __init__(self):
+    def __init__(self, conditional_difference=False):
         super().__init__()
+        self.conditional_difference = conditional_difference
         self.encoder = nn.Sequential(nn.Conv3d(8,12,(1,3,3),padding=(0,1,1)),nn.SiLU(),nn.Conv3d(12,6,1))
         self.precision = nn.Conv2d(6,1,1)
         self.direct = nn.Conv3d(12,16,3,padding=1)
         self.decode = nn.Conv3d(18,16,3,padding=1)
-        self.output = nn.Conv3d(16,2,1)
+        self.output = nn.Conv3d(16,2,1,bias=not conditional_difference)
         nn.init.zeros_(self.output.weight)
-        nn.init.zeros_(self.output.bias)
+        if self.output.bias is not None:
+            nn.init.zeros_(self.output.bias)
 
     def forward(self, examples, errors, query, direct, arm):
         key = self.encoder(examples).tanh()
@@ -72,5 +74,9 @@ class LocalContextOperator(nn.Module):
         u = self.encoder(query).tanh().permute(0,3,4,2,1)
         retrieved = (u @ state).permute(0,4,3,1,2)
         z = F.silu(self.direct(direct))
-        decoded = self.output(F.silu(self.decode(torch.cat((z,retrieved),dim=1))))
+        active = F.silu(self.decode(torch.cat((z,retrieved),dim=1)))
+        if self.conditional_difference:
+            neutral = F.silu(self.decode(torch.cat((z,torch.zeros_like(retrieved)),dim=1)))
+            active = active-neutral
+        decoded = self.output(active)
         return F.interpolate(decoded,size=(20,32,64),mode="trilinear",align_corners=True)*SCALE,state

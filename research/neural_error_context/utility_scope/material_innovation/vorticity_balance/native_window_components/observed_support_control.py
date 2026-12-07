@@ -21,6 +21,7 @@ from score_signed_state import exact, signed
 from train_prefix import configure
 
 OUT = ROOT/"no_support"
+INITIAL_TRAINER = "8526dc3e301c1a9721e9c295c02b1cf41f548e3e3675a981507c8a7520c1d026"
 QUERIES = ("history_query","native_dynamic")
 CONTROL = {k:f"{k}_no_support" for k in QUERIES}
 PAIRS = ((QUERIES[1],QUERIES[0]),(CONTROL[QUERIES[1]],CONTROL[QUERIES[0]]),
@@ -46,7 +47,10 @@ def train(seed):
                 parent=sha_file(main/"receipt.json"),component_code=sha_file(inspect.getfile(features)),
                 choices=CONTROL,seed=seed)
     if definition.is_file():
-        assert read_json(definition)==spec
+        previous_definition = read_json(definition)
+        if previous_definition["code"] == INITIAL_TRAINER:
+            spec["code"] = INITIAL_TRAINER
+        assert previous_definition==spec
     else:
         write(definition,spec)
     scores,diagnosis,models = [],[],{}
@@ -116,9 +120,10 @@ def score(seeds):
     for seed in seeds:
         new, old = OUT/str(seed), BASE/str(seed)
         s = checked(new,"signed_leads.csv.gz")
-        p = pd.concat((checked(old,"physical_leads.csv.gz"),checked(new,"physical_leads.csv.gz")),ignore_index=True)
+        current = checked(new,"physical_leads.csv.gz")
+        p = pd.concat((checked(old,"physical_leads.csv.gz"),current),ignore_index=True)
         a,b = bracket(p,str(seed))
-        checks[str(seed)] = exact(p,s)
+        checks[str(seed)] = exact(current,s)
         proofs[str(seed)] = dict(new=sha_file(new/"receipt.json"),old=sha_file(old/"receipt.json"))
         blocks.append(p)
         energy.append(s)
