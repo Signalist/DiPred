@@ -291,3 +291,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档局部尺度读出，保留首帧幅值和介质方向失配
 
 即时局部尺度不能使原生查询稳定超出匹配历史。停止延长这组头的训练，也不围绕两套固定点扩大路由。保留实测组间训练效应、强零 Native 竞争参照和两个独立时距。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)
+
+### 保留实测粗糙度用于判别试验
+
+相对粗糙度在实测中对应原生方向更高的对齐，在数值中未重现。将这一观察作为实测的训练侧判别假设，继续以实际最强点和零 Native 作为胜出条件。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_roughness/RESULTS.md)

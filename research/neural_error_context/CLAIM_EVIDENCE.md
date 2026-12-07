@@ -255,3 +255,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 实测转移失败的方向分解与更强同窗参照
 
 原数值自由头在实测全段的对齐为 −4.29%，最优非负整窗调幅仅留 0.016% 的收益。新头加入按采集组隔离的实测监督后，三种子 Native 比同容量纯历史高 0.67%，比更强已发布冻结窗均点高 8.30%。本轮纯历史也比已发布零 Native 点高 6.54%。两个已发固定点在各介质内的离线整窗择优余量不足 0.5%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)
+
+### 实测观测曲率与额外原生方向
+
+同一实测强窗均点之后，原生动态差在两个采样间距的平均对齐均高于错置位置。控制已观测运动量，观测相对高带曲率与原生对齐的偏秩相关为 0.59 和 0.56。数值关系不一致。当前证据来自已用开发资料的离线相关。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_roughness/RESULTS.md)

@@ -434,3 +434,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在旧最强锚点辨别观测质量与方向辨识
 
 保持实测冻结窗均强点、严格零 Native 点及数值已发全频带在各自精确档案。先用共同时刻的已观测前缀检查 0.02 秒中间点相对 0.04 秒局部插值的创新，按真实时距和已有 Reynolds 组控制运动幅值，随后用同窗未来仅离线核验它和已有单轨迹方向对齐的关系。用高低频增量与等功率错位控制区分观测质量和物理方向。若观察噪声解释不足，优先改用空间局部的跨帧状态辨识，保持匹配无主干头及发布强点作为晋级分母。独立确认集继续封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)
+
+### 在实际强实测锚上验证局部条件效用
+
+冻结原已发布窗均强点，保留同窗强零 Native 对照。在训练组内从共同十个已观测帧学习局部高频可信度和有符号场。按采集组留出做普通神经余差、加粗糙度、匹配空间错置、完全零 Native 重训。首先比较输出与实际剩余误差的对齐和能量，再比较全窗及前后段。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_roughness/RESULTS.md)
