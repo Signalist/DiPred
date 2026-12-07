@@ -167,3 +167,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **冻结全频带在同设施复放中胜强混合。** 三种子在 16 条数值受控圆柱上整窗物理 MSE 相对强混合低 3.60%，严格历史低 10.25%，去窗均动态相对混合低 2.92%。在 Re 1781 的三条轨迹合计比强混合高 0.74%。同容量低带落后 1.49%，更强源拟合高带控制只落后 0.85%。显式 Native 高频替换或错移的差小于 0.3%。上游锚点对两条路径净差的投影为 +3.55 × 10⁻⁴，后续修正为 −1.61 × 10⁻⁴。数据有相邻项目训练史，主干预训练身份不明。 [逐帧、分组、统计与发报](utility_scope/material_innovation/vorticity_balance/prospective_full_band/RESULTS.md)
 
 **保留时间二阶结构后，上游仍依赖 Native 动态方向。** 与反射重训相比，正序递推在源留出、登记回放、追加激励的完整 MSE 低 3.23%、4.32%、2.95%；同容量正序并行相对反射并行低 1.99%、2.56%、1.30%。追加激励上 0.02 秒正序递推相对并行低 7.31%，方向与递推的交互为 3.44 点，组区间 [0.85, 4.49] 点。0.04 秒两项区间均跨零。完整时间 Gram 逐窗匹配，所有面板均为已用的受控圆柱数值档案。 [配对和四格](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
+
+**数值训练增益在名义同条件实测中的转移边界。** 16 条旧用实测原轨迹与上一数值面板同工况。全频带比实测 SimpleRes 低 11.61%，却高于两头混合 1.10% 和普通岭组合 19.83%。相对两头混合首帧高 24.84%，去窗均误差高 3.26%，动态方向的真值逐窗调幅余量仅 0.019%。保完整时间 Gram 的方向收益仍在并行出现，正确查询下递推高 1.67%。二者时钟相同，投影空间间距有约 7%–8% 的差异。 [同设置两模态、方向分解与逐帧结果](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)

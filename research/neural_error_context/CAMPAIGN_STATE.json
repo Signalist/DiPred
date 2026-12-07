@@ -1926,5 +1926,42 @@
       }
     },
     "disposition": "RETAIN_UPSTREAM_DYNAMIC_DIRECTION_TEST_SHORT_CADENCE_WITH_INDEPENDENT_FACILITY"
+  },
+  "independent_cylinder": {
+    "modality_receipt": "utility_scope/material_innovation/vorticity_balance/independent_cylinder/modality_scores/receipt.json",
+    "verified": "utility_scope/material_innovation/vorticity_balance/independent_cylinder/modality_verified.json",
+    "modality_attribution": "utility_scope/material_innovation/vorticity_balance/independent_cylinder/modality_attribution/receipt.json",
+    "observed_external_cases_at_checkpoint": {
+      "0463": {
+        "source_ms": 100.0,
+        "matched_source_equivalent_ms": 36.0,
+        "source_file_md5": "a6d409edab91be6f2a4ea280596d9e86",
+        "issued_windows": 7,
+        "issue": "utility_scope/material_innovation/vorticity_balance/independent_cylinder/cases/0463_issue.json"
+      },
+      "0556": {
+        "source_ms": 100.0,
+        "matched_source_equivalent_ms": 36.0,
+        "source_file_md5": "663229582c4132b5cec874f68b1cb479",
+        "issued_windows": 7,
+        "issue": "utility_scope/material_innovation/vorticity_balance/independent_cylinder/cases/0556_issue.json"
+      }
+    },
+    "external_cases_goal": 5,
+    "external_target_values_read": 0,
+    "measured_files": 16,
+    "measured_windows": 64,
+    "full_vs_reference_pct": {
+      "native": 12.08278,
+      "simple_refit": 11.612541,
+      "fit_blend": -1.102477,
+      "strict_full": 7.658124,
+      "ordinary_ridge": -19.83121,
+      "prior_final": -19.201816
+    },
+    "measured_direction_rec": 0.433024,
+    "measured_direction_par": 2.021107,
+    "measured_recurrence_interaction": -1.620609,
+    "disposition": "MEASURED_TRANSFER_FAILURE_AGAINST_STRONG_REFERENCE_EXTERNAL_ISSUANCE_STARTED"
   }
 }

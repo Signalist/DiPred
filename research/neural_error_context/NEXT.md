@@ -336,3 +336,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已核对上游方向及跨步递推，独立物理工况仍是主要缺口
 
 三个种子完成逐帧保幅重训、全时间 Gram 反射和等参递推四格。追加激励中 0.02 秒方向与递推交互 3.44 点，0.04 秒区间跨零。下一项先锁定正序、反射、并行四格和全频带强点的已发模型，用可核实采集及邻组使用史的独立原始轨迹验证。时钟不匹配的外部数据在登记前单列；如需新的研发证据，优先检验粗采样下用更合适的更新信用能否改善共同物理提前量，沿用原留出条件。 [机制与复现](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
+
+### 已定位实际 PIV 上的失败环节，外部发报已开始
+
+同工况 RealPDE 实测上，全频带相对 SimpleRes 低 11.61%，相对普通岭组合高 19.83%。相对旧混合，去窗均动态出现负对齐，真值调幅几乎无法恢复。普瓦捷两个原始记录已核对实际 0.10 秒采样并发出 14 个单轨迹窗口。完成另外三份已登记档案并锁定整批发报后才解码未来。未来研发优先在已用源档案固定普通岭锚点，核对实测方向学习与等预算数值训练在原始文件留出上的差；已有幅值控制作比较。 [实测失败、外部核验及续跑入口](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)

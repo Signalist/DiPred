@@ -205,3 +205,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 继续保留冻结全频带作为受控圆柱强点。相对强混合和严格纯历史的同设施优势可复现，显式高带输入对齐的差距很小。将上游锚点贡献和全部下游修正拆开后，净优势来自前者的投影。下一机制优先用匹配的上游训练定位 Native 依赖，以旧源留出评价，避免把新增频带容量作为主要科学解释。保留 Re 1781 的失败，继续独立数据资格验证。 [同设施原件](utility_scope/material_innovation/vorticity_balance/prospective_full_band/RESULTS.md)
 
 上游方向按时序对应的贡献通过逐帧保幅、完整时间 Gram 和等容量并行四格。保留主干查询及短物理时距机制，继续独立验证。粗时距没有建立递推相对并行的明显整窗优势，已用数值面板保留为开发证据。 [冻结控制与逐帧数据](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
+
+保留受控数值圆柱的方向与递推证据，并记录同工况实测的反例。优先缩小相对既有普通岭点的动态方向差距。逐窗真值调幅试验显示，在已发下游方向上继续调整强度的余量很小。独立普瓦捷 PIV 单列时距外推，五次原始采集身份已固定，先完成发报和验证。 [实测原件与外部模型锁](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
