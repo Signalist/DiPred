@@ -53,3 +53,28 @@ def test_backtracking_and_failure_paths():
 def test_stop_at_entry_with_no_budget():
     rows,_,_=exercise([.5,1.],.25,limit=0)
     assert [r['status'] for r in rows]==['reached','update_budget']
+
+def test_memory_exhaustion_keeps_last_accepted_readout():
+    # Reads 4 and 5 are respectively the second gradient and the second trial.
+    for fail_at in (4,5):
+        z=torch.tensor([.5,2.5]).reshape(-1,1,1,1,1)
+        class Limited(Unit):
+            calls=0
+            def read(self,z):
+                self.calls+=1
+                if self.calls==fail_at:
+                    raise torch.cuda.OutOfMemoryError('simulated allocation failure')
+                return super().read(z)
+        issued={}
+        events=[]
+        def record(indices,clean,past):
+            for i,c,h in zip(indices.tolist(),clean.flatten().tolist(),past.flatten().tolist()):
+                assert i not in issued
+                issued[i]=(c,h)
+        def trace(event,mask,loss,updates,alpha):
+            events.append((event,mask.nonzero(as_tuple=True)[0].tolist()))
+        rows=refine(Limited(z,'linear'),z,.25,1.,10,2,record,trace)
+        assert [r['status'] for r in rows]==['reached','resource_exhausted']
+        assert rows[1]['updates']==1 and rows[1]['stop_history_mse']==2.25
+        assert issued=={0:(1.5,.5),1:(.5,1.5)}
+        assert events[-1]==('resource_exhausted',[1])

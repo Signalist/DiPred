@@ -99,41 +99,71 @@ def refine(level,z,epsilon,step,max_updates,max_backtracks,emit,trace,initial_re
         finish(loss<=epsilon,'reached')
         finish(updates>=max_updates,'update_budget')
 
+    @torch.enable_grad()
+    def gradient_direction():
+        variable=z.detach().requires_grad_(True)
+        history,_=level.read(variable)
+        obj=physical_loss(history,level.target)[active].sum()
+        g=torch.autograd.grad(obj,variable,allow_unused=True)[0] if obj.requires_grad else None
+        if g is None:
+            return None,None
+        rms=g.double().square().flatten(1).mean(1).sqrt()
+        direction=(g.double()/rms.clamp_min(1e-300).reshape(shape)).to(z.dtype)
+        return rms,direction
+
+    @torch.no_grad()
+    def proposal(alpha,pending,direction):
+        proposed=torch.where(pending.reshape(shape),z-alpha*direction,z)
+        hp,cp=level.read(proposed)
+        lp=physical_loss(hp,level.target)
+        accept=pending & torch.isfinite(lp) & (lp<loss) & torch.isfinite(cp).flatten(1).all(1)
+        mask=accept.reshape(shape)
+        # Compute the entire next state before replacing any accepted field.
+        return (accept,lp,torch.where(mask,proposed,z),torch.where(accept,lp,loss),
+                torch.where(mask,cp,clean),torch.where(mask,hp,past))
+
+    def exhausted():
+        if z.is_cuda:
+            torch.cuda.empty_cache()
+        trace('resource_exhausted',active,loss,updates,None)
+        finish(active,'resource_exhausted')
+
+    def attempt(operation,*args):
+        try:
+            return operation(*args)
+        except torch.cuda.OutOfMemoryError:
+            # Drop the failed forward's traceback and its tensors before archiving.
+            return None
+
     trace('initial',active,loss,updates,None)
     stop()
     while active.any():
-        with torch.enable_grad():
-            variable=z.detach().requires_grad_(True)
-            history,_=level.read(variable)
-            obj=physical_loss(history,level.target)[active].sum()
-            g=torch.autograd.grad(obj,variable,allow_unused=True)[0] if obj.requires_grad else None
-        if g is None:
+        grad=attempt(gradient_direction)
+        if grad is None:
+            exhausted()
+            break
+        rms,direction=grad
+        if rms is None:
             finish(active,'zero_gradient')
             break
-        rms=g.double().square().flatten(1).mean(1).sqrt()
         finish(~torch.isfinite(rms),'nonfinite_gradient')
         finish(rms==0,'zero_gradient')
-        direction=(g.double()/rms.clamp_min(1e-300).reshape(shape)).to(z.dtype)
         pending=active.clone()
         for k in range(max_backtracks+1):
             if not pending.any():break
             alpha=math.ldexp(step,-k)
-            with torch.no_grad():
-                proposed=torch.where(pending.reshape(shape),z-alpha*direction,z)
-                hp,cp=level.read(proposed)
-                lp=physical_loss(hp,level.target)
-                trials+=pending.long()
-                accept=pending & torch.isfinite(lp) & (lp<loss) & torch.isfinite(cp).flatten(1).all(1)
-                reject=pending & ~accept
-                if reject.any():trace('reject',reject,lp,updates,alpha)
-                z=torch.where(accept.reshape(shape),proposed,z)
-                loss=torch.where(accept,lp,loss)
-                clean=torch.where(accept.reshape(shape),cp,clean)
-                past=torch.where(accept.reshape(shape),hp,past)
-                updates+=accept.long()
-                if accept.any():trace('accept',accept,loss,updates,alpha)
-                pending &= ~accept
-                stop()
-                pending &= active
+            trials+=pending.long()
+            state=attempt(proposal,alpha,pending,direction)
+            if state is None:
+                exhausted()
+                break
+            accept,lp,z,loss,clean,past=state
+            reject=pending & ~accept
+            if reject.any():trace('reject',reject,lp,updates,alpha)
+            updates+=accept.long()
+            if accept.any():trace('accept',accept,loss,updates,alpha)
+            pending &= ~accept
+            stop()
+            pending &= active
         finish(pending,'line_search_stalled')
     return rows

@@ -3,9 +3,6 @@ import argparse
 import csv
 import gzip
 import math
-import os
-import time
-from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
@@ -13,7 +10,8 @@ from research.residual_mechanism.common import base_model
 from research.simpleres_regression.model import delta
 from research.revealed_residual_ts.model import noise_seed
 from .data import ARCHIVE,HERE,OUT,RESULT,ROLES,SEEDS,Source,configure,digest,fingerprint,groups,load_model,read,save
-from .sampler import now,physical_loss,refine,start
+from .entry import binding,compute_entry,first_window_folder,restore_entry
+from .sampler import physical_loss,refine
 
 SLOTS=('z0','low_forecast','fixed_forecast','threshold_correction','threshold_forecast','threshold_history')
 
@@ -21,16 +19,17 @@ def run_id(eps):
     if not math.isfinite(eps) or eps<0:raise ValueError('Require finite nonnegative epsilon')
     return 'eps-'+float(eps).hex().replace('+','p').replace('-','m')+'-'+digest(HERE/'settings.json')[:12]
 
-def issues(folder,model,simple,h,prev,b,files,j,seed,settings,eps):
+def issues(folder,model,simple,h,prev,b,files,j,seed,settings,eps,entry_folder=None):
     folder.mkdir(parents=True,exist_ok=True)
-    start_tick=now(b.device)
-    level,z,fixed,_=start(model,h,prev,b,files,j,seed,settings['fixed'],settings['low_time'])
-    prep=now(b.device)-start_tick
-    tick=now(b.device)
+    if entry_folder is not None and entry_folder.exists():
+        if j != 1:
+            raise ValueError('First-window archive supplied for a later window')
+        initial_state=restore_entry(entry_folder,model,h,prev,b,binding(h,prev,b,files,seed))
+    else:
+        initial_state=compute_entry(model,h,prev,b,files,j,seed,settings)
+    level,z,fixed,past,low,prep,low_time=initial_state
     with torch.no_grad():
-        past,low=level.read(z)
         initial=physical_loss(past,level.target)
-    low_time=now(b.device)-tick
     with torch.no_grad():
         core,kind,mu,sd=simple
         static=b+delta(core,kind,h,b,mu,sd)
@@ -143,7 +142,8 @@ def run(role,seed,eps):
                 src.history(h,j,origin);base=src.issued(j,'raw')
                 folder=root/str(group)/str(j+1)
                 if not (folder/'issue.json').exists():
-                    issues(folder,m,simple,h,previous,base,files,j,seed,settings,eps)
+                    entry_folder=first_window_folder(role,seed,group) if j==1 else None
+                    issues(folder,m,simple,h,previous,base,files,j,seed,settings,eps,entry_folder)
                 issued=checked(folder,eps)
                 assert issued['files']==files and issued['window']==j+1
                 assert issued['history']==[fingerprint(v) for v in h] and issued['previous_raw']==[fingerprint(v) for v in previous]

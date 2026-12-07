@@ -5,6 +5,7 @@ import torch
 
 from research.residual_mechanism.common import base_model
 from .data import HERE, OUT, configure, load_model, read
+from .entry import binding, compute_entry, write_entry
 from .experiment import SLOTS, checked, issues, score
 
 
@@ -22,10 +23,23 @@ def test_archive_precedes_scoring(tmp_path):
     simple = base_model(42)
     simple[0].eval().requires_grad_(False)
     settings = dict(read(HERE / 'settings.json'), max_updates=1)
+    names = ['fixture']
+    entry = compute_entry(model, history, previous, base, names, 1, 42, settings)
+    entry_folder = tmp_path / 'first-window'
+    write_entry(entry_folder, entry, binding(history, previous, base, names, 42),
+                base + entry[2].mean(0, keepdim=True))
     for expected, epsilon in [('reached', 1.), ('update_budget', 0.)]:
         folder = tmp_path / expected
-        issues(folder, model, simple, history, previous, base, ['fixture'], 1, 42, settings, epsilon)
+        issues(folder, model, simple, history, previous, base, names, 1, 42, settings, epsilon)
+        resumed = tmp_path / (expected + '-resumed')
+        issues(resumed, model, simple, history, previous, base, names, 1, 42, settings, epsilon, entry_folder)
         receipt = checked(folder, epsilon)
+        cached_receipt = checked(resumed, epsilon)
+        for key in ('archive_sha', 'ensembles_sha', 'simple_sha'):
+            assert receipt[key] == cached_receipt[key]
+        for direct, cached in zip(receipt['rows'], cached_receipt['rows']):
+            for key in ('initial_history_mse', 'stop_history_mse', 'updates', 'trials', 'status'):
+                assert direct[key] == cached[key]
         assert len(receipt['rows']) == 4
         assert all(r['status'] == expected for r in receipt['rows'])
         fields = np.load(folder / 'fields.npy', mmap_mode='r')
