@@ -1,0 +1,23 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+               arm           reference metric  effect_pct  file_lo  file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+hidden_aligned_960              native    mse     21.9005  11.5734  38.2962      11.5734      38.2962      5       5          0.001         0.0013
+hidden_aligned_960        simple_refit    mse     22.1932  11.6379  39.0145      11.6379      39.0145      5       5          0.001         0.0013
+hidden_aligned_960      ordinary_ridge    mse    -33.3827 -64.4253   5.1349     -64.4253       5.1349      5       5          0.001         0.0008
+hidden_aligned_960        fixed_motion    mse    -25.8581 -39.9199  -7.3201     -39.3468      -7.3201      5       5          0.001         0.0008
+hidden_aligned_960           seed_only    mse    -26.1359 -40.0390  -7.7568     -39.4776      -7.7568      5       5          0.001         0.0008
+hidden_aligned_960  joint_by_rate_lead    mse    -31.2803 -46.7207 -11.5156     -45.8057     -11.5156      5       5          0.001         0.0008
+hidden_aligned_960  recurrent_seed_960    mse    -27.1754 -36.4497 -13.2673     -35.9520     -13.2673      5       5          0.001         0.0008
+hidden_aligned_960   parallel_seed_960    mse    -27.5230 -38.0134 -12.8574     -37.4658     -12.8574      5       5          0.001         0.0008
+hidden_aligned_960 immediate_query_960    mse    -27.3567 -37.3497 -13.1316     -37.0768     -13.1316      5       5          0.001         0.0008
+hidden_aligned_960  hidden_aligned_480    mse    -13.2440 -21.7850  -1.3291     -21.2111      -1.3291      5       5          0.001         0.0009
+hidden_aligned_960 hidden_parallel_960    mse     -6.6657  -9.6175  -0.7822      -9.6175      -0.7822      5       5          0.001         0.0010
+hidden_aligned_960    clean_fields_960    mse     -4.0596  -5.1428  -1.9182      -5.1428      -1.9182      5       5          0.001         0.0010

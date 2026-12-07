@@ -1,0 +1,121 @@
+             scope                      reference  metric  effect_pct  file_lo  file_hi  group_lo  group_hi
+ broader_endpoints           fixed_fine_reference     mse     -1.3386  -2.3288  -0.1256   -1.8218   -0.3637
+ broader_endpoints           fixed_fine_reference dynamic     -1.7849  -3.1171  -0.2169   -2.5320   -0.5386
+ broader_endpoints           fixed_fine_reference    lag1     -2.1020  -2.6715  -1.7492   -3.4440   -1.7401
+ broader_endpoints           fixed_fine_reference    lag4     -1.5878  -2.5662  -0.3917   -2.0048   -0.4208
+ broader_endpoints                   strong_fixed     mse      0.2153  -0.9084   1.6316   -0.1860    1.6290
+ broader_endpoints                   strong_fixed dynamic     -0.2974  -1.7266   1.4054   -0.8597    1.3636
+ broader_endpoints                   strong_fixed    lag1     -0.8480  -1.4473  -0.4081   -2.1800   -0.3767
+ broader_endpoints                   strong_fixed    lag4     -0.1906  -1.2820   1.2931   -0.8186    1.3611
+ broader_endpoints                joint_ref_mixed     mse     -0.0426  -1.2358   1.4287   -0.6119    1.5939
+ broader_endpoints                joint_ref_mixed dynamic     -0.7008  -2.1500   1.0077   -1.3306    0.9106
+ broader_endpoints                joint_ref_mixed    lag1     -1.5702  -2.3310  -1.1056   -3.1559   -1.2293
+ broader_endpoints                joint_ref_mixed    lag4     -0.4538  -1.7142   1.1205   -1.1140    0.6478
+ broader_endpoints        measured_recurrent_seed     mse     28.2393  21.9795  35.9691   22.8155   38.3697
+ broader_endpoints        measured_recurrent_seed dynamic     23.5770  16.9088  31.1182   18.3060   31.3547
+ broader_endpoints        measured_recurrent_seed    lag1     19.1112  15.0364  22.0170   17.1683   22.2355
+ broader_endpoints        measured_recurrent_seed    lag4     23.6208  16.4054  29.6145   19.9153   28.1718
+ broader_endpoints common_dynamic_hidden_parallel     mse     -0.8387  -1.6784  -0.1841   -1.8113   -0.3004
+ broader_endpoints common_dynamic_hidden_parallel dynamic     -1.0743  -2.2344  -0.1719   -2.2699   -0.4514
+ broader_endpoints common_dynamic_hidden_parallel    lag1     -0.3009  -0.8557   0.1313   -1.4771    0.0036
+ broader_endpoints common_dynamic_hidden_parallel    lag4     -0.4864  -1.4991   0.2110   -0.9917   -0.2065
+ broader_endpoints    common_dynamic_clean_fields     mse     -0.5027  -1.8087   1.3215   -1.4269    0.5177
+ broader_endpoints    common_dynamic_clean_fields dynamic     -0.6557  -2.5464   1.8103   -1.9381    0.6997
+ broader_endpoints    common_dynamic_clean_fields    lag1     -0.4366  -0.9986   0.0742   -1.0516   -0.1939
+ broader_endpoints    common_dynamic_clean_fields    lag4     -0.4601  -1.5240   0.6581   -1.6290    0.2204
+    broader_middle           fixed_fine_reference     mse     -0.7041  -1.2679  -0.1674   -1.5508   -0.1763
+    broader_middle           fixed_fine_reference dynamic     -0.8537  -1.6329  -0.1744   -2.0873   -0.2236
+    broader_middle           fixed_fine_reference    lag1     -2.0278  -2.6692  -1.7195   -3.1729   -1.7243
+    broader_middle           fixed_fine_reference    lag4     -0.8806  -1.7445  -0.1923   -2.2105    0.3563
+    broader_middle                   strong_fixed     mse      0.9230   0.4095   1.5268    0.4149    1.7962
+    broader_middle                   strong_fixed dynamic      0.6133  -0.0409   1.2843   -0.3278    1.4367
+    broader_middle                   strong_fixed    lag1     -0.7800  -1.3567  -0.4997   -1.8345   -0.5405
+    broader_middle                   strong_fixed    lag4      0.4876  -0.2051   1.1674   -0.5627    1.8275
+    broader_middle                joint_ref_mixed     mse      0.4242  -0.3068   1.2062    0.1015    1.3640
+    broader_middle                joint_ref_mixed dynamic     -0.0795  -1.0453   0.9433   -0.6229    0.6737
+    broader_middle                joint_ref_mixed    lag1     -1.6071  -2.3434  -1.0856   -2.6788   -1.3671
+    broader_middle                joint_ref_mixed    lag4     -0.1933  -1.2730   1.0354   -1.1111    0.8863
+    broader_middle        measured_recurrent_seed     mse     27.5592  21.5644  34.7505   22.4121   35.4208
+    broader_middle        measured_recurrent_seed dynamic     23.1330  17.4457  28.7364   19.1530   28.7756
+    broader_middle        measured_recurrent_seed    lag1     18.2277  13.3655  22.8069   15.4058   22.8818
+    broader_middle        measured_recurrent_seed    lag4     22.2680  15.3501  27.9092   19.3535   27.7199
+    broader_middle common_dynamic_hidden_parallel     mse     -0.3202  -1.0430   0.2065   -1.1177    0.1347
+    broader_middle common_dynamic_hidden_parallel dynamic     -0.3440  -1.3495   0.3073   -1.4259    0.2634
+    broader_middle common_dynamic_hidden_parallel    lag1     -0.3199  -0.6643  -0.1732   -0.9519   -0.1389
+    broader_middle common_dynamic_hidden_parallel    lag4     -0.1809  -0.7246   0.2646   -0.5155    0.0536
+    broader_middle    common_dynamic_clean_fields     mse      0.5393  -0.5310   1.1859   -1.3121    1.1330
+    broader_middle    common_dynamic_clean_fields dynamic      0.7862  -0.7269   1.6544   -1.7602    1.5981
+    broader_middle    common_dynamic_clean_fields    lag1      0.0951  -0.4575   0.3935   -0.6270    0.3627
+    broader_middle    common_dynamic_clean_fields    lag4      0.4833  -0.5459   1.0061   -1.0493    1.0804
+ measured_original           fixed_fine_reference     mse      1.1685  -1.2890   3.2441   -0.5826    3.3392
+ measured_original           fixed_fine_reference dynamic      1.9278  -1.6437   5.0906   -0.8151    5.3484
+ measured_original           fixed_fine_reference    lag1     -1.3353  -2.3515  -0.2387   -2.3043    0.2622
+ measured_original           fixed_fine_reference    lag4      0.4241  -1.8593   2.7754   -1.7834    3.2735
+ measured_original                   strong_fixed     mse      1.8303  -0.6397   3.9408    0.0234    4.0637
+ measured_original                   strong_fixed dynamic      2.2618  -1.3801   5.4757   -0.5602    5.7570
+ measured_original                   strong_fixed    lag1     -2.3249  -3.4371  -1.1604   -3.4769   -0.8730
+ measured_original                   strong_fixed    lag4      0.5995  -1.7310   2.9936   -1.6736    3.5162
+ measured_original                joint_ref_mixed     mse      0.8228  -1.8687   3.1581   -1.2884    3.3550
+ measured_original                joint_ref_mixed dynamic      1.3921  -2.3455   4.6340   -1.5051    4.9861
+ measured_original                joint_ref_mixed    lag1     -3.0849  -4.1341  -2.0166   -4.2167   -1.7970
+ measured_original                joint_ref_mixed    lag4      0.0016  -2.3640   2.4033   -2.2458    2.9379
+ measured_original        measured_recurrent_seed     mse     -4.9482  -7.5118  -1.6369   -8.0270    0.9611
+ measured_original        measured_recurrent_seed dynamic     -3.0064  -5.7403   0.0438   -6.1589    1.2571
+ measured_original        measured_recurrent_seed    lag1     -4.1778  -5.7510  -2.8658   -5.4137   -2.6506
+ measured_original        measured_recurrent_seed    lag4     -2.6585  -5.2434   0.1641   -5.5288    1.0221
+ measured_original common_dynamic_hidden_parallel     mse      0.4603  -1.8510   2.4652   -1.1391    2.6159
+ measured_original common_dynamic_hidden_parallel dynamic      0.7920  -2.6626   3.7983   -1.6555    4.1315
+ measured_original common_dynamic_hidden_parallel    lag1     -0.9237  -1.9658   0.2191   -1.9537    0.4389
+ measured_original common_dynamic_hidden_parallel    lag4      0.0328  -2.2986   2.2177   -1.7336    2.4352
+ measured_original    common_dynamic_clean_fields     mse     -1.0483  -3.1834   0.8735   -2.5059    1.6756
+ measured_original    common_dynamic_clean_fields dynamic     -1.6703  -4.9756   1.2108   -3.7897    2.9408
+ measured_original    common_dynamic_clean_fields    lag1     -0.9806  -2.1804   0.2896   -1.8252    2.1228
+ measured_original    common_dynamic_clean_fields    lag4     -1.9431  -4.6414   0.5925   -3.8071    2.1061
+original_endpoints           fixed_fine_reference     mse     -1.2246  -2.6839   0.2786   -2.4954    0.8701
+original_endpoints           fixed_fine_reference dynamic     -1.7424  -3.6958   0.2526   -3.3199    0.8910
+original_endpoints           fixed_fine_reference    lag1     -2.5851  -3.4365  -1.8080   -5.8607   -1.6007
+original_endpoints           fixed_fine_reference    lag4     -1.4773  -3.0292   0.0757   -2.6457    0.4716
+original_endpoints                   strong_fixed     mse      0.6683  -0.6500   2.0114   -0.3439    2.6230
+original_endpoints                   strong_fixed dynamic      0.0341  -1.8083   1.8788   -1.3744    2.4329
+original_endpoints                   strong_fixed    lag1     -1.1215  -2.0482  -0.3695   -5.0776   -0.3399
+original_endpoints                   strong_fixed    lag4      0.1841  -1.3507   1.6378   -0.8778    1.8876
+original_endpoints                joint_ref_mixed     mse      0.3232  -1.0340   1.9720   -1.2648    2.6637
+original_endpoints                joint_ref_mixed dynamic     -0.5894  -2.1959   1.4197   -2.4393    2.2899
+original_endpoints                joint_ref_mixed    lag1     -2.1497  -2.9939  -1.2308   -6.1614   -0.7579
+original_endpoints                joint_ref_mixed    lag4     -0.2582  -1.6895   1.4489   -1.8943    2.0596
+original_endpoints        measured_recurrent_seed     mse     33.2330  28.5927  39.8392   32.2711   35.5698
+original_endpoints        measured_recurrent_seed dynamic     27.8778  23.5907  33.7822   26.9721   28.9122
+original_endpoints        measured_recurrent_seed    lag1     21.9344  17.5598  28.2101   17.6715   23.9791
+original_endpoints        measured_recurrent_seed    lag4     27.1961  22.9843  33.0966   23.7054   28.1146
+original_endpoints common_dynamic_hidden_parallel     mse     -0.3856  -1.7163   0.8882   -1.4868    1.2889
+original_endpoints common_dynamic_hidden_parallel dynamic     -0.5985  -2.4229   1.1370   -1.9394    1.5975
+original_endpoints common_dynamic_hidden_parallel    lag1     -0.6774  -1.3696  -0.0096   -2.0863    0.0947
+original_endpoints common_dynamic_hidden_parallel    lag4     -0.0108  -1.3935   1.3749   -0.8729    2.0143
+original_endpoints    common_dynamic_clean_fields     mse      0.5974  -0.3207   1.4767    0.0176    0.9264
+original_endpoints    common_dynamic_clean_fields dynamic      0.7985  -0.4810   2.0188   -0.0192    1.2098
+original_endpoints    common_dynamic_clean_fields    lag1     -0.0964  -0.5788   0.4656   -1.1376    0.6050
+original_endpoints    common_dynamic_clean_fields    lag4      0.5142  -0.5164   1.4359   -0.0617    1.3424
+   original_middle           fixed_fine_reference     mse     -1.3723  -1.9808  -0.6974   -1.6372   -1.0705
+   original_middle           fixed_fine_reference dynamic     -1.9421  -2.7200  -1.0661   -2.6282   -1.5515
+   original_middle           fixed_fine_reference    lag1     -2.5340  -3.0351  -2.0974   -6.0333   -2.3421
+   original_middle           fixed_fine_reference    lag4     -1.5036  -2.5372  -0.4179   -1.9701   -0.1554
+   original_middle                   strong_fixed     mse      0.3431  -0.2764   1.0518    0.1008    0.9027
+   original_middle                   strong_fixed dynamic     -0.3599  -1.1283   0.4911   -0.8234    0.0441
+   original_middle                   strong_fixed    lag1     -1.2468  -1.7373  -0.8864   -5.3096   -1.0797
+   original_middle                   strong_fixed    lag4     -0.0866  -1.0818   0.9721   -0.5747    1.2814
+   original_middle                joint_ref_mixed     mse     -0.2949  -0.8838   0.6018   -1.0111    0.8838
+   original_middle                joint_ref_mixed dynamic     -1.3745  -2.0658  -0.2964   -2.1500   -0.0544
+   original_middle                joint_ref_mixed    lag1     -2.6460  -3.1338  -2.0805   -6.4378   -1.5936
+   original_middle                joint_ref_mixed    lag4     -1.0905  -2.0275   0.2855   -2.1848    1.0917
+   original_middle        measured_recurrent_seed     mse     28.9166  25.3339  32.8071   26.0730   37.1037
+   original_middle        measured_recurrent_seed dynamic     22.7889  18.8285  26.8169   19.3114   28.4461
+   original_middle        measured_recurrent_seed    lag1     16.6395  13.2707  20.0474   14.5901   21.4594
+   original_middle        measured_recurrent_seed    lag4     20.6394  16.0500  24.8829   17.3441   25.9467
+   original_middle common_dynamic_hidden_parallel     mse     -0.6626  -1.1645  -0.1511   -0.9723   -0.4749
+   original_middle common_dynamic_hidden_parallel dynamic     -1.0072  -1.6702  -0.3315   -1.4216   -0.7366
+   original_middle common_dynamic_hidden_parallel    lag1     -0.7714  -1.2482  -0.3682   -2.4946   -0.5643
+   original_middle common_dynamic_hidden_parallel    lag4     -0.2506  -1.0475   0.5254   -0.4997    0.5564
+   original_middle    common_dynamic_clean_fields     mse     -0.0490  -0.4950   0.4520   -0.1861    0.2746
+   original_middle    common_dynamic_clean_fields dynamic     -0.1557  -0.8142   0.5970   -0.3152    0.4906
+   original_middle    common_dynamic_clean_fields    lag1     -0.4483  -0.8632  -0.0181   -0.9983    0.1701
+   original_middle    common_dynamic_clean_fields    lag4      0.0617  -0.5509   0.6245   -0.2109    0.6182

@@ -365,3 +365,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 共同低频带方向失配，余带保留部分主干增益
 
 在同一源原件配对上，三个外折均选择 16×32 观测频带。纯实测模型移植数值的等能量共同带误差有七个面板×时距组合变差。限制新的神经速度输出到正交余带，在三个种子下相对强直接改善四数值面板 1.27%–1.53%，原实测改善 0.58%。同容量真有符号误差对没有改善纯观测运动控制。只给新增头保留 Native 的余带，相对在此路仅给历史读出，四数值面板进一步改善 0.54%–0.67%，且动态误差下降。上游仍使用同一次 Native。原实测的最强同域递推依然领先，独立确认继续封存。 [真实配对与复现](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md)
+
+### 原实测递推保留同域优势，阶段时序及移植不足
+
+内部激活递推在原实测三种子对旧实测递推的完整 MSE 降幅为 3.53%，原件配对区间 [0.53%, 6.61%]。去均动态相对旧参照的原件区间跨零，一帧速度增量误差上升。相对匹配隐藏并行的整窗和动态区间均支持改善。相同窗口只重复末次隐藏激活可达相近结果，当前证据不足以把收益归因于四个去噪阶段的顺序。纯实测权重在四个数值面板的完整 MSE 高出强直接约 73.50%–84.97%。限制到固定余带之后的低频动态校正仍无法恢复数值收益。 [原始物理证据](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/RESULTS.md)

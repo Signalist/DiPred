@@ -538,3 +538,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 从单轨迹真实隐藏激活检验后续帧纠正
 
 已有两种实测时距真实接口、采样次序和缓存输出核验。在新目录先运行 `source env.sh` 与 `python audit_hidden_interface.py`。随后从已用源训练窗和原件留出读取同次隐藏张量，匹配最终物理预测、四个干净阶段和相同容量的隐藏错配控制。先检验留出的去窗均有符号效用与完整 20 帧物理 MSE，保留正交余带直接头、强同域递推和历史参照。真正随机性的证据单列。独立确认继续封存。 [隐藏激活协议](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/PROTOCOL.md) · [当前强参照](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md)
+
+### 解释末次隐藏状态在不同观测环境中的方向效用
+
+固定同域的末次隐藏读出与等容量合法物理查询，分开相同原件上的输入重采样与新设施支持的标签差。先用同组原件留出和已用外部环境核对源物理时钟、观测视场和现有汇总尺度能否预测作用方向。只有超过相同直接点及匹配重训控制时才继续学习条件适应。独立确认仍封存。 [内部激活证据](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/RESULTS.md)
