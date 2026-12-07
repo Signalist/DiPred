@@ -1,0 +1,41 @@
+{
+  "source_commit": "92b38126ec04c409d4ef6a1bc0c090f3fc13a0f9",
+  "old": {
+    "fixed-lock.json": "643f46ad29cb8bb8e093063339a70ae402aca93d0f63e356bf149364f8d680ff",
+    "b1-42.pt": "199fdb6392bd361eb9b1d500c65d8ab6c93bed18858c154654ccc5d4cec2ba59",
+    "ts-42.pt": "0362adbe7471bd00048d1f906edb4a8993760e16b7c8fc44042a0fe2df549e76",
+    "b1-7.pt": "61e412dd051cde2a3bcc13ddad2b083fa3f120aee9a28ec1cc71ffe9c304d780",
+    "ts-7.pt": "3ed5929388df971833582e725df8e9c9f4ce5c31e2ed49e6188052a8385786ac",
+    "b1-109.pt": "104d903cd76dfb4b488a0a23f3530e700050356ee661561a6085a90b4e209a7f",
+    "ts-109.pt": "ddf3dac53b87cba520c59175e8b59a2a5e0225461fa1727a38f6499b3a6cb3f9"
+  },
+  "fixed": {
+    "steps": 2,
+    "gain": 0.0,
+    "draws": 4
+  },
+  "low_time": 0.125,
+  "sigma": 0.193864167881585,
+  "step": 0.25,
+  "max_backtracks": 12,
+  "max_updates": 33,
+  "choice": "Minimum equal-file physical past MSE after 12 diagnostic updates, 5 source files, 3 windows, 3 frozen seeds and 4 paired draws. No future scores.",
+  "budget": "4 seconds divided by median measured source batch update time, bounded to [32,512] accepted updates. Budget exhaustion is a miss.",
+  "eligible": "All warm windows following a raw publication, original fixed protocol, same files and original noise seeds. Cold windows have no true past residual and are counted separately.",
+  "primary": "locked12; reached draws paired separately against low-no-update and original fixed endpoint. For ensembles require all four to pass. Also report unconditional counts and results for misses.",
+  "baseline": "Published same-protocol three-layer B1 quoted verbatim; also replay original pre-B1 Simple Residual as a separate frozen comparator if weights differ.",
+  "source_initial_mse_quantiles": {
+    "0": 2.1256724796059665e-05,
+    "0.25": 2.5604478502917066e-05,
+    "0.5": 5.6990790706336474e-05,
+    "0.75": 0.00010685574823527465,
+    "1": 0.00015106159332322364
+  },
+  "source_after12_mse_quantiles": {
+    "0": 1.6546536406076333e-05,
+    "0.25": 1.961091174673831e-05,
+    "0.5": 4.296042185813574e-05,
+    "0.75": 8.603171958694986e-05,
+    "1": 0.0001226468273356096
+  }
+}
