@@ -426,3 +426,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 同几何内配准主干有效与失效条件
 
 先通过 `source env.sh` 和 `python audit_conditional_utility.py` 核对配对误差与强点选择余量。优先在现有授权档中按物理采集条件预登记同几何主干强弱组，并联合验证冻结强点与严格历史；以已实际发报的局部 Native 独立方向投影与空间或错时保持能量对照，筛选可监督的非组合方向。原 12 条封存保持封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)
+
+### 定位同几何跨介质的首帧与有符号增量
+
+使用已经评分的数值和实测逐窗数据，检查第一步边界跳变、末段退化与基线余差的关系。先以训练侧可取得的观测尺度和该窗的合法预测构造对应诊断，必要时在既有实测开发档按原件分折补有符号对齐和增量能量，控制时距并配对冻结运动、普通岭组合和纯历史。继续封存 12 条独立确认。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)

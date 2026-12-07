@@ -247,3 +247,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 冷几何的真实观测回测与相对效用
 
 有符号回测递推在普通圆柱冷折比强点高 35.44%，共同时刻高 28.34%，且不及错配、原观测与并行版本。同刻配对可信度差的回归比错配无明确增益，真值选择两条固定轨迹的整窗上限只有 +0.095%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)
+
+### 固定运动点的自由动态余差及实测反例
+
+13 条不同激励的数值轨迹上，三种子自由头比冻结运动修正的 MSE 低 8.48%，比同容量调幅低 8.16%，去窗均动态 MSE 低 11.07%。同一个锚点增设 Native 查询只得到 0.45%，区间跨零。冻结转到 16 条实测，MSE 比冻结运动点高 10.23%，比普通岭组合高 29.09%。同物理十时刻也退化。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)

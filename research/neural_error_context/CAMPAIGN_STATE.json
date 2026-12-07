@@ -2398,5 +2398,42 @@
     "conditional_utility_cylinder_selector_vs_H_pct": -6.211917,
     "conditional_utility_cylinder_oracle_vs_H_pct": 0.094986,
     "disposition": "ARCHIVE_OBSERVED_TRANSITION_AND_TWO_POINT_ROUTING_RETAIN_SOURCE_COLD_CONTROLS"
+  },
+  "within_geometry_deformation_free": {
+    "results": "utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "training_originals": 28,
+    "numeric_source_validation_originals": 6,
+    "numeric_changed_forcing_originals": 13,
+    "measured_development_originals": 16,
+    "head_updates": 10240,
+    "successful_new_native_denoises": 272,
+    "failed_new_native_denoises": 36,
+    "new_native_denoises": 308,
+    "new_confirmation_opened": 0,
+    "numeric_changed_forcing_vs_motion_pct": 8.484359,
+    "numeric_changed_forcing_vs_motion_ci": [
+      5.167747,
+      11.123779
+    ],
+    "numeric_changed_forcing_vs_magnitude_pct": 8.16023,
+    "numeric_changed_forcing_explicit_native_query_pct": 0.453232,
+    "numeric_changed_forcing_explicit_native_query_ci": [
+      -0.5907,
+      1.6763
+    ],
+    "measured_vs_motion_pct": -10.227594,
+    "measured_vs_motion_ci": [
+      -11.055566,
+      -9.036034
+    ],
+    "measured_vs_simple_pct": 4.713033,
+    "measured_vs_ordinary_ridge_pct": -29.089947,
+    "measured_common_vs_motion_pct": -11.3699,
+    "disposition": "RETAIN_NUMERICAL_DYNAMIC_GAIN_ARCHIVE_FROZEN_MEASURED_TRANSFER"
   }
 }

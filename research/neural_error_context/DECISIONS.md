@@ -283,3 +283,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前相邻回测递推和两个强点的整体选择
 
 源内早期信号未在长端点或冷几何重现。停止当前状态和二点选择的扩种子或改阈值。保留强冻结点及匹配配平头，优先寻找原固定候选库之外的合法时空修正方向。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)
+
+### 保留数值自由动态效应，归档现有冻结实测转移
+
+冻结强运动点上的数值收益通过匹配调幅对照和三种子复现。连续变形相对匹配头的差值较小，停止增加变形自由度。实测首帧与去窗均动态均退化，保留独立失败和实际成本。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)

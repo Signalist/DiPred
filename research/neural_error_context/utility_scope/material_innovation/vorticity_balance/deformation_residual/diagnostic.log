@@ -1,0 +1,52 @@
+sim_fit 224 measured deformations
+sim_validation 48 measured deformations
+new_forcing 52 measured deformations
+          role   view         anchor       control  gain_pct   file_lo   file_hi  files
+   new_forcing common ordinary_logit no_mixed_axis  0.934514  0.785163  1.129153     13
+   new_forcing common ordinary_logit history_mixed -0.290002 -0.465379 -0.106480     13
+   new_forcing common ordinary_logit   shift_mixed  0.049724 -0.097150  0.198677     13
+   new_forcing common ordinary_logit reverse_mixed  0.298924  0.195129  0.412452     13
+   new_forcing common    prior_final no_mixed_axis  1.023768  0.880737  1.209539     13
+   new_forcing common    prior_final history_mixed -0.317700 -0.498335 -0.119169     13
+   new_forcing common    prior_final   shift_mixed  0.054473 -0.108055  0.212747     13
+   new_forcing common    prior_final reverse_mixed  0.327474  0.216391  0.455101     13
+   new_forcing   full ordinary_logit no_mixed_axis  0.686554  0.605909  0.783940     13
+   new_forcing   full ordinary_logit history_mixed -0.612117 -0.876471 -0.331775     13
+   new_forcing   full ordinary_logit   shift_mixed -0.064317 -0.191705  0.039803     13
+   new_forcing   full ordinary_logit reverse_mixed  0.174280  0.105293  0.239126     13
+   new_forcing   full    prior_final no_mixed_axis  0.742050  0.676911  0.832710     13
+   new_forcing   full    prior_final history_mixed -0.661596 -0.930563 -0.366526     13
+   new_forcing   full    prior_final   shift_mixed -0.069516 -0.211251  0.043247     13
+   new_forcing   full    prior_final reverse_mixed  0.188368  0.117809  0.254405     13
+       sim_fit common ordinary_logit no_mixed_axis  0.933573  0.802103  1.046775     28
+       sim_fit common ordinary_logit history_mixed -0.364419 -0.547171 -0.183262     28
+       sim_fit common ordinary_logit   shift_mixed  0.107523  0.023311  0.180355     28
+       sim_fit common ordinary_logit reverse_mixed  0.296819  0.213301  0.384862     28
+       sim_fit common    prior_final no_mixed_axis  1.062650  0.926112  1.184082     28
+       sim_fit common    prior_final history_mixed -0.414804 -0.623398 -0.211087     28
+       sim_fit common    prior_final   shift_mixed  0.122389  0.026682  0.204234     28
+       sim_fit common    prior_final reverse_mixed  0.337858  0.242806  0.439928     28
+       sim_fit   full ordinary_logit no_mixed_axis  0.738547  0.657944  0.804189     28
+       sim_fit   full ordinary_logit history_mixed -0.673631 -0.918427 -0.438989     28
+       sim_fit   full ordinary_logit   shift_mixed  0.030106 -0.034047  0.083910     28
+       sim_fit   full ordinary_logit reverse_mixed  0.181665  0.108727  0.245341     28
+       sim_fit   full    prior_final no_mixed_axis  0.827566  0.749990  0.892171     28
+       sim_fit   full    prior_final history_mixed -0.754825 -1.024932 -0.501178     28
+       sim_fit   full    prior_final   shift_mixed  0.033735 -0.038949  0.093772     28
+       sim_fit   full    prior_final reverse_mixed  0.203562  0.122695  0.275157     28
+sim_validation common ordinary_logit no_mixed_axis  0.913140  0.793035  1.065380      6
+sim_validation common ordinary_logit history_mixed -0.285648 -0.662905  0.075030      6
+sim_validation common ordinary_logit   shift_mixed  0.053422 -0.057253  0.151237      6
+sim_validation common ordinary_logit reverse_mixed  0.344519  0.174439  0.519828      6
+sim_validation common    prior_final no_mixed_axis  1.021726  0.884514  1.178167      6
+sim_validation common    prior_final history_mixed -0.319616 -0.739319  0.083905      6
+sim_validation common    prior_final   shift_mixed  0.059775 -0.063635  0.172744      6
+sim_validation common    prior_final reverse_mixed  0.385488  0.193872  0.576173      6
+sim_validation   full ordinary_logit no_mixed_axis  0.788583  0.663462  0.991767      6
+sim_validation   full ordinary_logit history_mixed -0.642851 -0.956797 -0.346424      6
+sim_validation   full ordinary_logit   shift_mixed  0.080683 -0.030856  0.212046      6
+sim_validation   full ordinary_logit reverse_mixed  0.256201  0.134569  0.410142      6
+sim_validation   full    prior_final no_mixed_axis  0.865031  0.733414  1.073547      6
+sim_validation   full    prior_final history_mixed -0.705172 -1.055919 -0.380342      6
+sim_validation   full    prior_final   shift_mixed  0.088505 -0.034105  0.230862      6
+sim_validation   full    prior_final reverse_mixed  0.281038  0.147511  0.443038      6
