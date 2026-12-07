@@ -207,3 +207,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 速度残差的有限网格结构
 
 保留实际空间位置的 Native 方向有离线收益，但在精确梯度与正交补空间中，合计仍未超过匹配历史方向。梯度约束相对自由神经增量有改善，两个域的冻结强点仍低于学习增量。结论限于投影读出和已用原件。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)
+
+### 深层隐藏态的额外预测价值
+
+在强点后，完整 U-Net 中间层与跳连加读出均没有稳定的动态收益。隔离阶段差有小幅真实对齐，但增量能量大于两倍对齐项。粗网格真值上限为实测 43.14%、数值 58.08%，否定粗空间容量本身就是全部瓶颈的解释。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)

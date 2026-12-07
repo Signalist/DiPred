@@ -384,3 +384,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 将内部条件信息与最终速度方向分开
 
 使用同一条四步轨迹，优先检验非输出等价的内部 score 或条件张量能否在固定强点之后预测有符号剩余误差。用严格的未来剩余误差留出读出，比较相同输入预算的历史特征、最终预测通道及错位置或错时间的内部张量。限制为单次主干，先在已开封原件检验。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)
+
+### 原生条件采样的跨帧几何
+
+转向低成本离线可证伪试验。用少量同历史原生多采样诊断去窗均真实剩余方向是否偏向跨帧联合低秩空间。必须比较同频谱对角、独立种子重复、时序错配和同幅度历史方向，量化 MSE 上限。多采样仅用于离线分析，不生成监督或部署输入。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)

@@ -1,0 +1,29 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain                arm                      reference  effect_pct   file_lo   file_hi
+ measured               deep                    frozen_base   -0.761674 -1.004582 -0.562302
+ measured               deep         deep_shift_conditional   -0.408578 -0.622725 -0.238107
+ measured               deep physical_nonlinear_conditional    0.512359  0.108640  0.799483
+ measured        deep_change                    frozen_base   -0.347455 -0.562839 -0.188716
+ measured        deep_change         deep_shift_conditional    0.004190 -0.161684  0.109290
+ measured        deep_change physical_nonlinear_conditional    0.921341  0.557481  1.192061
+ measured               skip                    frozen_base   -0.879371 -1.234515 -0.665148
+ measured               skip         deep_shift_conditional   -0.525862 -0.829136 -0.340019
+ measured               skip physical_nonlinear_conditional    0.396150 -0.115647  0.737121
+ measured         deep_shift                    frozen_base   -0.351660 -0.475680 -0.248271
+ measured         deep_shift physical_nonlinear_conditional    0.917189  0.560276  1.205867
+ measured physical_nonlinear                    frozen_base   -1.280594 -1.602386 -0.905490
+ measured physical_nonlinear         deep_shift_conditional   -0.925679 -1.220586 -0.563433
+numerical               deep                    frozen_base   -0.783751 -1.334113 -0.330362
+numerical               deep         deep_shift_conditional   -0.040783 -0.462420  0.277766
+numerical               deep physical_nonlinear_conditional   -0.066226 -0.460002  0.294736
+numerical        deep_change                    frozen_base   -0.502909 -1.153129 -0.153442
+numerical        deep_change         deep_shift_conditional    0.237989 -0.220485  0.466452
+numerical        deep_change physical_nonlinear_conditional    0.212617 -0.197963  0.511965
+numerical               skip                    frozen_base   -0.908040 -1.523266 -0.488596
+numerical               skip         deep_shift_conditional   -0.164157 -0.598155  0.134314
+numerical               skip physical_nonlinear_conditional   -0.189630 -0.632755  0.222233
+numerical         deep_shift                    frozen_base   -0.742665 -1.083776 -0.475433
+numerical         deep_shift physical_nonlinear_conditional   -0.025432 -0.287852  0.297204
+numerical physical_nonlinear                    frozen_base   -0.717050 -1.223070 -0.414055
+numerical physical_nonlinear         deep_shift_conditional    0.025426 -0.298090  0.287026

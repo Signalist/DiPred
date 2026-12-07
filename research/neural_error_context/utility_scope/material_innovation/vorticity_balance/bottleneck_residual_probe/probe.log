@@ -1,0 +1,77 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 0 scored
+measured 1 scored
+measured 2 scored
+numerical 0 scored
+numerical 1 scored
+numerical 2 scored
+   domain  metric                arm   reference  effect_pct    file_lo   file_hi
+ measured     mse               deep    physical   -0.637566  -0.812043 -0.476751
+ measured     mse               deep  deep_shift   -0.269065  -0.444324 -0.106684
+ measured     mse               deep frozen_base   -4.688723  -5.950680 -2.972693
+ measured     mse        deep_change    physical   -0.266146  -0.453344 -0.119357
+ measured     mse        deep_change  deep_shift    0.100994  -0.060388  0.233640
+ measured     mse        deep_change frozen_base   -4.302352  -5.529056 -2.610389
+ measured     mse               skip frozen_base   -4.740248  -6.016888 -3.035063
+ measured     mse               skip    physical   -0.687097  -0.946342 -0.503210
+ measured     mse         deep_shift frozen_base   -4.407798  -5.645795 -2.670560
+ measured     mse         deep_shift    physical   -0.367512  -0.518885 -0.245745
+ measured     mse      coarse_oracle frozen_base   43.142969  40.526028 44.734062
+ measured     mse      coarse_oracle    physical   45.343176  42.366906 47.066979
+ measured     mse           physical frozen_base   -4.025492  -5.259342 -2.292031
+ measured     mse physical_nonlinear frozen_base   -5.082077  -6.417427 -3.112966
+ measured     mse physical_nonlinear    physical   -1.015698  -1.326712 -0.618906
+ measured     mse       history_only frozen_base   -5.023068  -6.338845 -3.300880
+ measured     mse       history_only    physical   -0.958973  -1.345058 -0.646878
+ measured dynamic               deep    physical   -0.941240  -1.222168 -0.707970
+ measured dynamic               deep  deep_shift   -0.396530  -0.656713 -0.157466
+ measured dynamic               deep frozen_base   -7.057283  -8.984390 -4.524624
+ measured dynamic        deep_change    physical   -0.392912  -0.686958 -0.176450
+ measured dynamic        deep_change  deep_shift    0.148838  -0.091505  0.341556
+ measured dynamic        deep_change frozen_base   -6.475732  -8.384236 -3.959288
+ measured dynamic               skip frozen_base   -7.134836  -9.127177 -4.602080
+ measured dynamic               skip    physical   -1.014363  -1.431456 -0.734633
+ measured dynamic         deep_shift frozen_base   -6.634445  -8.531800 -4.038452
+ measured dynamic         deep_shift    physical   -0.542558  -0.774220 -0.359915
+ measured dynamic      coarse_oracle frozen_base   64.937114  63.209786 66.116915
+ measured dynamic      coarse_oracle    physical   66.940211  64.626862 68.438285
+ measured dynamic           physical frozen_base   -6.059013  -7.975324 -3.408537
+ measured dynamic physical_nonlinear frozen_base   -7.649343  -9.694269 -4.739103
+ measured dynamic physical_nonlinear    physical   -1.499476  -1.947572 -0.925029
+ measured dynamic       history_only frozen_base   -6.138465  -8.147745 -3.499575
+ measured dynamic       history_only    physical   -0.074913  -0.413914  0.210001
+numerical     mse               deep    physical   -0.867427  -1.358826 -0.404677
+numerical     mse               deep  deep_shift   -0.295855  -0.686879  0.079687
+numerical     mse               deep frozen_base  -10.658253 -19.598745 -2.615341
+numerical     mse        deep_change    physical   -0.702751  -1.273592 -0.348974
+numerical     mse        deep_change  deep_shift   -0.132112  -0.544388  0.109507
+numerical     mse        deep_change frozen_base  -10.477592 -19.437788 -2.635719
+numerical     mse               skip frozen_base  -10.804905 -19.882312 -2.839503
+numerical     mse               skip    physical   -1.001103  -1.480131 -0.582922
+numerical     mse         deep_shift frozen_base  -10.331831 -19.043614 -2.470128
+numerical     mse         deep_shift    physical   -0.569886  -0.898940 -0.325697
+numerical     mse      coarse_oracle frozen_base   58.076838  53.707747 60.718056
+numerical     mse      coarse_oracle    physical   61.786117  56.162692 65.364753
+numerical     mse           physical frozen_base   -9.706628 -18.333552 -1.982408
+numerical     mse physical_nonlinear frozen_base  -10.524022 -19.459404 -2.538878
+numerical     mse physical_nonlinear    physical   -0.745073  -1.205486 -0.394279
+numerical     mse       history_only frozen_base   -9.163177 -17.876343 -1.313707
+numerical     mse       history_only    physical    0.495367   0.043700  0.898120
+numerical dynamic               deep    physical   -1.091611  -1.707678 -0.523915
+numerical dynamic               deep  deep_shift   -0.371773  -0.854619  0.104102
+numerical dynamic               deep frozen_base  -13.757987 -24.899597 -3.538859
+numerical dynamic        deep_change    physical   -0.884375  -1.615641 -0.447398
+numerical dynamic        deep_change  deep_shift   -0.166012  -0.694366  0.139285
+numerical dynamic        deep_change frozen_base  -13.524785 -24.579156 -3.586136
+numerical dynamic               skip frozen_base  -13.947289 -25.129193 -3.842230
+numerical dynamic               skip    physical   -1.259835  -1.906681 -0.750525
+numerical dynamic         deep_shift frozen_base  -13.336632 -24.269005 -3.302952
+numerical dynamic         deep_shift    physical   -0.717172  -1.140961 -0.409516
+numerical dynamic      coarse_oracle frozen_base   74.967293  71.949831 76.757279
+numerical dynamic      coarse_oracle    physical   77.754558  75.017788 79.276689
+numerical dynamic           physical frozen_base  -12.529601 -23.274234 -2.605250
+numerical dynamic physical_nonlinear frozen_base  -13.584718 -24.933414 -3.394567
+numerical dynamic physical_nonlinear    physical   -0.937634  -1.506159 -0.507014
+numerical dynamic       history_only frozen_base  -11.828099 -22.939187 -1.756638
+numerical dynamic       history_only    physical    0.623394   0.054597  1.150933

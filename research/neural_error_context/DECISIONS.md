@@ -243,3 +243,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档离散速度投影增量
 
 等秩旋转对照和两种边界定义排除了部分投影秩或边缘解释。首帧和去窗均同时退化，优先更换可预测信息来源；本轮不加长递推或扩大同一输出头。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)
+
+### 归档当前深层条件读出
+
+精确记录四步后，线性和局部非线性的错置重训均削弱了深层模式的归因。首帧就出现退化。样本继续作为开发材料，不追加相同压缩方式的宽度或优化步。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)

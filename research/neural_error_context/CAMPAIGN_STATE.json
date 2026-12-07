@@ -2171,5 +2171,24 @@
     "new_native_denoises": 16,
     "new_confirmation_opened": 0,
     "disposition": "ARCHIVE_HODGE_OUTPUT_CONSTRAINT_NO_NET_DYNAMIC_GAIN_OVER_STRONG_POINT"
+  },
+  "bottleneck_residual_probe": {
+    "results": "utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md",
+    "scope": "previously used paired controlled-cylinder domains, 16 originals per modality, two cadences, three Reynolds-group folds",
+    "measured_deep_linear_vs_frozen_gain_pct": -4.688723,
+    "numerical_deep_linear_vs_frozen_gain_pct": -10.658253,
+    "measured_deep_change_neural_vs_frozen_gain_pct": -2.527891,
+    "numerical_deep_change_neural_vs_frozen_gain_pct": -4.461927,
+    "measured_marginal_deep_vs_frozen_gain_pct": -0.761735,
+    "numerical_marginal_deep_vs_frozen_gain_pct": -0.783751,
+    "measured_coarse_oracle_gain_pct": 43.142969,
+    "numerical_coarse_oracle_gain_pct": 58.076838,
+    "linear_fits": 84,
+    "neural_fits": 24,
+    "neural_updates": 3840,
+    "new_native_denoises_for_replay": 512,
+    "new_native_denoises_for_online_audit": 32,
+    "new_confirmation_opened": 0,
+    "disposition": "ARCHIVE_CONDITIONAL_DEEP_PCA_LINEAR_AND_LOCAL_NEURAL_READOUT"
   }
 }
