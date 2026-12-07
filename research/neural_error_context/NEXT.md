@@ -376,3 +376,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 更换可预测残差的表示
 
 相同物理过去和目标对齐未恢复强点后的动态收益，也不能解释已发动作的跨倍率差异。优先核对 Native 可能保留的空间位置、相位或联合置信结构，需在真实强点后与合法历史、时间错置及容量控制由同一真实监督检验。候选若在一域有稳定强基线收益，再考虑独立物理域的转移。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)
+
+### 谱相位的可达余量与可预测方向
+
+两域的保谱模对照已分清相位余量和动作错误。下一项核对单次主干中可取的、独立于当前谱相位的方向信息，重点比较强历史控制后的相位相关结构及同一局部时空块的载体一致性。坚持合法 20 帧与单轨迹，以当前强点后的实际整窗效果决定是否扩大训练。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)

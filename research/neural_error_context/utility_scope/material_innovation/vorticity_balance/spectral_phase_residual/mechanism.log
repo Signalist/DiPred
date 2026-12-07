@@ -1,0 +1,15 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain          arm intervention  weighted_sign_hit  effect_pct    file_lo   file_hi
+ measured  free_native       actual           0.439828   -0.667252  -1.134560 -0.259455
+ measured  free_native   truth_sign           0.439828    1.373055   0.935571  1.807511
+ measured  free_native   truth_grid           0.439828    5.585627   4.442230  6.825351
+ measured native_phase       actual           0.512090   -0.188119  -0.319747 -0.037536
+ measured native_phase   truth_sign           0.512090    0.816989   0.587452  1.042899
+ measured native_phase   truth_grid           0.512090    3.990307   3.380225  4.659596
+numerical  free_native       actual           0.340880  -10.588656 -19.232327 -3.377256
+numerical  free_native   truth_sign           0.340880    3.636117   1.244922  5.502325
+numerical  free_native   truth_grid           0.340880   11.683875   8.821002 14.370290
+numerical native_phase       actual           0.523582   -4.145332  -6.886750 -1.006541
+numerical native_phase   truth_sign           0.523582    0.424358  -1.484090  2.363254
+numerical native_phase   truth_grid           0.523582    5.900628   4.730101  7.506053

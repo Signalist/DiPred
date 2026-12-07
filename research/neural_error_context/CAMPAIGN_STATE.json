@@ -2135,5 +2135,23 @@
     "online_history_cases": 16,
     "new_confirmation_opened": 0,
     "disposition": "EXACT_SUPPORT_MATCHING_DOES_NOT_RECOVER_LEARNED_DYNAMIC_GAIN_AFTER_STRONG_POINTS"
+  },
+  "spectral_phase_residual": {
+    "results": "utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md",
+    "scope": "previously used measured and numerical controlled cylinder, 16 originals per modality, matched clocks, three Reynolds-group folds",
+    "measured_closed_phase_gain_pct": 6.105407,
+    "numerical_closed_phase_gain_pct": 12.797176,
+    "numerical_closed_radial_gain_pct": 8.210119,
+    "numerical_native_phase_direction_vs_shifted_gain_pct": -0.899891,
+    "measured_learned_native_phase_vs_frozen_gain_pct": -0.188119,
+    "numerical_learned_native_phase_vs_frozen_gain_pct": -4.145332,
+    "numerical_learned_free_phase_vs_frozen_gain_pct": -10.588656,
+    "numerical_free_phase_held_weighted_sign_hit_pct": 34.088039,
+    "numerical_free_phase_sign_oracle_gain_pct": 3.636117,
+    "new_models": 21,
+    "new_training_updates": 6720,
+    "added_native_denoises": 24,
+    "new_confirmation_opened": 0,
+    "disposition": "RETAIN_PHASE_OPPORTUNITY_AND_HELD_SIGN_FAILURE_ARCHIVE_LEARNED_PHASE"
   }
 }

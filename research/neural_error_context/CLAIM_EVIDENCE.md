@@ -199,3 +199,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 完全共同物理支持及密度
 
 两域共 64 对快慢窗口的已观测误差特征与共同标签逐值相同。数值共同目标中相对名义帧数低 0.483%，相对匹配错置高 0.022%；相对强点的整窗高 8.03%。固定物理时距增加输入密度使观测辅助 MSE 最多低 6.95%，数值共同未来只低 0.050%，区间跨零。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)
+
+### 保能量相位与真实留出
+
+数值域闭式相位余量 12.80%，闭式幅值 8.21%，Native 指定相位方向不及空间频率错置。匹配学习后，Native 相位比强点在实测高 0.19%、数值高 4.15%，自由角度数值高 10.59%。保持实际旋角幅值并离线替换符号可恢复数值 3.64%，表明该分量有明确留出符号误判。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)

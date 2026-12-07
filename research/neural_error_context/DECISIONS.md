@@ -235,3 +235,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档物理时标与支持密度读出
 
 只变更支持时标的固定权重试验几乎无影响。同跨度增加真观测改善已观测任务，动态修正仍不及强底座。保留完全一致的共同物理目标、快慢时距控制及独立零 Native 路径，不为当前结构扩种子。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)
+
+### 归档保能量相位读出
+
+候选没有稳定胜过冻结强点、匹配幅值或独立纯历史。等谱模约束已经排除了单纯收缩能量的解释。方向和幅度诊断分别保留，开放角度未解决留出估计，暂缓增加同类头的容量。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)
