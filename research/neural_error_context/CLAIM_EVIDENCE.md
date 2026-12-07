@@ -387,3 +387,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 真实末层零空间与输出速度的匹配证据
 
 保范数错置后，原实测混合源直接零空间出现差异，但相对相同锚点和输出行空间未有稳定独立增益。输出行空间正向输运三种子比静止低 1.54%，比反向低 1.87%，仍落后于固定纯实测终态。完整最强点的训练加回点与部署对齐后，单种子相对组外底座低 6.24%，相对本身冻结强点约持平。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)
+
+
+### 单轨迹阶段机会与部署可预测性
+
+阶段差存在投影余量，当前合法信息读出的整窗收益不足。原实测阶段神经头领先 Native 和 SimpleRes，相对冻结强点的改善区间跨零，且落后于同预算直接、等秩历史和既有签名匹配。同容量并行、同权重状态重置以及绝对值回测对照限制了帧间传输与局部符号归因。旧 Poitiers 开发复放落后于强学习组合，独立确认还未打开。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)

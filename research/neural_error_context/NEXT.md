@@ -560,3 +560,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 先对齐强点剩余误差，再检验可转移的方向信息
 
 固定一次原生轨迹和部署强点。使用同一权重发行训练和留出锚，保留组外锚作为分布偏移对照。先探实测和数值之间共享方向是否在预登记的动力变化条件里成立。用预独立的源原件做相同容量和调幅检查，确认集维持封存。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)
+
+
+### 验证局部可解析性与残差方向
+
+阶段差存在离线可达余量，合法系数、四帧块传播和细尺度回测未建立相对匹配对照的独立收益。下一项固定强直接预测，按留出原件检验只从过去速度得到的局部可解析性对有符号动作效用的预测，同时保留活动量、历史方向和非递推对照。仍用完整 20 帧物理 MSE 与动态误差晋级，确认集维持封存。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)

@@ -407,3 +407,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留行空间输运作为参照，停止扩大当前零空间分支
 
 原实测的局部输运收益有空间、转向和同容量匹配控制。零空间没有给出相对可读速度行空间的附加优势。预先筛选的跨介质共向模式换源组失效。后续保留已知稳定强点，先控拟合和部署的剩余误差分布，再测试新的局地方向。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)
+
+
+### 归档本轮阶段差与预测动作传输
+
+原实测阶段差的离线可达收益为 15.84%，合法有符号线性读出为 0.017%。神经读出落后于强直接及等秩历史方向。在同一方向空间中对齐真实历史只带来不确定的小幅差异，预测动作传输也未超匹配并行。全格点上高频终态的真值投影强于高频阶段差，有符号细尺度回测未胜过绝对值。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)
