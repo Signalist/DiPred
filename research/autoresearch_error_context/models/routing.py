@@ -26,7 +26,15 @@ def design(x,history,ref,support,arm):
         # Per-cut relative error, normalized in physical units within the same patch.
         measured=patch(support.square().mean(4))
         state[-2:]=[log_ratio(measured[:,:,cut,0],measured[:,:,cut,1])[:,:,None] for cut in (0,1)]
-    return history,torch.stack([delta*s for s in state],dim=-1)
+    directions=[delta*s for s in state]
+    if arm=='signed':
+        # Signed local center errors retain the physical field. Smoothing spans
+        # neighboring sites, whereas the scalar decision summarizes an 8x8 patch.
+        bias=support[:,:,:,:2].mean((2,4))
+        for a in bias.unbind(2):
+            local=F.avg_pool2d(F.pad(a,(2,2,2,2),mode='replicate'),5,1)
+            directions.append(local[:,:,None].expand_as(delta))
+    return history,torch.stack(directions,dim=-1)
 
 def inputs(z,arm):
     x=z['x'].cuda()
