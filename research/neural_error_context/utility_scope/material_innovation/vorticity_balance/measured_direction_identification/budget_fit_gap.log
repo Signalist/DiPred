@@ -1,0 +1,21 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+             arm             scope     mse    first  early5   late5
+  expanded_blank measured_expanded 7.23961 -0.95171 3.16607 7.67393
+  expanded_blank measured_original 8.32917  1.39782 3.73978 8.77909
+ expanded_motion measured_expanded 8.34752 -1.37283 2.82070 9.22973
+ expanded_motion measured_original 8.96250  0.92972 3.31937 9.76093
+ expanded_signed measured_expanded 8.03044 -1.08008 2.93421 9.00020
+ expanded_signed measured_original 9.17392  0.92657 3.79799 9.61158
+strict_mispaired measured_expanded 9.06605 -0.70161 3.53047 9.88136
+strict_mispaired measured_original 8.31949  0.08555 3.22492 8.73836
+   strict_motion measured_expanded 8.25700  0.49942 3.22983 9.17128
+   strict_motion measured_original 7.68454  0.38371 2.96666 8.17586
+   strict_signed measured_expanded 8.63952 -0.43559 3.45871 9.34297
+   strict_signed measured_original 8.31782 -0.02373 3.53382 8.38692

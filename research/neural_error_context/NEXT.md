@@ -510,3 +510,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在真正零 Native 的实测对照中分开运动和误差
 
 固定扩大实测监督后的直接头，匹配空回测、绝对值、时间错配和等观测能量运动。在两种物理时距和早晚边界分别比较完整 MSE、动态误差和方向对齐，保留旧 Poitiers 硬负例。12 条独立确认维持封存。 [结果、原始数据和复现](utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md)
+
+### 定位外部强参照差的可改部分
+
+锁定两个同设施物理时距、Poitiers 的法定观察范围与岭回归。Poitiers 窗均交换已定位跨设施差值。下一步在两个已用实测面板复算相同交换与动态去均误差，判断差异是否随真实时距和训练窗覆盖变化。已观察独立确认继续封存。 [实验结果与回执](utility_scope/material_innovation/vorticity_balance/measured_direction_identification/RESULTS.md)

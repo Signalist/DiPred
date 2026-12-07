@@ -367,3 +367,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留扩大后的实测直接头，归档此轮递推候选
 
 三种子实测直接头相对冻结强点降低 4.88%–5.72%。正确短误差未胜过等能量运动。四状态相对匹配非递推在两面板一胜一负，正向区间跨零。保留严格零 Native 重训和跨设施岭回归对照。 [结果、原始数据和复现](utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md)
+
+### 保留直接读出并归档当前正交状态和活动重标
+
+严格历史晚起点有时间对应信号，匹配运动与更长训练未建立可迁移净收益。正交只读状态在组外失去对齐。活动尺度的首种子优势未复现。旧外部差距主要在远离掩码区域，降低遮盖训练的优先级。 [实验结果与回执](utility_scope/material_innovation/vorticity_balance/measured_direction_identification/RESULTS.md)
