@@ -1,0 +1,238 @@
+{
+  "bindings": {
+    "archive": {
+      "bytes": 1003412536,
+      "id": 718725,
+      "md5": "b18dfd02609e659b2591160b1eecfe9f",
+      "name": "reduced_velocity_0679.npz"
+    },
+    "code": "01a91bf636fd8e82b25d86e50c62003d194c1b613c1bdb48e3973b6ad77dd9a6",
+    "models": "ae2e32cd1e2ada49fbc4b9d2301f99d3096c71ea8feacde79a7c44727ba218bf",
+    "publisher": "a6a6c04b5864daea8c9880b49779925d8a0de168038f519761ce927a3e530b7b"
+  },
+  "external_velocity_values_read": 0,
+  "failed_runs": [],
+  "geometry": {
+    "axis_sha256": {
+      "time": "0d23b7c8fc3efe45ce11a8172e2a3da4f17a4f0e824f03f93eba18ec8dc45a64",
+      "x": "b7c9f4847e24a803df8b06236c95d43eda88a6a4c8c8ce11abfb61a0648d38ff",
+      "y": "51c5686a1f0b3f02652c95ac5823d5260bb91694780c2ff6db9265b7baf6a8fc"
+    },
+    "first_time": 6.1685,
+    "headers": {
+      "mask": {
+        "dtype": "<f4",
+        "encoding": 0,
+        "fortran": false,
+        "shape": [
+          1000,
+          201,
+          416
+        ]
+      },
+      "velocities": {
+        "dtype": "<f4",
+        "encoding": 0,
+        "fortran": false,
+        "shape": [
+          1000,
+          201,
+          416,
+          2
+        ]
+      }
+    },
+    "last_time": 106.067,
+    "sample_interval_s": {
+      "max": 0.10050000000001091,
+      "median": 0.10000000000000142,
+      "min": 0.09949999999999193
+    },
+    "source_equivalent_interval_at_equal_nu_s": 0.03600000000000051,
+    "x_mm": [
+      -80.17730712890625,
+      435.42864990234375
+    ],
+    "y_mm": [
+      -134.53916931152344,
+      113.94564056396484
+    ]
+  },
+  "registered_runs": [
+    {
+      "actual_dt_s": 0.09999999999999964,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 8.0685,
+      "observed_frames": [
+        0,
+        19
+      ],
+      "observed_start_s": 6.1685,
+      "origin": 0,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.10000000000000321,
+      "source_equivalent_dt_s": 0.03599999999999987,
+      "target_frames": [
+        20,
+        39
+      ],
+      "target_last_s": 10.0685
+    },
+    {
+      "actual_dt_s": 0.10000000000000142,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 24.0675,
+      "observed_frames": [
+        160,
+        179
+      ],
+      "observed_start_s": 22.168,
+      "origin": 160,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.09999999999998725,
+      "source_equivalent_dt_s": 0.03600000000000051,
+      "target_frames": [
+        180,
+        199
+      ],
+      "target_last_s": 26.0675
+    },
+    {
+      "actual_dt_s": 0.10000000000000142,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 40.068,
+      "observed_frames": [
+        320,
+        339
+      ],
+      "observed_start_s": 38.168,
+      "origin": 320,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.09999999999998725,
+      "source_equivalent_dt_s": 0.03600000000000051,
+      "target_frames": [
+        340,
+        359
+      ],
+      "target_last_s": 42.0675
+    },
+    {
+      "actual_dt_s": 0.10000000000000142,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 56.0675,
+      "observed_frames": [
+        480,
+        499
+      ],
+      "observed_start_s": 54.1675,
+      "origin": 480,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.09999999999998725,
+      "source_equivalent_dt_s": 0.03600000000000051,
+      "target_frames": [
+        500,
+        519
+      ],
+      "target_last_s": 58.068
+    },
+    {
+      "actual_dt_s": 0.10000000000000853,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 72.068,
+      "observed_frames": [
+        640,
+        659
+      ],
+      "observed_start_s": 70.1675,
+      "origin": 640,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.09999999999992323,
+      "source_equivalent_dt_s": 0.03600000000000307,
+      "target_frames": [
+        660,
+        679
+      ],
+      "target_last_s": 74.0675
+    },
+    {
+      "actual_dt_s": 0.09999999999999432,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 88.0675,
+      "observed_frames": [
+        800,
+        819
+      ],
+      "observed_start_s": 86.1675,
+      "origin": 800,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.10000000000005126,
+      "source_equivalent_dt_s": 0.03599999999999795,
+      "target_frames": [
+        820,
+        839
+      ],
+      "target_last_s": 90.0675
+    },
+    {
+      "actual_dt_s": 0.09999999999999432,
+      "case": "0679",
+      "domain": "poitiers_measured_elastic_cylinder",
+      "file": "reduced_velocity_0679.npz",
+      "group": 679,
+      "member": 0,
+      "observed_end_s": 104.067,
+      "observed_frames": [
+        960,
+        979
+      ],
+      "observed_start_s": 102.1675,
+      "origin": 960,
+      "panel": "external_pressure",
+      "provider_id": 718725,
+      "rate": 2,
+      "rate_deviation": 0.10000000000005126,
+      "source_equivalent_dt_s": 0.03599999999999795,
+      "target_frames": [
+        980,
+        999
+      ],
+      "target_last_s": 106.067
+    }
+  ]
+}

@@ -171,3 +171,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **数值训练增益在名义同条件实测中的转移边界。** 16 条旧用实测原轨迹与上一数值面板同工况。全频带比实测 SimpleRes 低 11.61%，却高于两头混合 1.10% 和普通岭组合 19.83%。相对两头混合首帧高 24.84%，去窗均误差高 3.26%，动态方向的真值逐窗调幅余量仅 0.019%。保完整时间 Gram 的方向收益仍在并行出现，正确查询下递推高 1.67%。二者时钟相同，投影空间间距有约 7%–8% 的差异。 [同设置两模态、方向分解与逐帧结果](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
 
 **实测监督恢复方向，主干的独立收益较小。** 在已用的 16 条实测轨迹上，冻结普通岭后的实测监督读出 MSE 低 14.13%，数值监督的同容量对照高 4.94%。同一个纯历史中心中，对齐 Native 相对真零主干低 1.11%，相对保完整时间 Gram 的反射低 1.78%。共同十个物理提前量的两个配对区间均跨零。实测训练读出在数值面板显著退化，当前收益限于实测开发面板。 [三种子实测、数值和方向控制](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)
+
+**外部压力测试中简单基线优势与机制差异分离。** 普瓦捷五份实测原件、35 个单轨迹窗口中，实测残差读出比重训 SimpleRes 低 41.43%，比普通岭高 0.40%，后者区间跨零。同一纯历史中心有无 Native 相差 0.37%，区间跨零。原正序递推比正序并行高 2.02%，五个文件一致。外部实际采样 0.10 秒，等黏度换算 0.036 秒，沿用 0.04 档。 [外部评分及逐原件分解](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md) · [外部递推四格](utility_scope/material_innovation/vorticity_balance/independent_cylinder/scores/paired.csv)

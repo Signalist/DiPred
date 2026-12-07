@@ -341,6 +341,6 @@ The next discriminating experiment is a local direction calibration trained on t
 
 同工况 RealPDE 实测上，全频带相对 SimpleRes 低 11.61%，相对普通岭组合高 19.83%。相对旧混合，去窗均动态出现负对齐，真值调幅几乎无法恢复。普瓦捷两个原始记录已核对实际 0.10 秒采样并发出 14 个单轨迹窗口。完成另外三份已登记档案并锁定整批发报后才解码未来。未来研发优先在已用源档案固定普通岭锚点，核对实测方向学习与等预算数值训练在原始文件留出上的差；已有幅值控制作比较。 [实测失败、外部核验及续跑入口](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
 
-### 实测方向已匹配验证，普瓦捷标签待开启
+### 外部实测将增益定位到强组合之前
 
-第三份原件 1359 的 7 窗已发出。补齐 0679、0803 原本与校验后，先完成已锁定的原基准和实测重训候选的全体发报，再以原物理时距评分。实测读出相对普通岭低 14.13%，加入 Native 相对真零主干低 1.11%；后续直接检查这两部分在外部的转移。两组均使用完整 20 帧和原始采集文件配对。 [复现和指标](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)
+普瓦捷外部压力测试已完成。实测增量在固定普通岭后高 0.40%，同一纯历史锚点加入 Native 低 0.37%，两个区间均跨零。旧递推比并行高 2.02%。优先在具有明确采集史、视场位置和对齐物理时距的另一批实测原件上确认转移。如果先做开发消融，用已用实测原件固定档位与同一纯历史中心，分别改变视场映射及物理时距。比较条件化状态与等参数并行读出，保留普通岭与源拟合幅值。普瓦捷已有使用史，后续改动在此仅作复查。 [复现和指标](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)

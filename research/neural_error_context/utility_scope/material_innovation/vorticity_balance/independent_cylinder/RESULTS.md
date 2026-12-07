@@ -24,7 +24,9 @@
 
 ## 外部资格与复现
 
-已确认普瓦捷公开数据 v1.0 的发布方、雷诺范围、许可和五个预定实验记录的 MD5。发布说明给出圆柱直径 50 mm，示例原始采样 0.10 秒。相等水黏度近似下预期换算为 **0.036 秒**，采用注册过的 0.04 档冻结权重单列压力测试，首批两个原始记录的实际时间戳中位间隔均为 0.10 秒，相应换算为 0.036 秒。两份原档案校验和与发布方一致，已封存 14 个窗口的独立预测，每窗四次原生去噪。独立档案的未来数据仍在评分阶段之前。Dataverse 直接原件链接重定向至对象存储后发生 TLS EOF，官方 ZIP 包装下载可传输。入口已在 8 个已用实流窗口复核 40 个预测场，最大 RMS 差 2.83 × 10⁻⁶。外部结果须等发布档案校验和观测发报完成后计算。 [普瓦捷发布记录](https://doi.org/10.57745/HPA87O) · [首批发报 0463](cases/0463_issue.json) · [首批发报 0556](cases/0556_issue.json) · [发布文件身份](publisher.json) · [冻结模型](models.json) · [在线入口复核](issuer_audit.json)
+普瓦捷公开数据 v1.0 的五份原件都匹配发布方 MD5，包含最初 ZIP 传输中断后以原件字节范围重新取得的 0803。实测时间戳约 0.10 秒，等黏度近似下换算约 0.036 秒，统一采用冻结的 0.04 秒档。35 窗、每窗四次去噪的基础预测与实测训练读出均在解码未来之前锁定。按原文件评估，完整内容复查未排除任何原件。 [发布文件身份](publisher.json) · [采样与网格](poitiers_geometry.json) · [发报证据](issue.json) · [目标身份](target.json)
+
+旧全频带在普瓦捷比重训 SimpleRes 低 18.20%，原件配对区间 [−3.55%, 28.52%]，比归一化一致的冻结普通岭高 40.24%。同容量机制比较中，正序递推比正序并行高 2.02%，五个原件均高。相对保完整时间 Gram 的反射，正序在并行下低 1.78%，在递推下高 2.08%。方向与递推整窗交互为 −3.89 点，原件区间 [−5.78, −2.44] 点。去窗均交互为 −4.09 点。外部时钟、视场及流动状态共同变化，结果限制当前递推实现的转移。 [外部机制配对](scores/paired.csv) · [20 帧 MSE](scores/poitiers_mse.png) · [相对 Native 修正率](scores/poitiers_correction.png) · [实测监督结果](../ridge_residual_modality/RESULTS.md)
 
 4TU/VUB 的详细技术报告采用 Re=100、直径 0.1 m 和 40 Hz 的独立数值模拟。报告中给出的尾流观测网格为 105×61，数据门户概述为 31×31。发布原数组未核验。由于雷诺数跨度和观测区域的差异，该数据不登记为近工况实测验证。 [4TU 发布记录](https://doi.org/10.4121/77985fa6-c546-4450-9d84-14b85f2d7e86) · [原始技术报告](https://drive.google.com/file/d/1RoUOo9qoD2id-p8EpLV8JUCdxAvrf8u3/view)
 
@@ -46,5 +48,9 @@ source env.sh
 python -u acquire_poitiers.py --download --geometry
 python -u poitiers_panel.py
 python -u issue_external.py
+source ../ridge_residual_modality/env.sh
+python -u ../ridge_residual_modality/external_ridge.py issue
 python -u score_external.py
+python -u ../ridge_residual_modality/external_ridge.py score
+python -u ../ridge_residual_modality/external_ridge_attribution.py
 ```

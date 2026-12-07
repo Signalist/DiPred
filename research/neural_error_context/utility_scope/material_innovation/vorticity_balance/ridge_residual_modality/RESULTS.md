@@ -16,6 +16,8 @@
 
 实测监督相对等预算数值监督在实测上低 **18.17%**，原文件 95% 配对区间 [14.24%, 21.97%]。去窗均动态 MSE 比普通岭低 **13.42%**，前五帧低 9.91%，末五帧低 12.36%，首帧差值区间跨零。以同源标签拟合旧全频带差分的幅值可比普通岭低 3.41%，生成新残差的实测模型比该幅值法再低 **11.09%**。旧方案的三种子预测在这项幅值控制中等权平均后拟合；主结果的三种子先各自评分。 [逐帧物理 MSE](scores/physical_leads.csv.gz) · [源内幅值拟合](scores/scalar_fit.json)
 
+实测监督读出在 160 步相对普通岭低 10.43%，到 320 步三个种子分别低 13.19%、15.02%、14.17%。同一纯历史中心下的 Native 增量在 160 步低 0.95%，到 320 步三个种子分别低 0.31%、1.25%、1.76%。这轮用时空卷积并行读出检验监督来源和 Native 对应关系。递推的独立贡献仍由相邻的时序实验约束。 [两预算配对](scores/paired.csv) · [纯历史预算对照](history/paired.csv) · [递推对照](../native_query_timing/RESULTS.md)
+
 同一个增量网络在前向保留普通岭时，额外加入 Native 差分后 MSE 高 0.51%，而普通岭本身仍使用 DiPred。用真正纯历史中心和同容量重训隔离主干后，Native 相对真零主干低 **1.11%**，原文件区间 [0.26%, 2.05%]，前五帧低 **2.39%**，动态低 **0.62%**。该整窗差异集中在 0.04 秒的留出资料；两倍率的十个共同物理目标上低 0.79%，区间 [−0.08%, 1.85%]，lag1 稍高。完整岭读出相对真零主干的区间跨零。 [真零主干配对](history/paired.csv)
 
 固定同一纯历史中心后，在保留新增 Native 通道完整时间 Gram 矩阵和时间均值的反射对照上重训。原样对齐的 20 帧 MSE 低 **1.78%**，原文件区间 [0.33%, 3.26%]，雷诺数组区间 [1.07%, 2.46%]。反射版相对真零主干高 0.68%，区间跨零。共同物理目标上，对齐比反射低 1.00%，区间 [−0.14%, 2.15%]。浮点核验的 Gram 与时间均值最大绝对漂移分别为 3.46 × 10⁻⁶ 和 3.06 × 10⁻⁸。当前整窗结果支持有符号的时空对应有小幅贡献，实际时距的稳健性仍待验证。 [方向配对](reflection/paired.csv) · [保持量核验](reflection/receipt.json)
@@ -24,7 +26,24 @@
 
 在两个原物理时距的真实已发窗口上，在线重发分别核验岭方案四步和纯历史方案零步。新输出对缓存的最大 RMS 漂移约 7 × 10⁻⁶ m/s。留出试验复用历史档案，外部方案权重、代码及训练身份已在读取普瓦捷标签之前封存。 [在线重发核验](online_audit.json) · [外部发行权重锁](poitiers_model_lock.json)
 
-主组、纯历史控制、反射控制和外部发布共训练 75 个小模型，每个 13,890 参数、320 次更新，保存 160/320 步权重、训练记录以及每个配套重训所用的同一批次序列。八张 5∶2 曲线使用实际 1–20 帧误差。普瓦捷的第三份原件 1359 已按原来发布协议完成 7 窗。该外部测试仍待另外两份原件，当前比较仅来自已用 RealPDE 面板。 [完整逐帧曲线数据](scores/curves.csv) · [1359 发报回执](../independent_cylinder/cases/1359_issue.json)
+主组、纯历史控制、反射控制和外部发布共训练 75 个小模型，每个 13,890 参数、320 次更新，保存 160/320 步权重、训练记录以及每个配套重训所用的同一批次序列。八张 5∶2 曲线使用实际 1–20 帧误差。 [完整逐帧曲线数据](scores/curves.csv)
+
+## 普瓦捷转移压力测试
+
+发布方五份原件均通过校验。35 窗的基础与实测重训候选均先于未来标签发报，三种子共用每窗一次 DiPred 和四次去噪。原始步长 0.10 秒，等黏度换算约 0.036 秒，发报采用已锁定的 0.04 秒档。逐原件等权评估，观测和目标内容筛查未排除任何原件。 [观测发报](poitiers_issue.json) · [标签与库内碰撞核验](../independent_cylinder/target.json)
+
+| 外部参照 | MSE，(m/s)² | 加 Native 的实测岭残差相对该参照的降幅 | 原件 95% 配对区间 |
+| --- | ---: | ---: | ---: |
+| Native DiPred | 0.00129887 | 41.21% | [29.17%, 45.93%] |
+| SimpleRes refit | 0.00130375 | 41.43% | [29.20%, 46.04%] |
+| 强直接读出 | 0.00131907 | 42.11% | [29.16%, 46.95%] |
+| 冻结普通岭 | 0.00076052 | −0.40% | [−8.98%, 10.82%] |
+| 纯历史同容量重训 | 0.00079959 | 4.50% | [2.74%, 8.86%] |
+| 已发行强神经读出 | 0.00078881 | 3.20% | [−3.26%, 12.18%] |
+
+加入 Native 的实测岭模型 MSE 为 0.00076359。相对冻结普通岭，整窗动态误差低 1.96%，末五帧高 7.04%，两项区间均跨零。五个原件中三个整窗改善，0803 低 13.24%，1359 高 11.25%。整体修正方向的两倍内积为 1.426 × 10⁻⁴ (m/s)²，能量为 1.456 × 10⁻⁴ (m/s)²，净收益接近零。去新增 Native 通道但保留普通岭锚点的同容量重训比岭低 0.56%，区间 [−7.21%, 10.39%]。固定纯历史锚点后，加入同次 Native 仅低 0.37%，区间 [−0.45%, 1.60%]。 [主配对](poitiers_scores/paired.csv) · [直接基线配对](poitiers_attribution/reference_pairs.csv) · [逐原件与方向分解](poitiers_attribution/direction_files.csv)
+
+实测开发面板相对普通岭的 14.13% 优势在这一外部设施和时间映射下未复现。弱基线上的大幅改善与冻结岭已取得的误差量级相符。新的残差读出和额外 Native 通道尚缺跨设施的独立增益证据。 [20 帧 MSE](poitiers_scores/poitiers_mse.png) · [相对 Native 修正率](poitiers_scores/poitiers_correction.png) · [逐帧原始结果](poitiers_scores/physical_leads.csv.gz)
 
 ```bash
 source env.sh
@@ -35,4 +54,18 @@ python -u history_ridge.py score
 python -u reflect_ridge.py
 python -u external_ridge.py freeze
 python -u audit_deploy.py
+```
+
+从本目录复现普瓦捷验证。五份原件核对发布方校验和后，先封存基础预测与实测读出，再解码未来。方向分解使用同一面积和时距权重，逐窗核对 MSE。
+
+```bash
+source env.sh
+python -u ../independent_cylinder/acquire_poitiers.py --download
+python -u ../independent_cylinder/acquire_poitiers.py --geometry
+python -u ../independent_cylinder/poitiers_panel.py
+python -u ../independent_cylinder/issue_external.py
+python -u external_ridge.py issue
+python -u ../independent_cylinder/score_external.py
+python -u external_ridge.py score
+python -u external_ridge_attribution.py
 ```
