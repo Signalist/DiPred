@@ -435,3 +435,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 条件二阶矩、风险分解和真实双时距对照
 
 将二阶矩头保留为风险大小的诊断参照，暂不晋级为点预测候选。固定统一的物理 MSE 和强融合基线，正交时间动作、直接投影和原件风险方差重训均未超过静态参照。原件方差对照提供小幅稳定化证据。真实物理剩余在两个已用时距共享较多方向，下一次将检验从合法当前观测生成的共同坐标，优先测试向量响应的可迁移性。独立确认依然封存。 [证据](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/RESULTS.md)
+
+### 观测坐标与两种搬运方式
+
+保留真实过去位移拟合、时序留出及空间错配对照作为机制证据。当前自由坐标头、隐状态搬运、回测场搬运和四坐标平均未超过强固定融合。原件组外校准得到的小幅点收益不能归因于正确物理轴。下一轮优先使用实际不同的冻结预测器作为误差条件变化，检验合法状态能否解释两个预测器的独立修正方向及剩余误差。保持同一输出物理 MSE 和最强已有融合作对照。 [当前实验结果](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)

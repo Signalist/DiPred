@@ -1,0 +1,19 @@
+             arm             reference  effect_pct  group_lo  group_hi
+   forward_state        source_inverse   -1.816429 -2.601434 -0.236523
+   reverse_state        source_inverse   -1.707542 -2.345558 -0.146212
+     fixed_state        source_inverse   -1.722945 -2.304540 -0.315487
+forward_proposal        source_inverse   -1.679997 -2.363079 -0.226331
+   forward_state         reverse_state   -0.106960 -0.270316  0.136738
+   forward_state           fixed_state   -0.091841 -0.293038  0.161910
+   forward_state      forward_proposal   -0.134227 -0.240276 -0.002521
+   forward_state     source_lead_blend    0.002351 -0.429415  0.453177
+   forward_state                native   54.648438 50.202223 59.339599
+   forward_state         native_neural    4.565192  2.758669  5.221315
+   forward_state        history_neural   18.699976 16.914726 20.833982
+   forward_state          simple_refit   54.505756 49.841366 59.023453
+   forward_state       old_signed_pair    4.034310  2.080151  4.353033
+   forward_state    empirical_replayed   64.272677 61.200138 69.164671
+   forward_state published_combination   46.719056 38.442123 49.873318
+   forward_state          joint_signed    0.074864 -0.649072  0.294530
+   forward_state       observed_coords   -0.120357 -0.418564  0.283598
+   forward_state               average   -0.431254 -1.154417  1.300025

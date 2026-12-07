@@ -415,3 +415,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 误差大小能迁移，决定点修正的方向在来源到留出时衰减
 
 两个真实专家的联合头在实测快慢档将共同误差大小的估计平方误差降低 44.51% 和 37.03%。真正决定混合方向的有符号内积技能为 −4.35% 和 +0.30%，三种子完整点 MSE 比源组外逆 MSE 融合高 1.88%。在共同真实目标时点，逆 MSE 组合的实际剩余向量跨时距余弦约 0.885，各自用本时距分歧方向投影后约 0.505，统一离线方向后约 0.825，错配共同方向也有 0.773。证据支持将物理剩余方向与各样本分歧坐标分离后做下一步检验。 [完整回执与原始量](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/RESULTS.md)
+
+### 可预测的观测速度位移没有转成可迁移的未来残差状态
+
+三个种子的物理观测坐标头相对冻结逆 MSE 增加 2.06% MSE。实际过去持出时刻的正向位移能降低约 46%–49% 的速度误差，未来隐残差搬运相对零位移效应为 −0.092%，将过去代理误差对齐至当前观测相对保留原址只有 +0.016%。真实向量方向仍有来源依赖。固定来源内层组外估计的标量后，观测与空间错配坐标在实测均约有 0.43%–0.44% 的小幅收益，匹配坐标独立效用没有证据。 [原始证据和复现](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)

@@ -590,3 +590,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在统一物理坐标中直接估计有符号剩余
 
 执行 `python audit_shared_direction.py` 可复查锚上的双时距诊断。当前两时距共同目标的真实速度剩余明显比各自分歧下的标量投影一致。下一轮以源组外发报为训练，让同一头用单窗合法过去和当次 Native 直接预测物理向量剩余，从过去共同采样时间的可观察动力方向学习坐标。只给真实速度监督，联合训练两个档的真实物理相同时点，同时保留全 20 帧 MSE 和两个强冻结组合。比照以各自分歧为坐标、等容量自由向量、等幅值错配物理坐标及去回测对照。离线跨速共同坐标和真值只保留为诊断。 [共同时点原始证据](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/shared_direction/window_summary.csv)
+
+
+### 用真实已发预测器差异检验误差状态的可迁移性
+
+同形体速度在过去可搬运，但两种残差搬运和空间坐标选择都没有建立独立增益。下一轮改用多个由合法输入真实发出的神经点作为条件变化，先取实际的 Native 神经专家、纯历史神经专家和强经验融合。每个训练案例只以对应真实未来减该预测点为监督，交叉拟合源原件并保留冻结输出。检验同一个神经误差状态在换预测器时能否生成实际有益的定向修正。留出上比较同预算的单预测器重训、去掉 Native 的合法历史路径、等效校准和强固定融合。观察误差状态若只有缩幅收益，继续保留动作能量与方向可解释量。 [旧假设反证与可用已发场](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)

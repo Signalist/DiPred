@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Signed alignment failed grouped transfer even while common-error magnitude was predictable. Inverse-risk combination is stronger on measured development data. Actual residual directions agree across physical clocks better than individual disagreement projections. Continue learning a lawful common physical vector coordinate.",
+  "phase": "Observed velocity transport works on held past frames but neither latent residual transport nor real-proxy error alignment improves the fixed forecast. Source-held scalar calibration modestly improves the inverse blend in measured development, and spatially mismatched coordinates match it. Pivot to transferable residual response across actual frozen forecast families.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -3486,5 +3486,25 @@
     "own_projection_cross_clock_cosine_centered": 0.505229,
     "common_projection_cross_clock_cosine_centered": 0.825105,
     "next": "Train a common physical residual coordinate from legal observation/issuance against matched raw-vector and history controls."
+  },
+  "observed_residual_coordinates": {
+    "report": "utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md",
+    "measured_readout_seeds": [
+      42,
+      7,
+      109
+    ],
+    "fixed_calibration_source_seed": 42,
+    "updates": 83520,
+    "new_confirmation_opened": 0,
+    "new_native_denoises": 24,
+    "uncalibrated_observed_gain_vs_inverse_mse_pct": -2.06081,
+    "forward_held_past_gain_vs_no_motion_pct": [
+      48.61799,
+      46.34029
+    ],
+    "future_semilagrangian_gain_vs_no_motion_pct": -0.091841,
+    "calibrated_observed_gain_pct": 0.444031,
+    "calibrated_wrong_coordinate_gain_pct": 0.429775
   }
 }
