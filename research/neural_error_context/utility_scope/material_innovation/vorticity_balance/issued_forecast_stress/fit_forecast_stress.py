@@ -207,7 +207,7 @@ def run(role, seed, smoke, limit):
             point = source_point(z, meta, fold, fixed, role)
             example, tags = exposed(p, pick, z, point, source=True)
             packets.append(example)
-            metadata.append(meta)
+            metadata.append(meta.assign(medium=p.scope))
             y.append(p.data["y"][pick])
             enrolment.append(tags.assign(scope=p.scope, fold=fold, roster="source"))
         src = {name: ResponseInputs.merge(*(p[name] for p in packets)) for name in packets[0]}

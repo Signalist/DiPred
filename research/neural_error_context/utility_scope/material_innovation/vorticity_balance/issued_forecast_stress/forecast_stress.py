@@ -23,8 +23,11 @@ def with_fields(profile, x, rate, point, native, history):
 
 
 def pairs(meta):
+    key = ["file", "boundary"]
+    if "medium" in meta:
+        key.insert(0, "medium")
     lookup = meta.assign(row=np.arange(len(meta))).pivot(
-        index=["file", "boundary"], columns="rate", values="row"
+        index=key, columns="rate", values="row"
     ).dropna()
     return tuple(lookup.get(k, np.array([], dtype=int)).astype(int).tolist() for k in (1, 2))
 

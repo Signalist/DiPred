@@ -427,3 +427,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前历史子空间投影形式
 
 真实 Native 查询的已学场在原实测取得局部效用，其中约 69% 的净整窗收益出现在历史空间内。对来源残差做内层留组，提高了源剩余误差的真实性，未恢复待检方向在真正留出原件上的效用。等能量、错置、固定随机与自由均场控制不足以支持当前投影是一个独立预测机制。保留原 960 步点回归为强参照。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)
+
+### 匹配时钟应激与双专家互补
+
+归档将双时钟对应应激当作残差关系学习的当前机制。保留空间错配应激作抗扰参照。把合法共同发行的双专家等权、源拟合逐提前量融合及旧强学习组合同列为实际对照。已有证据支持相当一部分收益来自两点间的误差抵消。零增量重训仍缺稳定提升，后续将更早检查风险差与误差内积的条件一致性。 [完整证据](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)

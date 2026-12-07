@@ -407,3 +407,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### Native 显式输入收益与独立空间方向
 
 原实测三种子显式查询实际收益为 0.599%，真实低阶历史空间内贡献 0.414 个百分点。空间外 Native 在等能量真值选择中不如错置，合法尺度效用仅约 0.015%。组外尺度和原型条件回测均未补足差距，旧 Poitiers 的体效应也不能超过强学习组合。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)
+
+### 真实双专家输出存在误差抵消，当前局部神经修正未超过固定组合
+
+同一真实 20→20 发行中，Native 条件的神经强点与另一个只读取过去的神经点可以互补。原实测的逐提前量源拟合融合将相对 Native 神经单点的 MSE 降低 4.565%，旧 Poitiers 的等权在相同两点上降低 8.856%。旧学习组合仍是 Poitiers 的更高参照。局部可学习融合输给实测匹配的固定系数，改为从固定组合作零增量起点仍失败，观测有符号回测相对等范数运动的收益很小。抗扰训练在已干预场上可降低 MSE，等能量错配复现大部分收益。新开发假设应在双专家已取得的抵消上证明独立效用。 [原始依据、复现与控制](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)

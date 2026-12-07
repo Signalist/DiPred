@@ -580,3 +580,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 从固定空间分解转到主干故障下的适应
 
 空间外 Native 的局部方向不能在同源系数、观测内符号或匹配重训下获得持续独立优势。诊断中已学 Native 的小幅增益主要落在历史一致空间。下一步在已有源原件中预登记每个同几何条件、以当前原生发行的合法匹配扰动做训练应激，比较是否能从真实过去的短回测信号中学到对失效主干的稳健反应，同时保留有用主干的独立效用。推理仍使用一次真实 Native，不用地理硬门控，独立确认继续封存。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)
+
+
+### 分别估计两种预测的风险和误差相关
+
+把一次 Native 真正参与的神经强点与纯历史神经点先共同冻结。当前相对单点的收益来自误差抵消，短回测方向和自由向量没有进一步超越简单组合。下一项只用源原件组外已发的两种点预测和真实监督，比较低维条件风险及误差内积能否从当前真实观测与合法预测分歧推断，并检验条件关系随物理时长的稳定性。固定同一组真实点、相同源训练量、同一观测范围及相同容量的直接模型，保留等权、源逐提前量融合、经验逆误差加权和旧强学习组合。用损失差对照窗口均值、去均动态以及历史活动量，确定一般的风险识别与双预测互补各自贡献。独立确认继续封存。 [依据和复现](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)

@@ -1,0 +1,31 @@
+   scenario                reference  effect_pct   group_lo   group_hi
+       real            frozen_direct    0.837572  -0.906109   2.677216
+       real           strict_history   37.670759  32.289581  41.262650
+       real                    clean   -1.350261  -1.670994   0.185517
+       real                  shifted   -1.281775  -1.850233  -0.132159
+       real                   motion    0.070372  -0.119987   0.131640
+       real          no_native_query   -0.838893  -0.956445  -0.366577
+       real   matched_query_replaced   -0.609548  -1.097478   2.362790
+       real                   native   43.815999  38.956894  49.842917
+       real             simple_refit   43.620217  38.919043  49.464313
+       real       empirical_replayed   55.799948  51.827916  62.659101
+       real measured_clock_reference  -12.228743 -12.911613 -10.257971
+       real    published_combination   33.725639  26.300952  37.585011
+       real published_strict_history   37.670759  32.289581  41.262650
+       real             strong_fixed    0.844696  -0.625649   2.662782
+       real           ordinary_ridge   23.631635  15.394557  29.960040
+       real          old_signed_pair    0.321046  -0.865134   1.684507
+ clock_swap            frozen_direct    2.729235   1.163829   4.442574
+ clock_swap           strict_history   35.251513  30.036722  38.724137
+ clock_swap                    clean    1.213536   0.778388   1.769454
+ clock_swap                  shifted   -0.957447  -1.674006  -0.000221
+ clock_swap                   motion   -0.003696  -0.107522   0.036519
+ clock_swap          no_native_query    0.260660  -0.209893   0.735254
+ clock_swap   matched_query_replaced    0.288748  -0.483402   2.313336
+phase_shift            frozen_direct    0.828752  -0.293826   2.474920
+phase_shift           strict_history   30.309361  26.495038  36.210562
+phase_shift                    clean   -0.001813  -0.612145   1.080562
+phase_shift                  shifted   -1.525224  -2.476722   0.006329
+phase_shift                   motion    0.039203  -0.109950   0.072515
+phase_shift          no_native_query   -0.870542  -1.025785   0.095409
+phase_shift   matched_query_replaced   -2.010648  -2.781373   0.757243
