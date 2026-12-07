@@ -207,3 +207,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 上游方向按时序对应的贡献通过逐帧保幅、完整时间 Gram 和等容量并行四格。保留主干查询及短物理时距机制，继续独立验证。粗时距没有建立递推相对并行的明显整窗优势，已用数值面板保留为开发证据。 [冻结控制与逐帧数据](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
 
 保留受控数值圆柱的方向与递推证据，并记录同工况实测的反例。优先缩小相对既有普通岭点的动态方向差距。逐窗真值调幅试验显示，在已发下游方向上继续调整强度的余量很小。独立普瓦捷 PIV 单列时距外推，五次原始采集身份已固定，先完成发报和验证。 [实测原件与外部模型锁](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
+
+用实测与数值同条件训练识别了监督来源和残差方向的关系。使用真正的零主干重训量化 Native 的独立整窗收益，保留反射与共同物理时距的边界。按固定 320 步和三种子在已用实测档案重训外部读出，在外部标签开启前锁定；普瓦捷全部发行后再比较独立物理设置的强组合与纯历史。 [实测监督与外部锁](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)

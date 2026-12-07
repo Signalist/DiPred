@@ -340,3 +340,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已定位实际 PIV 上的失败环节，外部发报已开始
 
 同工况 RealPDE 实测上，全频带相对 SimpleRes 低 11.61%，相对普通岭组合高 19.83%。相对旧混合，去窗均动态出现负对齐，真值调幅几乎无法恢复。普瓦捷两个原始记录已核对实际 0.10 秒采样并发出 14 个单轨迹窗口。完成另外三份已登记档案并锁定整批发报后才解码未来。未来研发优先在已用源档案固定普通岭锚点，核对实测方向学习与等预算数值训练在原始文件留出上的差；已有幅值控制作比较。 [实测失败、外部核验及续跑入口](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
+
+### 实测方向已匹配验证，普瓦捷标签待开启
+
+第三份原件 1359 的 7 窗已发出。补齐 0679、0803 原本与校验后，先完成已锁定的原基准和实测重训候选的全体发报，再以原物理时距评分。实测读出相对普通岭低 14.13%，加入 Native 相对真零主干低 1.11%；后续直接检查这两部分在外部的转移。两组均使用完整 20 帧和原始采集文件配对。 [复现和指标](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)

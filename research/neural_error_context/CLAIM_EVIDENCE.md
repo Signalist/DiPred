@@ -169,3 +169,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **保留时间二阶结构后，上游仍依赖 Native 动态方向。** 与反射重训相比，正序递推在源留出、登记回放、追加激励的完整 MSE 低 3.23%、4.32%、2.95%；同容量正序并行相对反射并行低 1.99%、2.56%、1.30%。追加激励上 0.02 秒正序递推相对并行低 7.31%，方向与递推的交互为 3.44 点，组区间 [0.85, 4.49] 点。0.04 秒两项区间均跨零。完整时间 Gram 逐窗匹配，所有面板均为已用的受控圆柱数值档案。 [配对和四格](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
 
 **数值训练增益在名义同条件实测中的转移边界。** 16 条旧用实测原轨迹与上一数值面板同工况。全频带比实测 SimpleRes 低 11.61%，却高于两头混合 1.10% 和普通岭组合 19.83%。相对两头混合首帧高 24.84%，去窗均误差高 3.26%，动态方向的真值逐窗调幅余量仅 0.019%。保完整时间 Gram 的方向收益仍在并行出现，正确查询下递推高 1.67%。二者时钟相同，投影空间间距有约 7%–8% 的差异。 [同设置两模态、方向分解与逐帧结果](utility_scope/material_innovation/vorticity_balance/independent_cylinder/RESULTS.md)
+
+**实测监督恢复方向，主干的独立收益较小。** 在已用的 16 条实测轨迹上，冻结普通岭后的实测监督读出 MSE 低 14.13%，数值监督的同容量对照高 4.94%。同一个纯历史中心中，对齐 Native 相对真零主干低 1.11%，相对保完整时间 Gram 的反射低 1.78%。共同十个物理提前量的两个配对区间均跨零。实测训练读出在数值面板显著退化，当前收益限于实测开发面板。 [三种子实测、数值和方向控制](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)

@@ -1963,5 +1963,30 @@
     "measured_direction_par": 2.021107,
     "measured_recurrence_interaction": -1.620609,
     "disposition": "MEASURED_TRANSFER_FAILURE_AGAINST_STRONG_REFERENCE_EXTERNAL_ISSUANCE_STARTED"
+  },
+  "ridge_residual_modality": {
+    "result": "utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md",
+    "scope": "previously used measured cylinder files, grouped by Reynolds number",
+    "trainings": 75,
+    "updates": 24000,
+    "seeds": [
+      7,
+      42,
+      109
+    ],
+    "measured_supervised_vs_ordinary_ridge_pct": 14.1271,
+    "measured_supervised_vs_numeric_training_pct": 18.1728,
+    "history_only_vs_ordinary_ridge_pct": 13.693,
+    "additional_native_vs_true_zero_native_pct": 1.1057,
+    "aligned_vs_temporal_gram_preserving_reflection_pct": 1.777,
+    "external_model_lock": "utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/poitiers_model_lock.json",
+    "external_piv_cases_issued": [
+      "0463",
+      "0556",
+      "1359"
+    ],
+    "external_piv_windows_issued": 21,
+    "external_labels_opened": 0,
+    "disposition": "MEASURED_DEVELOPMENT_DIRECTION_GAIN_EXTERNAL_TRANSFER_UNSCORED"
   }
 }
