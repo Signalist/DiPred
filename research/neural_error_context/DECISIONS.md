@@ -275,3 +275,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留源内训练配平效应，归档该候选的跨设施迁移
 
 可复核三种子源内效应成立，原实测旧逻辑组合作为更强比较继续保留。停止直接增加当前配平头容量，先用同物理时间而未见几何的源内反例定位方向迁移边界。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)
+
+### 归档现有冻结并行状态的几何转移主张
+
+保留同几何配平与四个源原件恢复的大部分误差证据。归档使用尺度修补现有模型就能转移的主张。未见几何的合法状态方向辨识是主要缺口，纯粹增加字段维度或再改原来配平系数缺乏依据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)

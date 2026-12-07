@@ -418,3 +418,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 控制真实时距后的几何留出
 
 先运行 `source env.sh` 和 `python audit_transfer_directions.py` 重算基准效用。固定数值两真实时距及对应共同十帧，按训练端整几何留出重训相同合法模型，对重量配平和普通 MSE 都比较原件配对方向和增量能量。与已有宽源原件留出对比，用真实前态/合法状态的差距决定是否改用新误差表示。旧开发重放保持开发身份，继续封存独立确认集。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)
+
+### 跨几何辨别合法观测内误差方向
+
+先用 `source env.sh` 和 `python score_cold_probe.py` 核对冷普通圆柱的合法状态读出。下一项采用外层整几何留出的同目标余差监督，让短观测内真实回测误差条件化一个从头学习的有符号状态更新。对照相同原始观测内容、按时间打乱的回测对应及无回测重训。如只能恢复实测内的调幅，保留冻结强点作为竞争参照并停止该弱机制。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)

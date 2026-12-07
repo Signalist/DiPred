@@ -239,3 +239,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 训练配平的复现范围及源外反例
 
 源留出三种子相对冻结 prior_final 降低 2.07%，相对严格纯历史低 2.81%，同冻结点显式 Native 查询只低 0.38%。源外 MeshGraphNets 和 NTNU 分别比冻结点高 5.33% 和 6.85%。两者的退化分别由净负对齐和过高增量能量解释。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)
+
+### 相同时距的几何监督外推
+
+普通圆柱冷折相对冻结强点整窗高 16.27%，共同物理十点高 15.02%。保持共同九时点，真实前一余差的动态上限为 31% 至 37%，上一合法动作不超过 1.2%。匹配解码无法形成独立隐状态优势。四条源原件相对零条改善 15.05%，相对冻结点的区间跨零。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)

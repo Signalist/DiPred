@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "score_cold_geometry.py", line 114, in <module>
+    main()
+  File "score_cold_geometry.py", line 105, in main
+    signed_utility()
+  File "score_cold_geometry.py", line 64, in signed_utility
+    assert sha_file(f)==read_json(FIT/"receipt.json")["products"][f.name]
+NameError: name 'read_json' is not defined

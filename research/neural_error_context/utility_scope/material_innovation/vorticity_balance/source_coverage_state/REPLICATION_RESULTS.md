@@ -75,3 +75,5 @@ python audit_transfer_directions.py
 MeshGraphNets 的方向与真实剩余误差净反向，仅缩小已有方向的真值上限近乎为零。NTNU 整窗有正对齐，修正能量更大。其前五帧的方向对齐和能量分别为原前五帧风险的 4.51% 与 58.82%，末五帧的净效果仍为 +1.78%。历史查询替换可以减轻两处损失，但两个源外域的整窗仍退化。网格、时距、训练分布、强点暴露同时变化，不能从这里得到单一跨设施解释。首次诊断在后处理调用了当前 Pandas 缺少的 `Series.square`，原失败日志保留，改用 `pow(2)` 后复算通过，未追加训练或主干去噪。[逐窗口方向数据](replication_directions/windows.csv.gz) · [方向与能量总表](replication_directions/summary.csv) · [训练端静态系数](replication_directions/training_only_coefficients.csv)
 
 保留已复现的源内配平效应和小幅 Native 条件效应，暂时归档其源外通用修正主张。下一项在源内保持共同实际物理时刻，用源训练完全留一几何的配对试验辨别几何外推引起的方向失配与常规混合监督冲突。必须同时保留相同数值时距的未见几何和该几何的已有宽源重训分数，才能决定是否更换有符号状态表征。保留封存确认集。
+
+[后续固定真实时距的整几何留出、状态匹配读出与训练原件剂量](COLD_GEOMETRY_RESULTS.md)
