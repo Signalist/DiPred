@@ -393,3 +393,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留窗口时间信息证据，归档差分加权与局地矩阵坐标
 
 当前隐藏代表的有限时间信息经过等能量供体替换与匹配重训核验。真实共同时刻配对留下原实测小幅信号，跨数值与旧设施未达到强参照。归档同原件窗口差分加权和局地二分量协方差坐标。下一轮先检查合法过去支持能否预测有符号纠正的成败，再决定是否用它调节神经残差状态。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)
+
+### 保留终态分量相消证据，归档当前短回测方向校准
+
+原实测即时和递推各自高于固定预测，合成完整头通过相交能量降低 13.04%。四数值面板对完整实测头即便有逐窗最优非负缩放，也只提供 0.63%–0.95% 的整窗余量。继续使用可转向的学习分量并冻结强点，维持确认封存。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)

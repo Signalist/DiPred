@@ -373,3 +373,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 终态隐藏携带窗口特异性，物理时刻配对的小幅收益有限
 
 固定局部隐藏能量后，同一原件、同一时距换窗口使原实测完整四阶段预测 MSE 升高 47.77%。同输入、同容量的错窗重训仍落后 12.39%，去窗均误差落后 9.49%。跨时距真实共同时刻的对齐训练比普通 MSE 低 2.67%，比错原件时刻低 1.23%，后者的整窗原件区间跨零。旧 Poitiers 对齐窗口比同原件错窗低 8.60%，最强旧递推的整窗仍比本轮配对头低。独立确认封存。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)
+
+### 合法前缀的短时拟合与终态方向迁移分开
+
+短观测预测相对持续性在原实测低 60.0%–69.4%，有符号响应的异介质重训仍未超强点。双源完全嵌套三种子融合在原实测相对去隐藏低 8.02%，相对已发实测终态高 3.58%，绝对收益未迁移至数值。旧 Poitiers 稳定匹配中单种子相对同容量无隐藏低 1.87%，相对既有强直接的区间跨零。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)

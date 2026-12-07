@@ -546,3 +546,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 从当前过去窗口检验残差方向的可迁移性
 
 在已用源数据按原件与观测条件留出，固定纯实测终态模型、混合源强直接和 Native 余带点。以观测内严格前缀生成辅助短预测，用同一真实物理时距的已观察后缀测试方向效用。最先比较匹配能量、错配有符号支持、同容量合法物理观测与只预测幅度的控制。未来只能作训练标签与留出评分。完整 20 帧强点和去窗均动态都通过后再打开封存的独立确认。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)
+
+### 从完整终态分量检验跨介质方向的可辨识性
+
+固定当前最强直接点和同一合法 20→20 发报。只从真实过去的局地速度增量和单次 Native 激活预测可改变的残差方向，先用相同即时支路的直接读出、只调幅、空间错配状态和符号匹配机制组成最小判别。以两档共享物理时刻和真实整窗动态共同核验。保留两个介质的强独立模型和旧设施结果，独立确认维持封存。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)
