@@ -1,0 +1,67 @@
+{
+  "after": {
+    "data": {
+      "validation": "770180109d16bc8a284de89e3e932ba10d92f5a9b7208336b3fe5066d527cb80"
+    },
+    "freeze": "edee143204d855429b5d8b07731faa65ad3b0ca4d0a8345c3409d5fdabc6c2b0",
+    "weights": "365d438dff3732c2e269224ccd9315d74e101c4ed781c39a457187f2c91144b6"
+  },
+  "before": {
+    "data": {
+      "validation": "770180109d16bc8a284de89e3e932ba10d92f5a9b7208336b3fe5066d527cb80"
+    },
+    "freeze": "edee143204d855429b5d8b07731faa65ad3b0ca4d0a8345c3409d5fdabc6c2b0",
+    "weights": "365d438dff3732c2e269224ccd9315d74e101c4ed781c39a457187f2c91144b6"
+  },
+  "budget_seconds": 300,
+  "change": "Restore and score every frozen point competitor",
+  "command": [
+    "/usr/bin/python",
+    "train.py"
+  ],
+  "commit": "d269921dde7d35d968135434bacab9ab2acabfdf",
+  "controls": "Identical validation files, origins, units and weighting",
+  "env": {
+    "ARM": "baseline",
+    "RUN_DIR": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-TS/.cache/error-context-worktree/research/autoresearch_error_context/runs/P00"
+  },
+  "experiment_id": "P00",
+  "host": "dsw-39362-b6b464545-k8pcf",
+  "hypothesis_id": "H1",
+  "metrics": {
+    "arm": "affine",
+    "arms": {
+      "affine": 0.0007153599146467399,
+      "anchor": 0.0010297863533816059,
+      "backbone": 0.002331096483002996,
+      "biv": 0.0021981962399251582,
+      "direct": 0.0022973200182298294,
+      "fforma": 0.0014022387409465627,
+      "flow_a32": 0.0026115444063634858,
+      "histnet": 0.0014600561847956338,
+      "history": 0.0007989029663471795,
+      "inverse": 0.0021559735699619286,
+      "last": 0.004025116007973346,
+      "mean": 0.0029617142393467354,
+      "mixed": 0.0007971175765474157,
+      "ridge": 0.0007474539546236016,
+      "simple_refit": 0.0023387483205801023,
+      "spectral": 0.0012850127636401963,
+      "xonly": 0.0008638268869404566
+    },
+    "exposure": 0,
+    "mse": 0.0007153599146467399,
+    "updates": 0,
+    "validation_accesses": 1,
+    "validation_windows": 132
+  },
+  "parent": "root",
+  "point_rows": "runs/P00/point.csv.gz",
+  "raw_log": "runs/P00/run.log",
+  "roles": [
+    "validation"
+  ],
+  "status": "measured",
+  "time_utc": "2026-12-07T03:30:14.773156+00:00",
+  "wall_seconds": 8.260196417570114
+}

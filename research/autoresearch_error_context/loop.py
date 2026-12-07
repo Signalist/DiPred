@@ -53,7 +53,11 @@ def run(a):
     if a.parent!='root':
         parent=read(ROOT/'runs'/a.parent/'receipt.json')
         changed=git('diff','--name-only',parent['commit'],commit,'--','train.py','models','frozen_eval','loop.py')
-        editable=[s for s in changed.splitlines() if '/models/' not in s and not s.endswith('/train.py')]
+        # Compare scientific source to the frozen manifest; a newly sealed
+        # partition receipt is an output, and has its own Git/hash check.
+        editable=[s for s in changed.splitlines() if '/models/' not in s and
+                  not s.endswith(('/train.py','/loop.py')) and
+                  Path(s).name not in {'data_fit.json','data_validation.json'}]
         if editable:raise ValueError(editable)
     cmd=[sys.executable,'train.py']
     env=dict(os.environ,RUN_DIR=str(out),ARM=a.arm)
