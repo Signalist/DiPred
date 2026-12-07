@@ -195,3 +195,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 窗均转移与双向动态状态
 
 被冻结的实测窗均头在实测原文件低 0.97%，数值转移仅低 0.10%，区间跨零。数值弱底座上的双向整窗降幅 43.53% 仍落后旧强点。改用强数值动态底座并重训后，数值整窗恶化 7.15%、动态恶化 17.12%，实测仍恶化 4.54%。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)
+
+### 完全共同物理支持及密度
+
+两域共 64 对快慢窗口的已观测误差特征与共同标签逐值相同。数值共同目标中相对名义帧数低 0.483%，相对匹配错置高 0.022%；相对强点的整窗高 8.03%。固定物理时距增加输入密度使观测辅助 MSE 最多低 6.95%，数值共同未来只低 0.050%，区间跨零。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)

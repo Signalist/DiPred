@@ -1,0 +1,13 @@
+   domain  rate  cut    arm   reference  effect_pct   file_lo   file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+ measured     1    4  dense      sparse    3.921500  2.777948  5.049366     2.920730     4.218657     16       6       0.001697       0.001766
+ measured     1    4 sparse persistence    7.256385  4.199103 11.204414     2.307127     9.964223     16       6       0.001766       0.001905
+ measured     1    4  dense persistence   10.893326  7.431110 14.523252     5.050892    13.765870     16       6       0.001697       0.001905
+ measured     1    6  dense      sparse    0.845113 -0.856178  2.249679     0.216947     1.270595     16       6       0.001359       0.001371
+ measured     1    6 sparse persistence   30.051608 27.345545 32.886138    24.511221    31.460041     16       6       0.001371       0.001960
+ measured     1    6  dense persistence   30.642751 27.883518 33.936782    24.744884    32.233905     16       6       0.001359       0.001960
+numerical     1    4  dense      sparse    2.686410  1.409942  3.670811    -0.923917     3.869097     16       6       0.006571       0.006752
+numerical     1    4 sparse persistence   31.556778 23.841715 37.249981    21.140952    37.594716     16       6       0.006752       0.009866
+numerical     1    4  dense persistence   33.395443 25.141483 39.272864    21.731334    40.009237     16       6       0.006571       0.009866
+numerical     1    6  dense      sparse    6.951854  2.001508 11.156827    -4.185377    11.937730     16       6       0.003725       0.004003
+numerical     1    6 sparse persistence   57.378339 51.627385 61.128439    47.455497    61.848126     16       6       0.004003       0.009392
+numerical     1    6  dense persistence   60.341334 52.737602 65.394212    45.256312    66.384260     16       6       0.003725       0.009392

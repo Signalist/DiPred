@@ -231,3 +231,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前双向状态，不以弱底座数值收益晋级
 
 匹配全窗并行与单向并未输给双向。只用实测监督仍出现明显样本外退化。保留稳健的实测窗均点竞争方法，将跨域收益和加入动态状态的失败分开记录。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)
+
+### 归档物理时标与支持密度读出
+
+只变更支持时标的固定权重试验几乎无影响。同跨度增加真观测改善已观测任务，动态修正仍不及强底座。保留完全一致的共同物理目标、快慢时距控制及独立零 Native 路径，不为当前结构扩种子。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)

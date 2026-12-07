@@ -1,0 +1,38 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+dense fold 0 scored
+dense fold 1 scored
+dense fold 2 scored
+   domain  scope  metric       reference  effect_pct    file_lo   file_hi
+ measured    all     mse dense_mispaired    0.001218  -0.032565  0.038025
+ measured    all     mse  dense_absolute    0.035506  -0.203162  0.284974
+ measured    all     mse        physical   -0.006205  -0.024474  0.015777
+ measured    all     mse           frame   -0.052771  -0.124157  0.034768
+ measured    all     mse     frozen_base   -2.755121  -3.689960 -1.566902
+ measured    all dynamic dense_mispaired    0.001809  -0.047447  0.057917
+ measured    all dynamic  dense_absolute    0.052720  -0.306154  0.427638
+ measured    all dynamic        physical   -0.009216  -0.036487  0.023657
+ measured    all dynamic           frame   -0.078387  -0.183647  0.052455
+ measured    all dynamic     frozen_base   -4.146900  -5.478676 -2.422778
+numerical    all     mse dense_mispaired   -0.004628  -0.091671  0.071963
+numerical    all     mse  dense_absolute   -0.679715  -1.260321  0.043492
+numerical    all     mse        physical    0.033369  -0.003159  0.069537
+numerical    all     mse           frame    0.307928   0.038277  0.522307
+numerical    all     mse     frozen_base   -7.991105 -15.543685 -1.836026
+numerical    all dynamic dense_mispaired   -0.005848  -0.116832  0.089791
+numerical    all dynamic  dense_absolute   -0.860454  -1.560214  0.062222
+numerical    all dynamic        physical    0.042163  -0.003931  0.088081
+numerical    all dynamic           frame    0.388793   0.050921  0.645938
+numerical    all dynamic     frozen_base  -10.315154 -19.976779 -2.477937
+ measured shared     mse dense_mispaired   -0.018869  -0.061906  0.027478
+ measured shared     mse  dense_absolute   -0.189102  -0.387439  0.056270
+ measured shared     mse        physical   -0.011232  -0.031251  0.010809
+ measured shared     mse           frame   -0.070188  -0.160143  0.043229
+ measured shared     mse     frozen_base   -2.914336  -3.608701 -2.013075
+numerical shared     mse dense_mispaired    0.063243  -0.020940  0.139130
+numerical shared     mse  dense_absolute   -0.521450  -1.283137  0.449279
+numerical shared     mse        physical    0.050058  -0.002367  0.093125
+numerical shared     mse           frame    0.532539   0.149652  0.775714
+numerical shared     mse     frozen_base  -11.191907 -17.962335 -4.338350

@@ -372,3 +372,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 以强基线确定动态误差的可辨识时距
 
 先核对相同几何下原生与强历史何时发生可观测条件差异，并对快慢时距做真实物理时间匹配。将训练内的高收益与留出方向、强数值底座上的退化同时纳入设计。为新状态优先寻找在强底座之后、相对真正无主干重训和匹配直接读出仍能识别的动态量。保留独立确认封存。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)
+
+### 更换可预测残差的表示
+
+相同物理过去和目标对齐未恢复强点后的动态收益，也不能解释已发动作的跨倍率差异。优先核对 Native 可能保留的空间位置、相位或联合置信结构，需在真实强点后与合法历史、时间错置及容量控制由同一真实监督检验。候选若在一域有稳定强基线收益，再考虑独立物理域的转移。 [结果、数据和复现](utility_scope/material_innovation/vorticity_balance/physical_support/RESULTS.md)
