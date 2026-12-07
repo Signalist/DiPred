@@ -12,3 +12,5 @@
 - **P05 · keep** The pure-history refit trails the matched signed hybrid on source, while the affine remains stronger than either. Keep the deployment dependency control. Move only the additive center of the signed model to the locked affine reference.
 
 - **P06 · keep** At the affine center the fit improves source MSE, but by under one percent. Advance only as the registered diagnostic center. Retrain with cutoff skill and signed directions both replaced by matched observed activity and drift; lock before external evaluation.
+
+- **P07 · keep** The matched mask is better on source than the signed head. Both are below the promotion threshold; retain the existing affine for deployment and both new heads for quantification. Close point selection. Lock all diagnostic arms and risk laws before the external files are decoded.

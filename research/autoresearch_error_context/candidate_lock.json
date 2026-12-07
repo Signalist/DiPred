@@ -1,0 +1,68 @@
+{
+  "access_path": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07"
+  ],
+  "assess": "fdab5073c208a988394e503301ca7963bd5f5b143c8bf44cae391adab7ac6bfc",
+  "baseline_id": "365d438dff3732c2e269224ccd9315d74e101c4ed781c39a457187f2c91144b6",
+  "deployment": "affine",
+  "design": "e1504a21381d70aa2d7e69af6846a15c2902ee8e1640a15b3ebf75d6e6055d1e",
+  "diagnostic_center": "affine_signed",
+  "distribution": "59db302897db0e1706dec8e659431a74e6db0cd75d8318fbac9f0f184d5969c8",
+  "holdout_selection_accesses": 0,
+  "metrics": "858d41bcce41048259fa4a7eae3e22b37514164d32947babc6d4866382ad4e3c",
+  "models": {
+    "activity": {
+      "commit": "51807c07eadf1d8dbf1e5616523ad18c43923dd1",
+      "experiment": "P01",
+      "path": "runs/P01/model.pt",
+      "sha256": "5d4ecee1a4176c097e52660b7b1cad1f07abf69ef1617a3af4cf26bb42133735"
+    },
+    "affine_mask": {
+      "commit": "324651a73f72eb4e88956cc00b274331134f7577",
+      "experiment": "P07",
+      "path": "runs/P07/model.pt",
+      "sha256": "df9fb12535beb41587e091305d0dcc783f0e1c3009ae530e6322a951c1e29da9"
+    },
+    "affine_signed": {
+      "commit": "27f4be92f81fe1459723ac4092c954a5004d785d",
+      "experiment": "P06",
+      "path": "runs/P06/model.pt",
+      "sha256": "c89ed0dadecf5827f06f04ea5db1024ca0889cd4ea5cb875ef4cf6f8f2eac7ee"
+    },
+    "drift": {
+      "commit": "842f067f4d886cfb2d7697a1670203c95957aa10",
+      "experiment": "P04",
+      "path": "runs/P04/model.pt",
+      "sha256": "e9a36309c1a6dfeb1a995f8f00b11b28b177fb563dffb748c667f0b01fcb8463"
+    },
+    "history_only": {
+      "commit": "133a3bd629a383c20208850d33356654542e8436",
+      "experiment": "P05",
+      "path": "runs/P05/model.pt",
+      "sha256": "88ad470a1fe722345c86a5e2f28ea640818728b2c5a14af1705768d4b124631c"
+    },
+    "signed": {
+      "commit": "3d9b15f3a278d10307d527ca804fc81d2c8381d2",
+      "experiment": "P03",
+      "path": "runs/P03/model.pt",
+      "sha256": "f8b0a0ee343edc59597fa94e07dde7b5c01a95ad0fd7a9f1555a7c4bdd0a189d"
+    },
+    "skill": {
+      "commit": "75f0253c3415384a22828bb19ed4ec4a824fe842",
+      "experiment": "P02",
+      "path": "runs/P02/model.pt",
+      "sha256": "3050f7a1c81d08db29d7a7d41e4057b9a1a6224667de6bccd33b31a2b4f6c341"
+    }
+  },
+  "paired_decisions": "Each full-vs-matched, fixed-mean scale/correlation, direct joint, native K32. No further selection.",
+  "planned_robustness": "per file also cluster by Re; fresh two cadences aligned at the last observed frame; include full and content-unique tables",
+  "source_best_new": "affine_mask",
+  "source_only": true,
+  "threshold": 0.02
+}
