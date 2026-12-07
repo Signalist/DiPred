@@ -1,0 +1,28 @@
+{
+  "workflow_history": "../../../../SOURCES.lock.json",
+  "method_sources": [
+    {
+      "title": "The Combination of Forecasts",
+      "version": "Bates and Granger, 1969",
+      "source": "https://doi.org/10.1057/jors.1969.103",
+      "adoption": "Classical two-forecast error cross-moment optimum under squared error. The simple conditional second-moment reduction used here follows the same combination algebra. No code or text incorporated."
+    },
+    {
+      "title": "FFORMA: Feature-based Forecast Model Averaging",
+      "source": "https://robjhyndman.com/publications/fforma/",
+      "adoption": "Same-input feature-weighted individual-expert risk objective. Here the candidate library contains the identical two held neural point forecasts and the gate is a spatial convolutional readout. The comparison is an adaptation."
+    },
+    {
+      "title": "Corrected Forecast Combinations",
+      "version": "Liu and Vasnev, arXiv:2601.09999v2",
+      "source": "https://arxiv.org/abs/2601.09999v2",
+      "adoption": "Close conditional-risk and error-correction comparison. Its lagged completed target residual is unavailable to the corresponding original DiPred window. Only earlier observed frames produce auxiliary proxy errors here. No code incorporated."
+    },
+    {
+      "title": "Out-of-Distribution Generalization via Risk Extrapolation (REx)",
+      "version": "Krueger et al., PMLR 139, 2021",
+      "source": "https://proceedings.mlr.press/v139/krueger21a.html",
+      "adoption": "Variance penalty on source environments adapted to held-original relative improvement over a frozen point. Matched relative-mean control. No code incorporated."
+    }
+  ]
+}

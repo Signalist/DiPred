@@ -431,3 +431,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 匹配时钟应激与双专家互补
 
 归档将双时钟对应应激当作残差关系学习的当前机制。保留空间错配应激作抗扰参照。把合法共同发行的双专家等权、源拟合逐提前量融合及旧强学习组合同列为实际对照。已有证据支持相当一部分收益来自两点间的误差抵消。零增量重训仍缺稳定提升，后续将更早检查风险差与误差内积的条件一致性。 [完整证据](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)
+
+### 条件二阶矩、风险分解和真实双时距对照
+
+将二阶矩头保留为风险大小的诊断参照，暂不晋级为点预测候选。固定统一的物理 MSE 和强融合基线，正交时间动作、直接投影和原件风险方差重训均未超过静态参照。原件方差对照提供小幅稳定化证据。真实物理剩余在两个已用时距共享较多方向，下一次将检验从合法当前观测生成的共同坐标，优先测试向量响应的可迁移性。独立确认依然封存。 [证据](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/RESULTS.md)

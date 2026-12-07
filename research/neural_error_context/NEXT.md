@@ -585,3 +585,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 分别估计两种预测的风险和误差相关
 
 把一次 Native 真正参与的神经强点与纯历史神经点先共同冻结。当前相对单点的收益来自误差抵消，短回测方向和自由向量没有进一步超越简单组合。下一项只用源原件组外已发的两种点预测和真实监督，比较低维条件风险及误差内积能否从当前真实观测与合法预测分歧推断，并检验条件关系随物理时长的稳定性。固定同一组真实点、相同源训练量、同一观测范围及相同容量的直接模型，保留等权、源逐提前量融合、经验逆误差加权和旧强学习组合。用损失差对照窗口均值、去均动态以及历史活动量，确定一般的风险识别与双预测互补各自贡献。独立确认继续封存。 [依据和复现](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)
+
+
+### 在统一物理坐标中直接估计有符号剩余
+
+执行 `python audit_shared_direction.py` 可复查锚上的双时距诊断。当前两时距共同目标的真实速度剩余明显比各自分歧下的标量投影一致。下一轮以源组外发报为训练，让同一头用单窗合法过去和当次 Native 直接预测物理向量剩余，从过去共同采样时间的可观察动力方向学习坐标。只给真实速度监督，联合训练两个档的真实物理相同时点，同时保留全 20 帧 MSE 和两个强冻结组合。比照以各自分歧为坐标、等容量自由向量、等幅值错配物理坐标及去回测对照。离线跨速共同坐标和真值只保留为诊断。 [共同时点原始证据](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/shared_direction/window_summary.csv)

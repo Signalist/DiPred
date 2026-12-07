@@ -411,3 +411,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 真实双专家输出存在误差抵消，当前局部神经修正未超过固定组合
 
 同一真实 20→20 发行中，Native 条件的神经强点与另一个只读取过去的神经点可以互补。原实测的逐提前量源拟合融合将相对 Native 神经单点的 MSE 降低 4.565%，旧 Poitiers 的等权在相同两点上降低 8.856%。旧学习组合仍是 Poitiers 的更高参照。局部可学习融合输给实测匹配的固定系数，改为从固定组合作零增量起点仍失败，观测有符号回测相对等范数运动的收益很小。抗扰训练在已干预场上可降低 MSE，等能量错配复现大部分收益。新开发假设应在双专家已取得的抵消上证明独立效用。 [原始依据、复现与控制](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)
+
+### 误差大小能迁移，决定点修正的方向在来源到留出时衰减
+
+两个真实专家的联合头在实测快慢档将共同误差大小的估计平方误差降低 44.51% 和 37.03%。真正决定混合方向的有符号内积技能为 −4.35% 和 +0.30%，三种子完整点 MSE 比源组外逆 MSE 融合高 1.88%。在共同真实目标时点，逆 MSE 组合的实际剩余向量跨时距余弦约 0.885，各自用本时距分歧方向投影后约 0.505，统一离线方向后约 0.825，错配共同方向也有 0.773。证据支持将物理剩余方向与各样本分歧坐标分离后做下一步检验。 [完整回执与原始量](utility_scope/material_innovation/vorticity_balance/conditional_expert_risk/RESULTS.md)
