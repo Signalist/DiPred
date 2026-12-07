@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Long-budget recurrence improves held measured originals but its gain is not recovered in old Poitiers. Across three seeds with matched Reynolds and cadence, numerical and measured supervision transfer poorly despite overlapping source exposure. Mixed supervision mitigates the largest cross-medium losses without reliably exceeding the best target references; residual-direction mismatch remains after energy and anchor comparisons.",
+  "phase": "The common observation band contains the cross-medium directional failure of the previous state head. An orthogonal fine-grid direct correction retains a small three-seed gain on four numerical panels. Matched re-fit supports an explicit Native contribution confined to the spatial remainder; signed hindcast pairs show no independent prediction gain. The hidden activation interface has passed real-window checks.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Construct physically overlapping observed-error support across the two media using pre-registered observation bandwidth and activity strata. Test whether a learned local direction inferred from that support transfers to each fixed target anchor against matched motion, immediate and single-medium controls. The 12 independently registered originals remain sealed until a competitive candidate passes used-field positive and negative cases.",
+  "next_experiment": "Using raw hidden activations from the same four original denoises, compare matched physical-field, clean-stage, hidden and mismatch probes against the frozen strong and fine-grid direct references. Assess signed utility and full 20-frame dynamic MSE on previously opened originals before considering independently sealed data.",
   "temporal_expert_calibration": {
     "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
     "updates": 109440,
@@ -3218,5 +3218,43 @@
     ],
     "new_native_denoises": 8,
     "new_confirmation_opened": 0
+  },
+  "common_observation_band": {
+    "results": "utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md",
+    "status": "ACTIVE",
+    "signed_pairs_status": "ARCHIVE_MATCHED_SIGNED_COMPARISONS",
+    "fine_grid_status": "KEEP_AS_COMPETITIVE_DIRECT_REFERENCE",
+    "physical_cadences_seconds": [
+      0.02,
+      0.04
+    ],
+    "source_cutoff": [
+      16,
+      32
+    ],
+    "fine_grid_vs_strong_pct": {
+      "broader_endpoints": 1.26797,
+      "broader_middle": 1.3393,
+      "measured_original": 0.5846,
+      "original_endpoints": 1.52677,
+      "original_middle": 1.38677
+    },
+    "fine_grid_explicit_native_pct": {
+      "broader_endpoints": 0.54455,
+      "broader_middle": 0.56139,
+      "measured_original": 0.20108,
+      "original_endpoints": 0.66727,
+      "original_middle": 0.60564
+    },
+    "formal_training_updates": 60480,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "new_denoises_for_online_audits": 16,
+    "new_confirmation_opened": 0,
+    "next_hidden_interface": "utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/interface/receipt.json",
+    "next_hidden_protocol": "utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/PROTOCOL.md"
   }
 }

@@ -361,3 +361,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 固定状态在旧设施与数值—实测之间的方向失配
 
 三个种子 960 步经同基准旧 Poitiers 复放，递推相对 480 步高 2.85%，相对源联合高 3.23%，两个原件区间跨零。配对训练介质后，原实测单源比实测源联合低 4.18%，数值源用于同一原实测强锚高约 6.32%。四个数值面板中，纯实测源相对强点高约 36.84%–48.88%，混合源缓解但没有可分的强点优势。数值弱锚重放仍保留纯实测模型的大部分损失，真实等能量配比仍有方向失配。尺度归一化混合略改善，纯实测转数值反向。见按原件成对、另按 Reynolds 分组的完整物理分数。 [实际配对与证据](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)
+
+### 共同低频带方向失配，余带保留部分主干增益
+
+在同一源原件配对上，三个外折均选择 16×32 观测频带。纯实测模型移植数值的等能量共同带误差有七个面板×时距组合变差。限制新的神经速度输出到正交余带，在三个种子下相对强直接改善四数值面板 1.27%–1.53%，原实测改善 0.58%。同容量真有符号误差对没有改善纯观测运动控制。只给新增头保留 Native 的余带，相对在此路仅给历史读出，四数值面板进一步改善 0.54%–0.67%，且动态误差下降。上游仍使用同一次 Native。原实测的最强同域递推依然领先，独立确认继续封存。 [真实配对与复现](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md)

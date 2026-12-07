@@ -534,3 +534,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在重叠的观测带宽中检验残差方向
 
 旧 Poitiers 的长预算复放和三种子的介质匹配已区分训练覆盖、纠正能量与方向。下一步只按授权源过去帧定义共同的有效观测带宽和活动范围，按原件留出观测内误差支持，检验能否从合法输入估计可跨介质的局部纠正方向。保持已有强锚、普通岭、即时直接、运动方向、混合训练和等能量比较。十二条独立确认继续封存，先获得强点和机制的阳性信号。 [物理比较与复现](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)
+
+### 从单轨迹真实隐藏激活检验后续帧纠正
+
+已有两种实测时距真实接口、采样次序和缓存输出核验。在新目录先运行 `source env.sh` 与 `python audit_hidden_interface.py`。随后从已用源训练窗和原件留出读取同次隐藏张量，匹配最终物理预测、四个干净阶段和相同容量的隐藏错配控制。先检验留出的去窗均有符号效用与完整 20 帧物理 MSE，保留正交余带直接头、强同域递推和历史参照。真正随机性的证据单列。独立确认继续封存。 [隐藏激活协议](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/PROTOCOL.md) · [当前强参照](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md)

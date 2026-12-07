@@ -385,3 +385,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 保留独立状态与同容量直接再编码作为可复核比较。跨步梯度对原实测有小幅帮助，扩展和旧设施不支持无条件有效的递推。细节差分和后续显式 Native 查询归档为定位对照。优先验证长预算后跨原件的直接及动态优势，再以控制物理条件的数值与实测训练覆盖定位方向迁移。暂不打开 12 条独立确认。 [研究证据](utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md)
 
 保留同介质原实测的长预算递推优势及其旧设施反例。现有数值与实测监督经过雷诺数、两个采样间隔和力学活动配对后仍大幅改变冻结强点上的增量方向。简单尺度变换及替换加回点不能解决退化，混合监督也没有稳定跨介质优势。推进已用档案上的观测带宽及合法误差支持对齐，独立确认未打开。 [跨设施与跨介质证据](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)
+
+归档共同观测带中的当前有序回测状态。用频带、匹配介质和方向能量结果定位跨介质退化。保留复验后的余带直接头作数值竞争参照，另保留同容量显式 Native 余带贡献。下一步检验实际隐藏激活能否提供额外有符号方向。已完成接口复发与原生计数核验。 [真实结果](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md) · [后续协议](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/PROTOCOL.md)
