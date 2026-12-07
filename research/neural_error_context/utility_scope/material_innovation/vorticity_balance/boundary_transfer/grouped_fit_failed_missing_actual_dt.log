@@ -1,0 +1,22 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "fit_grouped.py", line 277, in <module>
+    main()
+  File "fit_grouped.py", line 255, in main
+    q.extend(physical(pack, ids, forecast(pack, ids, arm, head), role, arm, step, i))
+  File "fit_grouped.py", line 216, in physical
+    return [dict(r, role=role, fold=fold) for r in records(target, forecast_, "grouped", arm, step, SEED)]
+  File "fit_grouped.py", line 216, in <listcomp>
+    return [dict(r, role=role, fold=fold) for r in records(target, forecast_, "grouped", arm, step, SEED)]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/source_coverage_state/fit_coverage.py", line 163, in records
+    for j,row in enumerate(physical_rows(meta,{arm:pre},seed,step)):
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/native_remaining_signal/observed_attention.py", line 176, in rows
+    lead=measurements(batch.rows,arm,seed,p,batch.target.cpu(),batch.mask.cpu())
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/independent_cylinder/score_external.py", line 90, in measurements
+    fixed = {k:record[k] for k in KEYS}
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/independent_cylinder/score_external.py", line 90, in <dictcomp>
+    fixed = {k:record[k] for k in KEYS}
+KeyError: 'actual_dt_s'

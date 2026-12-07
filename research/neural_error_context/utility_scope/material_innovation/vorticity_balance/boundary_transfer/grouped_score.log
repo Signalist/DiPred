@@ -1,0 +1,46 @@
+          role            arm      reference  effect_pct   group_lo   group_hi  candidate_mse  reference_mse
+      measured  global_native frozen_history    9.932113   6.157942  12.567653       0.001398       0.001548
+      measured  global_native   motion_point   23.757806  16.345953  24.844332       0.001398       0.001836
+      measured  global_native ordinary_ridge   10.996282   3.922412  14.197587       0.001398       0.001568
+      measured global_history frozen_history    9.682004   3.423106  12.193056       0.001402       0.001548
+      measured global_history   motion_point   23.585424  13.915593  24.770067       0.001402       0.001836
+      measured global_history ordinary_ridge   10.743440   1.044582  13.593877       0.001402       0.001568
+      measured   local_native frozen_history   10.646536   1.159539  13.006365       0.001385       0.001548
+      measured   local_native   motion_point   24.109118  11.878153  25.702553       0.001385       0.001836
+      measured   local_native ordinary_ridge   11.738915  -1.071088  14.587387       0.001385       0.001568
+      measured  local_history frozen_history    8.980875   1.050510  13.418831       0.001411       0.001548
+      measured  local_history   motion_point   22.744006  11.786255  25.202437       0.001411       0.001836
+      measured  local_history ordinary_ridge   10.086447  -1.237170  14.416229       0.001411       0.001568
+      measured   local_native  local_history    1.798974  -1.299650   3.647349       0.001385       0.001411
+      measured  global_native global_history    0.230673  -0.088724   2.775580       0.001398       0.001402
+      measured  local_history global_history   -1.068938  -3.265936   1.411096       0.001411       0.001402
+   new_forcing  global_native frozen_history   17.681507  14.717312  20.931629       0.003225       0.003894
+   new_forcing  global_native   motion_point  -18.782858 -33.441612 -10.532614       0.003225       0.002764
+   new_forcing  global_native ordinary_ridge   20.679725  17.530960  24.865582       0.003225       0.004039
+   new_forcing global_history frozen_history   16.006117  12.795191  19.851089       0.003290       0.003894
+   new_forcing global_history   motion_point  -21.224864 -34.852660 -12.914407       0.003290       0.002764
+   new_forcing global_history ordinary_ridge   19.066911  15.595201  24.059023       0.003290       0.004039
+   new_forcing   local_native frozen_history   19.580587  14.326032  25.927083       0.003148       0.003894
+   new_forcing   local_native   motion_point  -16.140960 -25.042006  -8.598148       0.003148       0.002764
+   new_forcing   local_native ordinary_ridge   22.515888  17.007769  29.664339       0.003148       0.004039
+   new_forcing  local_history frozen_history   18.767982  14.144894  24.646644       0.003181       0.003894
+   new_forcing  local_history   motion_point  -17.261731 -26.814803 -10.114309       0.003181       0.002764
+   new_forcing  local_history ordinary_ridge   21.729589  16.865025  28.542896       0.003181       0.004039
+   new_forcing   local_native  local_history    0.982580   0.106705   1.859369       0.003148       0.003181
+   new_forcing  global_native global_history    2.002771   0.844743   2.422534       0.003225       0.003290
+   new_forcing  local_history global_history    3.280410   1.452489   6.090974       0.003181       0.003290
+sim_validation  global_native frozen_history   21.022401 -37.499003  22.873127       0.003231       0.004058
+sim_validation  global_native   motion_point  -27.172701 -29.988818   1.885154       0.003231       0.002600
+sim_validation  global_native ordinary_ridge   24.328227 -27.753092  26.365104       0.003231       0.004233
+sim_validation global_history frozen_history   19.609575 -38.181029  20.485731       0.003294       0.004058
+sim_validation global_history   motion_point  -29.217477 -30.134143  -0.927555       0.003294       0.002600
+sim_validation global_history ordinary_ridge   22.965319 -27.609033  24.077387       0.003294       0.004233
+sim_validation   local_native frozen_history   23.449582 -32.341305  24.060261       0.003138       0.004058
+sim_validation   local_native   motion_point  -22.967298 -23.752582   2.759309       0.003138       0.002600
+sim_validation   local_native ordinary_ridge   26.641914 -22.022675  27.473404       0.003138       0.004233
+sim_validation  local_history frozen_history   21.880424 -33.352508  22.037036       0.003204       0.004058
+sim_validation  local_history   motion_point  -25.407038 -25.798361   3.628343       0.003204       0.002600
+sim_validation  local_history ordinary_ridge   25.134954 -23.494042  25.523009       0.003204       0.004233
+sim_validation   local_native  local_history    1.972792  -0.414791   2.601624       0.003138       0.003204
+sim_validation  global_native global_history    1.668495   0.179499   2.970047       0.003231       0.003294
+sim_validation  local_history global_history    2.887843   2.066025   4.124031       0.003204       0.003294

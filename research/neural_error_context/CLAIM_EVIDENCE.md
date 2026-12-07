@@ -251,3 +251,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 固定运动点的自由动态余差及实测反例
 
 13 条不同激励的数值轨迹上，三种子自由头比冻结运动修正的 MSE 低 8.48%，比同容量调幅低 8.16%，去窗均动态 MSE 低 11.07%。同一个锚点增设 Native 查询只得到 0.45%，区间跨零。冻结转到 16 条实测，MSE 比冻结运动点高 10.23%，比普通岭组合高 29.09%。同物理十时刻也退化。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)
+
+### 实测转移失败的方向分解与更强同窗参照
+
+原数值自由头在实测全段的对齐为 −4.29%，最优非负整窗调幅仅留 0.016% 的收益。新头加入按采集组隔离的实测监督后，三种子 Native 比同容量纯历史高 0.67%，比更强已发布冻结窗均点高 8.30%。本轮纯历史也比已发布零 Native 点高 6.54%。两个已发固定点在各介质内的离线整窗择优余量不足 0.5%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)

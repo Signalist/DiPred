@@ -430,3 +430,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 定位同几何跨介质的首帧与有符号增量
 
 使用已经评分的数值和实测逐窗数据，检查第一步边界跳变、末段退化与基线余差的关系。先以训练侧可取得的观测尺度和该窗的合法预测构造对应诊断，必要时在既有实测开发档按原件分折补有符号对齐和增量能量，控制时距并配对冻结运动、普通岭组合和纯历史。继续封存 12 条独立确认。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)
+
+### 在旧最强锚点辨别观测质量与方向辨识
+
+保持实测冻结窗均强点、严格零 Native 点及数值已发全频带在各自精确档案。先用共同时刻的已观测前缀检查 0.02 秒中间点相对 0.04 秒局部插值的创新，按真实时距和已有 Reynolds 组控制运动幅值，随后用同窗未来仅离线核验它和已有单轨迹方向对齐的关系。用高低频增量与等功率错位控制区分观测质量和物理方向。若观察噪声解释不足，优先改用空间局部的跨帧状态辨识，保持匹配无主干头及发布强点作为晋级分母。独立确认集继续封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)

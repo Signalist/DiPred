@@ -287,3 +287,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留数值自由动态效应，归档现有冻结实测转移
 
 冻结强运动点上的数值收益通过匹配调幅对照和三种子复现。连续变形相对匹配头的差值较小，停止增加变形自由度。实测首帧与去窗均动态均退化，保留独立失败和实际成本。 [证据和复现](utility_scope/material_innovation/vorticity_balance/deformation_residual/RESULTS.md)
+
+### 归档局部尺度读出，保留首帧幅值和介质方向失配
+
+即时局部尺度不能使原生查询稳定超出匹配历史。停止延长这组头的训练，也不围绕两套固定点扩大路由。保留实测组间训练效应、强零 Native 竞争参照和两个独立时距。 [证据和复现](utility_scope/material_innovation/vorticity_balance/boundary_transfer/RESULTS.md)
