@@ -1,0 +1,41 @@
+ oracle               arm     reference  effect_pct   group_lo  group_hi  candidate_mse
+  clock six_history_query          full    1.276044   0.592432  3.011524       0.001640
+  clock six_history_query full_ensemble   -7.642782  -9.339229 -3.917314       0.001640
+  clock      six_parallel          full    0.985097   0.102118  2.810526       0.001644
+  clock      six_parallel full_ensemble   -7.964632  -9.860904 -4.188151       0.001644
+  clock     six_recurrent          full    0.914615   0.470660  3.004428       0.001645
+  clock     six_recurrent full_ensemble   -8.039165  -9.537424 -3.953139       0.001645
+  clock        six_signed          full    1.274669   0.888148  2.882073       0.001642
+  clock        six_signed full_ensemble   -7.637034  -9.002205 -4.158888       0.001642
+  clock      two_parallel          full    0.253716   0.039011  0.843024       0.001656
+  clock      two_parallel full_ensemble   -8.762334 -10.049851 -6.138978       0.001656
+   file six_history_query          full    3.322586   1.331349  7.687824       0.001598
+   file six_history_query full_ensemble   -5.440677  -8.522676  0.791431       0.001598
+   file      six_parallel          full    2.782570   1.351006  5.505450       0.001612
+   file      six_parallel full_ensemble   -6.012052  -8.480533 -1.376032       0.001612
+   file     six_recurrent          full    2.275232   1.427071  7.268047       0.001619
+   file     six_recurrent full_ensemble   -6.571602  -8.406099  0.239567       0.001619
+   file        six_signed          full    2.440661   1.583793  6.516254       0.001620
+   file        six_signed full_ensemble   -6.373393  -8.053250 -0.532021       0.001620
+   file      two_parallel          full    0.989729   0.661272  2.508950       0.001646
+   file      two_parallel full_ensemble   -7.951272  -9.305286 -4.492909       0.001646
+segment six_history_query          full    4.411753   2.280788  8.948769       0.001581
+segment six_history_query full_ensemble   -4.250437  -7.471623  2.080369       0.001581
+segment      six_parallel          full    3.813620   2.533580  5.996473       0.001595
+segment      six_parallel full_ensemble   -4.887353  -7.146232 -0.822518       0.001595
+segment     six_recurrent          full    3.325154   2.299722  7.957755       0.001601
+segment     six_recurrent full_ensemble   -5.427263  -7.341049  0.939044       0.001601
+segment        six_signed          full    3.433425   2.029749  7.078817       0.001605
+segment        six_signed full_ensemble   -5.287742  -7.614801  0.032440       0.001605
+segment      two_parallel          full    1.612783   1.239917  3.448351       0.001635
+segment      two_parallel full_ensemble   -7.272424  -8.707840 -3.547890       0.001635
+ window six_history_query          full    3.762975   1.777018  7.941327       0.001592
+ window six_history_query full_ensemble   -4.957942  -8.040146  1.065042       0.001592
+ window      six_parallel          full    3.522658   2.321469  5.691129       0.001600
+ window      six_parallel full_ensemble   -5.205189  -7.382170 -1.226678       0.001600
+ window     six_recurrent          full    2.932455   2.096973  7.469448       0.001607
+ window     six_recurrent full_ensemble   -5.855932  -7.561814  0.438055       0.001607
+ window        six_signed          full    3.089575   1.773868  6.652188       0.001610
+ window        six_signed full_ensemble   -5.665256  -7.885065 -0.394707       0.001610
+ window      two_parallel          full    1.371791   1.020169  3.040605       0.001639
+ window      two_parallel full_ensemble   -7.535954  -8.937672 -3.960942       0.001639

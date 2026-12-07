@@ -323,3 +323,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留等数据预算的幅值校准作强竞争法
 
 六窗增益的主要部分可用额外四个起点只估计一个幅值重现。固定这条校准及六窗并行作为后续比较。实测的有序 Native 注意力在强纯历史之后没有稳定超过当前帧和倒置重训，归档当前结构。下一项先用已用数值受控圆柱开发组复核快时距递推效应能否超过更强的等数据量训练、幅值校准和无主干方法。 [校准](utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md) · [Native 顺序](utility_scope/material_innovation/vorticity_balance/ordered_native_residual/RESULTS.md)
+
+### 固定数值幅值对照，归档当前四状态增量
+
+先前较弱成对参照上的快时距优势已复算，强点上的匹配实验未复现。保留等数据量校准为竞争参照，不追加这个四状态头的种子。切换到同一更强纯历史参考，区分 Native 预测窗均与去窗均时序输入的贡献。 [证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)

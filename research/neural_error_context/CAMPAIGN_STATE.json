@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "In measured 20-to-20 forecasts, source-only same-head calibration closes about four-fifths of the two-to-six-window gap. A centered local Native attention probe does not beat the strengthened zero-Native point.",
+  "phase": "The numerical 20-to-20 cylinder screen did not reproduce recurrence gains with a matched six-window readout. Three calibration seeds improved over the new parallel readout while remaining behind the released full-band point estimate.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Use the already scored numerical cylinder cohort to check whether the stronger six-window direct and calibrated comparators explain the previously scoped fast-clock recurrence gain. Freeze original-file folds, real clock and the candidate selection rule. All 16 registered numerical originals admit the four disjoint interior starts. Keep the twelve reserved confirmation files sealed.",
+  "next_experiment": "On already scored numerical cylinders, test the independent value of the Native future temporal field with matched raw, mean, dynamic, and pure-history query retrains from the same stronger history reference. Use cached Native, equal source windows, and the released three-readout field average for the strongest comparison. Keep the twelve independent originals sealed.",
   "finest_residual_visibility": {
     "auxiliary_contrast_gain_percent": 21.83,
     "unaltered_contrast_official_gain_percent": -1.35,
@@ -2611,5 +2611,54 @@
     "old_expanded_vs_history_pct": [-2.434671, -1.860725],
     "old_expanded_vs_current_query_pct": [0.123628, 0.034342],
     "old_expanded_vs_reversed_query_pct": [-0.358833, -0.892206]
+  },
+  "numerical_training_window_density": {
+    "results": "utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md",
+    "status": "RECURRENCE_DID_NOT_PROMOTE_SOURCE_ONLY_SCALE_REPLICATED",
+    "development_originals": 16,
+    "outer_folds": 3,
+    "new_training_windows": 128,
+    "new_native_denoises_training": 512,
+    "new_native_denoises_online_audit": 8,
+    "new_confirmation_opened": 0,
+    "training_updates": 19800,
+    "recurrence_seeds": [
+      42
+    ],
+    "calibration_seeds": [
+      42,
+      7,
+      109
+    ],
+    "cadence_seconds": [
+      0.02,
+      0.04
+    ],
+    "recurrence_vs_matched_parallel_gain_pct": [
+      -3.5521,
+      -5.4487,
+      -4.5004
+    ],
+    "recurrence_vs_released_single_gain_pct": [
+      -10.2026,
+      -21.7805,
+      -15.9916
+    ],
+    "recurrence_vs_released_ensemble_gain_pct": [
+      -22.6614,
+      -30.0352,
+      -26.3483
+    ],
+    "source_only_scale_vs_six_parallel_gain_pct": [
+      4.103,
+      11.063,
+      7.583
+    ],
+    "source_only_scale_vs_released_single_gain_pct": [
+      -2.057,
+      -3.523,
+      -2.79
+    ],
+    "offline_segment_oracle_vs_released_ensemble_gain_pct": -5.4273
   }
 }

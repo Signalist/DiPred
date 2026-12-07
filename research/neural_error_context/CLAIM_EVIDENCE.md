@@ -289,3 +289,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 纯历史六窗锚点后的有序 Native 方向
 
 外折内对每个训练原件发出整文件外纯历史加回点。去窗均有序 Native 邻消息使旧、扩展物理 MSE 高 2.43% 和 1.86%，首段及去窗均均退化。相对容量匹配当前帧的差仅为 0.12% 和 0.03%，扩展倒置重训更强。固定权重读取倒置信号会变差，结合重训结果只支持依赖，尚不支持独立正确时序收益。 [原件留出和同权重干预](utility_scope/material_innovation/vorticity_balance/ordered_native_residual/RESULTS.md)
+
+### 强数值圆柱点上的四状态与幅值
+
+在原件留出和整窗物理 MSE 下，新增四状态在种子 42 落后匹配六窗并行 4.50%，也落后同一 Native 单轨迹上的已发布三读出 26.35%。真实调幅复核三个种子后仍落后冻结单读出 2.79%。离线逐窗分段真值比例也未补足四状态方向到三读出的差距。证据只覆盖已使用数值原件与本轮的状态实现。 [证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)

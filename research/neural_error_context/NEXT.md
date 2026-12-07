@@ -466,3 +466,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 将更强的等数据量控制带入快时距数值圆柱
 
 此前快时距的数值预测有递推相对等参并行的旧增益。当前实测校准已恢复约八成两窗与六窗的误差差距。已核对 16 条既用数值受控圆柱的档案登记，原始时距 0.02 秒、每条 998 帧，原起点 38、956，200、400、600、800 四个中段可用且索引不交叠。下一轮先复用冻结数值强点签发训练中段的单轨迹缓存，再按原 Reynolds 外折匹配六窗并行、时间隔离校准、原已发的快时距状态及严格纯历史。慢时距和共同物理目标单列，两个有使用史的介质各自评分。若相同正序状态在快时距仍胜出，再测试它在不适配的物理位置和时距上怎样退回。 [数值原件登记](utility_scope/material_innovation/vorticity_balance/prospective_full_band/freeze.json) · [实测等预算结果](utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md)
+
+### 在相同强历史参考上拆开 Native 窗均与动态
+
+直接从现有数值缓存读取单轨迹 Native，为训练中段取得相同发布纯历史读出的平均预测。固定同一历史参考与匹配预测头，分别使用原生查询、只替换窗均后保留 Native 动态、只替换去窗均动态后保留 Native 窗均，以及全纯历史查询。保持原件留出、完整 20 帧、同等训练覆盖，以发布三读出和此次幅值校准作竞争参照。12 条独立确认保持封存。本项尚未发报。 [上一轮证据和复现](utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md)

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "diagnose_direction.py", line 105, in <module>
+    main(p.parse_args().seed)
+  File "diagnose_direction.py", line 89, in main
+    trials = projection(terms)
+  File "diagnose_direction.py", line 41, in projection
+    predicted = q.anchor_mse-q.scale*q.twice_dot+q.scale.square()*q.energy
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'Series' object has no attribute 'square'

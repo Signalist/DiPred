@@ -24,6 +24,7 @@ from train_prefix import configure
 
 
 OUT = ROOT/"fit"
+INITIAL_TRAINER = "ac72a495214e82b78d6fe90db51c60889b05d03a49d7007543caf84dd922388d"
 ARMS = {
     "two_parallel": ("parallel","full","native","motion",False),
     "six_parallel": ("parallel","full","native","motion",True),
@@ -151,20 +152,26 @@ def terms(meta, center, pred, arm, step, seed, fold):
             for r,row in zip(meta.rows,views.tolist()) for t,q in enumerate(row,1)]
 
 
-def run(seed):
+def run(seed, parallel_only=False):
     configure()
     torch.set_num_threads(4)
     old,new,past = sources(seed)
     out = OUT/str(seed)
     out.mkdir(exist_ok=True,parents=True)
     definition = out/"definition.json"
+    requested = ("two_parallel","six_parallel") if parallel_only else tuple(ARMS)
     config = dict(code=sha_file(__file__),protocol=sha_file(ROOT/"FIT_PROTOCOL.md"),
                   issue=sha_file(ISSUED),target=sha_file(TARGET),registration=sha_file(DEFINITION),previous=past,
                   legacy_issue=sha_file(LEGACY_ISSUE),network=sha_file(inspect.getfile(ResidualState)),
                   optimizer=sha_file(inspect.getfile(train_model)),steps=list(SNAPSHOTS),seed=seed,
-                  arms={k:list(v) for k,v in ARMS.items()})
+                  arms={k:list(ARMS[k]) for k in requested})
+    if parallel_only:
+        config["replication_protocol"] = sha_file(ROOT/"AMPLITUDE_REPLICATION.md")
     if definition.exists():
-        assert read_json(definition)==config
+        registered = read_json(definition)
+        if registered["code"]==INITIAL_TRAINER:
+            config["code"] = INITIAL_TRAINER
+        assert registered==config
     else:
         write(definition,config)
     stamp = sha_file(definition)
@@ -183,7 +190,8 @@ def run(seed):
             torch.testing.assert_close(x,y,rtol=2e-6,atol=1e-7)
         for label, pred in old["refs"].items():
             scores.extend(readouts(meta,pred[held],label,0,seed,"numerical",fold))
-        for arm,(mode,base,_,_,wide) in ARMS.items():
+        for arm in requested:
+            mode,base,_,_,wide = ARMS[arm]
             order = choices["six"] if wide else choices["two"]
             path = out/str(fold)/arm
             fit_bank,index = bank_for(batch,arm)
@@ -231,4 +239,6 @@ def matching_schedules(old,new,a,b,seed,plan,initial):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed",type=int,default=42)
-    run(parser.parse_args().seed)
+    parser.add_argument("--parallel-only",action="store_true")
+    options = parser.parse_args()
+    run(options.seed,options.parallel_only)

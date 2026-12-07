@@ -84,8 +84,11 @@ def main(seeds):
         moments.append(energy)
         reports.extend(paired(raw,str(seed)))
     raw = pd.concat(results,ignore_index=True)
+    plot_data = raw
     if len(seeds)>1:
-        reports.extend(paired(raw,"all"))
+        common = raw.groupby(["arm","checkpoint","file","boundary","rate","lead"]).seed.transform("nunique")
+        plot_data = raw[common.eq(len(seeds))]
+        reports.extend(paired(plot_data,"all"))
     dest = OUT/("_".join(map(str,seeds)))
     dest.mkdir(exist_ok=True,parents=True)
     table = pd.DataFrame(reports)
@@ -99,10 +102,10 @@ def main(seeds):
     assert clock.groupby(["file","boundary","arm","seed","checkpoint","physical_lead"]).rate.nunique().eq(2).all()
     clock.to_csv(dest/"common_leads.csv.gz",index=False,compression=GZIP)
     curves = []
-    for rate,p in raw[raw.checkpoint.isin((0,SNAPSHOTS[-1])) & raw.arm.isin(LABELS)].groupby("rate"):
+    for rate,p in plot_data[plot_data.checkpoint.isin((0,SNAPSHOTS[-1])) & plot_data.arm.isin(LABELS)].groupby("rate"):
         q = p.groupby(["file","arm","lead"]).mse.mean().groupby(level=["arm","lead"]).mean().unstack("arm")
         assert q.index.tolist()==list(range(1,21))
-        render(q,LABELS,dest/f"numerical_rate{rate}")
+        render(q,{k:v for k,v in LABELS.items() if k in q},dest/f"numerical_rate{rate}")
         curves.append(q.reset_index().assign(rate=rate))
     pd.concat(curves,ignore_index=True).to_csv(dest/"curves.csv",index=False)
     plots = list(dest.glob("*.png"))
