@@ -42,6 +42,8 @@
 
 固定两条合法预测，只交换输出的 20 帧窗均。活动单位模型加岭回归窗均之后，相对岭的全域整窗 MSE 低 1.57% [−5.91%, 12.57%]。相反的交换保留活动单位模型的窗均与岭动态，整窗高 5.97% [0.63%, 10.17%]。仅看 20 帧始终可测的格点，两组分别低 1.05% 和高 5.52%，后者原件区间为 [0.11%, 9.82%]。活动单位模型的去窗均误差相对岭低 1.24%，区间跨零，窗均误差高 35.77%。交换是离线归因，这一外部测试指向窗均偏差，动态预测尚无组外优势。 [窗均交换原始表](mean_exchange/paired.csv) · [共同掩码物理分数](mean_exchange/physical_leads.csv.gz)
 
+同一活动单位校正相对已发岭回归的窗均 MSE，在原、扩展实测开发组分别**下降 18.06% 和 18.68%**，两组按原件区间均位于零上。在 Poitiers 则上升 35.77%。因此改层后的外部窗均退化与源开发组的窗均收益方向相反。 [三组同一参照的物理分量](facility_contrast/paired.csv)
+
 ## 发行、可复现状态和下一项
 
 五组训练合计 **72,960** 次已完成更新，其中 11,520 次用于核验前 480 步。另有首次符号审计前完成的 480 步训练，该次比较误用了不同的 CUDA 批大小，回执独立保留。延长训练有一次相对路径错误，Poitiers 区域统计有一次分组索引错误，均在修复后完整重跑。真实在线使用两个已用原件窗口，每窗一次 Native、去噪为 99、66、33、0，全部新原生去噪合计 **8**。三套读出的线上与缓存结果最大 RMS 差约 7.10×10⁻⁵ m/s，目标读取为零。两个核查窗共用预测耗时约 10.1–12.3 秒，含上游旧方法和实际运行环境，三个附加读出合计约 156–204 ms。保留 28 张长宽比 5:2 的完整逐帧图和对应物理 CSV。 [真实在线审计](online.json) · [首次批大小检查](odd_mismatched_batch_rejected.log) · [首次预算路径](budget_trainer_path_rejected.log) · [首次外部统计](poitiers_support_group_index_rejected.log) · [原实测快时距 MSE](activity_replicated/score/measured_original_1_mse.png) · [原实测快时距修正率](activity_replicated/score/measured_original_1_correction.png)
@@ -65,6 +67,7 @@ python replay_activity.py
 python replicate_activity.py
 python replay_activity_replicated.py
 python exchange_poitiers_mean.py
+python contrast_measured_facilities.py
 python issue_directions.py --audit
 python issue_directions.py --input observed.npy --output corrected.npy --rate 2 --arm activity_signed
 ```
