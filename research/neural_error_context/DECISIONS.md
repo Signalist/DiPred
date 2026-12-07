@@ -355,3 +355,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留弱有符号效应，归档本轮两种状态构造
 
 扩大源样本后的重训未支持有符号短回测与正序 Native 的整窗交互。逐窗辨识递推及两轴外神经自由场缺乏超过同容量与强源比较的证据。保留逐轨迹和动态反例。原激励中段的时段覆盖信号单独追踪。 [原始结果与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)
+
+### 结束当前短回测的局部矩阵传播路线
+
+空间统计合并实质改善同窗短回测，放宽稳定界不改变20帧结果。保留原件外折中完整 Native-aware 相对严格历史的优势，保留原有强源历史及新等权时间专家的正式结果。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)

@@ -325,3 +325,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 扩大拟合池后，显式 Native 的交互未获支持
 
 较宽激励中段正序与历史查询的有符号增量分别为 0.2141% 和 0.2136%，配对交互为 +0.0001 个百分点，区间跨零。正序有符号的 MSE 仍比旧源拟合历史第二方向高 2.15%。种子 42 的逐窗辨识递推和两轴外自由修正未通过匹配强对照。 [原始结果与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)
+
+### 观测内状态辨识改善未跨到未来修正
+
+真误差初始化的短回测中，全空间共享辨识相对持续低约 5%–9%。真实未来 20 帧的同容量并行在较宽激励中段仍低于共享递推。成功缩小矩阵的采样方差与新的谱稳定界均未恢复整窗改善。混合头相对严格零 Native 重训的独立物理优势为 3.04%–9.72%，新增显式查询顺序效果的原件区间跨零。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)

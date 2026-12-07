@@ -1,0 +1,10 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "extend_mixed_budget.py", line 169, in <module>
+    run()
+  File "extend_mixed_budget.py", line 142, in run
+    model, mode, difference = fit(source, draws, ref, arm, OUT / location, sha_file(spec))
+  File "extend_mixed_budget.py", line 71, in fit
+    assert parity < 3e-5, (arm, parity)
+AssertionError: ('expanded_signed', 3.549456596374512e-05)

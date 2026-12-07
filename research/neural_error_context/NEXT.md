@@ -498,3 +498,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 扩大拟合池后复核原件内时段覆盖
 
 原激励中段的混合时段信号需跨种子复核。保留时段等窗量控制，固定强 V、源历史方向、同一原件槽及两个物理时距。先在新目录运行 `source env.sh`，再执行 `python fit_temporal_coverage.py --seed 7` 与 `python score_additional.py temporal_coverage --seed 7`。若仅当前覆盖变好，继续把更新的直接头作为对照。封存确认保持。 [证据与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)
+
+### 用源内跨 Reynolds 预测检验时段互补
+
+保持端点、中段、混合三套已训练专家，先按训练原件内层分组生成独立的直接预测，比较诚实的源拟合凸组合与固定均值。仅当可观察有符号状态能改善这组强参照与完整动态时推进神经条件读出。若长预算头跨种子改善，则以同预算复核其 Native 对照。12 条独立确认保持封存。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)
