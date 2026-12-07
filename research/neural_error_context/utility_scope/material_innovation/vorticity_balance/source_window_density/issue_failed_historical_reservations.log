@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "prepare_density.py", line 195, in <module>
+    issue()
+  File "prepare_density.py", line 134, in issue
+    spec = register()
+  File "prepare_density.py", line 36, in register
+    assert not reserved.intersection(canon(r["file"]) for r in previous["original_records"])
+AssertionError
