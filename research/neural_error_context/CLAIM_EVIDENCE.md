@@ -203,3 +203,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 保能量相位与真实留出
 
 数值域闭式相位余量 12.80%，闭式幅值 8.21%，Native 指定相位方向不及空间频率错置。匹配学习后，Native 相位比强点在实测高 0.19%、数值高 4.15%，自由角度数值高 10.59%。保持实际旋角幅值并离线替换符号可恢复数值 3.64%，表明该分量有明确留出符号误判。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)
+
+### 速度残差的有限网格结构
+
+保留实际空间位置的 Native 方向有离线收益，但在精确梯度与正交补空间中，合计仍未超过匹配历史方向。梯度约束相对自由神经增量有改善，两个域的冻结强点仍低于学习增量。结论限于投影读出和已用原件。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)

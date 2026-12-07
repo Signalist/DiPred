@@ -380,3 +380,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 谱相位的可达余量与可预测方向
 
 两域的保谱模对照已分清相位余量和动作错误。下一项核对单次主干中可取的、独立于当前谱相位的方向信息，重点比较强历史控制后的相位相关结构及同一局部时空块的载体一致性。坚持合法 20 帧与单轨迹，以当前强点后的实际整窗效果决定是否扩大训练。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)
+
+### 将内部条件信息与最终速度方向分开
+
+使用同一条四步轨迹，优先检验非输出等价的内部 score 或条件张量能否在固定强点之后预测有符号剩余误差。用严格的未来剩余误差留出读出，比较相同输入预算的历史特征、最终预测通道及错位置或错时间的内部张量。限制为单次主干，先在已开封原件检验。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)

@@ -2153,5 +2153,23 @@
     "added_native_denoises": 24,
     "new_confirmation_opened": 0,
     "disposition": "RETAIN_PHASE_OPPORTUNITY_AND_HELD_SIGN_FAILURE_ARCHIVE_LEARNED_PHASE"
+  },
+  "hodge_residual": {
+    "results": "utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md",
+    "scope": "previously used measured and numerical controlled cylinder, 16 originals per modality, two cadences, three Reynolds-group folds",
+    "measured_bounded_gradient_error_share_pct": 25.394471,
+    "numerical_bounded_gradient_error_share_pct": 55.364249,
+    "measured_native_lead_oracle_vs_history_gain_pct": -0.411027,
+    "numerical_native_lead_oracle_vs_history_gain_pct": -0.370851,
+    "measured_gradient_vs_frozen_gain_pct": -0.183784,
+    "numerical_gradient_vs_frozen_gain_pct": -4.157414,
+    "measured_gradient_vs_matched_direct_gain_pct": 2.49632,
+    "numerical_gradient_vs_matched_direct_gain_pct": 3.581889,
+    "trained_models": 15,
+    "training_updates": 4800,
+    "rejected_training_updates": 3200,
+    "new_native_denoises": 16,
+    "new_confirmation_opened": 0,
+    "disposition": "ARCHIVE_HODGE_OUTPUT_CONSTRAINT_NO_NET_DYNAMIC_GAIN_OVER_STRONG_POINT"
   }
 }

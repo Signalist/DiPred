@@ -239,3 +239,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档保能量相位读出
 
 候选没有稳定胜过冻结强点、匹配幅值或独立纯历史。等谱模约束已经排除了单纯收缩能量的解释。方向和幅度诊断分别保留，开放角度未解决留出估计，暂缓增加同类头的容量。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/RESULTS.md)
+
+### 归档离散速度投影增量
+
+等秩旋转对照和两种边界定义排除了部分投影秩或边缘解释。首帧和去窗均同时退化，优先更换可预测信息来源；本轮不加长递推或扩大同一输出头。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/hodge_residual/RESULTS.md)

@@ -1,0 +1,25 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured projection verified
+numerical projection verified
+   domain projector  scope               arm     reference  effect_pct   file_lo  file_hi
+ measured   bounded window native_transverse   frozen_base    0.555241  0.308650 0.972069
+ measured   bounded window   native_gradient   frozen_base    1.146284  0.963552 1.331174
+ measured   bounded window      native_joint   frozen_base    1.701525  1.358004 2.207267
+ measured   bounded window     history_joint   frozen_base    1.773450  1.523157 2.143645
+ measured   bounded window      native_joint history_joint   -0.073224 -0.556423 0.427681
+ measured  periodic window native_transverse   frozen_base    0.662264  0.375611 1.151738
+ measured  periodic window   native_gradient   frozen_base    0.899403  0.745659 1.050298
+ measured  periodic window      native_joint   frozen_base    1.561667  1.236542 2.057674
+ measured  periodic window     history_joint   frozen_base    1.710513  1.493217 2.042839
+ measured  periodic window      native_joint history_joint   -0.151437 -0.582413 0.332453
+numerical   bounded window native_transverse   frozen_base    0.835254  0.461606 1.401034
+numerical   bounded window   native_gradient   frozen_base    0.960141  0.515773 1.469045
+numerical   bounded window      native_joint   frozen_base    1.795395  1.036973 2.863398
+numerical   bounded window     history_joint   frozen_base    1.672822  0.981519 2.764372
+numerical   bounded window      native_joint history_joint    0.124659 -0.467187 0.787559
+numerical  periodic window native_transverse   frozen_base    1.094559  0.570613 1.777353
+numerical  periodic window   native_gradient   frozen_base    0.758059  0.374782 1.217947
+numerical  periodic window      native_joint   frozen_base    1.852618  1.036021 2.919637
+numerical  periodic window     history_joint   frozen_base    1.696419  0.967577 2.830079
+numerical  periodic window      native_joint history_joint    0.158895 -0.484781 0.836520
