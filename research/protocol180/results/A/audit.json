@@ -1,0 +1,55 @@
+{
+  "outer_blocks": 12960,
+  "verified_channel_leads": 518400,
+  "deployment_replay_blocks": 108,
+  "distinct_backbone_conditions": 5024,
+  "trained_model_causal": [
+    {
+      "arm": "A2-spectral",
+      "task": "A",
+      "seed": 42,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": false,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "38a06aa3727f83ffa58df8c2cbd4c9da8fcc61571bf9f28ab2ad556de320477d"
+    },
+    {
+      "arm": "A2-spectral",
+      "task": "A",
+      "seed": 7,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": false,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "36a636fb2d8fb24fdaa0d3e6959ddbb2cbb94d1456bfa1683751b96264ccbd1b"
+    },
+    {
+      "arm": "A2-spectral",
+      "task": "A",
+      "seed": 109,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": false,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "beef297689964f5bddf4f0bbc492e3342b44a872cb267bba40be9d53367ae969"
+    }
+  ],
+  "plots": {
+    "position-mse.png": [
+      1200,
+      480
+    ],
+    "position-gain.png": [
+      1200,
+      480
+    ]
+  },
+  "archive_and_scores_verified": true
+}

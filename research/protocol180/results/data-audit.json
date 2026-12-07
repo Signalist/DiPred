@@ -1,0 +1,19 @@
+{
+  "files": 52,
+  "episodes": {
+    "train": 36,
+    "inner": 18,
+    "dev": 18,
+    "outer": 32
+  },
+  "unique_physical_20_frame_blocks": 1040,
+  "predecessor_window_10_matches_next_initial": 52,
+  "old_normalization_train_overlap_files": {
+    "train": 6,
+    "inner": 3,
+    "dev": 0,
+    "outer": 0
+  },
+  "normalization_hash": "7e4f731d13832459b819d57be1fee8dcaaa8bc85d269d351cca551de00e4b767",
+  "note": "Parent Conv means/SD and initial weights are inherited. The new decoder uses a fixed 0.02 physical unit."
+}

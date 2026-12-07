@@ -25,6 +25,8 @@ for k in range(9):
 
 `archive` 和 `wait_for_complete_block` 是调用方的持久化与采集操作。A 的 reveal 总是拒绝；B 的预测不接收标签，未验收前一整窗时会拒绝下一次预测。时间参数是轨迹的物理时间，帧号相对本次 episode 从 1 开始。
 
+使用仓库随附的真实速度场样例，运行 `python -B -m research.protocol180.release.smoke` 可直接完成两个九窗流。运行摘要见 [部署重放](results/deployment-smoke.json)。
+
 ## 已封存结果的复算
 
 部署只需 Git 中的权重和归一化。重放评测另需登记的物理观测。用 `DIPRED_PARENT` 指向有 `.cache/output-calibration`、`.cache/identified-state` 的 DY 数据工作区；[数据清单](eval_protocol/episodes.json) 给出每个源快照和实测速度文件的摘要。原始 CFD 数据和实发浮点场留在数据工作区，Git 收录逐帧物理误差、完整回执和权重。默认 `DIPRED180_CACHE` 是当前仓库的 `.cache/protocol180`。父数据构建入口见 [输出校准](../output_calibration/README.md) 及 [历史状态实验](../identified_state/README.md)。
@@ -38,6 +40,8 @@ for task in A B; do
     python -m research.protocol180.release.verify "$task"
 done
 python -m research.protocol180.release.contrasts
+python -m research.protocol180.release.outcomes
+python -m research.protocol180.release.transfer
 ```
 
 `release.outer` 只执行已封存的配置和权重，训练无关。原始回执的 `offset` 以字节计，指向同任务、方法和种子的 `fields.f32`，每条按 `[native/issued, u/v, 20, 32, 64]` 排列。恢复从任一中断的单元重跑时，重新发布该方法/种子的整批次。`frame-channel.csv.gz` 的 `position` 是 1–180，`local_lead` 是 1–20，`k` 是零基窗序。各表数值单位为物理速度平方；机读改进率单位为百分数。
@@ -74,3 +78,5 @@ python3.11 "$ctl" finish --repo . --description "$hypothesis"
 两个控制器停止后，将各自的原生 run、events、history、status、report 和 logs 导出到 `$DIPRED180_CACHE/controller/{A,B}`，再运行 `python -m research.protocol180.release.seal` 封存主方法、对照、源码与三个种子权重。封存提交以后才解码本轮外层目标。部署和上述复算直接读取仓库已发布的封存表。
 
 每份 `fit.json` 包含实际训练曝光、验证曲线、选点、离线耗时和训练/选点骨干调用数。与冻结参考的配对区间按域内整条轨迹重采样；同一轨迹的种子、episode 与相邻帧始终保持在同一组。末窗、三段和所有 180 个位置均来自实发数组。
+
+在备齐全部训练、开发与外层观测时，运行 `python -m research.protocol180.release.data_audit` 可核对 1,040 个不同的物理块以及父训练文件重叠。`python -m research.protocol180.release.manifest check` 逐文件校验 Git 交付物；本地实发浮点档案可按 [字节数与 SHA-256](results/issued-archives.csv) 逐项比对。

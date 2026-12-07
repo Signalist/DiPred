@@ -1,9 +1,7 @@
 """Trajectory-weighted physical outcomes, paired intervals and timing for each protocol."""
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+from .figures import main as render_curves
 from ..paths import *
 from ..train import DOMAINS,SEEDS
 
@@ -61,18 +59,10 @@ def analyze(task):
         t=x[x.position.between(low,high)].groupby(cols).issued.mean().groupby(['domain','file','arm']).mean().groupby(['domain','arm']).mean()
         segments.append(t.rename('mse').reset_index().assign(segment=label))
     pd.concat(segments).to_csv(dest/'segments.csv',index=False)
-    show=list(dict.fromkeys(['native',lock['simple'],lock['reference'],lock['examined']]))
     for axis in (['position'] if task=='A' else ['position','local_lead']):
         t=x.groupby(cols+[axis]).issued.mean().groupby(['arm','domain','file',axis]).mean().groupby(['arm','domain',axis]).mean()
         t.to_csv(dest/(axis+'.csv'))
-        wide=t.unstack('arm');main=wide.loc[wide.index.get_level_values('domain').isin(DOMAINS)]
-        for tag in ('mse','gain'):
-            frame=main[show] if tag=='mse' else 100*(1-main[show].div(main.native,axis=0))
-            fig,ax=plt.subplots(figsize=(10,4),constrained_layout=True)
-            frame.groupby(axis).mean().plot(ax=ax,lw=1.4)
-            ax.set_xlabel('Lead from initial observation' if task=='A' else ('Online issue position' if axis=='position' else 'Lead within refreshed block'))
-            ax.set_ylabel('Physical MSE' if tag=='mse' else 'MSE reduction vs native (%)')
-            ax.set_title(task+' / three domains, equal trajectory weights');fig.savefig(dest/(axis+'-'+tag+'.png'),dpi=120);plt.close(fig)
+    render_curves(task)
 if __name__=='__main__':
     import sys
     analyze(sys.argv[1])

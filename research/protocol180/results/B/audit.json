@@ -1,0 +1,99 @@
+{
+  "outer_blocks": 14688,
+  "verified_channel_leads": 587520,
+  "deployment_replay_blocks": 216,
+  "distinct_backbone_conditions": 288,
+  "trained_model_causal": [
+    {
+      "arm": "patch",
+      "task": "B",
+      "seed": 42,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "bea6d037aee4a31bbd47e36071c18f3adf2e3765a5dd687d4517433d607b8178"
+    },
+    {
+      "arm": "patch",
+      "task": "B",
+      "seed": 7,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "390fe4a7042375a9555c260ce33fea0d9cf08afc421c1c77e2d1cad2cce285b3"
+    },
+    {
+      "arm": "patch",
+      "task": "B",
+      "seed": 109,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 0,
+      "initial_parameter_hash": "ac75762f7c21c434bdbcc991d330acdcfee13d0f306bda701ecf7a7f217f77bf"
+    },
+    {
+      "arm": "B3-spatial-online",
+      "task": "B",
+      "seed": 42,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 8,
+      "initial_parameter_hash": "3dac822d637568eb8fac89dbfb4f3a17d97d26d5c6688369fb303f2745ae16a7"
+    },
+    {
+      "arm": "B3-spatial-online",
+      "task": "B",
+      "seed": 7,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 8,
+      "initial_parameter_hash": "d871bb1ad4aeb610793134c1b61d61a2c450a95940830623043ef0b55bb55bc1"
+    },
+    {
+      "arm": "B3-spatial-online",
+      "task": "B",
+      "seed": 109,
+      "native_state": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+      "reset_equal": true,
+      "prefix_equal": true,
+      "after_third_reveal_changed": true,
+      "calls": 27,
+      "changed_parameter_updates": 8,
+      "initial_parameter_hash": "b9db931a159f98fa4546b7b21fdb3d0cd96f07672c5487682e68a451725e6288"
+    }
+  ],
+  "plots": {
+    "local_lead-gain.png": [
+      1200,
+      480
+    ],
+    "position-mse.png": [
+      1200,
+      480
+    ],
+    "position-gain.png": [
+      1200,
+      480
+    ],
+    "local_lead-mse.png": [
+      1200,
+      480
+    ]
+  },
+  "archive_and_scores_verified": true
+}

@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 import torch
-from ..paths import HERE, load
+from ..paths import HERE, load, save
 from ..train import DOMAINS, SEEDS
 
 
@@ -37,6 +37,7 @@ def main():
         w=pd.read_csv(dst/'window-channel.csv.gz')
         all_windows=w.groupby(['domain','file','arm','k']).issued.mean().unstack('arm')
         natives[task]=all_windows.native
+        prescored=pd.read_csv(dst/'paired.csv').set_index(['arm','domain'])
         contrasts=[('selected_vs_native',primary,'native'),('strong_simple_vs_native',s['simple'],'native'),
                    ('selected_vs_simple',primary,s['simple']),('examined_vs_reference',examined,s['reference'])]
         if task=='A':
@@ -59,7 +60,13 @@ def main():
             for region,ks in [('full',range(9)),('cold',[0]),('after_first',range(1,9)),
                               ('fifth',[4]),('after_fifth',range(5,9))]:
                 table=all_windows.loc[all_windows.index.get_level_values('k').isin(ks)].groupby(['domain','file']).mean()
-                output.extend(paired(table,task,label,left,right,region))
+                contrast_rows=paired(table,task,label,left,right,region)
+                if region=='full' and right==s['reference']:
+                    for result in contrast_rows:
+                        official=prescored.loc[(left,result['domain'])]
+                        assert np.isclose(result['gain'],official.gain,rtol=1e-10,atol=1e-10)
+                        result.update(low=official.low,high=official.high)
+                output.extend(contrast_rows)
         timing=pd.read_csv(dst/'cost.csv')
         for arm,row in s['arms'].items():
             source=arm[:-7] if arm.endswith('-frozen') else arm
@@ -82,6 +89,12 @@ def main():
                                  predict_ms_block=1000*t.predict_seconds/t.backbone_calls,
                                  reveal_ms_block=1000*t.reveal_seconds/t.backbone_calls,updates=t.param_updates,
                                  total_test_seconds=t.seconds,backbone_calls=t.backbone_calls,denoiser_calls=t.denoisers))
+    cold=[]
+    for task in ('A','B'):
+        r=pd.read_csv(res/task/'receipts.csv.gz')
+        cold.append(r[(r.arm=='native') & (r.k==0)].set_index(['domain','file','start','seed'])[['h','b','z']].sort_index())
+    assert cold[0].equals(cold[1])
+    save(res/'cross-task.json',dict(native_cold_receipts_compared=len(cold[0]),identical_fields_and_histories=True))
     refresh=pd.concat(natives,axis=1)
     for region,ks in [('full',range(9)),('cold',[0]),('after_first',range(1,9))]:
         v=refresh.loc[refresh.index.get_level_values('k').isin(ks)].groupby(['domain','file']).mean()
