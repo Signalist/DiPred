@@ -462,3 +462,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 等窗数区分监督来源，并保留更强独立基线
 
 先用同一缓存、同样每文件窗数及每步文件顺序，对照仅原边界、仅中间时间段以及同样窗数的混合，再与更宽训练窗结果配对。固定最强并行神经头及其同点历史查询，检查首五和末五帧的有符号对齐与误差能量。若改善主要随更难的训练目标出现，优先在同样训练覆盖下学习主干动态贡献的独立方向及可泛化边界。保留已开封实测组开发角色及 12 条封存原件。 [当前实测证据和复现](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)
+
+### 将更强的等数据量控制带入快时距数值圆柱
+
+此前快时距的数值预测有递推相对等参并行的旧增益。当前实测校准已恢复约八成两窗与六窗的误差差距。已核对 16 条既用数值受控圆柱的档案登记，原始时距 0.02 秒、每条 998 帧，原起点 38、956，200、400、600、800 四个中段可用且索引不交叠。下一轮先复用冻结数值强点签发训练中段的单轨迹缓存，再按原 Reynolds 外折匹配六窗并行、时间隔离校准、原已发的快时距状态及严格纯历史。慢时距和共同物理目标单列，两个有使用史的介质各自评分。若相同正序状态在快时距仍胜出，再测试它在不适配的物理位置和时距上怎样退回。 [数值原件登记](utility_scope/material_innovation/vorticity_balance/prospective_full_band/freeze.json) · [实测等预算结果](utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md)

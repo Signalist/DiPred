@@ -281,3 +281,11 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 加训原件中间窗口改善真预测，新增状态归因有限
 
 原件及更新量不变，补入训练原件上 128 个互不重叠的窗口后，三种子并行读出比冻结强点低 5.13% 和 6.28%。同覆盖无回测的收益近似，四状态相对匹配非递推在两个面板分别退化 0.51% 和改善 0.18%，区间跨零。固定同一 C 的 Native 查询重训在两面板的平均增益为 0.19% 和 −0.01%，两区间也跨零。旧实测的直接 Native 独立贡献主要来自冻结窗均点。这批资料均有开发使用史，识别到的是训练窗口及监督分布对实际泛化的影响。 [评估、强对照和实际推理](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)
+
+### 六窗益处可大部分由隔离时间段的幅值校准重现
+
+六窗与两窗混合具有近似相同的来源占比和平均冻结目标误差，未校准两窗仍落后。用实际两窗权重在各训练原件的四个未更新起点估计一个通用幅值，消除原绝对差距的 79.1% 和 78.7%。校准后仍高 1.53% 和 0.66%，实测强方法比较应包含此等数据量竞争法。 [覆盖、训练分布与校准原表](utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md)
+
+### 纯历史六窗锚点后的有序 Native 方向
+
+外折内对每个训练原件发出整文件外纯历史加回点。去窗均有序 Native 邻消息使旧、扩展物理 MSE 高 2.43% 和 1.86%，首段及去窗均均退化。相对容量匹配当前帧的差仅为 0.12% 和 0.03%，扩展倒置重训更强。固定权重读取倒置信号会变差，结合重训结果只支持依赖，尚不支持独立正确时序收益。 [原件留出和同权重干预](utility_scope/material_innovation/vorticity_balance/ordered_native_residual/RESULTS.md)

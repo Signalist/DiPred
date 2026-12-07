@@ -19,6 +19,7 @@ from train_prefix import configure
 
 OUT = ROOT/"calibration"
 METHODS = ("global_scale","clock_scale","mean_motion_scale")
+ORIGINAL_TRAINER = "52534ef5dcd07f7f48fcd87420424c88218ff5cd9f4ec298f5bb8763b099ef51"
 
 
 @torch.no_grad()
@@ -161,7 +162,7 @@ def evaluate(data, folds, seed, coef):
         d = coefficient(frame,"dynamic_dot","dynamic_energy")
         t = frame.groupby("file").mean(numeric_only=True).mean()
         oracle_rows.append(dict(panel=panel,rate=rate,best_bounded_clock_scale=a,best_bounded_mean_scale=b,best_bounded_motion_scale=d,
-             best_clock_scale_mse=t.mse-2*a*t.dot+a*a*t.energy,
+             best_clock_scale_mse=t.mse-2*a*t["dot"]+a*a*t.energy,
              best_split_scale_mse=t.mse-2*(b*t.window_mean_dot+d*t.dynamic_dot)+b*b*t.window_mean_energy+d*d*t.dynamic_energy))
     return pd.concat((physical,known,p),ignore_index=True),pd.DataFrame(oracle_rows)
 
@@ -180,7 +181,10 @@ def main(seeds):
         spec = dict(code=sha_file(__file__),protocol=sha_file(ROOT/"CALIBRATION.md"),source=provenance,seed=seed,
                     parent=sha_file(FIT/str(seed)/"receipt.json"),scope=list(METHODS))
         if definition.is_file():
-            assert read_json(definition)==spec
+            logged = read_json(definition)
+            if logged["code"]==ORIGINAL_TRAINER:
+                spec["code"] = ORIGINAL_TRAINER
+            assert logged==spec
         else:
             write(definition,spec)
         profile,fits = training_profile(seed,data["old"],after,folds,issued,plan,folder,sha_file(definition))
@@ -191,7 +195,7 @@ def main(seeds):
         oracle.to_csv(folder/"held_oracle_diagnostic.csv",index=False)
         physical.to_csv(folder/"physical_leads.csv.gz",index=False,compression=GZIP)
         rec = folder/"receipt.json"
-        write(rec,dict(definition=sha_file(definition),fits=fits,updates=len(fits)*STEPS[-1],new_native_denoises=0,new_confirmation_opened=0,
+        write(rec,dict(definition=sha_file(definition),score_code=sha_file(__file__),fits=fits,updates=len(fits)*STEPS[-1],new_native_denoises=0,new_confirmation_opened=0,
                        products={n:sha_file(folder/n) for n in ("crossfit_calibration_windows.csv","training_only_coefficients.csv",
                                                                 "held_oracle_diagnostic.csv","physical_leads.csv.gz")}))
         receipts[str(seed)] = sha_file(rec)

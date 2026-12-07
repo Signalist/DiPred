@@ -1,0 +1,23 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   panel  rate    intervention  fold  boundary  original_mse  changed_mse  change_energy  correction_energy  relative_energy  effect_pct
+expanded     1  native_current  0.00     497.0      0.001243     0.001245       0.000007           0.000033         0.220054   -0.156485
+expanded     1 native_reversed  0.00     497.0      0.001243     0.001259       0.000017           0.000033         0.507524   -1.266806
+expanded     2  native_current  0.00     497.0      0.001826     0.001798       0.000091           0.000263         0.346096    1.569398
+expanded     2 native_reversed  0.00     497.0      0.001826     0.001835       0.000055           0.000263         0.211077   -0.493547
+     old     1  native_current  0.75     497.0      0.001087     0.001088       0.000009           0.000043         0.201965   -0.066754
+     old     1 native_reversed  0.75     497.0      0.001087     0.001091       0.000014           0.000043         0.316642   -0.313832
+     old     2  native_current  0.75     497.0      0.001456     0.001437       0.000068           0.000204         0.331729    1.301741
+     old     2 native_reversed  0.75     497.0      0.001456     0.001508       0.000058           0.000204         0.285524   -3.540085
+                 median  <lambda_0>
+panel    rate                      
+expanded 1     1.736211    1.756497
+         2     1.732249    1.755177
+old      1     1.743501    1.826781
+         2     1.734261    1.746526

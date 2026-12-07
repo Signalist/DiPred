@@ -319,3 +319,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 固定新的实测神经竞争方法，继续查找独立动态贡献
 
 将扩充训练窗的并行读出保留为更强实测竞争方法。新训练窗的冻结点误差更大，已观测的平均运动与均速接近，因此后续保持原件留出，以固定训练窗数的时间段替换及同窗数混合分开覆盖量和目标分布。若只存在对齐能量或窗均效应，优先改用能检验跨帧动态关系的误差状态。当前单状态和四状态的首轮证据不支持追加种子。 [三种子控制与递推](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)
+
+### 保留等数据预算的幅值校准作强竞争法
+
+六窗增益的主要部分可用额外四个起点只估计一个幅值重现。固定这条校准及六窗并行作为后续比较。实测的有序 Native 注意力在强纯历史之后没有稳定超过当前帧和倒置重训，归档当前结构。下一项先用已用数值受控圆柱开发组复核快时距递推效应能否超过更强的等数据量训练、幅值校准和无主干方法。 [校准](utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md) · [Native 顺序](utility_scope/material_innovation/vorticity_balance/ordered_native_residual/RESULTS.md)
