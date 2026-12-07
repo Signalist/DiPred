@@ -303,3 +303,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留扩展实测组的激励反例
 
 整体强方法差距在扩展样本中重现，不能用相对较弱匹配历史的 6.14% 替代强方法比较。用低高激励配对作为新判别数据；不依据激励标识改变部署输出。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)
+
+### 归档当前有符号回测和因果并行的普遍收益主张
+
+扩展侧短预算有约 1.02% 的并行改善，后期与同结构错位或绝对值差不足 0.5 个点，原实测三种子退化。优先保留强锚点与训练剩余误差坐标的四格证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)

@@ -267,3 +267,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 扩展同设施实测组的主干效应
 
 8 条旧开发原件和四个新纳入组中，已发全频带比对应严格历史低 6.14%，比更强已发历史高 11.56%，比岭高 11.32%。相对岭，预先选择的低激励端改善 0.61%，高激励端退化 25.43%。三组同 Reynolds 的低激励差值更好。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)
+
+### 显式有符号回测、强均值和训练锚点
+
+扩展实测上有符号局部探针比岭低 0.08%，匹配历史方向更强。原发布窗均强点比岭低 10.34%，严格零 Native 版低 10.04%。自由状态还不能稳定超过强点。保持该外折推理点时，只匹配训练加回点即把旧实测的并行落后从 14.36% 收到 2.49%，两者都匹配为 2.03%。扩展两者都匹配为 +0.19%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)

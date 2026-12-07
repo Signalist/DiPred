@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+                               target_delta_pct  dynamic_delta_pct  query_delta_pct  anchor_delta
+split anchor             fold                                                                    
+fit   measured_mean      0            23.364792          15.084229         4.465893      0.000250
+                         1            29.402027          21.213907        -7.029998      0.000341
+                         2            23.206701          15.909272         1.290435      0.000281
+      measured_zero_mean 0            23.562658          15.084231         4.911464      0.000257
+                         1            29.419897          21.213907        -7.784277      0.000346
+                         2            23.333733          15.909272         1.251096      0.000287
+held  measured_mean      0             0.001687           0.001124        -0.001860      0.000000
+                         1            -0.000381          -0.000146        -0.000918      0.000000
+                         2             0.000662           0.001118        -0.001568      0.000000
+      measured_zero_mean 0             0.001627           0.001127        -0.001842      0.000000
+                         1            -0.000501          -0.000161        -0.001001      0.000000
+                         2             0.000644           0.001109        -0.001496      0.000000

@@ -446,3 +446,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用现有合法观测预测强方法间的有符号余量
 
 以扩展四个 Reynolds 组和已有十六原件的历史/岭全轨迹为竞争参照。先比较仅观测端的短预测误差、时距、观察内运动量和基线分歧能否按原件预测有符号 Native 余量，同 Reynolds 低高激励留作反例。若只有激励标签有效，保留其诊断价值并转向可由同窗真实观测估计的误差状态。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)
+
+### 固定真实监督坐标，复用上游独立交叉发行
+
+复用 history_residual_crossfit 已有逐文件、整组及双锚点档案，避免重复重训内层旧模型。用同一真实未来物理速度给合法不同锚点监督，检查可共享的场预测能否减轻锚点身份变化造成的额外残差。对照原余差头、同容量零 Native 及实际较强冻结预测。继续以两个实测面板分别打分。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)
