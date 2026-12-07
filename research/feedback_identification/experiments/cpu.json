@@ -1,0 +1,36 @@
+{
+  "issue_only": {
+    "observed_mean": {
+      "median_ms": 6.486838683485985,
+      "p95_ms": 8.343825768679388,
+      "n": 20
+    },
+    "ungated": {
+      "median_ms": 18.07895489037037,
+      "p95_ms": 20.463708322495222,
+      "n": 20
+    },
+    "without_B": {
+      "median_ms": 14.888612553477287,
+      "p95_ms": 17.20351930707693,
+      "n": 20
+    },
+    "reliability": {
+      "median_ms": 30.74283804744482,
+      "p95_ms": 31.954083498567343,
+      "n": 20
+    }
+  },
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libopenblas",
+      "filepath": "/usr/local/lib/python3.8/dist-packages/numpy.libs/libopenblas64_p-r0-2f7c42d4.3.18.so",
+      "version": "0.3.18",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX",
+      "num_threads": 1
+    }
+  ]
+}
