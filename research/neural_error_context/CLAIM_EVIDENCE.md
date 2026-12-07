@@ -392,3 +392,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 单轨迹阶段机会与部署可预测性
 
 阶段差存在投影余量，当前合法信息读出的整窗收益不足。原实测阶段神经头领先 Native 和 SimpleRes，相对冻结强点的改善区间跨零，且落后于同预算直接、等秩历史和既有签名匹配。同容量并行、同权重状态重置以及绝对值回测对照限制了帧间传输与局部符号归因。旧 Poitiers 开发复放落后于强学习组合，独立确认还未打开。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)
+
+
+### 真实短回测改善与剩余残差改善分离
+
+等容量、同截止点监督的实测短代理，首次用更早或中间实测速度后在两档均改善约 7.3%。同样的代理改善经输入误差传入固定强点的神经并行模型，真正未来整窗改善约 0.047% 和 0.012%。当前证据限制从该短任务到完整剩余残差的读出。原实测可信度与并行的差异低于 0.002%，确认集仍封存。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)

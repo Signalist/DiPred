@@ -412,3 +412,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档本轮阶段差与预测动作传输
 
 原实测阶段差的离线可达收益为 15.84%，合法有符号线性读出为 0.017%。神经读出落后于强直接及等秩历史方向。在同一方向空间中对齐真实历史只带来不确定的小幅差异，预测动作传输也未超匹配并行。全格点上高频终态的真值投影强于高频阶段差，有符号细尺度回测未胜过绝对值。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)
+
+
+### 短代理可改善，归档当前可信度与变化传递
+
+去掉已观测局部可信度，同权重整窗变化约 0.003%。读取相同历史的并行对照已给出与递推近似的物理风险。将同样信息读成有符号变化未战胜原始变化及更强直接修正。补入未使用观测后，严格嵌套的短代理提升 7.3%，两档真正未来整窗均只改善小于 0.05%。保留该真实变化作为跨任务迁移不足的对照。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)

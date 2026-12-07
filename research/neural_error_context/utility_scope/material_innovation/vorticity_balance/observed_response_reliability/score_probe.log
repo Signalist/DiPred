@@ -1,0 +1,11 @@
+                        arm                     reference  effect_pct  group_lo  group_hi
+probe_signed_terminal_modes    probe_plain_terminal_modes      0.0323   -0.0305    0.0485
+probe_signed_terminal_modes probe_absolute_terminal_modes      0.0144    0.0077    0.0415
+probe_signed_terminal_modes  probe_rotated_terminal_modes      0.0067   -0.0517    0.0209
+ probe_signed_history_modes     probe_plain_history_modes      0.0155   -0.0183    0.0543
+ probe_signed_history_modes  probe_absolute_history_modes      0.0074   -0.0014    0.0326
+ probe_signed_history_modes   probe_rotated_history_modes      0.0075    0.0020    0.0243
+probe_signed_terminal_modes               response_anchor      0.2501    0.1029    0.2961
+ probe_signed_history_modes               response_anchor      0.6265    0.3757    0.6914
+probe_oracle_terminal_modes               response_anchor     15.6375   13.6745   15.9755
+ probe_oracle_history_modes               response_anchor     14.7973   13.2379   15.2298

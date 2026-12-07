@@ -565,3 +565,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 验证局部可解析性与残差方向
 
 阶段差存在离线可达余量，合法系数、四帧块传播和细尺度回测未建立相对匹配对照的独立收益。下一项固定强直接预测，按留出原件检验只从过去速度得到的局部可解析性对有符号动作效用的预测，同时保留活动量、历史方向和非递推对照。仍用完整 20 帧物理 MSE 与动态误差晋级，确认集维持封存。 [完整证据与复现](utility_scope/material_innovation/vorticity_balance/issued_stage_directions/RESULTS.md)
+
+
+### 按合法观测相似度寻找跨原件可迁移的修正方向
+
+两张额外已观测快照使共同截点的短回测明显改善，真实 20 帧的收益仍不足 0.05%。下一项以已用源原件做组外配对，固定强点，检验合法历史和同次 Native 是否能找到残差方向一致的近邻。同时匹配距离、时距和活动量，比较严格历史与 Native 感知的近邻。先确定真值方向在留出近邻中的实际可转移余量，再决定是否值得为合法检索训练自由修正，独立确认继续封存。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)
