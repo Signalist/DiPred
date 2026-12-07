@@ -1,0 +1,51 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain        scope  rate            reference  effect_pct    file_lo    file_hi  candidate_mse  reference_mse
+ measured        whole     0      motion_parallel   -1.777699  -2.778276  -0.912370       0.001822       0.001790
+ measured        whole     0 motion_history_query    1.146921   0.053688   2.239327       0.001822       0.001843
+ measured        whole     0          frozen_base  -41.519095 -49.584816 -33.156493       0.001822       0.001287
+ measured        whole     0                 full   -0.785997  -1.982563   0.377773       0.001822       0.001807
+ measured        whole     1      motion_parallel   -3.108653  -4.384180  -2.215980       0.001606       0.001558
+ measured        whole     1 motion_history_query   -0.146772  -2.190484   1.623072       0.001606       0.001604
+ measured        whole     1          frozen_base  -39.462781 -51.432062 -28.467064       0.001606       0.001152
+ measured        whole     1                 full   -3.731411  -5.707730  -1.504654       0.001606       0.001549
+ measured        whole     2      motion_parallel   -0.752036  -2.148785   0.661636       0.002037       0.002022
+ measured        whole     2 motion_history_query    2.143854   0.823903   3.663910       0.002037       0.002082
+ measured        whole     2          frozen_base  -43.184075 -50.641819 -35.797299       0.002037       0.001423
+ measured        whole     2                 full    1.421508   0.172308   2.348782       0.002037       0.002066
+numerical        whole     0      motion_parallel    4.768127   3.388007   5.965913       0.002290       0.002404
+numerical        whole     0 motion_history_query    6.437172   4.983081   8.070795       0.002290       0.002447
+numerical        whole     0          frozen_base  -35.860385 -49.544787 -26.936182       0.002290       0.001685
+numerical        whole     0                 full  -49.310548 -63.720350 -42.404360       0.002290       0.001534
+numerical        whole     1      motion_parallel    8.673974   4.131514  11.907928       0.001630       0.001785
+numerical        whole     1 motion_history_query    9.261949   6.252866  11.429797       0.001630       0.001797
+numerical        whole     1          frozen_base  -47.227901 -64.068963 -34.232152       0.001630       0.001107
+numerical        whole     1                 full  -70.317961 -86.962415 -58.244371       0.001630       0.000957
+numerical        whole     2      motion_parallel    2.462219   0.920949   4.388133       0.002949       0.003024
+numerical        whole     2 motion_history_query    4.798904   2.595057   7.566784       0.002949       0.003098
+numerical        whole     2          frozen_base  -30.299221 -43.968325 -22.030701       0.002949       0.002263
+numerical        whole     2                 full  -39.780250 -53.978518 -32.702706       0.002949       0.002110
+ measured common_clock     0      motion_parallel   -2.053320  -3.050049  -1.296893       0.001523       0.001492
+ measured common_clock     0 motion_history_query    1.344666   0.212684   2.484483       0.001523       0.001544
+ measured common_clock     0          frozen_base  -37.431395 -48.574750 -26.868995       0.001523       0.001108
+ measured common_clock     0                 full    0.426845  -1.189815   2.085203       0.001523       0.001530
+ measured common_clock     1      motion_parallel   -3.229280  -4.518091  -2.299640       0.001672       0.001620
+ measured common_clock     1 motion_history_query   -0.218416  -2.277842   1.590238       0.001672       0.001669
+ measured common_clock     1          frozen_base  -39.527949 -51.303145 -28.729328       0.001672       0.001199
+ measured common_clock     1                 full   -3.776411  -5.774253  -1.551772       0.001672       0.001611
+ measured common_clock     2      motion_parallel   -0.657503  -1.741439   0.331695       0.001374       0.001365
+ measured common_clock     2 motion_history_query    3.182810   2.220499   4.269535       0.001374       0.001419
+ measured common_clock     2          frozen_base  -34.962788 -47.136294 -21.696861       0.001374       0.001018
+ measured common_clock     2                 full    5.105501   3.307948   6.669690       0.001374       0.001448
+numerical common_clock     0      motion_parallel    4.607249   2.616383   6.432343       0.001802       0.001889
+numerical common_clock     0 motion_history_query    6.163967   4.807967   7.489534       0.001802       0.001920
+numerical common_clock     0          frozen_base  -57.047740 -70.182834 -46.729932       0.001802       0.001147
+numerical common_clock     0                 full  -68.031266 -82.835007 -57.855488       0.001802       0.001072
+numerical common_clock     1      motion_parallel    8.619337   4.018180  11.909144       0.001715       0.001876
+numerical common_clock     1 motion_history_query    9.148049   6.213352  11.226632       0.001715       0.001887
+numerical common_clock     1          frozen_base  -46.923671 -63.766170 -33.896161       0.001715       0.001167
+numerical common_clock     1                 full  -69.537277 -86.100505 -57.491837       0.001715       0.001011
+numerical common_clock     2      motion_parallel    0.647300  -0.944834   2.493909       0.001889       0.001901
+numerical common_clock     2 motion_history_query    3.280025   1.879352   4.998822       0.001889       0.001953
+numerical common_clock     2          frozen_base  -67.527291 -77.802482 -59.429606       0.001889       0.001127
+numerical common_clock     2                 full  -66.687083 -81.124009 -56.998982       0.001889       0.001133

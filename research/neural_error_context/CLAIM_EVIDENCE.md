@@ -215,3 +215,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 原生跨帧概率方向的边界
 
 两次低成本抽样的秩二真值投影稳定超出逐帧边缘，但落后于同秩纯历史和其他原件同倍率共享结构。允许真实前缀的后段映射在源折调幅后无可分增益。离线结构差异未提升合法点预测。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)
+
+### 原快窗优势与更强分母
+
+13 原件正结果重算一致，匹配数值快窗相对旧并行仍有 8.67% 整窗收益。实测未复现，两个域各自更强的冻结点仍明显领先。数值慢窗同刻受赠快状态在同能量下获益，实测用本地重置更有效，单独调整预更新四状态间距没有一致作用。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)

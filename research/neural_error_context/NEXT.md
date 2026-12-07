@@ -394,3 +394,7 @@ The next discriminating experiment is a local direction calibration trained on t
 先核对旧真状态与自由状态实验是否使用同一个固定直接强点、相同后段权重和同一个前缀定义。只在缺失的条件上做配对，优先在训练端显式估计从真实残差状态到下一块的稳定性，再以同一读出的合法状态检验方向与预测误差分布。真实状态对照始终隔离，部署保留原单轨迹。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)
 
 既有误差转移研究已评价真实前帧持续、定期真值刷新、冻结端点及自由运行的配对，不重复这些条件。校准运动递推在同设施不同激励数值文件上已有三种子 3.45% 的同容量非递推优势，收益主要在 0.02 秒间距。同一强点与运动递推的实测迁移和慢倍率机制仍需要证据，后续配对应优先从这些缺口出发。 [既有误差状态实验](utility_scope/error_transition/RESULTS.md) · [冻结运动递推的外折检验](utility_scope/material_innovation/vorticity_balance/calibrated_transfer/RESULTS.md)
+
+### 在当前强点余差上从头辨识动态
+
+冻结实测窗均强点与同种子数值全频带。先比较可由合法输入预测的低阶时空误差方向与拟合组真正剩余误差的演化，后续从真实目标共同训练状态编码和转移。与同信息并行、无主干重训共同评估，以共同物理时间或实际时距重复；旧状态只作对照。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)

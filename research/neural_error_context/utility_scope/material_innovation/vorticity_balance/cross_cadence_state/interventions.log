@@ -1,0 +1,51 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 32 matched pairs scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+numerical 32 matched pairs scored
+   domain  rate  scope                  arm            reference  effect_pct    file_lo    file_hi
+ measured     1 common        aligned_state          local_state    2.087501   0.839576   3.642620
+ measured     1 common        aligned_state      displaced_state   -1.563139  -2.070987  -1.186943
+ measured     1 common   aligned_state_norm          local_state   -0.459911  -1.306257   0.597560
+ measured     1 common   aligned_state_norm displaced_state_norm   -2.097368  -2.950753  -1.435792
+ measured     1 common      displaced_state          local_state    3.594454   2.354902   5.059840
+ measured     1 common displaced_state_norm          local_state    1.603819   0.719240   2.699408
+ measured     1 common          reset_state          local_state    3.210750   1.550983   5.072985
+ measured     1 common      swapped_initial          local_state   -3.529020  -4.859080  -1.889670
+ measured     1 common        swapped_query          local_state   -0.340062  -0.574322  -0.030400
+ measured     2 common        aligned_state          local_state   -2.230183  -4.151129  -0.618605
+ measured     2 common        aligned_state      displaced_state   -0.317593  -1.735746   0.895096
+ measured     2 common   aligned_state_norm          local_state    1.795932   0.732962   2.585273
+ measured     2 common   aligned_state_norm displaced_state_norm    1.504698   0.442283   2.314371
+ measured     2 common      displaced_state          local_state   -1.906534  -2.579359  -1.229491
+ measured     2 common displaced_state_norm          local_state    0.295683  -0.115349   0.750883
+ measured     2 common          reset_state          local_state    2.939949   2.109613   3.560273
+ measured     2 common      swapped_initial          local_state    0.181766  -0.229658   0.613044
+ measured     2 common        swapped_query          local_state    0.571934   0.116005   0.926083
+ measured     2 memory         dense_memory         local_memory   -2.824453  -5.072879  -0.851409
+ measured     2 memory       matched_memory         local_memory   -1.496795  -3.024194  -0.154996
+ measured     2 memory       matched_memory         dense_memory    1.291188   0.612237   2.098743
+numerical     1 common        aligned_state          local_state  -15.619745 -20.695134  -9.538058
+numerical     1 common        aligned_state      displaced_state    8.279286   6.722242   9.669268
+numerical     1 common   aligned_state_norm          local_state  -21.440935 -28.715126 -14.048191
+numerical     1 common   aligned_state_norm displaced_state_norm   11.074139   8.289275  13.328197
+numerical     1 common      displaced_state          local_state  -26.056306 -31.169746 -19.423013
+numerical     1 common displaced_state_norm          local_state  -36.564250 -43.996722 -27.391182
+numerical     1 common          reset_state          local_state  -22.845061 -27.467389 -17.509640
+numerical     1 common      swapped_initial          local_state  -22.255002 -28.308456 -16.445971
+numerical     1 common        swapped_query          local_state   -1.467694  -2.085029  -0.847435
+numerical     2 common        aligned_state          local_state    5.153327  -3.658991  11.129904
+numerical     2 common        aligned_state      displaced_state   22.518415  16.173874  27.029618
+numerical     2 common   aligned_state_norm          local_state    5.307260   0.657502   8.112359
+numerical     2 common   aligned_state_norm displaced_state_norm   14.678956  11.410076  17.011590
+numerical     2 common      displaced_state          local_state  -22.411890 -27.308661 -17.961348
+numerical     2 common displaced_state_norm          local_state  -10.984038 -14.005914  -8.141387
+numerical     2 common          reset_state          local_state   -6.551087  -9.193372  -4.672455
+numerical     2 common      swapped_initial          local_state   -6.773208 -10.366750  -4.465048
+numerical     2 common        swapped_query          local_state    0.328781  -0.275981   0.877427
+numerical     2 memory         dense_memory         local_memory    5.144717  -5.139165  12.684735
+numerical     2 memory       matched_memory         local_memory    4.676960  -3.606823  10.607539
+numerical     2 memory       matched_memory         dense_memory   -0.493127  -4.407664   3.882863

@@ -1,0 +1,45 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 0 trained
+measured 1 trained
+measured 2 trained
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+numerical 0 trained
+numerical 1 trained
+numerical 2 trained
+   domain  checkpoint  metric    reference  effect_pct    file_lo   file_hi
+ measured          80     mse strong_point   -3.534980  -4.449770 -2.416175
+ measured          80     mse        reset    0.139567  -0.333721  0.631826
+ measured          80     mse    displaced   -0.105398  -0.687679  0.455600
+ measured          80     mse       direct    0.256132  -0.215827  0.628943
+ measured          80 dynamic strong_point   -5.320713  -6.664211 -3.712492
+ measured          80 dynamic        reset    0.206371  -0.495116  0.936303
+ measured          80 dynamic    displaced   -0.156030  -1.028493  0.679126
+ measured          80 dynamic       direct    0.378518  -0.320614  0.928776
+ measured         160     mse strong_point   -5.740973  -7.161644 -4.059139
+ measured         160     mse        reset    0.744730  -0.328015  1.855403
+ measured         160     mse    displaced    0.254662  -0.818213  1.447585
+ measured         160     mse       direct    0.464495  -0.358770  1.282977
+ measured         160 dynamic strong_point   -8.641089 -10.702045 -6.214877
+ measured         160 dynamic        reset    1.087250  -0.484888  2.695117
+ measured         160 dynamic    displaced    0.372633  -1.216844  2.129745
+ measured         160 dynamic       direct    0.679010  -0.546356  1.884441
+numerical          80     mse strong_point   -3.878892  -8.856851 -0.255359
+numerical          80     mse        reset   -0.473484  -1.217854  0.172946
+numerical          80     mse    displaced   -0.509519  -1.310740  0.088085
+numerical          80     mse       direct   -0.933932  -2.266542  0.176986
+numerical          80 dynamic strong_point   -4.980386 -11.254720 -0.328741
+numerical          80 dynamic        reset   -0.602333  -1.529877  0.218469
+numerical          80 dynamic    displaced   -0.648237  -1.623254  0.114443
+numerical          80 dynamic       direct   -1.189565  -2.853170  0.228452
+numerical         160     mse strong_point   -7.592980 -16.565820 -0.954562
+numerical         160     mse        reset   -1.049557  -2.639909  0.433728
+numerical         160     mse    displaced   -0.341276  -1.582792  0.782771
+numerical         160     mse       direct   -0.019897  -1.355466  1.386198
+numerical         160 dynamic strong_point   -9.749169 -21.017574 -1.226206
+numerical         160 dynamic        reset   -1.324722  -3.285089  0.545641
+numerical         160 dynamic    displaced   -0.429960  -1.950458  1.008292
+numerical         160 dynamic       direct   -0.025046  -1.691515  1.757871

@@ -251,3 +251,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档局部原生采样协方差传播
 
 按相同原件、同边界和两个采样间隔核对。更强的保频谱及共享时序对照把信号限制在部分时间结构，缩放后没有可复现传播。暂停增加同一局部协方差的离线成员数。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)
+
+### 归档旧递推状态在新强点后的重用
+
+输出动作的逐窗真值上限很小，新监督解码也未兑现增益。保留数值快窗在原基准后确有递推贡献的证据，暂不扩大冻结旧状态或统一调幅。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)
