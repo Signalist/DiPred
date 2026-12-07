@@ -1,0 +1,36 @@
+{
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "baselines": [
+    "native",
+    "simple",
+    "mean318",
+    "archived_direct",
+    "free_fresh",
+    "split",
+    "corr",
+    "affine",
+    "affine_mask"
+  ],
+  "extra_B": [
+    "stack"
+  ],
+  "initial": 20,
+  "blocks": 9,
+  "horizon": 180,
+  "primary": "whole-file equal weight MSE over both channels and all 180 frames",
+  "tail": "last three blocks",
+  "controls": [
+    "direct",
+    "mean",
+    "shuffle",
+    "raw_pair",
+    "mask"
+  ],
+  "primary_candidate": "ordered",
+  "success": "Each protocol separately: at least 3% MSE improvement vs minimum source-validation baseline on locked12, paired whole-file 95% bootstrap lower bound >0, positive centered dynamic and last-60 gains. Ordered mechanism additionally must beat raw_pair, mean, shuffle and mask; recurrence must beat direct. historical22 is a separate replication panel.",
+  "scope": "Fit and select are disjoint by file. Both external panels were used by historical research. No system-independent validation. Report seed-specific results and average within file over seeds and origins."
+}
