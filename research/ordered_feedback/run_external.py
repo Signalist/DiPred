@@ -8,6 +8,8 @@ def main():
     args=parser.parse_args()
     # external_data and legacy CORR use different top-level modules called transport.
     # The registered reader is the same one used by external.dataset().
+    from .base import Bases
+    from predict_prefix import Predictor
     from external_data import read_window
     if args.stage=='baseline':
         from .baseline import run

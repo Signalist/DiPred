@@ -23,6 +23,8 @@ for k in range(9):
 
 `archive` 和 `receive_complete_measurement` 表示调用方的归档与测量接口。`origin` 是初始观测的首帧编号，默认 0。`next_issue_frames` 与 `awaiting_reveal_frames` 返回含首尾的帧号，可用 `first_frame` 校验到达顺序。省略 `arm` 加载源验证锁定的部署选择，`reference` 加载相应旧参照。A 每次将实际发布的场送回冻结预测器，保存最初观测、上一输入和出版场及学习状态。B 在下一次调用前要求完整揭示，校验张量形状，内部保存单独的已发布副本。第 k 块发布时，只能读取到第 k−1 块为止的实测。B 部署直接运行在线组合的各个历史预测器，发表后接受相同真实块。Bstatic 是同一揭示协议下去掉老在线组合、以源验证最强静态模型为底的归因实验。
 
+发布场写为 `P_ref + Δθ(H, P_ref, z)`。令 `B = Backbone(H)`，总修正即 `(P_ref − B) + Δθ`。比较时旧参照保留相同权重，只有最后一项计入本轮增量。
+
 ## 冻结模型和时间戳
 
 | 名称 | 发布时使用的条件 | 权重来源 |
@@ -64,6 +66,8 @@ for stage in baseline confirm fork archive; do
 done
 python -m research.ordered_feedback.summarize
 python -m research.ordered_feedback.report_tables
+python -m research.ordered_feedback.plot
+python -m research.ordered_feedback.verify_transfer
 ```
 
 圆柱重放入口先加载已锁定的 Arrow 读取器，解决历史 CORR 检出目录中同名 transport 模块的导入冲突。场以各自物理起点连续运行。圆柱数据为五段连续的真实传感记录，接成单一 200 帧物理序列后才调用同一个推理实例；九个预测块之间的状态保持连续。源文件清单记录全轨迹及起点哈希。训练 41 文件各一个源起点；源验证五文件、两组历史评估 12/22 文件各两个起点；外域七文件各一个起点，限 dt 0.02。源与各组以整文件隔离，旧开发使用情况和主干清单另外标注。[来源锁](source-lock.json) · [圆柱登记](transfer-lock.json) · [旧来源和别名核查](../long_residual_innovation/results/sources.json)
