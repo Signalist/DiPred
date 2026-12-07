@@ -1,0 +1,51 @@
+{
+  "episodes": 5,
+  "blocks": 45,
+  "device_state_sha": "bc511fe70d5c55c1afaca9d4f398888a8d3a5c7c092eacadb564797a0d49e2e0",
+  "native": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "123d7fac5b19255ead0336127d5b8aa0683a6c93",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "unchanged_A": true,
+  "unchanged_B_before_reveal": true,
+  "changed_next_B": true,
+  "A_first_writeback_changed": true,
+  "clocks": "shape, order, maturity, duplicate, outstanding, terminal checked",
+  "archive": "returned tensors preserved over nine real calls",
+  "cross_episode_reset": true,
+  "cache": "no runtime backbone forecast cache; replay states only within offline fit",
+  "through_native_gradient": false
+}

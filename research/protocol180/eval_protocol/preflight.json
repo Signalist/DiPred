@@ -1,0 +1,46 @@
+{
+  "trajectories": 52,
+  "initial_hashes": 104,
+  "verified_baseline_blocks": 8748,
+  "roles_disjoint": true,
+  "tasks": {
+    "A": {
+      "baselines": [
+        "native",
+        "legacy_patch",
+        "legacy_simple",
+        "simple",
+        "direct",
+        "patch",
+        "simple_open",
+        "direct_open"
+      ],
+      "reference": "direct_open",
+      "seeds": [
+        42,
+        7,
+        109
+      ]
+    },
+    "B": {
+      "baselines": [
+        "native",
+        "legacy_patch",
+        "legacy_simple",
+        "simple",
+        "direct",
+        "patch",
+        "no_memory",
+        "prefix_direct",
+        "simple_online",
+        "simple_slow"
+      ],
+      "reference": "patch",
+      "seeds": [
+        42,
+        7,
+        109
+      ]
+    }
+  }
+}

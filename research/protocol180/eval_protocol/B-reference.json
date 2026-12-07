@@ -1,0 +1,116 @@
+{
+  "task": "B",
+  "reference": "patch",
+  "ranking": {
+    "direct": 0.7924724473081292,
+    "legacy_patch": 0.9817723018439053,
+    "legacy_simple": 0.9889120908778776,
+    "native": 1.0,
+    "no_memory": 0.8329665241071588,
+    "patch": 0.7275695344899104,
+    "prefix_direct": 0.7554671934109202,
+    "simple": 0.8508372805544889,
+    "simple_online": 0.8374093761822192,
+    "simple_slow": 0.8492395883866305
+  },
+  "configs": {
+    "native": {
+      "name": "native",
+      "writeback": true
+    },
+    "legacy_patch": {
+      "name": "patch",
+      "writeback": true,
+      "transfer": true
+    },
+    "legacy_simple": {
+      "name": "simple",
+      "writeback": true,
+      "transfer": true
+    },
+    "simple": {
+      "name": "simple",
+      "writeback": true
+    },
+    "direct": {
+      "name": "reg",
+      "writeback": true,
+      "memory": true
+    },
+    "patch": {
+      "name": "patch",
+      "writeback": true
+    },
+    "no_memory": {
+      "name": "reg",
+      "writeback": true,
+      "memory": false
+    },
+    "prefix_direct": {
+      "name": "reg",
+      "writeback": true,
+      "prefix": true
+    },
+    "simple_online": {
+      "name": "simple",
+      "writeback": true,
+      "lr_online": 0.0001
+    },
+    "simple_slow": {
+      "name": "simple",
+      "writeback": true,
+      "lr_online": 1e-05
+    }
+  },
+  "normalizers": {
+    "train": {
+      "historical": 0.00012086224887752905,
+      "cylinder": 0.0017520496621727943,
+      "controlled_cylinder": 0.002366148866713047
+    },
+    "inner": {
+      "historical": 0.00033870269544422626,
+      "cylinder": 0.002002689288929105,
+      "controlled_cylinder": 0.0023279422894120216
+    }
+  },
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "weights": {
+    "native/42": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc",
+    "native/7": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc",
+    "native/109": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc",
+    "legacy_patch/42": "3bb2987b4a2d42fd82c8837599d48669f9b41776c8c98cd71486385d8cf92e67",
+    "legacy_patch/7": "54422ab657b2ec72d502e01f8776e3a023c7dc5f494d84c9cbe4650c45267157",
+    "legacy_patch/109": "c12a91f5e1769bcf3adec7715c38aef803dc8e6e53384190dff17b46ad889cd5",
+    "legacy_simple/42": "2755a45a954a749ba5d55498062f0389e5092c145c42ffdf6e4a3c5a9547ab82",
+    "legacy_simple/7": "9c3b4f546e0f86227bdd705f51deef4aaf6073059ad155bd8185f6e0781d89b2",
+    "legacy_simple/109": "b057b2486890780b33bf31f370c52f57d790d9e5805ef58551fd895d0699049c",
+    "simple/42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461",
+    "simple/7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825",
+    "simple/109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106",
+    "direct/42": "855e2ee07c40369c9f0bbf1d503dafd1733735749a93c09460d8cbf70528d534",
+    "direct/7": "60593315347cbf737988460c9e93d1bcb6bbe4ce7e80d79573b1c7d36dd2cdcf",
+    "direct/109": "9356536d0c68647a94115478619f34119e81fa8dc12137502738c923890a095b",
+    "patch/42": "2bcf41821755925810ac385cc3d89de19641568ddc602d23a32af7adaa7bc2ce",
+    "patch/7": "e47bf5cc1626bc9d07089a2beb905745ae5a36d5aa376647fd53223883bfec79",
+    "patch/109": "e0f09f7ffcdbdf9bc1cc961daee49415002b2f638c0e0f411005a7ab13c40ecc",
+    "no_memory/42": "661efe950e12acc75d0b38df2e606b7cefb980f56811a4c9463209ff9fbbf44f",
+    "no_memory/7": "fc28133027cf05ec503d46153c526a8366f076c8ca40afd23b85cb43c2977047",
+    "no_memory/109": "021b9432c72665dede9f18dda955d1eed79c9de288a060b10411e9ec7bfc02fa",
+    "prefix_direct/42": "965ca7b6f8c586c4a3310cba3bccff227d940b7903db7b41488ee3b1b6e296c4",
+    "prefix_direct/7": "5008d3e262170f01ad09f03d5a68abf47a8fca1ab179f14e3213fe20826975ac",
+    "prefix_direct/109": "2c414cbfed8b216363810b4a2bb428a674ce325df7fee646c770396226d6b9f9",
+    "simple_online/42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461",
+    "simple_online/7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825",
+    "simple_online/109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106",
+    "simple_slow/42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461",
+    "simple_slow/7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825",
+    "simple_slow/109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106"
+  },
+  "source_commit": "123d7fac5b19255ead0336127d5b8aa0683a6c93",
+  "episodes": "7daf2d387188384402f6ded43bafbc2fe7a4fa0da9f19860d8be0db272e26225"
+}
