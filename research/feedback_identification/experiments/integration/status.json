@@ -1,0 +1,48 @@
+{
+  "branch": "research/feedback-identification",
+  "event_count": 3,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/autoresearch-results/events.jsonl",
+  "goal": "Integration only: measure archived prior and revert an equivalent forecast",
+  "head": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+  "iterations": 1,
+  "last_event": {
+    "event": "stopped",
+    "head": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+    "metric": 1,
+    "reason": "configured iteration limit reached",
+    "run_id": "cb3cf4f653af433b805a4630cc0d426e",
+    "schema_version": 2,
+    "seq": 2,
+    "time": "2026-12-07T03:25:18Z"
+  },
+  "metric": {
+    "current": 1,
+    "direction": "lower",
+    "name": "J",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree",
+  "repository": {
+    "branch_error": null,
+    "consistent": true,
+    "current_branch": "research/feedback-identification",
+    "current_head": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+    "dirty_paths": [],
+    "expected_branch": "research/feedback-identification",
+    "expected_head": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0"
+  },
+  "run_id": "cb3cf4f653af433b805a4630cc0d426e",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/feedback_identification/candidates"
+  ],
+  "status": "stopped"
+}

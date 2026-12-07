@@ -1,0 +1,51 @@
+{
+  "arms": {
+    "observed_mean": {
+      "commit": "eda3cef8dc6ad3345888f8eb38a19c3d382b68db",
+      "file": "observed_mean.py",
+      "code_sha": "7c464cdb6a271fede8005de5a3e774b18b9cde69a311ceb00163239a6a046c87",
+      "model_sha": "0412500575beddaa4e2debe593cf6de1c91dbb0f9b147ba2650b7ffa2df68361",
+      "mode": "selected",
+      "event": "discard",
+      "explore": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/35cfdc25c2ffd71d417b027ab6fd72790dfbc732d53ffcdd3314ffdda14ed27c",
+      "run": "ungated",
+      "iteration": 1
+    },
+    "ungated": {
+      "commit": "c73b4363cd8758137317920f1c242bfffa5fb35d",
+      "file": "ungated.py",
+      "code_sha": "4579c9e2d28cc7330b7755ae722441dd2914f1e01c8272f86e75899c6072ff09",
+      "model_sha": "70033e63b316479d64a91e915ac8c06896af70479471d33143a62d7bea260c35",
+      "mode": "selected",
+      "event": "discard",
+      "explore": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/c63c7966c20499908b8fe965323a94329dbd2c866975b741fb4190d24c93a885",
+      "run": "ungated",
+      "iteration": 2
+    },
+    "without_B": {
+      "commit": "c73b4363cd8758137317920f1c242bfffa5fb35d",
+      "file": "without_B.py",
+      "code_sha": "4579c9e2d28cc7330b7755ae722441dd2914f1e01c8272f86e75899c6072ff09",
+      "model_sha": "70033e63b316479d64a91e915ac8c06896af70479471d33143a62d7bea260c35",
+      "mode": "no_B",
+      "event": "discard",
+      "explore": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/c63c7966c20499908b8fe965323a94329dbd2c866975b741fb4190d24c93a885",
+      "run": "ungated",
+      "iteration": 2
+    },
+    "reliability": {
+      "commit": "70c036e9214798f3ac90ba3c7483d282e6f85169",
+      "file": "reliability.py",
+      "code_sha": "8c0252eb848cc506cb3bacacabf19340e42278b128b8cc79bb52164194dc4500",
+      "model_sha": "808bbd04e273878cfd4903c11f924e52384c7a857d0ec39f837fa130a26dc9db",
+      "mode": "selected",
+      "event": "keep",
+      "explore": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/f4c63166863ae3c62aa6be57d64a69de59790dbbf925166a1c8292762ffbf68b",
+      "run": "reliability",
+      "iteration": 2
+    }
+  },
+  "primary": "reliability",
+  "control": "ungated",
+  "rule": "Use this primary only if it satisfies predeclared constraints. No refit or reordering on outer domains."
+}

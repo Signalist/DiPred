@@ -1,0 +1,5 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			1	Initial measurement			91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-07T03:25:56Z
+1	1	discard	1	0.9511841153532421	1	A1 learn channelwise mixing with the latest revealed physical mean; test next-window transfer	eda3cef8dc6ad3345888f8eb38a19c3d382b68db	ad9d0b400ab512dd611a410f63d801131d19e985	ad9d0b400ab512dd611a410f63d801131d19e985	logs/0001-verify.json	fail	logs/0001-guard.json	2026-12-07T03:27:59Z
+2	2	discard	1	0.9070476456133673	1	C1 initialize six-dimensional local dynamics from latest mature observations with matched mixing capacity	c73b4363cd8758137317920f1c242bfffa5fb35d	98647d5ec8671cf6b14589748ee1e05a9aef2034	98647d5ec8671cf6b14589748ee1e05a9aef2034	logs/0002-verify.json	fail	logs/0002-guard.json	2026-12-07T03:29:08Z
+3	2	stopped			1	configured iteration limit reached			98647d5ec8671cf6b14589748ee1e05a9aef2034				2026-12-07T03:29:08Z

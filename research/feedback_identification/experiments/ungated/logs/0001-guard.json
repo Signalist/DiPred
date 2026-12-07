@@ -1,0 +1,9 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+  "cwd": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree",
+  "duration_seconds": 0.479606,
+  "returncode": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"research/feedback_identification/eval_protocol/evaluate.py\", line 187, in <module>\n    print(json.dumps(guard() if args.stage=='guard' else evaluate(args.stage,args.source,args.mode)),flush=True)\n  File \"research/feedback_identification/eval_protocol/evaluate.py\", line 177, in guard\n    assert recomputed['worst_domain_ratio']<=1.02 and recomputed['worst_boundary_ratio']<=1.05\nAssertionError\n",
+  "stdout": "",
+  "timed_out": false
+}

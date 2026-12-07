@@ -1,0 +1,462 @@
+[
+  {
+    "run": "integration",
+    "run_id": "cb3cf4f653af433b805a4630cc0d426e",
+    "event": "baseline",
+    "iteration": 0,
+    "description": null,
+    "parent": "4bb438b305ab5739d1a9dc1a87dee46ebbee177b",
+    "commit": "255e86e86f5de17e9628d20da5412c7307067562",
+    "revert": null,
+    "guard": null,
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:24:51Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 21.255763,
+    "metrics": {
+      "score": 1.0,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.0,
+      "worst_boundary_ratio": 1.0,
+      "proxy_score": 1.0,
+      "domains": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "physical_issues": 252,
+      "seconds": 20.826287707313895,
+      "model_sha": "3cbb26fd583d8f0dca2cc68a39425ef6a59deae489e13cb090008e88499a0631",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/052dabd0074b145495572ab3b7449509bb76b6c7054f4b9ec66c9428cbfaabd7"
+    },
+    "storage_bytes": 827334550,
+    "selected_epoch": {
+      "42": 0,
+      "7": 0,
+      "109": 0
+    },
+    "training": {
+      "42": {},
+      "7": {},
+      "109": {}
+    }
+  },
+  {
+    "run": "integration",
+    "run_id": "cb3cf4f653af433b805a4630cc0d426e",
+    "event": "discard",
+    "iteration": 1,
+    "description": "I0 equivalent copied bytes; equal score must be discarded",
+    "parent": "255e86e86f5de17e9628d20da5412c7307067562",
+    "commit": "1eb40b8ddf49c4a600939efeaf50154edb775d43",
+    "revert": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+    "guard": "not_run",
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:25:18Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 21.071759,
+    "metrics": {
+      "score": 1.0,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.0,
+      "worst_boundary_ratio": 1.0,
+      "proxy_score": 1.0,
+      "domains": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "physical_issues": 252,
+      "seconds": 20.648484038189054,
+      "model_sha": "3cbb26fd583d8f0dca2cc68a39425ef6a59deae489e13cb090008e88499a0631",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/dcf14b3b56f2e5627c3c4e546cf94d0414647aced9d6f19aaad0e4e56d9a6612"
+    },
+    "storage_bytes": 827334550,
+    "selected_epoch": {
+      "42": 0,
+      "7": 0,
+      "109": 0
+    },
+    "training": {
+      "42": {},
+      "7": {},
+      "109": {}
+    }
+  },
+  {
+    "run": "ungated",
+    "run_id": "efa7549f2aa94ec5bddbe27b0110ed23",
+    "event": "baseline",
+    "iteration": 0,
+    "description": null,
+    "parent": "1eb40b8ddf49c4a600939efeaf50154edb775d43",
+    "commit": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+    "revert": null,
+    "guard": null,
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:25:56Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 21.786307,
+    "metrics": {
+      "score": 1.0,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.0,
+      "worst_boundary_ratio": 1.0,
+      "proxy_score": 1.0,
+      "domains": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "physical_issues": 252,
+      "seconds": 21.276548635214567,
+      "model_sha": "3cbb26fd583d8f0dca2cc68a39425ef6a59deae489e13cb090008e88499a0631",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/f4c95eaa8d5352961ffa73945513a74a4d1e7d91ad920ef52d5431edcad42a86"
+    },
+    "storage_bytes": 827334550,
+    "selected_epoch": {
+      "42": 0,
+      "7": 0,
+      "109": 0
+    },
+    "training": {
+      "42": {},
+      "7": {},
+      "109": {}
+    }
+  },
+  {
+    "run": "ungated",
+    "run_id": "efa7549f2aa94ec5bddbe27b0110ed23",
+    "event": "discard",
+    "iteration": 1,
+    "description": "A1 learn channelwise mixing with the latest revealed physical mean; test next-window transfer",
+    "parent": "91de9b236c08ca4e4d5b0a8348ceb7ed69e462c0",
+    "commit": "eda3cef8dc6ad3345888f8eb38a19c3d382b68db",
+    "revert": "ad9d0b400ab512dd611a410f63d801131d19e985",
+    "guard": "fail",
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:27:59Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 113.368692,
+    "metrics": {
+      "score": 0.9511841153532421,
+      "causal_ok": true,
+      "worst_domain_ratio": 0.9963205815155312,
+      "worst_boundary_ratio": 2.4274800209882486,
+      "proxy_score": 0.9688047454997415,
+      "domains": {
+        "controlled_cylinder": 0.9558959916814624,
+        "cylinder": 0.9013357728627329,
+        "historical": 0.9963205815155312
+      },
+      "physical_issues": 252,
+      "seconds": 112.94622999057174,
+      "model_sha": "0412500575beddaa4e2debe593cf6de1c91dbb0f9b147ba2650b7ffa2df68361",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/35cfdc25c2ffd71d417b027ab6fd72790dfbc732d53ffcdd3314ffdda14ed27c"
+    },
+    "storage_bytes": 827369965,
+    "selected_epoch": {
+      "42": 11,
+      "7": 8,
+      "109": 7
+    },
+    "training": {
+      "42": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "7": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "109": {
+        "updates": 1600,
+        "query_exposures": 6272
+      }
+    }
+  },
+  {
+    "run": "ungated",
+    "run_id": "efa7549f2aa94ec5bddbe27b0110ed23",
+    "event": "discard",
+    "iteration": 2,
+    "description": "C1 initialize six-dimensional local dynamics from latest mature observations with matched mixing capacity",
+    "parent": "ad9d0b400ab512dd611a410f63d801131d19e985",
+    "commit": "c73b4363cd8758137317920f1c242bfffa5fb35d",
+    "revert": "98647d5ec8671cf6b14589748ee1e05a9aef2034",
+    "guard": "fail",
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:29:08Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 52.579688,
+    "metrics": {
+      "score": 0.9070476456133673,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.14139557337186,
+      "worst_boundary_ratio": 1.405307540817006,
+      "proxy_score": 0.917576159987028,
+      "domains": {
+        "controlled_cylinder": 0.6922075339432066,
+        "cylinder": 0.8875398295250352,
+        "historical": 1.14139557337186
+      },
+      "physical_issues": 252,
+      "seconds": 52.16078820079565,
+      "model_sha": "70033e63b316479d64a91e915ac8c06896af70479471d33143a62d7bea260c35",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/c63c7966c20499908b8fe965323a94329dbd2c866975b741fb4190d24c93a885"
+    },
+    "storage_bytes": 827370296,
+    "selected_epoch": {
+      "42": 31,
+      "7": 20,
+      "109": 18
+    },
+    "training": {
+      "42": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "7": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "109": {
+        "updates": 1600,
+        "query_exposures": 6272
+      }
+    }
+  },
+  {
+    "run": "reliability",
+    "run_id": "10a4c626819144ffb0869a446a837d04",
+    "event": "baseline",
+    "iteration": 0,
+    "description": null,
+    "parent": "98647d5ec8671cf6b14589748ee1e05a9aef2034",
+    "commit": "6d38e419062bd6a2c58008bea0a9955c903f866e",
+    "revert": null,
+    "guard": null,
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:30:42Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 24.93083,
+    "metrics": {
+      "score": 1.0,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.0,
+      "worst_boundary_ratio": 1.0,
+      "proxy_score": 1.0,
+      "domains": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "physical_issues": 252,
+      "seconds": 24.50092948973179,
+      "model_sha": "3cbb26fd583d8f0dca2cc68a39425ef6a59deae489e13cb090008e88499a0631",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/87e7505fb711a3513c6321d24d92bc26933ffc90170648f27d6e72b36d219168"
+    },
+    "storage_bytes": 827334549,
+    "selected_epoch": {
+      "42": 0,
+      "7": 0,
+      "109": 0
+    },
+    "training": {
+      "42": {},
+      "7": {},
+      "109": {}
+    }
+  },
+  {
+    "run": "reliability",
+    "run_id": "10a4c626819144ffb0869a446a837d04",
+    "event": "discard",
+    "iteration": 1,
+    "description": "A4 validate per-channel motion in a disjoint mature suffix before issuing the next prediction",
+    "parent": "6d38e419062bd6a2c58008bea0a9955c903f866e",
+    "commit": "085bc21ae8f3525c16777a2a72692be37c7375b0",
+    "revert": "d33af5efbc1a4fd8674707d0bfe7b53aed64639b",
+    "guard": "fail",
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:32:12Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 66.858387,
+    "metrics": {
+      "score": 0.898847761308372,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.0330302167540335,
+      "worst_boundary_ratio": 1.1623959278897102,
+      "proxy_score": 0.9219947822129909,
+      "domains": {
+        "controlled_cylinder": 0.7204928298324833,
+        "cylinder": 0.9430202373385993,
+        "historical": 1.0330302167540335
+      },
+      "physical_issues": 252,
+      "seconds": 66.41954275593162,
+      "model_sha": "3219e70e2b0f920429b14a8f296cd70861c8fc00b4cdb779d95dfc6e629fe0af",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/ed5cbe84cfd5ab9e3307112eb7e00aee815f027e6b96d7ee81b4938fdaa9ce04"
+    },
+    "storage_bytes": 827359285,
+    "selected_epoch": {
+      "42": 31,
+      "7": 20,
+      "109": 18
+    },
+    "training": {
+      "42": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "7": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "109": {
+        "updates": 1600,
+        "query_exposures": 6272
+      }
+    }
+  },
+  {
+    "run": "reliability",
+    "run_id": "10a4c626819144ffb0869a446a837d04",
+    "event": "keep",
+    "iteration": 2,
+    "description": "A5 weight motion by held-suffix explained fluctuation fraction instead of a binary support win",
+    "parent": "d33af5efbc1a4fd8674707d0bfe7b53aed64639b",
+    "commit": "70c036e9214798f3ac90ba3c7483d282e6f85169",
+    "revert": null,
+    "guard": "pass",
+    "upstream": "0089369d803a2f3fa2a804aaf854c194cbc00241",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "max_seconds": 900,
+    "verify": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+    "guard_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py guard",
+    "time": "2026-12-07T03:33:36Z",
+    "manifest": "657d7f93c121c53abf89c4704635586d67103d9c587e41dabf6e1a32743aa5ff",
+    "returncode": 0,
+    "wall_seconds": 60.047903,
+    "metrics": {
+      "score": 0.9108232073751324,
+      "causal_ok": true,
+      "worst_domain_ratio": 1.001160015048857,
+      "worst_boundary_ratio": 0.9991104471725918,
+      "proxy_score": 0.9336568167426912,
+      "domains": {
+        "controlled_cylinder": 0.7984148025216846,
+        "cylinder": 0.9328948045548561,
+        "historical": 1.001160015048857
+      },
+      "physical_issues": 252,
+      "seconds": 59.62400029040873,
+      "model_sha": "808bbd04e273878cfd4903c11f924e52384c7a857d0ec39f837fa130a26dc9db",
+      "protocol": "77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908",
+      "stage": "explore",
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/f4c63166863ae3c62aa6be57d64a69de59790dbbf925166a1c8292762ffbf68b"
+    },
+    "storage_bytes": 827357310,
+    "selected_epoch": {
+      "42": 4,
+      "7": 5,
+      "109": 8
+    },
+    "training": {
+      "42": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "7": {
+        "updates": 1600,
+        "query_exposures": 6272
+      },
+      "109": {
+        "updates": 1600,
+        "query_exposures": 6272
+      }
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B research/feedback_identification/eval_protocol/evaluate.py explore",
+  "cwd": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree",
+  "duration_seconds": 52.579688,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"score\": 0.9070476456133673, \"causal_ok\": true, \"worst_domain_ratio\": 1.14139557337186, \"worst_boundary_ratio\": 1.405307540817006, \"proxy_score\": 0.917576159987028, \"domains\": {\"controlled_cylinder\": 0.6922075339432066, \"cylinder\": 0.8875398295250352, \"historical\": 1.14139557337186}, \"physical_issues\": 252, \"seconds\": 52.16078820079565, \"model_sha\": \"70033e63b316479d64a91e915ac8c06896af70479471d33143a62d7bea260c35\", \"protocol\": \"77b3fae990c6df45a83d9e7b5a7ab2e8ea36fef0a7e98468454daf261ad4e908\", \"stage\": \"explore\", \"path\": \"/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/feedback-research/worktree/.cache/feedback-runs/c63c7966c20499908b8fe965323a94329dbd2c866975b741fb4190d24c93a885\"}\n",
+  "timed_out": false
+}
