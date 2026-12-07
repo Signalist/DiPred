@@ -454,3 +454,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 同权重检验辅助锚的敏感性
 
 固定 X、Native、回测和物理加回参照，逐一替换辅助锚为匹配的冻结零 Native 或严格历史预测。分别测量读出调整与加回点位移相抵多少，以及无干预时对真实余差的对齐和修正能量。扩展面板继续使用第 0 折；对照训练继续沿用原件切分。 [当前实验和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)
+
+### 用同一原件中新起点区分样本不足与误差机制失配
+
+同权重响应已证实共同加回能抑制辅助锚扰动。保持旧实测源原件和外层 Reynolds 分离，用精确不相交的训练窗累加合法监督；同预算比较完整、空回测、零 Native。若留出动态质量没有与完整物理 MSE 同步改善，再转向其它可验证误差表示。 [响应结果](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)

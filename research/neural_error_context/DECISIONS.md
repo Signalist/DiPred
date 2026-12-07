@@ -311,3 +311,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留交叉发行下的坐标诊断
 
 共同坐标在同一交叉发行上减轻退化，扩展面板的对齐项仍小于修正能量，且无回测与历史查询重训都优于该读出。记录一次匹配筛选并保留独立确认。下一步用同一权重改变合法辅助锚，量化固定坐标读出的输出变化，并检查仍有无可归因于回测的对齐。 [证据和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)
+
+### 固定加回方案转为控制，改变训练窗口覆盖
+
+固定加回降低了辅助锚扰动，留下的输出改动在严格历史替换时对真实余差的内积为负。把当前固定加回保留作受控比较，转向补充原件内时序监督。仅用旧 16 条已评分原件的中间区间，固定每步文件顺序、训练步数和所有留出窗口。 [响应诊断](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)

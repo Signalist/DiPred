@@ -27,6 +27,19 @@
 
 相对冻结 C，旧实测的去窗均动态 MSE 改善 1.07%，首帧、前五帧和末五帧 MSE 分别上升 2.60%、0.88% 和 3.58%，窗均场 MSE 上升 5.02%。扩展实测的去窗均误差上升 6.29%，首帧、前五帧和末五帧分别上升 3.57%、1.92% 和 7.23%。旧实测的 lag1/lag4 误差降低 0.29%/0.51%；扩展升高 2.35%/5.76%。在两个面板，修正的平方能量均大于它与真实余差内积的两倍，扩展侧超出更多。分解和实际 MSE 的最大闭合误差为 7.29×10⁻¹⁰ (m/s)²。这些证据把抑制训练锚点漂移与学到可迁移的有效状态区分开。当前单种子结果未达到追加种子和打开独立确认的标准。[有符号分解](score/42/signed_summary.csv) · [逐窗逐帧原始表](fit/42/physical_leads.csv.gz)
 
+## 同权重替换辅助锚
+
+固定 5 个已有读出及两个端点，在同一 96 个开发窗把辅助锚替换为同窗的两种合法预测。表中位移是输出改动 RMS 除以辅助锚改动 RMS；误差变化相对相同权重的 A=C。共同坐标以原冻结强点 C 加回，可变坐标以替换后的 A 加回。原条件分数与上轮复算的最大逐帧差为 1.21×10⁻⁹ (m/s)²。没有新训练或主干调用。[预登记](INTERVENTION.md) · [回执](intervention/receipt.json)
+
+| 480 步交叉发行读出及替换 | 旧实测输出位移 | 扩展实测输出位移 | 旧实测 MSE 变化 | 扩展实测 MSE 变化 |
+| --- | ---: | ---: | ---: | ---: |
+| 共同坐标，零 Native 窗均场 | 10.87% | 9.83% | −0.02% | +0.03% |
+| 可变坐标，零 Native 窗均场 | 88.60% | 90.44% | +0.51% | +0.25% |
+| 共同坐标，严格历史全频场 | 18.84% | 17.52% | +4.89% | +5.18% |
+| 可变坐标，严格历史全频场 | 65.69% | 64.37% | +18.09% | +13.26% |
+
+交叉发行的可变坐标读出，在替换为严格历史时抵消了锚位移投影的 63.25% 和 59.75%。等预算见样本模型只抵消 6.92% 和 4.89%。共同坐标读出本身也会响应严格历史的比对特征，两个面板上该改动与原预测剩余误差的内积为负。固定加回点解决了输出直接随锚漂移的一部分，尚无证据表明有符号状态能独立改善原部署条件。下一实验保持原件及组切分，在训练端增加时序不相交窗口，判别完整余差的原件内监督是否过稀。[替换汇总](intervention/response_summary.csv) · [逐窗逐帧响应](intervention/physical_response.csv.gz)
+
 ## 图和复现
 
 每图 1500×600，保留完整 1–20 帧及两个实际时距。[旧时距 1 MSE](score/42/old_rate1_mse.png) · [旧时距 1 修正率](score/42/old_rate1_correction.png) · [旧时距 2 MSE](score/42/old_rate2_mse.png) · [旧时距 2 修正率](score/42/old_rate2_correction.png) · [扩展时距 1 MSE](score/42/expanded_rate1_mse.png) · [扩展时距 1 修正率](score/42/expanded_rate1_correction.png) · [扩展时距 2 MSE](score/42/expanded_rate2_mse.png) · [扩展时距 2 修正率](score/42/expanded_rate2_correction.png) · [绘图源值](score/42/curves.csv)
@@ -38,4 +51,5 @@ source env.sh
 python -u fit_coordinate.py --audit
 python -u fit_coordinate.py --seed 42
 python -u score_coordinate.py --seeds 42
+python -u check_anchor_response.py
 ```

@@ -275,3 +275,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 逐原件交叉发行下的共同物理加回点
 
 完全相同的交叉发行、原始观测和真实速度监督下，共同加回点在 480 步使旧与扩展实测整窗 MSE 分别降低 1.21% 和 1.16%，采集组配对区间均跨零。相对冻结窗均强点仍退化 0.63% 和 6.07%。无回测重训在两个面板名义更优，严格零 Native 在扩展侧相近。扩展侧包含首帧及去窗均动态误差的退化。一次种子与两个已使用开发面板限定此次结论。 [证据和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)
+
+同权重将辅助锚换为严格历史，固定坐标使预测位移从锚位移的 65.69% / 64.37% 降至 18.84% / 17.52%，两域仍使原预测的物理 MSE 增加。共同坐标实际冻结读出在 A=C 下也落后于冻结窗均强点。有符号新增信息的归因仍缺正向匹配重训结果。 [同权重响应及分解](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)
