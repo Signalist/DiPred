@@ -422,3 +422,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留近邻动态诊断，结束当前角度监督形式
 
 原实测同条件的历史近邻在等能量下获得 1.36% 整窗改善，去窗均后只余 0.43%。Native 距离未超过等能量错置。对真实角度监督追加两个种子和匹配 960 步点回归后，整窗独立改善为 0.18% 且区间跨零。优先保留长预算点回归和明确合法显式 Native 查询的局部效果，停止用该角度损失扩大新候选。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)
+
+
+### 归档当前历史子空间投影形式
+
+真实 Native 查询的已学场在原实测取得局部效用，其中约 69% 的净整窗收益出现在历史空间内。对来源残差做内层留组，提高了源剩余误差的真实性，未恢复待检方向在真正留出原件上的效用。等能量、错置、固定随机与自由均场控制不足以支持当前投影是一个独立预测机制。保留原 960 步点回归为强参照。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)

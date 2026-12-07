@@ -402,3 +402,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 原实测存在显式 Native 的小幅贡献，配对监督未复现
 
 三种子 960 步相对同容量同锚点的历史查询低 0.60%，原始组区间在零以上。配对监督相对同预算点 MSE 低 0.18%，区间跨零；相对已有短预算强点低 1.65% 可部分由训练预算解释。旧 Poitiers 的实测和混合角色继续低于强学习组合，零 Native 重训的差距同时含有冻结点和新增条件效应。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)
+
+
+### Native 显式输入收益与独立空间方向
+
+原实测三种子显式查询实际收益为 0.599%，真实低阶历史空间内贡献 0.414 个百分点。空间外 Native 在等能量真值选择中不如错置，合法尺度效用仅约 0.015%。组外尺度和原型条件回测均未补足差距，旧 Poitiers 的体效应也不能超过强学习组合。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)

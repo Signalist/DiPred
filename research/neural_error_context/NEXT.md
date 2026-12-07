@@ -575,3 +575,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 分离 Native 的历史一致方向与新方向
 
 跨原件的历史近邻在冻结强点后具有动态信号，已发 Native 原始距离的等能量对照未表现独立优势。下一项使用已有共同物理时刻和重新核实过的强直接点，在源训练原件拟合历史一致方向，用真正未参与适配的原件检验 Native 创新能否贡献可预先辨识的动态方向。同一套点比较保留旧强组合、零 Native 及当前 960 步点读出。独立确认继续封存。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)
+
+
+### 从固定空间分解转到主干故障下的适应
+
+空间外 Native 的局部方向不能在同源系数、观测内符号或匹配重训下获得持续独立优势。诊断中已学 Native 的小幅增益主要落在历史一致空间。下一步在已有源原件中预登记每个同几何条件、以当前原生发行的合法匹配扰动做训练应激，比较是否能从真实过去的短回测信号中学到对失效主干的稳健反应，同时保留有用主干的独立效用。推理仍使用一次真实 Native，不用地理硬门控，独立确认继续封存。 [完整配对与复现](utility_scope/material_innovation/vorticity_balance/matched_native_subspace/RESULTS.md)
