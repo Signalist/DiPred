@@ -360,3 +360,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 局部修正符号
 
 优先查明同一已观测目标由多个合法历史前缀预测时，符号一致性是否能解释留出文件的未来修正符号。先核对已有回测关系，再做匹配当前帧、错置与观测运动的低成本诊断。保留独立原始资料的封存状态。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)
+
+### 强历史方向的边际跨度
+
+将当前方向余量与同时读取相同观测误差的纯历史方向做等秩嵌套投影。先核对已发布的容量与基底对照，用同一几何内现有可比较的帧间活跃度、历史模型差异和提前量研究剩余效用。分开单方向可达性、方向间冗余和合法选择的估计难度，保持独立确认封存。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)

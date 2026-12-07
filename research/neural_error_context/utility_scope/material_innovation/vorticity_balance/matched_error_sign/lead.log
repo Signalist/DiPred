@@ -1,0 +1,26 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+fold 0 complete
+fold 1 complete
+fold 2 complete
+ metric      reference  effect_pct   file_lo   file_hi
+    mse  block_tangent   -0.026921 -0.042232 -0.007451
+    mse     lead_point   -0.154725 -0.355685  0.061894
+    mse   lead_history    0.099951 -0.167424  0.384787
+    mse  fixed_history   -0.222323 -0.443249  0.046875
+    mse         native   39.039875 33.843615 44.047006
+    mse   simple_refit   38.713821 33.592969 43.615558
+    mse  strong_direct   39.295459 34.169806 44.187621
+    mse ordinary_ridge   16.911323 11.249678 22.149969
+    mse      empirical   52.562668 47.837176 57.006442
+    mse        fforma6   37.302148 31.769598 43.472520
+dynamic  block_tangent   -0.040877 -0.064675 -0.011500
+dynamic     lead_point   -0.235088 -0.546336  0.092955
+dynamic   lead_history    0.151665 -0.258246  0.577349
+dynamic  fixed_history   -0.337914 -0.674537  0.071176
+dynamic         native   36.722084 33.089962 39.893224
+dynamic   simple_refit   37.176755 33.543669 40.323019
+dynamic  strong_direct   37.148508 33.480280 40.267299
+dynamic ordinary_ridge   16.493721 13.271137 19.212141
+dynamic      empirical   36.711973 32.619030 40.457349
+dynamic        fforma6   24.624623 20.742530 28.317245

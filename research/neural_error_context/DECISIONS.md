@@ -219,3 +219,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 条件导数先保留为方向诊断
 
 自由读出了正确方向后仍未超过匹配运动、最终场或充分训练的强历史。固定窗均且显式约束同方向的系数，没有恢复净收益。保留一次原生轨迹实现和数值核验，暂停扩充该读出及新增测试数据访问。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)
+
+### 同目标交互、逐帧自由度先不扩种子
+
+在已用实测档案上，匹配观测运动、保边际和纯历史方向都解释了本轮读出的结果。保留实际在线入口与训练轨迹，转向检验排除强历史局部方向后仍有多少可由 Native 独立解释的误差。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)

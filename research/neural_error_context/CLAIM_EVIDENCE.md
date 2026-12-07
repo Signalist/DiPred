@@ -183,3 +183,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 观测条件导数的时序方向
 
 沿同一条 Native 轨迹，对原位置有符号回测误差求条件导数。真值辅助动态诊断对时序错置、观测运动和最终点预测差分分别有 +1.64%、+1.30%、+1.31% 的误差降幅。同容量自由读出和受限读出均未稳健超过冻结强历史。受限读出的符号命中率约 55%，真值替换符号的 0.95% 降幅仅作诊断。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)
+
+### 局部符号同目标与逐帧时钟
+
+同一个当前窗口中，两次合法前缀回测的同目标交互在 300 步后相对匹配边际特征的整窗降幅仅 0.00025%。逐帧局部动作在同纠正空间下扩大 1.56% 的真值辅助余量，但相对四帧同容量重训的真实误差高 0.027%。纯历史方向逐帧余量更大。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)
