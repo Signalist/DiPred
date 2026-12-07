@@ -1,0 +1,461 @@
+{
+  "A": {
+    "reference": "direct_open",
+    "primary": "A2-spectral",
+    "examined": "A2-spectral",
+    "simple": "simple_open",
+    "arms": {
+      "native": {
+        "config": {
+          "name": "native",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt",
+          "7": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt",
+          "109": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt"
+        }
+      },
+      "legacy_patch": {
+        "config": {
+          "name": "patch",
+          "writeback": true,
+          "transfer": true
+        },
+        "checkpoints": {
+          "42": "3bb2987b4a2d42fd82c8837599d48669f9b41776c8c98cd71486385d8cf92e67.pt",
+          "7": "54422ab657b2ec72d502e01f8776e3a023c7dc5f494d84c9cbe4650c45267157.pt",
+          "109": "c12a91f5e1769bcf3adec7715c38aef803dc8e6e53384190dff17b46ad889cd5.pt"
+        }
+      },
+      "legacy_simple": {
+        "config": {
+          "name": "simple",
+          "writeback": true,
+          "transfer": true
+        },
+        "checkpoints": {
+          "42": "2755a45a954a749ba5d55498062f0389e5092c145c42ffdf6e4a3c5a9547ab82.pt",
+          "7": "9c3b4f546e0f86227bdd705f51deef4aaf6073059ad155bd8185f6e0781d89b2.pt",
+          "109": "b057b2486890780b33bf31f370c52f57d790d9e5805ef58551fd895d0699049c.pt"
+        }
+      },
+      "simple": {
+        "config": {
+          "name": "simple",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "373a1d70fce279d87a015e99a0d07eeae741a6d727045cfe2f06fe421868ac45.pt",
+          "7": "9c3b4f546e0f86227bdd705f51deef4aaf6073059ad155bd8185f6e0781d89b2.pt",
+          "109": "8127dec7e6c0685cf7c1e72928379fe3722e54b7e4484576e7904c594bab75f6.pt"
+        }
+      },
+      "direct": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "memory": true
+        },
+        "checkpoints": {
+          "42": "f27b3c741ee0f9a906ea9f36c5541b1f4762fd3f5cf0de2d980fe0d7c83d84b1.pt",
+          "7": "b47ea8e45462d1b6ca98dcea4e2e081c298d61707124e466938240d38274ec88.pt",
+          "109": "27121f6ea1b3529b5efa00cf97ec3a9813b3a2dcd9e633367f9ba182589ff033.pt"
+        }
+      },
+      "patch": {
+        "config": {
+          "name": "patch",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "3bb2987b4a2d42fd82c8837599d48669f9b41776c8c98cd71486385d8cf92e67.pt",
+          "7": "54422ab657b2ec72d502e01f8776e3a023c7dc5f494d84c9cbe4650c45267157.pt",
+          "109": "c12a91f5e1769bcf3adec7715c38aef803dc8e6e53384190dff17b46ad889cd5.pt"
+        }
+      },
+      "simple_open": {
+        "config": {
+          "name": "simple",
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "80b37ff5001a669921fc5c2906921b88b2524bfeb7efc075e241a109269970cb.pt",
+          "7": "eed7cef9b858aa406e775c86c5e4e2a1fc1270b01fb92ca7ac0e229840196da4.pt",
+          "109": "f92013bad388a1fd04115fda9ea7e706d70afc4093fa35a58e455c49109b8502.pt"
+        }
+      },
+      "direct_open": {
+        "config": {
+          "name": "reg",
+          "writeback": false,
+          "memory": true
+        },
+        "checkpoints": {
+          "42": "b330ef336ae70083149dd7ab3b7d3ee63b2c9c4c3cbdc9e23b64315170d49d0b.pt",
+          "7": "cf36f152fd35fc2524e7891586f863a27d644fdc5d9c15a99af8e3170148365e.pt",
+          "109": "2baa26f83538c138949261b26cd6e49c89891418d44df7f0c2420df2f85bf33b.pt"
+        }
+      },
+      "A1-local": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "local",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "b61b39fb34b8aaa4bbc16532c1c4ba3b693f95bbb5c6e468b1ef89906d08bea0.pt",
+          "7": "28afffd590e383c3fecf7d6156b477f63934d955072da2a4d527dbbe00127454.pt",
+          "109": "a290493836768a96ef52bceee577d4ca9a20bc3e287b7a26379cd54b8141be73.pt"
+        },
+        "code": "results/attempts/A/A1-local/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "A2-spectral": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "c0a8f5fdb5a9db04f00adf343c66ad9ccae6a0306cf40b1d6306b3b5c30c7db7.pt",
+          "7": "b7fb22a1ad26d5133a6bb55e6df6dc22ea9fa69ac9a0ab807e0503b485111fce.pt",
+          "109": "55ac4cbc1e410c2dc0f70317f5d08f768150ea8beaa25692179b2c7c49af8e19.pt"
+        },
+        "code": "results/attempts/A/A2-spectral/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "A3-closed": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "73dc34d30671df7650a0930370291c177ae139545610cb64d450c5d906f076cf.pt",
+          "7": "169e3a235420e04fea2427d64573599ce703d419bf3af5faf18c5d119ec2edef.pt",
+          "109": "ad4a310228357e8dcad8afc36c0d7c7fc56dc4bd0374e4c907e6433077befc27.pt"
+        },
+        "code": "results/attempts/A/A3-closed/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "route_closed": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "c0a8f5fdb5a9db04f00adf343c66ad9ccae6a0306cf40b1d6306b3b5c30c7db7.pt",
+          "7": "b7fb22a1ad26d5133a6bb55e6df6dc22ea9fa69ac9a0ab807e0503b485111fce.pt",
+          "109": "55ac4cbc1e410c2dc0f70317f5d08f768150ea8beaa25692179b2c7c49af8e19.pt"
+        },
+        "code": "results/attempts/A/A2-spectral/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49",
+        "writeback": true
+      },
+      "route_open": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "c0a8f5fdb5a9db04f00adf343c66ad9ccae6a0306cf40b1d6306b3b5c30c7db7.pt",
+          "7": "b7fb22a1ad26d5133a6bb55e6df6dc22ea9fa69ac9a0ab807e0503b485111fce.pt",
+          "109": "55ac4cbc1e410c2dc0f70317f5d08f768150ea8beaa25692179b2c7c49af8e19.pt"
+        },
+        "code": "results/attempts/A/A2-spectral/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49",
+        "writeback": false
+      },
+      "skip_fifth_closed": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "c0a8f5fdb5a9db04f00adf343c66ad9ccae6a0306cf40b1d6306b3b5c30c7db7.pt",
+          "7": "b7fb22a1ad26d5133a6bb55e6df6dc22ea9fa69ac9a0ab807e0503b485111fce.pt",
+          "109": "55ac4cbc1e410c2dc0f70317f5d08f768150ea8beaa25692179b2c7c49af8e19.pt"
+        },
+        "code": "results/attempts/A/A2-spectral/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49",
+        "writeback": true,
+        "skip": 4
+      },
+      "point_same_size": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "point",
+          "memory": true,
+          "writeback": false
+        },
+        "checkpoints": {
+          "42": "84f911871ebb4d2eb1894aaa9160dd5d7d415e4aaf51e35f2d8b88741e4cc766.pt",
+          "7": "ac63a615973f47ba2c3f127e78c7c2a93e4d58beef0e6a42aa24a0db87d3bfe1.pt",
+          "109": "72ea3e3efb3b6b3e67103adbb40a9b0254574534cd90c379279490875d18f244.pt"
+        },
+        "code": "results/attempts/A/A2-spectral/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      }
+    },
+    "scope": "three primary domains; airfoil extra stress; all models sealed before outer labels"
+  },
+  "B": {
+    "reference": "patch",
+    "primary": "patch",
+    "examined": "B3-spatial-online",
+    "simple": "simple_online",
+    "arms": {
+      "native": {
+        "config": {
+          "name": "native",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt",
+          "7": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt",
+          "109": "c139470c6989bb475a786759a33574f29269d9da88bb2b16266ec023f8ec30dc.pt"
+        }
+      },
+      "legacy_patch": {
+        "config": {
+          "name": "patch",
+          "writeback": true,
+          "transfer": true
+        },
+        "checkpoints": {
+          "42": "3bb2987b4a2d42fd82c8837599d48669f9b41776c8c98cd71486385d8cf92e67.pt",
+          "7": "54422ab657b2ec72d502e01f8776e3a023c7dc5f494d84c9cbe4650c45267157.pt",
+          "109": "c12a91f5e1769bcf3adec7715c38aef803dc8e6e53384190dff17b46ad889cd5.pt"
+        }
+      },
+      "legacy_simple": {
+        "config": {
+          "name": "simple",
+          "writeback": true,
+          "transfer": true
+        },
+        "checkpoints": {
+          "42": "2755a45a954a749ba5d55498062f0389e5092c145c42ffdf6e4a3c5a9547ab82.pt",
+          "7": "9c3b4f546e0f86227bdd705f51deef4aaf6073059ad155bd8185f6e0781d89b2.pt",
+          "109": "b057b2486890780b33bf31f370c52f57d790d9e5805ef58551fd895d0699049c.pt"
+        }
+      },
+      "simple": {
+        "config": {
+          "name": "simple",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461.pt",
+          "7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825.pt",
+          "109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106.pt"
+        }
+      },
+      "direct": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "memory": true
+        },
+        "checkpoints": {
+          "42": "855e2ee07c40369c9f0bbf1d503dafd1733735749a93c09460d8cbf70528d534.pt",
+          "7": "60593315347cbf737988460c9e93d1bcb6bbe4ce7e80d79573b1c7d36dd2cdcf.pt",
+          "109": "9356536d0c68647a94115478619f34119e81fa8dc12137502738c923890a095b.pt"
+        }
+      },
+      "patch": {
+        "config": {
+          "name": "patch",
+          "writeback": true
+        },
+        "checkpoints": {
+          "42": "2bcf41821755925810ac385cc3d89de19641568ddc602d23a32af7adaa7bc2ce.pt",
+          "7": "e47bf5cc1626bc9d07089a2beb905745ae5a36d5aa376647fd53223883bfec79.pt",
+          "109": "e0f09f7ffcdbdf9bc1cc961daee49415002b2f638c0e0f411005a7ab13c40ecc.pt"
+        }
+      },
+      "no_memory": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "memory": false
+        },
+        "checkpoints": {
+          "42": "661efe950e12acc75d0b38df2e606b7cefb980f56811a4c9463209ff9fbbf44f.pt",
+          "7": "fc28133027cf05ec503d46153c526a8366f076c8ca40afd23b85cb43c2977047.pt",
+          "109": "021b9432c72665dede9f18dda955d1eed79c9de288a060b10411e9ec7bfc02fa.pt"
+        }
+      },
+      "prefix_direct": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "prefix": true
+        },
+        "checkpoints": {
+          "42": "965ca7b6f8c586c4a3310cba3bccff227d940b7903db7b41488ee3b1b6e296c4.pt",
+          "7": "5008d3e262170f01ad09f03d5a68abf47a8fca1ab179f14e3213fe20826975ac.pt",
+          "109": "2c414cbfed8b216363810b4a2bb428a674ce325df7fee646c770396226d6b9f9.pt"
+        }
+      },
+      "simple_online": {
+        "config": {
+          "name": "simple",
+          "writeback": true,
+          "lr_online": 0.0001
+        },
+        "checkpoints": {
+          "42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461.pt",
+          "7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825.pt",
+          "109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106.pt"
+        }
+      },
+      "simple_slow": {
+        "config": {
+          "name": "simple",
+          "writeback": true,
+          "lr_online": 1e-05
+        },
+        "checkpoints": {
+          "42": "0a57eea7468e0ebdb8e57af799cd4ec706f3c25191fe4d8cc3cc23641fcb3461.pt",
+          "7": "6b951b8ad333ebaec4ec2f282a7865903c33802d7cb12c49904f075f783b2825.pt",
+          "109": "cfee63e133af921fa594f71f413dae2192807e60d4d5c5022b1cf71469ef4106.pt"
+        }
+      },
+      "B1-online": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "prefix": true,
+          "adapt": true,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "965ca7b6f8c586c4a3310cba3bccff227d940b7903db7b41488ee3b1b6e296c4.pt",
+          "7": "5008d3e262170f01ad09f03d5a68abf47a8fca1ab179f14e3213fe20826975ac.pt",
+          "109": "2c414cbfed8b216363810b4a2bb428a674ce325df7fee646c770396226d6b9f9.pt"
+        }
+      },
+      "B2-spatial": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "writeback": true,
+          "prefix": true
+        },
+        "checkpoints": {
+          "42": "64a075619ecf06062e04d73ba11b9b6e8764309f229e9c22b9cf34b5f87c8af0.pt",
+          "7": "514382664e80be9ae0f0e4a4708eed7e5c16560412fe5b2f5a782f668d3cb269.pt",
+          "109": "304c8e889fc42ece8217f7ecc16da5caa283ca48f11e7451145a66fa19d8302c.pt"
+        },
+        "code": "results/attempts/B/B2-spatial/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "B3-spatial-online": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "writeback": true,
+          "prefix": true,
+          "adapt": true,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "64a075619ecf06062e04d73ba11b9b6e8764309f229e9c22b9cf34b5f87c8af0.pt",
+          "7": "514382664e80be9ae0f0e4a4708eed7e5c16560412fe5b2f5a782f668d3cb269.pt",
+          "109": "304c8e889fc42ece8217f7ecc16da5caa283ca48f11e7451145a66fa19d8302c.pt"
+        },
+        "code": "results/attempts/B/B3-spatial-online/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "point_same_size": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "point",
+          "writeback": true,
+          "prefix": true,
+          "adapt": true,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "6af0f01372ef8b78684bd87ce9f571ddc03a0f5afc9ee26414edc5107033eac2.pt",
+          "7": "c5c68b3c9df237152958f09a4372e2b18a30b3af291b8c8674d90d627b19b32b.pt",
+          "109": "54dd79b752446ce9347e10f4345c37b26dc06cae329998f934904dbaacee75d6.pt"
+        },
+        "code": "results/attempts/B/B3-spatial-online/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "point_same_size-frozen": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "point",
+          "writeback": true,
+          "prefix": true,
+          "adapt": false,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "6af0f01372ef8b78684bd87ce9f571ddc03a0f5afc9ee26414edc5107033eac2.pt",
+          "7": "c5c68b3c9df237152958f09a4372e2b18a30b3af291b8c8674d90d627b19b32b.pt",
+          "109": "54dd79b752446ce9347e10f4345c37b26dc06cae329998f934904dbaacee75d6.pt"
+        },
+        "code": "results/attempts/B/B3-spatial-online/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      },
+      "B1-online-frozen": {
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "prefix": true,
+          "adapt": false,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "965ca7b6f8c586c4a3310cba3bccff227d940b7903db7b41488ee3b1b6e296c4.pt",
+          "7": "5008d3e262170f01ad09f03d5a68abf47a8fca1ab179f14e3213fe20826975ac.pt",
+          "109": "2c414cbfed8b216363810b4a2bb428a674ce325df7fee646c770396226d6b9f9.pt"
+        }
+      },
+      "B3-spatial-online-frozen": {
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "writeback": true,
+          "prefix": true,
+          "adapt": false,
+          "strength": 1
+        },
+        "checkpoints": {
+          "42": "64a075619ecf06062e04d73ba11b9b6e8764309f229e9c22b9cf34b5f87c8af0.pt",
+          "7": "514382664e80be9ae0f0e4a4708eed7e5c16560412fe5b2f5a782f668d3cb269.pt",
+          "109": "304c8e889fc42ece8217f7ecc16da5caa283ca48f11e7451145a66fa19d8302c.pt"
+        },
+        "code": "results/attempts/B/B3-spatial-online/model.py",
+        "code_sha": "d0fdf0e91062c6f84c2d30321a35c55dbc6a7259c037800809ba59af20123c49"
+      }
+    },
+    "scope": "three primary domains; airfoil extra stress; all models sealed before outer labels"
+  }
+}

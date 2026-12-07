@@ -1,0 +1,6 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			1	Initial measurement			a214b2f3dc02be7dc3ad223b78a7c2cec2001f3b	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-07T06:07:16Z
+1	1	keep	1	0.9947934644299165	0.9947934644299165	A1 learn nine-neighbour temporal residual filter on Open native histories	f6f04591d2fb80da4ed80c48ed09839d7402aae8		f6f04591d2fb80da4ed80c48ed09839d7402aae8	logs/0001-verify.json	pass	logs/0001-guard.json	2026-12-07T06:08:06Z
+2	2	keep	0.9947934644299165	0.9903270945990762	0.9903270945990762	A2 replace nine local taps by equal-capacity multiband and directional Fourier responses	fab0c426a8edb3f3cd88690e9901d6517609d542		fab0c426a8edb3f3cd88690e9901d6517609d542	logs/0002-verify.json	pass	logs/0002-guard.json	2026-12-07T06:08:48Z
+3	3	discard	0.9903270945990762	1.0014775159621632	0.9903270945990762	A3 train on and feed back corrected spectral decoder histories	0b1f479ff30da15f4b23675f8954d81beb6b1f55	f74deaf71ab84123317f204d253d3b193194e79d	f74deaf71ab84123317f204d253d3b193194e79d	logs/0003-verify.json	not_run		2026-12-07T06:11:54Z
+4	3	stopped			0.9903270945990762	configured iteration limit reached			f74deaf71ab84123317f204d253d3b193194e79d				2026-12-07T06:11:54Z

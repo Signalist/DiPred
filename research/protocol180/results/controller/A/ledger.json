@@ -1,0 +1,151 @@
+[
+  {
+    "outcome": "baseline",
+    "guard": null,
+    "candidate": "a214b2f3dc02be7dc3ad223b78a7c2cec2001f3b",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search A measure",
+    "seconds": 8.892336,
+    "returncode": 0,
+    "parent": "123d7fac5b19255ead0336127d5b8aa0683a6c93",
+    "measurement": {
+      "J": 1.0,
+      "task": "A",
+      "reference": "direct_open",
+      "raw": {
+        "controlled_cylinder": 0.0011688624141027283,
+        "cylinder": 0.002310978109526888,
+        "historical": 0.0002682756825696178
+      },
+      "ratios": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "worst": 1.0,
+      "seconds": 7.2484941352158785,
+      "spec": {
+        "reference": true
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/A/1fa7a033b8a896ec02132d75fea08991677111600f02117aa8a7712565f296da",
+      "commit": "a214b2f3dc02be7dc3ad223b78a7c2cec2001f3b",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "keep",
+    "guard": "pass",
+    "candidate": "f6f04591d2fb80da4ed80c48ed09839d7402aae8",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search A measure",
+    "seconds": 26.108883,
+    "returncode": 0,
+    "parent": "a214b2f3dc02be7dc3ad223b78a7c2cec2001f3b",
+    "measurement": {
+      "J": 0.9947934644299165,
+      "task": "A",
+      "reference": "direct_open",
+      "raw": {
+        "controlled_cylinder": 0.0011491339086441609,
+        "cylinder": 0.002306307131414299,
+        "historical": 0.00026915562336395803
+      },
+      "ratios": {
+        "controlled_cylinder": 0.9831216187461106,
+        "cylinder": 0.997978787382999,
+        "historical": 1.00327998716064
+      },
+      "worst": 1.00327998716064,
+      "seconds": 24.17240690626204,
+      "spec": {
+        "hypothesis": "A1-local",
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "local",
+          "memory": true,
+          "writeback": false
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/A/3600c95b0bdb49e2d686dcdb8c1d7c26fe06eaf9ca400dd8ccc5f76ea3288b6b",
+      "commit": "f6f04591d2fb80da4ed80c48ed09839d7402aae8",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "keep",
+    "guard": "pass",
+    "candidate": "fab0c426a8edb3f3cd88690e9901d6517609d542",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search A measure",
+    "seconds": 28.679782,
+    "returncode": 0,
+    "parent": "f6f04591d2fb80da4ed80c48ed09839d7402aae8",
+    "measurement": {
+      "J": 0.9903270945990762,
+      "task": "A",
+      "reference": "direct_open",
+      "raw": {
+        "controlled_cylinder": 0.0011109939707361813,
+        "cylinder": 0.0023267474303988165,
+        "historical": 0.0002719419305409127
+      },
+      "ratios": {
+        "controlled_cylinder": 0.9504916552467217,
+        "cylinder": 1.0068236565318036,
+        "historical": 1.0136659720187033
+      },
+      "worst": 1.0136659720187033,
+      "seconds": 26.251299250870943,
+      "spec": {
+        "hypothesis": "A2-spectral",
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": false
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/A/bfec506b79d54cd239427778fdf94079ba4f04365151e9140967f87c61f03fd7",
+      "commit": "fab0c426a8edb3f3cd88690e9901d6517609d542",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "discard",
+    "guard": "not_run",
+    "candidate": "0b1f479ff30da15f4b23675f8954d81beb6b1f55",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search A measure",
+    "seconds": 68.004269,
+    "returncode": 0,
+    "parent": "fab0c426a8edb3f3cd88690e9901d6517609d542",
+    "measurement": {
+      "J": 1.0014775159621632,
+      "task": "A",
+      "reference": "direct_open",
+      "raw": {
+        "controlled_cylinder": 0.0011282584092948255,
+        "cylinder": 0.0022515892424985265,
+        "historical": 0.0002856785077229146
+      },
+      "ratios": {
+        "controlled_cylinder": 0.9652619467287155,
+        "cylinder": 0.9743014151525131,
+        "historical": 1.0648691860052606
+      },
+      "worst": 1.0648691860052606,
+      "seconds": 65.66465291567147,
+      "spec": {
+        "hypothesis": "A3-closed",
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "memory": true,
+          "writeback": true
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/A/c12128ed409ed7c605051bddad1247a87f69220700cdebdcb97798b01afcbf75",
+      "commit": "0b1f479ff30da15f4b23675f8954d81beb6b1f55",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  }
+]

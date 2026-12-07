@@ -1,0 +1,38 @@
+{
+  "task": "A",
+  "config": {
+    "name": "simple",
+    "writeback": false
+  },
+  "seed": 109,
+  "curve": [
+    {
+      "round": 0,
+      "epoch": 0,
+      "inner": 0.9938833540569427,
+      "updates": 0,
+      "block_exposures": 0
+    },
+    {
+      "round": 1,
+      "epoch": 18,
+      "inner": 0.9317988785348823,
+      "updates": 486,
+      "block_exposures": 5832
+    },
+    {
+      "round": 1,
+      "epoch": 36,
+      "inner": 0.9117954518520536,
+      "updates": 972,
+      "block_exposures": 11664
+    }
+  ],
+  "updates": 972,
+  "block_exposures": 11664,
+  "seconds": 10.3426853120327,
+  "training_and_selection_native_calls": 810,
+  "checkpoint": "f92013bad388a1fd04115fda9ea7e706d70afc4093fa35a58e455c49109b8502",
+  "gradient": "detached per-block supervised targets",
+  "torch": "1.14.0a0+44dac51"
+}

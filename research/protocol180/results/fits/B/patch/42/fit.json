@@ -1,0 +1,38 @@
+{
+  "task": "B",
+  "config": {
+    "name": "patch",
+    "writeback": true
+  },
+  "seed": 42,
+  "curve": [
+    {
+      "round": 0,
+      "epoch": 0,
+      "inner": 0.9756333694584788,
+      "updates": 0,
+      "block_exposures": 0
+    },
+    {
+      "round": 1,
+      "epoch": 18,
+      "inner": 0.748744546701022,
+      "updates": 486,
+      "block_exposures": 5832
+    },
+    {
+      "round": 1,
+      "epoch": 36,
+      "inner": 0.7244833387742001,
+      "updates": 972,
+      "block_exposures": 11664
+    }
+  ],
+  "updates": 972,
+  "block_exposures": 11664,
+  "seconds": 12.936524549499154,
+  "training_and_selection_native_calls": 810,
+  "checkpoint": "2bcf41821755925810ac385cc3d89de19641568ddc602d23a32af7adaa7bc2ce",
+  "gradient": "detached per-block supervised targets",
+  "torch": "1.14.0a0+44dac51"
+}

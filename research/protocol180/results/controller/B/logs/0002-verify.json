@@ -1,0 +1,9 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+  "cwd": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180",
+  "duration_seconds": 33.616569,
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\"J\": 0.9984152346717273, \"task\": \"B\", \"reference\": \"patch\", \"raw\": {\"controlled_cylinder\": 0.000482315118981966, \"cylinder\": 0.0010743722787566216, \"historical\": 0.00014330859543295962}, \"ratios\": {\"controlled_cylinder\": 1.0522628083875396, \"cylinder\": 1.0265032267073142, \"historical\": 0.9164796689203278}, \"worst\": 1.0522628083875396, \"seconds\": 31.26732464134693, \"spec\": {\"hypothesis\": \"B2-spatial\", \"config\": {\"name\": \"reg\", \"custom\": true, \"space\": \"spectral\", \"writeback\": true, \"prefix\": true}}, \"path\": \"/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/B/30e4267ab7dcd4d6f2e95f930ca762acce0d6c8e0de30bc4e2dd1ba40032939b\", \"commit\": \"ee7c943027a879ccb91c729b2e82e28f6bcd9915\", \"protocol\": \"fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf\"}\n",
+  "timed_out": false
+}

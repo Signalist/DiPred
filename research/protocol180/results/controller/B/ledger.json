@@ -1,0 +1,153 @@
+[
+  {
+    "outcome": "baseline",
+    "guard": null,
+    "candidate": "f74deaf71ab84123317f204d253d3b193194e79d",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+    "seconds": 13.272904,
+    "returncode": 0,
+    "parent": "0b1f479ff30da15f4b23675f8954d81beb6b1f55",
+    "measurement": {
+      "J": 1.0,
+      "task": "B",
+      "reference": "patch",
+      "raw": {
+        "controlled_cylinder": 0.000458359941202382,
+        "cylinder": 0.0010466331237972389,
+        "historical": 0.0001563685483626564
+      },
+      "ratios": {
+        "controlled_cylinder": 1.0,
+        "cylinder": 1.0,
+        "historical": 1.0
+      },
+      "worst": 1.0,
+      "seconds": 11.089557157829404,
+      "spec": {
+        "reference": true
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/B/a540c4c567be960fb8a47347a763fea01cd1fde35157ede164a49923a1a38cd2",
+      "commit": "f74deaf71ab84123317f204d253d3b193194e79d",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "discard",
+    "guard": "not_run",
+    "candidate": "161aba86edee361971ddba30819257b6436804af",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+    "seconds": 32.069845,
+    "returncode": 0,
+    "parent": "f74deaf71ab84123317f204d253d3b193194e79d",
+    "measurement": {
+      "J": 1.0000082947076374,
+      "task": "B",
+      "reference": "patch",
+      "raw": {
+        "controlled_cylinder": 0.00044063549377244853,
+        "cylinder": 0.0011643846813481934,
+        "historical": 0.00014482683996408353
+      },
+      "ratios": {
+        "controlled_cylinder": 0.9613307232228055,
+        "cylinder": 1.112505093593585,
+        "historical": 0.9261890673065221
+      },
+      "worst": 1.112505093593585,
+      "seconds": 30.299160884693265,
+      "spec": {
+        "hypothesis": "B1-online",
+        "config": {
+          "name": "reg",
+          "writeback": true,
+          "prefix": true,
+          "adapt": true,
+          "strength": 1
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/B/ebb846614734f62d01f959c7d65d12a5a667177d16a6bdc63b9981b5c9391248",
+      "commit": "161aba86edee361971ddba30819257b6436804af",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "discard",
+    "guard": "fail",
+    "candidate": "ee7c943027a879ccb91c729b2e82e28f6bcd9915",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+    "seconds": 33.616569,
+    "returncode": 0,
+    "parent": "7b34cc4a1c417f4f1300b95f0a0b90d8c5b91e54",
+    "measurement": {
+      "J": 0.9984152346717273,
+      "task": "B",
+      "reference": "patch",
+      "raw": {
+        "controlled_cylinder": 0.000482315118981966,
+        "cylinder": 0.0010743722787566216,
+        "historical": 0.00014330859543295962
+      },
+      "ratios": {
+        "controlled_cylinder": 1.0522628083875396,
+        "cylinder": 1.0265032267073142,
+        "historical": 0.9164796689203278
+      },
+      "worst": 1.0522628083875396,
+      "seconds": 31.26732464134693,
+      "spec": {
+        "hypothesis": "B2-spatial",
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "writeback": true,
+          "prefix": true
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/B/30e4267ab7dcd4d6f2e95f930ca762acce0d6c8e0de30bc4e2dd1ba40032939b",
+      "commit": "ee7c943027a879ccb91c729b2e82e28f6bcd9915",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  },
+  {
+    "outcome": "discard",
+    "guard": "fail",
+    "candidate": "2ecd1cfd3532056c8212fc2786eec3d9ba9c94e8",
+    "verify": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+    "seconds": 33.269856,
+    "returncode": 0,
+    "parent": "2c0bed55447baf73c1586ae267dd91a0eafa44fd",
+    "measurement": {
+      "J": 0.9912475227079711,
+      "task": "B",
+      "reference": "patch",
+      "raw": {
+        "controlled_cylinder": 0.00042620908874352087,
+        "cylinder": 0.0011363059523606693,
+        "historical": 0.00014983365463120218
+      },
+      "ratios": {
+        "controlled_cylinder": 0.9298567576073027,
+        "cylinder": 1.0856774227038533,
+        "historical": 0.9582083878127574
+      },
+      "worst": 1.0856774227038533,
+      "seconds": 31.490233305841684,
+      "spec": {
+        "hypothesis": "B3-spatial-online",
+        "config": {
+          "name": "reg",
+          "custom": true,
+          "space": "spectral",
+          "writeback": true,
+          "prefix": true,
+          "adapt": true,
+          "strength": 1
+        }
+      },
+      "path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/.cache/protocol180/trials/B/89a3fb8b6151eff7954177900fff9e6ea6251133498261d55cf64dadd2964712",
+      "commit": "2ecd1cfd3532056c8212fc2786eec3d9ba9c94e8",
+      "protocol": "fe0a54af28b94bbc5a76dbf58454b41f157bdd0b9a1fe0187116c753eeba9acf"
+    }
+  }
+]

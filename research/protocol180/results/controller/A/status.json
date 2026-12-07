@@ -1,0 +1,48 @@
+{
+  "branch": "research/protocol180",
+  "event_count": 5,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180/autoresearch-results/events.jsonl",
+  "goal": "A physical Open or delayed-reveal 180 trajectory MSE under worst-domain guard",
+  "head": "f74deaf71ab84123317f204d253d3b193194e79d",
+  "iterations": 3,
+  "last_event": {
+    "event": "stopped",
+    "head": "f74deaf71ab84123317f204d253d3b193194e79d",
+    "metric": 0.9903270945990762,
+    "reason": "configured iteration limit reached",
+    "run_id": "2b86f199b6ee416ba7e9c08b9fac5645",
+    "schema_version": 2,
+    "seq": 4,
+    "time": "2026-12-07T06:11:54Z"
+  },
+  "metric": {
+    "current": 0.9903270945990762,
+    "direction": "lower",
+    "name": "J_A",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180",
+  "repository": {
+    "branch_error": null,
+    "consistent": true,
+    "current_branch": "research/protocol180",
+    "current_head": "f74deaf71ab84123317f204d253d3b193194e79d",
+    "dirty_paths": [],
+    "expected_branch": "research/protocol180",
+    "expected_head": "f74deaf71ab84123317f204d253d3b193194e79d"
+  },
+  "run_id": "2b86f199b6ee416ba7e9c08b9fac5645",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/protocol180/candidates/A"
+  ],
+  "status": "stopped"
+}

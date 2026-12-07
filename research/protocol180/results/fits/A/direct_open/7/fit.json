@@ -1,0 +1,25 @@
+{
+  "task": "A",
+  "config": {
+    "name": "reg",
+    "writeback": false,
+    "memory": true
+  },
+  "seed": 7,
+  "curve": [
+    {
+      "round": 1,
+      "epoch": 1,
+      "inner": 0.72048843682764,
+      "updates": 1,
+      "block_exposures": 324
+    }
+  ],
+  "updates": 1,
+  "block_exposures": 324,
+  "seconds": 4.147613639011979,
+  "training_and_selection_native_calls": 486,
+  "checkpoint": "cf36f152fd35fc2524e7891586f863a27d644fdc5d9c15a99af8e3170148365e",
+  "gradient": "detached per-block supervised targets",
+  "torch": "1.14.0a0+44dac51"
+}

@@ -1,0 +1,23 @@
+{
+  "background": null,
+  "branch": "research/protocol180",
+  "created_at": "2026-12-07T06:12:27Z",
+  "goal": "B physical Open or delayed-reveal 180 trajectory MSE under worst-domain guard",
+  "guard": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B guard",
+  "max_iterations": 3,
+  "metric": {
+    "command": "OPENBLAS_NUM_THREADS=1 python -B -m research.protocol180.eval_protocol.search B measure",
+    "direction": "lower",
+    "json_key": "J",
+    "name": "J_B"
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/study180",
+  "run_id": "aaeeec7d4f954aacbaea3252d628e2f4",
+  "schema_version": 2,
+  "scope": [
+    "research/protocol180/candidates/B"
+  ],
+  "target": 0.95,
+  "timeout_seconds": 900
+}

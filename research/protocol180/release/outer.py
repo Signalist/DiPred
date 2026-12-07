@@ -1,7 +1,9 @@
 """Open the sealed outer once, for a predetermined list of models with frozen weights."""
 import sys
 import importlib.util
-import pandas as pd
+import torch
+from research.horizon_scale.model import Head
+from ..models import Conv
 from ..eval_protocol.engine import evaluate,setup
 from ..train import SEEDS,restore
 from ..paths import *
@@ -13,6 +15,21 @@ def install(task,row):
         spec=importlib.util.spec_from_file_location(name,p)
         mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod)
 
+class SealedConv(Conv):
+    def __init__(self, config, checkpoint):
+        kind = config['name']
+        self.net = Head('old' if kind == 'simple' else 'direct',
+                        0 if kind == 'simple' else 48, 20).cuda()
+        self.net.load_state_dict(torch.load(checkpoint, map_location='cuda')['state'])
+        self.lr = config.get('lr_online', 0.0)
+        self.seal()
+
+
+def sealed_model(task, config, seed, checkpoint):
+    if config['name'] in ('simple','patch'):
+        return SealedConv(config,checkpoint)
+    return restore(task,config,seed,checkpoint)
+
 def main(task):
     lock=load(HERE/'results/outer-lock.json')
     for arm,row in lock[task]['arms'].items():
@@ -20,7 +37,7 @@ def main(task):
         for seed in SEEDS:
             path=HERE/'results/checkpoints'/row['checkpoints'][str(seed)]
             assert digest(path)==path.stem
-            cfg=row['config'];net=restore(task,cfg,seed,path)
+            cfg=row['config'];net=sealed_model(task,cfg,seed,path)
             folder=CACHE/'outer'/task/arm/str(seed)
             # Retry only an incomplete deployment. All handles are bound to this lock.
             receipt=folder/'complete.json';key=digest(HERE/'results/outer-lock.json')

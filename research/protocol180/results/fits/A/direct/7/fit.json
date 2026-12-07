@@ -1,0 +1,39 @@
+{
+  "task": "A",
+  "config": {
+    "name": "reg",
+    "writeback": true,
+    "memory": true
+  },
+  "seed": 7,
+  "curve": [
+    {
+      "round": 1,
+      "epoch": 1,
+      "inner": 2.3609137272195166,
+      "updates": 1,
+      "block_exposures": 324
+    },
+    {
+      "round": 2,
+      "epoch": 1,
+      "inner": 0.7245670519914899,
+      "updates": 2,
+      "block_exposures": 648
+    },
+    {
+      "round": 3,
+      "epoch": 1,
+      "inner": 0.7235163782151637,
+      "updates": 3,
+      "block_exposures": 972
+    }
+  ],
+  "updates": 3,
+  "block_exposures": 972,
+  "seconds": 15.572224950417876,
+  "training_and_selection_native_calls": 1458,
+  "checkpoint": "b47ea8e45462d1b6ca98dcea4e2e081c298d61707124e466938240d38274ec88",
+  "gradient": "detached per-block supervised targets",
+  "torch": "1.14.0a0+44dac51"
+}
