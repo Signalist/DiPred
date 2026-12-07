@@ -1,0 +1,33 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 32 scored
+numerical 32 scored
+   domain  repeat        test       reference  effect_pct    file_lo    file_hi
+ measured       0 conditioned frame_scrambled  -10.445379 -13.838912  -6.279510
+ measured       0 conditioned     frozen_base  -26.985110 -31.677948 -21.465618
+ measured       0 conditioned     space_shift    3.398599  -0.536683   7.392973
+ measured       0  projection frame_scrambled   10.879242   9.880007  11.619053
+ measured       0  projection     frozen_base   12.669879  11.613247  13.426502
+ measured       0  projection         history   -4.696909  -6.872216  -2.573351
+ measured       0  projection     space_shift   -0.660950  -1.477572   0.194741
+ measured       1 conditioned frame_scrambled   -9.101341 -12.123634  -5.807254
+ measured       1 conditioned     frozen_base  -25.657623 -29.325866 -21.261584
+ measured       1 conditioned     space_shift   -1.281652  -5.030503   2.300135
+ measured       1  projection frame_scrambled   10.949406  10.208996  11.652597
+ measured       1  projection     frozen_base   12.685141  11.850558  13.378279
+ measured       1  projection         history   -4.678612  -6.568997  -2.879425
+ measured       1  projection     space_shift   -0.301592  -1.170221   0.594752
+numerical       0 conditioned frame_scrambled  -13.366088 -16.503551 -10.335826
+numerical       0 conditioned     frozen_base  -26.016867 -31.412139 -21.179721
+numerical       0 conditioned     space_shift    0.018690  -3.587790   3.471556
+numerical       0  projection frame_scrambled   11.022428  10.148677  11.907204
+numerical       0  projection     frozen_base   13.434422  12.443716  14.310110
+numerical       0  projection         history   -6.563459 -10.142904  -3.343381
+numerical       0  projection     space_shift   -1.327339  -2.429502  -0.264294
+numerical       1 conditioned frame_scrambled  -14.795848 -17.595348 -11.597880
+numerical       1 conditioned     frozen_base  -27.261184 -32.660462 -22.551728
+numerical       1 conditioned     space_shift   -2.528032  -5.973371   1.096249
+numerical       1  projection frame_scrambled   11.433138  10.771252  12.172842
+numerical       1  projection     frozen_base   13.740073  13.150899  14.302628
+numerical       1  projection         history   -6.187198  -9.734826  -3.109927
+numerical       1  projection     space_shift   -0.337640  -1.567496   0.923825

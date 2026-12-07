@@ -247,3 +247,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前深层条件读出
 
 精确记录四步后，线性和局部非线性的错置重训均削弱了深层模式的归因。首帧就出现退化。样本继续作为开发材料，不追加相同压缩方式的宽度或优化步。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)
+
+### 归档局部原生采样协方差传播
+
+按相同原件、同边界和两个采样间隔核对。更强的保频谱及共享时序对照把信号限制在部分时间结构，缩放后没有可复现传播。暂停增加同一局部协方差的离线成员数。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)

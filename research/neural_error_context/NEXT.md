@@ -388,3 +388,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 原生条件采样的跨帧几何
 
 转向低成本离线可证伪试验。用少量同历史原生多采样诊断去窗均真实剩余方向是否偏向跨帧联合低秩空间。必须比较同频谱对角、独立种子重复、时序错配和同幅度历史方向，量化 MSE 上限。多采样仅用于离线分析，不生成监督或部署输入。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)
+
+### 有符号状态的方向和自由递推失配
+
+先核对旧真状态与自由状态实验是否使用同一个固定直接强点、相同后段权重和同一个前缀定义。只在缺失的条件上做配对，优先在训练端显式估计从真实残差状态到下一块的稳定性，再以同一读出的合法状态检验方向与预测误差分布。真实状态对照始终隔离，部署保留原单轨迹。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)

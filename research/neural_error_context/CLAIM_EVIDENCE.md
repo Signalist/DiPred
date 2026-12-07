@@ -211,3 +211,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 深层隐藏态的额外预测价值
 
 在强点后，完整 U-Net 中间层与跳连加读出均没有稳定的动态收益。隔离阶段差有小幅真实对齐，但增量能量大于两倍对齐项。粗网格真值上限为实测 43.14%、数值 58.08%，否定粗空间容量本身就是全部瓶颈的解释。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/bottleneck_residual_probe/RESULTS.md)
+
+### 原生跨帧概率方向的边界
+
+两次低成本抽样的秩二真值投影稳定超出逐帧边缘，但落后于同秩纯历史和其他原件同倍率共享结构。允许真实前缀的后段映射在源折调幅后无可分增益。离线结构差异未提升合法点预测。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md)

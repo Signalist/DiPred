@@ -1,0 +1,39 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain  repeat             arm         mode  effect_pct    file_lo    file_hi
+ measured       0         aligned        fixed  -26.985110 -31.677948 -21.465618
+ measured       0         aligned outer_scaled    0.012843  -0.027148   0.059191
+ measured       0         aligned oracle_scale    0.296848   0.090727   0.648500
+ measured       0 frame_scrambled        fixed  -14.975485 -15.946907 -13.804518
+ measured       0 frame_scrambled outer_scaled    0.000000   0.000000   0.000000
+ measured       0 frame_scrambled oracle_scale    0.001712   0.000000   0.005052
+ measured       0     space_shift        fixed  -31.452659 -39.331982 -24.406049
+ measured       0     space_shift outer_scaled   -0.008012  -0.034479   0.018883
+ measured       0     space_shift oracle_scale    0.217848   0.092347   0.338033
+ measured       1         aligned        fixed  -25.657623 -29.325866 -21.261584
+ measured       1         aligned outer_scaled   -0.001792  -0.059898   0.049291
+ measured       1         aligned oracle_scale    0.238291   0.087865   0.485797
+ measured       1 frame_scrambled        fixed  -15.175140 -16.637001 -13.531106
+ measured       1 frame_scrambled outer_scaled    0.000000   0.000000   0.000000
+ measured       1 frame_scrambled oracle_scale    0.002740   0.000571   0.005288
+ measured       1     space_shift        fixed  -24.067509 -27.617534 -20.008056
+ measured       1     space_shift outer_scaled    0.088998  -0.071456   0.231433
+ measured       1     space_shift oracle_scale    0.389565   0.175425   0.647230
+numerical       0         aligned        fixed  -26.016867 -31.412139 -21.179721
+numerical       0         aligned outer_scaled    0.057404  -0.007043   0.107846
+numerical       0         aligned oracle_scale    0.168265   0.102057   0.267782
+numerical       0 frame_scrambled        fixed  -11.159227 -14.136505  -9.222508
+numerical       0 frame_scrambled outer_scaled    0.000000   0.000000   0.000000
+numerical       0 frame_scrambled oracle_scale    0.008969   0.003231   0.016617
+numerical       0     space_shift        fixed  -26.040424 -33.982086 -20.407925
+numerical       0     space_shift outer_scaled    0.087092  -0.051457   0.220682
+numerical       0     space_shift oracle_scale    0.218305   0.092340   0.378885
+numerical       1         aligned        fixed  -27.261184 -32.660461 -22.551728
+numerical       1         aligned outer_scaled    0.002696  -0.063374   0.068292
+numerical       1         aligned oracle_scale    0.122158   0.033521   0.255387
+numerical       1 frame_scrambled        fixed  -10.858699 -13.768092  -9.055527
+numerical       1 frame_scrambled outer_scaled    0.000000   0.000000   0.000000
+numerical       1 frame_scrambled oracle_scale    0.022539   0.000352   0.049567
+numerical       1     space_shift        fixed  -24.123307 -30.872528 -18.894726
+numerical       1     space_shift outer_scaled    0.093944  -0.029302   0.198862
+numerical       1     space_shift oracle_scale    0.245714   0.132762   0.350809

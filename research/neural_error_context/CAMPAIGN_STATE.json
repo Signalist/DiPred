@@ -2190,5 +2190,39 @@
     "new_native_denoises_for_online_audit": 32,
     "new_confirmation_opened": 0,
     "disposition": "ARCHIVE_CONDITIONAL_DEEP_PCA_LINEAR_AND_LOCAL_NEURAL_READOUT"
+  },
+  "native_covariance_geometry": {
+    "results": "utility_scope/material_innovation/vorticity_balance/native_covariance_geometry/RESULTS.md",
+    "scope": "previously used controlled cylinder, independently scored measured and numerical, 16 originals per modality and two matched rates",
+    "sampled_windows": 64,
+    "draws_per_window": 8,
+    "new_native_denoises": 2048,
+    "measured_full_projection_vs_base_gains_pct": [
+      12.669879,
+      12.685141
+    ],
+    "numerical_full_projection_vs_base_gains_pct": [
+      13.434422,
+      13.740073
+    ],
+    "measured_local_vs_pooled_projection_gain_pct": [
+      -4.35158,
+      -4.083876
+    ],
+    "numerical_local_vs_pooled_projection_gain_pct": [
+      -4.017377,
+      -3.641274
+    ],
+    "measured_true_prefix_scaled_gain_pct": [
+      0.012843,
+      -0.001792
+    ],
+    "numerical_true_prefix_scaled_gain_pct": [
+      0.057404,
+      0.002696
+    ],
+    "new_confirmation_opened": 0,
+    "no_distillation": true,
+    "disposition": "ARCHIVE_LOCAL_NATIVE_COVARIANCE_TRANSPORT_GLOBAL_TEMPORAL_STRUCTURE_SURVIVES"
   }
 }
