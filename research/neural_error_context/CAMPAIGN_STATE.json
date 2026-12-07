@@ -2017,5 +2017,20 @@
     "conditioned_raw_vs_zero_gain_pct": -0.59846,
     "conditioned_raw_vs_zero_lag1_gain_pct": -0.911646,
     "disposition": "ARCHIVE_NORMALIZATION_NO_STABLE_INCREMENT_AFTER_STRONG_HISTORY"
+  },
+  "native_remaining_signal": {
+    "results": "utility_scope/material_innovation/vorticity_balance/native_remaining_signal/RESULTS.md",
+    "realpde_scope": "16 previously used measured originals, fixed equal-file paired protocol",
+    "poitiers_scope": "5 already opened originals with previously issued history",
+    "oracle_local_native_vs_history_gain_pct": 1.866,
+    "attention_vs_zero_native_gain_pct": 0.088969,
+    "local_learned_vs_source_scalar_gain_pct": -0.185191,
+    "external_scalar_vs_fixed_history_gain_pct": 0.046022,
+    "in_fit_vs_held_history_residual_mse_reduction_pct": 24.543001,
+    "training_updates": 6960,
+    "new_native_denoises_online_audit": 8,
+    "new_confirmation_opened": 0,
+    "inner_fold_registry": "utility_scope/material_innovation/vorticity_balance/native_remaining_signal/inner_folds.json",
+    "disposition": "RETAIN_OFFLINE_DIRECTION_NO_ROBUST_LEARNED_INCREMENT_TEST_CROSS_FITTED_HISTORY_RESIDUALS"
   }
 }

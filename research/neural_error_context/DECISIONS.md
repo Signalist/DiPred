@@ -211,3 +211,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 用实测与数值同条件训练识别了监督来源和残差方向的关系。使用真正的零主干重训量化 Native 的独立整窗收益，保留反射与共同物理时距的边界。按固定 320 步和三种子在已用实测档案重训外部读出，在外部标签开启前锁定；普瓦捷全部发行后再比较独立物理设置的强组合与纯历史。 [实测监督与外部锁](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)
 
 在已用原件上固定源档，保留粗时间与中心视域扰动为独立可复核的适用条件。四种扰动均未消除原先小幅 Native 价值。冻结更强固定历史后，按局部观测波动表示和直接物理尺度表示均无法超过配平重训。归档本归一方案，仍需验证不同的误差状态构造。 [设计和负结果](utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md)
+
+保留 Native 在强历史后可以对齐真实剩余误差的离线证据，以及两种合法读出的负结果。相同原件的有无训练暴露显著改变历史锚点剩余误差，下一项直接改变第二阶段的训练标签分布，固定外层加回点和评价。 [拟合与留出分布](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/fit_shift/summary.csv)

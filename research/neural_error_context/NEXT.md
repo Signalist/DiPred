@@ -348,3 +348,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 粗钟和中心视域不足以解释外部退化，强纯历史留在主表
 
 将新分支改为读取实际加回点已完成。原幅 Native 对等容量真零主干高 0.60%，整窗区间跨零，lag1 和 lag4 均退化。下一轮先用现有逐轨迹预测计算更强历史点之后的残差中，Native 的去窗均方向在同一未来时刻究竟还有多少可用的对齐效用，再对比从 20 帧可合法构造的回测状态。区分可用方向稀缺与读出没选对方向；只在留出条件存在净效用时为新的状态关系增加训练。Shang 与 Tu 公开 PIV 换算时距约 0.499 秒，新的三分量小体积数据仍缺整场几何可比性，暂未解码速度。 [配对物理时距](utility_scope/material_innovation/vorticity_balance/clock_view_transfer/RESULTS.md) · [实际加回点对照](utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md) · [独立来源](utility_scope/material_innovation/vorticity_balance/clock_view_transfer/SOURCE_CHECK.md)
+
+### 已定位强历史的训练剩余误差分布
+
+同一实测文件由见过它的强历史锚点评分，剩余 MSE 比留出锚点低 24.54%，Native 的源拟合尺度也更小。已固化三个外层折各四个内层划分。下一项在各外层训练区域重新训练内层历史锚点，以未见该原始文件的内层模型预测构造出训练端的样本外残差。保持外层留出的历史锚点、原文件、物理时距、MSE 与合法输入一致；比较跨拟合和原同样本拟合、同样训练规模的内层重训，以及真零主干。若跨拟合仍无法兑现离线方向，用单预测轨迹误差的可辨识性指导下一种状态表征。 [当前结果与复现](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/RESULTS.md) · [固定内外层划分](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/inner_folds.json)
