@@ -1,0 +1,55 @@
+                       domain            arm      reference  effect_pct    file_lo    file_hi
+numerical_controlled_cylinder logit_balanced       parallel   -0.791487  -1.267180  -0.468814
+           numerical_cylinder logit_balanced       parallel    5.324751   3.916420   5.932014
+               numerical_foil logit_balanced       parallel    0.509268   0.341074   0.843164
+                numerical_fsi logit_balanced       parallel    1.638657   1.404821   2.167382
+                       source logit_balanced       parallel    1.049965   0.609551   1.463625
+                        macro logit_balanced       parallel    1.546231   1.246987   1.768825
+numerical_controlled_cylinder logit_balanced ordinary_logit    5.439113   4.728722   6.332172
+           numerical_cylinder logit_balanced ordinary_logit   12.387973   9.335098  14.832754
+               numerical_foil logit_balanced ordinary_logit   -0.643018  -1.043761  -0.385223
+                numerical_fsi logit_balanced ordinary_logit    1.024575  -0.098537   1.516583
+                       source logit_balanced ordinary_logit   -0.287835  -0.597677  -0.060272
+                        macro logit_balanced ordinary_logit    3.584161   2.909560   4.098909
+numerical_controlled_cylinder logit_balanced    prior_final   -3.982099  -6.083770  -1.769067
+           numerical_cylinder logit_balanced    prior_final  -38.829367 -43.711482 -36.031363
+               numerical_foil logit_balanced    prior_final   -4.643819  -5.878421  -2.920504
+                numerical_fsi logit_balanced    prior_final  -12.770913 -16.209315  -8.034074
+                       source logit_balanced    prior_final    9.917094   8.019727  11.141148
+                        macro logit_balanced    prior_final  -10.061821 -11.379389  -8.793502
+numerical_controlled_cylinder logit_balanced        fixed_H    1.317412  -1.233273   3.900952
+           numerical_cylinder logit_balanced        fixed_H  -48.724666 -59.658801 -43.051869
+               numerical_foil logit_balanced        fixed_H   -5.703630  -7.237464  -4.758895
+                numerical_fsi logit_balanced        fixed_H  -11.995085 -15.429620  -7.433518
+                       source logit_balanced        fixed_H   26.632592  20.698179  30.253946
+                        macro logit_balanced        fixed_H   -7.694675 -10.294180  -5.930443
+numerical_controlled_cylinder logit_balanced   simple_refit   50.453346  40.185407  59.353877
+           numerical_cylinder logit_balanced   simple_refit   79.805482  75.989297  82.429941
+               numerical_foil logit_balanced   simple_refit   72.144604  66.972133  78.190777
+                numerical_fsi logit_balanced   simple_refit   87.446282  84.847951  89.621547
+                       source logit_balanced   simple_refit    3.353247   0.607650   5.581427
+                        macro logit_balanced   simple_refit   58.640592  56.050523  60.890362
+numerical_controlled_cylinder prior_balanced prior_isolated    0.000830  -1.005193   0.569343
+           numerical_cylinder prior_balanced prior_isolated   12.417552   9.494938  13.537457
+               numerical_foil prior_balanced prior_isolated    0.013229  -0.091569   0.098838
+                numerical_fsi prior_balanced prior_isolated    0.293731   0.142485   0.466866
+                       source prior_balanced prior_isolated    0.542710   0.420369   0.661569
+                        macro prior_balanced prior_isolated    2.653610   2.018017   2.925782
+numerical_controlled_cylinder prior_balanced    prior_final    2.910833   1.748799   4.191033
+           numerical_cylinder prior_balanced    prior_final    5.907797   3.942657   8.888982
+               numerical_foil prior_balanced    prior_final   -0.254398  -0.451171  -0.171184
+                numerical_fsi prior_balanced    prior_final    0.010521  -0.553729   0.291172
+                       source prior_balanced    prior_final    0.611911   0.332900   0.820580
+                        macro prior_balanced    prior_final    1.837333   1.300243   2.486358
+numerical_controlled_cylinder prior_balanced        fixed_H    7.844482   6.721530   9.351646
+           numerical_cylinder prior_balanced        fixed_H   -0.774029  -5.858764   3.137422
+               numerical_foil prior_balanced        fixed_H   -1.265983  -3.254122  -0.338489
+                numerical_fsi prior_balanced        fixed_H    0.507495  -0.645589   2.372737
+                       source prior_balanced        fixed_H   19.054050  13.959604  22.155396
+                        macro prior_balanced        fixed_H    5.073203   3.538142   6.182050
+numerical_controlled_cylinder prior_balanced   simple_refit   53.832250  44.757877  61.858576
+           numerical_cylinder prior_balanced   simple_refit   86.219180  83.414071  88.319102
+               numerical_foil prior_balanced   simple_refit   73.288690  68.243092  78.953342
+                numerical_fsi prior_balanced   simple_refit   89.318810  87.307066  90.895457
+                       source prior_balanced   simple_refit   -6.629953  -8.665037  -4.763368
+                        macro prior_balanced   simple_refit   59.205795  56.921640  61.224147

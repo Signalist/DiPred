@@ -2291,5 +2291,40 @@
     "new_confirmation_opened": 0,
     "disposition": "REANCHOR_ON_ARCHIVED_STRONG_COMBINATION",
     "next_registration": "utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_ANCHOR.md"
+  },
+  "strong_anchor_state": {
+    "results": "utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md",
+    "scope": "previously opened 45 originals, 300 windows, matched file sets across source coverage and anchors",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "logit_k4_vs_frozen_three_seed_pct": 2.9674,
+    "logit_parallel_vs_frozen_three_seed_pct": 3.2162,
+    "logit_k4_vs_parallel_three_seed_pct": -0.2641,
+    "logit_parallel_vs_prior_final_three_seed_pct": -10.4724,
+    "logit_parallel_vs_fixed_H_three_seed_pct": -8.1057,
+    "isolated_first_vs_logit_parallel_first_pct": 16.3487,
+    "isolated_first_vs_prior_parallel_first_pct": 21.0164,
+    "isolated_prior_vs_frozen_prior_whole_pct": -1.1503,
+    "head_updates": 7040,
+    "new_native_denoises": 24,
+    "new_confirmation_opened": 0,
+    "disposition": "ARCHIVE_ROTATION_RECURRENCE_RETAIN_FIRST_LEAD_CONTROL_AND_AUDIT_DOMAIN_GRADIENTS"
+  },
+  "source_balanced_mse": {
+    "results": "utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md",
+    "seed": 42,
+    "head_updates": 1280,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0,
+    "prior_balanced_vs_matched_pct": 2.6536,
+    "prior_balanced_vs_frozen_pct": 1.8373,
+    "prior_balanced_vs_frozen_measured_pct": 0.6119,
+    "prior_balanced_vs_fixed_H_pct": 5.0732,
+    "logit_balanced_vs_matched_pct": 1.5462,
+    "logit_balanced_vs_frozen_measured_pct": -0.2878,
+    "disposition": "REPLICATE_SOURCE_SUPERVISION_EFFECT_WITH_STRICT_HISTORY_COMPARISON"
   }
 }

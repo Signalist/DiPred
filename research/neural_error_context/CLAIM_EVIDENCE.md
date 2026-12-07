@@ -227,3 +227,11 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 源训练覆盖与同容量递推
 
 44 条增到 169 条没有使相同预算四状态更准。宽源四状态比并行低 0.65%，比旋转输入高 0.44%，比归档强逻辑组合高 58.11%。相对 SimpleRes 的跨几何 MSE 降低 44.57%，实测仍升高 15.00%。保留实测有符号对齐的下降和首帧代价。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)
+
+### 强起点后的多种子与边界
+
+逻辑组合后的并行增量降低三种子整窗 MSE 3.22%，四状态均不及其匹配并行。优势集中在数值圆柱，实测与翼型退化。对更强 prior_final，隔离读出比普通头首帧低 21.02%，仍比冻结预测整窗高 1.15%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 训练域梯度干预后的冻结强点
+
+实测占一半更新窗，圆柱仍主导梯度。在 prior_final 后，固定源尺度训练权重使同结构分支完整窗低 2.65%，比冻结强点低 1.84%，比 fixed_H 低 5.07%。翼型相对强点退化 0.25%，整窗结果仅种子 42。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)

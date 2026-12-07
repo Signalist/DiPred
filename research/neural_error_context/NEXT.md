@@ -406,3 +406,11 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 将剩余误差定义到已有强逻辑组合
 
 先核对归档强组合与本轮训练窗身份和历史暴露，然后运行 `source env.sh` 与 `python fit_strong_anchor.py`。录入第 320/640 步宽、窄范围各自的并行与四状态对照。若没有独立收益，停止扩大这组旋转状态的源范围。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)
+
+### 区分源监督梯度冲突和剩余误差信息
+
+检查已拟合强点在两种端点上的几何梯度和首帧/其余帧夹角。`source env.sh` 后运行 `python audit_gradients.py`，保留训练与留出各几何的实际梯度。如果大误差源组主导且其他组方向冲突，以源训练几何尺度配平重新检验同一普通 MSE 对照。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 在强点余差上复核配平损失与主干独立价值
+
+在 `source_coverage_state` 先用 `source env.sh` 和 `python score_balanced_loss.py` 核对种子 42。对 prior_final 后的普通与配平隔离并行补 7、109，以对应种子的相同步序和训练折计算权重。另对固定 H 训练同容量严格零主干候选，按留出原件比较当前最强的 prior_final 与普通逻辑组合。最后用过的留出面板仍为开发证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)

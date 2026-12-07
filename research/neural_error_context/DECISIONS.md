@@ -263,3 +263,11 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 复核递推是否能改善已归档强点
 
 当前同容量优势小于 1%，且扩大覆盖在更长端点退化。固定最强近邻之一的真实输出，复用两个覆盖范围已经登记的样本顺序，先做四状态对同容量整窗并行。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)
+
+### 归档当前旋转递推，保留首帧隔离作控制
+
+三种子与两个训练预算共同排除了本实现的四状态独立收益。首帧输出坐标隔离证实强点之后的前段误差有可纠正部分，后段方向仍缺乏足够全窗价值。暂停扩宽本状态和追加种子。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 追加不同种子的源监督匹配对照
+
+优先复核 prior_final 后的配平信号并加入严格零主干重训。保留预测端不接收几何与权重的原接口。将误差分布配平和时序递推作为分开的主张。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
