@@ -1,0 +1,76 @@
+42 0 exact common physical times
+42 1 exact common physical times
+42 2 exact common physical times
+7 0 exact common physical times
+7 1 exact common physical times
+7 2 exact common physical times
+109 0 exact common physical times
+109 1 exact common physical times
+109 2 exact common physical times
+             scope reference  metric  effect_pct   file_lo  file_hi  group_lo  group_hi
+ broader_endpoints  reversed     mse    1.302776 -0.196308 2.426561 -0.096017  2.034900
+ broader_endpoints  reversed dynamic    1.796129  0.786801 2.612108  0.591532  2.357319
+ broader_endpoints  reversed    lag1    1.426411  0.468722 2.283708  0.390074  2.088824
+ broader_endpoints  reversed    lag4    1.245803  0.254454 1.979230  0.249514  1.660532
+ broader_endpoints reflected     mse    0.646970  0.075546 1.350076 -0.335631  1.679692
+ broader_endpoints reflected dynamic    0.703633 -0.093039 1.554325 -0.129363  1.162791
+ broader_endpoints reflected    lag1    0.409102 -0.043235 1.004686  0.024998  0.743350
+ broader_endpoints reflected    lag4    0.669801 -0.562300 1.814722 -0.530607  1.355469
+ broader_endpoints      mean     mse    0.168681 -0.572463 0.680867 -0.736707  0.937411
+ broader_endpoints      mean dynamic    0.364786 -0.668976 0.918712 -0.364208  0.746658
+ broader_endpoints      mean    lag1    0.162619 -0.960464 0.694309 -0.578903  0.609526
+ broader_endpoints      mean    lag4   -0.066143 -0.952079 0.372272 -0.779092  0.219002
+    broader_middle  reversed     mse    2.230200  1.116771 3.216710  1.430115  2.436549
+    broader_middle  reversed dynamic    3.069875  1.531860 4.527412  1.677734  3.493226
+    broader_middle  reversed    lag1    2.172369  1.209913 3.186856  1.159429  2.473488
+    broader_middle  reversed    lag4    3.092197  1.123717 4.799971  1.556954  3.487307
+    broader_middle reflected     mse    1.348662  0.675483 1.893535  1.011251  1.958615
+    broader_middle reflected dynamic    2.057403  1.431194 2.625628  1.653442  2.127597
+    broader_middle reflected    lag1    1.533803  1.194570 1.951050  1.271459  1.665959
+    broader_middle reflected    lag4    1.993823  1.123985 2.813948  1.432002  2.191767
+    broader_middle      mean     mse    1.462886  0.385320 2.490143  0.544997  2.140895
+    broader_middle      mean dynamic    1.797450  0.438360 3.246164  0.676647  2.433902
+    broader_middle      mean    lag1    1.171243  0.282569 2.123769  0.234589  1.739559
+    broader_middle      mean    lag4    1.788944  0.032318 3.567429  0.518408  2.424306
+original_endpoints  reversed     mse    0.846279 -1.104788 2.718928 -1.090946  2.415612
+original_endpoints  reversed dynamic    1.054782 -1.719033 3.468094 -1.979411  3.078047
+original_endpoints  reversed    lag1    0.926057 -1.686051 2.874410 -2.223378  2.559852
+original_endpoints  reversed    lag4    0.976795 -1.729364 3.142885 -1.732248  2.817707
+original_endpoints reflected     mse    0.451556 -1.270587 2.134834 -0.012356  1.013541
+original_endpoints reflected dynamic    0.530368 -1.080350 2.014194 -0.044025  1.213716
+original_endpoints reflected    lag1    0.695890 -0.947007 2.006375 -0.801497  1.564807
+original_endpoints reflected    lag4    0.391102 -1.214935 1.909044 -0.201499  1.021275
+original_endpoints      mean     mse    1.475817  0.225746 2.390145  0.837576  2.046910
+original_endpoints      mean dynamic    0.883487 -1.048699 2.311377 -0.838667  2.156003
+original_endpoints      mean    lag1    0.411418 -1.248632 1.687731 -1.411033  1.394934
+original_endpoints      mean    lag4    0.687930 -1.258719 2.089148 -0.877756  1.861265
+   original_middle  reversed     mse    1.828447  0.623830 2.873202  0.375026  2.495292
+   original_middle  reversed dynamic    2.112490  0.451822 3.385148 -0.288810  3.209816
+   original_middle  reversed    lag1    1.532325  0.393222 2.353029 -0.199720  2.269995
+   original_middle  reversed    lag4    2.582937  0.827753 3.839081  0.265434  3.598964
+   original_middle reflected     mse    1.649737  1.128954 2.292352  0.787365  2.316132
+   original_middle reflected dynamic    1.616034  1.237591 1.877477  0.502084  1.830027
+   original_middle reflected    lag1    1.007831  0.421905 1.334507  0.208084  1.416224
+   original_middle reflected    lag4    1.888940  1.417529 2.230361  0.531685  2.084860
+   original_middle      mean     mse    1.321018  0.648766 2.219174  1.143437  1.751223
+   original_middle      mean dynamic    1.123253  0.151554 1.909666  0.086901  1.732143
+   original_middle      mean    lag1    0.411627 -0.384038 0.997607 -0.579315  0.861890
+   original_middle      mean    lag4    1.398373  0.338185 2.218704  0.228861  1.969993
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)

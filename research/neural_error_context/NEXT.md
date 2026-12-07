@@ -490,3 +490,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 隔离 Native 查询中实际有用的时间对齐
 
 宽覆盖和 Native 的交互只在较宽激励中段有两类统计支持，追加显式查询在两个中段改善物理动态。下一项保持同一真实发布 V，在宽覆盖同一模型、原件与步数下只替换 Native 查询的物理帧对应，保留其窗均、局部能量与合理时序感受野。与严格历史替代对照一起重新拟合，先判断收益来自有序查询还是稳定的静态条件。以前的时间反射证据来自不同底座和训练窗，需在当前强点上配对。先执行 `python coverage_native_factorial.py --seed 42` 复核缓存接口，然后转入上述受控时序重训。 [四臂交互与复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)
+
+### 在扩大原件后的冻结强点上核验有符号状态
+
+已补齐 28 条原本就用于训练的旧原件，以共同 38、956 端点验证扩覆盖。扩大头在较宽工况的有符号效应只有 0.21%–0.27%，仍低于源历史第二方向。用同一源名单、更新顺序、两时距及三种子冻结对照，直接检查符号头是否利用正序 Native 和已观测误差的局部对应。先提取状态在正确回测与错时间下预测的物理增量，保持实际权重按完整逐帧 MSE 及同能量符号配对评分，再依据结果决定是否增加匹配重训。12 条独立确认保持封存。 [本阶段数据、复现及查询不变量](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)

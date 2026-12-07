@@ -317,3 +317,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 当前直接头有可归因的中段 Native 增益，短误差状态仍未通过对照
 
 保留同一发布 V，三种子在较宽和原激励中段的显式 Native 查询相对纯历史查询重训降低 MSE 1.57% 和 3.80%，两种时距与动态指标全部保留。原端点查询收益的原件区间跨零，完整宽直接仍高于发布 V。宽窄训练差的动态方向在真值辅助评分中优于同能量种子差，正确短回测重复性、共享坐标算子和自由速度头均未在合法预测中获得独立收益。 [原始结果和复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)
+
+### Native 动态对应成立，扩源后的有符号状态效应仍小
+
+真实发布 V 固定时，两个中段的正序查询对倒序重训的整窗优势分别为 2.52% 和 1.55%，反射排除局部时间 Gram 及幅值解释。同一十个真实物理目标上的去均优势仍保留。扩入 28 条既用训练原件光靠空回测就降低原端点 MSE 10.18%。在更宽的同协议训练端，有符号状态只在较宽工况低于匹配空回测约 0.21%–0.27%，整体落后冻结的源拟合历史方向。 [验证和资料](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)

@@ -347,3 +347,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留 Native 对照证据，停止扩大两个当前短回测头
 
 三种子的宽覆盖直接头在两个中段使用 Native 查询取得实质降幅。保持原激励端点负结果，保留源拟合历史第二方向作为更强的简单比较。短回测重复性、激励自由读出和观测拟合坐标都未击败匹配对照。激励差方向的余量跨越窗均与动态，局部真实符号修复与非负调幅都能恢复，但两者依赖未来标签。下一轮先分离激励覆盖在真零 Native 路径上是否亦有同样收益。 [结果、训练与复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)
+
+### 按真实早晚端点扩展拟合池
+
+保留正序 Native 在相同物理时间优于匹配反射和倒序的三种子证据。归档相邻帧转换、对称分组投影、几何物理延迟和实测短回测分支门控的强主张。重放过往 28 条拟合原件后原端点下降明显，但当前有符号状态仍不能超过源拟合历史强对照。后续机制比较统一使用新扩大拟合池及相同端点时钟。 [本轮主表和源登记](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)
