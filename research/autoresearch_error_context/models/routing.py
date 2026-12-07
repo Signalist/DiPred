@@ -27,10 +27,12 @@ def design(x,history,ref,support,arm):
         measured=patch(support.square().mean(4))
         state[-2:]=[log_ratio(measured[:,:,cut,0],measured[:,:,cut,1])[:,:,None] for cut in (0,1)]
     directions=[delta*s for s in state]
-    if arm=='signed':
+    if arm in ('signed','drift'):
         # Signed local center errors retain the physical field. Smoothing spans
         # neighboring sites, whereas the scalar decision summarizes an 8x8 patch.
         bias=support[:,:,:,:2].mean((2,4))
+        if arm=='drift':
+            bias=torch.stack([x[:,:,cut:cut+6].mean(2)-x[:,:,cut-6:cut].mean(2) for cut in (10,14)],2)
         for a in bias.unbind(2):
             local=F.avg_pool2d(F.pad(a,(2,2,2,2),mode='replicate'),5,1)
             directions.append(local[:,:,None].expand_as(delta))

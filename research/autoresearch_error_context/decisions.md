@@ -4,3 +4,5 @@
 - **P01 · keep** Activity routing improves the ridge endpoint on source but remains above the affine champion; retain as matched control. Substitute actual relative skill at the two observed cutoffs for the two activity proxies.
 
 - **P02 · discard** Measured relative skill adds less than one percent over activity; the affine release still wins. Retain for the mechanism contrast. Test whether signed innovations alter the predicted center beyond scalar routing.
+
+- **P03 · keep** Signed fields slightly reduce error against skill-only but still trail the affine comparator. Keep the direction test in the evidence graph. Replace the two signed forecasts of the error center with same-scale temporal drifts.
