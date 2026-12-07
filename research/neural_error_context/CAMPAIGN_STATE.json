@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Pure measured hidden recurrence improves the old measured recurrent reference by 3.53 percent across three seeds. Matching terminal hidden state explains most of the denoising-stage result. Cross-medium transfer and the common-band dynamic correction on the stronger fine-grid point fail on numerical panels. Independent confirmation is unopened.",
+  "phase": "Aligned terminal activations retain real within-original window signal under frozen input interventions and matched refits. Common physical timing gives a small measured-domain gain across three seeds, without consistent numerical or cross-facility improvement over strong references. Independent confirmation remains sealed.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Separate sensor and cadence shift from the aligned terminal representation by comparing the same admissible native hidden state against a matched physical-query head across independently defined source environments. Measure genuine held signed utility before adding a new adaptation branch.",
+  "next_experiment": "Test whether an observed-prefix residual probe can anticipate the signed utility of terminal correction in a held source environment, beyond matched energy and physical queries, before adding conditional adaptation.",
   "temporal_expert_calibration": {
     "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
     "updates": 109440,
@@ -3286,5 +3286,19 @@
     "poitiers_old_vs_clean_pct": -4.0596,
     "formal_training_updates": 77760,
     "new_native_denoises": 3428
+  },
+  "terminal_window_state": {
+    "report": "utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md",
+    "original_same_file_fixed_full_mse_increase_pct": 47.773,
+    "original_aligned_vs_matched_wrong_refit_full_gain_pct": 12.39,
+    "original_aligned_vs_matched_wrong_refit_dynamic_gain_pct": 9.49,
+    "measured_clocks_vs_ordinary_full_pct": 2.6673,
+    "measured_clocks_vs_wrong_full_pct": 1.2268,
+    "measured_clocks_vs_wrong_common_pct": 1.442,
+    "poitiers_same_file_frozen_window_gain_pct": 8.5968,
+    "poitiers_clock_vs_old_recurrent_full_pct": -24.6411,
+    "formal_training_updates": 89280,
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0
   }
 }

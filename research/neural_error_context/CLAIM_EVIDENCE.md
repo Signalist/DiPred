@@ -369,3 +369,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 原实测递推保留同域优势，阶段时序及移植不足
 
 内部激活递推在原实测三种子对旧实测递推的完整 MSE 降幅为 3.53%，原件配对区间 [0.53%, 6.61%]。去均动态相对旧参照的原件区间跨零，一帧速度增量误差上升。相对匹配隐藏并行的整窗和动态区间均支持改善。相同窗口只重复末次隐藏激活可达相近结果，当前证据不足以把收益归因于四个去噪阶段的顺序。纯实测权重在四个数值面板的完整 MSE 高出强直接约 73.50%–84.97%。限制到固定余带之后的低频动态校正仍无法恢复数值收益。 [原始物理证据](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/RESULTS.md)
+
+### 终态隐藏携带窗口特异性，物理时刻配对的小幅收益有限
+
+固定局部隐藏能量后，同一原件、同一时距换窗口使原实测完整四阶段预测 MSE 升高 47.77%。同输入、同容量的错窗重训仍落后 12.39%，去窗均误差落后 9.49%。跨时距真实共同时刻的对齐训练比普通 MSE 低 2.67%，比错原件时刻低 1.23%，后者的整窗原件区间跨零。旧 Poitiers 对齐窗口比同原件错窗低 8.60%，最强旧递推的整窗仍比本轮配对头低。独立确认封存。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)

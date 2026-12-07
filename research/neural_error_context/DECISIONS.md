@@ -389,3 +389,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档共同观测带中的当前有序回测状态。用频带、匹配介质和方向能量结果定位跨介质退化。保留复验后的余带直接头作数值竞争参照，另保留同容量显式 Native 余带贡献。下一步检验实际隐藏激活能否提供额外有符号方向。已完成接口复发与原生计数核验。 [真实结果](utility_scope/material_innovation/vorticity_balance/common_observation_band/RESULTS.md) · [后续协议](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/PROTOCOL.md)
 
 保留原实测上三种子的隐藏递推结果和匹配并行，归档当前低带动态移植候选。阶段完整顺序的独立收益未获支持。后续主张按可观测的阶段终态表示、物理帧递推和跨环境效用分别验证。独立确认维持封存。 [完整结果](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/RESULTS.md)
+
+### 保留窗口时间信息证据，归档差分加权与局地矩阵坐标
+
+当前隐藏代表的有限时间信息经过等能量供体替换与匹配重训核验。真实共同时刻配对留下原实测小幅信号，跨数值与旧设施未达到强参照。归档同原件窗口差分加权和局地二分量协方差坐标。下一轮先检查合法过去支持能否预测有符号纠正的成败，再决定是否用它调节神经残差状态。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)

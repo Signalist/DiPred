@@ -542,3 +542,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 解释末次隐藏状态在不同观测环境中的方向效用
 
 固定同域的末次隐藏读出与等容量合法物理查询，分开相同原件上的输入重采样与新设施支持的标签差。先用同组原件留出和已用外部环境核对源物理时钟、观测视场和现有汇总尺度能否预测作用方向。只有超过相同直接点及匹配重训控制时才继续学习条件适应。独立确认仍封存。 [内部激活证据](utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/RESULTS.md)
+
+### 从当前过去窗口检验残差方向的可迁移性
+
+在已用源数据按原件与观测条件留出，固定纯实测终态模型、混合源强直接和 Native 余带点。以观测内严格前缀生成辅助短预测，用同一真实物理时距的已观察后缀测试方向效用。最先比较匹配能量、错配有符号支持、同容量合法物理观测与只预测幅度的控制。未来只能作训练标签与留出评分。完整 20 帧强点和去窗均动态都通过后再打开封存的独立确认。 [实验、原始表与复现](utility_scope/material_innovation/vorticity_balance/terminal_window_state/RESULTS.md)
