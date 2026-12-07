@@ -47,3 +47,12 @@ python issue_operator.py observed.npy forecast.npy --seed 42 --fold 0 --rate 2 -
 ~~~
 
 曲线使用完整实际 20 帧，图幅均为 1500×600。 [快时距 MSE](context_difference/score/42/point_rate1_mse.png) · [快时距修正率](context_difference/score/42/point_rate1_correction.png) · [慢时距 MSE](context_difference/score/42/point_rate2_mse.png) · [慢时距修正率](context_difference/score/42/point_rate2_correction.png)
+
+## 同原件的时间迁移诊断
+
+另做两臂等预算重训，均只读取四个有检查的中段训练起点。严格臂从其它原件训练。诊断臂按仅含可观察数据的匹配，替换等量训练文件为留出原件的中段，保持评价端点、每步抽样槽、时距、预算和网络相同。第 480 步诊断臂比严格臂的整窗 MSE 低 **13.11%**，原件区间 [8.22%, 17.18%]，Reynolds 组区间 [1.49%, 16.45%]。去窗均及 lag4 比严格臂低 **14.40%** 和 **16.14%**。状态变化对真实余差的合并对齐项从以 V 为分母的 **−1.22%** 变为 **+8.54%**，同时增量能量由 18.03% 降至 11.79%。它在第 480 步仍比 V 高 **3.25%**，第 160 步比 V 低 **0.11%**，两个原件区间均跨零。这个诊断隔离了物理时间段，并允许见到评价原件的其它时段。结果支持跨原件迁移是当前状态的重要瓶颈，仍需让同一部署模型从合法 20 帧识别这个差别。新增 2,880 次优化更新，无新增去噪、无独立确认。 [诊断登记](TIME_TRANSFER.md) · [原件替换表](time_transfer/42/matched_originals.csv) · [配对表](time_transfer/42/paired.csv) · [对齐与能量](time_transfer/42/signed_summary.csv)
+
+~~~bash
+source env.sh
+python transfer_time_operator.py --seed 42
+~~~

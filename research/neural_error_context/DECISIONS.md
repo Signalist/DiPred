@@ -331,3 +331,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前回测状态的独立整窗主张
 
 慢时距保留 Native 动态输入的机制证据，用原件及 Reynolds 组两种区间。实际三读出与纯历史需要继续作强竞争参照。局部回测自由头和状态增量都退化，停止此结构加种子。下一项优先量化误差方向失配由时间段外推还是原件改变所致。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 同原件的时间迁移诊断
+
+短回测状态出现可测的同原件时间迁移与跨原件差别。优先构造可由合法 20 帧推断的原件间状态或尺度，并以严格原件留出、冻结 V、等容量空回测和未适应对照打分。保留同原件中段补充监督仅作诊断。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)

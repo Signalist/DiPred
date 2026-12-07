@@ -474,3 +474,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 等预算分开原件跨时间与跨原件的方向迁移
 
 固定已发最强 V 与 38、956 两个端点评价，新增 120、300、500、700 保留为合法有监督的开发时间段。在严格外折与添加留出同一原件的中段监督之间保持文件数、更新、每次时距和端点目标相同。首次主指标保留全部 20 帧，另外报告状态增量相对真余差的有符号内积与能量。看到评估同原件的训练是离线归因，真正的外折部署结果独立报告。独立确认仍封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 同原件的时间迁移诊断
+
+复用已验证的强点缓存和时间留出对照。下一实验先在训练原件中拟合由观测前缀的局部速度、流动活动量和短回测误差形成的条件状态，再按原件外折检验其对剩余误差方向的预测是否优于仅用时距及运动幅值。若有独立方向收益，再将其引入同容量残差算子重训。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)

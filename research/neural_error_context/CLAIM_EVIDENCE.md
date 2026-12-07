@@ -301,3 +301,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 在真实发布强点上，回测状态的方向跨原件失配
 
 固定真实 V，观察短回测求解的自由头在留出高 12.12%，抵消直接查询分支后高 13.98%。状态增量在训练原件对齐为正，在两个留出时距都转负，留出真值的非负整窗最优比例也仅能恢复约 0.30% 和 1.38%。单种子未证明对其它表征普遍成立。 [证据和复现](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 同原件的时间迁移诊断
+
+在随机顺序、时距、窗口和参数匹配下，同原件中段训练比严格跨原件的整窗 MSE 低 13.11%，组区间 [1.49%, 16.45%]。诊断臂仍未超过发布 V，其评价端点与训练时间隔离但原件有交集。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
