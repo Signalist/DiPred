@@ -1,0 +1,105 @@
+parallel 360 physical MSE 0.001080064 seconds 2.6
+parallel 600 physical MSE 0.000446111 seconds 6.2
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 two_parallel trained and scored
+parallel 360 physical MSE 0.000921006 seconds 2.4
+parallel 600 physical MSE 0.000541404 seconds 4.0
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_parallel trained and scored
+motion_support 360 physical MSE 0.000914251 seconds 6.1
+motion_support 600 physical MSE 0.00044038 seconds 10.2
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_recurrent trained and scored
+native_k4 360 physical MSE 0.000907977 seconds 6.1
+native_k4 600 physical MSE 0.000455076 seconds 10.1
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_signed trained and scored
+motion_support 360 physical MSE 0.000838333 seconds 7.1
+motion_support 600 physical MSE 0.000440071 seconds 11.2
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_history_query trained and scored
+parallel 360 physical MSE 0.001067784 seconds 2.4
+parallel 600 physical MSE 0.000597485 seconds 4.1
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_pure_parallel trained and scored
+motion_support 360 physical MSE 0.001063716 seconds 6.0
+motion_support 600 physical MSE 0.000563583 seconds 9.9
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 six_pure_recurrent trained and scored
+parallel 360 physical MSE 0.002573964 seconds 2.4
+parallel 600 physical MSE 0.001304877 seconds 4.0
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 two_parallel trained and scored
+parallel 360 physical MSE 0.002422351 seconds 2.5
+parallel 600 physical MSE 0.001736114 seconds 4.0
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_parallel trained and scored
+motion_support 360 physical MSE 0.002435491 seconds 6.4
+motion_support 600 physical MSE 0.00169817 seconds 10.6
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_recurrent trained and scored
+native_k4 360 physical MSE 0.002484412 seconds 6.5
+native_k4 600 physical MSE 0.001718733 seconds 12.0
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_signed trained and scored
+motion_support 360 physical MSE 0.002251589 seconds 6.4
+motion_support 600 physical MSE 0.001383164 seconds 10.7
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_history_query trained and scored
+parallel 360 physical MSE 0.002553855 seconds 3.1
+parallel 600 physical MSE 0.001911345 seconds 5.1
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_pure_parallel trained and scored
+motion_support 360 physical MSE 0.002606419 seconds 6.2
+motion_support 600 physical MSE 0.001781081 seconds 11.9
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 six_pure_recurrent trained and scored
+parallel 360 physical MSE 0.001383522 seconds 3.1
+parallel 600 physical MSE 0.001662649 seconds 5.2
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 two_parallel trained and scored
+parallel 360 physical MSE 0.001499197 seconds 3.1
+parallel 600 physical MSE 0.002145548 seconds 5.2
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_parallel trained and scored
+motion_support 360 physical MSE 0.001390295 seconds 6.6
+motion_support 600 physical MSE 0.002035842 seconds 11.7
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_recurrent trained and scored
+native_k4 360 physical MSE 0.00139557 seconds 6.3
+native_k4 600 physical MSE 0.001996754 seconds 10.4
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_signed trained and scored
+motion_support 360 physical MSE 0.001350455 seconds 6.1
+motion_support 600 physical MSE 0.001862022 seconds 10.3
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_history_query trained and scored
+parallel 360 physical MSE 0.001555313 seconds 2.4
+parallel 600 physical MSE 0.002503647 seconds 5.1
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_pure_parallel trained and scored
+motion_support 360 physical MSE 0.001511235 seconds 6.1
+motion_support 600 physical MSE 0.00232056 seconds 10.1
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 six_pure_recurrent trained and scored
