@@ -458,3 +458,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用同一原件中新起点区分样本不足与误差机制失配
 
 同权重响应已证实共同加回能抑制辅助锚扰动。保持旧实测源原件和外层 Reynolds 分离，用精确不相交的训练窗累加合法监督；同预算比较完整、空回测、零 Native。若留出动态质量没有与完整物理 MSE 同步改善，再转向其它可验证误差表示。 [响应结果](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)
+
+### 等窗数区分监督来源，并保留更强独立基线
+
+先用同一缓存、同样每文件窗数及每步文件顺序，对照仅原边界、仅中间时间段以及同样窗数的混合，再与更宽训练窗结果配对。固定最强并行神经头及其同点历史查询，检查首五和末五帧的有符号对齐与误差能量。若改善主要随更难的训练目标出现，优先在同样训练覆盖下学习主干动态贡献的独立方向及可泛化边界。保留已开封实测组开发角色及 12 条封存原件。 [当前实测证据和复现](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)

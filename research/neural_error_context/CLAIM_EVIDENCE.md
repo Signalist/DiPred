@@ -277,3 +277,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 完全相同的交叉发行、原始观测和真实速度监督下，共同加回点在 480 步使旧与扩展实测整窗 MSE 分别降低 1.21% 和 1.16%，采集组配对区间均跨零。相对冻结窗均强点仍退化 0.63% 和 6.07%。无回测重训在两个面板名义更优，严格零 Native 在扩展侧相近。扩展侧包含首帧及去窗均动态误差的退化。一次种子与两个已使用开发面板限定此次结论。 [证据和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)
 
 同权重将辅助锚换为严格历史，固定坐标使预测位移从锚位移的 65.69% / 64.37% 降至 18.84% / 17.52%，两域仍使原预测的物理 MSE 增加。共同坐标实际冻结读出在 A=C 下也落后于冻结窗均强点。有符号新增信息的归因仍缺正向匹配重训结果。 [同权重响应及分解](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)
+
+### 加训原件中间窗口改善真预测，新增状态归因有限
+
+原件及更新量不变，补入训练原件上 128 个互不重叠的窗口后，三种子并行读出比冻结强点低 5.13% 和 6.28%。同覆盖无回测的收益近似，四状态相对匹配非递推在两个面板分别退化 0.51% 和改善 0.18%，区间跨零。固定同一 C 的 Native 查询重训在两面板的平均增益为 0.19% 和 −0.01%，两区间也跨零。旧实测的直接 Native 独立贡献主要来自冻结窗均点。这批资料均有开发使用史，识别到的是训练窗口及监督分布对实际泛化的影响。 [评估、强对照和实际推理](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)

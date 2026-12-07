@@ -315,3 +315,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 固定加回方案转为控制，改变训练窗口覆盖
 
 固定加回降低了辅助锚扰动，留下的输出改动在严格历史替换时对真实余差的内积为负。把当前固定加回保留作受控比较，转向补充原件内时序监督。仅用旧 16 条已评分原件的中间区间，固定每步文件顺序、训练步数和所有留出窗口。 [响应诊断](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md#同权重替换辅助锚)
+
+### 固定新的实测神经竞争方法，继续查找独立动态贡献
+
+将扩充训练窗的并行读出保留为更强实测竞争方法。新训练窗的冻结点误差更大，已观测的平均运动与均速接近，因此后续保持原件留出，以固定训练窗数的时间段替换及同窗数混合分开覆盖量和目标分布。若只存在对齐能量或窗均效应，优先改用能检验跨帧动态关系的误差状态。当前单状态和四状态的首轮证据不支持追加种子。 [三种子控制与递推](utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md)

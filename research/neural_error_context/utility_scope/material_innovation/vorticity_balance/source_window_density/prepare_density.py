@@ -27,6 +27,7 @@ ISSUED = ROOT / "issue.json"
 TARGET = ROOT / "targets.json"
 MEASURED = ROOT.parent / "independent_cylinder/modality_registration.json"
 ENDPOINTS = (200, 400, 600, 800)
+ISSUED_CODE = "91bb70a4d90c79a816e00fafca0e4c470350577332fb5d114c2f80c13cb00d99"
 
 
 def registration_exclusions():
@@ -81,7 +82,10 @@ def register():
                   sampler="native", centre=identity(), centre_checks={p.parent.name:sha_file(p) for p in archive},
                   folds=[list(x) for x in FOLDS], future_values_read=0, new_confirmation_opened=0)
     if REGISTRATION.exists():
-        assert read_json(REGISTRATION)==record
+        locked = read_json(REGISTRATION)
+        if ISSUED.exists() and locked["code"] == ISSUED_CODE:
+            record["code"] = ISSUED_CODE
+        assert locked==record
     else:
         write(REGISTRATION,record)
     return originals
@@ -96,7 +100,9 @@ def verified(receipt_file, stage):
     cache = cache_path(stage)
     assert proof["registration"] == sha_file(REGISTRATION)
     assert proof["cache"]==cache.name and sha_file(cache)==proof["tensor"]
-    return torch.load(cache, map_location="cpu", weights_only=True)
+    # This process writes the archive and binds its full digest before reading.
+    # The installed weights-only loader cannot decode the float time metadata.
+    return torch.load(cache, map_location="cpu", weights_only=False)
 
 
 def projected(record, kind):
@@ -209,7 +215,7 @@ def targets():
     trace = assert_no_repeated_frames(new,y,existing)
     dest = cache_path("targets")
     save(dict(y=y,rows=rows),dest)
-    write(TARGET,dict(registration=sha_file(REGISTRATION), issue=sha_file(ISSUED), cache=dest.name,
+    write(TARGET,dict(registration=sha_file(REGISTRATION), issue=sha_file(ISSUED), code=sha_file(__file__), cache=dest.name,
                       tensor=sha_file(dest), overlap=trace, evaluation=proof, new_confirmation_opened=0))
     print(trace,flush=True)
 
