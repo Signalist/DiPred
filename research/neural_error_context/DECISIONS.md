@@ -335,3 +335,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 同原件的时间迁移诊断
 
 短回测状态出现可测的同原件时间迁移与跨原件差别。优先构造可由合法 20 帧推断的原件间状态或尺度，并以严格原件留出、冻结 V、等容量空回测和未适应对照打分。保留同原件中段补充监督仅作诊断。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 将重点从短预测器的精度移到训练激励覆盖
+
+现有单种子方向读取、局部归一化、同能量有符号误差、短轨迹一致性均缺少强点优势。保留真实物理方向的上限。12 条可用的旧开发激励已按同一 V 发出新中段，用等数据预算比较真实条件覆盖。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)

@@ -26,7 +26,7 @@ LABELS={CENTER:"Released DiPred course",HISTORY:"Strict history", "native":"Nati
         "mismatch":"Mismatched support","source_tile_mean":"Source empirical tile mean"}
 
 
-def related_scores(data,key):
+def related_scores(data,key,comparisons=PAIRS):
     result=[]
     for view,values,metrics in views(data):
         for step in STEPS:
@@ -34,7 +34,7 @@ def related_scores(data,key):
             q=chosen.assign(clock=chosen.rate,label=chosen.arm).groupby(
                 ["domain","group","file","clock","label"],as_index=False)[list(metrics)].mean()
             have=set(q.label)
-            for a,b in PAIRS:
+            for a,b in comparisons:
                 if a not in have or b not in have:
                     continue
                 for metric in metrics:

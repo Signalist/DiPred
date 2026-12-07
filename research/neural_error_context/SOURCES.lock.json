@@ -153,6 +153,19 @@
   ],
   "neighbors": [
     {
+      "name": "Reversible Instance Normalization for Accurate Time-Series Forecasting against Distribution Shift",
+      "url": "https://openreview.net/forum?id=cGDAkQo1C0p",
+      "repository": "https://github.com/ts-kim/RevIN",
+      "commit": "fee40bc6c87cb536d048bcf1c14c4ed644b875e1",
+      "license": "MIT",
+      "use": "Related per-instance normalization and inverse mapping for distribution shift. The numerical cylinder experiment instead uses local physically observed mean flow directions and anisotropic motion scales in a residual reader after the unchanged published forecast. No external code or weights reused."
+    },
+    {
+      "name": "Reversible Residual Normalization Alleviates Spatio-Temporal Distribution Shift",
+      "url": "https://arxiv.org/abs/2604.15838v2",
+      "use": "Near-neighbor for invertible graph-based spatial normalization. The tested local velocity transformation is estimated directly from the common observed time grid. No external code or weights reused."
+    },
+    {
       "name": "Distance Matters For Improving Performance Estimation Under Covariate Shift (Roschewitz and Glocker)",
       "url": "https://openaccess.thecvf.com/content/ICCV2023W/UnCV/papers/Roschewitz_Distance_Matters_For_Improving_Performance_Estimation_Under_Covariate_Shift_ICCVW_2023_paper.pdf",
       "use": "Related source-distance diagnostic. This PDE experiment makes no confidence-based hard rejection, and tests both risk prediction across held condition pairs and physical MSE after fitted, signed velocity correction. No implementation or weights reused."

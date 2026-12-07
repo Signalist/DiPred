@@ -1,0 +1,45 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 short consistency scored
+1 short consistency scored
+2 short consistency scored
+                      arm             reference  rate  effect_pct     file_lo    file_hi  candidate_mse  reference_mse
+           legacy_law_raw         full_ensemble     1  -72.132146  -89.450146 -57.380962       0.001648       0.000957
+           legacy_law_raw         full_ensemble     2  -72.309919 -114.451599 -47.094083       0.003636       0.002110
+           legacy_law_raw         full_ensemble     0  -72.221033 -101.799437 -52.890852       0.002642       0.001534
+    legacy_law_calibrated         full_ensemble     1    0.002084   -0.264234   0.261576       0.000957       0.000957
+    legacy_law_calibrated         full_ensemble     2   -0.123870   -1.387597   0.722500       0.002112       0.002110
+    legacy_law_calibrated         full_ensemble     0   -0.060893   -0.748368   0.439681       0.001535       0.001534
+ legacy_law_window_oracle         full_ensemble     1    0.743295    0.338312   1.354383       0.000950       0.000957
+ legacy_law_window_oracle         full_ensemble     2    2.307382    1.104130   4.016900       0.002061       0.002110
+ legacy_law_window_oracle         full_ensemble     0    1.525338    0.897660   2.407088       0.001506       0.001534
+  legacy_law_block_oracle         full_ensemble     1    1.828902    0.789262   3.111092       0.000940       0.000957
+  legacy_law_block_oracle         full_ensemble     2    4.530118    2.809962   6.835612       0.002014       0.002110
+  legacy_law_block_oracle         full_ensemble     0    3.179510    2.173698   4.286343       0.001477       0.001534
+          learned_law_raw         full_ensemble     1  -42.659243  -55.297820 -34.495137       0.001365       0.000957
+          learned_law_raw         full_ensemble     2  -42.865825  -60.277671 -28.650742       0.003014       0.002110
+          learned_law_raw         full_ensemble     0  -42.762534  -55.172762 -33.901793       0.002190       0.001534
+   learned_law_calibrated         full_ensemble     1    0.060912   -0.302358   0.397778       0.000957       0.000957
+   learned_law_calibrated         full_ensemble     2   -0.880663   -2.283672   0.174565       0.002128       0.002110
+   learned_law_calibrated         full_ensemble     0   -0.409875   -1.143644   0.184725       0.001543       0.001534
+   learned_law_calibrated legacy_law_calibrated     1    0.058829   -0.389606   0.444608       0.000957       0.000957
+   learned_law_calibrated legacy_law_calibrated     2   -0.755856   -1.750693   0.064380       0.002128       0.002112
+   learned_law_calibrated legacy_law_calibrated     0   -0.348514   -0.844226   0.114192       0.001543       0.001535
+learned_law_window_oracle         full_ensemble     1    0.620820    0.195136   1.210271       0.000951       0.000957
+learned_law_window_oracle         full_ensemble     2    0.734328    0.304779   1.196742       0.002094       0.002110
+learned_law_window_oracle         full_ensemble     0    0.677574    0.268167   1.147485       0.001523       0.001534
+ learned_law_block_oracle         full_ensemble     1    1.152436    0.404072   2.212229       0.000946       0.000957
+ learned_law_block_oracle         full_ensemble     2    1.643407    0.953412   2.403940       0.002075       0.002110
+ learned_law_block_oracle         full_ensemble     0    1.397921    0.751875   2.239709       0.001511       0.001534
+          history_gap_raw         full_ensemble     1  -15.683209  -19.964945 -10.675620       0.001107       0.000957
+          history_gap_raw         full_ensemble     2   -7.276352  -12.803502  -2.625659       0.002263       0.002110
+          history_gap_raw         full_ensemble     0  -11.479780  -15.422295  -8.387358       0.001685       0.001534
+   history_gap_calibrated         full_ensemble     1   -0.174517   -1.099098   0.947726       0.000959       0.000957
+   history_gap_calibrated         full_ensemble     2    0.072497   -1.828865   1.627514       0.002108       0.002110
+   history_gap_calibrated         full_ensemble     0   -0.051010   -1.128456   0.844767       0.001534       0.001534
+history_gap_window_oracle         full_ensemble     1    1.476003    0.401719   2.783941       0.000943       0.000957
+history_gap_window_oracle         full_ensemble     2    2.042217    0.801399   3.441758       0.002067       0.002110
+history_gap_window_oracle         full_ensemble     0    1.759110    1.061875   2.408184       0.001505       0.001534
+ history_gap_block_oracle         full_ensemble     1    1.907248    0.839737   3.203091       0.000939       0.000957
+ history_gap_block_oracle         full_ensemble     2    3.587762    2.343672   4.897899       0.002034       0.002110
+ history_gap_block_oracle         full_ensemble     0    2.747505    2.042807   3.415754       0.001487       0.001534

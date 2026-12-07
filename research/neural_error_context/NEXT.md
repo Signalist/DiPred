@@ -478,3 +478,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 同原件的时间迁移诊断
 
 复用已验证的强点缓存和时间留出对照。下一实验先在训练原件中拟合由观测前缀的局部速度、流动活动量和短回测误差形成的条件状态，再按原件外折检验其对剩余误差方向的预测是否优于仅用时距及运动幅值。若有独立方向收益，再将其引入同容量残差算子重训。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 固定强点与窗数，比较替换训练激励范围
+
+使用 coverage 的新中段及原原件外折，排除任何同组或近重复评价。先做匹配窗数的观测符号头与纯场值重训，检查放宽激励覆盖能否恢复严格留出的符号对齐；仅在有方向和整窗信号时增加训练量。保留 12 条独立确认封存。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)

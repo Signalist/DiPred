@@ -305,3 +305,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 同原件的时间迁移诊断
 
 在随机顺序、时距、窗口和参数匹配下，同原件中段训练比严格跨原件的整窗 MSE 低 13.11%，组区间 [1.49%, 16.45%]。诊断臂仍未超过发布 V，其评价端点与训练时间隔离但原件有交集。 [结果与隔离登记](utility_scope/material_innovation/vorticity_balance/released_point_context/RESULTS.md)
+
+### 短预测准确不等于残差符号可迁移
+
+固定真正发布 V，放开每个时空块真值符号后，Native 正交方向有 13.88% 的离线上限，单一合法输入全窗放大不能兑现。学得的短辅助器将原件留出短四步误差降低 50.91%，其有符号残差与直接匹配均未改善完整物理预测。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)
