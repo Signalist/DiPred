@@ -1,0 +1,18 @@
+{
+  "max_screen": 12,
+  "max_candidates": 3,
+  "wall_screen_seconds": 300,
+  "high_tier_seconds": 1200,
+  "high_tier_rule": "If optimization has not stabilized, allow both matched arms 4x the screen wall time; exact sufficient-statistic solves use all observations once.",
+  "max_single_gpu_hours": 1.8,
+  "max_total_wall_hours": 3,
+  "storage_cap_gib": 32,
+  "api_calls": 0,
+  "confirmation_seeds_if_stochastic": [
+    42,
+    7,
+    109
+  ],
+  "confirmation_max_gpu_minutes": 45,
+  "benchmark": "A100 warm-up test, batch two. 0.287 s native with direct, 0.583 s all point heads, 0.354 s for two further retrospective releases. Exact fit and validation are timed separately from shared feature preparation."
+}

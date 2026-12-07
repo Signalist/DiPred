@@ -1,0 +1,12 @@
+# AutoResearch PDE program
+
+The active coding agent executes the experiment loop from karpathy/autoresearch program.md at the commit in SOURCES.lock.json. The upstream project supplies an agent-directed Git workflow. Its prepare.py and train.py demonstrate immutable evaluation and editable training respectively. Here the data plane is DiPred, the unit of evaluation is a complete original trajectory, and the model entry point is train.py. We use Sakana's parent/child experiment journal to retain negative results.
+
+1. Verify the source lock, TS parent, charter, budgets, and input receipts. Establish the source validation baseline before changing the candidate. Record the strongest measured comparator and its release identity.
+2. Work on the separate experiment worktree. Inner-loop edits are restricted to train.py and models/. Commit the single mechanism change before invoking the runner. Seal registered sources and evaluation before reading scores.
+3. Run python loop.py with an experiment ID, parent and registered hypothesis. It records the exact command, return code, raw console output, artifact directory, wall time, software, and frozen hashes before/after. An exception or timeout has missing score. Source selection alone can affect the decision.
+4. Read the per-file, per-condition and aggregate rows. Append a keep, discard, crash or blocked decision, the counterexplanation, and the next experiment. Retain all commits, logs and failures. A negative mechanism comparison is evidence.
+5. Allow promotion for a material complete-field gain over the source-locked strongest baseline (target 2% or more), or for one diagnostic comparison with a matched counterfactual. At most three candidate families. Confirm the strongest eligible P by the source-only rule, and freeze the signed, masked and pure-history contrasts even if there is no P promotion. Freeze all D arms before opening outer or transfer data. Do not tune after opening.
+6. Stop a branch when the matched alternative explains its gain or additional work only offers small parameter changes. Retain the existing champion when it wins. Reproduce final forecasts from X, compare matched and same-weight backbone interventions and recompute scores. Run budgets are finite. No external publication, data transmission, commercial compute, or language training.
+
+Replay from the campaign directory with source env.sh. decisions.md and results.tsv record the commands used in sequence.
