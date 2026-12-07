@@ -1,0 +1,20 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "1.14.0a0+44dac51",
+  "cuda": "12.0",
+  "cudnn": 8700,
+  "python": "3.8.10",
+  "h5py": "3.11.0",
+  "numpy": "1.22.2",
+  "pandas": "1.5.2",
+  "xgboost": "1.7.1",
+  "protocol_batch": 5,
+  "seed_weights": [
+    42,
+    7,
+    109
+  ],
+  "head_parameters": 4732,
+  "source_commit": "4da89ba68b6af27dce325e604db9dea4da7ebf8d",
+  "sample_units": "physical velocity; MSE = velocity squared"
+}

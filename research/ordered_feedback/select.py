@@ -31,7 +31,7 @@ def main():
             threshold_ref=overall.groupby('file').mse.mean().mean()
         choices[protocol]=ranked[protocol] if candidates[ranked[protocol]]<.97*threshold_ref else 'reference'
     pd.DataFrame(scores).to_csv(RESULT/'selection-scores.csv',index=False)
-    paths=['head.py','train.py','stream.py','base.py','measure.py','protocol.json','source-lock.json','fork.py','external.py','transfer-lock.json','confirm.py','legacy_scale.py','results/stack-normalizer.json','results/pulse-training/decision.json','pulse_train.py']
+    paths=['head.py','train.py','stream.py','base.py','measure.py','protocol.json','source-lock.json','fork.py','archive.py','results/denominators.json','external.py','transfer-lock.json','confirm.py','legacy_scale.py','results/stack-normalizer.json','results/pulse-training/decision.json','pulse_train.py']
     save(HERE/'candidate-lock.json',dict(source_commit=read(HERE/'source-lock.json')['commit'],code={p:sha((HERE/p).read_bytes()) for p in paths},
         references=refs,selected=choices,source_best_new=ranked,primary='ordered',controls=ARMS,checkpoints=weights,replicates=SEEDS,
         primary_panel='locked12',replication_panel='historical22',thresholds=read(HERE/'protocol.json')['success'],

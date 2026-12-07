@@ -16,7 +16,7 @@ def metrics(d):
     f['tail']=d[d.block>=7].groupby(ix).mse.mean()
     f['first20']=d[d.block==1].groupby(ix).mse.mean()
     f['unstable']=a.failed.max()
-    assert np.isfinite(f.to_numpy()).all()
+    assert np.isfinite(f.to_numpy(dtype=float)).all()
     np.testing.assert_allclose(f.mse,f['mean']+f.dynamic,atol=3e-10)
     np.testing.assert_allclose(f.ref_mse-f.mse,f.A-f.Q,atol=3e-10)
     return f.reset_index()
@@ -40,7 +40,7 @@ def main():
         folder=RESULT/role
         for path in sorted(folder.glob('*-blocks.csv.gz')):
             name=path.name[:-len('-blocks.csv.gz')]
-            parts=name.split('-');proto,arm=parts[:2];seed=int(parts[2]) if len(parts)==3 else 42
+            parts=name.split('-');proto,arm=parts[:2];seed=int(parts[2]) if len(parts)==3 else int(read(folder/(name+'-cost.json'))['seed'])
             d=pd.read_csv(path)
             frame=folder/(name+'-frames.csv.gz')
             fx=pd.read_csv(frame,usecols=['file','start','channel','frame','mse'])

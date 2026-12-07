@@ -8,6 +8,8 @@ class Bases:
     def __init__(self):
         self.e = Engine(42)
         self.long_heads = {k:load_net_fit(k,42) for k in ('free_fresh','split')}
+        self.engines = {42:self.e}
+        self.extra_heads = {}
         self.aff = {}
         self.legacy = None
 
@@ -16,6 +18,15 @@ class Bases:
         if method.endswith('_reset'):
             method = method[:-6]
             x,j = h,0
+        import re
+        match=re.fullmatch(r'(.+)_s(42|7|109)',method)
+        if match:
+            kind,seed=match.group(1),int(match.group(2))
+            if seed not in self.engines:self.engines[seed]=Engine(seed)
+            key=(kind,seed)
+            if kind in ('free_fresh','split','strong_free','strong_split','corr_refit') and key not in self.extra_heads:
+                self.extra_heads[key]=load_net_fit(kind,seed)
+            return self.engines[seed].step(x,h,j,kind,self.extra_heads.get(key))[-1]
         if method.startswith('affine'):
             if method not in self.aff:
                 from predict_prefix import Predictor

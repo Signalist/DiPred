@@ -6,6 +6,8 @@ from .base import Bases
 from .measure import dataset, replay, save_tables
 
 def run(roles):
+    if any(role!="selection" for role in roles) and not (HERE/"candidate-lock.json").exists():
+        raise RuntimeError("Confirmation requires the candidate lock")
     provider=Bases()
     for role in roles:
         data,rows=dataset(role)
@@ -28,6 +30,7 @@ def run(roles):
         for p in (RESULT/'selection').glob('*-blocks.csv.gz'):
             if len(p.name.split('-'))!=3:continue
             protocol,method,_=p.name.split('-')
+            if method not in BASES+EXTRA_B:continue
             s=pd.read_csv(p).groupby('file').mse.mean().mean()
             frames.append((protocol,method,s))
         d=pd.DataFrame(frames,columns=['protocol','method','mse']).sort_values(['protocol','mse'])

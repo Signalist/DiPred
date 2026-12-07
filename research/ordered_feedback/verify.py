@@ -33,6 +33,21 @@ def main():
     assert not torch.equal(b.h,x)
     torch.testing.assert_close(b.h,uv[:,:,20:40])
     torch.testing.assert_close(p[:,:,:20],published)
+    class Inspect:
+        def __init__(self):self.calls=[]
+        def __call__(self,h,b,j,feedback,issued,prev_history,state):
+            self.calls.append((h.clone(),None if feedback is None else feedback.clone()))
+            return torch.full_like(b,.003),(h[:,0,0].clone(),)
+    aw,bw=Inspect(),Inspect()
+    sa,sb=Stream(base,'simple','A',x,aw),Stream(base,'simple','B',x,bw)
+    pa,pb=sa.issue(),sb.issue()
+    y=uv[:,:,20:40]
+    sb.reveal(y)
+    sa.issue();sb.issue()
+    assert aw.calls[0][1] is bw.calls[0][1] is aw.calls[1][1] is None
+    torch.testing.assert_close(aw.calls[1][0],pa,atol=0,rtol=0)
+    torch.testing.assert_close(bw.calls[1][0],y,atol=0,rtol=0)
+    torch.testing.assert_close(bw.calls[1][1],y-pb,atol=0,rtol=0)
     m=read(RESULT/'reference.json')['B']
     fields=tape(base,'selection','B',m,d,rows)[:1].cuda()
     s=Stream(base,m,'B',x,load_head('B','ordered',42))
@@ -43,6 +58,6 @@ def main():
         torch.testing.assert_close(s.last_base,fields[:,j],atol=2e-5,rtol=1e-5)
         s.reveal(uv[:,:,20+20*j:40+20*j])
     save(RESULT/'interface-audit.json',dict(mean318_replay_max=diff,b_reference_live_vs_tape_by_block=deltas,
-        first20_A_B_max=float((p[:,:,:20]-published).abs().max()),self_feedback=True,
+        first20_A_B_max=float((p[:,:,:20]-published).abs().max()),self_feedback=True,actual_published_error_checked=True,
         rejects_blind_reveal=True,rejects_partial_double_and_early_issue=True,publication_copy=True))
 if __name__=='__main__':main()

@@ -33,7 +33,7 @@ for k in range(9):
 | P0 / P1 / P2 / stack | B 的真实上一窗、之前发行的原始场；P1/P2 可在揭示后在线拟合；stack 根据此前兑现的组合误差选权 | cross_backbone_residual 的空间岭、causal_amplitude 和 realized_gain 的源锁。发布所需历史归一化随本目录归档 |
 | ordered / direct / mean / shuffle / raw_pair / mask / phase / spatial | 在上述协议分别选定的参照上学习。初块用缺失标记，A 使用上一出版窗相对其输入的位移。B 在揭示后计算真实误差；所有 B 方法都有相同的当前实际观测 | results/checkpoints。每种输入独立训练，共用初始化种子、更新次数、数据、损失、空间卷积和参数量 |
 
-`raw_pair` 提供当前实测和前次发行的原始有序张量，两者足以逐点还原误差。`mask` 把额外槽位换成已有观测。`mean` 只保留误差的块内时间平均，保持空间栅格。`shuffle` 用随轨迹和块变化的联合置换破坏时间顺序。`phase` 循环改变时间起点，`spatial` 对完整误差做空间循环错位，仅作重训负对照。空间操作保留单帧能量。主方法从所有时间通道学习 3×3 场编码及状态传播。直接头从同一套历史编码平行读出所有滞后，匹配训练信息和参数量。B 各方法的下一块输入都是上一块实测；其实际出版误差由自己的输出产生。
+`raw_pair` 提供当前实测和前次发行的原始有序张量，两者足以逐点还原误差。`mask` 把额外槽位换成已有观测。`mean` 只保留误差的块内时间平均，保持空间栅格。`shuffle` 用随轨迹和块变化的联合置换破坏时间顺序。`phase` 循环改变时间起点，`spatial` 对完整误差做空间循环错位，仅作重训负对照。空间操作保留单帧能量。主方法从所有时间通道学习 3×3 场编码及状态传播。两个模型均有 4,732 个可训练参数。直接头从同一套历史编码平行读出所有滞后，匹配训练信息和参数量。B 各方法的下一块输入都是上一块实测；其实际出版误差由自己的输出产生。
 
 A 前 12 轮从既有参照路径初始化，后两轮在每个候选完整九块的实际闭环上训练。B 的冻结参照可以逐轨迹重用，因为刷新输入相同，其历史专家依赖自身发布和真值；新头在全部 14 轮按自己的真实发行误差推进。每个小批次完整走九窗再更新一次，常规训练截断跨块梯度。源分叉引出的梯度探针另运行，通过冻结主干的可微 sample 和 SimpleRes 反传至当前出版场，另用同损失的截断组配对。[推理与揭示](stream.py) · [匹配头](head.py) · [训练](train.py) · [传播探针](pulse_train.py)
 
@@ -46,6 +46,7 @@ source research/ordered_feedback/env.sh
 python -m research.ordered_feedback.register
 python -m research.ordered_feedback.external
 python -m research.ordered_feedback.baseline selection
+python -m research.ordered_feedback.archive selection
 python -m research.ordered_feedback.train B 42 7 109
 python -m research.ordered_feedback.train A 42 7 109
 python -m research.ordered_feedback.train Bstatic 42 7 109
@@ -54,9 +55,11 @@ python -m research.ordered_feedback.fork selection
 python -m research.ordered_feedback.pulse_train
 python -m research.ordered_feedback.select
 python -m research.ordered_feedback.baseline locked12 historical22 cylinder7
+python -m research.ordered_feedback.archive locked12 historical22 cylinder7
 python -m research.ordered_feedback.confirm locked12 historical22 cylinder7
 python -m research.ordered_feedback.fork locked12 historical22 cylinder7
 python -m research.ordered_feedback.summarize
+python -m research.ordered_feedback.report_tables
 ```
 
 场以各自物理起点连续运行。圆柱数据为五段连续的真实传感记录，接成单一 200 帧物理序列后才调用同一个推理实例；九个预测块之间的状态保持连续。源文件清单记录全轨迹及起点哈希。训练 41 文件各一个源起点；源验证五文件、两组历史评估 12/22 文件各两个起点；外域七文件各一个起点，限 dt 0.02。源与各组以整文件隔离，旧开发使用情况和主干清单另外标注。[来源锁](source-lock.json) · [圆柱登记](transfer-lock.json) · [旧来源和别名核查](../long_residual_innovation/results/sources.json)
