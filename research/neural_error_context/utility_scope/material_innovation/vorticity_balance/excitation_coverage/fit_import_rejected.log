@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "fit_coverage.py", line 8, in <module>
+    from coverage_data import LOAD_FIELDS,POOLS,ROOT,additional,catalog,indices,join,partition
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/excitation_coverage/coverage_data.py", line 10, in <module>
+    from issue_broader_settings import RECEIPT,REGISTER,TARGET,cache
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/issue_broader_settings.py", line 11, in <module>
+    from issue_released import REGISTER as EXISTING, ISSUE as PREV_ISSUE, TARGET as PREV_TARGET, verified
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/released_point_context/issue_released.py", line 12, in <module>
+    from fit_numerical import train_windows
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/numerical_window_density/fit_numerical.py", line 8, in <module>
+    from calibrate import coefficients, sufficient
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/training_window_factor/calibrate.py", line 8, in <module>
+    from canonical_fields import source
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/anchor_coordinate/canonical_fields.py", line 9, in <module>
+    from fit_signed_state import FOLDS, BASE, PURE, anchors
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/piv_signed_utility/fit_signed_state.py", line 11, in <module>
+    from fit_coverage import records
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/excitation_coverage/fit_coverage.py", line 8, in <module>
+    from coverage_data import LOAD_FIELDS,POOLS,ROOT,additional,catalog,indices,join,partition
+ImportError: cannot import name 'LOAD_FIELDS' from partially initialized module 'coverage_data' (most likely due to a circular import) (/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/excitation_coverage/coverage_data.py)

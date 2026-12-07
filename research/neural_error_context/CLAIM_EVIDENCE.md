@@ -309,3 +309,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 短预测准确不等于残差符号可迁移
 
 固定真正发布 V，放开每个时空块真值符号后，Native 正交方向有 13.88% 的离线上限，单一合法输入全窗放大不能兑现。学得的短辅助器将原件留出短四步误差降低 50.91%，其有符号残差与直接匹配均未改善完整物理预测。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)
+
+### 训练激励覆盖带来可复现但有范围限制的收益
+
+在相同窗口数和物理时距下，宽覆盖使不同激励原件中段的有符号头和无回测头分别下降 8.60% 与 8.70%。后者相对 V 的按原件区间跨零。原激励端点即使加入匹配时间覆盖，空回测头仍高出 V 8.74%。固定直接 A 后的递推相对同信息非递推在原端点高 5.21%。神经幅值头接近源时距标量，正交场增量在四个面板继续增加误差。证据来自原件和 Reynolds 组留出的开发数据，独立确认保持封存。 [结果、反例与原始数据](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)

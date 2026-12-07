@@ -482,3 +482,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 固定强点与窗数，比较替换训练激励范围
 
 使用 coverage 的新中段及原原件外折，排除任何同组或近重复评价。先做匹配窗数的观测符号头与纯场值重训，检查放宽激励覆盖能否恢复严格留出的符号对齐；仅在有方向和整窗信号时增加训练量。保留 12 条独立确认封存。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)
+
+### 隔离可观察可信度的增量信息
+
+宽覆盖直接头在较宽激励原件中段有训练覆盖收益。源时距标量已解释本轮神经可信度效应，正交有符号自由场也未在匹配对照中获益。复用冻结 V、按原件交叉拟合的直接头和现有四面板。先用外层训练内的分组留出，检验同一观测窗内的短误差重复性是否帮助识别未来物理修正效用。保留已知时距、误差能量、错位符号与错开时间的匹配对照。继续保持独立确认封存。 [已完成证据与复现](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)

@@ -339,3 +339,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 将重点从短预测器的精度移到训练激励覆盖
 
 现有单种子方向读取、局部归一化、同能量有符号误差、短轨迹一致性均缺少强点优势。保留真实物理方向的上限。12 条可用的旧开发激励已按同一 V 发出新中段，用等数据预算比较真实条件覆盖。 [结果、证据与复现](utility_scope/material_innovation/vorticity_balance/observed_regime_transfer/RESULTS.md)
+
+### 保留激励覆盖对照，归档本轮追加的动态状态
+
+等量宽激励在较宽原件中段优于窄覆盖。第二种时间覆盖在三种子后相对原四中段仍有不确定性，且未解决发布强点差距。固定 A 后的递推及条件正交自由场均未通过匹配控制。保留源训练时距标量作为诚实的幅值基线，以及逐窗真值幅值作为诊断。下一次判断合法可观测的误差重复性是否能预测修正效用，再决定训练新头。 [本轮记录](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)
