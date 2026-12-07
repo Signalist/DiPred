@@ -349,3 +349,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 合法首帧方向的正结果及整窗边界
 
 首帧相对强直接点改善 35.83%、21.54%，旧 Poitiers 亦低 16.30%。同能量比较、局部正交补说明速度方向超出时距固定系数。真实传递多由起始几个物理提前量保留。简单源拟合持续性胜过运动，当前学习传播仍增加整窗误差。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)
+
+### 首状态的短时空间贡献与首帧训练冲突
+
+同首帧同容量下，原及扩展实测快档第 2–5 帧比等能量运动低 4.28%、3.06%，慢档低 1.09%、0.95%。物理时距相对帧索引整窗两区间跨零。相同输入的联合源拟合比这组神经模型整窗约低 0.49%、0.48%，去均动态优势也在联合参照。误差差分积分相对匹配错时不足 0.1%。等能量真实首余差在 0.12 秒内保留 10.09%–20.19% 的离线效用。把后续帧梯度接到同一个直接输出首帧的表示使两面板首帧 MSE 增 36.17%、56.32%，且整窗跨面板不一致。证据限于已用实测和旧 Poitiers，独立确认继续封存。 [完整配对和复现](utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md)

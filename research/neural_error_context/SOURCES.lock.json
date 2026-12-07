@@ -387,5 +387,26 @@
       "report_sha256": "368960b8a36b0713831f5532426787a908cb116fc61b651fe2c87c86a6743c74",
       "use": "Checked report; Re 100 and field of view exclude it from comparable measured transfer"
     }
+  ],
+  "physical_horizon_neighbors": [
+    {
+      "title": "Poseidon: Efficient Foundation Models for PDEs",
+      "publication": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/84e1b1ec17bb11c57234e96433022a9a-Abstract-Conference.html",
+      "repo": "camlab-ethz/poseidon",
+      "commit": "b8fa28f59bd7f7673323f28d11a12c6f3a215c61",
+      "path": "scOT/model.py",
+      "sha256": "10a3dcd29e26f65e953ee7d69af022347d4ce25565f9959b82f24b3c92c3a2a1",
+      "lines": [
+        143,
+        160
+      ],
+      "license": "No repository-wide license in the pinned root. Model file identifies inherited Apache-2.0 Transformers and MIT ConvNeXt code.",
+      "adoption": "Verified lead-conditioned affine maps and all-to-all pairing as prior work. Independently implemented a matched lead-coordinate contrast in a fixed-DiPred residual head. No third-party code or weights used."
+    },
+    {
+      "title": "Learning PDE Solution Operator for Continuous Modeling of Time-Series",
+      "publication": "https://arxiv.org/abs/2302.00854",
+      "adoption": "Verified continuous-time operator as prior art. Current model remains a discrete 20-frame corrector and evaluates only registered physical instants. No third-party code or weights used."
+    }
   ]
 }

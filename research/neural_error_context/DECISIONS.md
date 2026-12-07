@@ -379,3 +379,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留首帧估计和源持续基线，归档当前学习传播
 
 三个种子与旧 Poitiers 均显示早期点改善。正确短回测没有超过等容量运动和错配。合法初值对共同物理下一帧仍有价值，源拟合持续性取得小幅完整收益；学习传输及边界差递推不支持当前推进。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)
+
+归档当前物理提前量读出和观测误差差分积分作为直接的匹配参照。合法首状态在后续前几帧的改善可复验，但按秒数共享未获得完整窗口独立优势。等能量真值诊断支持仍有方向余量。对共享物理首输出直接施加后续梯度导致明显首帧代价，而且同首帧条件下原面板的后续效果未跨扩展面板。推进由相同合法输入生成的独立空间隐状态，保留强联合源拟合与同容量直接头。 [结果和复现](utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md)

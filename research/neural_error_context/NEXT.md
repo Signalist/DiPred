@@ -522,3 +522,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 学习短物理提前量时超过源拟合持续性
 
 保持已验证首帧点及完整逐提前量源方向为强参照。在实际 0.02、0.04 秒采样和相同原件留出中，匹配按物理时间共享与按帧索引共享的并行读出，明确短时方向能否超出已发源系数。独立确认保持封存。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)
+
+### 将服务后续的隐状态与首帧输出分开
+
+固定已发神经首帧与强直接序列。以独立多通道空间状态接受第 2–20 帧梯度，同始点比较等容量直接读出、对齐首态与等能量替代。用完全相同的全窗 MSE、源联合比较、两个采样间隔和原件留出判断独立状态是否保留后续收益，同时排除首帧退化这一代价。先以实际共同 0.04–0.12 秒区分方向与能量，再判断是否需要进入全窗跨设施验证。封存 12 条独立确认。 [实现、配对和复现](utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md)

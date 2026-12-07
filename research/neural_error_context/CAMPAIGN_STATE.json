@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "A group-held learned first-frame vector materially improves both used measured panels and the older Poitiers first-frame replay. Its learned effect partly lies outside the legal four-axis span. Matched motion and mispaired support reproduce the first gains. Learned subsequent propagation underperforms the first-only correction; an honest source-fitted persistence diagnostic has a small positive effect at short physical leads.",
+  "phase": "In measured 20-frame forecasts, the held-out first-state vector has short-lead value against matched motion. Physical/query indices are equivalent on the full horizon, and the joint source baseline is stronger. Offline matched-energy true directions improve the early horizon. Backpropagating later MSE to a shared first-frame vector degrades first-frame accuracy and does not replicate its later advantage on the expanded panel.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Train a learned short-physical-horizon boundary decoder and a matched parallel control against the full source-fitted persistence and coefficient references. Align sharing by actual physical lead or by frame index under the same natural observation clocks. Continue to hold 12 confirmation originals sealed.",
+  "next_experiment": "Keep the legal first point and train an independently emitted spatial state for future error correction. Use the same complete MSE, fixed direct baseline, explicit identity or equal-capacity direct matched control, zero-initialized residual readout and the same source joint benchmark. Test whether task-specific state gradients can avoid the measured first-output conflict. Keep the 12 confirmation originals sealed.",
   "temporal_expert_calibration": {
     "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
     "updates": 109440,
@@ -2973,5 +2973,65 @@
       23.39178,
       12.18035
     ]
+  },
+  "physical_horizon_state": {
+    "results": "utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md",
+    "field_seeds": [
+      42,
+      7,
+      109
+    ],
+    "updates": 34560,
+    "score_unit": "m2/s2",
+    "panels": [
+      "measured_original",
+      "measured_expanded"
+    ],
+    "physical_whole_vs_simple_percent": [
+      44.35215,
+      33.79401
+    ],
+    "physical_whole_vs_frozen_direct_percent": [
+      1.88682,
+      0.62787
+    ],
+    "physical_whole_vs_joint_source_percent": [
+      -0.49001,
+      -0.48485
+    ],
+    "physical_lag1_vs_motion_percent": [
+      0.60942,
+      0.40209
+    ],
+    "early2to5_vs_motion_fast_percent": [
+      4.2793,
+      3.06277
+    ],
+    "early2to5_vs_motion_slow_percent": [
+      1.09372,
+      0.94695
+    ],
+    "signed_integration_vs_parallel_percent": [
+      0.10534,
+      0.07095
+    ],
+    "true_matched_energy_short_fast_percent": [
+      10.09041,
+      12.11552
+    ],
+    "true_matched_energy_short_slow_percent": [
+      18.23665,
+      20.18502
+    ],
+    "all_credit_vs_cut_percent": [
+      0.43942,
+      -0.80762
+    ],
+    "all_credit_vs_cut_first_percent": [
+      -36.17177,
+      -56.32048
+    ],
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0
   }
 }
