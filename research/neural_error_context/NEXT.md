@@ -368,3 +368,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用窗均冻结对照分离后续残差动态
 
 新增固定窗均竞争参照已核验在同一实测设施跨三种子有效。下一项先从已有数值与实测开发域识别原生 DiPred 与纯历史的相对失效区间，要求同几何、清晰物理时距；在固定窗均的前提下直接检验自由演化所需的可预测信号和错误保留时间。根据原件留出结果再决定动态模型训练或材料转移。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)
+
+### 以强基线确定动态误差的可辨识时距
+
+先核对相同几何下原生与强历史何时发生可观测条件差异，并对快慢时距做真实物理时间匹配。将训练内的高收益与留出方向、强数值底座上的退化同时纳入设计。为新状态优先寻找在强底座之后、相对真正无主干重训和匹配直接读出仍能识别的动态量。保留独立确认封存。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)

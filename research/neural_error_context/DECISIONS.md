@@ -227,3 +227,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留窗均点场为竞争方法，暂停加深当前切向读出
 
 在同一实际强历史响应之外，固定对齐条件导数未获得净时序改善。最终场窗均确认了可测的 Native 贡献。该入口有三次历史预测的成本，作用集中在窗均，保留为竞争方法和分离动态作用的参照。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)
+
+### 归档当前双向状态，不以弱底座数值收益晋级
+
+匹配全窗并行与单向并未输给双向。只用实测监督仍出现明显样本外退化。保留稳健的实测窗均点竞争方法，将跨域收益和加入动态状态的失败分开记录。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)

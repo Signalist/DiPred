@@ -1,0 +1,15 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+         scope split              arm  effect_pct    file_lo   file_hi     align   energy
+      measured   fit           actual   27.401667  23.160582 30.219303  0.000451 0.000217
+      measured   fit oracle_amplitude   27.665082  23.580222 30.399458  0.000451 0.000217
+      measured  held           actual  -13.626718 -16.512413 -9.090355  0.000049 0.000166
+      measured  held oracle_amplitude    1.458820   0.860740  2.511236  0.000049 0.000166
+         mixed   fit           actual   -5.180561  -7.538284 -2.724866  0.000073 0.000117
+         mixed   fit oracle_amplitude    2.186822   1.718028  2.669994  0.000073 0.000117
+         mixed  held           actual  -15.006849 -19.397221 -9.636094  0.000027 0.000155
+         mixed  held oracle_amplitude    0.857847   0.621648  1.106449  0.000027 0.000155
+strong_numeric   fit           actual    6.478250   4.813871  7.965758  0.000101 0.000046
+strong_numeric   fit oracle_amplitude    6.706741   5.114019  8.112569  0.000101 0.000046
+strong_numeric  held           actual   -6.840546  -8.561401 -4.612711 -0.000016 0.000043
+strong_numeric  held oracle_amplitude    0.442684   0.189824  0.846646 -0.000016 0.000043

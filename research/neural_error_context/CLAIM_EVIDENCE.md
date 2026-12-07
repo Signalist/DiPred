@@ -191,3 +191,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 匹配纯历史响应后的主干贡献
 
 相同扰动的条件导数有额外可达余量，实际读出不及最终点场。三个种子的只修窗均版比同容量、同为窗均重训的真零主干低 0.883% [0.664%, 1.124%]，比同方向源拟合标量低 0.329%。去窗均动作未改善冻结强历史。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)
+
+### 窗均转移与双向动态状态
+
+被冻结的实测窗均头在实测原文件低 0.97%，数值转移仅低 0.10%，区间跨零。数值弱底座上的双向整窗降幅 43.53% 仍落后旧强点。改用强数值动态底座并重训后，数值整窗恶化 7.15%、动态恶化 17.12%，实测仍恶化 4.54%。 [实验包和复现](utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md)

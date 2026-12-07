@@ -2099,5 +2099,24 @@
     "history_passes": 266,
     "new_confirmation_opened": 0,
     "disposition": "RETAIN_MATCHED_POINT_MEAN_AS_COMPETITOR_DYNAMICS_UNRESOLVED"
+  },
+  "residual_smoothing": {
+    "results": "utility_scope/material_innovation/vorticity_balance/residual_smoothing/RESULTS.md",
+    "scope": "previously used paired-condition measured and numerical, 16 originals each, two cadences, three group folds",
+    "measured_frozen_mean_gain_pct": 0.971424,
+    "numerical_frozen_mean_transfer_gain_pct": 0.097401,
+    "mixed_bidir_vs_measured_mean_gain_pct": -9.970262,
+    "mixed_bidir_vs_weak_numerical_mean_gain_pct": 43.532472,
+    "mixed_bidir_vs_numerical_archived_full_gain_pct": -126.1499,
+    "measured_only_bidir_vs_measured_mean_gain_pct": -9.05333,
+    "stronger_numeric_anchor_bidir_vs_numerical_mean_gain_pct": -7.150275,
+    "stronger_numeric_anchor_bidir_vs_measured_mean_gain_pct": -4.544727,
+    "measured_only_true_amplitude_vs_frozen_dynamics_gain_pct": 1.45882,
+    "new_models": 36,
+    "training_updates": 11520,
+    "added_native_denoises": 16,
+    "history_passes": 144,
+    "new_confirmation_opened": 0,
+    "disposition": "ARCHIVE_SMOOTHER_OVERFIT_AND_ANCHOR_FAILURE_RETAIN_MEASURED_MEAN_ONLY"
   }
 }
