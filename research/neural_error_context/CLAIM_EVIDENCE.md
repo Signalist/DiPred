@@ -243,3 +243,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 相同时距的几何监督外推
 
 普通圆柱冷折相对冻结强点整窗高 16.27%，共同物理十点高 15.02%。保持共同九时点，真实前一余差的动态上限为 31% 至 37%，上一合法动作不超过 1.2%。匹配解码无法形成独立隐状态优势。四条源原件相对零条改善 15.05%，相对冻结点的区间跨零。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)
+
+### 冷几何的真实观测回测与相对效用
+
+有符号回测递推在普通圆柱冷折比强点高 35.44%，共同时刻高 28.34%，且不及错配、原观测与并行版本。同刻配对可信度差的回归比错配无明确增益，真值选择两条固定轨迹的整窗上限只有 +0.095%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)

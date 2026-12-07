@@ -279,3 +279,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档现有冻结并行状态的几何转移主张
 
 保留同几何配平与四个源原件恢复的大部分误差证据。归档使用尺度修补现有模型就能转移的主张。未见几何的合法状态方向辨识是主要缺口，纯粹增加字段维度或再改原来配平系数缺乏依据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)
+
+### 归档当前相邻回测递推和两个强点的整体选择
+
+源内早期信号未在长端点或冷几何重现。停止当前状态和二点选择的扩种子或改阈值。保留强冻结点及匹配配平头，优先寻找原固定候选库之外的合法时空修正方向。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)

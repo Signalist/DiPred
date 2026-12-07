@@ -422,3 +422,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 跨几何辨别合法观测内误差方向
 
 先用 `source env.sh` 和 `python score_cold_probe.py` 核对冷普通圆柱的合法状态读出。下一项采用外层整几何留出的同目标余差监督，让短观测内真实回测误差条件化一个从头学习的有符号状态更新。对照相同原始观测内容、按时间打乱的回测对应及无回测重训。如只能恢复实测内的调幅，保留冻结强点作为竞争参照并停止该弱机制。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/COLD_GEOMETRY_RESULTS.md)
+
+### 同几何内配准主干有效与失效条件
+
+先通过 `source env.sh` 和 `python audit_conditional_utility.py` 核对配对误差与强点选择余量。优先在现有授权档中按物理采集条件预登记同几何主干强弱组，并联合验证冻结强点与严格历史；以已实际发报的局部 Native 独立方向投影与空间或错时保持能量对照，筛选可监督的非组合方向。原 12 条封存保持封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_error_transition/RESULTS.md)

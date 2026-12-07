@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "score_observed_transition.py", line 101, in <module>
+    main()
+  File "score_observed_transition.py", line 92, in main
+    plots(q)
+  File "score_observed_transition.py", line 74, in plots
+    assert a.index.tolist()==list(range(1,21)) and set(a)==set(LABELS)
+AssertionError
