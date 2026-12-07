@@ -187,3 +187,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 局部符号同目标与逐帧时钟
 
 同一个当前窗口中，两次合法前缀回测的同目标交互在 300 步后相对匹配边际特征的整窗降幅仅 0.00025%。逐帧局部动作在同纠正空间下扩大 1.56% 的真值辅助余量，但相对四帧同容量重训的真实误差高 0.027%。纯历史方向逐帧余量更大。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)
+
+### 匹配纯历史响应后的主干贡献
+
+相同扰动的条件导数有额外可达余量，实际读出不及最终点场。三个种子的只修窗均版比同容量、同为窗均重训的真零主干低 0.883% [0.664%, 1.124%]，比同方向源拟合标量低 0.329%。去窗均动作未改善冻结强历史。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)

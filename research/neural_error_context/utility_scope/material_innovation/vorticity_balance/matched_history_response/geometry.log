@@ -1,0 +1,32 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+fold 0 scored
+fold 1 scored
+fold 2 scored
+   mode                   arm            reference  effect_pct   file_lo   file_hi
+dynamic        common_history               common   11.349360 10.415449 12.278266
+dynamic         common_native               common   11.569157 10.925469 12.264677
+dynamic         common_native       common_history    0.247936 -0.976382  1.430351
+dynamic common_native_history       common_history    9.478517  8.905810 10.007770
+dynamic common_native_history        common_native    9.253524  8.471694  9.969648
+dynamic  common_history_twice       common_history    8.253201  7.605671  8.951998
+dynamic common_native_history common_history_twice    1.335541  0.415946  2.117766
+dynamic  history_native_point       common_history   10.613919 10.058917 11.162325
+dynamic    point_then_tangent history_native_point    8.578015  8.127831  8.984349
+dynamic    point_then_history history_native_point    7.271735  6.718434  7.929549
+dynamic    point_then_shifted history_native_point    8.490287  8.115074  8.942023
+dynamic    point_then_tangent   point_then_history    1.408719  0.602399  2.066458
+dynamic    point_then_tangent   point_then_shifted    0.095868 -0.539900  0.652311
+   full        common_history               common   10.684922  9.636686 11.802970
+   full         common_native               common   10.933495 10.493444 11.480191
+   full         common_native       common_history    0.278310 -1.195864  1.703532
+   full common_native_history       common_history    9.570718  9.017990 10.170707
+   full common_native_history        common_native    9.318342  8.419401 10.273677
+   full  common_history_twice       common_history    8.731750  8.191087  9.426584
+   full common_native_history common_history_twice    0.919234  0.036143  1.842647
+   full  history_native_point       common_history   12.347756 11.383192 13.181650
+   full    point_then_tangent history_native_point    8.452722  7.971150  8.998721
+   full    point_then_history history_native_point    7.991595  7.534595  8.574849
+   full    point_then_shifted history_native_point    9.260675  8.860119  9.684936
+   full    point_then_tangent   point_then_history    0.501179 -0.390749  1.388029
+   full    point_then_tangent   point_then_shifted   -0.890412 -1.617856 -0.222792

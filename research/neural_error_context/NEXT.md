@@ -364,3 +364,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 强历史方向的边际跨度
 
 将当前方向余量与同时读取相同观测误差的纯历史方向做等秩嵌套投影。先核对已发布的容量与基底对照，用同一几何内现有可比较的帧间活跃度、历史模型差异和提前量研究剩余效用。分开单方向可达性、方向间冗余和合法选择的估计难度，保持独立确认封存。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)
+
+### 用窗均冻结对照分离后续残差动态
+
+新增固定窗均竞争参照已核验在同一实测设施跨三种子有效。下一项先从已有数值与实测开发域识别原生 DiPred 与纯历史的相对失效区间，要求同几何、清晰物理时距；在固定窗均的前提下直接检验自由演化所需的可预测信号和错误保留时间。根据原件留出结果再决定动态模型训练或材料转移。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)

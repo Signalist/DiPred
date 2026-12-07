@@ -1,0 +1,32 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+point fold 0 complete
+point fold 1 complete
+point fold 2 complete
+          arm  metric     reference    effect_pct       file_lo       file_hi
+   point_full     mse    point_mean -3.558080e-01 -5.463425e-01 -9.928672e-02
+   point_full     mse point_dynamic  5.895759e-01  4.719713e-01  7.045981e-01
+   point_full     mse   zero_native  7.392813e-01  4.774662e-01  1.048853e+00
+   point_full     mse  point_scalar -2.043219e-02 -1.916774e-01  1.730901e-01
+   point_full     mse fixed_history  5.519887e-01  2.872226e-01  9.051561e-01
+   point_mean     mse point_dynamic  9.420321e-01  7.035581e-01  1.129830e+00
+   point_mean     mse   zero_native  1.091207e+00  8.012488e-01  1.382271e+00
+   point_mean     mse  point_scalar  3.341867e-01  1.729001e-01  4.773885e-01
+   point_mean     mse fixed_history  9.045781e-01  6.707791e-01  1.149467e+00
+point_dynamic     mse    point_mean -9.509907e-01 -1.142741e+00 -7.085431e-01
+point_dynamic     mse   zero_native  1.505932e-01 -1.130248e-01  4.493467e-01
+point_dynamic     mse  point_scalar -6.136259e-01 -7.929215e-01 -4.340837e-01
+point_dynamic     mse fixed_history -3.781018e-02 -3.001980e-01  2.801160e-01
+   point_full dynamic    point_mean  6.887189e-02 -2.055601e-01  3.963861e-01
+   point_full dynamic point_dynamic  1.262680e-01 -1.420485e-01  3.647269e-01
+   point_full dynamic   zero_native  2.661030e-01  2.414841e-02  5.146511e-01
+   point_full dynamic  point_scalar -8.971708e-02 -2.808570e-01  1.270374e-01
+   point_full dynamic fixed_history  6.887189e-02 -2.055601e-01  3.963861e-01
+   point_mean dynamic point_dynamic  5.743562e-02 -4.337328e-01  4.592501e-01
+   point_mean dynamic   zero_native  1.973670e-01 -4.157194e-02  4.089851e-01
+   point_mean dynamic  point_scalar -1.586983e-01 -3.095911e-01 -5.068472e-03
+   point_mean dynamic fixed_history  2.400302e-11 -1.586840e-08  1.619636e-08
+point_dynamic dynamic    point_mean -5.746863e-02 -4.613689e-01  4.318597e-01
+point_dynamic dynamic   zero_native  1.400118e-01 -2.167562e-01  5.380168e-01
+point_dynamic dynamic  point_scalar -2.162581e-01 -5.536336e-01  1.845874e-01
+point_dynamic dynamic fixed_history -5.746863e-02 -4.613689e-01  4.318597e-01

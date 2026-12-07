@@ -223,3 +223,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 同目标交互、逐帧自由度先不扩种子
 
 在已用实测档案上，匹配观测运动、保边际和纯历史方向都解释了本轮读出的结果。保留实际在线入口与训练轨迹，转向检验排除强历史局部方向后仍有多少可由 Native 独立解释的误差。 [结果及可复核记录](utility_scope/material_innovation/vorticity_balance/matched_error_sign/RESULTS.md)
+
+### 保留窗均点场为竞争方法，暂停加深当前切向读出
+
+在同一实际强历史响应之外，固定对齐条件导数未获得净时序改善。最终场窗均确认了可测的 Native 贡献。该入口有三次历史预测的成本，作用集中在窗均，保留为竞争方法和分离动态作用的参照。 [完整证据和复现](utility_scope/material_innovation/vorticity_balance/matched_history_response/RESULTS.md)

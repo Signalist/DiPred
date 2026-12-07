@@ -1,0 +1,15 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+part           axis        intervention  weighted_sign_hit  effect_pct   file_lo  file_hi
+ fit added_response          actual_net           0.595830    0.251776  0.124371 0.370520
+ fit added_response      truth_sign_net           0.595830    1.133465  1.047652 1.210651
+ fit added_response truth_amplitude_net           0.595830    3.825927  3.555619 4.096134
+ fit common_history          actual_net           0.620765    0.404096  0.291826 0.511800
+ fit common_history      truth_sign_net           0.620765    1.501927  1.406625 1.626266
+ fit common_history truth_amplitude_net           0.620765    4.880918  4.364479 5.395995
+held added_response          actual_net           0.544749    0.045419 -0.087636 0.193424
+held added_response      truth_sign_net           0.544749    0.961814  0.866142 1.050903
+held added_response truth_amplitude_net           0.544749    3.504105  2.923213 4.103247
+held common_history          actual_net           0.555203   -0.030690 -0.154236 0.085894
+held common_history      truth_sign_net           0.555203    1.240576  1.162953 1.331602
+held common_history truth_amplitude_net           0.555203    4.251732  3.776415 4.711436
