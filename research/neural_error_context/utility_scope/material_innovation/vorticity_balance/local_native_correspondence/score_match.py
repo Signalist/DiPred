@@ -41,7 +41,9 @@ def matched(registry,role,seeds):
     area,main,anchor=arms(registry)
     current=[ROOT/area/f"{role}_{n}" for n in seeds]
     direct=[FITS/f"{role}_prefix_{n}_480" for n in seeds]
-    prior=[ROOT/"fits"/f"{role}_{n}" for n in seeds] if registry in ("balance","signed") else []
+    local=[ROOT/"fits"/f"{role}_{n}" for n in seeds]
+    # Older matched retrieval was fitted for seed 42 only.
+    prior=local if registry in ("balance","signed") and all((p/"receipt.json").is_file() for p in local) else []
     where=ROOT/"score"/(f"{registry}_{role}_"+"_".join(map(str,seeds)))
     if (where/"receipt.json").exists():
         measured=verify(where)

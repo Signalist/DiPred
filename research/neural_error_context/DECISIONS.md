@@ -1,5 +1,7 @@
 # Decisions
 
+归档当前局地匹配、位置质量归一和两侧有符号压缩。单种子有符号结果经过两个预定种子后未超过匹配控制。训练目标能提高局地符号命中，仍未改善实际动作效用。下一步改变被纠正方向的来源，先检验不同合法候选在源外是否提供可辨识的方向，以及各自同能量错配是否产生同量级效果。保留真实未来标签的诊断隔离及 12 条确认原件封存。 [适用边界与原始配对](utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md)
+
 归档按同采样目标强制共享的当前误差状态、正配对梯度和低秩方向。既发 Native 在原实测确实有用，新增分支未超过同容量匹配读出，混合源也未胜旧设施较强组合。下一轮优先测试当前窗口的空间相位、实际采样支持与观测不足时的基础预测可靠性之间是否有可复核的条件关系。先用已使用的数据和配对冻结专家锁定可预测效用及强对照，再决定新神经纠正分支。 [完整同帧与外设施的反例](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
 
 归档以观测内短风险作为完整未来替代目标及当前局地岭适应方案。同锚点的直接矩与等范数错配已解释整窗增益。保留因果物理时距查询作为可复用直接读出对照。下一项在源组留出上改变预测方向的识别目标，先比较跨原件的真实剩余误差方向一致性与固定预测自变量的可实现收益。十二条独立确认轨迹继续封存。 [同锚点与匹配重训](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)

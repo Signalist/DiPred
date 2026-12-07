@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+Native 局部差分的真实符号与幅值有约 12% 的原实测可达收益。仅用合法几何读出低于 0.4%。给正确符号可产生 1.35%–1.62% 的改善，给错误符号真实幅值反而增加 6.56%–7.99% 的误差。两侧检索的原实测三种子相对锚低 2.28%，相对同种子直接矩差 0.17%，且略输绝对值和保范数错配。显式符号监督提高局地加权命中率却增加整窗误差，冻结自由场和幅值后仅重训符号也未恢复收益。旧 Poitiers 的强组合继续领先。 [实际点预测与方向定位](utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md)
+
 共有十个物理时刻的误差交叉二阶矩在互斥源组间稳定。基于其秩 4 空间的未来真值可重构原实测动态误差 80.57%，合法直接读出改善 4.34%，投影后只有 2.86%。共享状态在原实测较固定强点低 1.43%，仍略输同种子直接矩和错配。旧 Poitiers 混合源共享头相对旧学习组合高 3.79%。完整 Native 系统较严格零主干同容量重训低 20.37%，同一 Native 锚上的显式输入和共享状态贡献小得多。 [方向稳定性、物理预测与完整去主干](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
 
 冻结相同实测终态点后，观测内局部回归三个种子的整窗增益为 2.19%。同容量直接矩读出与其差 0.07%，保范数错配略领先，数值面板相对自身冻结点退化 4.27%–5.11%。回测后缀可以通过改代理、提前量或辅助目标明显改善，分开测量的完整真实 20 帧收益未随之改善。新增头上使用显式 Native 的局部证据只有 0.39%，完整系统仍共用依赖 Native 的冻结参照。 [配对、部署和失败记录](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)

@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+局部匹配、双向分配和显式符号检验完成。新目录的 `python score_match.py signed measured --seeds 42 7 109` 和 `python score_isolated_sign.py` 可复核。后续优先比较方向来源，而非同一差值的另一种符号参数。固定原单轨迹和强冻结参照，在既有跨组资料上对真实 Native 终态、终态阶段差与等能量纯历史方向做逐原件可辨效用分析。只有合法读出能稳定兑现真实完整误差收益时才冻结候选。 [本轮结论](utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md)
+
 共有实际时刻的秩与时钟约束试验已结束。复核入口为新目录下的 `python score_pairs.py factor measured` 和 `python score_zero_native.py`。接下来先分解单窗已发 Native 和最强纯历史的互补误差，固定物理时距与已登记网格，同几何按观测覆盖、真实运动和残差能量构造成对条件，检验加入当前窗几何局地对应后，原件外能否预测有符号净效用。强对照必须使用同样的可观测历史、Native 候选及预算。只在该机制比普通直接读出与经验组合更强时冻结候选，并继续保留 12 条独立确认。 [本轮结果和复现](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
 
 完成观测后缀回归、物理时距对齐和双目标试验。实际复现从新目录执行 `source env.sh` 和 `python score_episode.py episode --role measured --seeds 42 7 109`。下一项在已使用源数据上，分开诊断同一个已发多帧强基准的剩余速度方向与局部风险大小。先冻结观测编码及直接对照，检验用一部分原件测得的有益方向能否在线性可达上限和合法直接读出中分别迁移到互斥原件。对照保留相同输入的逐帧读出与保范数错配。 [当前统一证据](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)

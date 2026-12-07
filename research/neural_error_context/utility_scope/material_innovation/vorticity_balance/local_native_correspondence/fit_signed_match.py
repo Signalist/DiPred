@@ -28,11 +28,11 @@ from train_prefix import configure
 ROOT=Path(__file__).resolve().parent
 
 
-def train(where,x,y,order,held,mode,identity,smoke=False):
+def train(where,x,y,order,held,mode,identity,seed,smoke=False):
     if not smoke and (where/"receipt.json").exists():
         assert verify(where)["definition"]==identity and read_json(where/"order.json")==order
         return
-    torch.manual_seed(42)
+    torch.manual_seed(seed)
     net=SignedMatcher().cuda()
     opt=torch.optim.AdamW(net.parameters(),lr=.00065,weight_decay=.001)
     start=perf_counter()
@@ -75,16 +75,23 @@ def train(where,x,y,order,held,mode,identity,smoke=False):
                  parameters=sum(p.numel() for p in net.parameters()),new_native_denoises=0,new_confirmation_opened=0)
 
 
-def run(role,smoke):
+def run(role,smoke,seed):
     torch.backends.cuda.matmul.allow_tf32=False
     bank,archive=MatchedWindows(),HiddenArchive()
-    old=FITS/f"{role}_prefix_42_480"
-    out=ROOT/"signed"/f"{role}_42"
+    old=FITS/f"{role}_prefix_{seed}_480"
+    out=ROOT/"signed"/f"{role}_{seed}"
     proof=out/"definition.json"
     identity=dict(code={k:sha_file(ROOT/k) for k in ("fit_signed_match.py","signed_match.py","SIGNED.md")},
                   source=bank.provenance,order=sha_file(old/"receipt.json"),native=sha_file(RECORD/"receipt.json"),
-                  arms=list(MODES),role=role)
+                  arms=list(MODES),role=role,seed=seed)
     if not smoke:
+        if (out/"receipt.json").exists() and seed==42:
+            recorded=read_json(proof)
+            completed=verify(out)
+            assert completed["definition"]==sha_file(proof)
+            assert all(recorded[k]==identity[k] for k in identity if k not in ("code","seed"))
+            assert all(recorded["code"][p]==h for p,h in identity["code"].items() if p!="fit_signed_match.py")
+            return
         out.mkdir(exist_ok=True,parents=True)
         if not proof.exists():
             write(proof,identity)
@@ -96,14 +103,14 @@ def run(role,smoke):
         ids=matched_ids(matched,n)
         slots=[(a,ids["measured"]),(b,[i-n for i in ids["numerical"]])]
         slots=slots if role=="mixed" else slots[:1]
-        anchor,proxy=strategy(role,f,42,cutoff)
+        anchor,proxy=strategy(role,f,seed,cutoff)
         train_data=[pack(p,k,archive,anchor,proxy) for p,k in slots]
         x=merge(*train_data) if len(train_data)==2 else train_data[0]
         y=torch.cat([p.data["y"][k] for p,k in slots])
         order=read_json(old/str(f)/"direct_moment"/"order.json")
         if smoke:
             for mode in MODES:
-                train(out,x,y,order[:4],[],mode,None,True)
+                train(out,x,y,order[:4],[],mode,None,seed,True)
             print("two-sided nonzero signed values and gradients",flush=True)
             return
         seen={v for p,ix in slots for v in tensor_keys(p.data["x"][ix])}
@@ -112,11 +119,11 @@ def run(role,smoke):
             assert seen.isdisjoint(tensor_keys(p.data["x"]))
             u=pack(p,slice(None),archive,anchor,proxy)
             held.append((p,u))
-            records(raw,p,f,"signed_anchor",0,42,u.anchor.cpu())
+            records(raw,p,f,"signed_anchor",0,seed,u.anchor.cpu())
         for mode in MODES:
             where=out/str(f)/mode
             where.mkdir(exist_ok=True,parents=True)
-            train(where,x,y,order,held,mode,sha_file(proof))
+            train(where,x,y,order,held,mode,sha_file(proof),seed)
             fits[f"{f}/{mode}"]=sha_file(where/"receipt.json")
             for step in CHECKPOINTS:
                 weights=where/f"step{step}.pt"
@@ -126,11 +133,11 @@ def run(role,smoke):
                 for p,u in held:
                     d=predict(net,u,mode)[0]
                     point=u.anchor.cpu()+d
-                    records(raw,p,f,mode,step,42,point)
-                    signed_rows(utility,p,mode,role,f,42,step,point,d)
+                    records(raw,p,f,mode,step,seed,point)
+                    signed_rows(utility,p,mode,role,f,seed,step,point,d)
                     if step==CHECKPOINTS[-1]:
-                        short.extend(short_check(net,u,p,mode,f,42))
-            print("signed contrast versus a matched base",role,f,mode,flush=True)
+                        short.extend(short_check(net,u,p,mode,f,seed))
+            print("signed contrast versus a matched base",role,seed,f,mode,flush=True)
     data=with_columns(pd.DataFrame(raw))
     key=["scope","file","rate","boundary","arm","checkpoint","seed"]
     assert not data.duplicated(key+["lead"]).any() and data.groupby(key).lead.nunique().eq(20).all()
@@ -144,7 +151,10 @@ def run(role,smoke):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--role",default="mixed",choices=("mixed","measured"))
+    parser.add_argument("--seed",type=int,default=42,choices=(42,7,109))
     parser.add_argument("--smoke",action="store_true")
     args=parser.parse_args()
     configure()
-    run(args.role,args.smoke)
+    if args.role=="mixed" and args.seed!=42:
+        parser.error("The matched mixed-source anchor set is registered for seed 42")
+    run(args.role,args.smoke,args.seed)
