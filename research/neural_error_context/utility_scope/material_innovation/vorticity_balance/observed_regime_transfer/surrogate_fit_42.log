@@ -1,0 +1,40 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0/inner0 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0/inner1 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0/full observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1/inner0 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1/inner1 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1/full observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2/inner0 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2/inner1 observed forecasts fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2/full observed forecasts fitted and scored
+         scope           arm  checkpoint  rate      mse
+inner_crossfit  frozen_short           0     1 0.001240
+inner_crossfit  frozen_short           0     2 0.003544
+inner_crossfit learned_short         160     1 0.000666
+inner_crossfit learned_short         160     2 0.001971
+inner_crossfit learned_short         320     1 0.000584
+inner_crossfit learned_short         320     2 0.001793
+    outer_held  frozen_short           0     1 0.001241
+    outer_held  frozen_short           0     2 0.003719
+    outer_held learned_short         160     1 0.000649
+    outer_held learned_short         160     2 0.001995
+    outer_held learned_short         320     1 0.000593
+    outer_held learned_short         320     2 0.001875

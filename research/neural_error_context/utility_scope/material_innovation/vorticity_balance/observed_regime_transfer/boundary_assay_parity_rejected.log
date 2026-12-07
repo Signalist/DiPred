@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "boundary_forecast.py", line 168, in <module>
+    main(cli.parse_args().seed)
+  File "boundary_forecast.py", line 134, in main
+    source=issue_data(seed)
+  File "boundary_forecast.py", line 85, in issue_data
+    torch.testing.assert_close(a,b,atol=2e-5,rtol=1e-4)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 7 / 8192 (0.1%)
+Greatest absolute difference: 4.9814581871032715e-05 at index (1, 5, 3, 4, 2) (up to 2e-05 allowed)
+Greatest relative difference: 0.0033393706962393777 at index (1, 5, 3, 4, 3) (up to 0.0001 allowed)
