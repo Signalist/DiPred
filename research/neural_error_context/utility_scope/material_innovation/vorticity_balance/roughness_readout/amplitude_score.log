@@ -1,0 +1,65 @@
+ modality  checkpoint                       arm                 reference  effect_pct   group_lo   group_hi  candidate_mse  reference_mse
+ measured         320        aligned_calibrated         aligned_unchanged   18.305671   6.191230  19.952350       0.001275       0.001567
+ measured         320        aligned_calibrated              aligned_base    1.021954   0.421933   2.063729       0.001275       0.001287
+ measured         320        aligned_calibrated        shifted_calibrated   -0.198708  -0.296886   0.028753       0.001275       0.001273
+ measured         320        aligned_calibrated  history_query_calibrated    0.604757   0.197818   1.076335       0.001275       0.001282
+ measured         320        aligned_calibrated strict_history_calibrated    1.598937   0.651710   2.506015       0.001275       0.001295
+ measured         320        aligned_calibrated       strict_history_base    1.956765   1.539277   2.820299       0.001275       0.001299
+ measured         320        shifted_calibrated              shifted_base    1.216392   0.530148   2.086155       0.001273       0.001287
+ measured         320  history_query_calibrated        history_query_base    0.420152  -0.632290   1.717837       0.001282       0.001287
+ measured         320 strict_history_calibrated       strict_history_base    0.363623  -0.914585   1.829095       0.001295       0.001299
+ measured         320        aligned_calibrated                    native   40.332651  34.763354  45.045213       0.001275       0.002137
+ measured         320        aligned_calibrated              simple_refit   40.090236  34.377845  44.364088       0.001275       0.002126
+ measured         320        aligned_calibrated             strong_direct   40.627773  34.897614  45.005189       0.001275       0.002146
+ measured         320        aligned_calibrated            ordinary_ridge   18.824186  10.060453  22.432889       0.001275       0.001568
+ measured         320        aligned_calibrated            ordinary_logit   23.114729  15.004808  27.398884       0.001275       0.001655
+ measured         320        aligned_calibrated      strong_state_history   20.307801  13.259966  23.038353       0.001275       0.001595
+ measured         320        aligned_calibrated             released_full   29.132438  21.546717  30.838687       0.001275       0.001808
+ measured         640        aligned_calibrated         aligned_unchanged   23.771597  11.515787  26.174878       0.001268       0.001675
+ measured         640        aligned_calibrated              aligned_base    1.552447   1.299853   2.687681       0.001268       0.001287
+ measured         640        aligned_calibrated        shifted_calibrated   -0.131617  -0.320614   0.267637       0.001268       0.001267
+ measured         640        aligned_calibrated  history_query_calibrated    0.244686  -0.357420   0.970504       0.001268       0.001271
+ measured         640        aligned_calibrated strict_history_calibrated    1.379849   0.045314   3.071398       0.001268       0.001286
+ measured         640        aligned_calibrated       strict_history_base    2.482296   2.366287   3.365642       0.001268       0.001299
+ measured         640        shifted_calibrated              shifted_base    1.680386   1.243883   2.500858       0.001267       0.001287
+ measured         640  history_query_calibrated        history_query_base    1.310390   0.344389   2.260890       0.001271       0.001287
+ measured         640 strict_history_calibrated       strict_history_base    1.116061  -0.617887   2.477592       0.001286       0.001299
+ measured         640        aligned_calibrated                    native   40.656126  35.293877  45.504497       0.001268       0.002137
+ measured         640        aligned_calibrated              simple_refit   40.414602  34.912815  44.828682       0.001268       0.002126
+ measured         640        aligned_calibrated             strong_direct   40.949413  35.426397  45.461845       0.001268       0.002146
+ measured         640        aligned_calibrated            ordinary_ridge   19.263373  10.512905  22.907556       0.001268       0.001568
+ measured         640        aligned_calibrated            ordinary_logit   23.530471  15.432379  27.744202       0.001268       0.001655
+ measured         640        aligned_calibrated      strong_state_history   20.737772  13.681379  23.510907       0.001268       0.001595
+ measured         640        aligned_calibrated             released_full   29.510699  21.928666  31.096652       0.001268       0.001808
+numerical         320        aligned_calibrated         aligned_unchanged   58.003146  48.873788  64.100466       0.001859       0.004333
+numerical         320        aligned_calibrated              aligned_base  -15.028060 -25.522062  -7.209123       0.001859       0.001659
+numerical         320        aligned_calibrated        shifted_calibrated   -0.202176  -1.499276   1.322908       0.001859       0.001880
+numerical         320        aligned_calibrated  history_query_calibrated    6.745480   0.220080  12.334821       0.001859       0.001973
+numerical         320        aligned_calibrated strict_history_calibrated    7.438948   2.303325  11.762854       0.001859       0.001978
+numerical         320        aligned_calibrated       strict_history_base  -12.445084 -19.237908  -7.194904       0.001859       0.001685
+numerical         320        shifted_calibrated              shifted_base  -14.644692 -23.078166  -8.415759       0.001880       0.001659
+numerical         320  history_query_calibrated        history_query_base  -23.907129 -45.901300  -7.516078       0.001973       0.001659
+numerical         320 strict_history_calibrated       strict_history_base  -22.473245 -38.668784  -9.756301       0.001978       0.001685
+numerical         320        aligned_calibrated                    native   74.486088  70.967115  78.346623       0.001859       0.007129
+numerical         320        aligned_calibrated              simple_refit   74.746035  71.010872  78.395618       0.001859       0.007203
+numerical         320        aligned_calibrated             strong_direct   74.652072  70.712704  78.078917       0.001859       0.007178
+numerical         320        aligned_calibrated            ordinary_ridge   50.782501  42.596047  58.257535       0.001859       0.003694
+numerical         320        aligned_calibrated            ordinary_logit   51.396097  43.097088  58.406837       0.001859       0.003742
+numerical         320        aligned_calibrated      strong_state_history   46.464290  35.795610  52.557055       0.001859       0.003396
+numerical         320        aligned_calibrated             released_full  -25.618787 -37.307174 -16.602431       0.001859       0.001533
+numerical         640        aligned_calibrated         aligned_unchanged   67.129053  60.149487  71.365291       0.001858       0.005564
+numerical         640        aligned_calibrated              aligned_base  -16.338550 -21.484669 -13.063553       0.001858       0.001659
+numerical         640        aligned_calibrated        shifted_calibrated    1.756063   1.023373   2.514539       0.001858       0.001922
+numerical         640        aligned_calibrated  history_query_calibrated    6.909867  -3.113846  15.379598       0.001858       0.001980
+numerical         640        aligned_calibrated strict_history_calibrated   11.826923   0.663570  14.192179       0.001858       0.002092
+numerical         640        aligned_calibrated       strict_history_base  -13.664676 -17.847616 -12.943728       0.001858       0.001685
+numerical         640        shifted_calibrated              shifted_base  -18.091784 -23.293939 -14.285844       0.001922       0.001659
+numerical         640  history_query_calibrated        history_query_base  -25.575606 -46.393069  -9.461861       0.001980       0.001659
+numerical         640 strict_history_calibrated       strict_history_base  -29.372320 -34.583660 -17.017820       0.002092       0.001685
+numerical         640        aligned_calibrated                    native   74.360209  71.962947  77.451642       0.001858       0.007129
+numerical         640        aligned_calibrated              simple_refit   74.619504  72.006851  77.503344       0.001858       0.007203
+numerical         640        aligned_calibrated             strong_direct   74.522100  71.688860  77.173687       0.001858       0.007178
+numerical         640        aligned_calibrated            ordinary_ridge   50.597714  44.693482  55.869739       0.001858       0.003694
+numerical         640        aligned_calibrated            ordinary_logit   51.219315  45.173053  56.139716       0.001858       0.003742
+numerical         640        aligned_calibrated      strong_state_history   46.220504  38.158515  50.591056       0.001858       0.003396
+numerical         640        aligned_calibrated             released_full  -27.133747 -33.029311 -23.463826       0.001858       0.001533

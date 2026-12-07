@@ -1,0 +1,34 @@
+ modality  checkpoint      reference  effect_pct   group_lo  group_hi  candidate_mse  reference_mse
+ measured         320        shifted   -0.554555  -1.340769  0.554918       0.001374       0.001368
+ measured         320         global   -0.153994  -0.765090  0.560572       0.001374       0.001373
+ measured         320  history_query    0.825151  -0.147563  1.688960       0.001374       0.001386
+ measured         320 strict_history    1.150919   0.045815  1.342726       0.001374       0.001390
+ measured         320         anchor   -6.865963  -9.108984 -1.448244       0.001374       0.001287
+ measured         320  released_full   23.444564  18.323722 26.425183       0.001374       0.001808
+numerical         320        shifted   -0.715977  -1.715438  0.596950       0.001782       0.001761
+numerical         320         global    0.009099  -0.515871  0.642967       0.001782       0.001778
+numerical         320  history_query    3.588274   0.703773  5.563446       0.001782       0.001839
+numerical         320 strict_history    4.178479  -0.001239  4.582544       0.001782       0.001831
+numerical         320         anchor   -6.907516 -12.753311  3.507903       0.001782       0.001659
+numerical         320  released_full  -16.541443 -23.570159 -3.554512       0.001782       0.001533
+ measured         640        shifted   -1.594483  -4.689508  2.373894       0.001444       0.001420
+ measured         640         global    0.445022  -1.908568  3.464938       0.001444       0.001451
+ measured         640  history_query    0.893115   0.694638  1.911072       0.001444       0.001456
+ measured         640 strict_history    1.630541   0.269981  3.577974       0.001444       0.001468
+ measured         640         anchor  -12.293914 -18.342199  0.997121       0.001444       0.001287
+ measured         640  released_full   19.548589  14.847766 26.740043       0.001444       0.001808
+numerical         640        shifted   -0.654808  -3.855539  4.428442       0.002032       0.002002
+numerical         640         global   -0.792362  -4.168214  4.104425       0.002032       0.002025
+numerical         640  history_query    3.525661  -2.153074  4.561431       0.002032       0.002079
+numerical         640 strict_history    3.514717   0.696076  5.237243       0.002032       0.002078
+numerical         640         anchor  -22.383260 -43.692617  6.098755       0.002032       0.001659
+numerical         640  released_full  -33.443204 -57.379604 -0.330444       0.002032       0.001533
+ modality  checkpoint training  alignment_pct  energy_pct   gain_pct
+ measured         320    mixed       -1.79847     5.06749   -6.86596
+ measured         640    mixed        1.58719    13.88111  -12.29391
+numerical         320    mixed        4.22973    11.13724   -6.90752
+numerical         640    mixed       11.47861    33.86187  -22.38326
+ measured         320 measured       12.78879    20.28142   -7.49263
+ measured         640 measured       20.06368    31.16772  -11.10405
+numerical         320 measured       -0.47737   169.13515 -169.61253
+numerical         640 measured       -2.30375   282.51691 -284.82066

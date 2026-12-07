@@ -259,3 +259,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 实测观测曲率与额外原生方向
 
 同一实测强窗均点之后，原生动态差在两个采样间距的平均对齐均高于错置位置。控制已观测运动量，观测相对高带曲率与原生对齐的偏秩相关为 0.59 和 0.56。数值关系不一致。当前证据来自已用开发资料的离线相关。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_roughness/RESULTS.md)
+
+### 在最强同窗锚点上隔离局部高频、幅值和训练覆盖
+
+实测局部高频头整窗比冻结强点高 11.10%，相对匹配错位区间跨零。训练、校准和评估分组后，实测尺度校准降低冻结强点 1.55%，错位对照下降 1.68%，两者不支持局部对应。联合两介质训练使数值归一化对齐从 −2.30% 变为 +11.48%，两个介质的完整风险仍超过冻结点。 [证据和复现](utility_scope/material_innovation/vorticity_balance/roughness_readout/RESULTS.md)

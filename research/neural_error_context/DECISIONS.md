@@ -295,3 +295,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留实测粗糙度用于判别试验
 
 相对粗糙度在实测中对应原生方向更高的对齐，在数值中未重现。将这一观察作为实测的训练侧判别假设，继续以实际最强点和零 Native 作为胜出条件。 [证据和复现](utility_scope/material_innovation/vorticity_balance/observed_roughness/RESULTS.md)
+
+### 归档高频格图的自由读出机制
+
+保留幅值失配的嵌套对照和两介质联合监督的正向方向效应。暂停扩种子。冻结规模、归一化和单轨迹协议，优先核查同设施已有原件的实测覆盖及可规划开发窗。 [证据和复现](utility_scope/material_innovation/vorticity_balance/roughness_readout/RESULTS.md)
