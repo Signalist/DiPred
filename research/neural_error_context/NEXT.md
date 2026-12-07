@@ -352,3 +352,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 已定位强历史的训练剩余误差分布
 
 同一实测文件由见过它的强历史锚点评分，剩余 MSE 比留出锚点低 24.54%，Native 的源拟合尺度也更小。已固化三个外层折各四个内层划分。下一项在各外层训练区域重新训练内层历史锚点，以未见该原始文件的内层模型预测构造出训练端的样本外残差。保持外层留出的历史锚点、原文件、物理时距、MSE 与合法输入一致；比较跨拟合和原同样本拟合、同样训练规模的内层重训，以及真零主干。若跨拟合仍无法兑现离线方向，用单预测轨迹误差的可辨识性指导下一种状态表征。 [当前结果与复现](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/RESULTS.md) · [固定内外层划分](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/inner_folds.json)
+
+### 跨拟合路线保留为失败控制
+
+整组和单文件跨拟合已完成。局部方向余量仍存在，按历史训练暴露改写下游任务未获得稳定整窗或动态增益。下一项在原已发工况上检查 Native 内部表示能否解释强历史剩余误差的条件方向。可先用缓存中的同一去噪轨迹检验局部比例和符号预测，配对仅最终场、同帧阶段、跨帧及错置阶段，维持真实独立纯历史训练。选择表示前先对照旧阶段实验的重叠档案。若旧表示和新的相同问题已覆盖，优先测试在一次实际去噪轨迹上形成的物理条件敏感性，验证可计算成本及其对局部动态误差的额外解释力。 [留出和输入目标分解](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)

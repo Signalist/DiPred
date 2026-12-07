@@ -213,3 +213,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 在已用原件上固定源档，保留粗时间与中心视域扰动为独立可复核的适用条件。四种扰动均未消除原先小幅 Native 价值。冻结更强固定历史后，按局部观测波动表示和直接物理尺度表示均无法超过配平重训。归档本归一方案，仍需验证不同的误差状态构造。 [设计和负结果](utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md)
 
 保留 Native 在强历史后可以对齐真实剩余误差的离线证据，以及两种合法读出的负结果。相同原件的有无训练暴露显著改变历史锚点剩余误差，下一项直接改变第二阶段的训练标签分布，固定外层加回点和评价。 [拟合与留出分布](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/fit_shift/summary.csv)
+
+整组、逐文件跨拟合和混合训练条件都完成配对，当前固定读出的 Native 独立动态收益仍无法建立。将训练暴露记录保留为机制边界，停止按相同历史条件继续扩展此架构。后续检验能否从已发单轨迹辨识局部的新增误差方向，同时固定当前强历史和原来的经验组合参照。 [跨拟合控制与三种子复验](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)

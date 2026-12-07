@@ -177,3 +177,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **有限视域和粗时钟扰动保留了开发集上的 Native 增益。** 同一 16 条 RealPDE 实测轨迹和共同末帧，0.035/0.040 秒、完整/中心裁剪的四组相对原真零主干低 1.75%–2.68%，四组旧递推优势区间跨零。改变评分频带后结论一致。相对更强的已校正历史作附加分支时，局部归一和原幅的两个 Native 头均输同容量真零主干，分别高 3.61% 和 2.04%。后者为单种子，支持预算和加回点应继续作为 Native 归因的关键控制。 [时钟与视场](utility_scope/material_innovation/vorticity_balance/clock_view_transfer/RESULTS.md) · [局部尺度的负结果](utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md)
 
 **强历史之后仍有 Native 方向余量，合法回测尚不足以选择该方向。** 开发实测上，以真值选四帧空间块系数时，Native 的额外方向相对同秩历史方向低 1.87%；有符号自由头 320 步相对真零主干低 0.09%，区间跨零；受限系数头低于相同数据拟合单一系数的表现。源拟合系数相对历史低 0.71%，普瓦捷仅低 0.05%。同一个原始窗口改用训练时看过该文件的历史锚点，剩余误差比外层留出锚点低 24.54%，下一步用嵌套跨拟合区分剩余误差训练分布和历史条件本身的差异。 [离线、真实头及转移对照](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/RESULTS.md)
+
+**按原始文件跨拟合未恢复 Native 的独立动态增益。** 强历史锚点在内层离组或离文件得到的剩余误差均大于等训练量的已见对照。两个外层 Native 修正对冻结强历史分别高 5.30% 和 5.03%。交叉替换定位了训练剩余误差与锚点之间的关系。混合两种已见历史后，三种子相对零主干整窗只低 0.38%，动态高 0.04%，区间跨零。 [嵌套对照及冻结加回点](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)
