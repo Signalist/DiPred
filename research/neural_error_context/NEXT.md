@@ -518,3 +518,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 把短期可估方向与合法初态辨识分开
 
 先固定扩大时间覆盖后的强直接对照，用诚实原件留出判别首帧余差的物理方向是否可从当前帧及单次已发轨迹估计。以同合法输入的当前帧直接幅值作竞争对照。短回测协方差继续作为可达性诊断。12 条独立确认封存。 [证据和复现](utility_scope/material_innovation/vorticity_balance/conditional_temporal_coupling/RESULTS.md)
+
+### 学习短物理提前量时超过源拟合持续性
+
+保持已验证首帧点及完整逐提前量源方向为强参照。在实际 0.02、0.04 秒采样和相同原件留出中，匹配按物理时间共享与按帧索引共享的并行读出，明确短时方向能否超出已发源系数。独立确认保持封存。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)

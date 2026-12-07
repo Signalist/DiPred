@@ -345,3 +345,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 短段已知误差方向可复现，未来初始化和覆盖不足
 
 同谱反射和运动均输给正确短段关系。相同方向只给真实第一帧时未来整窗仅恢复约 1%–1.5%，合法读出几乎没有可重复增益。固定直接头上条件耦合、跨分量特征及递推仍缺整窗优势。窗均交换确认同设施与 Poitiers 的相反方向。 [证据和复现](utility_scope/material_innovation/vorticity_balance/conditional_temporal_coupling/RESULTS.md)
+
+### 合法首帧方向的正结果及整窗边界
+
+首帧相对强直接点改善 35.83%、21.54%，旧 Poitiers 亦低 16.30%。同能量比较、局部正交补说明速度方向超出时距固定系数。真实传递多由起始几个物理提前量保留。简单源拟合持续性胜过运动，当前学习传播仍增加整窗误差。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)

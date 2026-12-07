@@ -1,0 +1,37 @@
+0 measured_original first-frame physical probe verified
+1 measured_original first-frame physical probe verified
+2 measured_original first-frame physical probe verified
+3 measured_expanded first-frame physical probe verified
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            scope                         arm                      reference  effect_pct   file_lo   file_hi  group_lo  group_hi
+measured_expanded                ridge_signed                   fixed_motion    12.50983   9.81380  16.30594   9.59311  16.15806
+measured_expanded             ridge_mispaired                   fixed_motion    12.50983   9.81380  16.30594   9.59311  16.15806
+measured_expanded                ridge_motion                   fixed_motion    13.11094  10.14781  16.97827   9.88942  16.95566
+measured_expanded                 ridge_blank                   fixed_motion    12.39306   9.69878  16.12713   9.46118  15.93279
+measured_expanded                 source_axes                   fixed_motion    18.44238  15.74110  24.45055  16.92361  22.83839
+measured_expanded                ridge_signed                ridge_mispaired     0.00000   0.00000   0.00000   0.00000   0.00000
+measured_expanded                ridge_signed                   ridge_motion    -0.69404  -1.04384  -0.34836  -0.98378  -0.33167
+measured_expanded                ridge_signed                    ridge_blank     0.12504  -0.19074   0.31765  -0.28145   0.30280
+measured_expanded                ridge_signed                    source_axes    -9.16990 -15.63733  -6.38449 -13.76053  -7.41951
+measured_expanded ridge_signed_matched_energy ridge_mispaired_matched_energy     0.00000   0.00000   0.00000   0.00000   0.00000
+measured_expanded ridge_signed_matched_energy    ridge_motion_matched_energy    -0.62026  -0.96250  -0.28638  -0.89462  -0.27587
+measured_expanded ridge_signed_matched_energy     ridge_blank_matched_energy     0.09630  -0.22200   0.28593  -0.33139   0.28966
+measured_original                ridge_signed                   fixed_motion    18.71078  17.00445  21.92072  17.02661  30.60118
+measured_original             ridge_mispaired                   fixed_motion    18.71078  17.00445  21.92072  17.02661  30.60118
+measured_original                ridge_motion                   fixed_motion    18.87605  17.18327  22.08767  17.23090  30.72411
+measured_original                 ridge_blank                   fixed_motion    18.41102  16.69351  21.60694  16.74347  30.32859
+measured_original                 source_axes                   fixed_motion    25.40900  22.74211  29.93682  22.37254  41.91204
+measured_original                ridge_signed                ridge_mispaired     0.00000   0.00000   0.00000   0.00000   0.00000
+measured_original                ridge_signed                   ridge_motion    -0.19819  -0.45138  -0.00918  -0.26561  -0.02583
+measured_original                ridge_signed                    ridge_blank     0.34790   0.19865   0.53783   0.30022   0.42846
+measured_original                ridge_signed                    source_axes   -14.07035 -20.15289 -10.25500 -40.28471 -10.95610
+measured_original ridge_signed_matched_energy ridge_mispaired_matched_energy     0.00000   0.00000   0.00000   0.00000   0.00000
+measured_original ridge_signed_matched_energy    ridge_motion_matched_energy    -0.11880  -0.37186   0.08299  -0.17568   0.10402
+measured_original ridge_signed_matched_energy     ridge_blank_matched_energy     0.21089   0.03905   0.42586   0.07772   0.27461

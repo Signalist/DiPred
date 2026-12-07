@@ -375,3 +375,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 终止当前时间耦合与跨分量递推扩形
 
 两种真实实测时距的观测短段已有同谱方向收益，未来整窗未通过固定直接、运动和并行对照。保留真首帧和连续真前帧的离线边界。优先补实际合法初态与跨场合共享的方向证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/conditional_temporal_coupling/RESULTS.md)
+
+### 保留首帧估计和源持续基线，归档当前学习传播
+
+三个种子与旧 Poitiers 均显示早期点改善。正确短回测没有超过等容量运动和错配。合法初值对共同物理下一帧仍有价值，源拟合持续性取得小幅完整收益；学习传输及边界差递推不支持当前推进。 [可复现记录](utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md)

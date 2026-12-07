@@ -1,0 +1,43 @@
+0 measured_original complete source coefficient profile evaluated
+1 measured_original complete source coefficient profile evaluated
+2 measured_original complete source coefficient profile evaluated
+3 measured_expanded complete source coefficient profile evaluated
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            scope                                   arm  metric  effect_pct  file_lo  file_hi
+measured_expanded                    frame_coefficients     mse     0.80527 -0.05922  1.68110
+measured_expanded                    frame_coefficients   first    18.44238 15.74110 24.45055
+measured_expanded                    frame_coefficients dynamic     1.86979  0.55283  2.58258
+measured_expanded                    frame_coefficients    lag1     1.95038  1.44152  2.57679
+measured_expanded                    frame_coefficients    lag4     1.81401  0.64536  2.74111
+measured_expanded          frame_coefficients_zero_mean     mse     1.05362  0.23310  1.74191
+measured_expanded          frame_coefficients_zero_mean   first     3.99005  2.17946  5.42261
+measured_expanded          frame_coefficients_zero_mean dynamic     1.82078  0.42251  3.52784
+measured_expanded          frame_coefficients_zero_mean    lag1     0.98463  0.58511  1.70145
+measured_expanded          frame_coefficients_zero_mean    lag4     1.97165  0.54170  3.93659
+measured_expanded frame_coefficients_no_explicit_native     mse     0.80059  0.00054  1.74244
+measured_expanded frame_coefficients_no_explicit_native   first    18.52616 15.84842 24.39732
+measured_expanded frame_coefficients_no_explicit_native dynamic     1.89945  0.81547  2.52684
+measured_expanded frame_coefficients_no_explicit_native    lag1     1.93803  1.45538  2.52828
+measured_expanded frame_coefficients_no_explicit_native    lag4     1.82230  0.79277  2.66643
+measured_original                    frame_coefficients     mse     1.70060  0.82718  2.41144
+measured_original                    frame_coefficients   first    25.40900 22.74211 29.93682
+measured_original                    frame_coefficients dynamic     1.62104  1.01769  2.20153
+measured_original                    frame_coefficients    lag1     2.21208  1.96910  2.62327
+measured_original                    frame_coefficients    lag4     1.27300  0.82235  1.72509
+measured_original          frame_coefficients_zero_mean     mse     0.65084  0.24603  1.12166
+measured_original          frame_coefficients_zero_mean   first     2.43184  1.70242  3.11383
+measured_original          frame_coefficients_zero_mean dynamic     1.04531  0.44919  1.76965
+measured_original          frame_coefficients_zero_mean    lag1     0.90133  0.62672  1.30849
+measured_original          frame_coefficients_zero_mean    lag4     1.06513  0.55584  1.62526
+measured_original frame_coefficients_no_explicit_native     mse     1.49301  0.69439  2.15032
+measured_original frame_coefficients_no_explicit_native   first    25.39262 22.71860 29.97073
+measured_original frame_coefficients_no_explicit_native dynamic     1.53869  1.03012  2.03773
+measured_original frame_coefficients_no_explicit_native    lag1     2.24571  2.00052  2.66914
+measured_original frame_coefficients_no_explicit_native    lag4     1.26156  0.88515  1.63519
