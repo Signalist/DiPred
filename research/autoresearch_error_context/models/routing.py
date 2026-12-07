@@ -22,6 +22,10 @@ def design(x,history,ref,support,arm):
     fast=patch(x[:,:,-3:].diff(dim=2).square().mean(2,keepdim=True))
     state=[torch.ones_like(delta),log_ratio(gap,energy),log_ratio(velocity,energy),
            log_ratio(slow,energy),log_ratio(fast,velocity)]
+    if arm!='activity':
+        # Per-cut relative error, normalized in physical units within the same patch.
+        measured=patch(support.square().mean(4))
+        state[-2:]=[log_ratio(measured[:,:,cut,0],measured[:,:,cut,1])[:,:,None] for cut in (0,1)]
     return history,torch.stack([delta*s for s in state],dim=-1)
 
 def inputs(z,arm):
