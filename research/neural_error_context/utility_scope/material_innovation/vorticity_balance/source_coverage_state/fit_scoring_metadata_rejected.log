@@ -1,0 +1,24 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+train 676 legal inputs encoded
+held 300 legal inputs encoded
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+narrow k4 scored
+narrow parallel scored
+narrow rotate_input scored
+narrow history scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+broad k4 scored
+broad parallel scored
+broad rotate_input scored
+broad history scored
+Traceback (most recent call last):
+  File "fit_coverage.py", line 246, in <module>
+    score()
+  File "fit_coverage.py", line 237, in score
+    assert not q.duplicated([*key_,"lead"]).any() and q.groupby(key_).lead.nunique().eq(20).all()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 6803, in duplicated
+    raise KeyError(Index(diff))
+KeyError: Index(['domain', 'member'], dtype='object')

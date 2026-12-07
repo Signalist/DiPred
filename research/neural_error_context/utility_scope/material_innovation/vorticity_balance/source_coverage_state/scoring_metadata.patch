@@ -1,0 +1,9 @@
+--- before/fit_coverage.py
++++ after/fit_coverage.py
+@@ -163,5 +163,5 @@
+     for j,row in enumerate(physical_rows(meta,{arm:pre},seed,step)):
+         k=j//20
+         given=meta.rows[k]
+-        yield dict(row,scope=grow,boundary=given.get("boundary",int(given["origin"])+19*int(given["rate"])),
++        yield dict(row,domain=given["domain"],member=given["member"],scope=grow,boundary=given.get("boundary",int(given["origin"])+19*int(given["rate"])),
+                    actual_dt_s=given.get("dt",float("nan")),has_physical_dt="dt" in given)

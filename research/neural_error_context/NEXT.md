@@ -402,3 +402,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用更宽的已登记源条件区分余差样本量和状态机制
 
 先审计既用更宽源档案上可统一的合法强点、真实采样时距和上游训练原件身份，严格区分拟合参考及留出标签。优先选择能改变方向的来源扩展小试验，配对独立强点、同容量并行及真无主干。当前训练内收益明显而留出对齐下降，避免仅加同样小面板的训练步。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)
+
+### 将剩余误差定义到已有强逻辑组合
+
+先核对归档强组合与本轮训练窗身份和历史暴露，然后运行 `source env.sh` 与 `python fit_strong_anchor.py`。录入第 320/640 步宽、窄范围各自的并行与四状态对照。若没有独立收益，停止扩大这组旋转状态的源范围。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)

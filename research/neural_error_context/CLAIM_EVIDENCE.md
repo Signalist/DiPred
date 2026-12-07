@@ -223,3 +223,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 从头学习旋转状态及实测折边界
 
 实测训练参考按当前外折重新发行，固定留出速度完全一致。四状态点估计由退化 5.31% 变为改善 0.89%，相对并行仍无收益；同权重重置也等价。数值相对固定全频带退化 8.15%。仅原有乱折版本可用于配对说明基线操作的影响。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)
+
+### 源训练覆盖与同容量递推
+
+44 条增到 169 条没有使相同预算四状态更准。宽源四状态比并行低 0.65%，比旋转输入高 0.44%，比归档强逻辑组合高 58.11%。相对 SimpleRes 的跨几何 MSE 降低 44.57%，实测仍升高 15.00%。保留实测有符号对齐的下降和首帧代价。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)

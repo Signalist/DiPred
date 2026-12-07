@@ -259,3 +259,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留一致外折，归档当前旋转递推
 
 本轮没有把实测较优结果按状态机归因。反向已拟合的旋转恶化只支持权重对当前方向的敏感性；重置及同容量对照限制多步解释。冻结强点训练参考此后必须按当前外折重新绑定，先核对源标签与强点训练历史。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)
+
+### 复核递推是否能改善已归档强点
+
+当前同容量优势小于 1%，且扩大覆盖在更长端点退化。固定最强近邻之一的真实输出，复用两个覆盖范围已经登记的样本顺序，先做四状态对同容量整窗并行。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/source_coverage_state/RESULTS.md)
