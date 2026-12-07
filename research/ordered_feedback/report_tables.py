@@ -25,17 +25,37 @@ def main():
                          f'{b["tail"]*1e6:.2f} / {a["tail"]*1e6:.2f}',f'{b.dynamic*1e6:.2f} / {a.dynamic*1e6:.2f}',
                          f'{int(c.wins)}/{int(c.files)}'])
     write('有序状态头与源验证参照',line_table(['协议','面板','轨迹','参照 MSE','有序 MSE','相对改善 [95%]','末 60 参照 / 有序','去均动态 参照 / 有序','获益文件'],rows))
+    oldrows=[]
+    for proto in ('A','B'):
+        anchor=['native','simple','mean318','archived_direct','free_fresh','strong_free_s42','split','corr','affine','affine_mask']
+        if proto=='B':anchor+=['simple_s109','P0','P1','P2','stack']
+        for arm in anchor:
+            oldrows.append([proto,arm,*[f'{scores.loc[(role,proto,arm),"mse"]*1e6:.2f}' for role in roles]])
+    write('按相同协议重新发行的主要旧权重',line_table(['协议','模型',*roles],oldrows)+'\n\n各旧种子及刷新后重启时钟的结果在 scores.csv 中。')
     rows=[]
     for proto in ('B','Bstatic'):
         for arm in ARMS['B']:
             values=[scores.loc[(role,proto,arm),'mse']*1e6 for role in roles]
             rows.append([proto,arm,*[f'{v:.2f}' for v in values]])
     write('相同预算的已揭示残差重训消融',line_table(['参照设置','输入 / 状态',*roles],rows))
+    comparison=[]
+    for proto in ('A','B'):
+        for role in roles:
+            hist=files[(files.role==role)&(files.protocol==proto)&(files.kind=='historical')]
+            vals=hist.groupby(['arm','file']).mse.mean().groupby('arm').mean()
+            best=vals.idxmin()
+            comparison.append([proto,role,best,f'{vals[best]*1e6:.2f}',f'{100*(1-scores.loc[(role,proto,"ordered"),"mse"]/vals[best]):+.2f}%'])
+    write('旧模型在各面板的事后最低值',line_table(['协议','面板','事后最低的已发布权重','MSE','有序头相对该值'],comparison)+'\n\n此处使用结果作历史参照的覆盖核查。正式分母始终由五个源验证文件预先选定。')
     rows=[]
     for proto in ('A','B','Bstatic'):
         for versus in ARMS[proto[0]][1:]:
             rows.append([proto,versus,*[stats(paired.loc[role,proto,'ordered',versus,'mse']) for role in roles]])
     write('有序头相对每种匹配对照的轨迹配对改善',line_table(['协议','分母',*roles],rows))
+    rows=[]
+    for proto in ('B','Bstatic'):
+        for versus in ('reference','direct','mean','shuffle','raw_pair','mask','phase','spatial'):
+            rows.append([proto,versus,*[stats(paired.loc[role,proto,'ordered',versus,'warm']) for role in roles]])
+    write('第 2 至 9 窗的描述性复核',line_table(['设置','有序头的分母',*roles],rows)+'\n\n第一窗尚无成熟误差。此表使用开始有真实误差后的 160 帧，主检验仍为预先锁定的全部 180 帧。')
     rows=[]
     for role in roles:
         for method in ('native','simple','affine_mask'):

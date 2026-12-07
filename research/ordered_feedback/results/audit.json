@@ -1,0 +1,26 @@
+{
+  "frame_files": 544,
+  "predicted_blocks": 104040,
+  "any_unstable": false,
+  "roles": [
+    "selection",
+    "locked12",
+    "historical22",
+    "cylinder7"
+  ],
+  "trajectory_counts": {
+    "selection": 5,
+    "locked12": 12,
+    "historical22": 22,
+    "cylinder7": 7
+  },
+  "matched_weights": 54,
+  "checks": [
+    "180 distinct physical leads / channel / origin and nine blocks",
+    "per-frame MSE reconciles with blocks",
+    "A-Q identity",
+    "mean+centered identity",
+    "paired files",
+    "three fitted seeds per control"
+  ]
+}

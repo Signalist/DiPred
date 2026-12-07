@@ -7,7 +7,7 @@ from .register import HERE,RESULT,ROOT,SEEDS,read,save
 from .head import ARMS
 
 ROLES=('selection','locked12','historical22','cylinder7')
-METRICS=['mse','tail','dynamic','mean','first20','increment','boundary_increment']
+METRICS=['mse','tail','dynamic','mean','first20','warm','warm_dynamic','increment','boundary_increment']
 
 def metrics(d):
     a=d.groupby(['file','group','re'],sort=False)
@@ -15,6 +15,9 @@ def metrics(d):
     ix=['file','group','re']
     f['tail']=d[d.block>=7].groupby(ix).mse.mean()
     f['first20']=d[d.block==1].groupby(ix).mse.mean()
+    warm=d[d.block>1].groupby(ix)
+    f['warm']=warm.mse.mean()
+    f['warm_dynamic']=warm.dynamic.mean()
     f['unstable']=a.failed.max()
     assert np.isfinite(f.to_numpy(dtype=float)).all()
     np.testing.assert_allclose(f.mse,f['mean']+f.dynamic,atol=3e-10)
@@ -88,6 +91,21 @@ def main():
             b=panel[(panel.protocol=='A')&(panel.arm==arm)]
             for row in paired(a,b,rng):contrasts.append(dict(role=role,protocol='B_vs_A',arm=arm,versus='same weights, only refresh changes',**row))
     pd.DataFrame(contrasts).to_csv(RESULT/'paired.csv',index=False,float_format='%.12g')
+    check=pd.DataFrame(contrasts).set_index(['role','protocol','arm','versus','metric'])
+    decisions={}
+    for proto in refs:
+        verdicts={}
+        for role in ROLES:
+            v=check.loc[role,proto,'ordered','reference','mse']
+            controls=ARMS[proto[0]][1:]
+            verdicts[role]=dict(total_gain=float(v.gain_pct),lower=float(v.ci_low),
+                primary_gate=bool(v.gain_pct>=3 and v.ci_low>0 and
+                    check.loc[(role,proto,'ordered','reference','tail'),'gain_pct']>0 and
+                    check.loc[(role,proto,'ordered','reference','dynamic'),'gain_pct']>0),
+                versus_controls={k:dict(point=float(check.loc[(role,proto,'ordered',k,'mse'),'gain_pct']),
+                                        lower=float(check.loc[(role,proto,'ordered',k,'mse'),'ci_low'])) for k in controls})
+        decisions[proto]=verdicts
+    save(RESULT/'decisions.json',decisions)
     pd.DataFrame(fails).to_csv(RESULT/'worst-files.csv',index=False,float_format='%.12g')
     fork=[]
     for role in ROLES:

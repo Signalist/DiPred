@@ -67,6 +67,7 @@ done
 python -m research.ordered_feedback.summarize
 python -m research.ordered_feedback.report_tables
 python -m research.ordered_feedback.plot
+python -m research.ordered_feedback.cost
 python -m research.ordered_feedback.verify_transfer
 ```
 
