@@ -165,3 +165,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **受控圆柱完整频带与帧间余量。** 直接 lag 监督仅小幅改变完整 20 帧。完整频带比同容量低带在三个已开面板低 1.31%、1.30%、0.91%，严格历史完整频带重训在同样位置落后。Native 高频输入的空间错位没有稳定损害，增加细节的经验高带组合接近神经全频带。已经冻结候选与经验控制；新采集和新工况仍待核验。[同源训练、分带数据与真实在线入口](utility_scope/material_innovation/vorticity_balance/residual_motion_objective/RESULTS.md)
 
 **冻结全频带在同设施复放中胜强混合。** 三种子在 16 条数值受控圆柱上整窗物理 MSE 相对强混合低 3.60%，严格历史低 10.25%，去窗均动态相对混合低 2.92%。在 Re 1781 的三条轨迹合计比强混合高 0.74%。同容量低带落后 1.49%，更强源拟合高带控制只落后 0.85%。显式 Native 高频替换或错移的差小于 0.3%。上游锚点对两条路径净差的投影为 +3.55 × 10⁻⁴，后续修正为 −1.61 × 10⁻⁴。数据有相邻项目训练史，主干预训练身份不明。 [逐帧、分组、统计与发报](utility_scope/material_innovation/vorticity_balance/prospective_full_band/RESULTS.md)
+
+**保留时间二阶结构后，上游仍依赖 Native 动态方向。** 与反射重训相比，正序递推在源留出、登记回放、追加激励的完整 MSE 低 3.23%、4.32%、2.95%；同容量正序并行相对反射并行低 1.99%、2.56%、1.30%。追加激励上 0.02 秒正序递推相对并行低 7.31%，方向与递推的交互为 3.44 点，组区间 [0.85, 4.49] 点。0.04 秒两项区间均跨零。完整时间 Gram 逐窗匹配，所有面板均为已用的受控圆柱数值档案。 [配对和四格](utility_scope/material_innovation/vorticity_balance/native_query_timing/RESULTS.md)
