@@ -486,3 +486,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 隔离可观察可信度的增量信息
 
 宽覆盖直接头在较宽激励原件中段有训练覆盖收益。源时距标量已解释本轮神经可信度效应，正交有符号自由场也未在匹配对照中获益。复用冻结 V、按原件交叉拟合的直接头和现有四面板。先用外层训练内的分组留出，检验同一观测窗内的短误差重复性是否帮助识别未来物理修正效用。保留已知时距、误差能量、错位符号与错开时间的匹配对照。继续保持独立确认封存。 [已完成证据与复现](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)
+
+### 隔离 Native 查询中实际有用的时间对齐
+
+宽覆盖和 Native 的交互只在较宽激励中段有两类统计支持，追加显式查询在两个中段改善物理动态。下一项保持同一真实发布 V，在宽覆盖同一模型、原件与步数下只替换 Native 查询的物理帧对应，保留其窗均、局部能量与合理时序感受野。与严格历史替代对照一起重新拟合，先判断收益来自有序查询还是稳定的静态条件。以前的时间反射证据来自不同底座和训练窗，需在当前强点上配对。先执行 `python coverage_native_factorial.py --seed 42` 复核缓存接口，然后转入上述受控时序重训。 [四臂交互与复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)

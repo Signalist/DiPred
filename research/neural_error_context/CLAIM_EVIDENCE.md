@@ -313,3 +313,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 训练激励覆盖带来可复现但有范围限制的收益
 
 在相同窗口数和物理时距下，宽覆盖使不同激励原件中段的有符号头和无回测头分别下降 8.60% 与 8.70%。后者相对 V 的按原件区间跨零。原激励端点即使加入匹配时间覆盖，空回测头仍高出 V 8.74%。固定直接 A 后的递推相对同信息非递推在原端点高 5.21%。神经幅值头接近源时距标量，正交场增量在四个面板继续增加误差。证据来自原件和 Reynolds 组留出的开发数据，独立确认保持封存。 [结果、反例与原始数据](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)
+
+### 当前直接头有可归因的中段 Native 增益，短误差状态仍未通过对照
+
+保留同一发布 V，三种子在较宽和原激励中段的显式 Native 查询相对纯历史查询重训降低 MSE 1.57% 和 3.80%，两种时距与动态指标全部保留。原端点查询收益的原件区间跨零，完整宽直接仍高于发布 V。宽窄训练差的动态方向在真值辅助评分中优于同能量种子差，正确短回测重复性、共享坐标算子和自由速度头均未在合法预测中获得独立收益。 [原始结果和复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)

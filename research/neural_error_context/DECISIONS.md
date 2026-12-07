@@ -343,3 +343,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留激励覆盖对照，归档本轮追加的动态状态
 
 等量宽激励在较宽原件中段优于窄覆盖。第二种时间覆盖在三种子后相对原四中段仍有不确定性，且未解决发布强点差距。固定 A 后的递推及条件正交自由场均未通过匹配控制。保留源训练时距标量作为诚实的幅值基线，以及逐窗真值幅值作为诊断。下一次判断合法可观测的误差重复性是否能预测修正效用，再决定训练新头。 [本轮记录](utility_scope/material_innovation/vorticity_balance/excitation_coverage/RESULTS.md)
+
+### 保留 Native 对照证据，停止扩大两个当前短回测头
+
+三种子的宽覆盖直接头在两个中段使用 Native 查询取得实质降幅。保持原激励端点负结果，保留源拟合历史第二方向作为更强的简单比较。短回测重复性、激励自由读出和观测拟合坐标都未击败匹配对照。激励差方向的余量跨越窗均与动态，局部真实符号修复与非负调幅都能恢复，但两者依赖未来标签。下一轮先分离激励覆盖在真零 Native 路径上是否亦有同样收益。 [结果、训练与复现](utility_scope/material_innovation/vorticity_balance/observed_error_repeatability/RESULTS.md)
