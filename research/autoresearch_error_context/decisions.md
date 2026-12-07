@@ -8,3 +8,5 @@
 - **P03 · keep** Signed fields slightly reduce error against skill-only but still trail the affine comparator. Keep the direction test in the evidence graph. Replace the two signed forecasts of the error center with same-scale temporal drifts.
 
 - **P04 · keep** Matched drift is marginally better than signed defects on source. The small location gain cannot be assigned to signed errors. Retrain on two history-only endpoints, then test once at the locked stronger affine center.
+
+- **P05 · keep** The pure-history refit trails the matched signed hybrid on source, while the affine remains stronger than either. Keep the deployment dependency control. Move only the additive center of the signed model to the locked affine reference.
