@@ -1,0 +1,9 @@
+validation 1 56
+Traceback (most recent call last):
+  File "frozen_eval/prepare.py", line 104, in <module>
+    for role in p.parse_args().roles:prepare(role)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "frozen_eval/prepare.py", line 64, in prepare
+    if 'v' in original:assert torch.allclose(v.cpu(),original['v'][idx],atol=2e-5,rtol=1e-5)
+AssertionError
