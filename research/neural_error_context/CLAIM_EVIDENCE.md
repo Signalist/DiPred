@@ -377,3 +377,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 合法前缀的短时拟合与终态方向迁移分开
 
 短观测预测相对持续性在原实测低 60.0%–69.4%，有符号响应的异介质重训仍未超强点。双源完全嵌套三种子融合在原实测相对去隐藏低 8.02%，相对已发实测终态高 3.58%，绝对收益未迁移至数值。旧 Poitiers 稳定匹配中单种子相对同容量无隐藏低 1.87%，相对既有强直接的区间跨零。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)
+
+### 真实末层零空间与输出速度的匹配证据
+
+保范数错置后，原实测混合源直接零空间出现差异，但相对相同锚点和输出行空间未有稳定独立增益。输出行空间正向输运三种子比静止低 1.54%，比反向低 1.87%，仍落后于固定纯实测终态。完整最强点的训练加回点与部署对齐后，单种子相对组外底座低 6.24%，相对本身冻结强点约持平。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)

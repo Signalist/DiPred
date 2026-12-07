@@ -1,0 +1,47 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+bound observation identities 0 576
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+bound observation identities 1 680
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+bound observation identities 2 740
+Traceback (most recent call last):
+  File "capture_output_components.py", line 158, in <module>
+    run(choose.smoke)
+  File "capture_output_components.py", line 116, in run
+    issued,values,check = system(x)
+  File "capture_output_components.py", line 88, in __call__
+    return self.collect(observed,self.native)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "capture_output_components.py", line 80, in collect
+    issued = issue(observed)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/flow.py", line 68, in __call__
+    return self.net.rollout((history - self.mean) / self.std, sign=0) * self.std + self.mean
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/reliability/networks.py", line 52, in rollout
+    clean = self.net(x, labels, history)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1517, in _call_impl
+    result = forward_call(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector/reliability/networks.py", line 35, in forward
+    return self.out(upper).reshape_as(h)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1526, in _call_impl
+    hook_result = hook(self, args, result)
+  File "capture_output_components.py", line 73, in record_patch
+    assert rms.max()<5e-6,rms
+AssertionError: tensor([0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003,
+        0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003],
+       device='cuda:0')

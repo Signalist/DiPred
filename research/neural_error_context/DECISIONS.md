@@ -397,3 +397,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留终态分量相消证据，归档当前短回测方向校准
 
 原实测即时和递推各自高于固定预测，合成完整头通过相交能量降低 13.04%。四数值面板对完整实测头即便有逐窗最优非负缩放，也只提供 0.63%–0.95% 的整窗余量。继续使用可转向的学习分量并冻结强点，维持确认封存。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)
+
+### 保留行空间输运作为参照，停止扩大当前零空间分支
+
+原实测的局部输运收益有空间、转向和同容量匹配控制。零空间没有给出相对可读速度行空间的附加优势。预先筛选的跨介质共向模式换源组失效。后续保留已知稳定强点，先控拟合和部署的剩余误差分布，再测试新的局地方向。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)

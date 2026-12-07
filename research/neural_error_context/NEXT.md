@@ -550,3 +550,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 从完整终态分量检验跨介质方向的可辨识性
 
 固定当前最强直接点和同一合法 20→20 发报。只从真实过去的局地速度增量和单次 Native 激活预测可改变的残差方向，先用相同即时支路的直接读出、只调幅、空间错配状态和符号匹配机制组成最小判别。以两档共享物理时刻和真实整窗动态共同核验。保留两个介质的强独立模型和旧设施结果，独立确认维持封存。 [实验及原始记录](utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/RESULTS.md)
+
+### 先对齐强点剩余误差，再检验可转移的方向信息
+
+固定一次原生轨迹和部署强点。使用同一权重发行训练和留出锚，保留组外锚作为分布偏移对照。先探实测和数值之间共享方向是否在预登记的动力变化条件里成立。用预独立的源原件做相同容量和调幅检查，确认集维持封存。 [实验及复现](utility_scope/material_innovation/vorticity_balance/output_null_transport/RESULTS.md)
