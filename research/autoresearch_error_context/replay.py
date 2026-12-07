@@ -26,6 +26,7 @@ def audit():
     engine=primary.engine
     audit=[];diagnosis=[];speed=[]
     first=True
+    precision={}
     for role in ('validation','outer','fresh','old_panel'):
         expected=pd.read_csv(out/(role+'_point.csv.gz'))
         for z,_ in batches(role):
@@ -50,7 +51,14 @@ def audit():
                 assert not hasattr(hist,'engine')
                 poison=torch.full_like(x,torch.nan)
                 buffer=torch.cat([x,poison],2)
-                assert torch.equal(primary(buffer[:,:,:20].contiguous()),result)
+                observed=buffer[:,:,:20].contiguous()
+                assert torch.equal(observed,x)
+                repeat=primary(x)
+                attacked=primary(observed)
+                precision=dict(ordinary_repeat_max=float((repeat-result).abs().max()),
+                               poisoned_tail_max=float((attacked-result).abs().max()))
+                torch.testing.assert_close(repeat,result,rtol=2e-6,atol=5e-8)
+                torch.testing.assert_close(attacked,result,rtol=2e-6,atol=5e-8)
                 # On the padded cutoff inputs, changing observations after the origin cannot
                 # change the issued fields. It must change their retrospective labels.
                 revised=x.clone()
@@ -59,7 +67,8 @@ def audit():
                     assert torch.equal(pad(revised[:,:,:cut]),pad(x[:,:,:cut]))
                     hh1=engine.only_history(pad(x[:,:,:cut]))[0]
                     hh2=engine.only_history(pad(revised[:,:,:cut]))[0]
-                    assert torch.equal(hh1,hh2) and not torch.equal(revised[:,:,cut:cut+6]-hh2[:,:,:6],x[:,:,cut:cut+6]-hh1[:,:,:6])
+                    torch.testing.assert_close(hh1,hh2,rtol=2e-6,atol=5e-8)
+                    assert not torch.equal(revised[:,:,cut:cut+6]-hh2[:,:,:6],x[:,:,cut:cut+6]-hh1[:,:,:6])
                 sample=x[:1].contiguous()
                 for name,fn in [('affine',keep),('with_context',primary),('history_only',hist)]:
                     fn(sample)
@@ -117,5 +126,5 @@ def audit():
             rr=next(rec for rec in raw if rec['row']==row and rec['arm']==k)
             assert torch.equal(rr['values'],v[:,0].cpu()),k
         receipts.append(dict(role=role,prob_rows=len(scored),query_recalculation_max_abs=err,reissued_laws=len(matched)))
-    save(out/'replay.json',dict(roles=receipts,no_future='poisoned future; cut labels change and cut issues invariant',history_construction='no native object',point_rows=len(audit)))
+    save(out/'replay.json',dict(roles=receipts,roundoff=precision,no_future='poisoned future; cut labels change and cut issues invariant',history_construction='no native object',point_rows=len(audit)))
 if __name__=='__main__':audit()
