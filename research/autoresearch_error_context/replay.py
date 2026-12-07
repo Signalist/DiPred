@@ -36,10 +36,16 @@ def audit():
             base=keep(x)
             pure=hist(x)
             for name,p in [(primary.arm,result),(keep.arm,base),(hist.arm,pure)]:
-                err=(p.cpu().numpy().astype('float64')-y)**2
+                diff=p.cpu().numpy().astype('float64')-y
+                err=diff**2
+                avg=diff.mean(2,keepdims=True)
                 rowerr=err.mean((1,2,3,4))
-                for r,v in zip(z['rows'],rowerr):
-                    audit.append(dict(role=role,arm=name,**r,mse=v))
+                for i,(r,v) in enumerate(zip(z['rows'],rowerr)):
+                    channels=err[i].mean((1,2,3))
+                    ls=err[i].mean((0,2,3))
+                    audit.append(dict(role=role,arm=name,**r,mse=v,u=channels[0],v=channels[1],
+                        mean_field=np.mean(avg[i]**2),dynamic=np.mean((diff[i]-avg[i])**2),
+                        **{'L%02d'%(j+1):val for j,val in enumerate(ls)}))
             if first:
                 assert not hasattr(hist,'engine')
                 poison=torch.full_like(x,torch.nan)
@@ -71,12 +77,15 @@ def audit():
                     replace_bv_mse=float((changed[i]-z['y'][i].cuda()).square().mean()),history_mse=float((pure[i]-z['y'][i].cuda()).square().mean())))
         replay=pd.DataFrame([a for a in audit if a['role']==role])
         keys=['domain','file','rate','origin','arm']
-        joined=replay.merge(expected[keys+['mse']],on=keys,validate='one_to_one')
+        cols=['mse','mean_field','dynamic','u','v']+['L%02d'%i for i in range(1,21)]
+        joined=replay.merge(expected[keys+cols],on=keys,validate='one_to_one')
         assert len(joined)==len(replay)
         # Original release uses the whole-file batch for simulations. Independent replay
         # receives only selected windows; report actual numeric differences.
         rel=(joined.mse_x-joined.mse_y).abs()/(joined.mse_y+1e-12)
         if float(rel.max())>.003:raise ValueError((role,float(rel.max())))
+        for col in cols:
+            np.testing.assert_allclose(joined[col+'_x'],joined[col+'_y'],rtol=.004,atol=4e-9,err_msg=role+'/'+col)
     pd.DataFrame(audit).to_csv(out/'reissued.csv.gz',index=False)
     pd.DataFrame(diagnosis).to_csv(out/'dependency.csv.gz',index=False)
     pd.DataFrame(speed).to_csv(out/'latency.csv',index=False)
