@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "In measured 20-frame forecasts, the held-out first-state vector has short-lead value against matched motion. Physical/query indices are equivalent on the full horizon, and the joint source baseline is stronger. Offline matched-energy true directions improve the early horizon. Backpropagating later MSE to a shared first-frame vector degrades first-frame accuracy and does not replicate its later advantage on the expanded panel.",
+  "phase": "Private-state long-budget evidence now holds three seeds and matched immediate and parallel comparisons on both used measured panels. Cross-facility and independent validation remain open; the campaign stays active.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Keep the legal first point and train an independently emitted spatial state for future error correction. Use the same complete MSE, fixed direct baseline, explicit identity or equal-capacity direct matched control, zero-initialized residual readout and the same source joint benchmark. Test whether task-specific state gradients can avoid the measured first-output conflict. Keep the 12 confirmation originals sealed.",
+  "next_experiment": "Freeze the 20-frame protocol and use the long-budget evidence to compare pre-registered recurrent and direct controls. Test whether learned state direction transfers across physically matched numerical and measured regimes rather than extending the same candidates solely on new seeds. Keep the registered independent confirmation sealed until a competitive model and mechanism pass the used-panel checks.",
   "temporal_expert_calibration": {
     "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
     "updates": 109440,
@@ -3033,5 +3033,119 @@
     ],
     "new_native_denoises": 8,
     "new_confirmation_opened": 0
+  },
+  "private_error_state": {
+    "results": "utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "updates_before_long_replication": 65280,
+    "recurrence_vs_parallel_percent": [
+      0.399802,
+      -0.258037
+    ],
+    "recurrence_vs_immediate_percent": [
+      0.59581,
+      0.36766
+    ],
+    "recurrence_vs_joint_percent": [
+      0.315525,
+      0.995342
+    ],
+    "recurrence_vs_cut_credit_percent": [
+      0.33593,
+      -0.34946
+    ],
+    "parallel_vs_strict_native_percent": [
+      1.217865,
+      1.923806
+    ],
+    "parallel_vs_head_native_mask_percent": [
+      -0.09459,
+      0.058031
+    ],
+    "fine_aligned_vs_permuted_percent": [
+      0.091262,
+      -0.044422
+    ],
+    "recurrence_vs_parallel_in_poitiers_percent": -1.10707,
+    "seed42_long_vs_joint_percent": [
+      5.61016,
+      3.796
+    ],
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0
+  },
+  "private_state_long_replication": {
+    "study_budget_updates": 88320,
+    "final_steps": 960,
+    "source_joint_percent": [
+      [
+        5.17162,
+        3.63368,
+        7.06204,
+        3.48518,
+        6.5276
+      ],
+      [
+        5.24814,
+        1.21872,
+        9.29162,
+        2.6288,
+        6.9187
+      ]
+    ],
+    "parallel_percent": [
+      [
+        1.94326,
+        0.09675,
+        3.79567,
+        0.03075,
+        4.22387
+      ],
+      [
+        1.2574,
+        -0.25282,
+        3.62364,
+        0.58356,
+        3.83544
+      ]
+    ],
+    "immediate_percent": [
+      [
+        1.67127,
+        -0.06654,
+        3.5515,
+        0.14266,
+        3.45595
+      ],
+      [
+        2.08856,
+        -0.44628,
+        5.0005,
+        1.02333,
+        4.96988
+      ]
+    ],
+    "source_joint_dynamic_percent": [
+      [
+        4.3268,
+        2.39644,
+        6.53724,
+        3.37616,
+        5.82132
+      ],
+      [
+        1.33252,
+        -1.16137,
+        4.18511,
+        0.50096,
+        3.45288
+      ]
+    ],
+    "confirmation_opened": 0,
+    "results": "utility_scope/material_innovation/vorticity_balance/private_error_state/long_replication/score/receipt.json"
   }
 }

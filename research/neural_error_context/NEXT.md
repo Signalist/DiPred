@@ -526,3 +526,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 将服务后续的隐状态与首帧输出分开
 
 固定已发神经首帧与强直接序列。以独立多通道空间状态接受第 2–20 帧梯度，同始点比较等容量直接读出、对齐首态与等能量替代。用完全相同的全窗 MSE、源联合比较、两个采样间隔和原件留出判断独立状态是否保留后续收益，同时排除首帧退化这一代价。先以实际共同 0.04–0.12 秒区分方向与能量，再判断是否需要进入全窗跨设施验证。封存 12 条独立确认。 [实现、配对和复现](utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md)
+
+### 长预算之后检验跨介质的状态方向
+
+冻结完整 20→20 与一致合法输入，先用 960 步确认整窗收益和匹配直接优势能否跨种子共存。新路线仅改变物理状态的训练覆盖，使用相同物理时距、同等更新及按原件留出的数值和实测圆柱开发窗，诊断是训练覆盖、初态方向还是跨域动态。不能同时把两个介质当同一时刻真值。把源联合和更强即时头一起报告，维持独立确认封存。 [实现和真实物理分数](utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md)
