@@ -357,3 +357,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 首帧固定后的私有状态、强直接对照与主干来源
 
 三种子 480 步，递推相对匹配并行整窗为 +0.40%、−0.26%，同等参数即时直接为 +0.60%、+0.37%，扩展区间跨零。切断跨步反向在两面板作用符号相反。完整 Native 路径相对完全纯历史重训低 1.22%、1.92%，后续显式 Native 差轴的匹配效应 −0.095%、+0.058%，多数主干价值来自上游。细节方向的离线潜力未被同容量对齐模型兑现。旧 Poitiers 续传比并行高 1.11%，保留该跨设施不利证据。训练到 960 步各匹配头明显改善，机制归因仍须按种子和面板拆开。 [独立状态整包](utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md)
+
+### 固定状态在旧设施与数值—实测之间的方向失配
+
+三个种子 960 步经同基准旧 Poitiers 复放，递推相对 480 步高 2.85%，相对源联合高 3.23%，两个原件区间跨零。配对训练介质后，原实测单源比实测源联合低 4.18%，数值源用于同一原实测强锚高约 6.32%。四个数值面板中，纯实测源相对强点高约 36.84%–48.88%，混合源缓解但没有可分的强点优势。数值弱锚重放仍保留纯实测模型的大部分损失，真实等能量配比仍有方向失配。尺度归一化混合略改善，纯实测转数值反向。见按原件成对、另按 Reynolds 分组的完整物理分数。 [实际配对与证据](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)

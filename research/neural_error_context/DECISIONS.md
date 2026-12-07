@@ -383,3 +383,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 归档当前物理提前量读出和观测误差差分积分作为直接的匹配参照。合法首状态在后续前几帧的改善可复验，但按秒数共享未获得完整窗口独立优势。等能量真值诊断支持仍有方向余量。对共享物理首输出直接施加后续梯度导致明显首帧代价，而且同首帧条件下原面板的后续效果未跨扩展面板。推进由相同合法输入生成的独立空间隐状态，保留强联合源拟合与同容量直接头。 [结果和复现](utility_scope/material_innovation/vorticity_balance/physical_horizon_state/RESULTS.md)
 
 保留独立状态与同容量直接再编码作为可复核比较。跨步梯度对原实测有小幅帮助，扩展和旧设施不支持无条件有效的递推。细节差分和后续显式 Native 查询归档为定位对照。优先验证长预算后跨原件的直接及动态优势，再以控制物理条件的数值与实测训练覆盖定位方向迁移。暂不打开 12 条独立确认。 [研究证据](utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md)
+
+保留同介质原实测的长预算递推优势及其旧设施反例。现有数值与实测监督经过雷诺数、两个采样间隔和力学活动配对后仍大幅改变冻结强点上的增量方向。简单尺度变换及替换加回点不能解决退化，混合监督也没有稳定跨介质优势。推进已用档案上的观测带宽及合法误差支持对齐，独立确认未打开。 [跨设施与跨介质证据](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)

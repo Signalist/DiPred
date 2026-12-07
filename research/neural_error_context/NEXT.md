@@ -530,3 +530,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 长预算之后检验跨介质的状态方向
 
 冻结完整 20→20 与一致合法输入，先用 960 步确认整窗收益和匹配直接优势能否跨种子共存。新路线仅改变物理状态的训练覆盖，使用相同物理时距、同等更新及按原件留出的数值和实测圆柱开发窗，诊断是训练覆盖、初态方向还是跨域动态。不能同时把两个介质当同一时刻真值。把源联合和更强即时头一起报告，维持独立确认封存。 [实现和真实物理分数](utility_scope/material_innovation/vorticity_balance/private_error_state/RESULTS.md)
+
+### 在重叠的观测带宽中检验残差方向
+
+旧 Poitiers 的长预算复放和三种子的介质匹配已区分训练覆盖、纠正能量与方向。下一步只按授权源过去帧定义共同的有效观测带宽和活动范围，按原件留出观测内误差支持，检验能否从合法输入估计可跨介质的局部纠正方向。保持已有强锚、普通岭、即时直接、运动方向、混合训练和等能量比较。十二条独立确认继续封存，先获得强点和机制的阳性信号。 [物理比较与复现](utility_scope/material_innovation/vorticity_balance/state_medium_transfer/RESULTS.md)
