@@ -1,5 +1,7 @@
 # Mechanism cards
 
+已运行的独立判别包括同一实际目标的快慢两档误差、时距签名共享修正、适配收益选择的低秩末端，以及整套零 Native 重训。假设是两档同点误差的可重复方向能被已观测前缀辨识。源组平均二阶矩确实稳定，误差能量投影和真正可预测的纠正方向没有一致对应。单种子每臂 480 步，未达到匹配直接、错配和更强组合的晋级条件。 [共享时钟及有符号效用对照](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
+
 | Route | Hypothesis and legal signals | Strongest rival and experiment | Advancement, stop, budget |
 |---|---|---|---|
 | A, signed | Local signed past forecast errors identify a direction transferable to an actual issued forecast. Use causal proxies and match contextual query to support errors. | Same field decoder and candidates with raw X, squares or mismatched support. Project the residual back onto candidate span offline to measure independent out-of-span gain. Retrain without q. | Use complete physical MSE, early/late and signed utility; advance only if faithful raw/square/mismatched controls and absolute strong competitors warrant. 900-step true-data screen, 1,800 or longer matched fits and three seeds on signs of benefit. |

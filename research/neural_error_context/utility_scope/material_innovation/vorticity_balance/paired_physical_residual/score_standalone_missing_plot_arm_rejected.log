@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "score_standalone.py", line 62, in <module>
+    run()
+  File "score_standalone.py", line 52, in run
+    curves(table,out,480,labels|{"isolated_canonical_signed","native","simple_refit","direct_moment","strong_fixed"})
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/prefix_direction_transfer/score_direction_readout.py", line 54, in curves
+    render(table,{a:NAMES[a] for a in plot},out/f"{scope}_{rate}")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/support_match/plot_support.py", line 16, in render
+    assert t[list(labels)].notna().all().all()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 3811, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6113, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6176, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['mixed_isolated_signed'] not in index"

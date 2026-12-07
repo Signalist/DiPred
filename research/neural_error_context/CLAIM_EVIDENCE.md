@@ -1,5 +1,7 @@
 # Claims and counterexamples
 
+共有十个物理时刻的误差交叉二阶矩在互斥源组间稳定。基于其秩 4 空间的未来真值可重构原实测动态误差 80.57%，合法直接读出改善 4.34%，投影后只有 2.86%。共享状态在原实测较固定强点低 1.43%，仍略输同种子直接矩和错配。旧 Poitiers 混合源共享头相对旧学习组合高 3.79%。完整 Native 系统较严格零主干同容量重训低 20.37%，同一 Native 锚上的显式输入和共享状态贡献小得多。 [方向稳定性、物理预测与完整去主干](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
+
 冻结相同实测终态点后，观测内局部回归三个种子的整窗增益为 2.19%。同容量直接矩读出与其差 0.07%，保范数错配略领先，数值面板相对自身冻结点退化 4.27%–5.11%。回测后缀可以通过改代理、提前量或辅助目标明显改善，分开测量的完整真实 20 帧收益未随之改善。新增头上使用显式 Native 的局部证据只有 0.39%，完整系统仍共用依赖 Native 的冻结参照。 [配对、部署和失败记录](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)
 
 On a stronger frozen X-only center the signed state lowers complete source risk by 2.05% versus that center and 1.49% versus the prior strong full-input forecast. The numerical slice shows 3.82% against the latter. Independent adaptive retention contributes only 0.43% one-lag improvement over a refitted fixed half-retention control. The measured source still favors ordinary learned combinations. Both already opened facilities regress, and an oracle that only rescales each complete correction nonnegatively has less than 0.22% recovery. That supports a transferred direction failure rather than simple global overcorrection for this candidate. [Source and development evidence](utility_scope/residual_state/RESULTS.md)

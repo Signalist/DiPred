@@ -1,5 +1,7 @@
 # Decisions
 
+归档按同采样目标强制共享的当前误差状态、正配对梯度和低秩方向。既发 Native 在原实测确实有用，新增分支未超过同容量匹配读出，混合源也未胜旧设施较强组合。下一轮优先测试当前窗口的空间相位、实际采样支持与观测不足时的基础预测可靠性之间是否有可复核的条件关系。先用已使用的数据和配对冻结专家锁定可预测效用及强对照，再决定新神经纠正分支。 [完整同帧与外设施的反例](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
+
 归档以观测内短风险作为完整未来替代目标及当前局地岭适应方案。同锚点的直接矩与等范数错配已解释整窗增益。保留因果物理时距查询作为可复用直接读出对照。下一项在源组留出上改变预测方向的识别目标，先比较跨原件的真实剩余误差方向一致性与固定预测自变量的可实现收益。十二条独立确认轨迹继续封存。 [同锚点与匹配重训](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)
 
 归档把原始中间阶段加入局部速度读出的当前方案。显式阶段在相同纯历史基准上比最终预测对照高1.29%至2.28%，固定最终物理预测再加一层也高0.84%。真值可选择的粗网格局部方向仍有差异，保留作信息上限。12帧合法回测未改善原始运动对照。推进真实同观测终点的时距配对训练，维持原强组合和独立历史重训为主对照。[阶段结果](utility_scope/stage_field/RESULTS.md) · [长回测](utility_scope/stage_field/HORIZON_RESULTS.md)
