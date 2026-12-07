@@ -356,3 +356,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 跨拟合路线保留为失败控制
 
 整组和单文件跨拟合已完成。局部方向余量仍存在，按历史训练暴露改写下游任务未获得稳定整窗或动态增益。下一项在原已发工况上检查 Native 内部表示能否解释强历史剩余误差的条件方向。可先用缓存中的同一去噪轨迹检验局部比例和符号预测，配对仅最终场、同帧阶段、跨帧及错置阶段，维持真实独立纯历史训练。选择表示前先对照旧阶段实验的重叠档案。若旧表示和新的相同问题已覆盖，优先测试在一次实际去噪轨迹上形成的物理条件敏感性，验证可计算成本及其对局部动态误差的额外解释力。 [留出和输入目标分解](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)
+
+### 局部修正符号
+
+优先查明同一已观测目标由多个合法历史前缀预测时，符号一致性是否能解释留出文件的未来修正符号。先核对已有回测关系，再做匹配当前帧、错置与观测运动的低成本诊断。保留独立原始资料的封存状态。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)

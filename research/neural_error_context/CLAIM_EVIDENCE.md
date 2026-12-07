@@ -179,3 +179,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **强历史之后仍有 Native 方向余量，合法回测尚不足以选择该方向。** 开发实测上，以真值选四帧空间块系数时，Native 的额外方向相对同秩历史方向低 1.87%；有符号自由头 320 步相对真零主干低 0.09%，区间跨零；受限系数头低于相同数据拟合单一系数的表现。源拟合系数相对历史低 0.71%，普瓦捷仅低 0.05%。同一个原始窗口改用训练时看过该文件的历史锚点，剩余误差比外层留出锚点低 24.54%，下一步用嵌套跨拟合区分剩余误差训练分布和历史条件本身的差异。 [离线、真实头及转移对照](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/RESULTS.md)
 
 **按原始文件跨拟合未恢复 Native 的独立动态增益。** 强历史锚点在内层离组或离文件得到的剩余误差均大于等训练量的已见对照。两个外层 Native 修正对冻结强历史分别高 5.30% 和 5.03%。交叉替换定位了训练剩余误差与锚点之间的关系。混合两种已见历史后，三种子相对零主干整窗只低 0.38%，动态高 0.04%，区间跨零。 [嵌套对照及冻结加回点](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)
+
+### 观测条件导数的时序方向
+
+沿同一条 Native 轨迹，对原位置有符号回测误差求条件导数。真值辅助动态诊断对时序错置、观测运动和最终点预测差分分别有 +1.64%、+1.30%、+1.31% 的误差降幅。同容量自由读出和受限读出均未稳健超过冻结强历史。受限读出的符号命中率约 55%，真值替换符号的 0.95% 降幅仅作诊断。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)

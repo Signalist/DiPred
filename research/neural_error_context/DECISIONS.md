@@ -215,3 +215,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 保留 Native 在强历史后可以对齐真实剩余误差的离线证据，以及两种合法读出的负结果。相同原件的有无训练暴露显著改变历史锚点剩余误差，下一项直接改变第二阶段的训练标签分布，固定外层加回点和评价。 [拟合与留出分布](utility_scope/material_innovation/vorticity_balance/native_remaining_signal/fit_shift/summary.csv)
 
 整组、逐文件跨拟合和混合训练条件都完成配对，当前固定读出的 Native 独立动态收益仍无法建立。将训练暴露记录保留为机制边界，停止按相同历史条件继续扩展此架构。后续检验能否从已发单轨迹辨识局部的新增误差方向，同时固定当前强历史和原来的经验组合参照。 [跨拟合控制与三种子复验](utility_scope/material_innovation/vorticity_balance/history_residual_crossfit/RESULTS.md)
+
+### 条件导数先保留为方向诊断
+
+自由读出了正确方向后仍未超过匹配运动、最终场或充分训练的强历史。固定窗均且显式约束同方向的系数，没有恢复净收益。保留一次原生轨迹实现和数值核验，暂停扩充该读出及新增测试数据访问。 [证据与复现](utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md)

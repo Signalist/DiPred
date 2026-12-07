@@ -2047,5 +2047,21 @@
     "new_native_denoises_online_audit": 8,
     "independent_confirmation_opened": 0,
     "disposition": "NESTED_RESIDUAL_TRAINING_DID_NOT_RECOVER_ROBUST_NATIVE_DYNAMICS"
+  },
+  "condition_error_tangent": {
+    "results": "utility_scope/material_innovation/vorticity_balance/condition_error_tangent/RESULTS.md",
+    "scope": "16 previously used measured originals, three outer Reynolds-group folds, two frame spacings",
+    "dynamics_oracle_vs_mistimed_gain_pct": 1.636417,
+    "dynamics_oracle_vs_motion_gain_pct": 1.301678,
+    "learned_free_vs_zero_native_gain_pct": 0.526164,
+    "learned_free_vs_frozen_history_gain_pct": -0.606227,
+    "learned_direction_vs_frozen_history_gain_pct": -0.052013,
+    "directional_truth_sign_vs_history_gain_pct": 0.950512,
+    "aligned_weighted_sign_hit": 0.550692,
+    "new_correctors": 30,
+    "training_updates": 8400,
+    "new_native_denoises": 1040,
+    "new_confirmation_opened": 0,
+    "disposition": "RETAIN_ORACLE_ONLY_LEARNED_LOCAL_SIGN_UNRESOLVED"
   }
 }
