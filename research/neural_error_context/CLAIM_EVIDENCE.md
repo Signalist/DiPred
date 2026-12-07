@@ -163,3 +163,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 **受控圆柱的首帧训练信用。** 同容量、同查询、同预算的自由场仅改变训练目标后，首帧 MSE 在三处已用面板低 19.06%–21.47%，整窗差在 −0.03% 至 +0.31%。匹配同一逐帧增量能量后，追加激励首帧仍低 18.39%。局部联合精度未稳定超过时距或错位对照，源拟合两个冻结头的凸组合仍是更强整窗比较。[训练、发出和同能量证据](utility_scope/material_innovation/vorticity_balance/joint_lead_readout/RESULTS.md)
 
 **受控圆柱完整频带与帧间余量。** 直接 lag 监督仅小幅改变完整 20 帧。完整频带比同容量低带在三个已开面板低 1.31%、1.30%、0.91%，严格历史完整频带重训在同样位置落后。Native 高频输入的空间错位没有稳定损害，增加细节的经验高带组合接近神经全频带。已经冻结候选与经验控制；新采集和新工况仍待核验。[同源训练、分带数据与真实在线入口](utility_scope/material_innovation/vorticity_balance/residual_motion_objective/RESULTS.md)
+
+**冻结全频带在同设施复放中胜强混合。** 三种子在 16 条数值受控圆柱上整窗物理 MSE 相对强混合低 3.60%，严格历史低 10.25%，去窗均动态相对混合低 2.92%。在 Re 1781 的三条轨迹合计比强混合高 0.74%。同容量低带落后 1.49%，更强源拟合高带控制只落后 0.85%。显式 Native 高频替换或错移的差小于 0.3%。上游锚点对两条路径净差的投影为 +3.55 × 10⁻⁴，后续修正为 −1.61 × 10⁻⁴。数据有相邻项目训练史，主干预训练身份不明。 [逐帧、分组、统计与发报](utility_scope/material_innovation/vorticity_balance/prospective_full_band/RESULTS.md)

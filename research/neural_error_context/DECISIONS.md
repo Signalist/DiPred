@@ -201,3 +201,5 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 帧间监督和完整频带
 
 保留完整频带作为冻结候选，带上等容量低带、完全独立历史及源拟合高带增强的竞争控制。向量 lag 监督保留轻微的源内作用，不作为主方法。显式 Native 细节空间对应未见可归因的稳定收益，已有主干底座贡献由严格零调用比较给出。算法冻结优先于独立文件许可、采集及内容身份检查。[方法和证据](utility_scope/material_innovation/vorticity_balance/residual_motion_objective/RESULTS.md)
+
+继续保留冻结全频带作为受控圆柱强点。相对强混合和严格纯历史的同设施优势可复现，显式高带输入对齐的差距很小。将上游锚点贡献和全部下游修正拆开后，净优势来自前者的投影。下一机制优先用匹配的上游训练定位 Native 依赖，以旧源留出评价，避免把新增频带容量作为主要科学解释。保留 Re 1781 的失败，继续独立数据资格验证。 [同设施原件](utility_scope/material_innovation/vorticity_balance/prospective_full_band/RESULTS.md)

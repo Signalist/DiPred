@@ -1861,5 +1861,36 @@
     ],
     "independent_confirmation_opened": 0,
     "disposition": "FREEZE_FULL_BAND_AND_CONTROLS_QUALIFY_NEW_INDEPENDENT_RECORDINGS"
+  },
+  "prospective_full_band": {
+    "receipt": "utility_scope/material_innovation/vorticity_balance/prospective_full_band/scores/receipt.json",
+    "verification": "utility_scope/material_innovation/vorticity_balance/prospective_full_band/verification.json",
+    "issue": "utility_scope/material_innovation/vorticity_balance/prospective_full_band/issue.json",
+    "attribution": "utility_scope/material_innovation/vorticity_balance/prospective_full_band/attribution/receipt.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "replay_files": 16,
+    "reynolds_groups": 6,
+    "windows": 64,
+    "native_denoises": 256,
+    "updates": 0,
+    "exact_content_excluded": 0,
+    "overlap": "same facility; adjacent-project train registry; DiPred pretraining unknown",
+    "full_vs_reference_pct": {
+      "native": 76.264916,
+      "simple_refit": 76.509458,
+      "strong_direct": 76.426736,
+      "fit_blend": 3.604339,
+      "strict_full": 10.247371,
+      "low_only": 1.490432,
+      "history_linear_detail": 0.847853,
+      "full_proxy": 0.199241,
+      "full_shift": 0.239399
+    },
+    "independent_confirmation_opened": 0,
+    "disposition": "RETAIN_FROZEN_PREDICTOR_LOCATE_UPSTREAM_NATIVE_CONTRIBUTION_QUALIFY_INDEPENDENT_DATA"
   }
 }
