@@ -15,12 +15,13 @@ blind = [a.issue() for _ in range(9)]
 
 b = open_stream(first_twenty, "B", arm="ordered", seed=42)
 for k in range(9):
-    published = b.issue()
+    start, end = b.next_issue_frames
+    published = b.issue(first_frame=start)
     archive(published)
-    b.reveal(receive_complete_measurement(k))
+    b.reveal(receive_complete_measurement(k), first_frame=start)
 ```
 
-`archive` 和 `receive_complete_measurement` 表示调用方的归档与测量接口。省略 `arm` 加载源验证锁定的部署选择，`reference` 加载相应旧参照。A 每次将实际发布的场送回冻结预测器，保存最初观测、上一输入和出版场及学习状态。B 在下一次调用前要求完整揭示，校验张量形状，内部保存单独的已发布副本。第 k 块发布时，只能读取到第 k−1 块为止的实测。B 部署直接运行在线组合的各个历史预测器，发表后接受相同真实块。Bstatic 是同一揭示协议下去掉老在线组合、以源验证最强静态模型为底的归因实验。
+`archive` 和 `receive_complete_measurement` 表示调用方的归档与测量接口。`origin` 是初始观测的首帧编号，默认 0。`next_issue_frames` 与 `awaiting_reveal_frames` 返回含首尾的帧号，可用 `first_frame` 校验到达顺序。省略 `arm` 加载源验证锁定的部署选择，`reference` 加载相应旧参照。A 每次将实际发布的场送回冻结预测器，保存最初观测、上一输入和出版场及学习状态。B 在下一次调用前要求完整揭示，校验张量形状，内部保存单独的已发布副本。第 k 块发布时，只能读取到第 k−1 块为止的实测。B 部署直接运行在线组合的各个历史预测器，发表后接受相同真实块。Bstatic 是同一揭示协议下去掉老在线组合、以源验证最强静态模型为底的归因实验。
 
 ## 冻结模型和时间戳
 
@@ -54,14 +55,17 @@ python -m research.ordered_feedback.verify
 python -m research.ordered_feedback.fork selection
 python -m research.ordered_feedback.pulse_train
 python -m research.ordered_feedback.select
-python -m research.ordered_feedback.baseline locked12 historical22 cylinder7
-python -m research.ordered_feedback.archive locked12 historical22 cylinder7
-python -m research.ordered_feedback.confirm locked12 historical22 cylinder7
-python -m research.ordered_feedback.fork locked12 historical22 cylinder7
+python -m research.ordered_feedback.baseline locked12 historical22
+python -m research.ordered_feedback.archive locked12 historical22
+python -m research.ordered_feedback.confirm locked12 historical22
+python -m research.ordered_feedback.fork locked12 historical22
+for stage in baseline confirm fork archive; do
+    python -m research.ordered_feedback.run_external "$stage"
+done
 python -m research.ordered_feedback.summarize
 python -m research.ordered_feedback.report_tables
 ```
 
-场以各自物理起点连续运行。圆柱数据为五段连续的真实传感记录，接成单一 200 帧物理序列后才调用同一个推理实例；九个预测块之间的状态保持连续。源文件清单记录全轨迹及起点哈希。训练 41 文件各一个源起点；源验证五文件、两组历史评估 12/22 文件各两个起点；外域七文件各一个起点，限 dt 0.02。源与各组以整文件隔离，旧开发使用情况和主干清单另外标注。[来源锁](source-lock.json) · [圆柱登记](transfer-lock.json) · [旧来源和别名核查](../long_residual_innovation/results/sources.json)
+圆柱重放入口先加载已锁定的 Arrow 读取器，解决历史 CORR 检出目录中同名 transport 模块的导入冲突。场以各自物理起点连续运行。圆柱数据为五段连续的真实传感记录，接成单一 200 帧物理序列后才调用同一个推理实例；九个预测块之间的状态保持连续。源文件清单记录全轨迹及起点哈希。训练 41 文件各一个源起点；源验证五文件、两组历史评估 12/22 文件各两个起点；外域七文件各一个起点，限 dt 0.02。源与各组以整文件隔离，旧开发使用情况和主干清单另外标注。[来源锁](source-lock.json) · [圆柱登记](transfer-lock.json) · [旧来源和别名核查](../long_residual_innovation/results/sources.json)
 
 每种模型的 frames 文件含两个通道的全部物理提前量，blocks 文件含每窗均值、去均动态、跨块边界增量、逐相邻帧增量、峰值、失稳标记和同输入下 A−Q 分解。结果目录的 file-seed、conditions、seeds、paired、worst-files 可从原始评分重建。按整文件配对重抽 5,000 次，所有种子与起点始终留在各自文件内。源验证锁定主分母；相对任一旧弱模型的差距只作参照。各协议已经包含冻结模型的共用开销。计时是本机单 A100 的实际墙钟，有部分任务重叠；B 的缓存读出开销与在线恢复冻结参照的开销分别记录。[数据、评分单位与分叉](measure.py) · [实验账本](ledger.md)
