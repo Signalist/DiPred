@@ -333,3 +333,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 已验证的数值收益和实测迁移反例
 
 三专家相对强源的数值 MSE 降幅为 1.10%–1.94%，四面板两种区间均支持。相对同训练目标和容量的空回测平均头，较宽两面板降幅为 0.77% 和 0.65%。原激励端点区间跨零。实测开发回放相对发布 V 高 2.55%–4.38%，两组实际余差与迁移修正点积均为负；只换强锚后能量仍超出对齐收益。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)
+
+### 实测监督覆盖有效，当前状态机制缺少独立证据
+
+两个既有实测开发面板的强点优势按原件和 Reynolds 组均支持。等容量运动和错配削弱了有符号归因。两面板的严格零 Native 重训支持完整系统使用主干，显式 Native 的正序优势只有原面板获支持。旧 Poitiers 回放仍比岭回归高 7.20%。 [结果、原始数据和复现](utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md)

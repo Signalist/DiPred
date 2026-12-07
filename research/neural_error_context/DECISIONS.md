@@ -363,3 +363,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留数值时段专家参照并暂停扩展自由加权头
 
 三个 960 步专家数值上超过强源点，较宽工况还超过等读出数量的同源种子集成。源内已有诚实跨拟合，现有自由注意力的留出更新能量未被正确方向抵消。跨到实测后不仅幅度过大，方向也偏离；联合实际监督改善数值向实测的迁移差，但未超过两边强锚。保留联合无回测和绝对值控制。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)
+
+### 保留扩大后的实测直接头，归档此轮递推候选
+
+三种子实测直接头相对冻结强点降低 4.88%–5.72%。正确短误差未胜过等能量运动。四状态相对匹配非递推在两面板一胜一负，正向区间跨零。保留严格零 Native 重训和跨设施岭回归对照。 [结果、原始数据和复现](utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md)

@@ -506,3 +506,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 从实测余量定位下一轮的可迁移信号
 
 保留数值三时段及同来源三种子参照。下一步核验候选实测训练原件的身份、物理时距和锚点发行地位，仅使用已经授权的源速度扩大可比监督。先用固定锚的逐窗点积、能量及动态误差检查训练分布与实测留出是否存在共同可预测方向，再决定新状态模型或增加容量。独立确认继续封存。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)
+
+### 在真正零 Native 的实测对照中分开运动和误差
+
+固定扩大实测监督后的直接头，匹配空回测、绝对值、时间错配和等观测能量运动。在两种物理时距和早晚边界分别比较完整 MSE、动态误差和方向对齐，保留旧 Poitiers 硬负例。12 条独立确认维持封存。 [结果、原始数据和复现](utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "At 960 updates the signed temporal ensemble improves the strongest source reference on all four numerical development panels. Most of the ensemble gain remains after error masking, and a small signed increment survives in three panels. The numerical correction degrades frozen forecasts on measured PIV, and mixed supervision does not establish gain over the measured strong reference.",
+  "phase": "Expanded measured-cylinder supervision improves the frozen strong point on both previously used PIV panels. Matched motion and mispaired controls do not support unique signed-error transfer, and the matched recurrent test does not improve consistently. The previously opened external PIV facility remains a counterexample.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Prioritize independently documented measured training coverage and physically comparable anchors before adding another state module. Probe support error transfer and signed residual alignment under the matched strongest references. Retain the three-origin and three-seed numerical comparisons and keep 12 independent originals sealed.",
+  "next_experiment": "Match motion and time pairing under a genuinely zero-Native PIV path while holding the measured direct point fixed. Retain the external ridge and strict history references, and keep 12 independent originals sealed.",
   "temporal_expert_calibration": {
     "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
     "updates": 109440,
@@ -2846,5 +2846,36 @@
     "flow_frame_signed_vs_release_gain_pct": -21.8127,
     "direct_relation_vs_release_gain_pct": -2.0461,
     "consistency_source_scale_vs_release_gain_pct": -0.409875
+  },
+  "measured_source_transfer": {
+    "results": "utility_scope/material_innovation/vorticity_balance/measured_source_transfer/RESULTS.md",
+    "new_supervised_originals": 30,
+    "new_supervised_windows": 120,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "updates": 78720,
+    "native_denoises_source": 480,
+    "native_denoises_audit": 8,
+    "original_expanded_vs_frozen_strong_percent": [
+      5.71871,
+      4.87948
+    ],
+    "original_expanded_vs_matched_motion_percent": [
+      -0.00611,
+      -0.40829
+    ],
+    "original_expanded_four_state_vs_parallel_percent": [
+      -0.50982,
+      0.15218
+    ],
+    "original_expanded_vs_strict_zero_native_percent": [
+      1.610573,
+      0.729433
+    ],
+    "poitiers_vs_ridge_percent": -7.19567,
+    "independent_confirmation_opened": 0
   }
 }
