@@ -6,3 +6,5 @@
 - **P02 · discard** Measured relative skill adds less than one percent over activity; the affine release still wins. Retain for the mechanism contrast. Test whether signed innovations alter the predicted center beyond scalar routing.
 
 - **P03 · keep** Signed fields slightly reduce error against skill-only but still trail the affine comparator. Keep the direction test in the evidence graph. Replace the two signed forecasts of the error center with same-scale temporal drifts.
+
+- **P04 · keep** Matched drift is marginally better than signed defects on source. The small location gain cannot be assigned to signed errors. Retrain on two history-only endpoints, then test once at the locked stronger affine center.

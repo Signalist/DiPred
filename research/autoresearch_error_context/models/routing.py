@@ -27,7 +27,7 @@ def design(x,history,ref,support,arm):
         measured=patch(support.square().mean(4))
         state[-2:]=[log_ratio(measured[:,:,cut,0],measured[:,:,cut,1])[:,:,None] for cut in (0,1)]
     directions=[delta*s for s in state]
-    if arm in ('signed','drift'):
+    if arm in ('signed','drift','history_only'):
         # Signed local center errors retain the physical field. Smoothing spans
         # neighboring sites, whereas the scalar decision summarizes an 8x8 patch.
         bias=support[:,:,:,:2].mean((2,4))
@@ -41,8 +41,13 @@ def design(x,history,ref,support,arm):
 def inputs(z,arm):
     x=z['x'].cuda()
     history=z['p']['history'].cuda()
-    ref=z['p']['ridge'].cuda()
-    return design(x,history,ref,z['support'].cuda(),arm)
+    if arm=='history_only':
+        ref=z['p']['anchor'].cuda()
+        support=z['support'][:,:,:,[0,2]].cuda()
+    else:
+        ref=z['p']['ridge'].cuda()
+        support=z['support'].cuda()
+    return design(x,history,ref,support,arm)
 
 def block_design(a):
     n,c,t,h,w,k=a.shape
