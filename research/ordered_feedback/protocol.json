@@ -36,7 +36,9 @@
     "mean",
     "shuffle",
     "raw_pair",
-    "mask"
+    "mask",
+    "phase",
+    "spatial"
   ],
   "primary_candidate": "ordered",
   "success": "Each protocol separately: at least 3% MSE improvement vs minimum source-validation baseline on locked12, paired whole-file 95% bootstrap lower bound >0, positive centered dynamic and last-60 gains. Ordered mechanism additionally must beat raw_pair, mean, shuffle and mask; recurrence must beat direct. historical22 is a separate replication panel.",

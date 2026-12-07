@@ -6,7 +6,7 @@ from torch import nn
 
 WIDTH=12
 UNIT=.02
-ARMS={'A':['ordered','direct'], 'B':['ordered','direct','mean','shuffle','raw_pair','mask']}
+ARMS={'A':['ordered','direct'], 'B':['ordered','direct','mean','shuffle','raw_pair','mask','phase','spatial']}
 
 def scramble(field, anchor, j, seed):
     # One joint temporal permutation across all sites and both channels, varying by trajectory/window.
@@ -17,6 +17,19 @@ def scramble(field, anchor, j, seed):
         idx.append(np.random.default_rng(int.from_bytes(digest[:8],'little')).permutation(20))
     order=torch.as_tensor(np.stack(idx),device=field.device)[:,None,:,None,None].expand_as(field)
     return field.gather(2,order)
+
+def displace(field, anchor, j, seed, arm):
+    keys=anchor[:,0,0,:2,:2].detach().cpu().contiguous().numpy()
+    shifted=[]
+    for v,key in zip(field,keys):
+        digest=hashlib.sha256(key.tobytes()+f'{j}/{seed}/{arm}'.encode()).digest()
+        rng=np.random.default_rng(int.from_bytes(digest[:8],'little'))
+        if arm=='phase':
+            shifted.append(v.roll(int(rng.integers(1,20)),1))
+        else:
+            shifts=(int(rng.integers(1,32)),int(rng.integers(1,64)))
+            shifted.append(v.roll(shifts,(-2,-1)))
+    return torch.stack(shifted)
 
 class FieldHead(nn.Module):
     def __init__(self,protocol,arm,seed):
@@ -45,6 +58,7 @@ class FieldHead(nn.Module):
             field=feedback
             if self.arm=='mean':field=field.mean(2,keepdim=True).expand_as(h)
             if self.arm=='shuffle':field=scramble(field,h,j,self.seed)
+            if self.arm in ('phase','spatial'):field=displace(field,h,j,self.seed,self.arm)
             if self.arm=='raw_pair':field=issued-last
             if self.arm=='mask':field=h-last
         features=[((v-last)/UNIT).flatten(1,2) for v in (h,base)]

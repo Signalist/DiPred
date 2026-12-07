@@ -24,11 +24,12 @@ class Bases:
         return self.e.step(x, h, j, method, self.long_heads.get(method))[-1]
 
     def stack(self, n, mode):
-        from research.causal_amplitude.adapt import setup, Stream
+        from research.causal_amplitude.adapt import Stream
+        from .legacy_scale import legacy
         from research.reset_innovation.common import previous, LinearHead
         from research.realized_gain.controller import Control
         if self.legacy is None:
-            self.legacy = setup('dipred'), LinearHead(previous('dipred')).cuda(), read(ROOT/'research/realized_gain/results/lock.json')
+            self.legacy = legacy(), LinearHead(previous('dipred')).cuda(), read(ROOT/'research/realized_gain/results/lock.json')
         m, head, lock = self.legacy
         return Stack(self,mode,head,[Stream(m,{'P1':('full3',.1),'P2':('direct_free',.1)}) for _ in range(n)],[Control(lock) for _ in range(n)])
 
