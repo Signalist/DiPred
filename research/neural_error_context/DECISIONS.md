@@ -417,3 +417,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 短代理可改善，归档当前可信度与变化传递
 
 去掉已观测局部可信度，同权重整窗变化约 0.003%。读取相同历史的并行对照已给出与递推近似的物理风险。将同样信息读成有符号变化未战胜原始变化及更强直接修正。补入未使用观测后，严格嵌套的短代理提升 7.3%，两档真正未来整窗均只改善小于 0.05%。保留该真实变化作为跨任务迁移不足的对照。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)
+
+
+### 保留近邻动态诊断，结束当前角度监督形式
+
+原实测同条件的历史近邻在等能量下获得 1.36% 整窗改善，去窗均后只余 0.43%。Native 距离未超过等能量错置。对真实角度监督追加两个种子和匹配 960 步点回归后，整窗独立改善为 0.18% 且区间跨零。优先保留长预算点回归和明确合法显式 Native 查询的局部效果，停止用该角度损失扩大新候选。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)

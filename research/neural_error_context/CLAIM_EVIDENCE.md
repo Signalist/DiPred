@@ -397,3 +397,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 真实短回测改善与剩余残差改善分离
 
 等容量、同截止点监督的实测短代理，首次用更早或中间实测速度后在两档均改善约 7.3%。同样的代理改善经输入误差传入固定强点的神经并行模型，真正未来整窗改善约 0.047% 和 0.012%。当前证据限制从该短任务到完整剩余残差的读出。原实测可信度与并行的差异低于 0.002%，确认集仍封存。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)
+
+
+### 原实测存在显式 Native 的小幅贡献，配对监督未复现
+
+三种子 960 步相对同容量同锚点的历史查询低 0.60%，原始组区间在零以上。配对监督相对同预算点 MSE 低 0.18%，区间跨零；相对已有短预算强点低 1.65% 可部分由训练预算解释。旧 Poitiers 的实测和混合角色继续低于强学习组合，零 Native 重训的差距同时含有冻结点和新增条件效应。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)

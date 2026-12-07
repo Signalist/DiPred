@@ -408,5 +408,18 @@
       "publication": "https://arxiv.org/abs/2302.00854",
       "adoption": "Verified continuous-time operator as prior art. Current model remains a discrete 20-frame corrector and evaluates only registered physical instants. No third-party code or weights used."
     }
+  ],
+  "physical_residual_analogue_neighbors": [
+    {
+      "title": "Atmospheric Predictability as Revealed by Naturally Occurring Analogues",
+      "primary_pdf": "https://wind.mit.edu/~emanuel/Lorenz/EdLorenz/Atmos_analogues_69.pdf",
+      "use": "Motivated cross-trajectory pairs and exclusion of trivial temporal neighbors. DiPred evaluation matches residual action rather than future state divergence. No code or data reused."
+    },
+    {
+      "title": "Probabilistic Weather Prediction with an Analog Ensemble",
+      "publication": "https://doi.org/10.1175/MWR-D-12-00281.1",
+      "verified_summary": "https://ams.confex.com/ams/92Annual/webprogrampreliminary/Paper201951.html",
+      "use": "Neighbor selection of past forecast instances is a closest methodological reference. Used as an offline signed residual diagnostic with history shells and equal energies. Neural prediction retrieves no donor targets. No code or data reused."
+    }
   ]
 }

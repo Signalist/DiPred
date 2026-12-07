@@ -570,3 +570,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 按合法观测相似度寻找跨原件可迁移的修正方向
 
 两张额外已观测快照使共同截点的短回测明显改善，真实 20 帧的收益仍不足 0.05%。下一项以已用源原件做组外配对，固定强点，检验合法历史和同次 Native 是否能找到残差方向一致的近邻。同时匹配距离、时距和活动量，比较严格历史与 Native 感知的近邻。先确定真值方向在留出近邻中的实际可转移余量，再决定是否值得为合法检索训练自由修正，独立确认继续封存。 [全部证据与复现](utility_scope/material_innovation/vorticity_balance/observed_response_reliability/RESULTS.md)
+
+
+### 分离 Native 的历史一致方向与新方向
+
+跨原件的历史近邻在冻结强点后具有动态信号，已发 Native 原始距离的等能量对照未表现独立优势。下一项使用已有共同物理时刻和重新核实过的强直接点，在源训练原件拟合历史一致方向，用真正未参与适配的原件检验 Native 创新能否贡献可预先辨识的动态方向。同一套点比较保留旧强组合、零 Native 及当前 960 步点读出。独立确认继续封存。 [实证和复现](utility_scope/material_innovation/vorticity_balance/cross_original_analogue/RESULTS.md)
