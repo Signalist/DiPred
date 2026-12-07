@@ -14,3 +14,8 @@
 - **P06 · keep** At the affine center the fit improves source MSE, but by under one percent. Advance only as the registered diagnostic center. Retrain with cutoff skill and signed directions both replaced by matched observed activity and drift; lock before external evaluation.
 
 - **P07 · keep** The matched mask is better on source than the signed head. Both are below the promotion threshold; retain the existing affine for deployment and both new heads for quantification. Close point selection. Lock all diagnostic arms and risk laws before the external files are decoded.
+
+- **D01 · keep for the fixed queries.** The direct six-query joint model led on source and the additional controlled cylinders. The nonseparable field covariance improved mean CRPS at fixed center and scale on the additional panel. The prefix-scale replacement worsened it. Freeze the direct query packet and retain the different query outcomes.
+- **D-components · mechanism evidence.** On the late maximum, swapping only the issued query location explains the largest part of the gap. This post-scoring comparison of finite empirical distributions is descriptive. No candidate changed after the lock.
+- **A01 · crash.** A bitwise identity assertion failed even on repeated unchanged float32 inputs. The failed log remains in place.
+- **A02 · keep.** The identical-input repetition and poisoned-future check have the same measured rounding error. Independent physical release and all-query score recomputation succeeded. The source refit reproduced the coefficients. The one-window CLI comparison is also sensitive to upstream batch shape; verify batch-matched exports separately.

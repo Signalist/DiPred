@@ -44,7 +44,11 @@ class Predictor:
         if self.arm=='affine':
             return self.engine.aff.from_fields(x,self.engine.bank(x,b,v))
         p=self.engine.full(x,b,v)
-        support=self.engine.support(x)
+        if self.arm in ('activity','affine_mask'):
+            # Masked models drop both measured features. Skip the two native calls.
+            support=x.new_zeros((len(x),2,2,2,6,1,1))
+        else:
+            support=self.engine.support(x)
         base,a=design(x,p['history'],p['ridge'],support,self.arm)
         if self.arm.startswith('affine_'):base=p['affine']
         return apply(base,a,self.model)

@@ -66,5 +66,33 @@ def main():
        '## 研究定位','',
        '保留源锁定的强仿射作为部署点模型。新头是依赖主干和历史端点的条件组合器；纯历史重训有独立发布路径。概率模块是独立的条件风险读出。区域均值、空间差和极值的得失必须逐项判断。','',
        '下一阶段只保留两项实验。第一，在另一个设施的同一几何内取得不同动态状态的独立轨迹，用相同物理预测时距检验短前缀效用。第二，在这些独立轨迹上锁定相同查询均值和尺度，对比直接任务联合、可分离与整场协方差，单独检验峰值偏差。']
+    new=stat('fresh','affine_signed','affine')
+    mask=stat('fresh','affine_signed','affine_mask')
+    dep=stat('fresh','signed','history_only')
+    sk=skill[skill.role=='fresh'].iloc[0]
+    rate=pd.read_csv(OUT/'cadence_contrasts.csv')
+    rate=rate[(rate.role=='fresh')&(rate.arm=='affine_signed')&(rate.ref=='affine')].set_index('rate')
+    component=pd.read_csv(OUT/'posthoc_components.csv')
+    peak=component[(component.role=='fresh')&(component['query']=='late_max_v')].iloc[0]
+    cs=stat('fresh','center_fullcorr','center_sep',d,query='six')
+    sc=stat('fresh','prefix_sep','center_sep',d,query='six')
+    text[2:2]=[
+       f"**未达到新增点收益目标。** 在 {int(new.n)} 条追加数值受控圆柱轨迹上，有符号头对源锁定仿射的整窗 MSE 改善 {new.gain:.3f}%，95% 整轨迹区间 [{new.lo:.2f}%, {new.hi:.2f}%]；对同容量屏蔽重训为 {mask.gain:.3f}%。原时距为 {rate.loc[1,'gain']:+.2f}%，加倍时距为 {rate.loc[2,'gain']:+.2f}%。",
+       '',
+       f"回测优劣命中 {sk.agreement:.1%} 的追加窗口，文件均值间的秩相关为 {sk.between_file_spearman:.2f}，同文件去中心后的相关为 {sk.within_file_r:.2f}。这与误差能辨别部分轨迹的平均难度相容，尚不能把它当作同一轨迹内可靠的动态选择开关。包含主干的匹配组合比纯历史重训低 {dep.gain:.2f}% MSE；实测翼型与实测 FSI 的旧面板给出反例。",
+       '',
+       f"六查询 CRPS 在固定点中心后，用整场协方差替代可分离相关改善 {cs.gain:.2f}%；单独换前缀尺度为 {sc.gain:+.2f}%。直接任务联合的强项在极值。追加集晚段 v 最大值的经验 CRPS 由 {peak.separable:.5f} 降至 {peak.direct:.5f}。用其位置替换可分离法的查询位置已达 {peak.replace_location:.5f}，继续替换尺度为 {peak.replace_location_scale:.5f}。这是已开封后的有限成员分解，不能单独识别六查询之间的 copula。[事后登记](QUERY_ATTRIBUTION.md) · [逐条件分解](tables/posthoc_components.csv)",
+       '']
+    simple=stat('fresh','affine_signed','simple_refit');inv=stat('fresh','affine_signed','inverse')
+    text[8:8]=[f"在同一批追加轨迹上，有符号模型、充分训练的 SimpleRes 和简单逆误差加权的 MSE ×10⁶ 分别为 {simple.absolute*1e6:.2f}、{simple.reference*1e6:.2f}、{inv.reference*1e6:.2f}。两条旧基线已被强仿射显著超越，其差距不能归因于本轮新增回测。",'',
+       '![完整轨迹成对区间与不同概率查询](tables/paired_results.png)','']
+    rep=read(LOCKED/'cli_replay.json');rr=read(LOCKED/'replay.json')
+    text+=['','## 复核边界','',
+       f"独立复算 {rr['point_rows']} 组点预测窗口及全部登记概率指标，另从原始 X 重建各组首个文件的场分布。单样本 CLI 与相同批次惯例的匹配点预测最大差 {rep['single_batch_export_max']:.2e}。同一窗口以单例与成对批次发布时，场分量最大差 {rep['one_vs_two_batch_point_max']:.2e}；账本固定原批次惯例。独立重拟合的系数最大差为 {rep['refit_coef_max']:.2e}。[复核收据](runs/locked/replay.json) · [命令行复核](runs/locked/cli_replay.json)",
+       '','附加圆柱的两种时距共享最后观测帧，同时改变观测采样与未来物理跨度。这项配对不足以单独识别物理状态变化。固定六查询的边际评分也不能识别任意跨查询依赖。']
+    low=pd.read_csv(OUT/'prob_conditions.csv.gz')
+    low=low[(low.role=='fresh')&(low['query']=='late_mid_u')]
+    lo=low[low.group==low.group.min()].set_index('arm')
+    text+=['',f"追加集中最低登记 Re={int(low.group.min())} 的晚段中央 u，活动尺度/前缀尺度的下漏率分别为 {lo.loc['center_sep','below']:.1%} 和 {lo.loc['prefix_sep','below']:.1%}，平均宽度分别为 {lo.loc['center_sep','width']:.5f} 和 {lo.loc['prefix_sep','width']:.5f}。此 Re 仅一个原始文件，不能从这些窗口推导覆盖保证。"]
     (ROOT/'REPORT.md').write_text('\n'.join(text)+'\n')
 if __name__=='__main__':main()

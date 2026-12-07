@@ -27,8 +27,8 @@ for name in folders:
     dst=deps/'research'/name
     if dst.exists():continue
     source=regional/'research'/name
-    if source.is_dir():dst.symlink_to(source,target_is_directory=True)
-    else:extract(ref,deps,['research/'+name])
+    if not source.is_dir():extract(lock['history']['residual-joint-law'],regional,['research/'+name])
+    dst.symlink_to(source,target_is_directory=True)
 for key,name in [('autoresearch','autoresearch-upstream'),('scientist_v2','scientist-v2')]:
     repo=base/'.cache'/name
     if not repo.exists():subprocess.run(['git','clone',lock[key]['url'],str(repo)],check=True)
