@@ -1,7 +1,7 @@
 import sys
 import torch
 import pandas as pd
-from .register import HERE, RESULT, BASES, save, read
+from .register import HERE, RESULT, BASES, EXTRA_B, save, read
 from .base import Bases
 from .measure import dataset, replay, save_tables
 
@@ -12,7 +12,7 @@ def run(roles):
         folder=RESULT/role
         costs=[]
         for protocol in ('A','B'):
-            for method in BASES+(['stack'] if protocol=='B' else []):
+            for method in BASES+(EXTRA_B if protocol=='B' else []):
                 name=protocol+'-'+method
                 cost=folder/(name+'-cost.json')
                 if not cost.exists():
@@ -26,11 +26,15 @@ def run(roles):
     if 'selection' in roles:
         frames=[]
         for p in (RESULT/'selection').glob('*-blocks.csv.gz'):
+            if len(p.name.split('-'))!=3:continue
             protocol,method,_=p.name.split('-')
             s=pd.read_csv(p).groupby('file').mse.mean().mean()
             frames.append((protocol,method,s))
         d=pd.DataFrame(frames,columns=['protocol','method','mse']).sort_values(['protocol','mse'])
         d.to_csv(RESULT/'source-baselines.csv',index=False)
-        save(RESULT/'reference.json',d.groupby('protocol').first().method.to_dict())
+        refs=d.groupby('protocol').first().method.to_dict()
+        static=d[(d.protocol=='B') & ~d.method.isin(['P0','P1','P2','stack'])]
+        refs['Bstatic']=static.iloc[0].method
+        save(RESULT/'reference.json',refs)
 if __name__=='__main__':
     run(sys.argv[1:] or ['selection'])

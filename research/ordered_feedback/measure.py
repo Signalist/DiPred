@@ -9,6 +9,9 @@ from .register import HERE, RESULT, CACHE, RAW, read, sha
 from research.long_residual_innovation.score import residual_parts, save_gzip
 
 def dataset(role):
+    if role=="cylinder7":
+        from .external import dataset as external
+        return external()
     cases = read(HERE/'source-lock.json')['cases'][role]
     values = []
     for r in cases:
@@ -65,7 +68,8 @@ def replay(provider, method, protocol, data, rows, head=None, batch=5):
     t=time.monotonic()
     for i in range(0,len(data),batch):
         uv=data[i:i+batch]; x=uv[:,:,:20].cuda().contiguous()
-        stream=start(provider,method,protocol,x,head)
+        backend=provider.batch(i,len(uv)) if hasattr(provider,"batch") else provider
+        stream=start(backend,method,protocol,x,head)
         ps,bs=[],[]
         for j in range(9):
             out=stream.issue()

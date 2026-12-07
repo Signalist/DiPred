@@ -13,6 +13,7 @@ RESULT = HERE / 'results'
 CACHE = ROOT / '.cache/ordered-feedback'
 SEEDS = [42, 7, 109]
 BASES = ['native', 'simple', 'mean318', 'archived_direct', 'free_fresh', 'split', 'corr', 'affine', 'affine_mask']
+EXTRA_B = ['stack','P0','P1','P2'] + [k+'_reset' for k in ('mean318','archived_direct','free_fresh','split','corr')]
 ROLES = ['fit','selection','locked12','historical22']
 
 def sha(data):
@@ -50,9 +51,9 @@ def main():
     paths = ['research/autoresearch_error_context/'+p for p in ('SOURCES.lock.json','candidate_lock.json','frozen_eval/splits.json','REPORT.md','predict_prefix.py')]
     paths += ['research/long_residual_innovation/'+p for p in ('results/study-lock.json','REPORT.md','predict.py','pulse.py','score.py')]
     paths += ['research/realized_gain/results/lock.json','reliability/checkpoints/current.pt']
-    save(HERE/'source-lock.json',dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),paths={p:sha((ROOT/p).read_bytes()) for p in paths},cases=cases,
+    save(HERE/'source-lock.json',dict(commit='4da89ba68b6af27dce325e604db9dea4da7ebf8d',paths={p:sha((ROOT/p).read_bytes()) for p in paths},cases=cases,
         dedup='Full downsampled physical u/v hash and historical per-origin hashes checked. The registered duplicate 7575_0 is excluded.'))
-    save(HERE/'protocol.json',dict(seeds=SEEDS, baselines=BASES, extra_B=['stack'],
+    save(HERE/'protocol.json',dict(seeds=SEEDS, baselines=BASES, extra_B=EXTRA_B,
         initial=20,blocks=9,horizon=180,primary='whole-file equal weight MSE over both channels and all 180 frames',
         tail='last three blocks', controls=['direct','mean','shuffle','raw_pair','mask'], primary_candidate='ordered',
         success='Each protocol separately: at least 3% MSE improvement vs minimum source-validation baseline on locked12, paired whole-file 95% bootstrap lower bound >0, positive centered dynamic and last-60 gains. Ordered mechanism additionally must beat raw_pair, mean, shuffle and mask; recurrence must beat direct. historical22 is a separate replication panel.',

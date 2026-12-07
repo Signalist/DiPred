@@ -17,11 +17,11 @@ def tape(provider, role, protocol, method, data, rows):
     parts=[]
     for i in range(0,len(data),5):
         uv=data[i:i+5]
-        stream=Stream(provider,method,protocol,uv[:,:,:20].cuda())
+        stream=Stream(provider,method,protocol[:1],uv[:,:,:20].cuda())
         fields=[]
         for j in range(9):
             fields.append(stream.issue().cpu())
-            if protocol=='B':stream.reveal(uv[:,:,20*j+20:20*j+40].cuda())
+            if protocol.startswith('B'):stream.reveal(uv[:,:,20*j+20:20*j+40].cuda())
         parts.append(torch.stack(fields,1))
     fields=torch.cat(parts)
     tmp=path.with_suffix(f'.{os.getpid()}.tmp')
