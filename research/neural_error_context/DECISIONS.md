@@ -371,3 +371,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留直接读出并归档当前正交状态和活动重标
 
 严格历史晚起点有时间对应信号，匹配运动与更长训练未建立可迁移净收益。正交只读状态在组外失去对齐。活动尺度的首种子优势未复现。旧外部差距主要在远离掩码区域，降低遮盖训练的优先级。 [实验结果与回执](utility_scope/material_innovation/vorticity_balance/measured_direction_identification/RESULTS.md)
+
+### 终止当前时间耦合与跨分量递推扩形
+
+两种真实实测时距的观测短段已有同谱方向收益，未来整窗未通过固定直接、运动和并行对照。保留真首帧和连续真前帧的离线边界。优先补实际合法初态与跨场合共享的方向证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/conditional_temporal_coupling/RESULTS.md)

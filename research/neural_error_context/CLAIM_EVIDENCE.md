@@ -341,3 +341,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 严格历史、等能量活动与外部区域的实测反证
 
 原实测晚起点正确回测比错配低 1.49%，原件和 Reynolds 组区间支持，运动优势区间跨零。活动单位有符号相对运动为 +0.23%、−0.05%，优势缺乏三种子支持。Poitiers 可见内部贡献几乎全部岭差距，不能由缺测邻域解释。候选仍需可迁移强点和实际动态修正。 [实验结果与回执](utility_scope/material_innovation/vorticity_balance/measured_direction_identification/RESULTS.md)
+
+### 短段已知误差方向可复现，未来初始化和覆盖不足
+
+同谱反射和运动均输给正确短段关系。相同方向只给真实第一帧时未来整窗仅恢复约 1%–1.5%，合法读出几乎没有可重复增益。固定直接头上条件耦合、跨分量特征及递推仍缺整窗优势。窗均交换确认同设施与 Poitiers 的相反方向。 [证据和复现](utility_scope/material_innovation/vorticity_balance/conditional_temporal_coupling/RESULTS.md)
