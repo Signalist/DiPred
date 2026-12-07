@@ -344,3 +344,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 外部实测将增益定位到强组合之前
 
 普瓦捷外部压力测试已完成。实测增量在固定普通岭后高 0.40%，同一纯历史锚点加入 Native 低 0.37%，两个区间均跨零。旧递推比并行高 2.02%。优先在具有明确采集史、视场位置和对齐物理时距的另一批实测原件上确认转移。如果先做开发消融，用已用实测原件固定档位与同一纯历史中心，分别改变视场映射及物理时距。比较条件化状态与等参数并行读出，保留普通岭与源拟合幅值。普瓦捷已有使用史，后续改动在此仅作复查。 [复现和指标](utility_scope/material_innovation/vorticity_balance/ridge_residual_modality/RESULTS.md)
+
+### 粗钟和中心视域不足以解释外部退化，强纯历史留在主表
+
+将新分支改为读取实际加回点已完成。原幅 Native 对等容量真零主干高 0.60%，整窗区间跨零，lag1 和 lag4 均退化。下一轮先用现有逐轨迹预测计算更强历史点之后的残差中，Native 的去窗均方向在同一未来时刻究竟还有多少可用的对齐效用，再对比从 20 帧可合法构造的回测状态。区分可用方向稀缺与读出没选对方向；只在留出条件存在净效用时为新的状态关系增加训练。Shang 与 Tu 公开 PIV 换算时距约 0.499 秒，新的三分量小体积数据仍缺整场几何可比性，暂未解码速度。 [配对物理时距](utility_scope/material_innovation/vorticity_balance/clock_view_transfer/RESULTS.md) · [实际加回点对照](utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md) · [独立来源](utility_scope/material_innovation/vorticity_balance/clock_view_transfer/SOURCE_CHECK.md)

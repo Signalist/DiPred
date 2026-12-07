@@ -1994,5 +1994,28 @@
     "external_true_zero_native_gain_pct": 0.366561,
     "external_recurrent_vs_parallel_gain_pct": -2.022273,
     "external_recurrence_direction_interaction_points": -3.892133
+  },
+  "clock_view_transfer": {
+    "result": "utility_scope/material_innovation/vorticity_balance/clock_view_transfer/RESULTS.md",
+    "scope": "16 previously used measured originals, 4 paired environments",
+    "windows": 128,
+    "added_native_denoises": 384,
+    "native_gain_range_pct": [
+      1.747,
+      2.685
+    ],
+    "recurrence_positive_in_any_paired_whole_window_interval": false,
+    "disposition": "MILD_CLOCK_AND_CENTER_CROP_KEEP_NATIVE_INCREMENT_DEVELOPMENT_ONLY"
+  },
+  "conditional_native_scale": {
+    "result": "utility_scope/material_innovation/vorticity_balance/conditional_native_scale/RESULTS.md",
+    "scope": "single seed grouped measured development pilot",
+    "added_updates": 4800,
+    "added_native_denoises": 0,
+    "normalized_vs_zero_gain_pct": -3.609175,
+    "raw_vs_zero_gain_pct": -2.037737,
+    "conditioned_raw_vs_zero_gain_pct": -0.59846,
+    "conditioned_raw_vs_zero_lag1_gain_pct": -0.911646,
+    "disposition": "ARCHIVE_NORMALIZATION_NO_STABLE_INCREMENT_AFTER_STRONG_HISTORY"
   }
 }
