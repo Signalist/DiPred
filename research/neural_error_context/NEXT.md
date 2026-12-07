@@ -494,3 +494,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在扩大原件后的冻结强点上核验有符号状态
 
 已补齐 28 条原本就用于训练的旧原件，以共同 38、956 端点验证扩覆盖。扩大头在较宽工况的有符号效应只有 0.21%–0.27%，仍低于源历史第二方向。用同一源名单、更新顺序、两时距及三种子冻结对照，直接检查符号头是否利用正序 Native 和已观测误差的局部对应。先提取状态在正确回测与错时间下预测的物理增量，保持实际权重按完整逐帧 MSE 及同能量符号配对评分，再依据结果决定是否增加匹配重训。12 条独立确认保持封存。 [本阶段数据、复现及查询不变量](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)
+
+### 扩大拟合池后复核原件内时段覆盖
+
+原激励中段的混合时段信号需跨种子复核。保留时段等窗量控制，固定强 V、源历史方向、同一原件槽及两个物理时距。先在新目录运行 `source env.sh`，再执行 `python fit_temporal_coverage.py --seed 7` 与 `python score_additional.py temporal_coverage --seed 7`。若仅当前覆盖变好，继续把更新的直接头作为对照。封存确认保持。 [证据与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)

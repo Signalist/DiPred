@@ -351,3 +351,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 按真实早晚端点扩展拟合池
 
 保留正序 Native 在相同物理时间优于匹配反射和倒序的三种子证据。归档相邻帧转换、对称分组投影、几何物理延迟和实测短回测分支门控的强主张。重放过往 28 条拟合原件后原端点下降明显，但当前有符号状态仍不能超过源拟合历史强对照。后续机制比较统一使用新扩大拟合池及相同端点时钟。 [本轮主表和源登记](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)
+
+### 保留弱有符号效应，归档本轮两种状态构造
+
+扩大源样本后的重训未支持有符号短回测与正序 Native 的整窗交互。逐窗辨识递推及两轴外神经自由场缺乏超过同容量与强源比较的证据。保留逐轨迹和动态反例。原激励中段的时段覆盖信号单独追踪。 [原始结果与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)

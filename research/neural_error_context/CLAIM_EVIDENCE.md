@@ -321,3 +321,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### Native 动态对应成立，扩源后的有符号状态效应仍小
 
 真实发布 V 固定时，两个中段的正序查询对倒序重训的整窗优势分别为 2.52% 和 1.55%，反射排除局部时间 Gram 及幅值解释。同一十个真实物理目标上的去均优势仍保留。扩入 28 条既用训练原件光靠空回测就降低原端点 MSE 10.18%。在更宽的同协议训练端，有符号状态只在较宽工况低于匹配空回测约 0.21%–0.27%，整体落后冻结的源拟合历史方向。 [验证和资料](utility_scope/material_innovation/vorticity_balance/native_order_innovation/RESULTS.md)
+
+### 扩大拟合池后，显式 Native 的交互未获支持
+
+较宽激励中段正序与历史查询的有符号增量分别为 0.2141% 和 0.2136%，配对交互为 +0.0001 个百分点，区间跨零。正序有符号的 MSE 仍比旧源拟合历史第二方向高 2.15%。种子 42 的逐窗辨识递推和两轴外自由修正未通过匹配强对照。 [原始结果与复现](utility_scope/material_innovation/vorticity_balance/expanded_support_factorial/RESULTS.md)

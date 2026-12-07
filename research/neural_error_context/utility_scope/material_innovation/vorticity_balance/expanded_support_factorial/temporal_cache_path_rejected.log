@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "fit_temporal_coverage.py", line 129, in <module>
+    main(cli.parse_args().seed)
+  File "fit_temporal_coverage.py", line 62, in main
+    registered,extra=old_bundles()
+  File "fit_temporal_coverage.py", line 32, in old_bundles
+    files=[CACHE[v["file"]] for v in (i,t)]
+  File "fit_temporal_coverage.py", line 32, in <listcomp>
+    files=[CACHE[v["file"]] for v in (i,t)]
+TypeError: 'PosixPath' object is not subscriptable
