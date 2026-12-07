@@ -307,3 +307,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前有符号回测和因果并行的普遍收益主张
 
 扩展侧短预算有约 1.02% 的并行改善，后期与同结构错位或绝对值差不足 0.5 个点，原实测三种子退化。优先保留强锚点与训练剩余误差坐标的四格证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)
+
+### 保留交叉发行下的坐标诊断
+
+共同坐标在同一交叉发行上减轻退化，扩展面板的对齐项仍小于修正能量，且无回测与历史查询重训都优于该读出。记录一次匹配筛选并保留独立确认。下一步用同一权重改变合法辅助锚，量化固定坐标读出的输出变化，并检查仍有无可归因于回测的对齐。 [证据和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)

@@ -271,3 +271,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 显式有符号回测、强均值和训练锚点
 
 扩展实测上有符号局部探针比岭低 0.08%，匹配历史方向更强。原发布窗均强点比岭低 10.34%，严格零 Native 版低 10.04%。自由状态还不能稳定超过强点。保持该外折推理点时，只匹配训练加回点即把旧实测的并行落后从 14.36% 收到 2.49%，两者都匹配为 2.03%。扩展两者都匹配为 +0.19%。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)
+
+### 逐原件交叉发行下的共同物理加回点
+
+完全相同的交叉发行、原始观测和真实速度监督下，共同加回点在 480 步使旧与扩展实测整窗 MSE 分别降低 1.21% 和 1.16%，采集组配对区间均跨零。相对冻结窗均强点仍退化 0.63% 和 6.07%。无回测重训在两个面板名义更优，严格零 Native 在扩展侧相近。扩展侧包含首帧及去窗均动态误差的退化。一次种子与两个已使用开发面板限定此次结论。 [证据和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)

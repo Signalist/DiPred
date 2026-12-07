@@ -450,3 +450,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 固定真实监督坐标，复用上游独立交叉发行
 
 复用 history_residual_crossfit 已有逐文件、整组及双锚点档案，避免重复重训内层旧模型。用同一真实未来物理速度给合法不同锚点监督，检查可共享的场预测能否减轻锚点身份变化造成的额外残差。对照原余差头、同容量零 Native 及实际较强冻结预测。继续以两个实测面板分别打分。 [证据和复现](utility_scope/material_innovation/vorticity_balance/piv_signed_utility/RESULTS.md)
+
+### 同权重检验辅助锚的敏感性
+
+固定 X、Native、回测和物理加回参照，逐一替换辅助锚为匹配的冻结零 Native 或严格历史预测。分别测量读出调整与加回点位移相抵多少，以及无干预时对真实余差的对齐和修正能量。扩展面板继续使用第 0 折；对照训练继续沿用原件切分。 [当前实验和复现](utility_scope/material_innovation/vorticity_balance/anchor_coordinate/RESULTS.md)
