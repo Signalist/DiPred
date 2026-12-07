@@ -18,7 +18,7 @@ def file_hash(path):
 def index():
     receipts=HERE/'results/issued-archives.csv'
     with receipts.open('w',newline='') as out:
-        wr=csv.writer(out);wr.writerow(['task','arm','seed','relative_to_cache','bytes','sha256'])
+        wr=csv.writer(out,lineterminator='\n');wr.writerow(['task','arm','seed','relative_to_cache','bytes','sha256'])
         for task,s in load(HERE/'results/outer-lock.json').items():
             for arm in s['arms']:
                 for seed in SEEDS:
@@ -26,7 +26,7 @@ def index():
                     wr.writerow([task,arm,seed,p.relative_to(CACHE),p.stat().st_size,file_hash(p)])
     summary=HERE/'results/artifacts.csv'
     with summary.open('w',newline='') as out:
-        wr=csv.writer(out);wr.writerow(['path','bytes','sha256'])
+        wr=csv.writer(out,lineterminator='\n');wr.writerow(['path','bytes','sha256'])
         for path in sorted(HERE.rglob('*')):
             if path.is_file() and '__pycache__' not in path.parts and path!=summary:
                 wr.writerow([path.relative_to(HERE),path.stat().st_size,file_hash(path)])
