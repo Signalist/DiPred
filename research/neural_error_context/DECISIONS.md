@@ -271,3 +271,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 追加不同种子的源监督匹配对照
 
 优先复核 prior_final 后的配平信号并加入严格零主干重训。保留预测端不接收几何与权重的原接口。将误差分布配平和时序递推作为分开的主张。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 保留源内训练配平效应，归档该候选的跨设施迁移
+
+可复核三种子源内效应成立，原实测旧逻辑组合作为更强比较继续保留。停止直接增加当前配平头容量，先用同物理时间而未见几何的源内反例定位方向迁移边界。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)

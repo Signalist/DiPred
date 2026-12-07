@@ -1,0 +1,30 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+                arm                        domain               file  rate      steps  denoises  elapsed_ms  point_rms_m_s  forecast_rms_m_s  native_rms_m_s
+     prior_balanced                        source         10125_0.h5     1 99 66 33 0         4 2298.663447   9.967710e-07      9.762981e-07        0.000001
+     prior_balanced numerical_controlled_cylinder        9000_0.7.h5     1 99 66 33 0         4  539.875450   3.410005e-05      3.379968e-05        0.000003
+     prior_balanced numerical_controlled_cylinder        9000_0.7.h5     2 99 66 33 0         4  498.735191   2.916367e-05      2.892856e-05        0.000002
+     prior_balanced                 numerical_fsi 5318_18.2_0.8_2.h5     1 99 66 33 0         4  495.740373   8.860867e-06      8.786636e-06        0.000003
+     prior_balanced                 numerical_fsi 5318_18.2_0.8_2.h5     2 99 66 33 0         4  452.285284   1.469444e-05      1.450872e-05        0.000003
+     prior_balanced                numerical_foil      17812_15.0.h5     1 99 66 33 0         4  673.890732   4.289470e-06      4.250393e-06        0.000005
+     prior_balanced                numerical_foil      17812_15.0.h5     2 99 66 33 0         4  569.933431   3.998547e-06      3.967494e-06        0.000005
+     prior_balanced            numerical_cylinder            4218.h5     1 99 66 33 0         4  493.858689   1.454724e-05      1.423662e-05        0.000003
+     prior_balanced            numerical_cylinder            4218.h5     2 99 66 33 0         4  504.872587   1.176091e-05      1.164107e-05        0.000003
+prior_history_query                        source         10125_0.h5     1 99 66 33 0         4  990.748549   9.967710e-07      9.816923e-07        0.000001
+prior_history_query numerical_controlled_cylinder        9000_0.7.h5     1 99 66 33 0         4  501.816383   3.410005e-05      3.376103e-05        0.000003
+prior_history_query numerical_controlled_cylinder        9000_0.7.h5     2 99 66 33 0         4  497.214563   2.916367e-05      2.886788e-05        0.000002
+prior_history_query                 numerical_fsi 5318_18.2_0.8_2.h5     1 99 66 33 0         4  496.815456   8.860867e-06      8.770226e-06        0.000003
+prior_history_query                 numerical_fsi 5318_18.2_0.8_2.h5     2 99 66 33 0         4  513.431607   1.469444e-05      1.445693e-05        0.000003
+prior_history_query                numerical_foil      17812_15.0.h5     1 99 66 33 0         4  507.988704   4.289470e-06      4.263358e-06        0.000005
+prior_history_query                numerical_foil      17812_15.0.h5     2 99 66 33 0         4  501.409998   3.998547e-06      3.959410e-06        0.000005
+prior_history_query            numerical_cylinder            4218.h5     1 99 66 33 0         4  491.892332   1.454724e-05      1.421049e-05        0.000003
+prior_history_query            numerical_cylinder            4218.h5     2 99 66 33 0         4  543.552725   1.176091e-05      1.162461e-05        0.000003
+   history_balanced                        source         10125_0.h5     1                    0  752.439307   8.059086e-07      7.925940e-07             NaN
+   history_balanced numerical_controlled_cylinder        9000_0.7.h5     1                    0  493.715664   3.382607e-05      3.347142e-05             NaN
+   history_balanced numerical_controlled_cylinder        9000_0.7.h5     2                    0  426.947348   3.159469e-05      3.119464e-05             NaN
+   history_balanced                 numerical_fsi 5318_18.2_0.8_2.h5     1                    0  429.376863   9.676470e-06      9.366061e-06             NaN
+   history_balanced                 numerical_fsi 5318_18.2_0.8_2.h5     2                    0  431.484990   1.651190e-05      1.599481e-05             NaN
+   history_balanced                numerical_foil      17812_15.0.h5     1                    0  615.590192   4.264912e-06      4.206072e-06             NaN
+   history_balanced                numerical_foil      17812_15.0.h5     2                    0  498.112204   3.814882e-06      3.769632e-06             NaN
+   history_balanced            numerical_cylinder            4218.h5     1                    0  456.138371   1.484816e-05      1.423939e-05             NaN
+   history_balanced            numerical_cylinder            4218.h5     2                    0  425.282191   1.171078e-05      1.155698e-05             NaN

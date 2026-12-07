@@ -2326,5 +2326,28 @@
     "logit_balanced_vs_matched_pct": 1.5462,
     "logit_balanced_vs_frozen_measured_pct": -0.2878,
     "disposition": "REPLICATE_SOURCE_SUPERVISION_EFFECT_WITH_STRICT_HISTORY_COMPARISON"
+  },
+  "source_balanced_replication": {
+    "results": "utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "head_updates": 8320,
+    "new_native_denoises": 72,
+    "new_confirmation_opened": 0,
+    "prior_balanced_vs_prior_plain_pct": 1.670167,
+    "prior_balanced_vs_frozen_prior_pct": 2.065223,
+    "prior_balanced_vs_same_anchor_history_query_pct": 0.38148,
+    "prior_balanced_vs_strict_history_pct": 2.81025,
+    "prior_balanced_vs_ordinary_logit_measured_pct": -10.788682,
+    "prior_balanced_vs_frozen_prior_external_mgn_pct": -5.326373,
+    "prior_balanced_vs_frozen_prior_external_ntnu_pct": -6.845767,
+    "external_mgn_oracle_positive_pct": 0.013672,
+    "external_ntnu_oracle_positive_pct": 1.035896,
+    "external_originals": 34,
+    "external_windows": 104,
+    "disposition": "MECHANISM_GAIN_SOURCE_BOUND_ARCHIVE_EXTERNAL_GENERALIZATION_PIVOT_TO_COLD_GEOMETRY"
   }
 }

@@ -414,3 +414,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在强点余差上复核配平损失与主干独立价值
 
 在 `source_coverage_state` 先用 `source env.sh` 和 `python score_balanced_loss.py` 核对种子 42。对 prior_final 后的普通与配平隔离并行补 7、109，以对应种子的相同步序和训练折计算权重。另对固定 H 训练同容量严格零主干候选，按留出原件比较当前最强的 prior_final 与普通逻辑组合。最后用过的留出面板仍为开发证据。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 控制真实时距后的几何留出
+
+先运行 `source env.sh` 和 `python audit_transfer_directions.py` 重算基准效用。固定数值两真实时距及对应共同十帧，按训练端整几何留出重训相同合法模型，对重量配平和普通 MSE 都比较原件配对方向和增量能量。与已有宽源原件留出对比，用真实前态/合法状态的差距决定是否改用新误差表示。旧开发重放保持开发身份，继续封存独立确认集。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)

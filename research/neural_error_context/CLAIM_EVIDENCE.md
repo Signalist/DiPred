@@ -235,3 +235,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 训练域梯度干预后的冻结强点
 
 实测占一半更新窗，圆柱仍主导梯度。在 prior_final 后，固定源尺度训练权重使同结构分支完整窗低 2.65%，比冻结强点低 1.84%，比 fixed_H 低 5.07%。翼型相对强点退化 0.25%，整窗结果仅种子 42。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/STRONG_RESULTS.md)
+
+### 训练配平的复现范围及源外反例
+
+源留出三种子相对冻结 prior_final 降低 2.07%，相对严格纯历史低 2.81%，同冻结点显式 Native 查询只低 0.38%。源外 MeshGraphNets 和 NTNU 分别比冻结点高 5.33% 和 6.85%。两者的退化分别由净负对齐和过高增量能量解释。 [证据和复现](utility_scope/material_innovation/vorticity_balance/source_coverage_state/REPLICATION_RESULTS.md)
