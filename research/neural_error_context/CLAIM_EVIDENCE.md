@@ -263,3 +263,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 在最强同窗锚点上隔离局部高频、幅值和训练覆盖
 
 实测局部高频头整窗比冻结强点高 11.10%，相对匹配错位区间跨零。训练、校准和评估分组后，实测尺度校准降低冻结强点 1.55%，错位对照下降 1.68%，两者不支持局部对应。联合两介质训练使数值归一化对齐从 −2.30% 变为 +11.48%，两个介质的完整风险仍超过冻结点。 [证据和复现](utility_scope/material_innovation/vorticity_balance/roughness_readout/RESULTS.md)
+
+### 扩展同设施实测组的主干效应
+
+8 条旧开发原件和四个新纳入组中，已发全频带比对应严格历史低 6.14%，比更强已发历史高 11.56%，比岭高 11.32%。相对岭，预先选择的低激励端改善 0.61%，高激励端退化 25.43%。三组同 Reynolds 的低激励差值更好。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)

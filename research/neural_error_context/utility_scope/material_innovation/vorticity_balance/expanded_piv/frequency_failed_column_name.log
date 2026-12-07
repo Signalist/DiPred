@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "frequency_summary.py", line 45, in <module>
+    main()
+  File "frequency_summary.py", line 14, in main
+    assert mapping.groupby("group").rank.nunique().eq(2).all()
+AttributeError: 'function' object has no attribute 'nunique'

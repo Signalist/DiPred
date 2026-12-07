@@ -442,3 +442,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 扩大实测开发组并保持源和独立确认分离
 
 先由旧元数据和使用史排除所有保留原件，到同设施未纳入当前 16 原件面板的 Reynolds 组核查两个时距和内容身份。真实原件使用史保留。用相同 Native、简单残差、严格历史和较强学习组合的冻结发行核验这些组能否改变方向假设，再考虑把短观测真实回测作为局部有符号残差状态。 [证据和复现](utility_scope/material_innovation/vorticity_balance/roughness_readout/RESULTS.md)
+
+### 用现有合法观测预测强方法间的有符号余量
+
+以扩展四个 Reynolds 组和已有十六原件的历史/岭全轨迹为竞争参照。先比较仅观测端的短预测误差、时距、观察内运动量和基线分歧能否按原件预测有符号 Native 余量，同 Reynolds 低高激励留作反例。若只有激励标签有效，保留其诊断价值并转向可由同窗真实观测估计的误差状态。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)

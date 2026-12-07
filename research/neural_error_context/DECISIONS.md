@@ -299,3 +299,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档高频格图的自由读出机制
 
 保留幅值失配的嵌套对照和两介质联合监督的正向方向效应。暂停扩种子。冻结规模、归一化和单轨迹协议，优先核查同设施已有原件的实测覆盖及可规划开发窗。 [证据和复现](utility_scope/material_innovation/vorticity_balance/roughness_readout/RESULTS.md)
+
+### 保留扩展实测组的激励反例
+
+整体强方法差距在扩展样本中重现，不能用相对较弱匹配历史的 6.14% 替代强方法比较。用低高激励配对作为新判别数据；不依据激励标识改变部署输出。 [证据和复现](utility_scope/material_innovation/vorticity_balance/expanded_piv/RESULTS.md)

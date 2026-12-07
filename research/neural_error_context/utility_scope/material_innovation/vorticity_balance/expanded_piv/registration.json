@@ -1,0 +1,388 @@
+{
+  "available_total": 96,
+  "catalog": "3adc483ddf9f2a0672a8e8d410d2a4d801908112e6e3e612e6d8e9d1eb1041eb",
+  "code": "2cf62c3bf74e0ea4a0381a19edf75cf4bc1ada05445676bea1ababce85ff730f",
+  "new_group_count": 4,
+  "new_independent_opened": 0,
+  "previous_archive": "828e1f81ece028e0429cb136fde60d246ab1ea20cf744107fa394b0760bf12a9",
+  "previous_groups": [
+    1781,
+    3562,
+    4406,
+    6281,
+    8062,
+    9000
+  ],
+  "previous_originals": 16,
+  "protocol": "8d8b312bbeff1e2e53f62947785e124fc387d14e46d553b765d04cae2045d7c3",
+  "reserved_registry": {
+    "cohorts/realpde_remaining_reservation.json": "99a578971ec0c97b379e4601233388b23c8c05138b68cbd09b8dd54b1bc16c48",
+    "cohorts/reservation.json": "a96df23ef44e52772ff8995ca91a655de72ddffe2258a8b92e44a0b9339542db",
+    "neural_error_context/reservation.json": "a5926ca877fab5db8a2ebb70178baf0ca2dc8b31bbe36a9f67898511b4abb02d",
+    "transferable_residuals/confirm_cache.json": "47bb4222d3b175c503a05703f7fcb52c028f213df128cd8b8d6d6c08240ff505",
+    "transferable_residuals/reserve_cache.json": "59626aee0b321ecdebe923898a76f5a234e460bb3c331720411fb672bc29a3f6"
+  },
+  "source": [
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "2625_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "2625_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "2625",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00004-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "2625_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "2625_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "2625",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "paired"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00009-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "5343_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "settings"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00019-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "5343_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00023-of-00051.arrow",
+      "shard_size": 523306024,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "7125_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/output_calibration/results/register.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00029-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "7125_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00033-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9843_0.6.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_0.6.h5",
+      "frequency": 0.6,
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00044-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9843_1.3.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_1.3.h5",
+      "frequency": 1.3,
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "real",
+      "panel": "expanded_development",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json",
+        "prior/window_transfer/results/panels.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00050-of-00051.arrow",
+      "shard_size": 261654312,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    }
+  ],
+  "source_table": [
+    {
+      "eligible": 8,
+      "group": 2625
+    },
+    {
+      "eligible": 7,
+      "group": 5343
+    },
+    {
+      "eligible": 6,
+      "group": 7125
+    },
+    {
+      "eligible": 5,
+      "group": 9843
+    }
+  ],
+  "target_values_read": 0
+}
