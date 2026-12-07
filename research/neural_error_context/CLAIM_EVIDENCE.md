@@ -329,3 +329,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 观测内状态辨识改善未跨到未来修正
 
 真误差初始化的短回测中，全空间共享辨识相对持续低约 5%–9%。真实未来 20 帧的同容量并行在较宽激励中段仍低于共享递推。成功缩小矩阵的采样方差与新的谱稳定界均未恢复整窗改善。混合头相对严格零 Native 重训的独立物理优势为 3.04%–9.72%，新增显式查询顺序效果的原件区间跨零。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)
+
+### 已验证的数值收益和实测迁移反例
+
+三专家相对强源的数值 MSE 降幅为 1.10%–1.94%，四面板两种区间均支持。相对同训练目标和容量的空回测平均头，较宽两面板降幅为 0.77% 和 0.65%。原激励端点区间跨零。实测开发回放相对发布 V 高 2.55%–4.38%，两组实际余差与迁移修正点积均为负；只换强锚后能量仍超出对齐收益。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)

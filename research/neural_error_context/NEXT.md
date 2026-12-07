@@ -502,3 +502,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用源内跨 Reynolds 预测检验时段互补
 
 保持端点、中段、混合三套已训练专家，先按训练原件内层分组生成独立的直接预测，比较诚实的源拟合凸组合与固定均值。仅当可观察有符号状态能改善这组强参照与完整动态时推进神经条件读出。若长预算头跨种子改善，则以同预算复核其 Native 对照。12 条独立确认保持封存。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)
+
+### 从实测余量定位下一轮的可迁移信号
+
+保留数值三时段及同来源三种子参照。下一步核验候选实测训练原件的身份、物理时距和锚点发行地位，仅使用已经授权的源速度扩大可比监督。先用固定锚的逐窗点积、能量及动态误差检查训练分布与实测留出是否存在共同可预测方向，再决定新状态模型或增加容量。独立确认继续封存。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)

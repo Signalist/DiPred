@@ -359,3 +359,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 结束当前短回测的局部矩阵传播路线
 
 空间统计合并实质改善同窗短回测，放宽稳定界不改变20帧结果。保留原件外折中完整 Native-aware 相对严格历史的优势，保留原有强源历史及新等权时间专家的正式结果。 [真实结果与复现](utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md)
+
+### 保留数值时段专家参照并暂停扩展自由加权头
+
+三个 960 步专家数值上超过强源点，较宽工况还超过等读出数量的同源种子集成。源内已有诚实跨拟合，现有自由注意力的留出更新能量未被正确方向抵消。跨到实测后不仅幅度过大，方向也偏离；联合实际监督改善数值向实测的迁移差，但未超过两边强锚。保留联合无回测和绝对值控制。 [全量证据与可执行复现](utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md)

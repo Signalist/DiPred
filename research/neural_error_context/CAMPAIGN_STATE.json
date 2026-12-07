@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Mixed-origin coverage improves the expanded direct model across three seeds. The mixed Native-aware model beats true zero-Native refits, while explicit query order is unresolved. Numerically stable shared transitions improve observed short-rollouts but not 20-frame forecast skill.",
+  "phase": "At 960 updates the signed temporal ensemble improves the strongest source reference on all four numerical development panels. Most of the ensemble gain remains after error masking, and a small signed increment survives in three panels. The numerical correction degrades frozen forecasts on measured PIV, and mixed supervision does not establish gain over the measured strong reference.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,32 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Keep the mixed-origin comparisons and diagnose the remaining temporal-expert complementarity using inner Reynolds-group-held training predictions before learning a signed conditional correction. Verify the stronger-budget Native comparison before any independent release. Keep 12 originals sealed.",
+  "next_experiment": "Prioritize independently documented measured training coverage and physically comparable anchors before adding another state module. Probe support error transfer and signed residual alignment under the matched strongest references. Retain the three-origin and three-seed numerical comparisons and keep 12 independent originals sealed.",
+  "temporal_expert_calibration": {
+    "results": "utility_scope/material_innovation/vorticity_balance/temporal_expert_calibration/RESULTS.md",
+    "updates": 109440,
+    "numeric_signed_ensemble_vs_source_percent": [
+      1.9381,
+      1.1037,
+      1.3784,
+      1.8443
+    ],
+    "numeric_signed_vs_no_error_ensemble_percent": [
+      0.7741,
+      0.6467,
+      0.2796,
+      0.211
+    ],
+    "piv_ensemble_vs_released_v_percent": [
+      -2.54985,
+      -4.3802
+    ],
+    "joint_piv_original_vs_num_supervision_percent": 11.61089,
+    "joint_piv_original_vs_fixed_percent": 0.788845,
+    "joint_piv_expanded_vs_fixed_percent": -0.812117,
+    "native_denoises_audit_only": 8,
+    "independent_confirmation_opened": 0
+  },
   "window_state_observability": {
     "results": "utility_scope/material_innovation/vorticity_balance/window_state_observability/RESULTS.md",
     "mixed_temporal_original_middle_gain_percent": 1.331453,
