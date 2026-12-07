@@ -1,0 +1,82 @@
+             scope                 reference  effect_pct  file_lo  file_hi
+ broader_endpoints         complement_native     -0.5345  -1.5661   0.1463
+ broader_endpoints        empirical_replayed     78.4404  71.6439  85.0764
+ broader_endpoints  measured_clock_reference     43.5084  36.0212  51.6572
+ broader_endpoints measured_hidden_reference     42.8731  35.6426  52.9967
+ broader_endpoints                    native     76.0797  70.7626  81.6299
+ broader_endpoints            ordinary_ridge     57.1161  48.7583  67.0059
+ broader_endpoints    previous_row_transport      0.5661  -0.2205   1.1775
+ broader_endpoints     published_combination      6.4609   3.1096  11.3460
+ broader_endpoints         published_fforma6     69.1999  60.1702  78.8179
+ broader_endpoints  published_strict_history      7.7969   3.0175  13.5459
+ broader_endpoints              query_anchor     -0.5404  -1.5773   0.1281
+ broader_endpoints    query_causal_mispaired     -0.1354  -0.4611   0.2958
+ broader_endpoints       query_causal_moment     -0.0486  -0.1917   0.1144
+ broader_endpoints      query_timestamp_only      0.0681  -0.6712   0.7160
+ broader_endpoints              simple_refit     76.3687  71.1078  81.7693
+ broader_endpoints              strong_fixed      1.0002   0.0307   1.9488
+    broader_middle         complement_native      0.1052  -1.1673   1.1339
+    broader_middle        empirical_replayed     78.7704  74.5704  84.0944
+    broader_middle  measured_clock_reference     44.2678  39.7300  50.3634
+    broader_middle measured_hidden_reference     43.7065  38.6926  51.1350
+    broader_middle                    native     76.5347  73.2330  80.4716
+    broader_middle    previous_row_transport      0.4986  -0.5017   2.0415
+    broader_middle     published_combination      7.0781   5.1212   9.4213
+    broader_middle  published_strict_history     10.2313   8.5979  12.9129
+    broader_middle              query_anchor      0.0982  -1.1737   1.1264
+    broader_middle    query_causal_mispaired     -0.1035  -0.4428   0.2024
+    broader_middle       query_causal_moment     -0.1070  -0.2863   0.0465
+    broader_middle      query_timestamp_only      0.2157  -0.4212   0.8353
+    broader_middle              simple_refit     76.8298  73.6447  80.5318
+    broader_middle              strong_fixed      1.7157   0.6121   2.8959
+ measured_original         complement_native      0.2718  -0.8190   1.3478
+ measured_original        empirical_replayed     55.9679  52.3234  59.9308
+ measured_original  measured_clock_reference    -12.2205 -17.8526  -7.2996
+ measured_original measured_hidden_reference     -9.8338 -15.4592  -4.5711
+ measured_original                    native     43.9862  40.1175  47.7321
+ measured_original            ordinary_ridge     23.8405  19.5687  27.8809
+ measured_original    previous_row_transport     -1.6195  -2.7672  -0.2163
+ measured_original     published_combination     33.7771  30.6699  36.5709
+ measured_original  published_strict_history     37.6894  34.8478  40.5559
+ measured_original              query_anchor      0.2627  -0.8308   1.3316
+ measured_original    query_causal_mispaired      0.0257  -0.0730   0.1422
+ measured_original       query_causal_moment     -0.0953  -0.1933  -0.0173
+ measured_original      query_timestamp_only      0.5029   0.1916   0.7998
+ measured_original              simple_refit     43.7804  40.0059  47.4641
+ measured_original              strong_fixed      0.9311  -0.0984   1.9813
+original_endpoints         complement_native     -0.5858  -1.5067   0.0761
+original_endpoints        empirical_replayed     82.4557  79.1766  86.5443
+original_endpoints  measured_clock_reference     47.9858  43.3145  54.4205
+original_endpoints measured_hidden_reference     46.3132  41.8105  52.8788
+original_endpoints                    native     79.8660  76.4656  84.0361
+original_endpoints            ordinary_ridge     61.0361  55.8215  67.5140
+original_endpoints    previous_row_transport      0.3551  -1.0227   1.5530
+original_endpoints     published_combination      2.7886  -0.2435   5.1179
+original_endpoints         published_fforma6     72.8230  68.6545  78.4127
+original_endpoints  published_strict_history     12.6905  11.8793  13.6839
+original_endpoints              query_anchor     -0.5915  -1.5131   0.0690
+original_endpoints    query_causal_mispaired      0.0820  -0.3773   0.5920
+original_endpoints       query_causal_moment     -0.2808  -0.4748  -0.0905
+original_endpoints      query_timestamp_only      0.3834  -0.0418   0.7933
+original_endpoints              simple_refit     80.0753  76.7054  84.2002
+original_endpoints              strong_fixed      1.2850   0.5244   1.9958
+   original_middle         complement_native     -0.0719  -0.9409   0.6249
+   original_middle        empirical_replayed     80.1251  77.3066  83.5050
+   original_middle  measured_clock_reference     45.1556  42.6199  48.3712
+   original_middle measured_hidden_reference     44.3995  41.6163  48.2496
+   original_middle                    native     77.5978  76.0951  79.2506
+   original_middle    previous_row_transport      0.9071  -0.0207   1.9708
+   original_middle     published_combination      4.7783   2.8949   6.2738
+   original_middle  published_strict_history      9.7345   8.3972  11.1990
+   original_middle              query_anchor     -0.0783  -0.9461   0.6142
+   original_middle    query_causal_mispaired      0.0615  -0.1472   0.2721
+   original_middle       query_causal_moment     -0.1870  -0.3548   0.0333
+   original_middle      query_timestamp_only      0.5467   0.0320   1.1258
+   original_middle              simple_refit     77.7912  76.3387  79.3261
+   original_middle              strong_fixed      1.6137   0.8430   2.3017
+Traceback (most recent call last):
+  File "score_followup.py", line 65, in <module>
+    run(args.family, args.role)
+  File "score_followup.py", line 46, in run
+    pairs = [(a, b) for a, b in zip((primary, *controls),
+TypeError: zip() takes no keyword arguments

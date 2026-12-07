@@ -1,5 +1,7 @@
 # Decisions
 
+归档以观测内短风险作为完整未来替代目标及当前局地岭适应方案。同锚点的直接矩与等范数错配已解释整窗增益。保留因果物理时距查询作为可复用直接读出对照。下一项在源组留出上改变预测方向的识别目标，先比较跨原件的真实剩余误差方向一致性与固定预测自变量的可实现收益。十二条独立确认轨迹继续封存。 [同锚点与匹配重训](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)
+
 归档把原始中间阶段加入局部速度读出的当前方案。显式阶段在相同纯历史基准上比最终预测对照高1.29%至2.28%，固定最终物理预测再加一层也高0.84%。真值可选择的粗网格局部方向仍有差异，保留作信息上限。12帧合法回测未改善原始运动对照。推进真实同观测终点的时距配对训练，维持原强组合和独立历史重训为主对照。[阶段结果](utility_scope/stage_field/RESULTS.md) · [长回测](utility_scope/stage_field/HORIZON_RESULTS.md)
 
 保留差分场在数值源上的方法证据，归档当前有符号回测机制和同中心强行使用主干的实现。三个种子对齐符号与完全去除误差值的差为 −0.21% 至 +0.12%；两处旧设施纯历史重训仍决定可用性。进入新的单轨迹阶段特征自由场检验，未开封队列仍保留。[三种子](utility_scope/differential_residual/RESULTS.md) · [补充对照](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)

@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+完成观测后缀回归、物理时距对齐和双目标试验。实际复现从新目录执行 `source env.sh` 和 `python score_episode.py episode --role measured --seeds 42 7 109`。下一项在已使用源数据上，分开诊断同一个已发多帧强基准的剩余速度方向与局部风险大小。先冻结观测编码及直接对照，检验用一部分原件测得的有益方向能否在线性可达上限和合法直接读出中分别迁移到互斥原件。对照保留相同输入的逐帧读出与保范数错配。 [当前统一证据](utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md)
+
 中间去噪学习、固定最终中心补充对照，以及前缀相同的4/12帧观测验证均已完成。显式阶段或更多短误差都未胜过匹配强参照。下一项改变学习问题，先在官方源训练轨迹上构造共享观测终点的不同真实采样间隔，并始终为每个触发窗口只运行一次原生主干。比较同中心普通物理MSE与按同轨迹两种时距匹配的稳健修正。以前开封队列保留开发角色，12个新队列速度保持未开封。[阶段完整复现](utility_scope/stage_field/RESULTS.md) · [4/12帧时长与三种子](utility_scope/stage_field/HORIZON_RESULTS.md)
 
 本轮差分速度头能从源数据学出真实库外修正，但删除观测内误差后收益几乎不变。两处已开封设施上，即使都固定同一强历史参考，保留全部主干输入仍明显输纯历史。下一项把现有单轨迹四步的中间去噪表示引入可学习的新速度残差，保持中心及场解码结构公用，同先前固定方向的阶段相关实验区分。先核对旧 score_covariance 的合法特征与冻结身份，再构造配对最终场、阶段特征、错配、历史重训。12个未开封网格记录保持元数据状态。[差分源结果](utility_scope/differential_residual/RESULTS.md) · [残差与主干在同中心后的归因](utility_scope/differential_residual/FOLLOWUP_RESULTS.md)

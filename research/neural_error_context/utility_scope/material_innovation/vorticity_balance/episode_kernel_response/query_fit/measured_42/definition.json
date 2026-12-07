@@ -1,0 +1,77 @@
+{
+  "anchor_policy": "measured",
+  "arms": {
+    "query_causal": [
+      "causal",
+      "ridge_signed"
+    ],
+    "query_causal_mispaired": [
+      "causal",
+      "ridge_mispaired"
+    ],
+    "query_causal_moment": [
+      "causal",
+      "direct_moment"
+    ],
+    "query_timestamp_only": [
+      "tag",
+      "ridge_signed"
+    ]
+  },
+  "code": "3dcdbde642c89dbe60f87ab96bf0107b55d27585637785d032013c6340856044",
+  "episode_optimizer": "8be4d7583a6737d294c8df4b49deab7e7557808b7dba308cb51b50932a463946",
+  "fit_domain": "measured",
+  "leads_s": 0.04,
+  "native": "b965dd8c0d75549aeb86d6e810c1be2df28815c02e7a15b69347a5ae3d690ecd",
+  "observed_proxy": "e52b81dbb7f32dc16f1ef82d3b20807a729600992c1cb90bf982e6fc06e0af09",
+  "source": {
+    "measured": {
+      "archive": {
+        "added_anchor": "cca71ccb0c3c168af12d744698b707c852c62a1d9bbf271dc941f750e2a9613e",
+        "expanded_labels": "cc94851cad55869462a2b38e532e0e363584f403f65fef07e39be092d9a859ea",
+        "labeled": "985ff9d011c311ca22155fa27993e7ec200aa7e042fe60c1d7812bbf0cfdc24d",
+        "observation": {
+          "expanded_forecast": "a2643df9030fbb3cee16ebc921f39fd2cee7d15ab445cd94f0917430e4b47f72",
+          "expanded_observed": "8886cb1ef2f83d9f9b18961c4047b93c19a07711a3f7b2a7d92cca823a48ed8e",
+          "measured_reference": "ad9f3aec763fcd4e655de19d5415e6c19812dd4a9b8cf4277cbcab59095f0a2f",
+          "old": "e2ff66a0c56aa5ea9c3d2be11fb79ca1a3ebc3ab3f29f2bb930e6e87df375dd4"
+        },
+        "old_anchor": "7a5dcb54fb274241fddfe865b1043046f31049483238f34bd0155f729f97fe8a",
+        "old_labels": "b963462f653fffdbc52b66fe15ddbed37ea0c2df578bf41afcfcc0323ec02288",
+        "training": "d968220d0da9f0c5c34f6b390032027644265e3b5f6e510a3c4f0f7cbe368a51"
+      },
+      "middle": "1d7d14ced57e4ab94162544e2b452a35bd5809649cd824e867abefd587edf49f"
+    },
+    "numerical": {
+      "data": {
+        "coverage": {
+          "additional": {
+            "coverage": "a690f0dd2b1f6d254c5d0155df91cf11fa16912d12f68432327777564ce7d5f2",
+            "issued": "e14b10d0fe626112672335adca8b345476528064ed619aaafa01bc27790764ac",
+            "labels": "d17f977562ddd91e3c90ad8386b8be18403ee6f9fe234365deb4b71a065d9d29"
+          },
+          "original": {
+            "issue": "796d5f0397a0bcffde6287f3a33f2ee036bc680bc8cea7282d30723482d8756f",
+            "previous": {
+              "issued": "ff52d1f9f37a70c31e3dfd20125b70407143df31f11d58e3b760ca5ee1c19d3f",
+              "target": "88cd7f11aa01c64964c3c3d99b60b2d9b35bbbb85390a4c2ba86b1a4c659469d"
+            },
+            "registration": "3308a3794db2846eb8a77a1b093ebc89a64d22b400059c20bf0a1f3df97d84c1",
+            "target": "37469ed646b05f88bce88f8b332cd184b1543112400c68d2c7674ffbf7a5d4d0"
+          }
+        },
+        "replay": {
+          "issue": "d076d5971300f4a82ddc967d52deac9ed218b46ce37ad641304b9404c45d4090",
+          "target": "7139f631f8a46a751bfc02e014a8e32b92bad461e4750cce75b1864383ddf132"
+        }
+      },
+      "experts": "7e4f250f2e652c37b6c269170810ce564567b2526fca4a57aea7fa0622879f60",
+      "older": {
+        "issue": "5a065a2d0cc8a6bda4fbb9a906b9a1b240b075229162486e327ae05e28bb8ad7",
+        "target": "7333d6a73d08b783e46dd1a243d74b577512606328f06d061ce9908a6a5d85f5"
+      }
+    }
+  },
+  "sources": "same frozen point on train and held; query windows causal on its issued trajectory",
+  "span": 10
+}
