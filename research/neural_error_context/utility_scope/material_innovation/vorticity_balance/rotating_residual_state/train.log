@@ -1,0 +1,49 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 0 scored
+measured 1 scored
+measured 2 scored
+numerical 0 scored
+numerical 1 scored
+numerical 2 scored
+   domain  step  metric    reference  effect_pct    file_lo   file_hi
+ measured   160     mse           k1   -0.455191  -0.770054 -0.122688
+ measured   160     mse     parallel   -0.648149  -1.014412 -0.338417
+ measured   160     mse rotate_input   -0.680028  -0.924614 -0.388394
+ measured   160     mse      history    0.639231   0.330668  1.031531
+ measured   160     mse  fixed_point   -4.082514  -5.167919 -2.689765
+ measured   160 dynamic           k1   -0.673282  -1.146203 -0.183774
+ measured   160 dynamic     parallel   -0.959574  -1.486146 -0.510020
+ measured   160 dynamic rotate_input   -1.006923  -1.362817 -0.590646
+ measured   160 dynamic      history   -0.391744  -0.967476  0.387597
+ measured   160 dynamic  fixed_point   -6.144840  -7.686502 -4.152685
+ measured   320     mse           k1   -0.384955  -1.065620  0.282656
+ measured   320     mse     parallel   -0.284412  -1.183570  0.783404
+ measured   320     mse rotate_input   -1.265738  -2.176888 -0.121442
+ measured   320     mse      history    0.654881  -0.859478  2.124491
+ measured   320     mse  fixed_point   -5.306796  -7.264812 -3.015396
+ measured   320 dynamic           k1   -0.566054  -1.576110  0.420396
+ measured   320 dynamic     parallel   -0.418014  -1.757120  1.160701
+ measured   320 dynamic rotate_input   -1.868911  -3.208782 -0.180029
+ measured   320 dynamic      history   -0.350532  -2.828824  1.900825
+ measured   320 dynamic  fixed_point   -7.987582 -11.074819 -4.550944
+numerical   160     mse           k1   -0.144823  -1.015208  0.502878
+numerical   160     mse     parallel   -0.035677  -1.152169  0.922056
+numerical   160     mse rotate_input   -0.508853  -1.264434  0.021201
+numerical   160     mse      history    0.417599  -2.490694  3.514119
+numerical   160     mse  fixed_point   -5.419074 -11.631526 -0.867699
+numerical   160 dynamic           k1   -0.183344  -1.343032  0.619655
+numerical   160 dynamic     parallel   -0.045153  -1.508940  1.131521
+numerical   160 dynamic rotate_input   -0.644823  -1.662235  0.026963
+numerical   160 dynamic      history   -0.394794  -3.077779  2.200741
+numerical   160 dynamic  fixed_point   -6.957935 -14.986230 -1.113839
+numerical   320     mse           k1   -0.393101  -2.209145  1.146924
+numerical   320     mse     parallel    0.851241  -0.574012  1.971503
+numerical   320     mse rotate_input   -2.082690  -3.482803 -0.856783
+numerical   320     mse      history    1.573602  -1.135933  3.682250
+numerical   320     mse  fixed_point   -8.151976 -16.404990 -1.170536
+numerical   320 dynamic           k1   -0.494654  -2.901578  1.418673
+numerical   320 dynamic     parallel    1.067729  -0.734729  2.464706
+numerical   320 dynamic rotate_input   -2.632169  -4.462128 -1.094133
+numerical   320 dynamic      history    1.102866  -2.458121  3.488557
+numerical   320 dynamic  fixed_point  -10.466903 -20.988798 -1.518895

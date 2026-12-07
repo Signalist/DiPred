@@ -255,3 +255,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档旧递推状态在新强点后的重用
 
 输出动作的逐窗真值上限很小，新监督解码也未兑现增益。保留数值快窗在原基准后确有递推贡献的证据，暂不扩大冻结旧状态或统一调幅。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)
+
+### 保留一致外折，归档当前旋转递推
+
+本轮没有把实测较优结果按状态机归因。反向已拟合的旋转恶化只支持权重对当前方向的敏感性；重置及同容量对照限制多步解释。冻结强点训练参考此后必须按当前外折重新绑定，先核对源标签与强点训练历史。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)

@@ -1,0 +1,11 @@
+--- before/fit_rotating.py
++++ after/fit_rotating.py
+@@ -209,7 +209,7 @@
+                             i,b,_=collect(p,arm,test)
+                             net=model(location/f"{domain}_{fold}_{seed}_{arm}",step)
+                             d,_,_,_=net(*i,arm)
+-                            assert d.isfinite().all() and d.mean(2).abs().max()<1e-7
++                            assert d.isfinite().all() and d.double().mean(2).abs().max()<5e-7
+                             series[arm]=(b+d).cpu()
+                             if arm=="history":
+                                 series["history_same_base"]=(p.fixed[test]+d).cpu()

@@ -219,3 +219,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 原快窗优势与更强分母
 
 13 原件正结果重算一致，匹配数值快窗相对旧并行仍有 8.67% 整窗收益。实测未复现，两个域各自更强的冻结点仍明显领先。数值慢窗同刻受赠快状态在同能量下获益，实测用本地重置更有效，单独调整预更新四状态间距没有一致作用。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)
+
+### 从头学习旋转状态及实测折边界
+
+实测训练参考按当前外折重新发行，固定留出速度完全一致。四状态点估计由退化 5.31% 变为改善 0.89%，相对并行仍无收益；同权重重置也等价。数值相对固定全频带退化 8.15%。仅原有乱折版本可用于配对说明基线操作的影响。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)

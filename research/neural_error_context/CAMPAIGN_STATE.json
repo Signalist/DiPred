@@ -2253,5 +2253,25 @@
     "new_native_denoises": 16,
     "new_confirmation_opened": 0,
     "disposition": "LOCALIZE_NUMERIC_FAST_STATE_ADVANTAGE_TO_OLDER_BASE_AND_REGIME"
+  },
+  "rotating_residual_state": {
+    "results": "utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md",
+    "scope": "two previously opened controlled-cylinder domains, 16 originals and 64 windows per domain, three Reynolds outer folds",
+    "measured_unaligned_source_anchor_k4_vs_base_pct": -5.306796,
+    "measured_bound_outer_k4_vs_base_pct": 0.887046,
+    "measured_bound_outer_k4_vs_parallel_pct": -0.206646,
+    "measured_bound_outer_k4_vs_same_base_history_pct": 1.001879,
+    "numerical_k4_vs_base_pct": -8.151976,
+    "numerical_k4_vs_rotated_input_pct": -2.08269,
+    "measured_bound_oracle_scale_pct": 3.07023,
+    "numerical_oracle_scale_pct": 3.151683,
+    "measured_bound_same_weight_reset_comparison_pct": 0.035246,
+    "original_models": 30,
+    "outer_corrected_measured_models": 15,
+    "main_training_updates": 14400,
+    "smoke_updates": 48,
+    "new_native_denoises": 24,
+    "new_confirmation_opened": 0,
+    "disposition": "PRESERVE_STRICT_OUTER_BASELINE_CONSTRUCTION_NO_RELIABLE_ROTATION_RECURRENCE_GAIN"
   }
 }

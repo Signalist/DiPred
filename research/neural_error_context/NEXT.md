@@ -398,3 +398,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在当前强点余差上从头辨识动态
 
 冻结实测窗均强点与同种子数值全频带。先比较可由合法输入预测的低阶时空误差方向与拟合组真正剩余误差的演化，后续从真实目标共同训练状态编码和转移。与同信息并行、无主干重训共同评估，以共同物理时间或实际时距重复；旧状态只作对照。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/cross_cadence_state/RESULTS.md)
+
+### 用更宽的已登记源条件区分余差样本量和状态机制
+
+先审计既用更宽源档案上可统一的合法强点、真实采样时距和上游训练原件身份，严格区分拟合参考及留出标签。优先选择能改变方向的来源扩展小试验，配对独立强点、同容量并行及真无主干。当前训练内收益明显而留出对齐下降，避免仅加同样小面板的训练步。 [结果和可复现记录](utility_scope/material_innovation/vorticity_balance/rotating_residual_state/RESULTS.md)
