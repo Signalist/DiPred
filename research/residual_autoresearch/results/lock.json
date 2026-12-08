@@ -1,0 +1,467 @@
+{
+  "code_commit": "298540c5155a602070c3f8197b861310ebd58f22",
+  "selected": {
+    "short": "F-FIR:1400",
+    "unobserved": "J-G:520",
+    "lttta": "V-NULL:1400"
+  },
+  "allowed": {
+    "short": [
+      "W-MIX-271-1400",
+      "W-MIX-811-1400",
+      "W-MIX-1601-1400",
+      "W-WARP-271-1400",
+      "W-WARP-811-1400",
+      "W-WARP-1601-1400",
+      "F-FIR-271-1400",
+      "F-FIR-811-1400",
+      "F-FIR-1601-1400",
+      "F-POLE-271-1400",
+      "F-POLE-811-1400",
+      "F-POLE-1601-1400",
+      "S-NR-271-1000",
+      "S-NR-811-1000",
+      "S-NR-1601-1000",
+      "S-D-271-1000",
+      "S-D-811-1000",
+      "S-D-1601-1000"
+    ],
+    "unobserved": [
+      "M-ANCH-271-850",
+      "M-ANCH-811-850",
+      "M-ANCH-1601-850",
+      "M-CURRENT-271-850",
+      "M-CURRENT-811-850",
+      "M-CURRENT-1601-850",
+      "J-F-271-180",
+      "J-F-811-180",
+      "J-F-1601-180",
+      "J-F-271-520",
+      "J-F-811-520",
+      "J-F-1601-520",
+      "J-R-271-520",
+      "J-R-811-520",
+      "J-R-1601-520",
+      "J-G-271-520",
+      "J-G-811-520",
+      "J-G-1601-520",
+      "J-T-271-180",
+      "J-R-271-180",
+      "J-G-271-180",
+      "J-C-271-180",
+      "J-Z-271-180"
+    ],
+    "lttta": [
+      "W-MIX-271-1400",
+      "W-MIX-811-1400",
+      "W-MIX-1601-1400",
+      "W-WARP-271-1400",
+      "W-WARP-811-1400",
+      "W-WARP-1601-1400",
+      "F-FIR-271-1400",
+      "F-FIR-811-1400",
+      "F-FIR-1601-1400",
+      "F-POLE-271-1400",
+      "F-POLE-811-1400",
+      "F-POLE-1601-1400",
+      "V-NULL-271-1400",
+      "V-NULL-811-1400",
+      "V-NULL-1601-1400",
+      "V-DEF-271-1400",
+      "V-DEF-811-1400",
+      "V-DEF-1601-1400",
+      "V-OVER-271-1400",
+      "V-OVER-811-1400",
+      "V-OVER-1601-1400",
+      "V-FULL-271-1400",
+      "V-FULL-811-1400",
+      "V-FULL-1601-1400"
+    ]
+  },
+  "pareto": {
+    "short": [
+      "F-FIR:1400"
+    ],
+    "unobserved": [
+      "J-G:520"
+    ],
+    "lttta": [
+      "V-NULL:1400"
+    ]
+  },
+  "source_values": {
+    "short": {
+      "W-MIX:1400": {
+        "mse": 9.18899517767772e-05,
+        "dynamic": 6.0763607412365815e-05,
+        "gain": [
+          -0.21328001883236247,
+          -0.3335387506475662
+        ],
+        "eligible": true
+      },
+      "W-WARP:1400": {
+        "mse": 9.175688766301703e-05,
+        "dynamic": 6.06749484761969e-05,
+        "gain": [
+          -0.06816304973111809,
+          -0.1871441373829663
+        ],
+        "eligible": true
+      },
+      "F-FIR:1400": {
+        "mse": 9.161447011291638e-05,
+        "dynamic": 6.057601450377111e-05,
+        "gain": [
+          0.08715458350154748,
+          -0.023783270922672628
+        ],
+        "eligible": true
+      },
+      "F-POLE:1400": {
+        "mse": 9.161821256172647e-05,
+        "dynamic": 6.0582802801315934e-05,
+        "gain": [
+          0.0830731462680867,
+          -0.03499218270011095
+        ],
+        "eligible": true
+      },
+      "S-NR:1000": {
+        "mse": 9.450171275928436e-05,
+        "dynamic": 6.263546489708774e-05,
+        "gain": [
+          -3.0616125037384867,
+          -3.42437047504609
+        ],
+        "eligible": false
+      },
+      "S-D:1000": {
+        "mse": 9.44169881949048e-05,
+        "dynamic": 6.265680419087656e-05,
+        "gain": [
+          -2.9692136469486874,
+          -3.459606152311623
+        ],
+        "eligible": false
+      }
+    },
+    "unobserved": {
+      "M-ANCH:850": {
+        "mse": 0.00019015921429753327,
+        "dynamic": 0.00010885019350817411,
+        "gain": [
+          -1.4446255008533582,
+          -1.917052992855095
+        ],
+        "eligible": true
+      },
+      "M-CURRENT:850": {
+        "mse": 0.00019006732358102044,
+        "dynamic": 0.00010872141743033335,
+        "gain": [
+          -1.395604372121384,
+          -1.7964792214494985
+        ],
+        "eligible": true
+      },
+      "J-F:180": {
+        "mse": 0.00018933357673214574,
+        "dynamic": 0.00010757718341187255,
+        "gain": [
+          -1.0041709379252417,
+          -0.7251264260413892
+        ],
+        "eligible": true
+      },
+      "J-F:520": {
+        "mse": 0.0001947352907056417,
+        "dynamic": 0.00010960792823522277,
+        "gain": [
+          -3.885834354175133,
+          -2.6265243115748405
+        ],
+        "eligible": false
+      },
+      "J-R:520": {
+        "mse": 0.00018856252947163331,
+        "dynamic": 0.00010770402058229654,
+        "gain": [
+          -0.5928387767407894,
+          -0.8438847874456146
+        ],
+        "eligible": true
+      },
+      "J-G:520": {
+        "mse": 0.00018803108478642033,
+        "dynamic": 0.00010704909168386697,
+        "gain": [
+          -0.309327892111777,
+          -0.2306711486220525
+        ],
+        "eligible": true
+      }
+    },
+    "lttta": {
+      "W-MIX:1400": {
+        "mse": 8.860652657378197e-05,
+        "dynamic": 5.85396158003151e-05,
+        "gain": [
+          -0.6525128781348144,
+          -0.6917347380125394
+        ],
+        "eligible": false
+      },
+      "W-WARP:1400": {
+        "mse": 8.899871784591191e-05,
+        "dynamic": 5.8728835018318593e-05,
+        "gain": [
+          -1.098022239523444,
+          -1.0172034150112585
+        ],
+        "eligible": false
+      },
+      "F-FIR:1400": {
+        "mse": 8.826942897918067e-05,
+        "dynamic": 5.8184047339653726e-05,
+        "gain": [
+          -0.26958713559888103,
+          -0.08013514630620389
+        ],
+        "eligible": false
+      },
+      "F-POLE:1400": {
+        "mse": 8.825886904396501e-05,
+        "dynamic": 5.818363828878516e-05,
+        "gain": [
+          -0.2575915856503075,
+          -0.07943155368794752
+        ],
+        "eligible": false
+      },
+      "V-NULL:1400": {
+        "mse": 8.791967117749947e-05,
+        "dynamic": 5.809576401783071e-05,
+        "gain": [
+          0.12771995902728372,
+          0.07171758967887687
+        ],
+        "eligible": true
+      },
+      "V-DEF:1400": {
+        "mse": 8.793630639817893e-05,
+        "dynamic": 5.811962244583958e-05,
+        "gain": [
+          0.10882319342304658,
+          0.030679628095231504
+        ],
+        "eligible": true
+      },
+      "V-OVER:1400": {
+        "mse": 8.793684238080313e-05,
+        "dynamic": 5.812178423544912e-05,
+        "gain": [
+          0.10821434439046707,
+          0.026961217187548847
+        ],
+        "eligible": true
+      },
+      "V-FULL:1400": {
+        "mse": 8.793010539834154e-05,
+        "dynamic": 5.812967401931666e-05,
+        "gain": [
+          0.11586721422066626,
+          0.013390304336990955
+        ],
+        "eligible": true
+      }
+    }
+  },
+  "config": {
+    "start_commit": "8493ce16fab31be92a30a4fa8d49eccd21db5641",
+    "labels_for_search": [
+      "fit",
+      "validation",
+      "calibration"
+    ],
+    "historical_confirmation": [
+      "test",
+      "cylinder"
+    ],
+    "exposure": "Both physical datasets, their exact windows and published baseline outcomes were used in prior CL research. Geometry transfer is historical.",
+    "head_to_simpleres": {
+      "271": 42,
+      "811": 7,
+      "1601": 109
+    },
+    "foundation": {
+      "short": "spectral-plain",
+      "unobserved": "episode_plain",
+      "lttta": "spectral-plain"
+    },
+    "mse_noninferiority_percentage": {
+      "short": 0.5,
+      "unobserved": 2.0,
+      "lttta": 0.2
+    },
+    "primary": "trajectory-equal within-window dynamic MSE; average head and underlying SimpleRes seeds within file",
+    "selection": "eligible full three-seed candidates satisfy the physical MSE point ceiling. Choose lowest dynamic MSE separately within task. Report Pareto set. If none qualify retain frozen foundation for deployment and test closest noninferiority challenger.",
+    "confirmation": "Fixed per-task source comparisons, physical and dynamic file-paired 95% bootstrap intervals (10000 draws seed 263). KEEP_DEPLOY requires strictly positive dynamic lower bound and full-MSE point guard. Disclose full-MSE interval separately. Transfer reported separately.",
+    "auxiliary": "one calibration replacement after block four; frozen foundation counter remains four; head counter 0 or 4",
+    "training_budget": {
+      "gpu_wall_seconds": 6000,
+      "batched_backbone_issues": 45000,
+      "parallel_gpu_jobs": 1,
+      "new_bytes": 8589934592,
+      "external_api_calls": 0
+    }
+  },
+  "files": {
+    "research/observable_dynamics/results/score_calibration_lttta_spectral-plain_109.npz": "1ef61848e41a3f70d5911dddd78cf5ba2bf7691da79a84fbc703fcb3005bfaac",
+    "research/observable_dynamics/results/score_calibration_lttta_spectral-plain_42.npz": "31a56c496e59c4c6636b3fd82299f7541f14a618d846883c86e6842ffaf436d6",
+    "research/observable_dynamics/results/score_calibration_lttta_spectral-plain_7.npz": "281a79e1bed54f66edffed4ce7be9edc237658ee46223fa34e5822dfcc335c42",
+    "research/observable_dynamics/results/score_calibration_short_spectral-plain_109.npz": "376ce179b722db3cb70b6902cfa966a02720d5924c3b5273f472ac0be2f1f87b",
+    "research/observable_dynamics/results/score_calibration_short_spectral-plain_42.npz": "04b3e4247add8acb7323635598f622150ce767d269ab2130f2e6fc5f7adbd4aa",
+    "research/observable_dynamics/results/score_calibration_short_spectral-plain_7.npz": "a27fd9a4d949c93793d739933d359552ba6b8b0979d6c9c853b558f3e6899d27",
+    "research/observable_dynamics/results/score_calibration_unobserved_episode_plain_42.npz": "82e6eaea64786f17a3e3003664ae2d60c790658ee6d48d3c84bcfdd6ee9bfb77",
+    "research/observable_dynamics/score.py": "58f0594041b503f52c0d92e1f4ebc33bebff192a1153a8369c424ba833073a5e",
+    "research/residual_autoresearch/analysis.py": "9e39b621ca7238bb4dcdf539e553c256c767d47fcbd730b8b581d3e4260cd0a3",
+    "research/residual_autoresearch/audit.py": "4305517975cdc3c221416ade06ebd5a7cc36960397c4746e10894ecad0ea3101",
+    "research/residual_autoresearch/deploy.py": "9cbded350ec68574d1d9c59c12fc83e79d8762eb01b42cee7bbbaf38c42445df",
+    "research/residual_autoresearch/evaluate.py": "f4dca8e30adae5d5262750949df177130ee0cd6329896b37115790940bf4076a",
+    "research/residual_autoresearch/evaluation.json": "37b6809826510d8fe5ac87255c67396578670a7628919aaf3384d736c0a91030",
+    "research/residual_autoresearch/lock.py": "2bfe0c94750c444a5eaff5eb993277ec3524a93816a29e1a4f77cc7cf8ccaba2",
+    "research/residual_autoresearch/memory.py": "bd24515f68da1bdb9ce889466c87315ed7dd842983e123718efd42a0000d7b67",
+    "research/residual_autoresearch/oracle.py": "92e465b73bbe0d99c35397683dae35c0a1f8e8059331fa58a8413136d21631ff",
+    "research/residual_autoresearch/poles.py": "2234efd0372eb2f0d5a63d2a20def2445cf63b9e914b1b7364bcf4e1807bafc2",
+    "research/residual_autoresearch/results/audit-source.json": "076d8a12416b36bd4aefd868734779ab13daac30e6aacd0d9ac79a0b922ba3b1",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-FIR_1601_1400.npz": "c6b3a16e734663a683b9331bd39caa20f8b73876c852a47c9a34575bb259ef6d",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-FIR_271_1400.npz": "4ea81dd8a6feadfbf89bdf67b8c20b4b8a54984851f2256ed0c91ff7fe1b0c3b",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-FIR_811_1400.npz": "6a5f891ab7491f2787b75e1ed5eee64edffa44319379c3a7d8dce5ab02e4b185",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-POLE_1601_1400.npz": "f402b1bfb9bb70d03734a98f4f6f1eabce23851dd930c02a4b0f2a4e3505f7da",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-POLE_271_1400.npz": "726a92963472f9f42c0f7321027e1a41613e4693c7b34b6cc173b41726a51154",
+    "research/residual_autoresearch/results/legal/calibration_lttta_F-POLE_811_1400.npz": "82f5380d5f00137232fc84d1972228fa40418f065e732c57bdd7e7efd29a7195",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-DEF_1601_1400.npz": "00ae8e1fd11c3719e46de616c610234b9779466bc6345a83d0da24d48875de3e",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-DEF_271_1400.npz": "2d68e51247c322c127eca3869b724a5767b60283c44852a010ed9fc0e8af6f17",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-DEF_811_1400.npz": "0f7346316374d3a58e8ba9ea992f0299ffc6f7baa759f9b55664faf8a2afee4d",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-FULL_1601_1400.npz": "43cc07aeecab12c68cad43fec617efa648af59e021681ca3d1ad09da0ff9ff54",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-FULL_271_1400.npz": "a4c6e458640ca9aa8078afa895aa023c32d78f3301838022e467145f707e5805",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-FULL_811_1400.npz": "5dfea71d3feaf8f768cfd178428703794d26303eb3d9dd563967dc76453e8f0e",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-NULL_1601_1400.npz": "3377b4b43abbe80deaebebcf4d5c8f38d225ba410722876163ca5b2d55c41ae6",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-NULL_271_1400.npz": "bcd87433790ab68e279a7b4e1ccb6b586520e492b8189993d7582ba5d48aaee4",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-NULL_811_1400.npz": "7e9c269d709cf182e5f50a083f3ec6654b57a1c2e5b625991cfa1337408e3b2e",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-OVER_1601_1400.npz": "0f4c49ed999a6333eb9d342dbad5142437bb7190cc75096e5e61dbf090cd45c4",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-OVER_271_1400.npz": "867cf3d5160b312058593e43260989b19c13bb4d14a09b52b58f7b6c476d7b8b",
+    "research/residual_autoresearch/results/legal/calibration_lttta_V-OVER_811_1400.npz": "01375a6f06bc9325c2684e9698ee0c2160c1afdc77caf7670b26fbb9e2f1657d",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-MIX_1601_1400.npz": "b0c1eb583f74ec7c4fac05e0eea0aee9026fcabc7ed98983fe505bf58c269b7f",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-MIX_271_1400.npz": "6a2a0dcdfaad73952e7dfe87808c238bfbce19d7df237f618d58421a37a80d83",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-MIX_811_1400.npz": "0e74eafcef765b1306b0eae45ba9eb1c8742fcfe3c4af5bfc5484aeb86127a02",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-WARP_1601_1400.npz": "6af31d181e41d3ddca3745d41889a1832f29b77b89c1b526ea0379bde5fa4213",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-WARP_271_1400.npz": "6e60e7884c4717ecb2c4b59306ef84c019c560a127da747c3e7de9fe44e39c66",
+    "research/residual_autoresearch/results/legal/calibration_lttta_W-WARP_811_1400.npz": "2dc52d62e7859597982d3a72a3a8c233ee7f86783da0ab5383cd763c33d7cfa9",
+    "research/residual_autoresearch/results/legal/calibration_short_F-FIR_1601_1400.npz": "6ab60eb1c162eb16113e0d00a5755b574755eb41b5616c78b53cdaf22c961445",
+    "research/residual_autoresearch/results/legal/calibration_short_F-FIR_271_1400.npz": "bd4d7b95f2030d967a6b1c635793da1cfe1eeea906f74a11e2cfc9bd5752846d",
+    "research/residual_autoresearch/results/legal/calibration_short_F-FIR_811_1400.npz": "714db305f96678c583c38f9f4e9cbf4f9caefe41a0e5e522ee89af1a740fb6da",
+    "research/residual_autoresearch/results/legal/calibration_short_F-POLE_1601_1400.npz": "c5264baecf892489e24f71b72437fec588df4670153e5c254ad739506aff5c2b",
+    "research/residual_autoresearch/results/legal/calibration_short_F-POLE_271_1400.npz": "b7cbb7f0de9402d2d3483122ce2a6c9b9d1253ab33dff61819845adb982ace61",
+    "research/residual_autoresearch/results/legal/calibration_short_F-POLE_811_1400.npz": "0faf141841278c1daffd4e6f0c19c838d4da2ed416c7229933639658958ebbd9",
+    "research/residual_autoresearch/results/legal/calibration_short_S-D_1601_1000.npz": "c3d03aa7eae064353563c0a5811ae6386915e8a13b6d716ae9461cc0f4ddcbed",
+    "research/residual_autoresearch/results/legal/calibration_short_S-D_271_1000.npz": "902747b0816dca4cdfecea9f7d9d2a70884fec9f98a963ceee38052be6489ef9",
+    "research/residual_autoresearch/results/legal/calibration_short_S-D_811_1000.npz": "d9ce67102c15c7d7ac0595c9f206a47bc87926bb88d4d7f7d598ab39f76a6613",
+    "research/residual_autoresearch/results/legal/calibration_short_S-NR_1601_1000.npz": "a592eb309880060d14caa1c4fa3523831aca05ea132bb8ab02006398c96bbb65",
+    "research/residual_autoresearch/results/legal/calibration_short_S-NR_271_1000.npz": "7dab4b71354b425d20f66b8a38b4d63d297c79a142fb9171fe807e098d772108",
+    "research/residual_autoresearch/results/legal/calibration_short_S-NR_811_1000.npz": "26d77e083d32d1908b51ccb87747c17ca54e0e297c5bc09a6c6010ffea4f6fb5",
+    "research/residual_autoresearch/results/legal/calibration_short_W-MIX_1601_1400.npz": "9666b15bc8b753a40f09b0b04550a018f097f46ca35b1e24e6778a467a794bb2",
+    "research/residual_autoresearch/results/legal/calibration_short_W-MIX_271_1400.npz": "02732618d1c87b37064ba24164779ce84b563c334d8193100358258347e1a551",
+    "research/residual_autoresearch/results/legal/calibration_short_W-MIX_811_1400.npz": "acbf94a13401e0668be93b97b8f6ad235069e01deec9892536e4b6fdbf8bafd5",
+    "research/residual_autoresearch/results/legal/calibration_short_W-WARP_1601_1400.npz": "c52f4cdeb471578fbb26ad4d417da2a819a3164458a6451037a0ea87c7f17897",
+    "research/residual_autoresearch/results/legal/calibration_short_W-WARP_271_1400.npz": "3d561eb2b9ae041b048801f81634229670bdc5ad11990b742e2f5af9f3188ac3",
+    "research/residual_autoresearch/results/legal/calibration_short_W-WARP_811_1400.npz": "037d7a0585e409f92750681c058aadf060d3aac95e9e3ab7e7414caa86c35038",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_1601_180.npz": "fb84dd032c4489d24b284cf960385e5b2650aa5335d586bc6e033089d733c827",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_1601_520.npz": "1b34da2b37ce299fb4958ef393bf2c398299699d6d7f88ba41081afbbd33babc",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_271_180.npz": "5dc5e56b7ea04098f4af69d6c92a8fbe7ee418b59889953888e2510323a8bbff",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_271_520.npz": "82c4e6733902976ef282265f34b1c34ae412186b4ef78c014ae373fc8908d2b3",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_811_180.npz": "7c376f1fecf148c9c89a2a298a25edf716ef585d5c8d2c60e49daffe376234ae",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-F_811_520.npz": "1b867c4ffac812785d916cab0fda1430109e4d49dd6d6eb5e1cc6e40ac8b183b",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-G_1601_520.npz": "389f614559165ec1fca441e0cd86e14fab4b029bf218b12d0d1b9755036e1033",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-G_271_520.npz": "30951e3b7cdfb0d6e0761be13287f61c6173f775ece9bf3520a401c0471e1341",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-G_811_520.npz": "480dff78eeda87ae05c3962d1b90d81a777d630e72171565c8f1edec99b24a79",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-R_1601_520.npz": "07af5a926738cf9c152dd91aa99612f8c5b69708ef578a51fb74930fe701155c",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-R_271_520.npz": "512a5f185b4e8cee46f6ac7721e4bed91af65537347148674ad3b2142bbffa14",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_J-R_811_520.npz": "093ec1f342bc7a5775a58212601d44ed86513bf6e3147f73c7a293103b64083a",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-ANCH_1601_850.npz": "f764eee93f46828481b426bd5ce31a7f3642d8a45369e02d4a61f5a8ff64ae6f",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-ANCH_271_850.npz": "25ccc5479307142f2d3727134e518bdcfada51c4af1f0cb61679290f2b87dfdb",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-ANCH_811_850.npz": "45548633db9e06478ccf5c82b0e0f6ae15cb7437051afc0fb3c9552154c8d3fc",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-CURRENT_1601_850.npz": "2e67c9483473daf3de71764de664ba75eac4c26d002908303dc9a0e49dbbddae",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-CURRENT_271_850.npz": "0e97436281759b6fa14dbaf89c28688b8309a48531b3e127a698da44e2750450",
+    "research/residual_autoresearch/results/legal/calibration_unobserved_M-CURRENT_811_850.npz": "d286374a453310afa1affb76e291ec35911fc201e1fba21f0fb1e885449916a1",
+    "research/residual_autoresearch/results/models/F-FIR-1601-1400.pt": "9edf68e081d507ead4c351bf53a2557074805ac0dc6b611b7858f1f72c897938",
+    "research/residual_autoresearch/results/models/F-FIR-271-1400.pt": "f764b9dcdd6ff256a3e9537ace42fc8eca4a60da0cc0357569f253fbd5582e67",
+    "research/residual_autoresearch/results/models/F-FIR-811-1400.pt": "38fda3e32b7a7cd042179a66dd75f957af864548ca62503ce965e502bc542a3d",
+    "research/residual_autoresearch/results/models/F-POLE-1601-1400.pt": "81e702606bc0f436efe7223e7d9f899962fc966f4b235617e1dc8f516aeaa3c4",
+    "research/residual_autoresearch/results/models/F-POLE-271-1400.pt": "201c5970561c6971dd93c845dca53dda4387c95eede72723ccb8159e16c04815",
+    "research/residual_autoresearch/results/models/F-POLE-811-1400.pt": "8b12e385843719ead2fb301420edbe27828a5a881d181e4739181e44ca987fce",
+    "research/residual_autoresearch/results/models/J-C-271-180.pt": "8ea18ad9085818ddb746bdae30bbe8d791825d770068de54387611dfadd2abe4",
+    "research/residual_autoresearch/results/models/J-F-1601-180.pt": "8a26d22e0752b2464003c788643daa9a8602a362d66feb1ec1efaf019d9bd59f",
+    "research/residual_autoresearch/results/models/J-F-1601-520.pt": "94c317e6064afeefc755f23827eeadb8de333c3b3370373813886e9684757e9d",
+    "research/residual_autoresearch/results/models/J-F-271-180.pt": "3269643b230adeb365f9362b257ecd538d609aaa079e6c430fb0334dfb28d7ec",
+    "research/residual_autoresearch/results/models/J-F-271-520.pt": "00f8a79ef422a9fd95d5024e8784d17473c074e3900de5e20f58a39ff8477fe3",
+    "research/residual_autoresearch/results/models/J-F-811-180.pt": "7875503f1755c761418929920d85fcb149867cbd5a9908a74b9b6bffa06d7da7",
+    "research/residual_autoresearch/results/models/J-F-811-520.pt": "ea9b6f8d2d0f319371e4ccc66ee343ee7e681e60e1ed412498e5bbef207d7a0b",
+    "research/residual_autoresearch/results/models/J-G-1601-520.pt": "26971dc5ce4841fc523bb5924c2e3f52f2963b7062c6070d360f286cbf136106",
+    "research/residual_autoresearch/results/models/J-G-271-180.pt": "317b78f35c620a30cb1c714697bd693f86572f21462561e3a78486a0ef574a6e",
+    "research/residual_autoresearch/results/models/J-G-271-520.pt": "8b28e8ad3fa936a661d6c767b44e30af34589a54e670fc4918237bda1b77c8e5",
+    "research/residual_autoresearch/results/models/J-G-811-520.pt": "2a9a195718262205f5a8793694a117dcd9390e01944217c23db8ffc4ec67d574",
+    "research/residual_autoresearch/results/models/J-R-1601-520.pt": "1e9ffc24087783a2c35c99798eb76fcc96be10c2c86a8ec31edee4d1af09bda3",
+    "research/residual_autoresearch/results/models/J-R-271-180.pt": "98b5113b5b71ddd3583fb30266fc9b54b915b9dda82679f5ab9cebdfbbf01f26",
+    "research/residual_autoresearch/results/models/J-R-271-520.pt": "e29d836db8d4a44a4db3be997c87205b1d4cafd5cab38c1beac0c9d1fc37f6c7",
+    "research/residual_autoresearch/results/models/J-R-811-520.pt": "a2f9def2d6b482ce3f42f6b00ea39eb9f82f2c587213b888f73b307d368ae292",
+    "research/residual_autoresearch/results/models/J-T-271-180.pt": "47258e8911c81ba3ec5d0c67e1cfcb0b65ce3572e8cd8eaf107454ad8f973fe3",
+    "research/residual_autoresearch/results/models/J-Z-271-180.pt": "4d057fdd8c4e47c324e8c9593fcd5b3dc12d0cadaea2da4e21894780178d3431",
+    "research/residual_autoresearch/results/models/M-ANCH-1601-850.pt": "fefeb048734c362c776d5e3b360aeac5869f8096b6045d7012e2ba6d9fdf8d9a",
+    "research/residual_autoresearch/results/models/M-ANCH-271-850.pt": "15e42d1c074c443b98062476531d9b1b07e2a9b0654609b2e3d8b7ef5ff69d02",
+    "research/residual_autoresearch/results/models/M-ANCH-811-850.pt": "8ef4c8397898085988b3defa4bfb56cef6d75fedda8b5837b4c0e5849410add2",
+    "research/residual_autoresearch/results/models/M-CURRENT-1601-850.pt": "55121f6fa90e588c5941c4a299eb274ee355eb00e5944ec4d4dfe9d300345c85",
+    "research/residual_autoresearch/results/models/M-CURRENT-271-850.pt": "937766f8ab0e089ed129714797d48f93cfeb4f2b8bbe85d7c62a4097f15bba1f",
+    "research/residual_autoresearch/results/models/M-CURRENT-811-850.pt": "9180a2c3c58c18325cb9d0245ddab5a5341194fa781cd0b11be1a9c67687a074",
+    "research/residual_autoresearch/results/models/S-D-1601-1000.pt": "f2ac19dc7934ed5c368538d0940afde47585e089bffa362e01953383e5584ff8",
+    "research/residual_autoresearch/results/models/S-D-271-1000.pt": "9ba1bb40ed388de6a6ccc1997f6fa43600cbda4f848066f99d3ee595cac69f46",
+    "research/residual_autoresearch/results/models/S-D-811-1000.pt": "a73c24befb0939c583ebfeb581f32960dd951ef15546074ee44d14b37752e613",
+    "research/residual_autoresearch/results/models/S-LR-1601-1000.pt": "f17c44fb4d452ca172c5a51dde13ee7ec96c5996e34f1a2a16597bd64437f6a7",
+    "research/residual_autoresearch/results/models/S-LR-271-1000.pt": "7b46ff7084164ea6a2ac41e93094622b02c023a9be5d2fd3ac87cbfb108b738b",
+    "research/residual_autoresearch/results/models/S-LR-811-1000.pt": "a80dc3671417b9697ee89a2b236c1bb27bdaedd17c5fc9e493bc0f072c2a47e1",
+    "research/residual_autoresearch/results/models/S-LT-1601-1000.pt": "71dc7e7f4857d000f7180171d3a8b7db2721c3d3a75c35958b41461104157bd5",
+    "research/residual_autoresearch/results/models/S-LT-271-1000.pt": "ee0042cf0bfad6ec2a123617f0e245bbec6d2b07c463a3c551a55ce3f9e45b7c",
+    "research/residual_autoresearch/results/models/S-LT-811-1000.pt": "c318ac4acad4d4970f76148382b66d22f7c665586bb23f173740a0c4cfadbb99",
+    "research/residual_autoresearch/results/models/S-NR-1601-1000.pt": "4bb2752516f58a11485917a107826d1c43035672717303df7bfa8a2a80245b2c",
+    "research/residual_autoresearch/results/models/S-NR-271-1000.pt": "0ba1d619c43a15b65ba6a87a4dad8f1e9cc3fd4ecb7d21c5b6042b71362b28e3",
+    "research/residual_autoresearch/results/models/S-NR-811-1000.pt": "2acebb833f7fe290dabd4328cf861540ba4a4d0117a5a39b1619b12f79565da7",
+    "research/residual_autoresearch/results/models/S-NT-1601-1000.pt": "7f9d87c3a6d083a6842d12a6e247ca6c10b646ab7fb75eff96e0552be5209b53",
+    "research/residual_autoresearch/results/models/S-NT-271-1000.pt": "204430ad16476a0fa4c9cbce66d10e046c7f7a903f1a203e59466e246ae68de5",
+    "research/residual_autoresearch/results/models/S-NT-811-1000.pt": "37284bf427bd96d6ce77a6d0936667f07af3bef05ae3dd9ea5d21f551709ebff",
+    "research/residual_autoresearch/results/models/V-DEF-1601-1400.pt": "fede47791b946665584342edec695eb7841b36740f0491eb958e46b99398d36d",
+    "research/residual_autoresearch/results/models/V-DEF-271-1400.pt": "b42c1285b0f3c8f4dcf4987b2bc9cf59437a9611c127602909973b22cb5eda4e",
+    "research/residual_autoresearch/results/models/V-DEF-811-1400.pt": "a48606fe96d2e2c610cc68db6a234bcd09818a90030ed529e94b646f89032dea",
+    "research/residual_autoresearch/results/models/V-FULL-1601-1400.pt": "2fb72e97cda9b01f566eab02ec5d9a0dc1918373cbcc9d6e697763edc4905072",
+    "research/residual_autoresearch/results/models/V-FULL-271-1400.pt": "126323811d8130ebc9c5aff9daccd1bdd22e2e8637e289bc0418ff87a22cd9c2",
+    "research/residual_autoresearch/results/models/V-FULL-811-1400.pt": "8c889fe0e2591e216c5d2f6f51735b628aa6b43222b728dbef078c88f119e037",
+    "research/residual_autoresearch/results/models/V-NULL-1601-1400.pt": "8c01eb0540c5a7b1f6140d381d54b6164936d9954d8529f037f6441299458eea",
+    "research/residual_autoresearch/results/models/V-NULL-271-1400.pt": "b651f0ec80928da901b3909aa1ff70d9b9ccf9c09dcae78e43ae6933d172a686",
+    "research/residual_autoresearch/results/models/V-NULL-811-1400.pt": "aa24313a6ad4563f715e0e8269a1bb94ec7e0daa127c75a09b18c5e0437ff8b0",
+    "research/residual_autoresearch/results/models/V-OVER-1601-1400.pt": "951ec552929f3a5a0a3fc3d40bab4b2e6df0d3f87f8769a19797b0da54bc0523",
+    "research/residual_autoresearch/results/models/V-OVER-271-1400.pt": "4370ea20e3153a93155438ec6303672c258e19a663a2fea9a26bf3c8373f8a8e",
+    "research/residual_autoresearch/results/models/V-OVER-811-1400.pt": "42c986dbadac09a17178db57f97e7f929f6aabc6e19428bde25cc6ba2b1cba9f",
+    "research/residual_autoresearch/results/models/W-MIX-1601-1400.pt": "8dea08baa8d57ab57a9a004cd1a19fa57e349f4bd335dde1c9309f1b70198306",
+    "research/residual_autoresearch/results/models/W-MIX-271-1400.pt": "ade1c06bf033b44a0067d1749d808ee4347559126e91a3da0a38951b60c86ab8",
+    "research/residual_autoresearch/results/models/W-MIX-811-1400.pt": "f1cf12e25b565cda89d24a48695a1062168f97888cb6c983f582264d7b6a1b02",
+    "research/residual_autoresearch/results/models/W-WARP-1601-1400.pt": "08958972d759455021fd8dc4b8e6b2114e9d49c51237d6fcfb29b3cf8b652076",
+    "research/residual_autoresearch/results/models/W-WARP-271-1400.pt": "888133265bb753ac1a7b78738ad7922dfb3446cfd34fc27351faf2713addf13c",
+    "research/residual_autoresearch/results/models/W-WARP-811-1400.pt": "baa13776187302f21eb3bd61711c80058996b380483b16c794a93e2a684d2dac",
+    "research/residual_autoresearch/results/reference/score_calibration_unobserved_episode_plain_109.npz": "b2aeb652f49e8e1b6434583958779d4186fcbca09638381cb6835d5c78fb0c7f",
+    "research/residual_autoresearch/results/reference/score_calibration_unobserved_episode_plain_7.npz": "2fe1d8bece6380142db6827cc801d1fb2998e5a11e2cc805e174b6aa289e69aa",
+    "research/residual_autoresearch/results/sources.json": "2aa8e71d7f4d57ae4be911fc50b9f686794319de50aae8d326b5c5dcf46c530b",
+    "research/residual_autoresearch/staggered.py": "54abeec909d6d83f071210b56fb030ee078fb056c152ac5343432d4ec3f3d428",
+    "research/residual_autoresearch/state.py": "6ff1f872ce3a9c363fc23a6ef1cbd4ef5334a6fc040f062d69bb1e721dd132be",
+    "research/residual_autoresearch/window.py": "d7ab0997718704e4a84baae2bd87b38423cf09f38c64c9f5af9f1cd17376089a"
+  }
+}
