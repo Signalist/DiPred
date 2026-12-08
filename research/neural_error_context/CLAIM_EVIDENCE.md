@@ -503,3 +503,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 新强组合限制了阶段读出的增益，真实残差动态依赖持续状态更新
 
 同次去噪阶段在相同当前输入和等能量物理对照之上的数值整窗差 0.029%，实测为 −0.011%，区间均跨零。补足真实边界速度差后，数值首帧仍相对原分支退化约 0.69%。固定源组合的剩余误差有明确的一步空间关系。连续提供真实前帧时，按原件等权的后 19 帧 MSE 低 55.56% 和 69.09%。仅第一帧真误差或合法增量初始化时，后续自由递推均退化。每 4 帧离线给一次真残差，后 19 帧仍低 39.25% 和 48.09%。目前的合法预测未发现可以替代这些持续更新的信号。 [阶段方向、训练和独立发报](utility_scope/material_innovation/vorticity_balance/blended_residual_edges/RESULTS.md) · [预测状态与离线更新对照](utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md)
+
+### 短时创新预测可改善一步误差，整窗效用受累积误差限制
+
+严格自由递推相对匹配并行的完整 MSE 在实测和数值差约 −0.008%、−0.009%，均无组外优势。快档有符号线性创新相对零估计低约 6.45% 实测和 4.72% 数值，移入相同固定转移后合法整窗却高 5.47% 和 2.41%。参数量及输入不变而改为真实完整闭环 MSE 拟合后，相对逐步拟合有改善，相对强冻结组合仍高 1.13% 实测、低 0.30% 数值，后者组区间跨零。可学习的每帧状态水平使数值去窗均相对匹配并行低约 0.125%，首次种子整窗仍缺证据，同权重替换状态能使数值整窗略好。独立样本未打开。 [完整实验、误差分解及推理入口](utility_scope/material_innovation/vorticity_balance/driven_residual_state/RESULTS.md)

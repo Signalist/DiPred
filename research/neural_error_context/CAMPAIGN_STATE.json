@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Same-issue latent edges on the frozen source blend do not separate from physical, terminal, and matched-motion controls. In the same data, a real residual state supports spatial transfer only when repeatedly refreshed; giving the actual first state once is insufficient.",
+  "phase": "Fully legal driven recurrence on the frozen blend remains tied with matched prefix-parallel heads and falls on measured files. Some one-step innovations are locally predictable at the short physical cadence, but accumulated errors reverse the effect. Full rollout fitting and a learned recentered state give limited mitigation, without a stable whole-window advantage.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,23 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Freeze the same source-medium/cadence blend and train legal per-lead innovations to drive residual state using the observed window and this one issued trajectory. Unroll using the model state, with no true residual feedback. Hold capacity, source schedule and complete temporal access constant between recurrent, parallel and initialization-only fits. Check the first lead and full dynamic risk before extending seeds. Independent confirmation stays closed.",
+  "next_experiment": "Hold the strong frozen blend fixed. Compare directional transfer to the next physical innovation from middle, late and same-physical-age observed short supports at 0.02 and 0.04 s. Match legal auxiliary horizon, amount of observed support and output scale, keep ordered, energy-matched and same-window mismatched controls, and require actual full-trajectory gains before any longer training or independent confirmation.",
+  "driven_residual_state": {
+    "status": "CLOSED_LOOP_MISMATCH_PARTLY_EXPLAINED_NO_STABLE_GAIN",
+    "report": "utility_scope/material_innovation/vorticity_balance/driven_residual_state/RESULTS.md",
+    "seed": 42,
+    "primary_updates": 2880,
+    "zero_mean_retrain_updates": 1440,
+    "recentered_retrain_updates": 1440,
+    "driven_vs_frozen_blend_paired_pct": {"measured": -0.60523, "numerical": 0.03060},
+    "short_cadence_one_step_native_innovation_gain_pct": {"measured": 6.44653, "numerical": 4.72397},
+    "one_step_fit_free_rollout_vs_blend_pct": {"measured": -5.4725, "numerical": -2.4089},
+    "full_rollout_fit_vs_blend_pct": {"measured": -1.13160, "numerical": 0.29920},
+    "recentered_vs_frozen_blend_paired_pct": {"measured": -0.5113, "numerical": 0.1708},
+    "recentered_vs_parallel_dynamic_numerical_pct": 0.1252,
+    "new_native_denoises_for_training_or_scores": 0,
+    "new_confirmation_opened": 0
+  },
   "blend_state_transition": {
     "status": "INITIALIZATION_AND_FREE_ROLLOUT_BOTTLENECK_SEPARATED",
     "report": "utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md",

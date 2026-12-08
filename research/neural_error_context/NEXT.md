@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+完整合法逐帧递推与并行、仅首步构造驱动的分支在冻结强组合后整窗差不到 0.03 个百分点。按 0.02 秒拟合得到的逐步创新可在实测和数值改善约 6.45% 和 4.72%，直接对这些估计进行递推却使完整 MSE 分别高 5.47% 和 2.41%。同一线性读出按完整闭环拟合可缓解该差距，仍没有稳定超过直接读出。重新估计每帧状态水平使数值动态指标略有改善，整窗仍未通过登记。下一项固定参照及匹配训练数据，检验实际发报时距下的共龄回测能否更准确预测逐帧创新方向。快慢档与中段/靠近发报支持应按真实物理时间、记录数量及范数对齐。独立确认保持封存。 [训练、持出物理分数和闭环误差](utility_scope/material_innovation/vorticity_balance/driven_residual_state/RESULTS.md)
+
 源组强组合上的 2,880 步匹配阶段试验完成。内部变化相对物理对照的整窗差不足 0.03 个百分点，恢复真实跨边界速度差亦未减少首帧退化。另用同一冻结组合拟合局部一步诊断，持续给真实前帧时后 19 帧低 55.56% 实测、69.09% 数值，仅给真实首帧并自由递推则高 0.55%、3.54%。下一项训练随合法发报新信息更新的残差创新，保持相同加回点、整窗访问与源划分，对同容量并行读出和只用合法首帧状态的分支。不能用离线刷新分数替代合法发报。 [完整阶段训练](utility_scope/material_innovation/vorticity_balance/blended_residual_edges/RESULTS.md) · [状态因果诊断](utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md)
 
 数值强正交预测与实测专家组合已经重放，四条逐提前量有符号回测相对等容量运动的改善均约 0.04%，没有超过冻结强点。旧纯历史三头集成是更强的数值竞争方法。源组拟合的介质和时距组合比数值纯历史低 2.69% 配对 MSE，同时保留实测强点，现纳入正式参照。下一项冻结该组合，先在源组与留出原件上量化组合之外额外 Native 表示的符号增益，采用相同合法历史、等能量和匹配容量的对照。外推和自由空间修正先证实独立价值，再开启长预算或独立确认。 [强点回放、真实训练和单次发报](utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md)
