@@ -1,0 +1,53 @@
+{
+  "branch": "research/transfer180",
+  "event_count": 2,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work/autoresearch-results/events.jsonl",
+  "goal": "B exactly nested cumulative step sizes",
+  "head": "9702d26e5e6bd73db0d92c17752d59aa12786675",
+  "iterations": 0,
+  "last_event": {
+    "event": "error",
+    "head": "9702d26e5e6bd73db0d92c17752d59aa12786675",
+    "log": "logs/0001-verify.json",
+    "metric": 1,
+    "reason": "Metric command modified the repository: changed paths research/transfer180/results/gradient-paths.json. Full output: /cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work/autoresearch-results/logs/0001-verify.json. Automatic rollback was not attempted because commands left changes: research/transfer180/results/gradient-paths.json",
+    "revert_commit": null,
+    "run_id": "eebfd58e13de4600a53ce34a0eabc7be",
+    "schema_version": 2,
+    "seq": 1,
+    "time": "2026-12-08T20:12:55Z",
+    "trial_commit": "9702d26e5e6bd73db0d92c17752d59aa12786675"
+  },
+  "metric": {
+    "current": 1,
+    "direction": "lower",
+    "name": "J_B",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work",
+  "repository": {
+    "branch_error": null,
+    "consistent": false,
+    "current_branch": "research/transfer180",
+    "current_head": "9702d26e5e6bd73db0d92c17752d59aa12786675",
+    "dirty_paths": [
+      "research/transfer180/results/controller/B-nested-execution/status.json"
+    ],
+    "expected_branch": "research/transfer180",
+    "expected_head": "9702d26e5e6bd73db0d92c17752d59aa12786675"
+  },
+  "run_id": "eebfd58e13de4600a53ce34a0eabc7be",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/transfer180/candidates/B"
+  ],
+  "status": "error"
+}
