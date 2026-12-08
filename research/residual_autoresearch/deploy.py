@@ -5,6 +5,7 @@ from research.temporal_residual.evaluation import Forecast
 from research.observable_dynamics.score import measures
 from .window import Foundation,Window,DifferentiableNative
 from .state import State,inputs
+from .staggered import Staggered,shifted,spectra
 from .record import MODELS,SEEDS
 
 
@@ -17,13 +18,17 @@ class Predictor:
         self.state=kind.startswith("S-")
         if kind.startswith("J-") and task!="unobserved": raise ValueError((kind,task))
         if kind.startswith("W-") and task=="unobserved": raise ValueError((kind,task))
-        self.head=(State(kind) if self.state else Window(kind)).cuda().eval().requires_grad_(False)
+        self.staggered=kind.startswith("V-")
+        if self.staggered and task!="lttta": raise ValueError((kind,task))
+        head=Staggered(kind) if self.staggered else (State(kind) if self.state else Window(kind))
+        self.head=head.cuda().eval().requires_grad_(False)
+        if self.staggered:self.alternative=Forecast("simple",SEEDS[seed],self.native)
         self.head.load_state_dict(ck["model"])
         self.base=Forecast("simple",SEEDS[seed],self.native) if self.state else Foundation(task,SEEDS[seed],self.native)
         self.pending=None;self.h=None
 
     def reset(self,history):
-        self.h=checked(history).clone();self.initial=self.h;self.j=0
+        self.h=checked(history).clone();self.initial=self.h;self.j=0;self.previous=None
         self.prior=torch.zeros_like(self.h[:,:,:1]);self.pending=None
 
     @torch.inference_mode()
@@ -34,7 +39,9 @@ class Predictor:
             p=s+.02*self.head(inputs(self.h,b,s));tile=s
         else:
             s,b,tile=self.base.issue(self.initial,self.h,self.j,self.prior,b)
-            p=self.head(self.initial,self.h,b,s,self.prior,self.j)
+            if self.staggered:
+                p=s if self.previous is None else s+self.head(spectra(self.h,b,s,shifted(self.alternative,self.previous,self.h)))
+            else:p=self.head(self.initial,self.h,b,s,self.prior,self.j)
         if not torch.isfinite(p).all(): raise FloatingPointError((self.kind,self.j))
         self.j+=1
         if self.task=="lttta":self.pending=p;self.reference=tile
@@ -48,6 +55,7 @@ class Predictor:
         if truth.shape!=self.pending.shape: raise ValueError("measured shape")
         metrics=measures(self.pending,truth)
         self.prior=(truth-self.reference).mean(2,keepdim=True)
+        self.previous=self.h
         self.h=truth.clone();self.pending=None
         return metrics
 
