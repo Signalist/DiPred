@@ -1,0 +1,6 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			1	Initial measurement			1d16fe84f43f99dba2d3c227c35ac4f765ece6bc	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-08T19:49:45Z
+1	1	discard	1	1.0112502380647437	1	closed_native	a119c9dcf5e731ce7ca88554e85a57a1e6f1204b	0a252124f251942eba7b52d6854608710cf70c0b	0a252124f251942eba7b52d6854608710cf70c0b	logs/0001-verify.json	not_run		2026-12-08T19:50:43Z
+2	2	discard	1	1.0112502380647437	1	closed_stop2	df2b0da141de543ae23bb26e4b86bcb619d473cd	3869d126d26cfddca78440f22440a45a6f9183e2	3869d126d26cfddca78440f22440a45a6f9183e2	logs/0002-verify.json	not_run		2026-12-08T19:51:30Z
+3	3	discard	1	1.0112502380647437	1	closed_grad2	ac0c6650e1abb91fffcd89bd586c5a44709ca13a	ed67c2eb99936a7c84f7e8bcd9cebfdff2469033	ed67c2eb99936a7c84f7e8bcd9cebfdff2469033	logs/0003-verify.json	not_run		2026-12-08T19:52:37Z
+4	3	stopped			1	configured iteration limit reached			ed67c2eb99936a7c84f7e8bcd9cebfdff2469033				2026-12-08T19:52:37Z
