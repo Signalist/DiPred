@@ -70,7 +70,10 @@ def main():
     files["group"]=files.file.str.split("_").str[0]
     files.to_csv(OUT/"file-window.csv.gz",index=False,float_format="%.9g")
     per=files.groupby(keys+["file","group"])[cols].mean().reset_index()
-    per.groupby(keys+["group"])[cols].mean().to_csv(OUT/"regimes.csv")
+    regimes=per.groupby(keys+["group"])
+    regime_means=regimes[cols].mean()
+    regime_means.insert(0,"n_files",regimes.file.nunique())
+    regime_means.to_csv(OUT/"regimes.csv")
     per.groupby(keys)[cols].mean().to_csv(OUT/"aggregate.csv")
     files.groupby(keys+["block","channel"])[cols].mean().to_csv(OUT/"blocks.csv")
     df.groupby(keys+["head_seed","file"])[cols].mean().groupby(keys+["head_seed"]).mean().to_csv(OUT/"seeds.csv")
