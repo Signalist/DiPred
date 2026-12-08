@@ -1,6 +1,8 @@
 # Reproduce the latest experiments
 
-研究已按用户指示暂停。末观测坐标、无惩罚拟合与空间交换三折短预算均在暂停前完成。无惩罚居中递推在源折已高出冻结强组合 87.35% 实测、516.46% 数值。学习邻边交换在 240 步后相对冻结强组合为 −0.462% 实测、+0.119% 数值，未通过匹配机制判据。复现命令、权重和原始逐帧曲线见各目录。 [速度坐标与拟合诊断](utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md) · [空间交换与匹配对照](utility_scope/material_innovation/vorticity_balance/learned_state_exchange/RESULTS.md)
+研究已恢复。空间交换在两个实际窗通过单次四步发报与缓存一致性核对。块内动量张量的五臂筛选及同权重干预已完成。三项散度来源采用同算子后，实测强组合方向的有符号离线可达降幅为 5.64%，同套强组合在数值为 8.85%。Native 和严格历史的对应值均已保留。下一项把强组合的解析动量拆为两端点动量及其二次交互项，先核对精确恒等式，再用同秩和错时序对照检验交互项是否能贡献可迁移的额外方向。只有在合法输入可估系数且超过来源匹配参照时才进入候选比较。 [在线核对](utility_scope/material_innovation/vorticity_balance/learned_state_exchange/online_verification/online.csv) · [通量筛选和同算子对照](utility_scope/material_innovation/vorticity_balance/subfilter_flux_context/RESULTS.md)
+
+上一阶段完成了末观测坐标、无惩罚拟合和空间交换三折短预算。无惩罚居中递推在源折已高出冻结强组合 87.35% 实测、516.46% 数值。学习邻边交换在 240 步后相对冻结强组合为 −0.462% 实测、+0.119% 数值，未通过匹配机制判据。复现命令、权重记录和原始逐帧曲线见各目录。 [速度坐标与拟合诊断](utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md) · [空间交换与匹配对照](utility_scope/material_innovation/vorticity_balance/learned_state_exchange/RESULTS.md)
 
 相同物理时距、支持条数和记录能量下，最近的有符号回测相对较早回测的整窗改善为实测 −0.044%、数值 +0.091%，分组区间都跨零。快慢档共用目标的创新已逐元素分解。保持相同合法初态时，绝对速度递推的整窗 MSE 分别高 112.43% 和 486.82%，差异在后续更新产生。下一项固定空间算子和合法输入，仅用末观测速度场作坐标原点，分别回放源拟合误差和留出误差，判断坐标偏置和组外风险的影响。继续保留相同预算的直接读出、原残差递推与冻结强组合。 [回测年龄对照](utility_scope/material_innovation/vorticity_balance/physical_support_age/RESULTS.md) · [物理创新分解](utility_scope/material_innovation/vorticity_balance/common_innovation_target/RESULTS.md)
 

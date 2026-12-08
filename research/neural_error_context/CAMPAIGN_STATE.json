@@ -1,9 +1,9 @@
 {
-  "status": "PAUSED",
+  "status": "ACTIVE",
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Paused by user after the centered-coordinate, unregularized and neural neighbor-exchange screens. The fixed physical rollout failed already on the source folds. Opposite-sign learned exchange did not consistently beat the fixed blend or matched parallel and recurrent controls on the held groups.",
+  "phase": "User resumed the study. Single-issue parity was verified for the archived exchange model. Identical-capacity subfilter flux controls found no stable signed direction gain and perturbations barely changed predictions. With offline coefficients the resolved strong-blend momentum has better reach than the separately issued Native direction, and higher reach than history in measured originals.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,23 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": null,
+  "next_experiment": "Isolate the quadratic interaction term of the frozen history/DiPred-expert blend's resolved momentum. Verify the arithmetic split on paired source and already used held windows, then test it beyond the two matched endpoint momentum directions with weight- and timing-matched controls. Train a legal coefficient reader only if the held-independent source screen supports a material advantage distinguishable from history.",
+  "subfilter_flux_context": {
+    "status": "NO_STABLE_DIRECTION_GAIN_ARCHIVED",
+    "report": "utility_scope/material_innovation/vorticity_balance/subfilter_flux_context/RESULTS.md",
+    "parameters_per_head": 24586,
+    "seed": 42,
+    "total_updates": 3600,
+    "source_audit_updates": 40,
+    "observed_flux_vs_frozen_blend_240_pct": {"measured": -0.712669, "numerical": -0.125622},
+    "max_same_weight_velocity_change_over_correction_power_pct": 0.5711,
+    "offline_signed_native_subfilter_reach_pct": {"measured": 2.33690, "numerical": 3.41414},
+    "offline_signed_native_resolved_reach_pct": {"measured": 3.17594, "numerical": 5.23328},
+    "offline_signed_history_resolved_reach_pct": {"measured": 2.59185, "numerical": 8.80290},
+    "offline_signed_blend_resolved_reach_pct": {"measured": 5.63575, "numerical": 8.85474},
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
   "observation_centered_state": {
     "status": "FIXED_PHYSICAL_STATE_FAILED_ON_SOURCE_AND_HELD",
     "report": "utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md",
@@ -48,8 +64,10 @@
     "total_updates": 2880,
     "exchange_vs_frozen_blend_240_pct": {"measured": -0.461819, "numerical": 0.119239},
     "exchange_vs_parallel_240_pct": {"measured": -0.0846, "numerical": -0.0733},
-    "online_parity_tested": false,
-    "new_native_denoises": 0,
+    "online_parity_tested": true,
+    "online_evidence": "utility_scope/material_innovation/vorticity_balance/learned_state_exchange/online_verification/receipt.json",
+    "training_and_scoring_native_denoises": 0,
+    "online_verification_native_denoises": 8,
     "new_confirmation_opened": 0
   },
   "physical_support_age": {

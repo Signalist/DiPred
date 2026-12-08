@@ -523,3 +523,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 匹配空间交换没有稳定改善强组合
 
 相反数邻边交换在 240 步相对冻结强组合为 −0.462% 实测、+0.119% 数值，相对同号和并行控制的两个介质区间都跨零。保留强组合、Native、SimpleRes 和严格历史参照、逐帧误差及训练日志。研究在完成开发筛选后暂停，独立确认和实时端到端复核均未执行。 [实现、训练回执和原始曲线](utility_scope/material_innovation/vorticity_balance/learned_state_exchange/RESULTS.md)
+
+### 恢复后核对空间交换线上入口，并归档小尺度动量输入
+
+两个已有留出窗各执行一次冻结 DiPred，去噪时刻为 99、66、33、0，线上与缓存速度 RMS 差均小于 4×10⁻⁶ m/s。随后的三折张量输入重训未通过强组合，主臂相对其整窗配对降幅为实测 −0.713% 和数值 −0.126%。同权重更换通量方向后的改变量能量小于原修正的 0.6%。在同解析动量算子的真值上限中，强组合的 5.64% 实测、8.85% 数值均高于 Native 的 3.18%、5.23%。严格历史在数值已达 8.80%。这组结果给出后续优先检验的组合方向，独立神经收益和新轨迹仍缺证据。 [在线和通量实验](utility_scope/material_innovation/vorticity_balance/subfilter_flux_context/RESULTS.md)
