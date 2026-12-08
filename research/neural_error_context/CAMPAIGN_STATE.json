@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The shared phase reader did not improve full-window error. A technical pilot now reads a cross-lead reverse derivative on the frozen single trajectory with native output parity. Predictive residual alignment remains open.",
+  "phase": "Single-trajectory reverse and forward directional screens are complete. A learned local motion-transport head fits source windows, lacks held original-group gain, and was audited online at the unchanged four native stages.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,27 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Issue and hash denoiser directional responses on a registered content-unique development panel with future targets closed. Check signed residual opportunity against the fixed measured mixture, an equal-energy input probe, spatial mismatch, and raw stage subtraction before training. Independent confirmation stays closed.",
+  "next_experiment": "Test whether externally forced cylinder dynamics can identify a transferable state from a 20-frame velocity observation. Start with group-held observability of forcing from near-wake velocity, against activity-only and time-disordering controls. Use the recorded forcing metadata only as a development label and keep independent confirmation closed.",
+  "native_response_development_screen": {
+    "report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/RESULTS.md",
+    "learned_report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/motion_response_readout/RESULTS.md",
+    "status": "ARCHIVE_FIXED_DIRECTIONS_AND_LOCAL_READOUT",
+    "development_originals": 16,
+    "development_windows": 64,
+    "new_confirmation_opened": 0,
+    "reverse_full_vs_p_pct": -0.03674,
+    "reverse_cross_block_vs_p_pct": -0.09695,
+    "forward_signed_history_vs_p_pct": -0.12754,
+    "local_hindsight_probe_motion_pct": 4.41308,
+    "propagated_held_vs_p_pct": -0.15010,
+    "propagated_held_first_vs_p_pct": -5.39651,
+    "propagated_held_vs_raw_motion_pct": 0.09867,
+    "propagated_held_vs_free_pct": 0.02698,
+    "propagated_training_vs_p_pct": 0.640367,
+    "learning_updates": 5760,
+    "train_response_native_denoises": 1984,
+    "online_audit_native_denoises": 8
+  },
   "native_directional_response": {
     "report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/PILOT_RESULTS.md",
     "status": "FEASIBLE_SIGNED_VALUE_UNTESTED",

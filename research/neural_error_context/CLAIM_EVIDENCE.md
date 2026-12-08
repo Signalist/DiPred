@@ -475,3 +475,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 时空共享恢复少量首帧性能，当前辅助相位向强未来预测迁移失败
 
 对 p 的实测首帧改善 0.293%，整窗改善 −0.013%，去有符号值对照的整窗差仅 0.001%。lag1 损失同时出现在时块边界及块内。相同前缀预测器在观测内两处的 1 帧回测系数余弦 0.609 与 0.826。最近一组相位与 p 的前五帧真值辅助系数余弦降到 −0.032 与 0.084，直接移用的前五帧物理 MSE 升高 1.048%。诊断限制的是当前辅助相位迁移形式。 [神经头、逐步 MSE 与合法迁移](utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md)
+
+### 冻结主干的跨帧导数可计算，仍缺稳定的剩余误差收益
+
+64 个已用实测窗上的局部反向响应、跨块分量及有符号观测误差前向传播在固定等能量下均未改善 p。按区域真值辅助，原探针加运动切向的误差上限为 4.41%，有符号误差切向为 4.00%。相同网络学习的传播头在源上低 0.64%，组外高 0.15%，相对未传播运动头只低 0.099% 且组区间跨零。对齐余弦由 0.080 降至 0.026，首帧和 lag1 均退化。两个实际在线样本核对了原四步轨迹，独立确认仍未开封。 [匹配导数和真实修正](utility_scope/material_innovation/vorticity_balance/native_directional_response/motion_response_readout/RESULTS.md)
