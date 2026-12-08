@@ -1,0 +1,9 @@
+{
+  "epsilon_physical": [0.000025, 0.00005, 0.0001],
+  "selection": "Round the source-validation entry MSE lower quartile, median and upper quartile to 2.5e-5, 5e-5 and 1e-4. Report all three.",
+  "units": "Squared physical velocity, averaged over u and v, all 20 frames, and 32x64 grid points.",
+  "weights_and_sampler": "a4343cff21c480123cfb772ef3dcb8ee8ebc77df",
+  "primary_role": "locked12",
+  "comparisons": ["low", "fixed", "simple"],
+  "outcomes": "Classify reached vs each paired control and vs both. Separate entry hits from paths first reaching epsilon after an update."
+}
