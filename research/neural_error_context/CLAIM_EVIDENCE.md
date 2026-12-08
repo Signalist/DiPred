@@ -467,3 +467,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 有限的原件内加密未带来可确认的独立误差状态收益
 
 相同源原件、两档时距、数值抽样以及整体预算时，替换约 23%–26% 实测呈现只使加密双向头相对冻结强 p 改善 0.074%，相对同容量加密直接头改善 0.035%，组区间均跨零。保持原预测方向的离线逐窗调幅上限为 0.344%。另已准备 240 个跨更多既有源原件的训练窗，先锁定单条原生轨迹，随后对隔离监督做整帧排重。独立确认继续封存。 [覆盖交互、方向诊断与来源](utility_scope/material_innovation/vorticity_balance/strong_mixture_measured_coverage/RESULTS.md)
+
+### 宽覆盖的整窗收益很小，局部相位的离线持续性仍可检验
+
+每折 19–22 条已用实测原件、高剂量替换 68.5%–73.9% 的呈现时，对冻结 p 的整窗改善为 0.051%，对同容量直接头为 0.034%，组区间均跨零。控制替换次数后，扩大原件覆盖也缺少稳定增益。共享于 5 帧、16×16 格点的半帧相位系数保留 2.32% 真值辅助上限，同能量正交旋转为 0.47%。只从前一真值帧得到的区域相位系数也有约 2.32% 的整窗改善。可部署推断仍需单独验证，独立确认继续封存。 [宽覆盖与相位诊断](utility_scope/material_innovation/vorticity_balance/broad_mixture_measured_coverage/RESULTS.md)

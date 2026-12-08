@@ -1,6 +1,6 @@
 # Reproduce the active experiment
 
-冻结强混合 p 后，现有 7–9 条可加密实测原件的匹配替换使双向模型相对 p 改善 0.074%，数据覆盖与观测误差的交互为 +0.054 个百分点，原件组区间均跨零。已完成更宽的开发数据准备，30 条既有源原件新增 240 个内容排重窗口，先发原生预测和隐藏阶段，再单独记录真值。下一轮接入相同原件留出的冻结 p 并匹配高覆盖训练预算，直接检查正交方向可辨性。 [结果与已发数据](utility_scope/material_innovation/vorticity_balance/strong_mixture_measured_coverage/RESULTS.md)
+实测原件覆盖扩大至每折 19–22 条，高剂量替换 68.5%–73.9% 的呈现，冻结 p 后只改善 0.051%。停止增加同源时段的尝试。离线诊断发现共享给 5 个提前量和 16×16 格点的相位系数仍有 2.32% 上限，用上一真实未来帧系数也约为 2.32%。下一项冻结 p，训练仅从合法历史和同次 Native 估计共享系数的神经头。固定实际宽覆盖协议，比较逐帧细块、同能量错误方向、去除有符号回测以及强自由增量。 [覆盖与尺度证据](utility_scope/material_innovation/vorticity_balance/broad_mixture_measured_coverage/RESULTS.md)
 
 神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
 

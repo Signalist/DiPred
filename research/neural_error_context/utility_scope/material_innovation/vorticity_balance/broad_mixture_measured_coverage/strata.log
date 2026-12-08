@@ -1,0 +1,24 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+region activity disagreement                    arm           reference  files  groups  candidate_mse  reference_mse  effect_pct    re_lo   re_hi
+  full     high         high wide_dose_paired_error      issued_experts      9       3        0.00146        0.00146    -0.00122 -0.29103 0.57748
+  full     high         high wide_dose_paired_error    wide_dose_direct      9       3        0.00146        0.00146     0.03040 -0.01622 0.10390
+  full     high         high wide_dose_paired_error sparse_paired_error      9       3        0.00146        0.00146     0.12410 -0.11690 0.30116
+  full      low         high wide_dose_paired_error      issued_experts      1       1        0.00085        0.00086     1.13951      NaN     NaN
+  full      low         high wide_dose_paired_error    wide_dose_direct      1       1        0.00085        0.00085     0.17399      NaN     NaN
+  full      low         high wide_dose_paired_error sparse_paired_error      1       1        0.00085        0.00085     0.28556      NaN     NaN
+  full      low          low wide_dose_paired_error      issued_experts      7       3        0.00025        0.00025     0.19366 -0.47037 0.45175
+  full      low          low wide_dose_paired_error    wide_dose_direct      7       3        0.00025        0.00025     0.03239  0.00762 0.05318
+  full      low          low wide_dose_paired_error sparse_paired_error      7       3        0.00025        0.00025     0.03794 -0.00718 0.19320
