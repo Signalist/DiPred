@@ -1,0 +1,23 @@
+{
+  "background": null,
+  "branch": "research/transfer180",
+  "created_at": "2026-12-08T20:15:36Z",
+  "goal": "A bounded physical publish and state heads under fixed guards",
+  "guard": "OPENBLAS_NUM_THREADS=1 python -B -m research.transfer180.separate guard",
+  "max_iterations": 4,
+  "metric": {
+    "command": "OPENBLAS_NUM_THREADS=1 python -B -m research.transfer180.separate measure",
+    "direction": "lower",
+    "json_key": "J",
+    "name": "J_A"
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work",
+  "run_id": "7f3b39b36bb5421aa1711b9084e99f56",
+  "schema_version": 2,
+  "scope": [
+    "research/transfer180/candidates/A"
+  ],
+  "target": 0.95,
+  "timeout_seconds": 1500
+}

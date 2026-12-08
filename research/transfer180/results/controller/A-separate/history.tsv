@@ -1,0 +1,7 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			1	Initial measurement			df1abe33a9af029f7735c39fc2e0c77da1fdf5eb	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-08T20:15:36Z
+1	1	discard	1	1.0091792331964458	1	split_tied	c49d8dd7f59c919967e75a13db0bf50bf94c0925	8ba77c4846ca2d4e096972abadf6a4d7fcc5368a	8ba77c4846ca2d4e096972abadf6a4d7fcc5368a	logs/0001-verify.json	not_run		2026-12-08T20:19:10Z
+2	2	discard	1	1.0084363193709664	1	split_equal	3f6217c7193eb0cbfeffa363e06029b13cf1f387	8e087e431340a9058cf5557e853ff49d9be2b4ac	8e087e431340a9058cf5557e853ff49d9be2b4ac	logs/0002-verify.json	not_run		2026-12-08T20:21:46Z
+3	3	discard	1	1.010561057236397	1	split_stop	7fdd79b5b6f20629ae0de175f93a9cc0e4cb6401	de449f564627f57e09542c11c2eccc8591155649	de449f564627f57e09542c11c2eccc8591155649	logs/0003-verify.json	not_run		2026-12-08T20:24:03Z
+4	4	discard	1	1.0064109951445424	1	split_dual	875d371da98d2c516ef98cfa7f3152cc99b6ab78	e411c702f70339e861df4078cdf34b7f1c558bbe	e411c702f70339e861df4078cdf34b7f1c558bbe	logs/0004-verify.json	not_run		2026-12-08T20:28:35Z
+5	4	stopped			1	configured iteration limit reached			e411c702f70339e861df4078cdf34b7f1c558bbe				2026-12-08T20:28:35Z

@@ -1,0 +1,50 @@
+{
+  "branch": "research/transfer180",
+  "event_count": 6,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work/autoresearch-results/events.jsonl",
+  "goal": "A bounded physical publish and state heads under fixed guards",
+  "head": "e411c702f70339e861df4078cdf34b7f1c558bbe",
+  "iterations": 4,
+  "last_event": {
+    "event": "stopped",
+    "head": "e411c702f70339e861df4078cdf34b7f1c558bbe",
+    "metric": 1,
+    "reason": "configured iteration limit reached",
+    "run_id": "7f3b39b36bb5421aa1711b9084e99f56",
+    "schema_version": 2,
+    "seq": 5,
+    "time": "2026-12-08T20:28:35Z"
+  },
+  "metric": {
+    "current": 1,
+    "direction": "lower",
+    "name": "J_A",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work",
+  "repository": {
+    "branch_error": null,
+    "consistent": false,
+    "current_branch": "research/transfer180",
+    "current_head": "e411c702f70339e861df4078cdf34b7f1c558bbe",
+    "dirty_paths": [
+      "research/transfer180/results/controller/A-separate/status.json"
+    ],
+    "expected_branch": "research/transfer180",
+    "expected_head": "e411c702f70339e861df4078cdf34b7f1c558bbe"
+  },
+  "run_id": "7f3b39b36bb5421aa1711b9084e99f56",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/transfer180/candidates/A"
+  ],
+  "status": "stopped"
+}
