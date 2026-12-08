@@ -473,3 +473,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 结束按单一热对流标签缩窄训练的路线
 
 保留固定 Prandtl 和时距的 Rayleigh 交换、固定起点与固定成员的活动反例、以及严格等呈现次数的不同窗数比较。下一阶段验证真实初始条件数量扩大能否带来可迁移的残差状态，由内容去重约束源覆盖，独立测试继续封存。 [结果及可复现清单](utility_scope/rayleigh_source_coverage/RESULTS.md)
+
+### 保留源覆盖效用及 Native 查询证据
+
+保留相同训练预算下的初值覆盖效用和固定岭组合的真实 Native 查询对照。正确查询次序的独立整窗作用有限。源扩展和时间次序都没有通过有符号误差状态的整窗归因。下一轮用已有的剪切流训练原件检验该反例是不是源覆盖缺失，并用未训练的原始剪切流原件和两个热对流面板共同评分。继续封存独立速度。 [证据及复现](utility_scope/rayleigh_member_extension/RESULTS.md)

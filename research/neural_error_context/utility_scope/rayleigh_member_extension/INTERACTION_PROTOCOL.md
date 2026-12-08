@@ -1,0 +1,5 @@
+# Does the Native timing effect require signed observed error?
+
+The expanded signed readout and strict-motion readout use the same Native query. The signed timing test compared correct placement with the original seven-lead circular offset. Train the single missing corner, strict motion with the identical offset. Keep the full source schedule, anchor, channel counts, physical scale, validation panels and training recipe. The per-cell motion norm is equal to the signed support norm and its direction comes from observed motion.
+
+For each held window, subtract the strict-motion timing gain from the signed timing gain, each in physical MSE, and normalize by the fixed ridge point at the original-file aggregation. Positive interaction means timing helps more with signed support. Estimate original-file paired uncertainty after averaging the three training seeds. The two stages, early/late, de-meaned dynamics and lagged errors are retained. An interaction without a clear absolute advantage over matched motion remains a mechanism diagnostic. No new confirmation or Native issue is required.

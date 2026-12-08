@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+固定旧完整源训练时加入 30 个内容独立热对流初值，有符号和严格运动在两热对流开发面板均改善。相同加回点下实际 Native 查询保有约 1% 的独立效用。显式时间顺序与有符号支持之间的整窗交互不稳定，剪切流仍落后强历史。下一项从已经发报的剪切流训练原件核对实际时距与速度内容，用相同更新和原件采样预算检验剪切流退化能否由源覆盖解释。保持相同的运动、纯历史和岭组合参照并继续监控热对流收益。复查源身份与排重命令为 `cd utility_scope/rayleigh_member_extension && source env.sh && python -u shear_source_preflight.py`。25 个未分配热对流试验原件和独立确认速度维持封存。 [扩源及交叉机制证据](utility_scope/rayleigh_member_extension/RESULTS.md) · [剪切源预登记](utility_scope/rayleigh_member_extension/SHEAR_NEXT.md)
+
 同 Prandtl、同物理跨度的 Rayleigh 覆盖交换未建立稳定增益。固定成员和匹配起点得到相反的活动选择效应，观察目录中的严格可比源原件较少。同一训练呈现数从 40 扩至 80 个不同热对流窗，原协议/活动面板降低 3.86%/2.65%，120 窗额外收益区间跨零且仍落后已发完整源强点。保留不同源原件内初值成员的剂量问题。下一项按冻结名单在十件已有训练原件内增加三名真实初始条件，保持文件、起点、测量样本和原生四步不变。先核对观测和真实未来内容指纹，再建单轨迹缓存。重建冻结清单的命令是 `cd utility_scope/rayleigh_source_coverage && source env.sh && python -u inventory_source.py && python -u register_member_extension.py`。独立测试速度维持封存。 [覆盖、窗数和后续范围](utility_scope/rayleigh_source_coverage/RESULTS.md)
 
 同一次原生四步的条件响应在热对流有局部真值可达量，但两套完整源监督读出都未稳定超过冻结强点。折外接收器修正了源残差暴露，低容量局部读出留出变化很小。现已归档该方向作为主候选，保留同一正向图、匹配方向和首阶段诊断。下一轮将检验同一流动族内不同源工况覆盖能否提升合法残差状态的迁移，优先控制相同模型和物理时距，保留相同源数据预算的简单与强直接预测，显式比较历史和 Native 互补及源样本不足。已登记的 25 个未分配热对流文件只读取元数据，等候新候选冻结。恢复命令为 `cd utility_scope/native_conditional_sensitivity && source env.sh && python -u future_rayleigh_metadata.py`。使用原件等权和完整 20 帧物理 MSE。 [本轮结果及未来范围](utility_scope/native_conditional_sensitivity/RESULTS.md)
