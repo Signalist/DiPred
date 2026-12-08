@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "audit_refinement_content.py", line 104, in <module>
+    run(a.parse_args().phase)
+  File "audit_refinement_content.py", line 66, in run
+    original,_=trusted_bank("observed")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/fixed_blend_residual/stage_refinement_fields.py", line 40, in trusted_bank
+    return torch.load(p,map_location="cpu",weights_only=True),receipt
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 803, in load
+    raise pickle.UnpicklingError(UNSAFE_MESSAGE + str(e)) from None
+_pickle.UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution.Do it only if you get the file from a trusted source. WeightsUnpickler error: Unsupported operand 71

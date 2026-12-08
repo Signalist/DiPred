@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "finish_refinement_issuance.py", line 45, in <module>
+    run()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "finish_refinement_issuance.py", line 22, in run
+    assert not data["future_values_read"] and data["native_denoises"]==4*len(z["rows"])
+KeyError: 'native_denoises'

@@ -705,3 +705,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 超过两支真实预报的固定等权组合
 
 两支共享原生发报的真实神经预测已经形成强实测参照。后验双端点线性余量有限，训练下一步优先检验两支场值分歧之外的附加向量。使用已登记且两套最终头均未拟合的 15 条开发原件，先核查内容、上下游训练原件和标签隔离，再按同一冻结协议发行两支预测。拟合只能使用真实未来速度，验证保留同容量普通残差、固定等权、实测专用头、完整 Native 和旧 Poitiers 岭回归。比较整体动态、实际原生调用和纯历史对照，独立确认继续封存。 [新增训练元数据](utility_scope/native_query_reliability/refinement_support_metadata/receipt.json)
+
+## 判别跨设施修正方向能否由合法过去辨识
+
+冻结两支预报等权、同输入岭和源组两段校准。固定完整 20 帧物理指标，先检验同一修正场在等能量、同物理提前量和观察支撑匹配后，源组留出与旧 Poitiers 的对齐差异。优先测试只从当前 20 帧估计的局部运动与可测区域几何。把保留原方向的校准、方向置换和固定零增量作为对照。源组不能预测对齐时停止训练该类门控。 [已完成的方向与幅值判别](utility_scope/fixed_blend_residual/RESULTS.md)

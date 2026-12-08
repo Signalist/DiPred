@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "ridge_signature_check.py", line 125, in <module>
+    score(tuple(opts.seeds))
+  File "ridge_signature_check.py", line 101, in score
+    f=pd.concat((f,f[f.arm.eq(METHOD)].assign(arm=COMPARISON_BASE)),ignore_index=True)
+NameError: name 'COMPARISON_BASE' is not defined

@@ -541,3 +541,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档内部方向路由，保留更强的场值参照
 
 全 Native 数值方向被内部插值削弱，局部签名路由相对简单标量校准未取得整窗收益。另固定两支实际场三种子等权，原实测与扩展面板的原件组区间均支持其相对实测专用头的下降。旧设施岭回归竞争仍需保留。固定该半和作更强底座，在经过内容排重的旧开发原件上测试独立有符号修正。 [真实查询与场值对照](utility_scope/native_query_reliability/RESULTS.md)
+
+## 归档固定等权上的神经方向外候选
+
+三种子同容量训练后，方向外头未超过同输入直接神经头，且两个实测面板的收益未同时成立。保留固定等权和同输入两段缩放岭为实际参照。缩放大幅减轻首帧代价。旧 Poitiers 单独保留方向外分量后多错 1.29%，下轮优先判别可观测对齐及区域支撑。没有打开独立确认。 [配对结果、发行和复现](utility_scope/fixed_blend_residual/RESULTS.md)
