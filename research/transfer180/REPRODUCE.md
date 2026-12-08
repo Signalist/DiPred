@@ -45,3 +45,36 @@ for k in range(9):
 ```
 
 输入和输出均为物理 float32，形状 [1,2,20,32,64]。persist 和 wait_for_block 由调用方提供。A 使用相同 reset 和 predict_block，连续发布九窗。每条并行流使用独立实例。输出字段偏移相对本地 `.cache/transfer180/outer/<task>/<arm>/<seed>/fields.f32`，按 native/issued、u/v、lead、y、x 排列。改变缓存根目录可设置 TRANSFER180_CACHE。
+
+### 分支与机制复算
+
+完整的验证命令保存在每个研究族的 `results/controller/<族>/run.json` 中。上面的 `score measure A|B` 对应全读出和分组、共享更新器。16 参数增益用 `compact measure`，两通道嵌套更新用 `nested measure`，有界物理头用 `separate measure`。三者的对应 guard 均与 measure 使用同一模块且不带任务参数。每次独立初始化均重测固定参考。控制器的 Git 洁净性检查也包括单独诊断产生的新文件；在运行间执行写出公共目录的诊断，或在隔离工作树运行。
+
+封存前，先在登记的训练样例验证两个梯度路径与物理头的恒等初始化，再拟合无前缀诊断。开发取消实验使用该节点的真实试验提交，例如
+
+```bash
+python -m research.transfer180.gradient_paths
+python -m research.transfer180.health audit
+python -m research.transfer180.memory train
+python -m research.transfer180.mechanisms dev closed_grad3 02aa6d312442a9c738736f510de0c332b7a2a81a
+```
+
+封存之后运行两任务的 outer、summarize 和 mechanisms，然后按顺序生成互相依赖的物理、统计和部署复核。
+
+```bash
+python -m research.transfer180.diagnose
+python -m research.transfer180.memory test
+python -m research.transfer180.health sensitivity
+python -m research.transfer180.physical_check
+python -m research.transfer180.tables
+python -m research.transfer180.report_data
+python -m research.transfer180.all_curves
+python -m research.transfer180.mechanism_figures
+python -m research.transfer180.repeat
+python -m research.transfer180.certify
+python -m research.transfer180.package pack
+python -m research.transfer180.package index
+python -m research.transfer180.package check
+```
+
+`results/artifacts.csv` 的每一行对应可从 Git 单独取出的文件。实发档案的大文件保存在本地缓存，其大小和 SHA 在 `results/issued-archives.csv`。本地权重包对应的清单和 SHA 在 `results/local-bundle.json`，每个模型单独的 SHA 在 `results/weights.json`。包仅含校正器参数，压缩时间、运行耗时、重新打包时的归档哈希可变化；数值复现使用实际张量差、实发指标和独立文件 SHA。原始训练快照与发布场须在获授权的数据环境中访问。
