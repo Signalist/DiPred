@@ -1,0 +1,7 @@
+Source-only seed 271 / SimpleRes 42, S-LT 400 updates. The optimizer finished. The subsequent check in replay.py (commit 3fc691320) raised:
+AssertionError: Tensor-likes are not close!
+Mismatched elements: 1236 / 2592 (47.7%)
+Greatest absolute difference: 1.836102455854416e-05 at index (8, 2, 2, 2) (up to 1e-06 allowed)
+Greatest relative difference: 0.17788193045472153 at index (13, 13, 1, 0) (up to 1e-05 allowed)
+Original validation mse 0.00011134839057922363, dynamic 0.00007183061838150024.
+Independent run validation mse 0.00011134843826293945, dynamic 0.00007183063626289369.
