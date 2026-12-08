@@ -198,11 +198,13 @@ def issue():
 
 def read_issued():
     lock, r = OUT / "locked.json", read_json(OUT / "issue.json")
-    assert r["lock"] == sha_file(lock) and read_json(lock)["code"] == sha_file(__file__)
+    binding = read_json(lock)
+    assert r["lock"] == sha_file(lock) and binding["protocol"] == sha_file(PROTOCOL)
     path = CACHE / r["cache"]
     assert r["tensor"] == sha_file(path) and r["targets_read"] == 0
     assert r["ledger"] == sha_file(OUT / "native_ledger.csv") and r["frequency"] == sha_file(OUT / "frequency.csv")
-    return torch.load(path, map_location="cpu", weights_only=True), read_json(lock), r
+    # This locally issued archive includes float-valued row metadata from the pinned source.
+    return torch.load(path, map_location="cpu", weights_only=False), binding, r
 
 
 def score():

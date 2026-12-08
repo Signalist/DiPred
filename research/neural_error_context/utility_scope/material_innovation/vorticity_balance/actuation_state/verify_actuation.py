@@ -2,10 +2,12 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from PIL import Image
 
 from acquire_poitiers import sha_file
+from expanded_velocity_replay import CASE_KEYS, OUT as TRANSFER, read_issued
 from fit_boundary_oscillator import OUT as BOUNDARY
 from fit_dynamic_oscillator import OUT as DYNAMIC
 from fit_horizon_state import save_receipt,verify
@@ -58,6 +60,38 @@ def check_curves(folder):
     assert len(figs)==4 and all(Image.open(f).size==(1500,600) for f in figs)
 
 
+def check_transfer():
+    issued,binding,note=read_issued()
+    target=verify(TRANSFER)
+    assert target["issue"]==sha_file(TRANSFER/"issue.json") and target["file_held"] and not target["group_held"]
+    assert binding["native_steps"]==[99,66,33,0]
+    assert note["originals"]==8 and note["windows"]==32 and note["targets_read"]==0
+    assert target["independent_confirmation_opened"]==note["independent_confirmation_opened"]==0
+    raw=checked(TRANSFER,"physical_leads.csv.gz")
+    keys=[*CASE_KEYS,"fold","seed","arm"]
+    assert not raw.duplicated([*keys,"lead"]).any() and raw.groupby(keys).lead.nunique().eq(20).all()
+    assert set(raw.fold)=={-1,0,1,2} and set(raw.seed)=={0,*SEEDS}
+    rows=pd.DataFrame(issued["rows"])[CASE_KEYS].sort_values(CASE_KEYS).reset_index(drop=True)
+    ledger=checked(TRANSFER,"native_ledger.csv").sort_values(CASE_KEYS).reset_index(drop=True)
+    pd.testing.assert_frame_equal(rows,ledger[CASE_KEYS])
+    assert ledger.denoises.eq(4).all() and ledger.denoises.sum()==128 and ledger.native_parity_rms_m_s.eq(0).all()
+    clock=checked(TRANSFER,"frequency.csv")
+    fields=[*CASE_KEYS,"fold"]
+    prior=checked(ROOT/"expanded_frequency","fold_predictions.csv").pivot(
+        index=fields,columns="arm",values="predicted_hz").reset_index()
+    merged=clock.merge(prior,on=fields,suffixes=("_issue","_cached"),validate="one_to_one")
+    assert len(merged)==96
+    for a in ("ordered","activity"):
+        np.testing.assert_array_equal(merged[f"{a}_issue"],merged[f"{a}_cached"])
+    pairs=checked(TRANSFER,"paired.csv").query('population=="all" and view=="full" and rate==0 and metric=="mse"')
+    q=pairs.query('arm=="anchored"').set_index("reference")
+    assert q.loc[ANCHOR_LABEL,"group_lo"] < 0 < q.loc[ANCHOR_LABEL,"group_hi"]
+    assert q.loc["anchored_fixed","effect_pct"] < 0
+    for a in ("anchored","anchored_fixed"):
+        assert raw.query('fold==-1 and seed==0 and arm==@a').shape[0]==32*20
+    check_curves(TRANSFER)
+
+
 def run():
     frequencies=checked(PROBE,"predictions.csv")
     assert not frequencies.duplicated(["part","fold","file","boundary","rate","arm"]).any()
@@ -84,12 +118,17 @@ def run():
         check_online(folder,ROOT/module)
         folders.append(folder)
     folders.append(ROOT/"dynamic_replication")
+    if (TRANSFER/"receipt.json").is_file():
+        check_transfer()
+        folders.extend((ROOT/"expanded_frequency",TRANSFER))
     verified={str(p.relative_to(ROOT)):sha_file(p/"receipt.json") for p in folders if verify(p)}
     DEST.mkdir(exist_ok=True)
     save_receipt(DEST,"receipt.json",code=sha_file(Path(__file__)),parents=verified,
                  ordered_phase_updates=7200,oscillator_updates=21600,endpoint_updates=17280,
                  held_windows=64,independent_confirmation_opened=0)
-    print("Verified 46,080 matched updates, 64 held windows, three native parity audits and closed confirmation.")
+    print("Verified 46,080 matched updates, 64 group-held development windows, three native parity audits and closed confirmation.")
+    if TRANSFER in folders:
+        print("Verified 32 file-held forcing windows, 96 exact clock replays, 128 Native denoises and 20 actual leads per arm.")
 
 
 if __name__=="__main__":

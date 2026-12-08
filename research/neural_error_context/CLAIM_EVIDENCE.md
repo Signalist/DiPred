@@ -482,4 +482,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 
 ### 保持观测终点的振荡修正有小幅开发增益
 
-从实际 20 帧历史估计外迫，准确度优势主要见于慢档。把观测相位直接外推可得到有用的修正方向。连续边界的神经头三种子整窗比冻结强 p 低 0.360%，首末五帧表现分别为 −0.057% 和 +0.733%。相对同向固定幅值的全窗差 0.034% 且区间跨零，替换奇回测为同范数运动也无稳定退化。外迫端点的频率重放更弱，仍需速度外推核验。 [真实结果、区间及组外轨迹](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
+从实际 20 帧历史估计外迫，准确度优势主要见于慢档。连续边界的神经头在最初三种子面板上全窗比冻结强 p 低 0.360%，相对同向固定幅值的差距只有 0.034%。外迫端点另 8 条同组实测原件的速度误差比 p 低 0.209%，区间跨零，比同向固定修正高 0.049%。用档案频率的离线诊断只多降低 0.127%，有符号回测换成等范数观测运动只差 0.004%。现有证据支持有限的固定波形贡献，未建立神经增量或独立确认。 [真实结果、两批文件和复现](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
+
+### 已测上游到达未提供有效的新增误差方向
+
+外迫端点实测观测内留出的末四帧，上游延迟相对反向低 32.40%，相对持续性高 61.40%。在强 p 后的共同波带，能量配平的有符号修正使全窗 MSE 高 0.0017%。当前方向允许无约束真值辅助系数时，整窗也只低 0.0103%，去投影及纯波形对照上限同样低于 0.020%。波带和前五帧占余差能量 2.89%，已验证的瓶颈是受支持范围和当前方向对齐。 [逐窗证据和复现](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)

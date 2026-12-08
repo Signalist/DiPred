@@ -1,6 +1,8 @@
 # Reproduce the active experiment
 
-观测终点连续的振荡读出在三种子实测开发面板的整窗 MSE 降低 0.360%，末五帧低 0.733%，首帧低 0.031%。同向固定修正的差距只有 0.034%，奇回测的独立贡献仍未建立。已用的外迫端点面板对频率估计更难，且四个 Reynolds 组都在训练覆盖内。下一轮冻结候选和同一强 p，先把该外迫端点的文件留出速度诊断与新 Reynolds 组的比较分开，单独登记时距和组外频率状态。独立确认继续封存。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
+观测终点振荡读出的两批实测重放均已完成。原队列降低 0.360% 的整窗 MSE。另 8 条同 Reynolds 组外迫端点原件上相对同折强 p 低 0.209%，组区间跨零，三个种子均输给固定同向对照。使用档案频率仅额外降低 0.127%，奇回测独立增益仍未建立。归档学习读出并保留固定对照。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
+
+上游延迟在观测内超越三种同延迟错配，但弱于持续性。强 p 后前五帧中部波带的已测供体方向做无约束真值调幅，也只有 0.010% 的整窗空间。下一项保持冻结 p，先将真实余差按正交空间尺度和预测段分解，核对源跨原件可重复的有符号分量。比较同一尺度的 Native 增量、已测运动和匹配相位扰动，分开报告能量、对齐和真实 MSE。只有在相同尺度的合法读出有足够容量且胜过幅度对照时才训练跨尺度状态。独立确认继续封存。 [上游到达和离线边界](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)
 
 神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
 

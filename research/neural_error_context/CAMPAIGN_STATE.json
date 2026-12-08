@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Estimated forcing frequencies support an observation-anchored oscillator direction on the already-open measured cylinder panel. Three seeds retain a small whole-window gain and remove the unanchored first-lead deterioration. Incremental benefit over the fixed oscillator and transfer remain open.",
+  "phase": "Frozen oscillator transfer and the upstream arrival probe are scored on eight previously opened PIV files. The learned oscillator adds no supported gain over the fixed waveform. Upstream arrival aligns in observed-tail comparisons but has negligible headroom in the strong forecast residual.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,10 +30,23 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Freeze the observation-anchored oscillator and establish forecast parity in the same-Re file-held forcing extremes separately from group-held assessment. The expanded frequency replay already degrades versus activity-only, so pre-register the cadence and failure strata and retain a fixed oscillator and the same strong p. Keep independent confirmation closed.",
+  "next_experiment": "Use a fixed orthogonal spatial-scale and lead decomposition of the frozen expert mixture leftovers. Measure cross-file alignment and attainable signed utility at the same physical scale for Native increments, observed velocity changes and matched phase perturbations before training. Keep independent confirmation closed.",
+  "observed_wake_arrival": {
+    "status": "ARCHIVE_LIMITED_DIRECTION_AND_COVERAGE",
+    "report": "utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md",
+    "files": 8,
+    "windows": 32,
+    "observed_tail_vs_reverse_spatial_pct": 32.39560,
+    "observed_tail_vs_last_observed_pct": -61.39813,
+    "full_mse_gain_pct": -0.001688,
+    "unbounded_signed_ceiling_pct": 0.010250,
+    "active_band_share_pct": 2.8858,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
   "actuation_state": {
     "report": "utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md",
-    "status": "SMALL_DEVELOPMENT_GAIN_TRANSFER_OPEN",
+    "status": "ARCHIVE_NEURAL_OSCILLATOR_KEEP_FIXED_CONTROL",
     "held_originals": 16,
     "held_windows": 64,
     "frequency_mae_hz": 0.08758,
@@ -45,7 +58,22 @@
     "three_seed_boundary_vs_matched_motion_pct": -0.00312,
     "learning_updates": 46080,
     "new_online_native_denoises": 24,
-    "new_confirmation_opened": 0
+    "new_confirmation_opened": 0,
+    "file_held_forcing_endpoints": {
+      "receipt": "utility_scope/material_innovation/vorticity_balance/actuation_state/expanded_velocity/receipt.json",
+      "originals": 8,
+      "windows": 32,
+      "represented_reynolds_groups": 4,
+      "group_held": false,
+      "vs_expert_mixture_pct": 0.209096,
+      "group_interval_pct": [-0.093334, 0.595035],
+      "vs_fixed_oscillator_pct": -0.048825,
+      "vs_matched_motion_pct": 0.004080,
+      "fixed_activity_vs_fixed_ordered_pct": 0.060990,
+      "nominal_neural_vs_ordered_neural_pct": 0.126758,
+      "new_native_denoises": 128,
+      "new_confirmation_opened": 0
+    }
   },
   "native_response_development_screen": {
     "report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/RESULTS.md",

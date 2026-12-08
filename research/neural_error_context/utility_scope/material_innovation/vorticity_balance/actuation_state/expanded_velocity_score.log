@@ -1,0 +1,64 @@
+  population                     arm            reference  effect_pct  group_lo  group_hi
+         all                anchored       issued_experts    0.209096 -0.093334  0.595035
+         all                anchored       anchored_fixed   -0.048825 -0.172833  0.215779
+         all                anchored               offset   -0.004844 -0.037004  0.013057
+         all                anchored        anchored_damp    0.016529 -0.178582  0.437257
+         all                anchored      anchored_motion    0.004080 -0.001495  0.007113
+         all                anchored               native   50.358207 42.901471 53.431756
+         all                anchored         simple_refit   49.583605 42.339049 52.548229
+         all                anchored        strong_direct   49.768981 42.176272 52.917446
+         all                anchored       ordinary_ridge   35.876105 25.580371 40.187214
+         all                anchored            empirical   57.974782 52.843866 60.693608
+         all                anchored strong_state_history   35.721968 26.579305 40.253647
+         all                anchored        full_ensemble   40.271403 32.630263 43.489619
+         all                anchored strict_full_ensemble   42.951212 34.097838 46.542728
+         all                anchored        measured_mean   28.696799 23.774946 31.698331
+         all          anchored_fixed       issued_experts    0.257723  0.045653  0.380062
+         all          fixed_activity       issued_experts    0.318424  0.060257  0.422502
+         all    fixed_nominal_oracle       issued_experts    0.401945  0.175538  0.517094
+         all anchored_nominal_oracle       issued_experts    0.335379  0.052207  0.551786
+         all          fixed_activity       anchored_fixed    0.060990  0.014613  0.081309
+         all    fixed_nominal_oracle       anchored_fixed    0.144896  0.106582  0.174688
+         all anchored_nominal_oracle             anchored    0.126758 -0.043344  0.211729
+ low_forcing                anchored       issued_experts   -0.057746 -0.197382 -0.005806
+ low_forcing                anchored       anchored_fixed   -0.075048 -0.097968 -0.015712
+ low_forcing                anchored               offset   -0.035992 -0.045292 -0.018837
+ low_forcing                anchored        anchored_damp   -0.258236 -0.323877 -0.089189
+ low_forcing                anchored      anchored_motion    0.002163 -0.002829  0.004163
+ low_forcing                anchored               native   54.640771 51.681911 60.621491
+ low_forcing                anchored         simple_refit   53.315929 49.784303 60.231655
+ low_forcing                anchored        strong_direct   53.358386 50.302197 59.948689
+ low_forcing                anchored       ordinary_ridge   40.734166 35.568979 42.720538
+ low_forcing                anchored            empirical   58.733396 56.454397 64.760719
+ low_forcing                anchored strong_state_history   38.915765 31.430590 40.351193
+ low_forcing                anchored        full_ensemble   37.696749 34.410119 43.310474
+ low_forcing                anchored strict_full_ensemble   38.440292 34.812498 47.869409
+ low_forcing                anchored        measured_mean   35.846381 26.749292 38.647164
+ low_forcing          anchored_fixed       issued_experts    0.017299 -0.110352  0.087603
+ low_forcing          fixed_activity       issued_experts    0.112836 -0.049218  0.189425
+ low_forcing    fixed_nominal_oracle       issued_experts    0.153610  0.039699  0.194294
+ low_forcing anchored_nominal_oracle       issued_experts    0.103514 -0.025453  0.171092
+ low_forcing          fixed_activity       anchored_fixed    0.095527  0.059235  0.105164
+ low_forcing    fixed_nominal_oracle       anchored_fixed    0.136297  0.106809  0.187149
+ low_forcing anchored_nominal_oracle             anchored    0.161043  0.060459  0.219568
+high_forcing                anchored       issued_experts    0.451278 -0.032706  1.067421
+high_forcing                anchored       anchored_fixed   -0.028401 -0.251575  0.364201
+high_forcing                anchored               offset    0.026739 -0.037369  0.066617
+high_forcing                anchored        anchored_damp    0.262370 -0.109429  0.819699
+high_forcing                anchored      anchored_motion    0.005925 -0.000325  0.010339
+high_forcing                anchored               native   46.375148 31.269980 54.225204
+high_forcing                anchored         simple_refit   46.247652 30.874876 54.230638
+high_forcing                anchored        strong_direct   46.587041 31.623016 54.517085
+high_forcing                anchored       ordinary_ridge   30.093068 17.309303 38.845866
+high_forcing                anchored            empirical   56.639909 45.351320 63.584015
+high_forcing                anchored strong_state_history   31.486329 19.535632 39.224326
+high_forcing                anchored        full_ensemble   42.375009 31.723180 48.591534
+high_forcing                anchored strict_full_ensemble   46.238316 33.624558 53.376388
+high_forcing                anchored        measured_mean   21.502355 15.675952 24.428512
+high_forcing          anchored_fixed       issued_experts    0.479386  0.136831  0.705900
+high_forcing          fixed_activity       issued_experts    0.508996  0.124448  0.717173
+high_forcing    fixed_nominal_oracle       issued_experts    0.635754  0.256395  0.812664
+high_forcing anchored_nominal_oracle       issued_experts    0.546238  0.066349  0.942943
+high_forcing          fixed_activity       anchored_fixed    0.029957 -0.012403  0.056951
+high_forcing    fixed_nominal_oracle       anchored_fixed    0.157889  0.054022  0.256767
+high_forcing anchored_nominal_oracle             anchored    0.095856 -0.125775  0.237448
