@@ -22,7 +22,7 @@ def main():
     pd.DataFrame(rows).to_csv(OUT/"capacity.csv",index=False)
     events=[json.loads(l) for l in (OUT/"ledger.jsonl").read_text().splitlines()]
     finishes=[l for l in events if l["event"]=="finish"]
-    gpu=sum(v["seconds"] for v in finishes);calls=sum(v["calls"] for v in finishes)
+    gpu=sum(v["seconds"] for v in finishes);calls=sum(v.get("calls",0) for v in events if v["event"] in ("finish","accounting"))
     size=sum(f.stat().st_size for d in (HERE,CACHE) for f in d.rglob("*") if f.is_file())
     assert gpu<6000 and calls<=45000 and size<8*2**30
     args=dict(event_seconds=gpu,batched_native_calls=calls,new_bytes_at_inventory=size,

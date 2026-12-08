@@ -113,7 +113,11 @@ if __name__=="__main__":
     native=DifferentiableNative()
     blocks=[x.contiguous() for x in long_fit().split(20,2)]
     val=[load_block(origins("validation")[:8],i) for i in range(10)]
-    if not (OUT/"gradient-check.json").exists(): write(OUT/"gradient-check.json",gradcheck(native,val[0][:2]))
+    if not (OUT/"gradient-check.json").exists():
+        with experiment("GRAD-NATIVE","B0","Match native forward and directional derivative",dict(seed=950)) as stat:
+            before=native.calls
+            write(OUT/"gradient-check.json",gradcheck(native,val[0][:2]))
+            stat.update(calls=native.calls-before,result="gradient-check.json")
     for seed in a.seeds:
         base=Foundation("unobserved",SEEDS[seed],native)
         fixed=None
