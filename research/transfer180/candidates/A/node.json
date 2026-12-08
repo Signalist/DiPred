@@ -1,1 +1,12 @@
-{"reference": true}
+{
+  "name": "closed_grad3",
+  "parent": "closed_stop3",
+  "hypothesis": "Propagate through two successive history edges at the matched reduced optimizer step",
+  "spec": {
+    "family": "closed",
+    "cross": true,
+    "span": 3,
+    "epochs": 12,
+    "lr": 0.00012
+  }
+}
