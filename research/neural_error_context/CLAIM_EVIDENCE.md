@@ -515,3 +515,11 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 共同物理目标的残差创新分歧可核对，绝对速度自由递推失败
 
 在同一实际时刻，两档真实残差创新之差等于两档已发强预测的空间创新之差，真实速度项抵消。用残差算子传播绝对速度时，保持相同初态、输入及全窗目标，实测与数值 MSE 分别比冻结强组合高 112.43% 和 486.82%。误差随更新快速增长。尚未分离坐标偏置、算子适配性及训练到留出的差距。 [离线恒等式、比较表和逐帧证据](utility_scope/material_innovation/vorticity_balance/common_innovation_target/RESULTS.md)
+
+### 物理坐标递推的主要损失在源折已出现
+
+只改末观测速度原点部分缓解退化。已核对实际递推与优化目标、首帧和历史权重重放。相同特征的无惩罚居中最小二乘在源折仍比冻结强组合高 87.35% 实测和 516.46% 数值。可见训练到留出的差距和岭惩罚只解释部分损失。 [拟合与留出误差](utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md)
+
+### 匹配空间交换没有稳定改善强组合
+
+相反数邻边交换在 240 步相对冻结强组合为 −0.462% 实测、+0.119% 数值，相对同号和并行控制的两个介质区间都跨零。保留强组合、Native、SimpleRes 和严格历史参照、逐帧误差及训练日志。研究在完成开发筛选后暂停，独立确认和实时端到端复核均未执行。 [实现、训练回执和原始曲线](utility_scope/material_innovation/vorticity_balance/learned_state_exchange/RESULTS.md)

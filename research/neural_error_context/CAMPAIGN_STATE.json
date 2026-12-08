@@ -1,9 +1,9 @@
 {
-  "status": "ACTIVE",
+  "status": "PAUSED",
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Physical-age matched short backtests did not yield a stable improvement over earlier signed records or matched motion. At shared actual target times, the difference in residual innovation is exactly the difference in known issued forecast innovation. A fixed residual operator used in absolute physical velocity produced much higher closed-loop error after the matched initial state.",
+  "phase": "Paused by user after the centered-coordinate, unregularized and neural neighbor-exchange screens. The fixed physical rollout failed already on the source folds. Opposite-sign learned exchange did not consistently beat the fixed blend or matched parallel and recurrent controls on the held groups.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,28 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Center the physical recurrence at the last observed velocity, which is exactly shared at the paired boundary. Keep the fixed residual kernel, features, physical horizon, closed-loop fit, initial estimate and deployment information matched. Compare source and held risks of centered and absolute velocity models to assess translation effects and group transfer. Keep the residual rollout and strong frozen blend as references, with independent confirmation still sealed.",
+  "next_experiment": null,
+  "observation_centered_state": {
+    "status": "FIXED_PHYSICAL_STATE_FAILED_ON_SOURCE_AND_HELD",
+    "report": "utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md",
+    "ridge_centered_vs_frozen_blend_held_pct": {"measured": -102.276966, "numerical": -436.364033},
+    "least_squares_centered_vs_frozen_blend_source_pct": {"measured": -87.353, "numerical": -516.457},
+    "least_squares_centered_vs_frozen_blend_held_pct": {"measured": -96.560265, "numerical": -410.475466},
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "learned_state_exchange": {
+    "status": "SHORT_BUDGET_MATCHED_SCREEN_NO_STABLE_GAIN",
+    "report": "utility_scope/material_innovation/vorticity_balance/learned_state_exchange/RESULTS.md",
+    "seed": 42,
+    "parameters_per_head": 22566,
+    "total_updates": 2880,
+    "exchange_vs_frozen_blend_240_pct": {"measured": -0.461819, "numerical": 0.119239},
+    "exchange_vs_parallel_240_pct": {"measured": -0.0846, "numerical": -0.0733},
+    "online_parity_tested": false,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
   "physical_support_age": {
     "status": "NO_STABLE_AGE_OR_SIGNED_GAIN",
     "report": "utility_scope/material_innovation/vorticity_balance/physical_support_age/RESULTS.md",
