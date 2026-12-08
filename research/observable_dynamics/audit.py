@@ -3,6 +3,7 @@ import json
 import math
 import tempfile
 import numpy as np
+import pandas as pd
 import torch
 from research.temporal_residual.data import CACHE as OLD_CACHE, records, simple
 from research.temporal_residual.evaluation import origins,load_block,fingerprint
@@ -58,6 +59,21 @@ def main():
                         expected=len(receipt) if task!="short" or role in ("reserve","gap") or name.startswith("diffusion-") else 0
                         assert int(z["calls"])==expected,(name,task,role)
                         n+=1
+    legacy_max=0.
+    from .score import BASE
+    for role in ("test","cylinder"):
+        for task,oldbest in BASE.items():
+            for name in ("raw","simple",oldbest):
+                for seed in ([42] if name=="raw" else ck["seeds"]):
+                    ref=PREVIOUS/(f"short-{role}-{name}-{seed}.csv.gz" if task=="short" else
+                        f"long-{role}-{task}-{name}-{seed}.csv.gz")
+                    table=pd.read_csv(ref).groupby("file").mse.mean()
+                    with np.load(OUT/f"score_{role}_{task}_{name}_{seed}.npz") as z:
+                        for file,value in table.items():
+                            observed=z["frame"][z["files"]==file,...,0].astype(np.float64).mean()
+                            error=abs(observed/value-1)
+                            assert error<3e-5,(name,file,error)
+                            legacy_max=max(legacy_max,error)
     meta=origins("test")[:8]
     h=load_block(meta,0)
     replay={}
@@ -78,7 +94,7 @@ def main():
                 np.testing.assert_allclose(score,z["frame"][:8,j,:,:,0],rtol=2e-6,atol=1e-12)
         check_fail(net.issue);replay[name]=18
     write(OUT/"audit.json",dict(freeze=sha(OUT/"freeze.json"),file_disjoint=True,source_cache_hashes=checks,
-          scored_archives=n,max_decomposition_relative_error=max_error,exact_public_replay_blocks=replay,
+          legacy_max_relative_mse_difference=legacy_max,scored_archives=n,max_decomposition_relative_error=max_error,exact_public_replay_blocks=replay,
           information_order="Free histories match preceding issues; measured streams reject double issue and score their protected copy."))
 
 
