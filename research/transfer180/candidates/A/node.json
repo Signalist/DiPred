@@ -1,1 +1,10 @@
-{"reference": true}
+{
+  "name": "split_tied",
+  "parent": "compact_grad",
+  "hypothesis": "One shared gain for issue and state",
+  "spec": {
+    "family": "separate",
+    "mode": "tied",
+    "cross": true
+  }
+}
