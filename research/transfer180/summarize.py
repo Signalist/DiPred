@@ -80,7 +80,18 @@ def analyze(task):
             ids['channel']=np.tile(np.repeat(['u','v'],20),len(rc));ids['lead']=np.tile(np.arange(1,21),2*len(rc))
             ids['position']=20*ids.k+ids.lead;ids[metric]=actual.reshape(-1,4);parts.append(ids)
             score=load(f/'score.json');c=score['cost']
-            costs.append(dict(arm=name,seed=seed,issue_ms=1000*c['predict_seconds']/c['backbone_calls'],
+            family=row['spec']['family']
+            parent=None
+            if family in ('closed','separate'):parent='A3-closed'
+            if family=='online':parent='patch'
+            if family=='extended':
+                parent='simple_open' if task=='A' else row['spec']['kind']
+            inherited=parent_cost(task,dict(arm=parent),seed) if parent else None
+            costs.append(dict(arm=name,seed=seed,lineage_parent=parent,
+                              inherited_seconds=inherited['offline_seconds'] if inherited else 0.,
+                              inherited_exposures=inherited['exposures'] if inherited else 0,
+                              inherited_native=inherited['fit_native'] if inherited else 0,
+                              issue_ms=1000*c['predict_seconds']/c['backbone_calls'],
                               reveal_ms=1000*c['reveal_seconds']/c['backbone_calls'],peak_mib=score['peak_mib'],
                               **c,**fit_cost(task,name,row,seed)))
     x=pd.concat(parts,ignore_index=True);x.to_csv(dest/'frame-channel.csv.gz',index=False)

@@ -1,8 +1,9 @@
 """One locked panel with all methods and controls; completed cells are immutable."""
 import sys
 from .score import *
+from .deploy_lock import verify
 def run(task):
-    check_frozen();lock=load(HERE/'protocol/deploy.json')[task];seal=digest(HERE/'protocol/deploy.json')
+    verify();check_frozen();lock=load(HERE/'protocol/deploy.json')[task];seal=digest(HERE/'protocol/deploy.json')
     for name,row in lock['arms'].items():
         for seed in SEEDS:
             folder=CACHE/'outer'/task/name/str(seed)

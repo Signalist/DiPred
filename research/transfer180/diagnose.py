@@ -2,6 +2,7 @@
 import pandas as pd
 import numpy as np
 from .summarize import paired
+from .mechanisms import conflict
 from .common import *
 
 def contrasts(table,keys,left,right,tag,result):
@@ -13,6 +14,7 @@ def contrasts(table,keys,left,right,tag,result):
 
 def run():
     b=pd.read_csv(RESULTS/'B/update-transfer.csv.gz')
+    b[b.k<8].groupby(['arm','seed']).isolated_update_ms.agg(['mean','median','max','count']).to_csv(RESULTS/'B/update-cost.csv')
     rows=[]
     for l,r,tag,first,last in [('support_after','issued','support refit',0,7),
                               ('issued','without_last','latest update at next query',1,8),
@@ -22,8 +24,12 @@ def run():
         contrasts(valid.assign(k='all'),['arm','k'],l,r,tag,rows)
     pd.DataFrame(rows).to_csv(RESULTS/'B/update-summary.csv',index=False)
     a=pd.read_csv(RESULTS/'A/cancellation.csv.gz')
+    save(RESULTS/'A/conflict-replication.json',{arm:[int(k) for k in conflict(frame)] for arm,frame in a.groupby('arm')})
     rows=[]
     a['horizon']=np.where(a.k==a.cut,'current','future')
+    local=a.groupby(['arm','domain','file','seed','cut','horizon'])[['applied','cancelled']].mean()
+    local['gain']=100*(1-local.applied/local.cancelled)
+    local.gain.unstack('horizon').to_csv(RESULTS/'A/conflict-by-file.csv.gz')
     contrasts(a,['arm','cut','horizon'],'applied','cancelled','apply correction',rows)
     pd.DataFrame(rows).to_csv(RESULTS/'A/cancel-summary.csv',index=False)
     native=[]

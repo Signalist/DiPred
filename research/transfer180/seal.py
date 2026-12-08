@@ -1,6 +1,7 @@
 """Construct the cross-run parent ledger and freeze deployments before outer scoring."""
 import json,shutil
 from .registry import *
+from .deploy_lock import record as record_sources
 
 def seal():
     decisions={};ledger=[]
@@ -45,5 +46,5 @@ def seal():
                 if (node['spec']['family']=='closed' and node['spec'].get('cross')) or node['spec'].get('objective')=='next':examined.append((score['J'],n))
         if qualified:retained=min(qualified)[1]
         decisions[task]=dict(reference=refs['reference'],primary=retained,examined=min(examined)[1],arms=arms)
-    save(RESULTS/'lineage.json',ledger);save(HERE/'protocol/deploy.json',decisions)
+    save(RESULTS/'lineage.json',ledger);save(HERE/'protocol/deploy.json',decisions);record_sources()
 if __name__=='__main__':seal()

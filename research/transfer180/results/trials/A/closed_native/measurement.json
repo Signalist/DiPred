@@ -1,0 +1,121 @@
+{
+  "task": "A",
+  "name": "closed_native",
+  "head": "a119c9dcf5e731ce7ca88554e85a57a1e6f1204b",
+  "node": {
+    "name": "closed_native",
+    "parent": "A3-closed",
+    "hypothesis": "Isolate training state distribution under the same closed deployment",
+    "spec": {
+      "family": "closed",
+      "behavior": "native",
+      "cross": false,
+      "span": 2,
+      "epochs": 8
+    }
+  },
+  "seeds": [
+    {
+      "seed": 42,
+      "domain": {
+        "controlled_cylinder": 0.0011279429823202452,
+        "cylinder": 0.002249457179070716,
+        "historical": 0.0002850156795476318
+      },
+      "tail": {
+        "controlled_cylinder": 0.0013506304706173168,
+        "cylinder": 0.0026894700658259166,
+        "historical": 0.0002879512570364439
+      },
+      "peak_mib": 25.9951171875,
+      "receipt": "7e5d9f902974c83667f42708f52a5826be4db16ec8172ebe321b6c91a0ee68d3",
+      "metrics": "a71b0ad299932fac6e30974b20a8c22c8483291965bcd5d8f156454ef64d542d",
+      "cost": {
+        "seconds": 2.464046949520707,
+        "predict_seconds": 1.4918940532952547,
+        "reveal_seconds": 0.0,
+        "backbone_calls": 162,
+        "denoisers": 648,
+        "param_updates": 0
+      }
+    },
+    {
+      "seed": 7,
+      "domain": {
+        "controlled_cylinder": 0.0011283692541267135,
+        "cylinder": 0.00224642360511117,
+        "historical": 0.0002851887055327239
+      },
+      "tail": {
+        "controlled_cylinder": 0.0013507430767044002,
+        "cylinder": 0.0027111839612031334,
+        "historical": 0.00028884935902847165
+      },
+      "peak_mib": 25.9951171875,
+      "receipt": "a102c77eb6e2cfe952fd9cac17702bf448a10bb2771f289d25f6648c893a66ba",
+      "metrics": "12e7a4b2a807cc43052a68027c82628e427982ed7b2970c93144a66ef1e19606",
+      "cost": {
+        "seconds": 3.2211104072630405,
+        "predict_seconds": 2.309178711846471,
+        "reveal_seconds": 0.0,
+        "backbone_calls": 162,
+        "denoisers": 648,
+        "param_updates": 0
+      }
+    },
+    {
+      "seed": 109,
+      "domain": {
+        "controlled_cylinder": 0.0011284629914375176,
+        "cylinder": 0.002258886943313693,
+        "historical": 0.000286831138088388
+      },
+      "tail": {
+        "controlled_cylinder": 0.00135311831368675,
+        "cylinder": 0.0026952739154803506,
+        "historical": 0.000289270348789347
+      },
+      "peak_mib": 25.9951171875,
+      "receipt": "0a1f10b12a8562beeacf74a6b58e0d460fe5f1851e8f11f4b454776dca13f143",
+      "metrics": "76b83c75b4a01c41bd80e20a40bea930e691c4a04fddd221b6d6ba499c6b864c",
+      "cost": {
+        "seconds": 2.297455471009016,
+        "predict_seconds": 1.4312326442450285,
+        "reveal_seconds": 0.0,
+        "backbone_calls": 162,
+        "denoisers": 648,
+        "param_updates": 0
+      }
+    }
+  ],
+  "reference": "A2-spectral",
+  "J": 1.0112502380647437,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0011282584092948255,
+      "cylinder": 0.0022515892424985265,
+      "historical": 0.0002856785077229146
+    },
+    "tail": {
+      "controlled_cylinder": 0.0013514972870028224,
+      "cylinder": 0.002698642647503134,
+      "historical": 0.00028869032161808755
+    }
+  },
+  "ratios": {
+    "historical": 1.0505129060262197,
+    "cylinder": 0.9676981751786409,
+    "controlled_cylinder": 1.0155396329893709
+  },
+  "worst": 1.0505129060262197,
+  "physical_mse": 0.0012218420531720888,
+  "absolute_ratio": 0.988096781258228,
+  "tail_ratio": 0.970735730806084,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": true,
+    "tail": true,
+    "target": false
+  }
+}

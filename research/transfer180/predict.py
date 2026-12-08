@@ -3,11 +3,12 @@ import numpy as np
 import torch
 from research.protocol180.session import Session
 from .registry import *
+from .deploy_lock import verify
 
 class Predictor:
     def __init__(self,task,seed=42,arm=None):
         if task not in ('A','B') or seed not in SEEDS:raise ValueError('Unknown task or seed')
-        setup(seed)
+        verify();setup(seed)
         lock=load(HERE/'protocol/deploy.json')[task]
         self.arm=arm or lock['primary']
         row=lock['arms'][self.arm];ck=None

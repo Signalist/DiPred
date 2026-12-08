@@ -1,5 +1,5 @@
 """Counterfactuals from frozen deployments, using the same physical histories and legal state."""
-import json,sys
+import json,sys,time
 import numpy as np
 import pandas as pd
 import torch
@@ -94,7 +94,9 @@ def transfer(name):
                 row['latest_twice_dot'],row['latest_power']=direction(y,no_last,z)
                 row['cumulative_twice_dot'],row['cumulative_power']=direction(y,no_adapt,z)
                 if k<8:
+                    torch.cuda.synchronize();tic=time.perf_counter()
                     net.update(h,b,anchor,state,k,y,z)
+                    torch.cuda.synchronize();row['isolated_update_ms']=1000*(time.perf_counter()-tic) if active else 0.
                     fitted=predict() if active else z
                     row['support_after']=mse(y,fitted)
                     row['support_twice_dot'],row['support_power']=direction(y,z,fitted)

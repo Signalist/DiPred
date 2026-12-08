@@ -65,6 +65,7 @@ python -m research.transfer180.mechanisms dev closed_grad3 02aa6d312442a9c738736
 python -m research.transfer180.diagnose
 python -m research.transfer180.memory test
 python -m research.transfer180.health sensitivity
+python -m research.transfer180.split_intervention
 python -m research.transfer180.physical_check
 python -m research.transfer180.tables
 python -m research.transfer180.report_data

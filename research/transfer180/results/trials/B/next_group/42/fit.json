@@ -1,0 +1,83 @@
+{
+  "spec": {
+    "family": "online",
+    "kind": "meta",
+    "objective": "next"
+  },
+  "seed": 42,
+  "curve": [
+    {
+      "epoch": 0,
+      "inner_next": 0.6347296237945557,
+      "train": 0.6225728392601013
+    },
+    {
+      "epoch": 5,
+      "inner_next": 0.6318227052688599,
+      "train": 0.6183245182037354
+    },
+    {
+      "epoch": 10,
+      "inner_next": 0.6317801475524902,
+      "train": 0.6169421076774597
+    },
+    {
+      "epoch": 15,
+      "inner_next": 0.6315460801124573,
+      "train": 0.6164292097091675
+    },
+    {
+      "epoch": 20,
+      "inner_next": 0.6316824555397034,
+      "train": 0.6162198185920715
+    },
+    {
+      "epoch": 25,
+      "inner_next": 0.6316643357276917,
+      "train": 0.6161215305328369
+    },
+    {
+      "epoch": 30,
+      "inner_next": 0.6317225098609924,
+      "train": 0.6160542368888855
+    },
+    {
+      "epoch": 35,
+      "inner_next": 0.6317801475524902,
+      "train": 0.6160141229629517
+    },
+    {
+      "epoch": 40,
+      "inner_next": 0.631687581539154,
+      "train": 0.6159809231758118
+    },
+    {
+      "epoch": 45,
+      "inner_next": 0.6317753195762634,
+      "train": 0.6159608960151672
+    },
+    {
+      "epoch": 50,
+      "inner_next": 0.6316612958908081,
+      "train": 0.6159408688545227
+    },
+    {
+      "epoch": 55,
+      "inner_next": 0.6317644119262695,
+      "train": 0.6159318685531616
+    },
+    {
+      "epoch": 60,
+      "inner_next": 0.6316255927085876,
+      "train": 0.6159160137176514
+    }
+  ],
+  "seconds": 2.843950806185603,
+  "peak_mib": 14.55908203125,
+  "updates": 240,
+  "query_blocks": 17280,
+  "extra_native_calls": 0,
+  "shared_projection_calls": 486,
+  "gradient": "full eight causal parameter updates",
+  "weight": "9bba77432bcc199c326a8eca276d48df18ce92a030d62968fb7420376ccb678e"
+}
