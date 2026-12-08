@@ -42,7 +42,7 @@ def main():
     save(fig,"clock.png")
     q=pd.read_csv(OUT/"blocks.csv").query("role=='test' and task=='unobserved'")
     fig,axs=plt.subplots(1,3,figsize=(11,3.2))
-    for i,name in enumerate(["raw","simple","episode_plain","spectral-shared"]):
+    for i,name in enumerate(["raw","simple","episode_plain","spectral-shared","age-learned"]):
         g=q[q.method==name].groupby("block").mean(numeric_only=True)
         for ax,v in zip(axs,[g["mean"]*1e6,g.dynamic*1e6,100*g.pred_fluctuation/g.truth_fluctuation]):
             ax.plot(g.index,v,".-",color=COL[i],label=name)
@@ -50,6 +50,27 @@ def main():
         ax.set(xlabel="Unobserved forecast block",ylabel=label,xticks=[1,3,5,7,9])
     axs[-1].legend(fontsize=7)
     save(fig,"rollout.png")
+    fig,axs=plt.subplots(1,3,figsize=(11,3.3))
+    for idx,role in enumerate(["test","cylinder","reserve","gap"]):
+        def curve(name):
+            parts=[]
+            for f in sorted(OUT.glob(f"score_{role}_unobserved_{name}_*.npz")):
+                with np.load(f) as z:
+                    v=z["frame"][...,0]
+                    parts.append(np.stack([v[z["files"]==k].mean((0,2)).reshape(-1) for k in np.unique(z["files"])]))
+            return np.mean(parts,axis=(0,1))
+        a,ref=curve("age-learned"),curve("episode_plain")
+        axs[0].plot(np.arange(1,181),100*(1-a/ref),color=COL[idx],lw=1,label=role)
+    axs[0].axhline(0,color=".65",lw=.7);axs[0].set(xlabel="Unobserved lead",ylabel="Gain vs CL (%)");axs[0].legend(fontsize=7)
+    q=pd.read_csv(OUT/"aggregate.csv").query("role=='test' and task=='unobserved'").set_index("method")
+    cols=["mean","temporal_1_3","temporal_4_10"]
+    methods=["simple","episode_plain","spectral-shared","age-learned"]
+    for idx,m in enumerate(methods):
+        axs[1].bar(np.arange(3)+(idx-1.5)*.18,q.loc[m,cols].values*1e6,.18,color=COL[idx],label=m)
+        axs[2].bar(np.arange(3)+(idx-1.5)*.18,q.loc[m,["spatial_high","dynamic_amplitude","dynamic_phase"]].values*1e6,.18,color=COL[idx])
+    axs[1].set(xticks=[0,1,2],xticklabels=["DC","1–3","4–10"],ylabel="Temporal band MSE × 1e6");axs[1].legend(fontsize=6)
+    axs[2].set(xticks=[0,1,2],xticklabels=["High k","Amplitude","Phase"],ylabel="Physical MSE × 1e6")
+    save(fig,"lead-spectrum.png")
     z=np.load(OUT/"example-block9.npz")
     p,y=z["prediction"][1],z["truth"][1]
     fig,axs=plt.subplots(2,3,figsize=(8.5,3.5))

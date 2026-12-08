@@ -12,4 +12,8 @@ if __name__=="__main__":
         for seed in ck["seeds"]:
             for task,arms in ck["panels"][role].items():
                 for arm in arms:
-                    if arm!="raw" or seed==42: run(role,task,arm,seed,native)
+                    if role=="cylinder" and task=="short" and arm.startswith("diffusion-"):
+                        from .cylinder_replay import run as singleton
+                        singleton(arm,seed,native)
+                    elif arm!="raw" or seed==42:
+                        run(role,task,arm,seed,native)

@@ -52,7 +52,8 @@ def main():
                             max_error=max(max_error,float(err))
                             assert err<2e-5,(role,name,err)
                         receipt=z["receipts"]
-                        assert len(receipt)==math.ceil(rows/8)*nb
+                        batch=1 if role=="cylinder" and task=="short" and name.startswith("diffusion-") else 8
+                        assert len(receipt)==math.ceil(rows/batch)*nb
                         for i in range(0,len(receipt),nb):
                             rr=receipt[i:i+nb]
                             if task=="unobserved": assert np.array_equal(rr[:-1,3],rr[1:,2])
