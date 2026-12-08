@@ -525,3 +525,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 固定长训练候选，检验实测域的传递
 
 保留同预算普通圆柱的后程状态证据。归档短预算独立结构收益作为充分证据的解释。首帧以及实测翼型、实测流固耦合的代价要求改变监督覆盖或物理条件适配。已整理正式实测训练档案的元数据。下一轮以相同窗口预算检查混合物理来源，保留此前最强真实基线，按原件和内容隔离。 [本轮复现](utility_scope/split_state/RESULTS.md) · [已发行实测登记](utility_scope/split_state/measured_preflight/inventory.json)
+
+## 保留监督覆盖信号和三类反例
+
+归档当前固定混合头作为普适方法的晋级。保留两组实测相对相同纯数值头的独立覆盖收益，以及较强实测专用头、旧设施岭回归和重置重训的反例。下一项在相同时钟的合格训练原件上检查数值与实测余差梯度是否相互抵消，再决定是否需要分开输出层。 [等预算训练与回放](utility_scope/mixed_piv_state/RESULTS.md)

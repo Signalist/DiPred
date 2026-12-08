@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "piv_bridge.py", line 173, in <module>
+    run()
+  File "piv_bridge.py", line 119, in run
+    bank,source=load()
+  File "piv_bridge.py", line 47, in load
+    bank=torch.load(path,map_location="cpu",weights_only=True)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 803, in load
+    raise pickle.UnpicklingError(UNSAFE_MESSAGE + str(e)) from None
+_pickle.UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution.Do it only if you get the file from a trusted source. WeightsUnpickler error: Unsupported operand 71

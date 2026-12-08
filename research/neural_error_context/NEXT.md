@@ -689,3 +689,9 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在同一观测状态附近验证方向迁移
 
 固定原已发双专家的 V 和共同物理时刻。复用 `physical_clock_actions/audit_actions.py`，训练时分开测量合法观察状态可预测的向量对齐、同一动力条件内的幅值以及不同来源中的符号。先用源训练原件和原始组留出决定局部方向条件什么样才可转移。保留等能量运动、空间错配和旧强读出，不由外域原件编号设定硬分流，也不增加主干调用。 [当前动作互换与场地留一](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)
+
+### 定位混合监督使部分工况退化的环节
+
+复用同样 1440 步的纯数值与混合单状态检查点，在 0.02 和 0.04 秒的合格原件上量化更新方向。先匹配受控圆柱家族、Reynolds 组和物理时钟，再观察共享转移与解码层。证据若指向明显冲突，固定样本槽、预算和风险权重，加做等容量的可观察条件特化对照。没有冲突则优先复查有效数值训练覆盖和损失尺度。继续保留已发布强实测头、无规则推理和原生单轨迹预算。 [覆盖与跨设施实证](utility_scope/mixed_piv_state/RESULTS.md)
+
+已完成上述梯度预检，混合检查点八个分折采样格中五个数值与实测整体梯度方向相抵，等混合方向在两个域仍有正的一阶下降量。按相同槽位与相同标签优先做风险权重和共享参数的匹配复训，逐原件判断哪种改变保留同设施收益并缓和数值工况损失。 [梯度预检结果](utility_scope/mixed_piv_state/supervision_gradients/mean_gradient.csv)
