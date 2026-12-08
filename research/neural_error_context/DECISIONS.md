@@ -481,3 +481,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留混合源强端点，转向预测其分歧之外的时变剩余
 
 固定 8 件剪切流源原件的替换试验证实训练暴露影响很大。当前真实 Native 查询只在热对流岭组合中产生稳定局部整窗收益，剪切流的严格历史比较仍有明确缺口。将本轮标量选择器归入强可复现参照，使用三折组外点与两点差的正交时变目标继续检验全场残差。保持独立速度封存。 [结果](utility_scope/source_relative_reliability/RESULTS.md) · [下一轮预登记](utility_scope/source_relative_reliability/NEXT_FIELD.md)
+
+### 保留慢快场增量为诊断，推进连续时间和初态
+
+保留固定融合与严格历史的主比较。三种子并行头有亚百分点整窗效用，原始块状态递推没有额外优势。跨块 lag1 退化定位为阶跃成本，连续重放仍暴露更差首帧。冻结数据与点参照后，下一轮匹配重训连续模态和观测条件初态，要求首帧、滞后指标和整窗强参照共同通过。 [配对结果](utility_scope/projected_dynamic_state/RESULTS.md) · [下轮机制](utility_scope/projected_dynamic_state/NEXT_CONTINUOUS.md)

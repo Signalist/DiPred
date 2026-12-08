@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Adding source shear at an identical eight-window training budget reduces shear risk by 25.00%, with small thermal tradeoffs. The model still trails strong strict history on shear. An original-file cross-fitted scalar selector preserves thermal value, with no supported independent signed advantage for the whole window.",
+  "phase": "A learned field outside the two-point span lowers MSE on the already opened thermal and shear panels after retaining slow zero-mean changes. The projected fast branch gains under 0.1%, recurrence has no independent advantage, and piecewise slow changes increase first-step and lag1 risk.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,10 +28,42 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The shear exposure result and conditional Native value at the thermal ridge anchor replicate. One selector refit replayed across three endpoint seeds does not establish independent signed whole-window utility or superiority over strong history on shear."
+    "scope": "The outside-span field effect replicates across three new head seeds at fixed endpoints. The shear point comparison to strict history remains inconclusive, explicit Native query does not help the new branch, and first-frame and lag1 counterexamples prevent independent confirmation."
   },
-  "next_experiment": "Freeze the source-constant blend. Test a dynamic correction outside the two issued forecasts\u2019 five-lead disagreement direction and window mean using the original-file cross-fitted endpoints. Compare matched motion, legal history, and same-capacity direct readouts. Keep independent velocities sealed.",
-    "shear_source_transfer": {
+  "next_experiment": "Fit the same projected field with three continuous temporal modes. Contrast matched direct and recurrent support and a legal learned initial state. Verify physical first-frame and lag1 changes, rank against strong fixed selector and strict history, and keep independent test velocities sealed.",
+    "projected_dynamic_state": {
+    "status": "SLOW_DYNAMIC_OUTSIDE_SPAN_SIGNAL_FIRST_FRAME_AND_LAG1_COST",
+    "report": "utility_scope/projected_dynamic_state/RESULTS.md",
+    "checkpoint": 480,
+    "head_seeds": [
+      42,
+      7,
+      109
+    ],
+    "fixed_endpoints_seed": 42,
+    "completed_optimizer_updates": 11040,
+    "cached_experiment_native_denoises": 0,
+    "new_native_denoises": 4,
+    "new_confirmation_opened": 0,
+    "mse_vs_fixed_adaptive_blend_pct": {
+      "canonical": 0.7525617,
+      "activity": 0.5878298,
+      "shear": 0.5598853
+    },
+    "dynamic_vs_fixed_adaptive_blend_pct": {
+      "canonical": 1.416309,
+      "activity": 1.031153,
+      "shear": 1.244162
+    },
+    "first_frame_vs_fixed_adaptive_blend_pct": {
+      "canonical": -9.131148,
+      "activity": -11.83842,
+      "shear": -14.52339
+    },
+    "explicit_native_query_vs_history_shear_pct": -0.13056,
+    "shear_vs_strict_history_pct": 1.2778
+  },
+  "shear_source_transfer": {
     "status": "EXPOSURE_EXPLAINS_MUCH_OF_SHEAR_DEFICIT_STRICT_HISTORY_STILL_BETTER",
     "report": "utility_scope/rayleigh_member_extension/SHEAR_RESULTS.md",
     "seeds": [

@@ -575,3 +575,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 训练覆盖解释多数剪切流退化，强历史优势仍在
 
 加入同起点的剪切流源窗时，有符号和严格运动均明显改善留出剪切流，热对流有小幅代价。去掉显式 Native 查询的等容量重训在剪切流进一步改善，且冻结严格历史更强。严格历史加回点的 Native 查询在剪切流未改善整窗。按原件组外拟合的标量选择器保留了热对流上的主干价值，剪切流相对严格历史降 1.57%，区间跨零。两端点五帧块的离线可达量约束了重加权路线。 [固定预算源替换与四角比较](utility_scope/rayleigh_member_extension/SHEAR_RESULTS.md) · [合法选择和离线余量](utility_scope/source_relative_reliability/RESULTS.md)
+
+### 已有融合张成空间之外存在可学的慢变化
+
+相同物理 MSE 和折外发报下，五帧内正交高通修正至多追回约 0.1%。在整窗去均且每块与两点分歧正交时，慢快并行头在三组开发面板相对真实拟合选择器下降 0.75%、0.59%、0.56%。整窗均值未获修正，真实首帧与 lag1 构成反例，显式 Native 查询没有独立增益。剪切流相对严格历史的区间仍跨零。解码器可达量和八窗延长拟合说明可表达空间与训练充分性均需单列，目前读出的外推能力仍有待检验。 [约束、参照与逐帧](utility_scope/projected_dynamic_state/RESULTS.md)

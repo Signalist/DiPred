@@ -443,6 +443,18 @@
       "use": "Official documentation for the reverse-over-reverse computation. The study differentiates one observed four-step primal graph with multiple legal input directions. No documentation example or third-party model is copied."
     }
   ],
+  "projected_dynamic_residual_reference": [
+    {
+      "title": "On the Spectral Bias of Neural Networks",
+      "url": "https://proceedings.mlr.press/v97/rahaman19a.html",
+      "use": "Motivates measuring whether slow and fast learned corrections behave differently. Our actual physical decoder subspace is calculated directly; no claim about neural spectral bias follows from the diagnostic alone. No official code, weights or data reused."
+    },
+    {
+      "title": "Machine Learning for Model Error Inference and Correction",
+      "url": "https://doi.org/10.1029/2020MS002232",
+      "use": "Nearby model-error correction within weak-constraint data assimilation. The DiPred study uses frozen single-window forecasts and within-window observed auxiliary errors. It does not use that work's assimilation analysis increments, model or code."
+    }
+  ],
   "conditional_forecast_combination_reference": [
     {
       "title": "Dynamic Bayesian Predictive Synthesis in Time Series Forecasting",

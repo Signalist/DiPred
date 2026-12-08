@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+在固定选择器之后，超出两点逐块重加权空间的场更新在三种子分别下降三面板的整窗 MSE 0.75%、0.59%、0.56%。递推与显式 Native 查询均未增加独立效用。初始帧变差仍严重，块间不连续解释了主要 lag1 损失。固定权重的三余弦重构能改善 lag1，首帧变差反而扩大。下一轮分别重训连续投影和合法初态对照，保持完整 20 帧物理 MSE、相同强端点与预算。执行 `cd utility_scope/projected_dynamic_state && source env.sh && python -u audit_block_edges.py && python -u probe_smooth_lift.py` 核对现有物理跳变与连续对照，再试验匹配的连续场和初态模型。独立原件仍封存。 [真实逐帧及强参照](utility_scope/projected_dynamic_state/RESULTS.md) · [后续协议](utility_scope/projected_dynamic_state/NEXT_CONTINUOUS.md)
+
 等预算补入剪切流后，相对旧读出的剪切流整窗 MSE 降低 25.00%，有符号扩源头仍比严格历史高 23.69%。源原件组外选择器在固定三组端点上重放，整窗有符号与运动的差都未稳定。五帧块真值选择相对整窗真值选择仅多出 0.24%–0.56%。下一轮固定组外端点及源常数组合，检验经过块内去均值并投影出两点分歧之后的剩余动态能否由合法历史和同次 Native 预测。保留同预算直接头、等能量运动和纯历史参照。先运行 `cd utility_scope/source_relative_reliability && source env.sh && python -u replay_relative_endpoints.py && python -u probe_lead_headroom.py` 核对来源、权重和组合空间，独立确认继续封存。 [覆盖与加回点](utility_scope/rayleigh_member_extension/SHEAR_RESULTS.md) · [折外选择器和真实逐帧](utility_scope/source_relative_reliability/RESULTS.md) · [动态场预登记](utility_scope/source_relative_reliability/NEXT_FIELD.md)
 
 固定旧完整源训练时加入 30 个内容独立热对流初值，有符号和严格运动在两热对流开发面板均改善。相同加回点下实际 Native 查询保有约 1% 的独立效用。显式时间顺序与有符号支持之间的整窗交互不稳定，剪切流仍落后强历史。下一项从已经发报的剪切流训练原件核对实际时距与速度内容，用相同更新和原件采样预算检验剪切流退化能否由源覆盖解释。保持相同的运动、纯历史和岭组合参照并继续监控热对流收益。复查源身份与排重命令为 `cd utility_scope/rayleigh_member_extension && source env.sh && python -u shear_source_preflight.py`。25 个未分配热对流试验原件和独立确认速度维持封存。 [扩源及交叉机制证据](utility_scope/rayleigh_member_extension/RESULTS.md) · [剪切源预登记](utility_scope/rayleigh_member_extension/SHEAR_NEXT.md)
