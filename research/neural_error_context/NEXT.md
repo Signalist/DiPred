@@ -716,4 +716,8 @@ The next discriminating experiment is a local direction calibration trained on t
 
 ## 直接检验观测内位移状态
 
-对齐相位在三个面板均超过同能量错位离线对照，但现有压缩回测未超过简单提前量读出。固定相同输出方向和所有真实预报，分别用实际回测位移、空间错位、幅值和无位移的输入训练同一神经状态。保留同伦早停检查、强实际参照和旧设施，继续封存独立预留。 [对齐容量判别](utility_scope/fixed_phase_tangents/RESULTS.md)
+对齐相位在三个面板均超过同能量错位离线对照，但现有压缩回测未超过简单提前量读出。固定相同输出方向和所有真实预报，分别用实际回测位移、空间错位、幅值和无位移的输入训练同一神经状态。保留早、中、晚三个检查点、强实际参照和旧设施，继续封存独立预留。 [对齐容量判别](utility_scope/fixed_phase_tangents/RESULTS.md)
+
+## 切分初始位移可预测性和跨步遗忘
+
+固定同一相位空间，将合法观测位移逐提前量提供给同容量读出。对比初态一次注入、永久无位移、永久错位和持续输入的简单线性读出。训练沿用原件和雷诺数分折。先验证删去位移在末帧的影响仍然可见，再用真实整窗物理风险与提前量相位读出比较。旧 Poitiers 继续开发用途。 [既有状态敏感度](utility_scope/fixed_phase_tangents/state/support_effect/lead_effects.csv)

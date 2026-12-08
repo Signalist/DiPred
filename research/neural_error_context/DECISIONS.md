@@ -553,3 +553,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留同秩相位信号并归档压缩回测读出
 
 同预测场的八维对齐方案有可复验的方向容量，压缩回测却不能可靠恢复方向系数。保留同场相位提前量读出、源组两段校准和固定等权。复用过去三个合法回测的全分辨率速度误差，先转换为各自的空间位移坐标，进入同架构配对的状态实验。 [真实场对照](utility_scope/fixed_phase_tangents/RESULTS.md)
+
+## 归档仅靠初始化的有符号位移状态
+
+提前量相位读出保留为当前候选的实际强参照。48 个匹配拟合和长短预算未使初始化状态超过它。真值离线对齐余量与逐帧干预的影响衰减同时存在，下一项直接消除记忆瓶颈。保留无位移、错位和普通小回归。若仍无增益，换新的观测机制。 [三种子与预算](utility_scope/fixed_phase_tangents/STATE_RESULTS.md)
