@@ -1,1 +1,12 @@
-{"reference": true}
+{
+  "name": "closed_native",
+  "parent": "A3-closed",
+  "hypothesis": "Isolate training state distribution under the same closed deployment",
+  "spec": {
+    "family": "closed",
+    "behavior": "native",
+    "cross": false,
+    "span": 2,
+    "epochs": 8
+  }
+}
