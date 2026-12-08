@@ -62,12 +62,12 @@ for measured_source in measurement_callbacks:
 
 | 证据 | 文件 |
 |---|---|
-| 源校准、翼型历史面板和跨几何结果 | [各协议完整物理指标](results/aggregate.csv) · [轨迹配对区间](results/paired.csv) · [种子](results/seeds.csv) · [工况](results/regimes.csv) |
+| 源校准、翼型历史面板和跨几何结果 | [锁定主比较与通道功率](results/primary.csv) · [各协议完整物理指标](results/aggregate.csv) · [轨迹配对区间](results/paired.csv) · [种子](results/seeds.csv) · [工况](results/regimes.csv) |
 | 各窗口、通道、频谱、相位与功率 | [窗口及通道](results/blocks.csv) · [每文件每窗口](results/file-window.csv.gz) · [每次发布的逐帧数组与哈希](results/legal/) |
 | 真实状态注入、每帧微扰及双帧挑战 | [独立 Oracle 入口](oracle.py) · [逐提前量曲线](results/oracle/state-leads.csv) · [双状态与初始化](results/oracle/anchor-inertia-effects.csv) · [轨迹交叉拟合](results/oracle/innovation-effects.csv) |
 | 样本来源、主干梯度和审计 | [物理计分规范](evaluation.json) · [梯度核验](results/gradient-check.json) · [源审计](results/audit-source.json) · [最终审计](results/audit-final.json) · [独立重训](results/refit.json) |
 | 请求成本与模型容量 | [新增及总参数](results/capacity.csv) · [单轨迹端到端延时](results/timing.csv) · [全部评估计时](results/inference.csv) · [实际资源](results/resources.json) |
-| 溯源、负结论、恢复 | [追加式台账](results/ledger.jsonl) · [模型](results/models/) · [原始文件校验和](results/artifact-hashes.csv) · [失败模型补丁](patches/state-teacher-and-rollout.patch) |
+| 溯源、负结论、恢复 | [追加式台账](results/ledger.jsonl) · [模型](results/models/) · [原始文件校验和](results/artifact-hashes.csv) · [负结果实现](patches/state-teacher-and-rollout.patch) · [严格重训差异](patches/refit-tolerance.txt) |
 
 每个部署数组含 `frame[起点, 窗口, 通道, 提前量, 指标]` 和 `window[起点, 窗口, 通道, 指标]`。指标名称按数组中的 `frame_keys`、`window_keys` 解码。每条长轨迹的批次号、窗号、实际输入和已发输出的 SHA-256 存于 `receipts`。基础参考来自旧 CL 的同名归档，缺少的源参考已另行计算。[固定物理计分](../observable_dynamics/score.py) · [补齐的源校准数据](results/reference/)
 
