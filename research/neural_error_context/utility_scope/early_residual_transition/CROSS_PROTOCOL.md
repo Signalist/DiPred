@@ -1,0 +1,7 @@
+# Conditional contribution of raw Native queries after an issued first frame
+
+The equal-capacity strict history and Native-aware staged forecasts change several components together. Separate the value of explicit raw Native queries in the nineteen-step continuation from the already issued learned first frame and learned point reference.
+
+Cross two matched training conditions. On the Native-aware initial stage and physical projection, replace only the raw Native forecast channels by the learned history endpoint. On the history-only initial stage, replace its ordinary history query by raw Native and leave the point base, independent first head, and history-only disagreement direction fixed. The latter is a diagnostic with a Native-informed continuation, rather than a zero-denoise deployment. Both retain their previously issued first values exactly. The keys, signed legal backtest, endpoint difference, head parameters, update budget, matching random seeds, loss and physical evaluation remain frozen. Compare against the corresponding actually trained uncrossed heads.
+
+Train the three existing seeds and report complete-20 absolute risk and paired original-file intervals, with first-frame equality plus other early and late metrics. Check improvement in demeaned dynamics and lag-one as well as ordinary MSE. Conditional effect is relative to the information already in that route's projected difference and initial stage. Keep the existing record about future labels, one backbone trajectory and sealed independent files.

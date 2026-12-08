@@ -583,3 +583,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 独立首帧预测与后续帧间修正
 
 独立学习首帧再直接建模后续场，使冻结强融合的整窗物理 MSE 下降 1.02%、0.89%、0.82%。三组开发面板的显式 Native 查询在独立首帧头上建立了 1.31%–2.02% 的净收益。容量匹配空间递推未在三个面板都取得优势，积分读出也未修复第 1→2 帧误差。剪切流相对严格历史的原件配对区间跨零。 [物理结果](utility_scope/continuous_projected_state/RESULTS.md) · [精确区间](utility_scope/continuous_projected_state/original_bootstrap/paired.csv)
+
+## 完整 Native 信息与后续显式查询的独立效用
+
+与完整同容量纯历史重训配对，Native 方案两组热对流整窗改善 5.90%、4.08%，剪切流 1.00% 的区间跨零。三种子的热对流整窗方案差值几乎都已存在于融合基底。固定首帧和基底后，后续显式 Native 查询改善两组热对流的 lag1，整窗效应区间均跨零。原始后续读出误差在应用约束后变小。局部监督在热对流修好第 2 帧的一部分，剪切流首个跃迁仍有明显过度修正。 [完整对照](utility_scope/early_residual_transition/RESULTS.md) · [条件重训](utility_scope/early_residual_transition/crossed_query/paired.csv)

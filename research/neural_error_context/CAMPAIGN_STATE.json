@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Separately learning the first residual preserves the early point improvement and supports an explicit Native-query effect. Direct later corrections have small added twenty-frame benefit, with poor first-to-second lag1 and no broad recurrence advantage.",
+  "phase": "The staged Native route beats an equally trained history-only route on both opened thermal panels. Almost all of this point gap is in the learned base forecast. The later explicit Native query has independently measured thermal lag1 value and no stable complete-window gain.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,49 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Three-seed staged results improve the frozen learned selector on the three opened panels. The shear comparison with strict history is unresolved. The first Native query is useful, but the later propagation mechanism has not passed matched controls."
+    "scope": "Lead-two probes show a thermal local signal and a shear counterexample. Full Native dependence is established on the opened thermal panels. The early transition, transferable signed context and independent confirmation remain unresolved."
   },
-  "next_experiment": "Use source-original leaveouts to separate first-to-second transition predictability from projection cost. Compare matched heads and preserve the already learned first point, complete-window metric, and all independent reserves.",
+  "next_experiment": "At the frozen staged point, probe whether explicit Native lag-one value depends on the physical order of equal-energy signed queries. Preserve the complete 20-frame comparison, trained history control and independent reserves.",
+  "early_residual_transition": {
+    "status": "THERMAL_NATIVE_DEPENDENCE_PRIMARILY_IN_FUSION_LAG1_SIGNAL_LATER",
+    "report": "utility_scope/early_residual_transition/RESULTS.md",
+    "next": "utility_scope/early_residual_transition/NEXT_NATIVE_ORDER.md",
+    "head_seeds": [
+      42,
+      7,
+      109
+    ],
+    "source_windows": 1305,
+    "source_outer_fold_sizes": [
+      481,
+      412,
+      412
+    ],
+    "archived_optimizer_updates": 14040,
+    "exploratory_fixed_scale_updates": 5520,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0,
+    "native_staged_vs_matched_history_pct": {
+      "canonical": 5.9015,
+      "activity": 4.0833,
+      "shear": 1.0048
+    },
+    "base_share_of_native_vs_history_gap_pct": {
+      "canonical": 99.77346,
+      "activity": 101.26118,
+      "shear": 73.04168
+    },
+    "conditional_late_native_mse_pct": {
+      "canonical": 0.0186,
+      "activity": 0.1934,
+      "shear": -0.2123
+    },
+    "conditional_late_native_lag1_pct": {
+      "canonical": 0.3184,
+      "activity": 0.352,
+      "shear": 0.5275
+    }
+  },
   "continuous_projected_state": {
     "status": "FIRST_NATIVE_QUERY_REPLICATES_RECURRENCE_INCONCLUSIVE",
     "report": "utility_scope/continuous_projected_state/RESULTS.md",

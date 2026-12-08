@@ -489,3 +489,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 独立首帧，继续源原件上的跃迁机制
 
 保留独立首帧与直接后续场为对照，归档联合首帧、朴素积分和当前跨面板递推主张。先区分第 2 帧位置与第 1→2 帧增量在源原件的可学性及投影代价，再决定启动全窗约束结构。独立数据仍封存。 [新证据](utility_scope/continuous_projected_state/RESULTS.md) · [下一次对照](utility_scope/continuous_projected_state/NEXT_TRANSITION.md)
+
+## 保留配对纯历史，检验后续 Native 的时序贡献
+
+归档以投影删除修复首个跃迁的解释及局部第 2 帧方案。保存严格历史的新强对照和完整 Native 方案。下一轮固定融合及首帧，反驳等能量时序错配对后续 lag1 的替代解释。独立确认仍封存。 [本轮结果](utility_scope/early_residual_transition/RESULTS.md) · [判别协议](utility_scope/early_residual_transition/NEXT_NATIVE_ORDER.md)
