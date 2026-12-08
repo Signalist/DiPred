@@ -47,6 +47,18 @@ def snapshot(net):
     if hasattr(net,'net'):return {n:v.detach().clone() for n,v in net.net.state_dict().items()}
     return None
 
+def movement(a,b):
+    if a is None:return 0.
+    if not isinstance(a,dict):return (a.double().flatten()-b.double().flatten()).square().mean().sqrt().item()
+    total=sum((v.double()-b[k].double()).square().sum() for k,v in a.items())
+    return (total/sum(v.numel() for v in a.values())).sqrt().item()
+
+def direction(y,b,z):
+    r=y.double()-b.double();c=z.double()-b.double()
+    dot=(2*r*c).mean().item();energy=c.square().mean().item()
+    assert np.isclose(mse(y,b)-mse(y,z),dot-energy,rtol=1e-8,atol=1e-15)
+    return dot,energy
+
 def assign(net,snap):
     if hasattr(net,'theta'):net.theta=snap
     elif hasattr(net,'weights'):net.local=snap
@@ -77,9 +89,15 @@ def transfer(name):
                 y=obs.label(k)
                 row=dict(arm=name,seed=seed,domain=r['domain'],file=r['file'],start=r['start'],k=k,
                          issued=mse(y,z),without_last=mse(y,no_last),without_any=mse(y,no_adapt))
+                row['online_drift_rms']=movement(before,offline)
+                row['last_parameter_step_rms']=movement(before,previous)
+                row['latest_twice_dot'],row['latest_power']=direction(y,no_last,z)
+                row['cumulative_twice_dot'],row['cumulative_power']=direction(y,no_adapt,z)
                 if k<8:
                     net.update(h,b,anchor,state,k,y,z)
-                    row['support_after']=mse(y,predict()) if active else row['issued']
+                    fitted=predict() if active else z
+                    row['support_after']=mse(y,fitted)
+                    row['support_twice_dot'],row['support_power']=direction(y,z,fitted)
                 previous=before
                 residual=y-b;h=y;state=residual
                 if getattr(net,'use_prefix',False):

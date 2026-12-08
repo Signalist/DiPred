@@ -32,8 +32,9 @@ def indexes():
         for task,s in load(HERE/'protocol/deploy.json').items():
             for n in s['arms']:
                 for seed in SEEDS:
-                    f=CACHE/'outer'/task/n/str(seed)/'fields.f32'
-                    out.writerow([task,n,seed,str(f.relative_to(CACHE)),f.stat().st_size,hashed(f)])
+                    directory=CACHE/'outer'/task/n/str(seed)
+                    for f in sorted(directory.glob('*.f32')):
+                        out.writerow([task,n,seed,str(f.relative_to(CACHE)),f.stat().st_size,hashed(f)])
     index=RESULTS/'artifacts.csv'
     with index.open('w',newline='') as fd:
         out=csv.writer(fd,lineterminator='\n');out.writerow(['path','bytes','sha256'])
