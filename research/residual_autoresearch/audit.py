@@ -13,7 +13,7 @@ from .record import ROOT,OUT,MODELS,SEEDS,sha,read,write,experiment
 
 def check_arrays(roles,source):
     errors=dict(mean_dynamic=0.,frequency=0.,amplitude_phase=0.)
-    files=0;chains=0;cases=0
+    files=0;chains=0;cases=0;measured=0;histories={}
     for p in sorted((OUT/"legal").glob("*.npz")):
         role,task,kind,seed,steps=p.stem.split("_")
         if role not in roles:continue
@@ -36,10 +36,17 @@ def check_arrays(roles,source):
             rec=z["receipts"].reshape(-1,count,4)
             for ix,stream in enumerate(rec):
                 assert all(int(v[0])==8*ix and int(v[1])==j for j,v in enumerate(stream))
+                if task=="lttta":
+                    for j in range(count):
+                        key=role,ix,j
+                        if key not in histories:
+                            histories[key]=fingerprint(load_block(meta[ix*8:ix*8+8],j))
+                        assert histories[key]==stream[j,2]
+                        measured+=1
                 if task=="unobserved":
                     assert (stream[1:,2]==stream[:-1,3]).all();chains+=len(stream)-1
             cases+=len(meta);files+=1
-    return dict(archives=files,trajectories_with_repetitions=cases,feedback_transitions=chains,max_abs_identity_error=errors)
+    return dict(archives=files,trajectories_with_repetitions=cases,feedback_transitions=chains,measured_history_matches=measured,max_abs_identity_error=errors)
 
 
 def denied(func):
