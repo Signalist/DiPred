@@ -419,3 +419,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 可预测的观测速度位移没有转成可迁移的未来残差状态
 
 三个种子的物理观测坐标头相对冻结逆 MSE 增加 2.06% MSE。实际过去持出时刻的正向位移能降低约 46%–49% 的速度误差，未来隐残差搬运相对零位移效应为 −0.092%，将过去代理误差对齐至当前观测相对保留原址只有 +0.016%。真实向量方向仍有来源依赖。固定来源内层组外估计的标量后，观测与空间错配坐标在实测均约有 0.43%–0.44% 的小幅收益，匹配坐标独立效用没有证据。 [原始证据和复现](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)
+
+### 跨实际预测器的弱点修正与强融合剩余
+
+多个真实发报共享同一个增量头，可以修正学习时留出的原生 DiPred。等范数观测运动复现了这项收益，单种子共享头使两专家的输出大幅靠近。去掉本地两维预测差异后，实测强融合仅改善 0.49%，与运动头相差约 0.02%，四个数值面板均退化。当前结果支持弱发报的重整，尚缺短回测误差在强融合上的独立效用和新的盲测。 [比较及原始结果](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)

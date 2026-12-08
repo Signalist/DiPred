@@ -595,3 +595,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 用真实已发预测器差异检验误差状态的可迁移性
 
 同形体速度在过去可搬运，但两种残差搬运和空间坐标选择都没有建立独立增益。下一轮改用多个由合法输入真实发出的神经点作为条件变化，先取实际的 Native 神经专家、纯历史神经专家和强经验融合。每个训练案例只以对应真实未来减该预测点为监督，交叉拟合源原件并保留冻结输出。检验同一个神经误差状态在换预测器时能否生成实际有益的定向修正。留出上比较同预算的单预测器重训、去掉 Native 的合法历史路径、等效校准和强固定融合。观察误差状态若只有缩幅收益，继续保留动作能量与方向可解释量。 [旧假设反证与可用已发场](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)
+
+### 让观测内回测与未来强点采用匹配的残差分解
+
+保持强逆 MSE 发报以及相同未来投影读出，用严格前缀的已观察真值构造神经代理的剩余误差。先在观测内去掉该代理与持续性及趋势预测的局部两方向分歧，再用同预算的原始残差、观测运动和错置等能量对照检验剩余部分的预测效用。以真实未来的 20 帧物理 MSE 及动态差为准，独立确认继续封存。 [当前投影基线和复现命令](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)

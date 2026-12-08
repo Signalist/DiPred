@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Observed velocity transport works on held past frames but neither latent residual transport nor real-proxy error alignment improves the fixed forecast. Source-held scalar calibration modestly improves the inverse blend in measured development, and spatially mismatched coordinates match it. Pivot to transferable residual response across actual frozen forecast families.",
+  "phase": "A shared residual head reduces weaker issued forecast errors. Matched observed motion and projection experiments do not support an independent signed correction over the strongest fixed blend. Test whether genuine differences among past predictions can identify the residual outside their local span.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -3506,5 +3506,19 @@
     "future_semilagrangian_gain_vs_no_motion_pct": -0.091841,
     "calibrated_observed_gain_pct": 0.444031,
     "calibrated_wrong_coordinate_gain_pct": 0.429775
+  },
+  "actual_predictor_transfer": {
+    "report": "utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md",
+    "pooled_seeds": [42, 7, 109],
+    "projection_seed": 42,
+    "updates": 46080,
+    "new_confirmation_opened": 0,
+    "new_native_denoises": 0,
+    "pooled_shared_vs_native_issue_pct": 47.456823,
+    "pooled_shared_vs_inverse_pct": -2.658217,
+    "pooled_shared_vs_motion_at_inverse_pct": -0.007053,
+    "projected_shared_vs_inverse_pct": 0.487181,
+    "projected_shared_vs_motion_pct": 0.018980,
+    "next": "Compare a past-proxy residual outside the local span of the actual past forecasters with equal-energy raw error, motion, and spatial mismatch at the same frozen issue point."
   }
 }

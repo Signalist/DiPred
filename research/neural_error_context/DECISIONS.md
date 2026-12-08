@@ -439,3 +439,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 观测坐标与两种搬运方式
 
 保留真实过去位移拟合、时序留出及空间错配对照作为机制证据。当前自由坐标头、隐状态搬运、回测场搬运和四坐标平均未超过强固定融合。原件组外校准得到的小幅点收益不能归因于正确物理轴。下一轮优先使用实际不同的冻结预测器作为误差条件变化，检验合法状态能否解释两个预测器的独立修正方向及剩余误差。保持同一输出物理 MSE 和最强已有融合作对照。 [当前实验结果](utility_scope/material_innovation/vorticity_balance/observed_residual_coordinates/RESULTS.md)
+
+### 保留发报重整作为机制对照
+
+归档当前自由共享头作为强融合的候选。同容量运动输入复现了共享头在弱发报上的主要收益，去掉预测分歧的头仍缺乏超越单点投影或运动的稳定收益。保留这组实际发报和双方向几何，用来比较观测内代理是否能提前辨识真正的强点剩余。 [配对结果与复现](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)
