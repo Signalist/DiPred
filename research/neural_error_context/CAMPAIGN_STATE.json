@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Three Reynolds-held scale readouts show conditional Native-query value over matched motion and wrong-window training, but the learned correction does not improve on the frozen expert mixture at the primary training checkpoint. Its early energy and held alignment limit transfer.",
+  "phase": "Conditioned Native queries improve over motion and wrong-window retrains at fixed scale, but the learned correction fails against the frozen mixture. Endpoint integration limits early correction energy while losing late gains, and the scale head is archived.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,9 +30,9 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Test whether integrating the learned residual rate from the last observation reduces the first-five loss without giving up end-of-window gains. Hold fixed the learned network, spatial output space, physical MSE, data draws, and single Native trajectory. Compare a matched reversed-end integration and the instantaneous readout, using the already opened data.",
+  "next_experiment": "Measure anchor dependence of the same learned signed correction direction across two real, strong issued forecasts. Rebuild each frozen mixture on the same original-held windows, interchange only the add-back anchor, keep the physical action fixed, and decompose any sign or energy change before choosing a new training mechanism. Keep independent confirmation closed.",
   "spatial_scale_residual": {
-    "status": "CONDITIONAL_NATIVE_VALUE_NO_STABLE_GAIN_OVER_P",
+    "status": "ARCHIVE_SCALE_AND_ENDPOINT_READOUTS",
     "report": "utility_scope/material_innovation/vorticity_balance/spatial_scale_residual/RESULTS.md",
     "originals": 8,
     "windows": 32,
@@ -57,6 +57,17 @@
       "last_five_vs_p_pct": 1.596000,
       "exact_output_space_oracle_pct": 35.978426,
       "online_audit_denoises": 8,
+      "new_confirmation_opened": 0
+    },
+    "endpoint_integrals": {
+      "seed": 42,
+      "receipt": "utility_scope/material_innovation/vorticity_balance/spatial_scale_residual/integral_readout/receipt.json",
+      "learned_updates": 2880,
+      "vs_expert_mixture_pct": -0.64215,
+      "vs_instant_first_five_pct": 4.67507,
+      "vs_instant_last_five_pct": -2.06404,
+      "vs_mirrored_whole_pct": -0.24154,
+      "new_native_denoises": 0,
       "new_confirmation_opened": 0
     }
   },

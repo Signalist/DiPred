@@ -27,6 +27,12 @@
 
 新增训练和评分复用冻结预测。两个实测独立发报窗口各调用一次原生 DiPred，阶段 `[99,66,33,0]`，物理速度相对缓存的最大 RMS 差为 **3.29×10⁻⁶ m/s**。首个评分尝试包含不同用途的数据镜像，校验退出后将比较固定在原实测面板。容量诊断的首个报告进程遇到旧 pandas 的方法兼容问题，修正后使用同一权重重新评分。原始失败日志已保留。独立确认集继续封存。 [在线核验](readout_online/measured_42_native_signed_480/receipt.json)
 
+## 从观测端积分的匹配比较
+
+用完全相同的网络和样本顺序输出速度修正率。两个积分朝向在可表达空间和奇异值上匹配，与直接读出共用两条空间带和完整的 19 维零窗均时间空间。两臂三折完成 **2,880** 次训练更新。固定种子 42 的预定 480 步时，从观察端积分相对直接读出的前五帧 MSE 低 **4.68% [2.98%, 5.76%]**，末五帧却高 **2.06% [0.73%, 2.86%]**。相对强组合完整 MSE 高 **0.642%**，相对镜像积分完整 MSE 高 **0.242%**。240 步左端积分全窗比冻结组合低 **0.416%**，比镜像积分高 **0.118%**。这些是单种子开发结果。 [逐组配对](integral_readout/paired.csv) · [逐帧物理量](integral_readout/physical_leads.csv.gz)
+
+480 步时相对冻结组合的前五帧修正能量占该段误差的 **9.33%**、**13.98%**、**23.28%**，分别对应观察端积分、直接读出和镜像积分。在逐窗、逐预测段配平能量后，观察端积分全窗 MSE 高 **0.447%**，直接读出高 **0.401%**，镜像积分低 **0.413%**。镜像保留的末段方向对齐更好。观察端积分减轻初段过量修正，同时损失末段效果。此次不追加积分种子。初次实现遇到单精度残余窗均约 **7.6×10⁻⁷ m/s**，按已登记的零均值算子消除舍入残留后重新训练并通过检查。 [配平能量与离线幅值](integral_energy/by_region.csv) · [时间算子与权重回执](integral_readout/receipt.json)
+
 ```bash
 source ../native_directional_response/env.sh
 export PYTHONPATH="$PWD/../actuation_state:$PYTHONPATH"
@@ -36,6 +42,8 @@ for seed in 42 7 109; do OPENBLAS_NUM_THREADS=1 python fit_scale_readout.py --se
 OPENBLAS_NUM_THREADS=1 python score_scale_readout.py --seeds 42 7 109
 OPENBLAS_NUM_THREADS=1 python audit_readout_capacity.py
 OPENBLAS_NUM_THREADS=1 python issue_scale_readout.py --audit
+OPENBLAS_NUM_THREADS=1 python fit_integral_readout.py
+OPENBLAS_NUM_THREADS=1 python score_integral_energy.py
 ```
 
 实际推理入口从物理速度历史读入 `{2,20,32,64}`，预测相同形状的未来速度。`--rate 1` 和 `--rate 2` 分别代表 0.02 秒及 0.04 秒采样。
