@@ -603,3 +603,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 检验能否从当前窗辨识需保留的细尺度纠正
 
 复用 `projected_decoder_ceiling/fit_fine_coverage.py` 的分折、原件槽位与冻结 V。用只看当前真实过去的连续观测量条件化共享细尺度修正，同时匹配无条件重训、回测能量错配及同容量格点对照。首轮先用相同外层预算判断可否同时保留实测约 1.3% 与数值混合训练的收益。保留旧两域专家独立发报，以及筛掉几何混杂的按原件分层结果。封存确认继续按现有冻结规则。 [来源权衡与可重跑命令](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)
+
+### 区分物理时钟和残差方向的跨设施衰减
+
+旧普瓦捷的已学组合已主要选择实测分支，连真值辅助窗口加权也无法超过固定 V。复用 `observation_conditioned_grid/diagnose_poitiers_routing.py` 的发报和对齐明细，先在源的共同时刻对比实际时钟、尺度与动力状态下的有符号修正方向。用同物理时距、观测速率扰动和历时对照验证为何现有源段的方向无法跨设施。部署仍使用冻结 DiPred 的原生输入和一次采样，旧设施保持开发用途，独立确认继续封存。 [方向上限与回放原始表](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/facility/routing/paired.csv)

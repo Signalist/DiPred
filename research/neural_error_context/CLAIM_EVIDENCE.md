@@ -427,3 +427,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 细网格查询贡献与来源覆盖
 
 去掉观测回测中的两条预测分歧后，实测强点低 0.57%，相对等能量运动仅低 0.01%。细格真实查询相对实测固定强融合低 1.26%，相对等参数等网格插值低 0.48%，显式 Native 细节效应为 0.15%。实际收益可与真值可表达余量分开，粗格可达降幅已有 34.93%，细格为 48.95%。纯实测训练在数值退化，等量混合监督将四个数值面板转成约 8.6%–8.9% 改善，同时使实测退化 1.57%。旧 Poitiers 未保持整窗收益，仍缺同时覆盖两类域的强候选。 [投影控制](utility_scope/material_innovation/vorticity_balance/projected_support/RESULTS.md) · [细格及来源验证](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)
+
+### 由合法观测组合两条已学残差
+
+三种子双分支在已用同设施面板相对 V 得到实测 1.69%、数值 9.97%–10.47% 的整窗收益。运动对照复现了这项双域效应，冻结两分支再训练组合在实测与联合重训相近。固定 V 后重训 Native 查询消融，种子 42 实测显示显式 Native 有 1.19% 的条件增益。旧普瓦捷约 96% 权重已投向实测分支；学习组合和逐窗真值辅助最优凸组合仍分别退化 0.70% 和 0.20%。证据支持开发域介质适配与 Native 互补，独立的回测方向效应和跨设施稳定性尚待验证。 [分支、消融与部署证据](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/RESULTS.md)

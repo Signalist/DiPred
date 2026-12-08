@@ -447,3 +447,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留细网格对照，转向跨源条件状态
 
 归档当前投影回测表示。保留三种子细格端点及等格重训对照，作为小幅但明确的实测机制证据。保留纯实测、纯数值和等槽位混合三种训练覆盖，作为源目标分布改变预测风险的实际对照。数值域的恢复与实测的退化并存，先解决这个权衡，再考虑独立确认。 [训练与现场证据](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)
+
+### 保留双分支作为强参照
+
+双分支缓解了已有开发面板中的介质权衡。运动对照和冻结专家组合限制了回测与联合训练的独立解释。归档局部二阶矩坐标，保留相对风险训练作尺度对照。旧设施真值辅助组合仍未领先 V，下一轮优先改进已发方向的物理迁移。 [当前证据](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/RESULTS.md)

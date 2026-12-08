@@ -1,0 +1,20 @@
+{
+  "neighbors": [
+    {
+      "name": "FiLM: Visual Reasoning with a General Conditioning Layer",
+      "paper": "https://arxiv.org/abs/1709.07871v2",
+      "application": "Use feature-wise affine modulation to test observation-only state conditioning. The conditioning statistics, temporal readout, and two-direction physical projection were implemented in this project. No external code or weights were used."
+    },
+    {
+      "name": "Adaptive Risk Minimization: Learning to Adapt to Domain Shift",
+      "paper": "https://arxiv.org/abs/2007.02931v4",
+      "application": "Related distinction between source robustness and adaptation using unlabeled test input. Each corrector in this packet uses one example's own past. No cross-test batch dependence, external code, or weights were used."
+    },
+    {
+      "name": "Reversible Instance Normalization for Accurate Time-Series Forecasting against Distribution Shift",
+      "paper": "https://openreview.net/references/pdf?id=BaG93k41G5",
+      "repository_record": "../../../../SOURCES.lock.json",
+      "application": "Related input reparameterization followed by inverse physical decoding. This packet compares local two-component velocity metrics with equal-spectrum rotation and identity controls. No external code or weights were used."
+    }
+  ]
+}
