@@ -433,5 +433,14 @@
       "primary_pdf": "https://www.nber.org/system/files/working_papers/w23564/w23564.pdf",
       "use": "Verified the source-splitting rationale in the primary working paper. Used grouped cross-fitting to compare source exposure of a neural point predictor before learning physical action scales. No causal estimand or DML inference claimed."
     }
+  ],
+  "native_same_primal_derivative_reference": [
+    {
+      "title": "torch.autograd.functional.jvp",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.autograd.functional.jvp.html",
+      "license": "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+      "installed_build": "1.14.0a0+44dac51",
+      "use": "Official documentation for the reverse-over-reverse computation. The study differentiates one observed four-step primal graph with multiple legal input directions. No documentation example or third-party model is copied."
+    }
   ]
 }

@@ -1,0 +1,5 @@
+# Local response geometry after the same frozen strong point
+
+Global projection can hide signed transfer when regions react differently. Partition each physical forecast into 8-by-16 spatial tiles and four contiguous five-frame groups. Each action uses one coefficient per tile and time group. Project every assembled action to zero temporal mean at every spatial point. Use the same layout, action norms before partition, and degrees of freedom for the signed response, both input controls, the first-stage response and the clean revision.
+
+Compute the exact response Gram matrix and target dot products for the assembled centered correction. Score a signed local projection and its bounded feasible form with the true target held strictly in retrospective scoring. A one-coefficient source fit remains the leading deployable reference. Local oracle differences can identify a useful basis for a small conditional readout. Comparable energy-normalized oracle gains across arms limit the signed interpretation even if the oracle can improve the frozen point.

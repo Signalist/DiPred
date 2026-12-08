@@ -465,3 +465,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档固定强点后的零窗均递推和固定时间切向系数
 
 保留配对重训、状态探针和调用记录。三种子无独立动态优势。将首帧退化分到实际修正能量及偏移，保留原生确定性噪声差恒等式作为约束。小样本激活筛选不能证明主干内部状态无价值。 [实际对照与后续判据](utility_scope/dynamic_state_context/RESULTS.md)
+
+### 归档同轨迹导数作为当前主候选
+
+局部有符号方向的热对流可达性可以复现，监督系数和自由向量在实际强点后的收益均不足。保留相同前向的导数与首阶段冗余证据。更换源暴露也未提供足够改善。接下来优先识别同几何异工况的覆盖效应，再固定有独立前景的状态结构。 [对齐和复现](utility_scope/native_conditional_sensitivity/RESULTS.md)

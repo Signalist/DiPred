@@ -1,0 +1,5 @@
+# Test source receiver exposure with identically trained fold-specific points
+
+A correction is trained against residuals from a frozen strong forecast. If that forecast was fitted on the same source windows, its training residual directions can differ from its residual directions on unseen files. Keep every conditional response tensor fixed and change only the receiver used to define the source residual target. Reuse the existing three original-file folds and their matched trained aligned heads. For each source window compare the full-source released head, the fold head that excluded its original file, and the next fold head that included it. The latter pair use the same architecture and update budget.
+
+Fit one global coefficient or the same regularized per-tile four-coefficient decoder for each response using each source receiver exposure condition. Every score on a registered held file restores exactly the same full-source frozen forecast and uses the same already computed legal response. This is a low-capacity exposure diagnostic with no extra Native calls and no geometry gating. Only the source residual targets differ. There is no distillation.

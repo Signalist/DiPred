@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+同一次原生四步的条件响应在热对流有局部真值可达量，但两套完整源监督读出都未稳定超过冻结强点。折外接收器修正了源残差暴露，低容量局部读出留出变化很小。现已归档该方向作为主候选，保留同一正向图、匹配方向和首阶段诊断。下一轮将检验同一流动族内不同源工况覆盖能否提升合法残差状态的迁移，优先控制相同模型和物理时距，保留相同源数据预算的简单与强直接预测，显式比较历史和 Native 互补及源样本不足。已登记的 25 个未分配热对流文件只读取元数据，等候新候选冻结。恢复命令为 `cd utility_scope/native_conditional_sensitivity && source env.sh && python -u future_rayleigh_metadata.py`。使用原件等权和完整 20 帧物理 MSE。 [本轮结果及未来范围](utility_scope/native_conditional_sensitivity/RESULTS.md)
+
 冻结强点后的零窗均四状态递推在三种子上未通过。热对流活动配对相对冻结强点、并行分别高 0.264%、0.029%。同容量状态探针的单种子信号也未复现。首帧动作能量偏高在展开前已出现。原生隐含噪声差与实际干净场差经实测符合确定性调度恒等式，普通内部解码激活在小样本中也未超过冻结强点。下一项先检验同次四步中的条件响应敏感性是否能区分实际正确方向和等能量替代。只读取同一发报的激活及可缓存导数，保持原权重和采样预算，并单列额外计算耗时。目标仍是冻结强点后真实速度的动态净收益。恢复核验命令为 `cd utility_scope/dynamic_state_context && source env.sh && python -u score_dynamic.py fits_42_480 fits_7_480 fits_109_480 --output replication && python -u aggregate_probe.py`。 [三种子与首帧归因](utility_scope/dynamic_state_context/RESULTS.md) · [同次内部激活](utility_scope/native_trace_features/RESULTS.md)
 
 有符号效用读出在所有面板均未稳定超过同一源常数。直接奇响应在热对流活动面板低于等范数错配 1.07%，在原协议面板仍弱于偶对称。固定同一运动底座后，单种子活动面板改善 0.77% [0.62%, 1.07%]，相对偶对称的去窗均误差仍退化。当前保留局部均值修正证据，归档两个固定端点的条件混合。下一轮优先把局部状态与活动强度、观测窗均偏差分开。固定直接底座和物理速度 MSE，用窗口均值锁定和去均动态读出比较真正的时间信息。先重放逐帧及同原件动态检查，命令为 `cd utility_scope/conditional_observed_context && source env.sh && python -u inspect_response.py && python -u within_activity.py`。仅在独立的动态方向和真实强参照上同时出现可重复收益时再扩训练与确认，沿用单轨迹预算。 [当前实验证据和可复现入口](utility_scope/conditional_observed_context/RESULTS.md)
