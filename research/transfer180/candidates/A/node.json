@@ -1,1 +1,11 @@
-{"reference": true}
+{
+  "name": "compact_stop",
+  "parent": "compact_native",
+  "hypothesis": "Match the same bounded readout to its own closed state distribution",
+  "spec": {
+    "family": "closed",
+    "compact": true,
+    "span": 3,
+    "cross": false
+  }
+}
