@@ -565,3 +565,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留对齐恒等式并检验有限方向的联合表达
 
 原生到强场的位移收益差异同时来自基准场变化和作用方向变化。保持最强实际参照，不用相对原生的收益替代比较。另行检验去掉已发修正后是否值得训练混合方向。 [同目标、同能量结果](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)
+
+## 归档相位位移作为主要修正机制
+
+保留预测链分解和有符号相对错位的窄结果。三方向联合拟合与匹配能量的实际提前量正交回放均未达到跨面板的独立整窗效用。改测相位和发报校正子空间外的 Native 创新，以已知相对历史有贡献的数值条件和实测开发反例共同约束。 [原始运行与归因](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)

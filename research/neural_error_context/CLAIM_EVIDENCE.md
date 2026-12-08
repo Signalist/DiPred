@@ -659,3 +659,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 预测链上的对齐漏损与剩余方向
 
 六条实际预报共享目标、观测位移和能量。从 Native 到等权场，旧 Poitiers 的方向变化使效用增加 1.67 个百分点，中心变化则减去 2.61，合计少 0.93，分母为等权场 MSE。两个实测源面板的方向项也为正。已发纠正以外的单个等能量位移在三个面板的收益区间均跨零。 [原件配对和物理恒等式](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)
+
+## 对照收益与正交加回收益的区别
+
+旧 Poitiers 的有符号三方向读出相对同容量错位与无符号低 0.86% 和 0.58%。同冻结点、同能量的实际提前量读出仍领先 0.21%。只加去掉该读出后的分量，相对提前量在原实测、扩展、旧设施近零或退化。单次原生发报预算不变。这批结果限制已测相位位移族，尚未证明更一般的 Native 剩余动态可由短辅助误差辨识。 [实际强参照与正交回放](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)

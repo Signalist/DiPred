@@ -729,3 +729,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 核验预测场之间剩余方向是否互补
 
 匹配真实目标与增量能量后，从 Native 换到等权场可改善方向本身，但旧 Poitiers 的中心残差变化抵消了收益。固定强中心，比较由真实 Native、纯历史和强中心梯度生成的三条有符号方向，全部去掉已发校正所占子空间。用同容量错位和无符号重训、简单线性及实际提前量读出对照。 [发报链对齐分解](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)
+
+## 检验相位位移空间以外的预测创新
+
+已在同能量下分解发报链，再拟合并复验三方向正交增量。有符号读出能胜旧 Poitiers 的错位重训，但对实际提前量相位的独立增益近零。转向不依赖空间位移的 Native 预测变化，先在同物理时点去掉已发校正和已核验相位方向，再和等秩纯历史及空间错配比较离线对齐余量。先用已有稳定数值条件及实测开发反例做决策，不为验证这类局部读出提前打开预留。 [三方向边界](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)

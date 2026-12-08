@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "On the fixed strong PIV phase basis, continuous access prevents the near-zero late influence of observed signed displacement. It fails to beat the actual lead-only baseline. Signed displacement corrects held auxiliary targets, while real issued error gains largely vanish. Matched first-four-frame, same-energy comparisons retain this predictor-side gap in two development panels.",
+  "phase": "Matched-energy ladder attribution shows better transport geometry at the field blend but less aligned residual on old Poitiers. A constrained three-ray model exhibits useful signed order against shifted support but does not outperform the actual lead-only phase readout or add a stable bounded orthogonal contribution.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,44 @@
     "status": "ACTIVE",
     "scope": "The scoped numerical cylinder result stands. The new measured benefit is linked to supervised coverage. Old cross-facility, stronger measured-method, and matched-retraining comparisons limit the claim. New confirmation remains sealed."
   },
-  "next_experiment": "The same observed displacement has very different target utility across issued forecasts. The center replacement removes more residual alignment on old Poitiers than the new direction adds. Fit a small projected transport span from the distinct Native, historical and calibrated phase actions, with signed/unsigned/shifted controls and a shared energy cap. Compare against the actual lead-only fit and inspect a matched-rank offline envelope.",
+  "next_experiment": "Archive the tested displacement/phase-derivative family as a main method. It shows a reproducible signed ordering against damaged controls but little independent gain over the actual lead-only phase fit after a bounded orthogonal replay. Before fitting another head, identify a non-displacement innovation from the single issued Native forecast whose true residual alignment survives removing both the existing forecast-correction span and the measured phase span. Compare with matched-rank history and spatially shifted controls in the calibrated numerical conditions and held measured development conditions at common physical times. Keep the independent reserve sealed.",
+  "forecast_phase_transport_span": {
+    "status": "ARCHIVE_SPATIAL_PHASE_AS_MAIN_RETAIN_SIGNED_DEVELOPMENT_SIGNAL_AND_INDEPENDENT_LIMIT",
+    "report": "utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/verification.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "held_windows_per_seed": 96,
+    "old_poitiers_windows": 35,
+    "neural_models": 36,
+    "linear_models": 12,
+    "optimizer_updates": 12960,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0,
+    "signed_vs_phase_lead_gain_pct": [
+      -0.48779,
+      -0.26016,
+      -0.20888
+    ],
+    "signed_vs_shifted_gain_pct": [
+      0.35556,
+      0.12265,
+      0.85615
+    ],
+    "rank_three_oracle_signed_gain_pct": [
+      1.64176,
+      1.27384,
+      2.46069
+    ],
+    "orthogonal_complement_vs_phase_lead_gain_pct": [
+      0.046195,
+      -0.156953,
+      0.035623
+    ]
+  },
   "forecast_ladder_alignment": {
     "status": "DECOMPOSED_PREDICTOR_TRANSFER_KEEP_STRONG_BASE_AND_OUTSIDE_DIRECTION_TEST",
     "report": "utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md",
