@@ -38,8 +38,10 @@ def summarize():
         f={**finished[id],**validation.get(id,{})};cmd=shlex.split(s["command"])
         if len(cmd)>=3 and cmd[:2]==["python","-m"] and "." not in cmd[2]:cmd[2]="research.residual_autoresearch."+cmd[2]
         name=id.split("@")[0];dest=f.get("result","");receipt=""
+        resolved=dest
         for p in (OUT/dest,OUT/"models"/dest,OUT/"oracle"/dest):
-            if dest and p.is_file():receipt=sha(p);break
+            if dest and p.is_file():
+                receipt=sha(p);resolved=str(p.relative_to(OUT));break
         status=f.get("decision","KEEP_RESEARCH")
         parts=name.rsplit("-",2)
         if len(parts)==3 and parts[1].isdigit() and parts[2].isdigit() and not name.startswith(("E-","OR-","REFIT-")):
@@ -47,8 +49,15 @@ def summarize():
             status=f.get("decision",decide.get(key,"KEEP_RESEARCH"))
         if id not in decisions:append(dict(id=id,event="decision",decision=status,evidence="deployment.csv; mechanisms.csv; REPORT.md"))
         runs.append(dict(id=id,parent=s["parent"],command=shlex.join(cmd),sha=s["sha"],source_sha=s["data"],
-            config=json.dumps(s["config"],sort_keys=True),status=status,seconds=f["seconds"],calls=f["calls"],artifact=dest,
-            result_sha=receipt,peak_mib=f.get("peak_mib"),error=f.get("error")))
+            config=json.dumps(s["config"],sort_keys=True),status=status,seconds=f["seconds"],calls=f["calls"],artifact=resolved or "transient source preparation; reconstruct with command",
+            result_sha=receipt,parameters=f.get("parameters"),peak_mib=f.get("peak_mib"),error=f.get("error")))
+    for event in events:
+        if event["event"] not in ("cpu_analysis","accounting"):continue
+        dest=event["result"]
+        runs.append(dict(id=event["id"],parent=event["parent"],command=event.get("command","python -m research.residual_autoresearch.joint"),
+            sha=event["sha"],source_sha=event["data"],config=json.dumps(dict(seed=event.get("seed"))),
+            status=event["decision"],cpu_wall_seconds=event.get("cpu_wall_seconds"),calls=event["calls"],
+            artifact=dest,result_sha=sha(OUT/dest)))
     pd.DataFrame(runs).to_csv(OUT/"experiments.csv",index=False)
 
 
