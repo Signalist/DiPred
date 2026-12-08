@@ -655,3 +655,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 持续读取与提前量匹配定位位移转移边界
 
 三种子同容量持续读取使旧 Poitiers 的第 20 帧位移干预 RMS 由仅初始化的 0.16% 升到 3.23% 的完整学习修正 RMS。整窗仍比提前量相位多错 0.44%。同一辅助任务内的短观测预测可降低 4.19%、3.92%、2.66%。在同一真实未来首四帧与等修正能量下，两个同设施面板的辅助与已发预测相对收益之差区间分别为 [1.00, 3.80]、[0.52, 2.08] 个百分点，旧 Poitiers 跨零。余差目标和校正切向会随实际预测器变化。 [完整真实点、同能量和原件统计](utility_scope/fixed_phase_tangents/persistent_phase/RESULTS.md)
+
+## 预测链上的对齐漏损与剩余方向
+
+六条实际预报共享目标、观测位移和能量。从 Native 到等权场，旧 Poitiers 的方向变化使效用增加 1.67 个百分点，中心变化则减去 2.61，合计少 0.93，分母为等权场 MSE。两个实测源面板的方向项也为正。已发纠正以外的单个等能量位移在三个面板的收益区间均跨零。 [原件配对和物理恒等式](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)

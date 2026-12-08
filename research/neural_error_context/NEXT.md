@@ -725,3 +725,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 分解辅助误差在实际预测链上的转移损失
 
 持续访问已解决末段几乎无影响的问题，正式预测仍没有超过提前量相位。相同未来首四帧和校正能量下，两个同设施面板的辅助侧比发布强场多获得 2.29 和 1.44 个百分点的相对收益。下一项固定同一批真实目标和作用能量，利用旧缓存比较同一观测误差方向在 Native、SimpleRes、强直接、纯历史和强组合上的残差对齐。检查强组合解释掉的方向、首帧尺度及用真值只做离线的各自方向余量，再决定新的机制。 [同提前量的配对证据](utility_scope/fixed_phase_tangents/persistent_phase/RESULTS.md)
+
+## 核验预测场之间剩余方向是否互补
+
+匹配真实目标与增量能量后，从 Native 换到等权场可改善方向本身，但旧 Poitiers 的中心残差变化抵消了收益。固定强中心，比较由真实 Native、纯历史和强中心梯度生成的三条有符号方向，全部去掉已发校正所占子空间。用同容量错位和无符号重训、简单线性及实际提前量读出对照。 [发报链对齐分解](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)

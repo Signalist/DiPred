@@ -561,3 +561,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档观测位移的持续读取
 
 恢复跨步前向依赖后，持续有符号状态仍没有超过提前量相位。短辅助自身误差在三个面板能重复使用。同未来首四帧与同动作范数下，两个同设施面板仍显示从辅助器换到已发强场后的效用损失。后续改研究预测器间方向失配，避免继续只改读取位置或放大旧方向。 [强参照、配对消融与真实短时距](utility_scope/fixed_phase_tangents/persistent_phase/RESULTS.md)
+
+## 保留对齐恒等式并检验有限方向的联合表达
+
+原生到强场的位移收益差异同时来自基准场变化和作用方向变化。保持最强实际参照，不用相对原生的收益替代比较。另行检验去掉已发修正后是否值得训练混合方向。 [同目标、同能量结果](utility_scope/fixed_phase_tangents/forecast_ladder/RESULTS.md)
