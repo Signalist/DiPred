@@ -1,5 +1,7 @@
 # Decisions
 
+停止扩大当前切向状态监督和末次激活自由加回的预算。观察到数值上的内部特征有独立小幅信息，原实测及旧设施迁移仍缺失，动态改善也偏小。下一次对照要把有符号真观测误差中各辅助预测共同的部分与纯辅助预测分歧分开。新观测内辅助器已经完成其自身任务验证。 [状态最强对照](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md) · [同验证时刻分解](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/PROTOCOL.md)
+
 归档基于当前六向量过去字典的固定能量旋转、可逆白化及仅由点 MSE 学得的门控状态。真实方向上限和匹配的运动、错位字典接近。真实前一帧的剩余误差可在各面板持续帮助后续修正，首帧单点的效用显著更弱。把下一轮的主要假设缩小到从合法输入恢复当前强点之后的局部一帧剩余误差方向。在线协议及独立确认状态沿用既有登记。 [位置、状态与匹配对照](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)
 
 归档当前局地匹配、位置质量归一和两侧有符号压缩。单种子有符号结果经过两个预定种子后未超过匹配控制。训练目标能提高局地符号命中，仍未改善实际动作效用。下一步改变被纠正方向的来源，先检验不同合法候选在源外是否提供可辨识的方向，以及各自同能量错配是否产生同量级效果。保留真实未来标签的诊断隔离及 12 条确认原件封存。 [适用边界与原始配对](utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md)

@@ -1,0 +1,28 @@
+{
+  "neighbors": [
+    {
+      "name": "Predictive Representations of State",
+      "paper": "https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html",
+      "version": "NeurIPS 2001",
+      "use": "An observable prediction can define what a state represents. This experiment uses the true future training residual projected onto the local complement of a frozen, legal issuance.",
+      "external_code_imported": false
+    },
+    {
+      "name": "Look Back, Correct Forward: Error Feedback Calibration for Time Series Forecasting",
+      "paper": "https://arxiv.org/abs/2610.22872v2",
+      "version": "arXiv v2, 2026-11-16",
+      "license": "CC BY 4.0 on the arXiv full text",
+      "use": "A close approach to forecasting from past verified errors. Its original CED, CET, and TRL use errors from multiple real historical forecast origins that matured by the new origin. The single 20-frame window in this experiment supplies past velocities and one original DiPred issuance. Earlier residuals of overlapping DiPred windows are unavailable.",
+      "official_code": "No author implementation linked in the inspected v2 abstract or full text.",
+      "external_code_imported": false
+    },
+    {
+      "name": "ECHO: Correcting Time Series Foundation Model Forecasts with Historical Analogues and Errors",
+      "paper": "https://arxiv.org/abs/2610.16433v1",
+      "version": "arXiv v1, 2026-10-12",
+      "use": "AnalogE and RecentE supply related diagnosis branches based on a retrieval archive and matured errors. The experiment tests direct state recovery with the fixed observed input and the single issued flow trajectory.",
+      "official_code": "No author implementation linked in the inspected v1 abstract or full text.",
+      "external_code_imported": false
+    }
+  ]
+}

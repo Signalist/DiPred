@@ -1,0 +1,53 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+                     arm reference metric  effect_pct   file_lo   file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+      current_supervised    issued    mse    -0.07667  -0.08974  -0.04193     -0.08973     -0.04193      5       5        0.00080        0.00080
+  fixed_terminal_aligned    issued    mse     0.01849  -0.01405   0.03144     -0.01405      0.03130      5       5        0.00080        0.00080
+fixed_terminal_mispaired    issued    mse     0.03073  -0.01422   0.04776     -0.01422      0.04776      5       5        0.00080        0.00080
+ fixed_terminal_physical    issued    mse     0.01236  -0.00265   0.05072     -0.00265      0.04559      5       5        0.00080        0.00080
+   free_terminal_aligned    issued    mse    -0.14198  -0.24030  -0.11371     -0.24030     -0.11371      5       5        0.00080        0.00080
+ free_terminal_mispaired    issued    mse     0.02437  -0.16932   0.09636     -0.16932      0.09636      5       5        0.00080        0.00080
+  free_terminal_physical    issued    mse    -0.10130  -0.16294   0.04212     -0.16294      0.03645      5       5        0.00080        0.00080
+                  frozen    issued    mse     0.69376  -1.85764   2.05296     -1.73261      2.01523      5       5        0.00079        0.00080
+         lag_points_only    issued    mse    -0.05378  -0.12172  -0.01992     -0.12071     -0.02088      5       5        0.00080        0.00080
+      lag_shifted_labels    issued    mse    -0.10306  -0.11644  -0.06524     -0.11644     -0.06524      5       5        0.00080        0.00080
+          lag_supervised    issued    mse    -0.07600  -0.08855  -0.04187     -0.08854     -0.04187      5       5        0.00080        0.00080
+                  native    issued    mse   -62.27899 -90.73894 -45.24994    -90.73894    -46.38386      5       5        0.00130        0.00080
+      current_supervised    frozen    mse    -0.77581  -2.19023   1.75363     -2.14767      1.63930      5       5        0.00080        0.00079
+  fixed_terminal_aligned    frozen    mse    -0.67998  -2.06117   1.83563     -2.02584      1.71012      5       5        0.00080        0.00079
+fixed_terminal_mispaired    frozen    mse    -0.66766  -2.04681   1.85559     -2.01878      1.73424      5       5        0.00080        0.00079
+ fixed_terminal_physical    frozen    mse    -0.68615  -2.09890   1.84364     -2.05948      1.73981      5       5        0.00080        0.00079
+   free_terminal_aligned    frozen    mse    -0.84157  -2.21178   1.68880     -2.17129      1.54458      5       5        0.00080        0.00079
+ free_terminal_mispaired    frozen    mse    -0.67406  -1.99675   1.84884     -1.99675      1.72353      5       5        0.00080        0.00079
+  free_terminal_physical    frozen    mse    -0.80061  -2.26212   1.75120     -2.21727      1.69771      5       5        0.00080        0.00079
+                  issued    frozen    mse    -0.69860  -2.09599   1.82376     -2.05667      1.70309      5       5        0.00080        0.00079
+         lag_points_only    frozen    mse    -0.75275  -2.11991   1.69915     -2.08166      1.59126      5       5        0.00080        0.00079
+      lag_shifted_labels    frozen    mse    -0.80238  -2.21175   1.70936     -2.17039      1.60392      5       5        0.00080        0.00079
+          lag_supervised    frozen    mse    -0.77513  -2.18900   1.75348     -2.14653      1.63926      5       5        0.00080        0.00079
+                  native    frozen    mse   -63.41268 -87.52769 -46.82828    -87.52769    -46.82828      5       5        0.00130        0.00079

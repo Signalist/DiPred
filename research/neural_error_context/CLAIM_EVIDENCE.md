@@ -439,3 +439,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 前一帧真余差的方向可以用于后续修正
 
 冻结当前双专家已发速度并保持逐块修正能量，在离线诊断给出真实前一帧的剩余误差时，原实测整窗降低 8.54%，四个数值面板降低 5.67%–5.95%。给真实首帧的原实测降幅为 0.12%，同时距错窗为 −0.26%。有符号回测字典、运动、错置三者的旧设施真值选向上限均近 13%，当前合法学习头未兑现。以同一强点训练的四状态相对等容量并行仅有 0.004% 的单种子信号。仍缺合法可恢复状态及独立确认。 [诊断、三臂重训及独立发行](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)
+
+### 显式监督可传递梯度，留出原件的真实剩余仍难恢复
+
+同一个 20→20 强已发点上，原实测的前一帧状态监督与匹配当前帧读出差距仅 0.00024%。末次隐藏状态在四数值面板的方向探针胜过局地等能量物理查询，直接自由加回的完整 MSE 相对 p 低 0.79%–0.98%。其去均动态只低 0.13%–0.39%，原实测和旧普瓦捷均退化 0.14%。同原件错窗可拟合训练批，但在来源外数值中普遍更弱。这是单种子、已用开发资料中的有限信号。 [逐帧状态、直接与迁移对照](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md)
