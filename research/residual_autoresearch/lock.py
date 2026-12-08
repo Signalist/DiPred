@@ -5,9 +5,9 @@ from .analysis import reference,reduce
 from .record import ROOT,HERE,OUT,MODELS,SEEDS,sha,read,write
 
 FAMILIES={"short":["W-MIX:1400","W-WARP:1400","F-FIR:1400","F-POLE:1400","S-NR:1000","S-D:1000"],
-          "unobserved":["J-F:180","J-F:520","J-R:520","J-G:520"],
+          "unobserved":["M-ANCH:850","M-CURRENT:850","J-F:180","J-F:520","J-R:520","J-G:520"],
           "lttta":["W-MIX:1400","W-WARP:1400","F-FIR:1400","F-POLE:1400","V-NULL:1400","V-DEF:1400","V-OVER:1400","V-FULL:1400"]}
-SCRIPTS=["state.py","window.py","poles.py","staggered.py","deploy.py","evaluate.py","oracle.py","evaluation.json","analysis.py","lock.py"]
+SCRIPTS=["state.py","window.py","poles.py","memory.py","staggered.py","deploy.py","evaluate.py","oracle.py","evaluation.json","analysis.py","lock.py"]
 
 
 def freeze():

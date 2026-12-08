@@ -46,6 +46,8 @@ case "$phase" in
         run pole_train --steps "$steps" --seeds "${active[@]}"
         run evaluate calibration --tasks short lttta --kinds "${poles[@]}" --steps "$steps" --seeds "${active[@]}"
     done
+    run memory_train --seeds "${seeds[@]}"
+    run evaluate calibration --tasks unobserved --steps 850 --kinds M-ANCH M-CURRENT --seeds "${seeds[@]}"
     run replay; run audit source; run lock
     ;;
   confirm)
