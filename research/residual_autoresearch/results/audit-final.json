@@ -1,0 +1,93 @@
+{
+  "archives": 210,
+  "trajectories_with_repetitions": 8275,
+  "feedback_transitions": 1288,
+  "measured_history_matches": 1728,
+  "max_abs_identity_error": {
+    "mean_dynamic": 4.4107437346951883e-07,
+    "frequency": 6.556510925292969e-07,
+    "amplitude_phase": 3.337860107421875e-06
+  },
+  "release": {
+    "calls": 2,
+    "replayed_hash": "b6944f1669aa4be7ccc2e9606ebf971a4dc535582d793c2e738403156fc01eb1",
+    "frozen_native": 1616872,
+    "protected_publication": true,
+    "duplicate_release_rejected": true,
+    "measurement_copy": true
+  },
+  "selected_replay": [
+    {
+      "task": "short",
+      "seed": 271,
+      "calls": 0,
+      "identical_fields": 1,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "short",
+      "seed": 811,
+      "calls": 0,
+      "identical_fields": 1,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "short",
+      "seed": 1601,
+      "calls": 0,
+      "identical_fields": 1,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "unobserved",
+      "seed": 271,
+      "calls": 9,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "unobserved",
+      "seed": 811,
+      "calls": 9,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "unobserved",
+      "seed": 1601,
+      "calls": 9,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "lttta",
+      "seed": 271,
+      "calls": 17,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "lttta",
+      "seed": 811,
+      "calls": 17,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    },
+    {
+      "task": "lttta",
+      "seed": 1601,
+      "calls": 17,
+      "identical_fields": 9,
+      "max_metric_difference": 0.0
+    }
+  ],
+  "dependencies": 68,
+  "file_counts": {
+    "fit": 41,
+    "validation": 5,
+    "calibration": 10,
+    "test": 12,
+    "cylinder": 7
+  },
+  "disjoint_trajectory_ids": true
+}

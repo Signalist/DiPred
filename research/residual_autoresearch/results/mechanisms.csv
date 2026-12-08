@@ -1,0 +1,150 @@
+family,panel,section,contrast,estimate,lo,hi,n_files,units,decision,interpretation
+W,calibration,short dynamic,W-WARP-1400 / W-MIX-1400,0.1459079536987317,-0.0993536427353747,0.3917068854166963,10.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,calibration,short mse,W-WARP-1400 / W-MIX-1400,0.1448081223107244,-0.068874059184375,0.4146052168096656,10.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,test,short dynamic,W-WARP-1400 / W-MIX-1400,0.0902185522830611,-0.1804697200335925,0.4304258264001953,12.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,test,short mse,W-WARP-1400 / W-MIX-1400,0.0662088986584263,-0.1128886515387056,0.2573901214722002,12.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,cylinder,short dynamic,W-WARP-1400 / W-MIX-1400,7.8830964672928605,0.1914209038527903,13.730281970598712,7.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,cylinder,short mse,W-WARP-1400 / W-MIX-1400,4.808725994880847,-1.3245944470793305,10.28260877083509,7.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,calibration,lttta dynamic,W-WARP-1400 / W-MIX-1400,-0.3232327636876642,-0.5127172836812527,-0.0543603874582604,10.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,calibration,lttta mse,W-WARP-1400 / W-MIX-1400,-0.4426212010504082,-0.7339091091906319,-0.0125971580240803,10.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,test,lttta dynamic,W-WARP-1400 / W-MIX-1400,0.0327252079727613,-0.2402264872693266,0.3259565811570036,12.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,test,lttta mse,W-WARP-1400 / W-MIX-1400,-0.1394495840680409,-0.4797714151424398,-0.0147518551763992,12.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,cylinder,lttta dynamic,W-WARP-1400 / W-MIX-1400,5.791029801243974,-0.0031043859623602,9.555378003703735,7.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+W,cylinder,lttta mse,W-WARP-1400 / W-MIX-1400,3.201880632641607,-1.126383165699263,6.7829665308414056,7.0,% reduction,KEEP_RESEARCH,displacement versus same-cell temporal mixing
+F,calibration,short dynamic,F-POLE-1400 / F-FIR-1400,-0.0112062465654094,-0.032580670831972,0.0099898207723975,10.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,calibration,short mse,F-POLE-1400 / F-FIR-1400,-0.0040849974960011,-0.0255938521833587,0.0216212597362003,10.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,test,short dynamic,F-POLE-1400 / F-FIR-1400,-0.002740232390952,-0.0119552502998815,0.0204136654784375,12.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,test,short mse,F-POLE-1400 / F-FIR-1400,2.0306385395407744e-05,-0.019625617790176,0.0495822997960184,12.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,cylinder,short dynamic,F-POLE-1400 / F-FIR-1400,-0.0523483437670169,-0.2662120388493338,0.1897214235411337,7.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,cylinder,short mse,F-POLE-1400 / F-FIR-1400,-0.0193447622264031,-0.1752873628972012,0.1233819311047212,7.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,calibration,lttta dynamic,F-POLE-1400 / F-FIR-1400,0.0007030292447418,-0.0399447394639407,0.0226269208152568,10.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,calibration,lttta mse,F-POLE-1400 / F-FIR-1400,0.0119632984350026,-0.0124033450942323,0.0319830729181513,10.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,test,lttta dynamic,F-POLE-1400 / F-FIR-1400,0.0032174802803042,-0.0079757018407106,0.0167354966518398,12.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,test,lttta mse,F-POLE-1400 / F-FIR-1400,0.0228198168064186,0.0038171021569208,0.0699727771818713,12.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,cylinder,lttta dynamic,F-POLE-1400 / F-FIR-1400,0.0012146873442309,-0.1781851603711132,0.2299000473567236,7.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+F,cylinder,lttta mse,F-POLE-1400 / F-FIR-1400,0.0144684244583581,-0.1287220407889422,0.1776301495762799,7.0,% reduction,KEEP_RESEARCH,persistent hidden state versus one-lag drive
+V,calibration,lttta dynamic,V-FULL-1400 / V-NULL-1400,-0.0583691462867186,-0.1458425426602327,-0.002135103232313,10.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,calibration,lttta mse,V-FULL-1400 / V-NULL-1400,-0.0118679024868173,-0.2774020744534672,0.0916735642902482,10.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,test,lttta dynamic,V-FULL-1400 / V-NULL-1400,0.0204505137290977,-0.1811545082451726,0.0916898428791959,12.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,test,lttta mse,V-FULL-1400 / V-NULL-1400,0.0656415065636739,-0.3925141752713906,0.2147601774937196,12.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,cylinder,lttta dynamic,V-FULL-1400 / V-NULL-1400,1.2949840683941003,-0.1836060227509817,3.2479505106357784,7.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,cylinder,lttta mse,V-FULL-1400 / V-NULL-1400,1.4269163540782337,0.1891345208251846,2.5710967842588084,7.0,% reduction,KEEP_RESEARCH,shifted physical signals at identical issue cost
+V,calibration,lttta dynamic,V-FULL-1400 / V-OVER-1400,-0.0135745727205982,-0.0241364576931424,0.0051978518007772,10.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+V,calibration,lttta mse,V-FULL-1400 / V-OVER-1400,0.0076611603045728,-0.0069542853821685,0.0417178900624318,10.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+V,test,lttta dynamic,V-FULL-1400 / V-OVER-1400,-0.0163308794037364,-0.0476890021300169,0.0085607755554512,12.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+V,test,lttta mse,V-FULL-1400 / V-OVER-1400,-0.0168566891699084,-0.0566000058835303,0.0370501940802281,12.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+V,cylinder,lttta dynamic,V-FULL-1400 / V-OVER-1400,-0.1728777376246215,-0.4630864069974816,0.2295637320816853,7.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+V,cylinder,lttta mse,V-FULL-1400 / V-OVER-1400,-0.2042362797977981,-0.5059987168196889,0.1207274026445265,7.0,% reduction,KEEP_RESEARCH,additional value of measured recent defect
+J-distribution,calibration,unobserved dynamic,J-F-180 / J-T-180,-0.9539052271652082,-2.502991460905113,0.9599768267840232,10.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-distribution,calibration,unobserved mse,J-F-180 / J-T-180,6.635146777657108,5.018869730154827,10.142838345989013,10.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-distribution,test,unobserved dynamic,J-F-180 / J-T-180,-0.5386373531705679,-1.6308342387051344,0.4495189132253361,12.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-distribution,test,unobserved mse,J-F-180 / J-T-180,6.213494640322814,3.141378842561186,12.19581661123368,12.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-distribution,cylinder,unobserved dynamic,J-F-180 / J-T-180,1.726089949464027,-2.6261362840084077,6.450965603213399,7.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-distribution,cylinder,unobserved mse,J-F-180 / J-T-180,7.634523979292796,2.194720763149327,10.467986556381517,7.0,% reduction,KEEP_RESEARCH,fixed versus real history; one common seed
+J-policy,calibration,unobserved dynamic,J-R-520 / J-F-520,1.7370163669551464,0.0818685333144431,2.9549016373179464,10.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-policy,calibration,unobserved mse,J-R-520 / J-F-520,3.169821562204178,-1.6640343833136133,4.814606942128708,10.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-policy,test,unobserved dynamic,J-R-520 / J-F-520,0.1741998565226721,0.030307171330069,0.2752305173644831,12.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-policy,test,unobserved mse,J-R-520 / J-F-520,0.4635884029989157,-3.0036552876779625,1.8488129093586725,12.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-policy,cylinder,unobserved dynamic,J-R-520 / J-F-520,97.77086697301672,94.3900709719693,98.3567216044578,7.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-policy,cylinder,unobserved mse,J-R-520 / J-F-520,96.89000645128188,91.84329905964034,97.8085394008149,7.0,% reduction,KEEP_RESEARCH,current versus once-sampled policy
+J-gradient,calibration,unobserved dynamic,J-G-520 / J-R-520,0.6080821262648306,0.1230602889001583,0.9860607356851236,10.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-gradient,calibration,unobserved mse,J-G-520 / J-R-520,0.2818400276566879,-0.3162315013890286,0.430445001068922,10.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-gradient,test,unobserved dynamic,J-G-520 / J-R-520,0.4069457438958257,-0.1063241112850094,1.3468141855219893,12.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-gradient,test,unobserved mse,J-G-520 / J-R-520,-0.2342619166002313,-0.6149362682774945,0.1071718851847044,12.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-gradient,cylinder,unobserved dynamic,J-G-520 / J-R-520,-38.755489094883735,-90.03541749602459,0.084590315829558,7.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-gradient,cylinder,unobserved mse,J-G-520 / J-R-520,-42.01699785456394,-103.67365991128663,-0.2018958539858673,7.0,% reduction,KEEP_RESEARCH,live cross-window gradient versus detach
+J-condition,calibration,unobserved dynamic,J-G-180 / J-C-180,-0.1061715937811458,-0.1560036522983343,0.050826242064273,10.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-condition,calibration,unobserved mse,J-G-180 / J-C-180,0.0817317532846528,-0.0062853585105426,0.1259260698973907,10.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-condition,test,unobserved dynamic,J-G-180 / J-C-180,0.1371985971625133,0.0027165539057089,0.2980613160799567,12.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-condition,test,unobserved mse,J-G-180 / J-C-180,0.1050150207764555,-0.0735258994910104,0.3252078178786674,12.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-condition,cylinder,unobserved dynamic,J-G-180 / J-C-180,4.655147228170686,1.6620783279378435,8.007609008568428,7.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-condition,cylinder,unobserved mse,J-G-180 / J-C-180,5.237659509736325,2.2260763913520654,6.73711838060429,7.0,% reduction,KEEP_RESEARCH,"inferred gate versus counter, one common seed"
+J-center,calibration,unobserved dynamic,J-Z-180 / J-T-180,-1.473409734685438,-2.834834975266711,0.1605769738903727,10.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+J-center,calibration,unobserved mse,J-Z-180 / J-T-180,4.956702894868559,2.809472344063483,8.33558385163537,10.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+J-center,test,unobserved dynamic,J-Z-180 / J-T-180,-0.1740964996923777,-0.7766593245117343,0.2936306946510444,12.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+J-center,test,unobserved mse,J-Z-180 / J-T-180,4.856281440695698,2.476583797076463,9.920192540183349,12.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+J-center,cylinder,unobserved dynamic,J-Z-180 / J-T-180,0.983452658008266,-1.533793459498889,3.081325774224223,7.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+J-center,cylinder,unobserved mse,J-Z-180 / J-T-180,6.163398842063462,2.667774591949801,7.594822026282078,7.0,% reduction,KEEP_RESEARCH,centered versus unconstrained measured-history fit
+S,calibration,short dynamic,S-NR-1000 / S-D-1000,0.0340574245117353,-0.0655039501515186,0.0836623915833148,10.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+S,calibration,short mse,S-NR-1000 / S-D-1000,-0.0897344492758911,-0.2875687073951749,-0.0114226351866142,10.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+S,test,short dynamic,S-NR-1000 / S-D-1000,0.0856348313580279,-0.0127954744067748,0.1195746204506359,12.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+S,test,short mse,S-NR-1000 / S-D-1000,0.0901385652192776,-0.2343764418520588,0.2386255044006274,12.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+S,cylinder,short dynamic,S-NR-1000 / S-D-1000,0.1901886431644572,0.0706923789543867,0.3373525758967082,7.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+S,cylinder,short mse,S-NR-1000 / S-D-1000,0.3392723239135975,0.1897901800493096,0.6112668073191779,7.0,% reduction,KEEP_RESEARCH,nonlinear recurrence versus matched direct
+M,calibration,unobserved dynamic,M-ANCH-850 / M-CURRENT-850,-0.118445915151244,-0.2800748621260085,0.110397039141892,10.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+M,calibration,unobserved mse,M-ANCH-850 / M-CURRENT-850,-0.0483464042011494,-0.1710380470282418,0.1467320194763291,10.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+M,test,unobserved dynamic,M-ANCH-850 / M-CURRENT-850,0.0406350614242767,-0.0338403331620645,0.107170857055851,12.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+M,test,unobserved mse,M-ANCH-850 / M-CURRENT-850,0.0361151865720388,-0.0284002599445626,0.0778018904044061,12.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+M,cylinder,unobserved dynamic,M-ANCH-850 / M-CURRENT-850,0.2174529594874963,-0.0348177963499435,0.4787115767755701,7.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+M,cylinder,unobserved mse,M-ANCH-850 / M-CURRENT-850,0.3123795103606941,0.1643674974964648,0.4795059117397415,7.0,% reduction,KEEP_RESEARCH,ordered measured initial history versus current-history oscillator
+S-refresh,calibration,A tail,S-D refresh=0 / SimpleRes,0.5100625239755074,0.1155529889785542,1.7512105277222891,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-D refresh=1 / SimpleRes,0.5100625239755074,0.1155529889785542,1.7512105277222891,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-D refresh=4 / SimpleRes,0.5100625239755074,0.1155529889785542,1.7512105277222891,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-D refresh=20 / SimpleRes,0.5100625239755074,0.1155529889785542,1.7512105277222891,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LR refresh=0 / SimpleRes,0.5572146089972363,0.273594730104528,1.3711700787552568,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LR refresh=1 / SimpleRes,61.89301180383251,59.961402917098006,63.83773333048545,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LR refresh=4 / SimpleRes,24.03189500187653,22.33725508779425,26.068405307653357,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LR refresh=20 / SimpleRes,0.5576515572771057,0.2740385084186761,1.371935882804083,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LT refresh=0 / SimpleRes,-1.540825027317605,-2.100452511562476,-0.9741121040721508,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LT refresh=1 / SimpleRes,87.24666043877835,83.75640619341388,89.96261578497358,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LT refresh=4 / SimpleRes,56.24261243242843,47.3078678944258,63.82484297966242,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-LT refresh=20 / SimpleRes,-2.5260683868455702,-3.2594665629733344,-2.0210289762643825,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NR refresh=0 / SimpleRes,0.3881782132565736,0.0717420904376164,1.3728072640438946,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NR refresh=1 / SimpleRes,68.45863611260728,66.14720565972833,70.60533322851818,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NR refresh=4 / SimpleRes,29.252696584695,26.864417061481944,31.804254244577532,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NR refresh=20 / SimpleRes,0.3895083065179716,0.0730353061731597,1.374973827533066,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NT refresh=0 / SimpleRes,-6.787852770366487,-8.433376483631092,-2.95622694570823,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NT refresh=1 / SimpleRes,87.65389437431544,84.16285202443264,90.33193415764477,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NT refresh=4 / SimpleRes,58.13110773595318,49.29191836694466,65.56568398129558,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,calibration,A tail,S-NT refresh=20 / SimpleRes,-10.02939936846776,-11.675303912391673,-3.447258969621614,10.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-D refresh=0 / SimpleRes,-1.0546843771246597,-1.4261041718112604,-0.6331849419615398,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-D refresh=1 / SimpleRes,-1.0546843771246597,-1.4261041718112604,-0.6331849419615398,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-D refresh=4 / SimpleRes,-1.0546843771246597,-1.4261041718112604,-0.6331849419615398,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-D refresh=20 / SimpleRes,-1.0546843771246597,-1.4261041718112604,-0.6331849419615398,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LR refresh=0 / SimpleRes,-0.1237259813205327,-0.9868159629995432,1.0689902902466286,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LR refresh=1 / SimpleRes,66.12736238090034,64.77152118659434,67.77307124057621,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LR refresh=4 / SimpleRes,27.03751344304317,24.83388052625768,29.43312525628703,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LR refresh=20 / SimpleRes,-0.1240611423258819,-0.9875507650518368,1.069048695423399,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LT refresh=0 / SimpleRes,-0.6031171631712295,-6.229746212712928,4.931135082143712,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LT refresh=1 / SimpleRes,96.45487356324864,94.5420572723703,98.10578209662124,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LT refresh=4 / SimpleRes,80.43386750247046,70.19879572481398,89.12367943436045,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-LT refresh=20 / SimpleRes,-3.556029206144995,-17.342340285440617,7.774213287670828,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NR refresh=0 / SimpleRes,-0.7976152018300375,-1.0785393204878706,-0.3929557790788402,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NR refresh=1 / SimpleRes,73.44888018589968,71.97663803694789,75.05007811142099,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NR refresh=4 / SimpleRes,34.00053271022355,31.31942264747049,36.716681945172525,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NR refresh=20 / SimpleRes,-0.7982821014181241,-1.0814933158874709,-0.3915714526449846,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NT refresh=0 / SimpleRes,-12.441211988739242,-20.020412500899475,-4.6617028186082266,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NT refresh=1 / SimpleRes,96.57565390407616,94.88872744662515,98.0190525348182,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NT refresh=4 / SimpleRes,81.11606615619638,71.70468002788824,88.88530011584855,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,cylinder,A tail,S-NT refresh=20 / SimpleRes,-24.98299169063649,-49.36123295621693,-3.3990217832327696,7.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-D refresh=0 / SimpleRes,1.017556097897876,0.4487727780520251,2.158806052957458,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-D refresh=1 / SimpleRes,1.017556097897876,0.4487727780520251,2.158806052957458,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-D refresh=4 / SimpleRes,1.017556097897876,0.4487727780520251,2.158806052957458,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-D refresh=20 / SimpleRes,1.017556097897876,0.4487727780520251,2.158806052957458,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LR refresh=0 / SimpleRes,0.7153967478121581,0.333944796002813,1.8066952147170408,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LR refresh=1 / SimpleRes,61.45910926608974,60.149710386931645,63.82390182627039,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LR refresh=4 / SimpleRes,23.746410411279417,22.52726389743321,26.342010509698703,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LR refresh=20 / SimpleRes,0.7158389991046232,0.3342901874832207,1.8074502676649415,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LT refresh=0 / SimpleRes,0.2229497230096577,-0.6894404790635206,2.002532658283123,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LT refresh=1 / SimpleRes,86.70487330001042,83.8448649895508,89.84232276723415,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LT refresh=4 / SimpleRes,54.84378880173926,47.22817016285367,65.15591974489985,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-LT refresh=20 / SimpleRes,-0.6600411441784138,-2.262019402282201,1.4801954219288127,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NR refresh=0 / SimpleRes,1.0687621279627524,0.4525735807414147,1.9579905560553896,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NR refresh=1 / SimpleRes,68.25082261422459,66.75908621055747,70.53659731161463,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NR refresh=4 / SimpleRes,29.279547117716632,27.645504548848745,32.1450237623332,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NR refresh=20 / SimpleRes,1.070223017554417,0.4537221991534729,1.960149136339376,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NT refresh=0 / SimpleRes,-4.068813929140602,-7.117915769895647,-1.7453677885878274,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NT refresh=1 / SimpleRes,87.19081438681454,84.39883395568769,90.10447905613616,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NT refresh=4 / SimpleRes,57.12116529047644,50.064284209004,66.1070394163981,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+S-refresh,test,A tail,S-NT refresh=20 / SimpleRes,-7.049723175977385,-9.652409485442112,-3.6984447431211462,12.0,% reduction,KEEP_RESEARCH,"Refresh 0 legal, 20 first only, 4 intermittent, 1 every frame"
+I-X,calibration,A innovation,acceleration / zero,18.790592569656805,13.423861443999836,22.51989413453663,10.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I-X,calibration,A innovation,legal / zero,0.3874208087749742,0.181056203413186,0.7961397874789562,10.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I-X,calibration,A innovation,orderless / zero,0.710971170372876,-0.215711144594553,1.2162445739724517,10.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I-X,validation,A innovation,acceleration / zero,19.30916921891812,14.677157454804114,23.006593252582764,5.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I-X,validation,A innovation,legal / zero,0.3805318050665973,0.2112886778329659,0.5380682490864541,5.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I-X,validation,A innovation,orderless / zero,0.6168691587435826,0.0469919514019756,1.25787153806719,5.0,% reduction,KEEP_RESEARCH,Held-out true-state one-step transition innovation
+I2,calibration,A tail,true ordered pair / refit duplicate,-0.2392460475486579,-0.9575964180713292,0.192178499647777,10.0,% reduction,KEEP_RESEARCH,Same first two true residuals at evaluation
+ANCH,calibration,A tail,S-LR legal / SimpleRes,0.3090478621756931,-0.2007679309552884,2.0052108671474245,10.0,% reduction,KEEP_RESEARCH,First-true-state training; subsequent predictions autonomous
+ANCH,calibration,A tail,S-LR one / SimpleRes,0.400236387039643,-0.098554393492618,2.0861429180642315,10.0,% reduction,KEEP_RESEARCH,First-true-state training; subsequent predictions autonomous
+ANCH,calibration,A tail,S-NR legal / SimpleRes,0.1931399891665575,-0.2103746576818016,1.4805471282625438,10.0,% reduction,KEEP_RESEARCH,First-true-state training; subsequent predictions autonomous
+ANCH,calibration,A tail,S-NR one / SimpleRes,0.2995944924072735,-0.0731882459176813,1.5298232414400923,10.0,% reduction,KEEP_RESEARCH,First-true-state training; subsequent predictions autonomous
