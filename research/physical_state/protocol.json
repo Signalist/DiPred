@@ -1,0 +1,22 @@
+{
+  "parent": "3f72b6de122c9a825e5b0113ddadbd7c97b4ba78",
+  "others": "333934b60b56f6faf97aedd3bd7d1d0ca79c2583",
+  "splits": "../ordered_feedback/source-lock.json and transfer-lock.json (full files); no new pristine holdout",
+  "fit": "41 wing trajectories, nine incumbent windows per origin, one origin per trajectory. Source selection 5 files, primary locked12, replication historical22, transfer cylinder7. No tuning on evaluation.",
+  "A": "initial 20 observed; incumbent affine_mask; previous residual input is issued field minus previously issued native. No label revealed.",
+  "B": "incumbent stack refreshed only after each complete publication; previous observed residual is measured field minus previous native",
+  "short": "independent supervised 20-lead probes on identical incumbent states at forecast time, including cold start. Native anchor. Evaluate on physical target. Warm residual-only has reduced information.",
+  "long": "Fit separate readouts for each protocol on incumbent states; score on each candidate's own nine-window path. Strong anchor affine_mask (A) or stack (B).",
+  "arms": [
+    "residual",
+    "conditioned",
+    "physical",
+    "direct",
+    "scrambled"
+  ],
+  "operator": "source-fitted nonlinear local one-step velocity increment; matching residual fit and time-permuted physical fit. Deterministic ridge, no seed selection. Common two-channel local input library. Comparison of constrained function classes.",
+  "selection": "Fixed physical candidate in each protocol. Promote only if >=3% reduction vs protocol reference on source and primary, positive dynamic and last-60 gains, whole-file primary paired lower CI >0 and physical beats conditioned, direct and scrambled. Evaluate all arms as mechanism diagnostics even when rejected.",
+  "gradients": "source selection only, at strong incumbent, compare gradients of frozen one-step integrator defect for physical and residual variables to future MSE gradient in forecast coordinates; four RMS step sizes. Shared reference forks at block five; fractions 0, 0.5 and 1, three subsequent shared incumbent steps.",
+  "scores": "whole-file balanced physical units; temporal and spatial FFT error; mean and dynamic MSE, per-frame/window, tail, failure. TS K4 separately scored vs degenerate reference with empirical marginal CRPS. Frozen prior baselines kept.",
+  "latent": "Common 4x8 pooled velocity grid, 12 source-fitted PCA components, one-step ridge AR. Evaluate latent forecast vs persistence, spectral radius and multi-step error. Offline oracle."
+}
