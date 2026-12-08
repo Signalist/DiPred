@@ -30,13 +30,15 @@ def seal():
                     for file in ('model.pt','fit.json'):shutil.copyfile(fr/file,to/file)
                     for file in ('receipts.csv.gz','leads.npz','windows.csv.gz','cost.json','score.json'):
                         shutil.copyfile(fr/'dev'/file,to/file)
+                    if (fr/'dev/state.csv.gz').exists():shutil.copyfile(fr/'dev/state.csv.gz',to/'state.csv.gz')
+                    if (fr/'terminal.pt').exists():shutil.copyfile(fr/'terminal.pt',to/'terminal.pt')
                     ck[str(seed)]=dict(path=str((to/'model.pt').relative_to(HERE)),sha=digest(to/'model.pt'))
                 arms[n]=dict(spec=node['spec'],checkpoints=ck)
                 record.update(node=node,metric=score['J'],gate=score['gate'],weights=ck,
                               evidence=str((dest/'measurement.json').relative_to(HERE)))
                 ledger.append(record)
                 if all(score['gate'].values()) and e['outcome']=='keep':qualified.append((score['J'],n))
-                if node['spec'].get('cross') or node['spec'].get('objective')=='next':examined.append((score['J'],n))
+                if (node['spec']['family']=='closed' and node['spec'].get('cross')) or node['spec'].get('objective')=='next':examined.append((score['J'],n))
         if qualified:retained=min(qualified)[1]
         decisions[task]=dict(reference=refs['reference'],primary=retained,examined=min(examined)[1],arms=arms)
     save(RESULTS/'lineage.json',ledger);save(HERE/'protocol/deploy.json',decisions)

@@ -110,7 +110,13 @@ if __name__=='__main__':
         lock=load(HERE/'protocol/deploy.json');part=sys.argv[1]
         if part=='A':
             names=[n for n,r in lock['A']['arms'].items() if r['spec']['family']=='closed']
-            result=pd.concat([cancellation(n,'outer') for n in names])
+            seen={};tables=[]
+            for n in names:
+                ck=lock['A']['arms'][n]['checkpoints']
+                key=tuple(sha(torch.load(HERE/ck[str(seed)]['path'],map_location='cpu')['weights'].contiguous().numpy().tobytes()) for seed in SEEDS)
+                if key not in seen:seen[key]=cancellation(n,'outer')
+                tables.append(seen[key].assign(arm=n,checkpoint_equivalent_to=seen[key].arm.iloc[0]))
+            result=pd.concat(tables)
             file='cancellation.csv.gz'
         else:
             result=pd.concat([transfer(n) for n in lock['B']['arms']])

@@ -12,7 +12,10 @@ def run(task):
             ck=None
             if row.get('checkpoints'):
                 entry=row['checkpoints'][str(seed)];ck=HERE/entry['path'];assert digest(ck)==entry['sha']
-            result=evaluate_one(task,'outer',name,row['spec'],seed,folder,ck)
+            if row['spec']['family']=='separate':
+                from .separate import evaluate_heads
+                result=evaluate_heads('outer',name,row['spec'],seed,folder,ck)
+            else:result=evaluate_one(task,'outer',name,row['spec'],seed,folder,ck)
             save(folder/'complete.json',dict(seal=seal,result=result))
         print(task,name,flush=True)
 if __name__=='__main__':run(sys.argv[1])

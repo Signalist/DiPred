@@ -14,8 +14,12 @@ class Predictor:
         if row.get('checkpoints'):
             ck=HERE/row['checkpoints'][str(seed)]['path']
             if digest(ck)!=row['checkpoints'][str(seed)]['sha']:raise ValueError('Incorrect learned weights')
-        obj,route=build(task,row['spec'],seed,ck)
-        self.session=Session(task,Native(),obj,route)
+        if row['spec']['family']=='separate':
+            from .separate import PhysicalHeads,PhysicalSession
+            self.session=PhysicalSession(task,Native(),PhysicalHeads(seed,row['spec'],ck))
+        else:
+            obj,route=build(task,row['spec'],seed,ck)
+            self.session=Session(task,Native(),obj,route)
     def reset(self,initial,dt,first_time=0.):
         if not np.isfinite(first_time):raise ValueError('Finite first time required')
         h=torch.as_tensor(initial,dtype=torch.float32,device='cuda')

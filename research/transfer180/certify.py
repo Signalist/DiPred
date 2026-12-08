@@ -7,7 +7,7 @@ from .common import *
 
 def verify():
     lock=load(HERE/'protocol/deploy.json');report={};weights={}
-    for p in RESULTS.rglob('model.pt'):
+    for p in RESULTS.rglob('*.pt'):
         weights[str(p.relative_to(HERE))]=digest(p)
     for task,s in lock.items():
         receipts=pd.read_csv(RESULTS/task/'receipts.csv.gz');n=len(s['arms'])
@@ -25,7 +25,7 @@ def verify():
             with Image.open(p) as im:assert im.size==(1200,480);images[p.name]=list(im.size)
         assert len(images)==(3 if task=='A' else 6)
         blocks=0
-        for name in dict.fromkeys([s['primary'],s['examined']]):
+        for name in dict.fromkeys([s['primary'],s['examined']]+[n for n,r in s['arms'].items() if r['spec']['family']=='separate']):
             for seed in SEEDS:
                 api=Predictor(task,seed,name)
                 for r in pd.DataFrame(episodes('outer')).drop_duplicates('domain').to_dict('records'):
