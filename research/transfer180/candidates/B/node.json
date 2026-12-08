@@ -1,1 +1,11 @@
-{"reference": true}
+{
+  "name": "support_nested",
+  "parent": "readout_cum",
+  "hypothesis": "Exact reference initialization and support-fit channel rates",
+  "spec": {
+    "family": "online",
+    "kind": "meta",
+    "objective": "support",
+    "nested": true
+  }
+}
