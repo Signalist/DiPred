@@ -1,0 +1,20 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "audit_direction.py", line 282, in <module>
+    (fit_and_evaluate if opts.phase=="issue" else evaluate_poitiers)()
+  File "audit_direction.py", line 200, in fit_and_evaluate
+    by_hash[["file","origin","rate","input_sha256"]],on=["file","origin","rate","input_sha256"],
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 3811, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6113, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6176, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['input_sha256'] not in index"

@@ -545,3 +545,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档固定等权上的神经方向外候选
 
 三种子同容量训练后，方向外头未超过同输入直接神经头，且两个实测面板的收益未同时成立。保留固定等权和同输入两段缩放岭为实际参照。缩放大幅减轻首帧代价。旧 Poitiers 单独保留方向外分量后多错 1.29%，下轮优先判别可观测对齐及区域支撑。没有打开独立确认。 [配对结果、发行和复现](utility_scope/fixed_blend_residual/RESULTS.md)
+
+## 归档观测局部轴上的重缩放
+
+四折三种子中，同能量的观测运动主轴相对方向外单系数仅变动 0.015%、−0.043% 和 −0.045%。固定和旋转轴给出同量级变化。旧 Poitiers 允许真值逐帧反向仍仅有约 0.77% 理想降幅。保留便宜的方向外单系数参照，扩大表示的方向空间。 [掩码、能量与原件结果](utility_scope/observed_action_axis/RESULTS.md)

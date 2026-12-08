@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "score_direction.py", line 161, in <module>
+    run()
+  File "score_direction.py", line 144, in run
+    offline_bounds(action).to_csv(dest/"outside_oracle.csv",index=False)
+  File "score_direction.py", line 71, in offline_bounds
+    candidate[name] = 2*alpha*candidate.alignment-alpha.square()*candidate.energy
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'Series' object has no attribute 'square'

@@ -709,3 +709,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 判别跨设施修正方向能否由合法过去辨识
 
 冻结两支预报等权、同输入岭和源组两段校准。固定完整 20 帧物理指标，先检验同一修正场在等能量、同物理提前量和观察支撑匹配后，源组留出与旧 Poitiers 的对齐差异。优先测试只从当前 20 帧估计的局部运动与可测区域几何。把保留原方向的校准、方向置换和固定零增量作为对照。源组不能预测对齐时停止训练该类门控。 [已完成的方向与幅值判别](utility_scope/fixed_blend_residual/RESULTS.md)
+
+## 测试现有方向外余差以外的可迁移表示
+
+观测局部主轴在等能量重训下未超过固定轴和旋转轴，旧 Poitiers 的现有方向外场逐帧允许符号反转也只有 0.77% 的离线余量。保留等权、两段岭及方向外单系数三个参照。下一项先在固定已发场上比较空间相位切向量与同秩同能量的空间错配，用同设施组留出和旧 Poitiers 双向反证。真实未来只用于源拟合、离线诊断和已锁定评分。 [运动轴与符号上界](utility_scope/observed_action_axis/RESULTS.md)
