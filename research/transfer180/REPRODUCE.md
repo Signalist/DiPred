@@ -67,11 +67,13 @@ python -m research.transfer180.memory test
 python -m research.transfer180.health sensitivity
 python -m research.transfer180.split_intervention
 python -m research.transfer180.physical_check
+python -m research.transfer180.parent_replay
 python -m research.transfer180.tables
 python -m research.transfer180.report_data
 python -m research.transfer180.all_curves
 python -m research.transfer180.mechanism_figures
 python -m research.transfer180.repeat
+CUBLAS_WORKSPACE_CONFIG=:4096:8 python -m research.transfer180.determinism
 python -m research.transfer180.certify
 python -m research.transfer180.package pack
 python -m research.transfer180.package index

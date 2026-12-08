@@ -33,7 +33,11 @@ def indexes():
             for n in s['arms']:
                 for seed in SEEDS:
                     directory=CACHE/'outer'/task/n/str(seed)
-                    for f in sorted(directory.glob('*.f32')):
+                    expected={'fields.f32'}
+                    if s['arms'][n]['spec']['family']=='separate':expected.add('states.f32')
+                    files=sorted(directory.glob('*.f32'))
+                    assert {f.name for f in files}==expected
+                    for f in files:
                         out.writerow([task,n,seed,str(f.relative_to(CACHE)),f.stat().st_size,hashed(f)])
     index=RESULTS/'artifacts.csv'
     with index.open('w',newline='') as fd:
@@ -49,4 +53,3 @@ def check():
 
 if __name__=='__main__':
     {'pack':pack,'index':indexes,'check':check}[sys.argv[1]]()
-

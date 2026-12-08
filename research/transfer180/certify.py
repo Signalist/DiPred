@@ -1,4 +1,5 @@
 """Verify the public entry point, finite lead tables and the release's weights and receipts."""
+import re
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -25,6 +26,14 @@ def verify():
         for p in (RESULTS/task).glob('*.png'):
             with Image.open(p) as im:assert im.size==(1200,480);images[p.name]=list(im.size)
         assert len(images)==(3 if task=='A' else 6)
+        pdfs={}
+        for p in (RESULTS/task).glob('*-all-methods.pdf'):
+            data=p.read_bytes()
+            pages=len(re.findall(rb'/Type\s*/Page\b',data))
+            assert pages==3*n and data.rstrip().endswith(b'%%EOF')
+            assert set(re.findall(rb'/MediaBox\s*(\[[^\]]+\])',data))=={b'[ 0 0 720 288 ]'}
+            pdfs[p.name]=pages
+        assert len(pdfs)==(1 if task=='A' else 2)
         blocks=0
         for name in dict.fromkeys([s['primary'],s['examined']]+[n for n,r in s['arms'].items() if r['spec']['family']=='separate']+
                                   (['simple72_adam','patch72_adam'] if task=='B' else ['closed_grad3'])):
@@ -65,6 +74,6 @@ def verify():
                     assert (original==modified)==(task=='A')
                     assert len(set(reset_hashes))==1
                     blocks+=27
-        report[task]=dict(checked_issued_blocks=len(receipts),public_replay_blocks=blocks,images=images)
+        report[task]=dict(checked_issued_blocks=len(receipts),public_replay_blocks=blocks,images=images,all_method_plot_pages=pdfs)
     save(RESULTS/'weights.json',weights);save(RESULTS/'certification.json',report)
 if __name__=='__main__':verify()

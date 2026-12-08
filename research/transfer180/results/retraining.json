@@ -1,0 +1,33 @@
+[
+  {
+    "task": "A",
+    "arm": "closed_grad3",
+    "seed": 42,
+    "max_tensor_abs_difference": {
+      "weights": 0.0004726024344563484
+    },
+    "physical_domain_ratio": {
+      "historical": 0.9999318353201452,
+      "cylinder": 1.000032463053982,
+      "controlled_cylinder": 0.9999214007152426
+    },
+    "all_score_positions_match": false,
+    "normalization_and_protocol": "c583cc409f30cacc50b536e416deb4f2eb24f496259c9f589a176d92ca738ea4"
+  },
+  {
+    "task": "B",
+    "arm": "next_nested",
+    "seed": 42,
+    "max_tensor_abs_difference": {
+      "lr": 0.0,
+      "retention": 0.0
+    },
+    "physical_domain_ratio": {
+      "historical": 1.0,
+      "cylinder": 1.0,
+      "controlled_cylinder": 1.0
+    },
+    "all_score_positions_match": true,
+    "normalization_and_protocol": "c583cc409f30cacc50b536e416deb4f2eb24f496259c9f589a176d92ca738ea4"
+  }
+]

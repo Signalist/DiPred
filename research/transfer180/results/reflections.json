@@ -1,0 +1,2171 @@
+[
+  {
+    "task": "A",
+    "node": "compact_native",
+    "scientific_parent": "closed_native",
+    "control": "A3-closed",
+    "hypothesis": "Native behavior training with the 16-gain physical readout",
+    "dev_J": 1.01233856636113,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9942406728128378,
+    "outer_mse": 0.0014944336865419,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 0.994729081687642,
+        "gain": 0.5270918312358042,
+        "low": 0.350217623254212,
+        "high": 0.7026216527198259,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.999864718235881,
+        "gain": 0.013528176411903292,
+        "low": -0.044892465532986314,
+        "high": 0.03221083277119563,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9997210380080853,
+        "gain": 0.02789619919146835,
+        "low": -0.024604485487911276,
+        "high": 0.054265628248584274,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0006561972415637,
+        "gain": -0.06561972415637385,
+        "low": -0.07345216811880384,
+        "high": -0.05092486094502302,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0000806511618434,
+        "gain": -0.00806511618434147,
+        "low": -0.03581723789443603,
+        "high": 0.004096818409989876,
+        "worst": 1.0006561972415637
+      }
+    ],
+    "outer_gain_vs_control": -0.00806511618434147,
+    "outer_interval": [
+      -0.03581723789443603,
+      0.004096818409989876
+    ],
+    "next_question": "Compare with training on actual corrected inputs.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/compact_native/42/model.pt",
+        "sha": "a79469fa1e4284d8810d03289f72c262cff40abd488282351243c70d3f426d47"
+      },
+      "7": {
+        "path": "results/trials/A/compact_native/7/model.pt",
+        "sha": "7aa5600688a79d2afd9212a19c0602633e5fccebbb50a24542861953770b9b5a"
+      },
+      "109": {
+        "path": "results/trials/A/compact_native/109/model.pt",
+        "sha": "bc6b7ff127926ccbb110561a759933d59ef53b560a5c21d7e1d3d69a558b6848"
+      }
+    },
+    "status": "discard",
+    "trial": "98fa1382b1ef8f00420220101fdb4b3386f25523",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 33.03011327981949,
+        "peak_mib": 312.25244140625
+      },
+      {
+        "seed": 7,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 27.75569643266499,
+        "peak_mib": 312.3037109375
+      },
+      {
+        "seed": 109,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 28.00408485159278,
+        "peak_mib": 312.3037109375
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "compact_stop",
+    "scientific_parent": "compact_native",
+    "control": "compact_native",
+    "hypothesis": "Match the same bounded readout to its own closed state distribution",
+    "dev_J": 1.0098453275353714,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.993437807789848,
+    "outer_mse": 0.0014943352333404,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.048579783928803,
+        "gain": -4.857978392880291,
+        "low": -5.41165328325397,
+        "high": -4.302035921763747,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9993697646469224,
+        "gain": 0.06302353530776017,
+        "low": -0.030797611439847827,
+        "high": 0.5523702788756468,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0011369505889323,
+        "gain": -0.11369505889322618,
+        "low": -0.45263092331897514,
+        "high": 0.33952905453127347,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9972467981040647,
+        "gain": 0.2753201895935309,
+        "low": 0.20013296247310963,
+        "high": 0.32839848980944497,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9992511711133064,
+        "gain": 0.07488288866935866,
+        "low": -0.04912114691224878,
+        "high": 0.27740835912474104,
+        "worst": 1.0011369505889323
+      }
+    ],
+    "outer_gain_vs_control": 0.07488288866935866,
+    "outer_interval": [
+      -0.04912114691224878,
+      0.27740835912474104
+    ],
+    "next_question": "Pass future loss through the same bounded readout.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/compact_stop/42/model.pt",
+        "sha": "d8e4248a4e7805d22507919db81a3e5f57948a710d150ed3da9f1c755174e3cf"
+      },
+      "7": {
+        "path": "results/trials/A/compact_stop/7/model.pt",
+        "sha": "e6e3977e4e7b706b47d4ef909163384e1efd9ba75c2bc60e33916d0a7942091a"
+      },
+      "109": {
+        "path": "results/trials/A/compact_stop/109/model.pt",
+        "sha": "e6f56a54ce81796b11661961635ae422e6e1a95f6fd220bb01f94377f0d2ca07"
+      }
+    },
+    "status": "discard",
+    "trial": "504f9ed7a980c564a13eacf370ac18e14abe831c",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 46.44010782055557,
+        "peak_mib": 311.0517578125
+      },
+      {
+        "seed": 7,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 28.856563603505492,
+        "peak_mib": 311.87939453125
+      },
+      {
+        "seed": 109,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 45.68646079301834,
+        "peak_mib": 311.87939453125
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "compact_grad",
+    "scientific_parent": "compact_stop",
+    "control": "compact_stop",
+    "hypothesis": "Differentiate through three-window segments in the same 16-dimensional readout",
+    "dev_J": 1.0105830047261497,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9907471192430268,
+    "outer_mse": 0.0014961495707482,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.1111854754835369,
+        "gain": -11.118547548353686,
+        "low": -11.921761443717994,
+        "high": -10.29921258845925,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0014767447098232,
+        "gain": -0.14767447098231745,
+        "low": -0.5530799416040733,
+        "high": 0.6956396044759283,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.001923061217789,
+        "gain": -0.19230612177889572,
+        "low": -0.5695874161168124,
+        "high": 0.3971946618586686,
+        "wins": 1,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9890366515217768,
+        "gain": 1.0963348478223223,
+        "low": 0.9858790417520802,
+        "high": 1.178831525877877,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9974788191497964,
+        "gain": 0.2521180850203586,
+        "low": 0.05244809228138081,
+        "high": 0.5778385669764916,
+        "worst": 1.001923061217789
+      }
+    ],
+    "outer_gain_vs_control": 0.2521180850203586,
+    "outer_interval": [
+      0.05244809228138081,
+      0.5778385669764916
+    ],
+    "next_question": "Retain the smaller model only with a reliable independent advantage.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/compact_grad/42/model.pt",
+        "sha": "749bfd13914bc61e01b2e285cfb65f8f62a824cefec25dc449a06305eeb0bc3d"
+      },
+      "7": {
+        "path": "results/trials/A/compact_grad/7/model.pt",
+        "sha": "ebe66dfcfaf6c4888b7fa7f2e6fae4595a2994454b52a2912cb346c7dab4ea1f"
+      },
+      "109": {
+        "path": "results/trials/A/compact_grad/109/model.pt",
+        "sha": "066007c94c8abc03dd55e40903f635c01850392d70ea9bd43851e44b1ab19bb6"
+      }
+    },
+    "status": "discard",
+    "trial": "83191d38c15ef04eedf0fa598fd58b02d2e1349c",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 49.469690788537264,
+        "peak_mib": 799.66455078125
+      },
+      {
+        "seed": 7,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 66.02489972300828,
+        "peak_mib": 797.07275390625
+      },
+      {
+        "seed": 109,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 68.16464294306934,
+        "peak_mib": 797.07275390625
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "closed_native",
+    "scientific_parent": "A3-closed",
+    "control": "A3-closed",
+    "hypothesis": "Isolate training state distribution under the same closed deployment",
+    "dev_J": 1.0112502380647437,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.994146556877158,
+    "outer_mse": 0.0014946729280026,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "worst": 1.0
+      }
+    ],
+    "outer_gain_vs_control": 0.0,
+    "outer_interval": [
+      0.0,
+      0.0
+    ],
+    "next_question": "Match on-policy histories with current supervision.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/closed_native/42/model.pt",
+        "sha": "8988ccfa80b7b3605d4e32116892a109b549579b8ce1ec05abb453d78da9bcb2"
+      },
+      "7": {
+        "path": "results/trials/A/closed_native/7/model.pt",
+        "sha": "4a5497f3b8aeb2d50836f00daf28a821284cf1cd697612cb0f34a1dc8fd05baa"
+      },
+      "109": {
+        "path": "results/trials/A/closed_native/109/model.pt",
+        "sha": "bc6b7ff127926ccbb110561a759933d59ef53b560a5c21d7e1d3d69a558b6848"
+      }
+    },
+    "status": "discard",
+    "trial": "a119c9dcf5e731ce7ca88554e85a57a1e6f1204b",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 9.089612528681755,
+        "peak_mib": 291.20458984375
+      },
+      {
+        "seed": 7,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 8.62720063328743,
+        "peak_mib": 291.42138671875
+      },
+      {
+        "seed": 109,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 8.584428410977125,
+        "peak_mib": 291.42138671875
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "closed_stop2",
+    "scientific_parent": "A3-closed",
+    "control": "closed_native",
+    "hypothesis": "Train on own issued histories with equal two-block exposure and detached edges",
+    "dev_J": 1.0112502380647437,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.994146556877158,
+    "outer_mse": 0.0014946729280026,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "worst": 1.0
+      }
+    ],
+    "outer_gain_vs_control": 0.0,
+    "outer_interval": [
+      0.0,
+      0.0
+    ],
+    "next_question": "Test true inter-window gradients at fixed two-window exposure.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/closed_stop2/42/model.pt",
+        "sha": "8988ccfa80b7b3605d4e32116892a109b549579b8ce1ec05abb453d78da9bcb2"
+      },
+      "7": {
+        "path": "results/trials/A/closed_stop2/7/model.pt",
+        "sha": "4a5497f3b8aeb2d50836f00daf28a821284cf1cd697612cb0f34a1dc8fd05baa"
+      },
+      "109": {
+        "path": "results/trials/A/closed_stop2/109/model.pt",
+        "sha": "bc6b7ff127926ccbb110561a759933d59ef53b560a5c21d7e1d3d69a558b6848"
+      }
+    },
+    "status": "discard",
+    "trial": "df2b0da141de543ae23bb26e4b86bcb619d473cd",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 10.904391536489129,
+        "peak_mib": 291.20458984375
+      },
+      {
+        "seed": 7,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 8.66669026389718,
+        "peak_mib": 289.54638671875
+      },
+      {
+        "seed": 109,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 8.746246915310621,
+        "peak_mib": 289.54638671875
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "closed_grad2",
+    "scientific_parent": "closed_stop2",
+    "control": "closed_stop2",
+    "hypothesis": "Backpropagate the second physical window loss through the actual frozen backbone with equal exposure",
+    "dev_J": 1.0112502380647437,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.994146556877158,
+    "outer_mse": 0.0014946729280026,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "worst": 1.0
+      }
+    ],
+    "outer_gain_vs_control": 0.0,
+    "outer_interval": [
+      0.0,
+      0.0
+    ],
+    "next_question": "Change to matched three-window, lower-rate pair with longer exposure.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/closed_grad2/42/model.pt",
+        "sha": "8988ccfa80b7b3605d4e32116892a109b549579b8ce1ec05abb453d78da9bcb2"
+      },
+      "7": {
+        "path": "results/trials/A/closed_grad2/7/model.pt",
+        "sha": "4a5497f3b8aeb2d50836f00daf28a821284cf1cd697612cb0f34a1dc8fd05baa"
+      },
+      "109": {
+        "path": "results/trials/A/closed_grad2/109/model.pt",
+        "sha": "bc6b7ff127926ccbb110561a759933d59ef53b560a5c21d7e1d3d69a558b6848"
+      }
+    },
+    "status": "discard",
+    "trial": "ac0c6650e1abb91fffcd89bd586c5a44709ca13a",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 12.51639804430306,
+        "peak_mib": 522.66455078125
+      },
+      {
+        "seed": 7,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 10.332646699622273,
+        "peak_mib": 521.91455078125
+      },
+      {
+        "seed": 109,
+        "counts": {
+          "train": 2592,
+          "inner": 1458,
+          "exposures": 2592,
+          "updates": 240
+        },
+        "batch_native_calls": 675,
+        "seconds": 11.768663505092263,
+        "peak_mib": 521.91455078125
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "closed_stop3",
+    "scientific_parent": "closed_stop2",
+    "control": "closed_stop2",
+    "hypothesis": "Smaller steps on own histories with an equal three-window detached training budget",
+    "dev_J": 1.011407999770766,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9934022270798396,
+    "outer_mse": 0.0014937676373381,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0013465615704185,
+        "gain": -0.13465615704184586,
+        "low": -0.2202764117326783,
+        "high": -0.04968668527540743,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9994924936061568,
+        "gain": 0.05075063938432267,
+        "low": 0.01638773301695373,
+        "high": 0.184547777137134,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9992660543616575,
+        "gain": 0.07339456383425036,
+        "low": 0.015707629445305127,
+        "high": 0.15243454718271154,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.999007134014017,
+        "gain": 0.09928659859830269,
+        "low": 0.07772965037413648,
+        "high": 0.12757764069727395,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9992552273272771,
+        "gain": 0.0744772672722882,
+        "low": 0.05054695322824737,
+        "high": 0.12465439461988977,
+        "worst": 0.9994924936061568
+      }
+    ],
+    "outer_gain_vs_control": 0.0744772672722882,
+    "outer_interval": [
+      0.05054695322824737,
+      0.12465439461988977
+    ],
+    "next_question": "Compare against the equal-exposure differentiated rollouts.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/closed_stop3/42/model.pt",
+        "sha": "8988ccfa80b7b3605d4e32116892a109b549579b8ce1ec05abb453d78da9bcb2"
+      },
+      "7": {
+        "path": "results/trials/A/closed_stop3/7/model.pt",
+        "sha": "c7fa2044bf25c940add8869514f90ca8ca3f438663e306982aa02bd42b8b828e"
+      },
+      "109": {
+        "path": "results/trials/A/closed_stop3/109/model.pt",
+        "sha": "bc6b7ff127926ccbb110561a759933d59ef53b560a5c21d7e1d3d69a558b6848"
+      }
+    },
+    "status": "discard",
+    "trial": "f4f97ac00a650fb0182fb80e3397439b66cea3a1",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 13.06161974184215,
+        "peak_mib": 315.111328125
+      },
+      {
+        "seed": 7,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 14.179158149287105,
+        "peak_mib": 314.296875
+      },
+      {
+        "seed": 109,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 12.616843577474356,
+        "peak_mib": 314.296875
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "closed_grad3",
+    "scientific_parent": "closed_stop3",
+    "control": "closed_stop3",
+    "hypothesis": "Propagate through two successive history edges at the matched reduced optimizer step",
+    "dev_J": 1.0053395890765309,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.988544384400195,
+    "outer_mse": 0.0014926327860236,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.1504307808728402,
+        "gain": -15.043078087284023,
+        "low": -16.493422765835895,
+        "high": -13.597732849377287,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9974565872639519,
+        "gain": 0.25434127360480785,
+        "low": -0.10186647315619801,
+        "high": 1.4336631347982909,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0035733234387503,
+        "gain": -0.35733234387502755,
+        "low": -1.7685885796749012,
+        "high": 0.42713679908428226,
+        "wins": 1,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9851240954497733,
+        "gain": 1.4875904550226693,
+        "low": 1.1577374743466207,
+        "high": 1.6994809790819354,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9953846687174918,
+        "gain": 0.46153312825082393,
+        "low": -0.029868436302402098,
+        "high": 0.9046934016850796,
+        "worst": 1.0035733234387503
+      }
+    ],
+    "outer_gain_vs_control": 0.46153312825082393,
+    "outer_interval": [
+      -0.029868436302402098,
+      0.9046934016850796
+    ],
+    "next_question": "Check the sign of current and downstream benefits at every cut.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/closed_grad3/42/model.pt",
+        "sha": "e00e0bbf8a8e6f88bb7752081678623011ed9d3ed229eb0ea9b8aa72c1a625d0"
+      },
+      "7": {
+        "path": "results/trials/A/closed_grad3/7/model.pt",
+        "sha": "58c8e5249c5b0a02e006c84848e100ad1bb6f51d0b1a72dd59cb58676f5ceaf8"
+      },
+      "109": {
+        "path": "results/trials/A/closed_grad3/109/model.pt",
+        "sha": "42001f8b0618dd262e9102a5c474f3b47e20b096c7f09c9b61f2cdf48e3cd5d6"
+      }
+    },
+    "status": "discard",
+    "trial": "02aa6d312442a9c738736f510de0c332b7a2a81a",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 18.090266270563006,
+        "peak_mib": 803.63037109375
+      },
+      {
+        "seed": 7,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 15.901116276159883,
+        "peak_mib": 800.19384765625
+      },
+      {
+        "seed": 109,
+        "counts": {
+          "train": 3888,
+          "inner": 2106,
+          "exposures": 3888,
+          "updates": 216
+        },
+        "batch_native_calls": 999,
+        "seconds": 15.686602422967553,
+        "peak_mib": 800.19384765625
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "split_tied",
+    "scientific_parent": "compact_grad",
+    "control": "A3-closed",
+    "hypothesis": "One shared gain for issue and state",
+    "dev_J": 1.0091792331964458,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9915441611802248,
+    "outer_mse": 0.0014958087012764,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.2374898279969457,
+        "gain": -23.748982799694573,
+        "low": -26.371087888805555,
+        "high": -22.079584928374054,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0011997368270122,
+        "gain": -0.11997368270122433,
+        "low": -0.36048939318094053,
+        "high": 0.32826386048790956,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0009993318284047,
+        "gain": -0.09993318284047259,
+        "low": -0.6518240765004846,
+        "high": 0.7854873798362361,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9904245512926608,
+        "gain": 0.9575448707339174,
+        "low": 0.6980675143194559,
+        "high": 1.1143907260144248,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9975412066493593,
+        "gain": 0.24587933506406978,
+        "low": 0.018412656975675127,
+        "high": 0.5879978250267509,
+        "worst": 1.0011997368270122
+      }
+    ],
+    "outer_gain_vs_control": 0.24587933506406978,
+    "outer_interval": [
+      0.018412656975675127,
+      0.5879978250267509
+    ],
+    "next_question": "Test capacity-matched single and independent bounded heads.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/split_tied/42/model.pt",
+        "sha": "c7c8c01b336135212435ab9dec3d738481a9b8d5d0b619b551353a6f02a9034d"
+      },
+      "7": {
+        "path": "results/trials/A/split_tied/7/model.pt",
+        "sha": "49d6d0a51d848a5efef7d87f27f8469381cea23518c9bd706aaeaf5bfb4a4c66"
+      },
+      "109": {
+        "path": "results/trials/A/split_tied/109/model.pt",
+        "sha": "17cd38f7a12ba70e0c3617d648b8a57a4fc15d5f6701cb27c02bc40ddc0e1cfe"
+      }
+    },
+    "status": "discard",
+    "trial": "c49d8dd7f59c919967e75a13db0bf50bf94c0925",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 79.22700097970665,
+        "peak_mib": 762.244140625
+      },
+      {
+        "seed": 7,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 74.51262195594609,
+        "peak_mib": 762.90478515625
+      },
+      {
+        "seed": 109,
+        "trainable": 16,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 44.222358705475926,
+        "peak_mib": 762.90478515625
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "split_equal",
+    "scientific_parent": "split_tied",
+    "control": "split_tied",
+    "hypothesis": "All 32 parameters in a single physical correction",
+    "dev_J": 1.0084363193709664,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9915186063980984,
+    "outer_mse": 0.0014947138992347,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 0.9547498925995413,
+        "gain": 4.525010740045865,
+        "low": 3.995253391839526,
+        "high": 4.871033982265216,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9997497628985358,
+        "gain": 0.02502371014642124,
+        "low": 0.00043117012654692033,
+        "high": 0.07871004089616829,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9982204927710541,
+        "gain": 0.17795072289459313,
+        "low": 0.052893465649761495,
+        "high": 0.29387375351714873,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0018118856410263,
+        "gain": -0.18118856410263007,
+        "low": -0.2480838373291716,
+        "high": -0.0577460949297226,
+        "wins": 1,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9999273804368721,
+        "gain": 0.007261956312787365,
+        "low": -0.041931137341966185,
+        "high": 0.07006139519333118,
+        "worst": 1.0018118856410263
+      }
+    ],
+    "outer_gain_vs_control": 0.007261956312787365,
+    "outer_interval": [
+      -0.041931137341966185,
+      0.07006139519333118
+    ],
+    "next_question": "Compare the separate model under the same total parameter count.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/split_equal/42/model.pt",
+        "sha": "420ebddaed1250d4269c757194cfba41b69e8d6634e39c6af2b8e2b3231ee812"
+      },
+      "7": {
+        "path": "results/trials/A/split_equal/7/model.pt",
+        "sha": "ff4b94281605702b884bf1b97000baf900efca1018ddee80f2a06f16fe2ed1f1"
+      },
+      "109": {
+        "path": "results/trials/A/split_equal/109/model.pt",
+        "sha": "f01d5c8976952fde866e815f548535db61aa4acbcf534515258a4619f619a999"
+      }
+    },
+    "status": "discard",
+    "trial": "3f6217c7193eb0cbfeffa363e06029b13cf1f387",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 41.561588410288095,
+        "peak_mib": 762.244140625
+      },
+      {
+        "seed": 7,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 55.95056894980371,
+        "peak_mib": 762.90478515625
+      },
+      {
+        "seed": 109,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 45.84572588466108,
+        "peak_mib": 762.90478515625
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "split_stop",
+    "scientific_parent": "split_tied",
+    "control": "split_tied",
+    "hypothesis": "Independent bounded heads with future edges detached",
+    "dev_J": 1.010561057236397,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.9938848213272928,
+    "outer_mse": 0.0014950964746489,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 0.8230765598491833,
+        "gain": 17.692344015081673,
+        "low": 16.735628505347343,
+        "high": 19.17773737474309,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9990055212424616,
+        "gain": 0.09944787575384417,
+        "low": -0.20708366486927865,
+        "high": 0.3104422941092033,
+        "wins": 1,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9995850675714065,
+        "gain": 0.0414932428593473,
+        "low": -0.8263742550790765,
+        "high": 0.5462026928629182,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0081687908679844,
+        "gain": -0.8168790867984388,
+        "low": -0.9511427184104582,
+        "high": -0.5913976928420883,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0022531265606174,
+        "gain": -0.225312656061738,
+        "low": -0.5513848959340067,
+        "high": -0.015468252198029367,
+        "worst": 1.0081687908679844
+      }
+    ],
+    "outer_gain_vs_control": -0.225312656061738,
+    "outer_interval": [
+      -0.5513848959340067,
+      -0.015468252198029367
+    ],
+    "next_question": "Check the necessity of future supervision for the state head.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/split_stop/42/model.pt",
+        "sha": "4ee7e555e998138675ac5ed4b6f18f6171940e75bd83a0a5229eccbc8c35a1e4"
+      },
+      "7": {
+        "path": "results/trials/A/split_stop/7/model.pt",
+        "sha": "ba6d15948746f70c30678dda24c26aabfadab2b9a4710ee7b983e19e013fb02b"
+      },
+      "109": {
+        "path": "results/trials/A/split_stop/109/model.pt",
+        "sha": "17210247bfad46ce760e9f4a38be2117de17c674f161344b39bcc942f4b1b575"
+      }
+    },
+    "status": "discard",
+    "trial": "7fdd79b5b6f20629ae0de175f93a9cc0e4cb6401",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 44.56588789075613,
+        "peak_mib": 273.25390625
+      },
+      {
+        "seed": 7,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 37.535592483356595,
+        "peak_mib": 274.20361328125
+      },
+      {
+        "seed": 109,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 36.132232232019305,
+        "peak_mib": 274.20361328125
+      }
+    ]
+  },
+  {
+    "task": "A",
+    "node": "split_dual",
+    "scientific_parent": "split_stop",
+    "control": "split_equal",
+    "hypothesis": "A separately learned feedback gain receives the following losses",
+    "dev_J": 1.0064109951445424,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 0.990026886911224,
+    "outer_mse": 0.0014954221904728,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0231964176852641,
+        "gain": -2.319641768526415,
+        "low": -2.837922110995872,
+        "high": -1.789849789803144,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9984229558000363,
+        "gain": 0.15770441999637397,
+        "low": 0.039345616281638573,
+        "high": 0.7678229120455793,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0046360659076423,
+        "gain": -0.4636065907642317,
+        "low": -0.6632297296393697,
+        "high": 0.08729416980349791,
+        "wins": 1,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9929111939583489,
+        "gain": 0.7088806041651075,
+        "low": 0.4438706652523547,
+        "high": 0.8462759435597156,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9986567385553425,
+        "gain": 0.1343261444657462,
+        "low": 0.01364887623537592,
+        "high": 0.39185998637657365,
+        "worst": 1.0046360659076423
+      }
+    ],
+    "outer_gain_vs_control": 0.1343261444657462,
+    "outer_interval": [
+      0.01364887623537592,
+      0.39185998637657365
+    ],
+    "next_question": "Require a unique benefit over tied, equal-capacity and stopped alternatives.",
+    "weights": {
+      "42": {
+        "path": "results/trials/A/split_dual/42/model.pt",
+        "sha": "9dfb769bb0264de5b8722ce5dc9890a9e7f49373779cce00c3c76ee6a26ee483"
+      },
+      "7": {
+        "path": "results/trials/A/split_dual/7/model.pt",
+        "sha": "6ad7ba0ef961304e7187008597767bd06a3a50478a87d14447b0c4abd74635d4"
+      },
+      "109": {
+        "path": "results/trials/A/split_dual/109/model.pt",
+        "sha": "eacc3aca3ede17077d5825f0c08c47a7937a59b598e85a5863e022df475562c6"
+      }
+    },
+    "status": "discard",
+    "trial": "875d371da98d2c516ef98cfa7f3152cc99b6ab78",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 94.26719437353313,
+        "peak_mib": 762.244140625
+      },
+      {
+        "seed": 7,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 82.9203183464706,
+        "peak_mib": 762.90478515625
+      },
+      {
+        "seed": 109,
+        "trainable": 32,
+        "counts": {
+          "train": 7776,
+          "inner": 4050,
+          "exposures": 7776,
+          "updates": 24
+        },
+        "batch_native_calls": 1971,
+        "seconds": 80.3408619556576,
+        "peak_mib": 762.90478515625
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "support_nested",
+    "scientific_parent": "readout_cum",
+    "control": "readout_cum",
+    "hypothesis": "Exact reference initialization and support-fit channel rates",
+    "dev_J": 1.0,
+    "dev_gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.0,
+    "outer_mse": 0.0007013777677583,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "worst": 1.0
+      }
+    ],
+    "outer_gain_vs_control": 0.0,
+    "outer_interval": [
+      0.0,
+      0.0
+    ],
+    "next_question": "Compare the next-query objective with exact unit retention.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/support_nested/42/model.pt",
+        "sha": "711df1cfe84b13072fb51cfc51d89c8499ecd69ef04860da4916f081e1369d0c"
+      },
+      "7": {
+        "path": "results/trials/B/support_nested/7/model.pt",
+        "sha": "711df1cfe84b13072fb51cfc51d89c8499ecd69ef04860da4916f081e1369d0c"
+      },
+      "109": {
+        "path": "results/trials/B/support_nested/109/model.pt",
+        "sha": "711df1cfe84b13072fb51cfc51d89c8499ecd69ef04860da4916f081e1369d0c"
+      }
+    },
+    "status": "discard",
+    "trial": "008f19a5f437eb537783d74456e1aa04e511a2da",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 11.553394490852952,
+        "peak_mib": 14.462890625
+      },
+      {
+        "seed": 7,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 3.5176949221640825,
+        "peak_mib": 14.462890625
+      },
+      {
+        "seed": 109,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 7.723390752449632,
+        "peak_mib": 14.462890625
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "next_nested",
+    "scientific_parent": "support_nested",
+    "control": "support_nested",
+    "hypothesis": "Same cumulative map with next-query supervision",
+    "dev_J": 1.0030422972218869,
+    "dev_gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.002958430417584,
+    "outer_mse": 0.0007018316662256,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0522884436434903,
+        "gain": -5.228844364349028,
+        "low": -5.515693268901112,
+        "high": -4.94573219692187,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.000273704193196,
+        "gain": -0.027370419319594497,
+        "low": -0.33153685865583427,
+        "high": 0.015169627289779442,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.000753214859922,
+        "gain": -0.075321485992208,
+        "low": -0.8230103220057128,
+        "high": 0.09235029376731818,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.007848372199635,
+        "gain": -0.7848372199634968,
+        "low": -0.9075877805112542,
+        "high": -0.48888927226331536,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0029584304175845,
+        "gain": -0.2958430417584479,
+        "low": -0.5704381042650175,
+        "high": -0.1911404842511799,
+        "worst": 1.007848372199635
+      }
+    ],
+    "outer_gain_vs_control": -0.2958430417584479,
+    "outer_interval": [
+      -0.5704381042650175,
+      -0.1911404842511799
+    ],
+    "next_question": "Check cumulative benefit against the frozen and fixed-rate references.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/next_nested/42/model.pt",
+        "sha": "a6ba15ab6c5db2414f4f1e1bc7534091c8642e5f349dd2843b0498bdf79a2eb8"
+      },
+      "7": {
+        "path": "results/trials/B/next_nested/7/model.pt",
+        "sha": "d10f82b7e0970f02d14f9edfd63619a66d9f41cd8be4834d465370dd92a45012"
+      },
+      "109": {
+        "path": "results/trials/B/next_nested/109/model.pt",
+        "sha": "711df1cfe84b13072fb51cfc51d89c8499ecd69ef04860da4916f081e1369d0c"
+      }
+    },
+    "status": "discard",
+    "trial": "97c9ed93e16037b6b86eb2558f2f490bb8ed00aa",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 6.025268886238337,
+        "peak_mib": 14.462890625
+      },
+      {
+        "seed": 7,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 6.449143018573523,
+        "peak_mib": 14.462890625
+      },
+      {
+        "seed": 109,
+        "trainable": 2,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 7.809995008632541,
+        "peak_mib": 14.462890625
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "support_group",
+    "scientific_parent": "readout_cum",
+    "control": "readout_cum",
+    "hypothesis": "Train grouped update strengths and memory retention on mature support reconstruction",
+    "dev_J": 1.0189572493604484,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.0171165543789626,
+    "outer_mse": 0.0007079594613089,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.2500350816572652,
+        "gain": -25.00350816572652,
+        "low": -26.493262373800075,
+        "high": -23.02788971864458,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.005350625182184,
+        "gain": -0.5350625182183988,
+        "low": -1.1344868370786632,
+        "high": -0.34239672071050276,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0155399773577132,
+        "gain": -1.5539977357713175,
+        "low": -3.115800309603256,
+        "high": -1.1530808740975562,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.03045906059699,
+        "gain": -3.0459060596990106,
+        "low": -3.4519572325124592,
+        "high": -2.040397243301584,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0171165543789624,
+        "gain": -1.7116554378962423,
+        "low": -2.3233834066727215,
+        "high": -1.3520416781468938,
+        "worst": 1.03045906059699
+      }
+    ],
+    "outer_gain_vs_control": -1.7116554378962423,
+    "outer_interval": [
+      -2.3233834066727215,
+      -1.3520416781468938
+    ],
+    "next_question": "Train the identical update on the next chronological query.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/support_group/42/model.pt",
+        "sha": "5cc8a9cd3ba50a71742c8273ead248ecf379661901866824ebe41221199f6afc"
+      },
+      "7": {
+        "path": "results/trials/B/support_group/7/model.pt",
+        "sha": "5cc8a9cd3ba50a71742c8273ead248ecf379661901866824ebe41221199f6afc"
+      },
+      "109": {
+        "path": "results/trials/B/support_group/109/model.pt",
+        "sha": "5cc8a9cd3ba50a71742c8273ead248ecf379661901866824ebe41221199f6afc"
+      }
+    },
+    "status": "discard",
+    "trial": "306e6b3fc62e631026cbc206b5a9ea2e5d8a0d52",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.8475852198898792,
+        "peak_mib": 14.55908203125
+      },
+      {
+        "seed": 7,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 4.344007063657045,
+        "peak_mib": 14.55908203125
+      },
+      {
+        "seed": 109,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.194650014862418,
+        "peak_mib": 14.55908203125
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "next_group",
+    "scientific_parent": "support_group",
+    "control": "support_group",
+    "hypothesis": "Fit the same grouped causal update on the next published window through eight successive updates",
+    "dev_J": 1.0072306660511778,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.009249527392113,
+    "outer_mse": 0.000708490396015,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 0.8562345013061318,
+        "gain": 14.376549869386823,
+        "low": 13.454618364081206,
+        "high": 15.450726508481537,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.007726949041158,
+        "gain": -0.7726949041158004,
+        "low": -0.980880346625268,
+        "high": 0.4343312382892761,
+        "wins": 2,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9888282169388268,
+        "gain": 1.1171783061173168,
+        "low": 0.9562695653947739,
+        "high": 2.0329873059309223,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9805679017648331,
+        "gain": 1.9432098235166895,
+        "low": 1.421698868167165,
+        "high": 2.260339872838002,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9923743559149393,
+        "gain": 0.7625644085060723,
+        "low": 0.5647435433211334,
+        "high": 1.23323193280499,
+        "worst": 1.007726949041158
+      }
+    ],
+    "outer_gain_vs_control": 0.7625644085060723,
+    "outer_interval": [
+      0.5647435433211334,
+      1.23323193280499
+    ],
+    "next_question": "Compare simpler shared and cumulative-preserving rules.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/next_group/42/model.pt",
+        "sha": "9bba77432bcc199c326a8eca276d48df18ce92a030d62968fb7420376ccb678e"
+      },
+      "7": {
+        "path": "results/trials/B/next_group/7/model.pt",
+        "sha": "bb5d9e2f5003f6b625ac249165d33ed1bedd834385a583334e094d55c6747646"
+      },
+      "109": {
+        "path": "results/trials/B/next_group/109/model.pt",
+        "sha": "c009347de0a0d8a12be14e84c4624cddff4f8c561fb9234063f83ab6e473ecc4"
+      }
+    },
+    "status": "discard",
+    "trial": "0d0181c9dd76376e004373439f11ab49ace130df",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.843950806185603,
+        "peak_mib": 14.55908203125
+      },
+      {
+        "seed": 7,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.281259413808584,
+        "peak_mib": 14.55908203125
+      },
+      {
+        "seed": 109,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.304116727784276,
+        "peak_mib": 14.55908203125
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "support_shared",
+    "scientific_parent": "support_group",
+    "control": "support_group",
+    "hypothesis": "Shrink support-fit strength and retention to one global pair",
+    "dev_J": 1.0189572493604484,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.0171165543789626,
+    "outer_mse": 0.0007079594613089,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "wins": 0,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 1.0,
+        "gain": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "worst": 1.0
+      }
+    ],
+    "outer_gain_vs_control": 0.0,
+    "outer_interval": [
+      0.0,
+      0.0
+    ],
+    "next_question": "Repeat with a future objective at the same dimension.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/support_shared/42/model.pt",
+        "sha": "6b37744147767524ada04d8c8d8746757c5bbdff42dfa0ac0a1a88a67f010dca"
+      },
+      "7": {
+        "path": "results/trials/B/support_shared/7/model.pt",
+        "sha": "6b37744147767524ada04d8c8d8746757c5bbdff42dfa0ac0a1a88a67f010dca"
+      },
+      "109": {
+        "path": "results/trials/B/support_shared/109/model.pt",
+        "sha": "6b37744147767524ada04d8c8d8746757c5bbdff42dfa0ac0a1a88a67f010dca"
+      }
+    },
+    "status": "discard",
+    "trial": "4724aa4dc7cbef2db332e5f8db440e40729258e2",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.8314545322209597,
+        "peak_mib": 14.5556640625
+      },
+      {
+        "seed": 7,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.368860438466072,
+        "peak_mib": 14.5556640625
+      },
+      {
+        "seed": 109,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.3887524157762527,
+        "peak_mib": 14.5556640625
+      }
+    ]
+  },
+  {
+    "task": "B",
+    "node": "next_shared",
+    "scientific_parent": "next_group",
+    "control": "support_shared",
+    "hypothesis": "Use the same two shared parameters under next-query supervision",
+    "dev_J": 1.009731532625231,
+    "dev_gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "outer_J": 1.0126710180000045,
+    "outer_mse": 0.0007051004414917,
+    "paired_vs_control": [
+      {
+        "domain": "airfoil",
+        "J": 0.9611884998787589,
+        "gain": 3.8811500121241127,
+        "low": 3.5963479354359618,
+        "high": 4.16227601163347,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "controlled_cylinder",
+        "J": 0.9979853587011995,
+        "gain": 0.2014641298800468,
+        "low": 0.033739552533862405,
+        "high": 0.3999244581377348,
+        "wins": 3,
+        "files": 4
+      },
+      {
+        "domain": "cylinder",
+        "J": 0.9918835693150805,
+        "gain": 0.8116430684919518,
+        "low": 0.33396184852592103,
+        "high": 1.092837726804341,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "historical",
+        "J": 0.9970220763434887,
+        "gain": 0.2977923656511283,
+        "low": 0.2414357909861331,
+        "high": 0.35512901157033205,
+        "wins": 4,
+        "files": 4
+      },
+      {
+        "domain": "primary",
+        "J": 0.9956303347865895,
+        "gain": 0.4369665213410534,
+        "low": 0.2395070210141928,
+        "high": 0.5572425149178353,
+        "worst": 0.9979853587011995
+      }
+    ],
+    "outer_gain_vs_control": 0.4369665213410534,
+    "outer_interval": [
+      0.2395070210141928,
+      0.5572425149178353
+    ],
+    "next_question": "Isolate shrinkage by nesting the fixed cumulative reference.",
+    "weights": {
+      "42": {
+        "path": "results/trials/B/next_shared/42/model.pt",
+        "sha": "4f30d998c8202120938bc8e000170b1e85aa6f0bef22745b41dfc4009e693179"
+      },
+      "7": {
+        "path": "results/trials/B/next_shared/7/model.pt",
+        "sha": "1af22943ddfda5578922c1b769f20c50077b47dde224d5b8618a392dc4e2c9c6"
+      },
+      "109": {
+        "path": "results/trials/B/next_shared/109/model.pt",
+        "sha": "aaa2c4188d743c4010bf5bf620a8df8ac5c85dc3ee9fbfdcc39700eeb5e3be27"
+      }
+    },
+    "status": "discard",
+    "trial": "af82ce41114fdb8fd871dcb0dcf41f3982a86c5a",
+    "actual_budget": [
+      {
+        "seed": 42,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 8.406900752335787,
+        "peak_mib": 14.5556640625
+      },
+      {
+        "seed": 7,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 4.090510627254844,
+        "peak_mib": 14.5556640625
+      },
+      {
+        "seed": 109,
+        "updates": 240,
+        "query_blocks": 17280,
+        "extra_native_calls": 0,
+        "seconds": 2.1313670463860035,
+        "peak_mib": 14.5556640625
+      }
+    ]
+  }
+]
