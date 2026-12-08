@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+同 Prandtl、同物理跨度的 Rayleigh 覆盖交换未建立稳定增益。固定成员和匹配起点得到相反的活动选择效应，观察目录中的严格可比源原件较少。同一训练呈现数从 40 扩至 80 个不同热对流窗，原协议/活动面板降低 3.86%/2.65%，120 窗额外收益区间跨零且仍落后已发完整源强点。保留不同源原件内初值成员的剂量问题。下一项按冻结名单在十件已有训练原件内增加三名真实初始条件，保持文件、起点、测量样本和原生四步不变。先核对观测和真实未来内容指纹，再建单轨迹缓存。重建冻结清单的命令是 `cd utility_scope/rayleigh_source_coverage && source env.sh && python -u inventory_source.py && python -u register_member_extension.py`。独立测试速度维持封存。 [覆盖、窗数和后续范围](utility_scope/rayleigh_source_coverage/RESULTS.md)
+
 同一次原生四步的条件响应在热对流有局部真值可达量，但两套完整源监督读出都未稳定超过冻结强点。折外接收器修正了源残差暴露，低容量局部读出留出变化很小。现已归档该方向作为主候选，保留同一正向图、匹配方向和首阶段诊断。下一轮将检验同一流动族内不同源工况覆盖能否提升合法残差状态的迁移，优先控制相同模型和物理时距，保留相同源数据预算的简单与强直接预测，显式比较历史和 Native 互补及源样本不足。已登记的 25 个未分配热对流文件只读取元数据，等候新候选冻结。恢复命令为 `cd utility_scope/native_conditional_sensitivity && source env.sh && python -u future_rayleigh_metadata.py`。使用原件等权和完整 20 帧物理 MSE。 [本轮结果及未来范围](utility_scope/native_conditional_sensitivity/RESULTS.md)
 
 冻结强点后的零窗均四状态递推在三种子上未通过。热对流活动配对相对冻结强点、并行分别高 0.264%、0.029%。同容量状态探针的单种子信号也未复现。首帧动作能量偏高在展开前已出现。原生隐含噪声差与实际干净场差经实测符合确定性调度恒等式，普通内部解码激活在小样本中也未超过冻结强点。下一项先检验同次四步中的条件响应敏感性是否能区分实际正确方向和等能量替代。只读取同一发报的激活及可缓存导数，保持原权重和采样预算，并单列额外计算耗时。目标仍是冻结强点后真实速度的动态净收益。恢复核验命令为 `cd utility_scope/dynamic_state_context && source env.sh && python -u score_dynamic.py fits_42_480 fits_7_480 fits_109_480 --output replication && python -u aggregate_probe.py`。 [三种子与首帧归因](utility_scope/dynamic_state_context/RESULTS.md) · [同次内部激活](utility_scope/native_trace_features/RESULTS.md)

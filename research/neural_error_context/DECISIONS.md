@@ -469,3 +469,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档同轨迹导数作为当前主候选
 
 局部有符号方向的热对流可达性可以复现，监督系数和自由向量在实际强点后的收益均不足。保留相同前向的导数与首阶段冗余证据。更换源暴露也未提供足够改善。接下来优先识别同几何异工况的覆盖效应，再固定有独立前景的状态结构。 [对齐和复现](utility_scope/native_conditional_sensitivity/RESULTS.md)
+
+### 结束按单一热对流标签缩窄训练的路线
+
+保留固定 Prandtl 和时距的 Rayleigh 交换、固定起点与固定成员的活动反例、以及严格等呈现次数的不同窗数比较。下一阶段验证真实初始条件数量扩大能否带来可迁移的残差状态，由内容去重约束源覆盖，独立测试继续封存。 [结果及可复现清单](utility_scope/rayleigh_source_coverage/RESULTS.md)

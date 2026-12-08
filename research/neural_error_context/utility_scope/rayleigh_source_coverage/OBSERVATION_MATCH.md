@@ -1,0 +1,5 @@
+# Check whether legal observations can identify a useful source swap
+
+The physical coverage crossover holds predictions of two source variants on every tested file. Separately test whether simple matching of the actual current observation to one of their two swapped source originals can identify a better variant without future labels. Use the common short-motion and spatial descriptors, then add either three normalized signed auxiliary-hindcast descriptors or their absolute values. Use the same feature scale fitted from canonical source windows and the same nearest-neighbor comparison. Rayleigh tags are a diagnostic preference, and all other selectors see only observed velocity and genuine already-observed short replay errors.
+
+Score each policy with the actual trained candidate for its chosen side. Include the expected risk of a fair random choice and the retrospective per-window best as limits. Neither risk average is a forecast ensemble. This diagnostic addresses whether the two available variants expose transferable conditional choice information. It does not establish that a useful learned residual state exists.
