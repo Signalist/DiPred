@@ -4,7 +4,7 @@
 
 ## 从现成权重复核
 
-仓库根目录加载原 CL 环境。数据依赖为翼型速度 HDF5 和受控圆柱速度 Arrow 文件。用 `DIPRED_DATA_ROOT` 指定翼型目录，用 `PIV_ARCHIVE` 指定含 `controlled_cylinder/hf_dataset/numerical` 的归档根目录。研究目录仅发布小型来源清单、逐帧指标与研究头权重。完整的原始 DiPred、SimpleRes 和 CL 基础头沿用仓库中已固定的文件。运行环境及外部项目许可证见执行记录。[执行记录](execution.md) · [数据依赖与来源哈希](results/sources.json) · [原数据准备方式](../temporal_residual/README.md)
+仓库根目录加载原 CL 环境。数据依赖为翼型速度 HDF5 和受控圆柱速度 Arrow 文件。用 `DIPRED_DATA_ROOT` 指定翼型目录，用 `PIV_ARCHIVE` 指定含 `controlled_cylinder/hf_dataset/numerical` 的归档根目录。研究目录仅发布小型来源清单、逐帧指标与研究头权重。完整的原始 DiPred、SimpleRes 和 CL 基础头沿用仓库中已固定的文件。运行环境及外部项目许可证见执行记录。[执行记录](execution.md) · [数据依赖与来源哈希](results/sources.json) · [全部长窗的物理输入哈希](results/long-input-hashes.csv) · [原数据准备方式](../temporal_residual/README.md)
 
 ```bash
 source research/temporal_residual/env.sh
@@ -15,7 +15,7 @@ python -m research.residual_autoresearch.mechanisms
 python -m research.residual_autoresearch.figures
 ```
 
-以上汇总和作图使用已归档的小型数组，不访问原始速度场。冻结校验逐文件检查 SHA-256。针对现成权重重跑物理评分时，在独立检出中把想复核的 **确认集** `results/legal/*.npz` 移到工作树外备份，运行 `bash "$ar/reproduce.sh" confirm`。有权重而没有物理数据时，仍可验证冻结清单、重新统计和作图。
+以上汇总和作图使用已归档的小型数组，不访问原始速度场。冻结校验逐文件检查 SHA-256。针对现成权重重跑物理评分时，在独立检出中先将发布的 `results/ledger.jsonl` 移到工作树外备份，让此次复算按独立预算记账；再把想复核的 **确认集** `results/legal/*.npz` 移到工作树外备份，运行 `bash "$ar/reproduce.sh" confirm`。有权重而没有物理数据时，仍可验证冻结清单、重新统计和作图。
 
 ## 从头训练与冻结
 
