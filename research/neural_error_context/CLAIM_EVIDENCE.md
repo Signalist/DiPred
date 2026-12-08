@@ -423,3 +423,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 跨实际预测器的弱点修正与强融合剩余
 
 多个真实发报共享同一个增量头，可以修正学习时留出的原生 DiPred。等范数观测运动复现了这项收益，单种子共享头使两专家的输出大幅靠近。去掉本地两维预测差异后，实测强融合仅改善 0.49%，与运动头相差约 0.02%，四个数值面板均退化。当前结果支持弱发报的重整，尚缺短回测误差在强融合上的独立效用和新的盲测。 [比较及原始结果](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)
+
+### 细网格查询贡献与来源覆盖
+
+去掉观测回测中的两条预测分歧后，实测强点低 0.57%，相对等能量运动仅低 0.01%。细格真实查询相对实测固定强融合低 1.26%，相对等参数等网格插值低 0.48%，显式 Native 细节效应为 0.15%。实际收益可与真值可表达余量分开，粗格可达降幅已有 34.93%，细格为 48.95%。纯实测训练在数值退化，等量混合监督将四个数值面板转成约 8.6%–8.9% 改善，同时使实测退化 1.57%。旧 Poitiers 未保持整窗收益，仍缺同时覆盖两类域的强候选。 [投影控制](utility_scope/material_innovation/vorticity_balance/projected_support/RESULTS.md) · [细格及来源验证](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)

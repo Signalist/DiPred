@@ -599,3 +599,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 让观测内回测与未来强点采用匹配的残差分解
 
 保持强逆 MSE 发报以及相同未来投影读出，用严格前缀的已观察真值构造神经代理的剩余误差。先在观测内去掉该代理与持续性及趋势预测的局部两方向分歧，再用同预算的原始残差、观测运动和错置等能量对照检验剩余部分的预测效用。以真实未来的 20 帧物理 MSE 及动态差为准，独立确认继续封存。 [当前投影基线和复现命令](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)
+
+### 检验能否从当前窗辨识需保留的细尺度纠正
+
+复用 `projected_decoder_ceiling/fit_fine_coverage.py` 的分折、原件槽位与冻结 V。用只看当前真实过去的连续观测量条件化共享细尺度修正，同时匹配无条件重训、回测能量错配及同容量格点对照。首轮先用相同外层预算判断可否同时保留实测约 1.3% 与数值混合训练的收益。保留旧两域专家独立发报，以及筛掉几何混杂的按原件分层结果。封存确认继续按现有冻结规则。 [来源权衡与可重跑命令](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)

@@ -1,0 +1,19 @@
+            scope                     arm               reference  metric  effect_pct  group_lo  group_hi
+measured_original projected_original_grid                  frozen     mse    34.92879  34.22552  35.98333
+measured_original projected_original_grid                  frozen dynamic    31.50085  28.77058  32.72447
+measured_original projected_original_grid                  frozen    lag1    10.42817   0.39596  11.30737
+measured_original     projected_fine_grid                  frozen     mse    48.95154  48.24977  52.61531
+measured_original     projected_fine_grid                  frozen dynamic    47.39162  46.97986  49.57428
+measured_original     projected_fine_grid                  frozen    lag1    37.29120  29.13088  38.46244
+measured_original     projected_full_grid                  frozen     mse    53.00917  51.94049  58.57594
+measured_original     projected_full_grid                  frozen dynamic    52.33366  51.64000  57.25594
+measured_original     projected_full_grid                  frozen    lag1    49.67290  48.34924  51.71698
+measured_original      free_original_grid                  frozen     mse    73.66033  67.87978  75.13805
+measured_original      free_original_grid                  frozen dynamic    71.19077  62.68681  73.27178
+measured_original      free_original_grid                  frozen    lag1    50.84713  38.94322  52.76340
+measured_original     projected_fine_grid projected_original_grid     mse    21.52871  20.15247  26.60091
+measured_original     projected_fine_grid projected_original_grid dynamic    23.07872  21.73139  28.44290
+measured_original     projected_fine_grid projected_original_grid    lag1    30.00596  28.88197  31.14832
+measured_original     projected_full_grid projected_original_grid     mse    27.75827  25.84499  35.81933
+measured_original     projected_full_grid projected_original_grid dynamic    30.24735  28.24047  39.80309
+measured_original     projected_full_grid projected_original_grid    lag1    43.76637  41.99165  51.05763

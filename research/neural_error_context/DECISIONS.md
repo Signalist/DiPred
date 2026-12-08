@@ -443,3 +443,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留发报重整作为机制对照
 
 归档当前自由共享头作为强融合的候选。同容量运动输入复现了共享头在弱发报上的主要收益，去掉预测分歧的头仍缺乏超越单点投影或运动的稳定收益。保留这组实际发报和双方向几何，用来比较观测内代理是否能提前辨识真正的强点剩余。 [配对结果与复现](utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md)
+
+### 保留细网格对照，转向跨源条件状态
+
+归档当前投影回测表示。保留三种子细格端点及等格重训对照，作为小幅但明确的实测机制证据。保留纯实测、纯数值和等槽位混合三种训练覆盖，作为源目标分布改变预测风险的实际对照。数值域的恢复与实测的退化并存，先解决这个权衡，再考虑独立确认。 [训练与现场证据](utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md)

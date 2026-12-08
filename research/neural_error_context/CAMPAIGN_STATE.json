@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "A shared residual head reduces weaker issued forecast errors. Matched observed motion and projection experiments do not support an independent signed correction over the strongest fixed blend. Test whether genuine differences among past predictions can identify the residual outside their local span.",
+  "phase": "Projected past support matches equal-energy controls. Fine queries retain a modest measured gain over the inverse blend and matched grids, including a smaller explicit Native-detail effect. Matched source coverage reverses numerical loss at the cost of measured risk. Test continuous observation-conditioned transfer before opening confirmation.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -3520,5 +3520,22 @@
     "projected_shared_vs_inverse_pct": 0.487181,
     "projected_shared_vs_motion_pct": 0.018980,
     "next": "Compare a past-proxy residual outside the local span of the actual past forecasters with equal-energy raw error, motion, and spatial mismatch at the same frozen issue point."
+  },
+  "projected_support_and_grid": {
+    "report": "utility_scope/material_innovation/vorticity_balance/projected_decoder_ceiling/RESULTS.md",
+    "support_report": "utility_scope/material_innovation/vorticity_balance/projected_support/RESULTS.md",
+    "updates": 38880,
+    "new_native_denoises": 16,
+    "new_confirmation_opened": 0,
+    "fine_seeds": [42, 7, 109],
+    "support_vs_inverse_pct": 0.56885,
+    "support_vs_motion_pct": 0.01110,
+    "fine_vs_inverse_pct": 1.262008,
+    "fine_vs_matched_interpolated_pct": 0.479178,
+    "explicit_native_detail_pct": 0.147172,
+    "fine_vs_inverse_old_poitiers_pct": -0.624383,
+    "mixed_source_measured_pct": -1.573742,
+    "mixed_source_numerical_pct_minmax": [8.574204, 8.908775],
+    "next": "Hold out original groups from both media and learn a shared fine correction conditioned on observation-only spectral and noise descriptors. Match capacity, empty and permuted descriptors, short support and clock; preserve fixed V and both source experts as references."
   }
 }
