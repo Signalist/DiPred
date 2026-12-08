@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+固定已学纯历史后，三种子普通圆柱源留出相对实发等权低 2.43%，相对等幅双历史低 1.67%。旧受控圆柱上，同范数纯观测垂直场配合 Native 条件标量比标量改善 2.12%。下轮用同一实际标量点训练剩余空间场，并保留实测翼型、流固耦合和热对流反例。 [结果与复现](utility_scope/learned_history_anchor/RESULTS.md) · [后续判别](utility_scope/learned_history_anchor/NEXT.md)
+
 显式有符号场在圆柱开发集相对真实等权点降 16.08% 整窗 MSE，与完全零 Native 的匹配历史网络接近。旧受控圆柱的实发复放支持相对该历史点 3.04% 的改善。普通圆柱的符号分量比无符号幅值更有用，保留有符号均值的时序反射复现了原机理优势。下一轮将已学纯历史作为起点，用源内成对剔除的真实发报比较 Native 的独立贡献。已完成六组双折排除权重及验收登记。复核命令为 `cd utility_scope/staged_blend_state && source env.sh && python -u complete_nested_pairs.py`。 [本轮结果](utility_scope/staged_blend_state/RESULTS.md) · [后续物理判别](utility_scope/staged_blend_state/NEXT_HISTORY_ANCHOR.md)
 
 同一末观测的训练粗档在圆柱上改善 Native 和纯历史两条路径。正确显式 Native 时序相对完全观测查询只剩 0.18% 点效应。同一纯历史端点的固定等权混合中，真实粗档 Native 后续场相对冻结两点组合降低 3.71% 整窗 MSE。下一项固定这组实发强组合，对已排除扩源八件原件的四折 130 条源原件，比较条件标量、合法回测状态的有符号动作和等能量运动。复核登记命令为 `cd utility_scope/staged_clock_query && source env.sh && python -u register_state_source.py`。独立确认保持封存。 [本轮真实结果](utility_scope/staged_clock_query/RESULTS.md) · [新状态判别](utility_scope/staged_clock_query/NEXT_STATE.md)

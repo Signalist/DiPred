@@ -513,3 +513,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 将新的最强历史预测作为修正起点
 
 保留真实等权之后的场动作、匹配纯历史和原件嵌套对照。普通圆柱的大幅收益已有完全零 Native 的强替代，受控圆柱存在窄而复现的 Native 信号。下一轮固定充分学习的纯历史场和合法 Native 增量，保持当前实发强组合为门槛。双折排除发报已形成完整六组。独立确认继续封存。 [本轮反事实与后续入口](utility_scope/staged_blend_state/RESULTS.md)
+
+## 固定已发标量端点，分离可学习的方向
+
+保留普通数值圆柱的 Native 方向信号。归档现有显式 Native 查询改善垂直场的解释。下一步固定逐提前量标量，比较从观测、真实同范数运动与 Native 查询直接学习剩余空间场。把实测翼型、流固耦合和热对流的反例留在同一选择记录。另行判别动作效用能否从合法观测预测。独立数据在冻结候选前保持封存。 [本轮对照](utility_scope/learned_history_anchor/RESULTS.md) · [后续判别](utility_scope/learned_history_anchor/NEXT.md)

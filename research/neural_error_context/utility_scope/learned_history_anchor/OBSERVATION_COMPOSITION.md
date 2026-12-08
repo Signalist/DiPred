@@ -1,0 +1,3 @@
+# Substituting a matched observation-only direction
+
+The same scalar point and orthogonal projector also support a substitution control. Use the orthogonal component of the matched observation-only free field. In the amplitude-matched control, scale it to the Native-conditioned orthogonal component's exact L2 norm separately for each lead. Both rows still use Native in the scalar forecast and projector. No future field, extra Native draw, optimizer update, or change of selected source originals is used. Evaluate the two actual fields on the released source and previous development and simulation issues. The uncompensated released sample and norm-matched sample answer whether the direction changes risk at a fixed actual scalar anchor.

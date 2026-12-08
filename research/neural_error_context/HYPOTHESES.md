@@ -30,3 +30,7 @@ After a frozen spatially corrected forecast, a recurrent low-band correction use
 ### 学得的纯历史场之后是否还有独立的 Native 有符号方向
 
 当前空间修正在普通圆柱相对固定组合的净收益几乎全在两点差之外，已学习的严格历史同样达到该风险。受控圆柱保留 Native 复放的真实优势。下一次应零增量起步于已学历史，采用六组实际双折排除发报去除间接评分标签影响，匹配原时距、强实际两点组合、误差幅值和纯观测查询。分开检验原始强点与局部有符号剩余。 [已完成权重登记](utility_scope/staged_blend_state/nested_pair_bank/index.json) · [下轮判别](utility_scope/staged_blend_state/NEXT_HISTORY_ANCHOR.md)
+
+### 分离两点分歧方向与观测剩余场
+
+Native 提供有价值的分歧方向，纯观测表征负责两点差之外的误差。当前实际等范数方向替换在数值圆柱与受控圆柱支持这一解释，合并后实测流固耦合仍落后标量，因此用同一实际标量起点直接训练剩余场，比较同容量观测、运动和 Native 查询。能否从观测效用信号识别合理动作是并行假设。 [方向对照与限定](utility_scope/learned_history_anchor/RESULTS.md) · [实验选择](utility_scope/learned_history_anchor/NEXT.md)
