@@ -70,3 +70,5 @@ for measured_source in measurement_callbacks:
 | 溯源、负结论、恢复 | [追加式台账](results/ledger.jsonl) · [模型](results/models/) · [原始文件校验和](results/artifact-hashes.csv) · [失败模型补丁](patches/state-teacher-and-rollout.patch) |
 
 每个部署数组含 `frame[起点, 窗口, 通道, 提前量, 指标]` 和 `window[起点, 窗口, 通道, 指标]`。指标名称按数组中的 `frame_keys`、`window_keys` 解码。每条长轨迹的批次号、窗号、实际输入和已发输出的 SHA-256 存于 `receipts`。基础参考来自旧 CL 的同名归档，缺少的源参考已另行计算。[固定物理计分](../observable_dynamics/score.py) · [补齐的源校准数据](results/reference/)
+
+结构公式、原研究事实的适用范围、对照条件和统计口径见[方法与识别条件](METHOD.md)。最初的部分运行记录将 Python 模块写为短名；可执行的完整模块路径保存在 experiments.csv，原始台账原样保留。
