@@ -1,5 +1,6 @@
 """Inventory metadata, workspace use and parameter counts for every scored legal model."""
 import json
+from datetime import datetime
 import pandas as pd
 import numpy as np
 import torch
@@ -25,7 +26,9 @@ def main():
     gpu=sum(v["seconds"] for v in finishes);calls=sum(v.get("calls",0) for v in events if v["event"] in ("finish","accounting"))
     size=sum(f.stat().st_size for d in (HERE,CACHE) for f in d.rglob("*") if f.is_file())
     assert gpu<6000 and calls<=45000 and size<8*2**30
-    args=dict(event_seconds=gpu,batched_native_calls=calls,new_bytes_at_inventory=size,
+    timestamps=[datetime.fromisoformat(v["utc"]) for v in events if v["event"] in ("start","finish")]
+    elapsed=(max(timestamps)-min(timestamps)).total_seconds()
+    args=dict(elapsed_first_to_last_gpu_event_seconds=elapsed,event_seconds=gpu,batched_native_calls=calls,new_bytes_at_inventory=size,
         events=len(finishes),seeds=[271,811,1601],simple_seeds=[42,7,109],external_api_calls=0,
         cuda="One local A100-SXM4-80GB",time_scope="Measured per event. Data loading outside events and Python startup excluded. Latency includes CUDA synchronization.")
     write(OUT/"resources.json",args)
