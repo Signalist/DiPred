@@ -1,8 +1,7 @@
 """Trajectory-weighted summaries, matched seeds and paired trajectory bootstrap."""
-from pathlib import Path
+from functools import lru_cache
 import numpy as np
 import pandas as pd
-import torch
 from research.observable_dynamics.common import OUT as OLD
 from research.observable_dynamics.score import BASE,FRAMES,WINDOWS
 from .record import OUT,SEEDS
@@ -36,9 +35,14 @@ def reduce(path):
         return np.array([f[files==i].mean((0,1,2,3)) for i in np.unique(files)])
 
 
+@lru_cache(maxsize=32)
+def resamples(size):
+    return np.random.default_rng(263).integers(size,size=(10000,size))
+
+
 def paired(a,b):
     a=np.asarray(a);b=np.asarray(b)
-    idx=np.random.default_rng(263).integers(len(a),size=(10000,len(a)))
+    idx=resamples(len(a))
     point=100*(1-a.mean()/b.mean())
     lo,hi=np.quantile(100*(1-a[idx].mean(1)/b[idx].mean(1)),[.025,.975])
     return point,lo,hi,int((a<b).sum())
@@ -72,13 +76,16 @@ def main():
     df.groupby(keys+["head_seed","file"])[cols].mean().groupby(keys+["head_seed"]).mean().to_csv(OUT/"seeds.csv")
     pd.DataFrame(costs,columns="role task method head_seed seconds batch_calls cases windows".split()).to_csv(OUT/"inference.csv",index=False)
     rows=[]
-    for (role,task),g in per.groupby(["role","task"]):
+    matched=df.groupby(keys+["file","head_seed"])[cols].mean().reset_index()
+    raw=matched[matched.method=="raw"]
+    matched=pd.concat([matched]+[raw.assign(head_seed=h) for h in SEEDS if h!=271])
+    for (role,task),g in matched.groupby(["role","task"]):
         for metric in ("mse","dynamic","mean","dynamic_phase","pred_fluctuation"):
-            w=g.pivot(index="file",columns="method",values=metric)
+            w=g.pivot(index=["file","head_seed"],columns="method",values=metric)
             for name in w:
                 for ref in w:
                     if name==ref:continue
-                    a=w[[name,ref]].dropna()
+                    a=w[[name,ref]].dropna().groupby(level="file").mean()
                     rows.append((role,task,metric,name,ref,len(a),*paired(a[name],a[ref])))
     pd.DataFrame(rows,columns="role task metric method reference n gain lo hi wins".split()).to_csv(OUT/"paired.csv",index=False)
 

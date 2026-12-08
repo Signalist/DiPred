@@ -21,7 +21,7 @@ def freeze():
         for family in families:
             k,steps=family.split(":")
             paths=[OUT/"legal"/f"calibration_{task}_{k}_{s}_{steps}.npz" for s in SEEDS]
-            if not all(p.exists() for p in paths):continue
+            if not all(p.exists() for p in paths):raise FileNotFoundError([str(p) for p in paths if not p.exists()])
             v=np.mean([reduce(p) for p in paths],axis=(0,1))
             vals[family]=dict(mse=v[0],dynamic=v[1],gain=(100*(1-v/baseline)).tolist(),
                               eligible=bool(v[0]<=baseline[0]*(1+cfg["mse_noninferiority_percentage"][task]/100)))
