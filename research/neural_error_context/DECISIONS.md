@@ -529,3 +529,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留监督覆盖信号和三类反例
 
 归档当前固定混合头作为普适方法的晋级。保留两组实测相对相同纯数值头的独立覆盖收益，以及较强实测专用头、旧设施岭回归和重置重训的反例。下一项在相同时钟的合格训练原件上检查数值与实测余差梯度是否相互抵消，再决定是否需要分开输出层。 [等预算训练与回放](utility_scope/mixed_piv_state/RESULTS.md)
+
+## 风险尺度判别完成
+
+固定完全相同的混合训练样本后，弱化实测权重能减轻部分数值代价，实测增益也缩小。将统一尺度保留为简单竞争对照。后续条件特化只有同时接近纯数值头的数值成绩及实测专用头才值得升级。 [四折实测](utility_scope/mixed_risk_scale/RESULTS.md)
