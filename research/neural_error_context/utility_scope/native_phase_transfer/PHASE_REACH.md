@@ -1,0 +1,5 @@
+# Measure signed phase room after the source-selected strong point
+
+At each location of the 8×16 coarse grid, project the whole demeaned Native trajectory off the demeaned strict-history trajectory. Do the same for the shifted Native control. Use a common active mask and normalize the two directions to equal local RMS. Retain the shared history axis as a competing direction. These are legal issued directions. The targets and fit groups are identical to the neural screen.
+
+For each source domain, fit a single signed slope for each arm. The allowed amplitude uses actual Native phase energy in all controls. Report the resulting risk on every held origin and compare with an offline signed projection. Also record the share of source file origins where the unscaled phase direction has useful MSE alignment conditional on the original Native and history risks. The offline projection diagnoses representable room. Neither source-scaled directions nor the retrospective projection are the main method.
