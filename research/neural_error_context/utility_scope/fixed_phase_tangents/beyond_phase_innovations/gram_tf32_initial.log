@@ -1,0 +1,26 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "innovation_assay.py", line 254, in <module>
+    {"measured":issue_measured,"issue":issue_test,"score":score_test}[a.parse_args().phase]()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "innovation_assay.py", line 127, in issue_measured
+    source_,y,p=training(s,j,bank,f,sc,helper)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/fixed_phase_tangents/beyond_phase_innovations/innovation_packets.py", line 91, in training
+    data=input_tensors(x,n,h,anchor,base,p["base"],torch.as_tensor(rows.rate.to_numpy(),device=x.device),helper)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/fixed_phase_tangents/beyond_phase_innovations/innovation_packets.py", line 68, in input_tensors
+    z,r,rank=make(x,n,h,anchor,base,rate,cap,intermediate)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/fixed_phase_tangents/beyond_phase_innovations/phase_removed_geometry.py", line 80, in make
+    torch.testing.assert_close((a.transpose(2,3)@a)/a.shape[2],eye,atol=5e-6,rtol=7e-6)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 3204 / 4480 (71.5%)
+Greatest absolute difference: 0.0001150369644165039 at index (52, 14, 1, 1) (up to 5e-06 allowed)
+Greatest relative difference: inf at index (0, 1, 0, 1) (up to 7e-06 allowed)

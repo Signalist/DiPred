@@ -663,3 +663,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 对照收益与正交加回收益的区别
 
 旧 Poitiers 的有符号三方向读出相对同容量错位与无符号低 0.86% 和 0.58%。同冻结点、同能量的实际提前量读出仍领先 0.21%。只加去掉该读出后的分量，相对提前量在原实测、扩展、旧设施近零或退化。单次原生发报预算不变。这批结果限制已测相位位移族，尚未证明更一般的 Native 剩余动态可由短辅助误差辨识。 [实际强参照与正交回放](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)
+
+## 固定强点后相位外 Native 非等同于历史余量
+
+等秩等能量地剔除相位和已有校正后，Native 增量的离线上限在四个面板是 1.03%–1.95%，历史方向为 2.28%–3.96%。空间错位对照四个面板均低于 Native，实际有符号观测读出相对只读提前量的差很小。数值开发面板零样本实测源拟合的 Native 有符号读出提高误差 0.13%。 [完整配对和共有时点](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)

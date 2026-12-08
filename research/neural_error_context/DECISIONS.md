@@ -569,3 +569,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档相位位移作为主要修正机制
 
 保留预测链分解和有符号相对错位的窄结果。三方向联合拟合与匹配能量的实际提前量正交回放均未达到跨面板的独立整窗效用。改测相位和发报校正子空间外的 Native 创新，以已知相对历史有贡献的数值条件和实测开发反例共同约束。 [原始运行与归因](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)
+
+## 保留相位外方向对照并先检验历史校正后的独立效用
+
+冻结强点、统一物理时距和校正能量后，独立空间 Native 方向有条件性的离线可达收益。由于同秩历史方向有更高余量，先匹配已拟合历史实际修正和剩余预算再评估额外读出。 [首轮结果](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)

@@ -733,3 +733,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 检验相位位移空间以外的预测创新
 
 已在同能量下分解发报链，再拟合并复验三方向正交增量。有符号读出能胜旧 Poitiers 的错位重训，但对实际提前量相位的独立增益近零。转向不依赖空间位移的 Native 预测变化，先在同物理时点去掉已发校正和已核验相位方向，再和等秩纯历史及空间错配比较离线对齐余量。先用已有稳定数值条件及实测开发反例做决策，不为验证这类局部读出提前打开预留。 [三方向边界](utility_scope/fixed_phase_tangents/forecast_ladder/transport_span/RESULTS.md)
+
+## 核验 Native 余量能否补足真实历史校正
+
+相位外的 Native 增量有过空间错位的同秩离线优势，但强历史的上限更高。数值追加激励的实测源零样本点结果从 Native 支持恶化 0.13%。下一步先固定真实源拟合历史方向加回点，用原来源组的完全组外历史误差生成训练标签，只保留 Native 在历史平面以外且能量预算尚未使用的分量。 [同物理时钟证据](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)

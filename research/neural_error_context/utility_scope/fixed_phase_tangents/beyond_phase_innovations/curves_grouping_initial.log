@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "score_innovation_assay.py", line 163, in <module>
+    run()
+  File "score_innovation_assay.py", line 149, in run
+    leads.append(curves(p,scope))
+  File "score_innovation_assay.py", line 105, in curves
+    a=files(p,k,("mse","base","energy","alignment")).groupby(k).mean().reset_index()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 8399, in groupby
+    return DataFrameGroupBy(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/groupby/groupby.py", line 959, in __init__
+    grouper, exclusions, obj = get_grouper(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/groupby/grouper.py", line 888, in get_grouper
+    raise KeyError(gpr)
+KeyError: ('arm', 'rate', 'lead')
