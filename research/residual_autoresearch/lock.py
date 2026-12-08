@@ -1,5 +1,6 @@
 """Freeze candidates and pre-registered scoring code before confirmation labels."""
 from functools import lru_cache
+import subprocess
 import numpy as np
 from .analysis import reference,reduce
 from .record import ROOT,HERE,OUT,MODELS,SEEDS,sha,read,write
@@ -14,9 +15,11 @@ def freeze():
     path=OUT/"lock.json"
     if path.exists():raise FileExistsError(path)
     cfg=read(HERE/"evaluation.json");candidates={};allowed={};pick={};frontier={}
-    files=[HERE/p for p in SCRIPTS]+[OUT/"sources.json",ROOT/"research/observable_dynamics/score.py"]
+    files=[HERE/p for p in SCRIPTS]+[OUT/"audit-source.json",OUT/"sources.json",ROOT/"research/observable_dynamics/score.py"]
     for task,families in FAMILIES.items():
-        baseline=np.mean([reduce(reference("calibration",task,cfg["foundation"][task],s)) for s in SEEDS.values()],axis=(0,1))
+        reference_paths=[reference("calibration",task,cfg["foundation"][task],s) for s in SEEDS.values()]
+        files.extend(reference_paths)
+        baseline=np.mean([reduce(p) for p in reference_paths],axis=(0,1))
         vals={};allow=[]
         for family in families:
             k,steps=family.split(":")
@@ -43,7 +46,7 @@ def freeze():
         allowed[task]=allow
     for k in ("S-LT","S-LR","S-NT","S-NR","S-D"):
         for s in SEEDS:files.append(MODELS/f"{k}-{s}-1000.pt")
-    write(path,dict(selected=pick,allowed=allowed,pareto=frontier,source_values=candidates,config=cfg,
+    write(path,dict(code_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),selected=pick,allowed=allowed,pareto=frontier,source_values=candidates,config=cfg,
                     files={str(p.relative_to(ROOT)):sha(p) for p in sorted(set(files))}))
 
 
