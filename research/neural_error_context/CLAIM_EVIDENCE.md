@@ -571,3 +571,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 扩充初始条件覆盖可改善热对流开发预测
 
 固定旧完整源训练日程，只交换同原件同时刻的热对流初值，有符号和严格运动三种子都受益。相同岭组合下，真实 Native 查询相对匹配历史查询的约 1% 整窗效用能与底座分开。相同相位错位重训的四臂比较显示，两个热对流面板的整窗有符号独立交互区间跨零。实际剪切流在已发布奇响应、严格历史和零 Native 神经参照下构成反例。主张限于已用开发面板，原始训练窗口有物理时钟和严格内容排重记录。 [原件数据及机制对照](utility_scope/rayleigh_member_extension/RESULTS.md)
+
+### 训练覆盖解释多数剪切流退化，强历史优势仍在
+
+加入同起点的剪切流源窗时，有符号和严格运动均明显改善留出剪切流，热对流有小幅代价。去掉显式 Native 查询的等容量重训在剪切流进一步改善，且冻结严格历史更强。严格历史加回点的 Native 查询在剪切流未改善整窗。按原件组外拟合的标量选择器保留了热对流上的主干价值，剪切流相对严格历史降 1.57%，区间跨零。两端点五帧块的离线可达量约束了重加权路线。 [固定预算源替换与四角比较](utility_scope/rayleigh_member_extension/SHEAR_RESULTS.md) · [合法选择和离线余量](utility_scope/source_relative_reliability/RESULTS.md)

@@ -477,3 +477,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留源覆盖效用及 Native 查询证据
 
 保留相同训练预算下的初值覆盖效用和固定岭组合的真实 Native 查询对照。正确查询次序的独立整窗作用有限。源扩展和时间次序都没有通过有符号误差状态的整窗归因。下一轮用已有的剪切流训练原件检验该反例是不是源覆盖缺失，并用未训练的原始剪切流原件和两个热对流面板共同评分。继续封存独立速度。 [证据及复现](utility_scope/rayleigh_member_extension/RESULTS.md)
+
+### 保留混合源强端点，转向预测其分歧之外的时变剩余
+
+固定 8 件剪切流源原件的替换试验证实训练暴露影响很大。当前真实 Native 查询只在热对流岭组合中产生稳定局部整窗收益，剪切流的严格历史比较仍有明确缺口。将本轮标量选择器归入强可复现参照，使用三折组外点与两点差的正交时变目标继续检验全场残差。保持独立速度封存。 [结果](utility_scope/source_relative_reliability/RESULTS.md) · [下一轮预登记](utility_scope/source_relative_reliability/NEXT_FIELD.md)
