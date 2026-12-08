@@ -1,6 +1,7 @@
 """Immutable common-state experiments. The native field always uses the actual input history."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import torch
 from research.ordered_feedback.base import Bases
@@ -37,11 +38,15 @@ def read_cases(role):
     return torch.stack(values), rows
 
 
+def tape_path(rows, protocol):
+    key = hashlib.sha256((''.join(r['window_sha'] for r in rows) + protocol + 'parent3f72b6de').encode()).hexdigest()
+    return CACHE / (key + '.pt')
+
+
 def common_tape(base, role, protocol, uv, rows):
     """Return common reference/native fields for fitting, paired probes and offline analysis only."""
     CACHE.mkdir(exist_ok=True)
-    key = hashlib.sha256((''.join(r['window_sha'] for r in rows) + protocol + 'parent3f72b6de').encode()).hexdigest()
-    path = CACHE / (key + '.pt')
+    path = tape_path(rows, protocol)
     if path.exists():
         return torch.load(path)
     ref_path = OLD_RESULTS / f'{role}-{protocol}-tape.json'
@@ -70,7 +75,7 @@ def common_tape(base, role, protocol, uv, rows):
                 h = p
         pairs.append(torch.stack(chunks, 1))
     result = torch.cat(pairs)
-    temp = path.with_suffix('.partial')
+    temp = path.with_suffix(f'.{os.getpid()}.partial')
     torch.save(result, temp)
     temp.replace(path)
     return result
@@ -88,4 +93,3 @@ def common_windows(uv, tape, protocol, batch_size=4):
             yield i, j, h, r, b, p, y
             h = y if protocol == 'B' else p
             r = h - b
-

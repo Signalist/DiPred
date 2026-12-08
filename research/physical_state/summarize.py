@@ -30,7 +30,7 @@ def main():
     for role in ROLES:
         for proto in ('A','B'):
             all_files=[]
-            for stage in ('short','long','delay','ts','cl','base'):
+            for stage in ('short','long','delay','ts','cl','base','common'):
                 name=f'{stage}-{role}-{proto}'
                 blocks=pd.read_csv(OUT/(name+'-blocks.csv.gz'))
                 frames=pd.read_csv(OUT/(name+'-frames.csv.gz'))
@@ -63,12 +63,14 @@ def main():
             shared=['mse','mean','dynamic','tail']
             broad=pd.concat([d[~d.method.str.startswith('short/')][['method','file']+shared],
                              prev[['method','file']+shared]]).drop_duplicates(['method','file'])
-            incumbents=broad[~broad.method.str.startswith(('long/','delay/'))]
+            incumbents=broad[~broad.method.str.startswith(('long/','delay/','common/'))]
             strongest=incumbents.groupby('method').mse.mean().idxmin()
             for target in ('short/physical','long/physical','delay/physical'):
                 stage=target.split('/')[0]
                 refs=(['short/reference','short/residual','short/conditioned','short/direct','short/scrambled']
                       if stage=='short' else ['long/reference',stage+'/residual',stage+'/direct',stage+'/scrambled',strongest])
+                if stage=='delay':
+                    refs.extend(['common/shared','common/amplitude'])
                 if stage=='long':
                     refs.append('long/conditioned')
                 for ref in dict.fromkeys(refs):

@@ -1,0 +1,114 @@
+{
+  "unique_trajectories_per_role": {
+    "selection": 5,
+    "fit": 41,
+    "locked12": 12,
+    "historical22": 22,
+    "cylinder7": 7
+  },
+  "ridge_refit_max_A": 0.0,
+  "ridge_refit_max_B": 0.0,
+  "A": {
+    "delay_mean_change": 7.450580596923828e-09,
+    "max_field_difference": 0,
+    "max_gain_identity_error": 3.3914405114674135e-23,
+    "live_vs_B_reference_tape_max": null
+  },
+  "B": {
+    "delay_mean_change": 5.960464477539063e-09,
+    "max_field_difference": 0,
+    "max_gain_identity_error": 1.3234889800848443e-23,
+    "live_vs_B_reference_tape_max": 0
+  },
+  "measured_target_derivative_max": 2.570921123559722e-12,
+  "extra": [
+    {
+      "protocol": "A",
+      "files": 26,
+      "frame_rows": 74880,
+      "failed": 0,
+      "frame_error": 4.750000393016762e-11
+    },
+    {
+      "protocol": "B",
+      "files": 26,
+      "frame_rows": 84240,
+      "failed": 0,
+      "frame_error": 6.090000032044074e-12
+    },
+    {
+      "protocol": "A",
+      "coverage": "secondary",
+      "files": 26,
+      "frame_rows": 65520,
+      "failed": 0,
+      "frame_error": 6.500001925591192e-12
+    },
+    {
+      "protocol": "B",
+      "coverage": "secondary",
+      "files": 26,
+      "frame_rows": 65520,
+      "failed": 0,
+      "frame_error": 5.599999630678809e-12
+    }
+  ],
+  "reference_reproduction": [
+    {
+      "role": "selection",
+      "protocol": "A",
+      "absolute_block_channel_max": 2.1004820000003477e-07,
+      "aggregate_relative_percent": 0.0006791094840918888
+    },
+    {
+      "role": "selection",
+      "protocol": "B",
+      "absolute_block_channel_max": 4.0000002008572233e-13,
+      "aggregate_relative_percent": 1.189610632224003e-08
+    },
+    {
+      "role": "locked12",
+      "protocol": "A",
+      "absolute_block_channel_max": 5.630387999999709e-06,
+      "aggregate_relative_percent": -0.008023228482845202
+    },
+    {
+      "role": "locked12",
+      "protocol": "B",
+      "absolute_block_channel_max": 3.999999984016789e-12,
+      "aggregate_relative_percent": 1.9517853999673207e-08
+    },
+    {
+      "role": "historical22",
+      "protocol": "A",
+      "absolute_block_channel_max": 3.048947699999926e-06,
+      "aggregate_relative_percent": 0.0030599012845966556
+    },
+    {
+      "role": "historical22",
+      "protocol": "B",
+      "absolute_block_channel_max": 9.999999960041972e-13,
+      "aggregate_relative_percent": -2.9751867636207407e-09
+    },
+    {
+      "role": "cylinder7",
+      "protocol": "A",
+      "absolute_block_channel_max": 0.0001144158999999978,
+      "aggregate_relative_percent": 0.011747429824082722
+    },
+    {
+      "role": "cylinder7",
+      "protocol": "B",
+      "absolute_block_channel_max": 1.1999999952050366e-11,
+      "aggregate_relative_percent": 1.7333023905052869e-09
+    }
+  ],
+  "environment": {
+    "python": "3.8.10",
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "numpy": "1.22.2",
+    "pandas": "1.5.2"
+  }
+}

@@ -48,4 +48,3 @@ class Forecast:
         self.stack.reveal(self.h)
         self.r=self.h-self.native
         self.pending=False
-

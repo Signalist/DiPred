@@ -37,6 +37,10 @@ def main():
                 push('information',balanced(subset,['n','arm'],['mse','dynamic']).assign(clock=clock),role,proto)
             d=pd.read_csv(OUT/f'prob-{role}-{proto}.csv.gz')
             push('probability',balanced(d,['arm'],['crps','point_mae','range_coverage','range_width']),role,proto)
+            byfile=d.groupby(['file','arm']).crps.mean().unstack()
+            comparisons=[dict(target=a,reference=b,**interval(byfile[a],byfile[b])) for a,b in
+                         [('physical','reference'),('physical','TS'),('reference','TS')]]
+            push('probability-contrasts',pd.DataFrame(comparisons),role,proto)
             d=pd.read_csv(OUT/f'fork-{role}-{proto}.csv.gz')
             s=[]
             for phase,sub in [('root',d[d.block==5]),('next',d[d.block==6]),('following3',d[d.block>5])]:

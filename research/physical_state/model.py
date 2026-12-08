@@ -87,4 +87,3 @@ def correct(arm, h, r, b, p, ops, weights):
     z = z.reshape(n,c,4,5,y,x,k)
     change = (z*weights[None,:,:,None,None,None,:]).sum(-1).reshape_as(b)
     return p + change
-
