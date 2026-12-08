@@ -487,3 +487,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 已测上游到达未提供有效的新增误差方向
 
 外迫端点实测观测内留出的末四帧，上游延迟相对反向低 32.40%，相对持续性高 61.40%。在强 p 后的共同波带，能量配平的有符号修正使全窗 MSE 高 0.0017%。当前方向允许无约束真值辅助系数时，整窗也只低 0.0103%，去投影及纯波形对照上限同样低于 0.020%。波带和前五帧占余差能量 2.89%，已验证的瓶颈是受支持范围和当前方向对齐。 [逐窗证据和复现](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)
+
+### 对齐的 Native 在同容量训练中有用，仍未超过冻结强组合
+
+固定强 p 和 4–8、8–16 单元正交空间带，三种子 480 步相对同容量观察运动和错窗 Native 低 0.301% 与 0.438%。相对冻结强 p 高 0.276%，前五帧高 8.51%，末五帧低 1.60%。相同 Native 查询下替换有符号短回测的对照基本持平。留出真值投影可表达 35.98% 的整窗误差，实际源侧方向余弦 0.220–0.229 到组外降为 0.109–0.126，能量随预算增长。保留组外早段退化、来源优化与部署边界。 [逐种子、逐帧、在线及真值容量](utility_scope/material_innovation/vorticity_balance/spatial_scale_residual/RESULTS.md)

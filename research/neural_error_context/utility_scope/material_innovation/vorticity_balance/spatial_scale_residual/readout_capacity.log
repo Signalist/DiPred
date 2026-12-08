@@ -1,0 +1,31 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Fold 0: verified source and held alignment and exact output-space projection.
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+Fold 1: verified source and held alignment and exact output-space projection.
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+Fold 2: verified source and held alignment and exact output-space projection.
+ scope                arm  seed  checkpoint  effect_pct   cosine  action_energy_pct
+  held space_truth_oracle     0           0   35.978426 0.599820          35.978426
+  held      native_signed     7         240   -0.327855 0.066676           2.388975
+  held      native_signed    42         240    0.695703 0.091712           1.685913
+  held      native_signed   109         240    0.213276 0.076767           1.906832
+  held      native_signed     7         480    0.446268 0.126323           5.453938
+  held      native_signed    42         480   -0.464326 0.116272           6.302103
+  held      native_signed   109         480   -0.684160 0.108571           6.005484
+source space_truth_oracle     0           0   34.081327 0.583792          34.081327
+source      native_signed     7         240    1.673134 0.129598           1.478326
+source      native_signed    42         240    1.892023 0.139546           1.346330
+source      native_signed   109         240    2.062711 0.144357           1.684821
+source      native_signed     7         480    4.841080 0.220119           4.566239
+source      native_signed    42         480    4.874454 0.220783           4.846488
+source      native_signed   109         480    5.230124 0.229053           4.676405
+scope  checkpoint           arm  seed  reference_mse  corrected_mse  source_scale_mse  window_oracle_mse  source_scale  corrected_gain_pct  source_scale_gain_pct  window_oracle_gain_pct
+ held         240 native_signed     7       0.000937       0.000940          0.000940           0.000928      1.140409           -0.327855              -0.287920                0.941592
+ held         240 native_signed    42       0.000937       0.000931          0.000934           0.000926      1.255654            0.695703               0.312286                1.199647
+ held         240 native_signed   109       0.000937       0.000935          0.000936           0.000927      1.129967            0.213276               0.096180                1.031379
+ held         480 native_signed     7       0.000937       0.000933          0.000936           0.000919      1.079715            0.446268               0.108921                1.896394
+ held         480 native_signed    42       0.000937       0.000941          0.000943           0.000921      1.014636           -0.464326              -0.611522                1.695746
+ held         480 native_signed   109       0.000937       0.000943          0.000946           0.000922      1.061942           -0.684160              -0.933907                1.568766
