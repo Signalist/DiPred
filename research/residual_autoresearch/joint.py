@@ -71,15 +71,15 @@ def train(kind,seed,steps,blocks,val,fixed,base,native):
             initial=blocks[0][ids];h=initial;prior=torch.zeros_like(initial[:,:,:1])
             with torch.no_grad():
                 for k in range(j):
-                    if kind=="J-T": h=blocks[k][ids]
+                    if kind in ("J-T","J-Z"): h=blocks[k][ids]
                     if kind=="J-F": h=fixed[k][ids]
                     p,b,_=base.issue(initial,h,k,prior)
                     h=net(initial,h,b,p,prior,k)
-                if kind=="J-T": h=blocks[j][ids]
+                if kind in ("J-T","J-Z"): h=blocks[j][ids]
                 if kind=="J-F": h=fixed[j][ids]
             p,b,_=base.issue(initial,h,j,prior)
             first=net(initial,h,b,p,prior,j)
-            if kind=="J-T": h=blocks[j+1][ids]
+            if kind in ("J-T","J-Z"): h=blocks[j+1][ids]
             elif kind=="J-F": h=fixed[j+1][ids]
             elif kind=="J-R": h=first.detach()
             else: h=first

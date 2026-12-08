@@ -81,4 +81,5 @@ class Window(nn.Module):
         else:
             aug=sum(hc[:,:,k:k+1]*move[:,i:i+1].tanh() for i,k in enumerate((3,11,19)))
         dyn=dyn+aug
-        return p+.02*(mu+dyn-dyn.mean(2,keepdim=True))
+        centered=dyn-dyn.mean(2,keepdim=True)
+        return p+.02*(centered if self.kind=="J-Z" else mu+centered)
