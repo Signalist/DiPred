@@ -1,0 +1,7 @@
+{
+  "basis": "First source-only experiment physical short A/B 208.824/109.126 x1e-6; source strong-anchored nine-block 212.28/106.13 vs 209.69/105.96. Primary failed. No outer scores used to specify this follow-up.",
+  "hypothesis": "The mismatch is the one-frame physical clock. Frozen 20-frame, nonlinear spatial time-delay dynamics might recover future fluctuations on stronger endpoints. Constrain increments to zero block mean.",
+  "representation": "One nonlinear local 12-channel bottleneck predicts next 20 temporal anomalies from the previous 20 fields. Fit separately in X and oracle source R and with randomly permuted target leads. Freeze before fitting the correction. Preserve the native spatial trajectory. Same nonlinear model, optimization and bounded zero-mean additive readout. Compare a supervised raw-input network with equal learned parameter count and shared-weight views of the three legal inputs.",
+  "training": "300 AdamW steps, mini-batch 8 source windows, seed 42, supplied generator, fixed training length, zero-mean future loss in native units, no target tuning. One 41-file source bank per protocol. Use separate source readouts and no external selection. Other seeds 7/109 if candidate clears source gate.",
+  "decision": "Source >=3% full-MSE reduction vs original source-selected reference plus positive dynamic, tail and matched controls before any claim or multi-seed expansion. Report diagnostic OOD scores of fixed models and historical baseline envelope; repeated panels only."
+}
