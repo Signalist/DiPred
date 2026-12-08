@@ -5,7 +5,7 @@ from .analysis import reference,reduce
 from .record import ROOT,HERE,OUT,MODELS,SEEDS,sha,read,write
 
 FAMILIES={"short":["W-MIX:1400","W-WARP:1400","F-FIR:1400","F-POLE:1400","S-NR:1000","S-D:1000"],
-          "unobserved":["J-F:520","J-R:520","J-G:520"],
+          "unobserved":["J-F:180","J-F:520","J-R:520","J-G:520"],
           "lttta":["W-MIX:1400","W-WARP:1400","F-FIR:1400","F-POLE:1400","V-NULL:1400","V-DEF:1400","V-OVER:1400","V-FULL:1400"]}
 SCRIPTS=["state.py","window.py","poles.py","staggered.py","deploy.py","evaluate.py","oracle.py","evaluation.json","analysis.py","lock.py"]
 
@@ -37,7 +37,9 @@ def freeze():
         # Mechanistic pilot comparisons are reported at their original matched budget.
         if task=="unobserved":
             for arm in ("J-T","J-F","J-R","J-G","J-C","J-Z"):
-                key=f"{arm}-271-180";allow.append(key);files.append(MODELS/f"{key}.pt")
+                key=f"{arm}-271-180";
+                if key not in allow:allow.append(key)
+                files.append(MODELS/f"{key}.pt")
         allowed[task]=allow
     for k in ("S-LT","S-LR","S-NT","S-NR","S-D"):
         for s in SEEDS:files.append(MODELS/f"{k}-{s}-1000.pt")
