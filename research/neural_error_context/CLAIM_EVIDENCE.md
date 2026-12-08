@@ -435,3 +435,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 动作方向错配比采样强度变化更关键
 
 同一实测原件的共同物理时刻，快档自身的 MSE 降低 2.37%。换用慢档动作能量仍降低 2.40%，换成慢档方向则增加 0.66%。旧普瓦捷正幅值离线上限为 +0.91%，合法增益模型为 −0.12%，原动作 −0.70%。混合旧设施原件留一相对 V 为 −0.52%。同一真实空间评价掩码下，细网格离线可达降幅为 48.37%。时钟重索引和幅值标定的有限效用，与残差方向学习的差距可以明确分开。 [物理时钟与跨设施证据](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)
+
+### 前一帧真余差的方向可以用于后续修正
+
+冻结当前双专家已发速度并保持逐块修正能量，在离线诊断给出真实前一帧的剩余误差时，原实测整窗降低 8.54%，四个数值面板降低 5.67%–5.95%。给真实首帧的原实测降幅为 0.12%，同时距错窗为 −0.26%。有符号回测字典、运动、错置三者的旧设施真值选向上限均近 13%，当前合法学习头未兑现。以同一强点训练的四状态相对等容量并行仅有 0.004% 的单种子信号。仍缺合法可恢复状态及独立确认。 [诊断、三臂重训及独立发行](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)

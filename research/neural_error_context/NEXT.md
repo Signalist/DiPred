@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+同冻结强已发点的旋转、白化、空间状态重训和离线误差供体已完成。原实测固定角度参数时，真实前一帧余差带来 8.54% 的整窗降幅，真实首帧仅 0.12%。合法四状态相对同容量并行改善 0.004%。下一实验固定同一已发点，用源真实未来残差监督一个具有明确物理量的局地状态，按原件留出检验状态读出和真正预测两件事。用匹配直接模型、训练目标时序错配和前向状态移除定位是否存在独立机制，完成短预算测试后按证据筛选。上一轮从新目录执行 `source env.sh && python verify_dictionary.py` 可复核。 [实现与逐帧证据](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)
+
 局部匹配、双向分配和显式符号检验完成。新目录的 `python score_match.py signed measured --seeds 42 7 109` 和 `python score_isolated_sign.py` 可复核。后续优先比较方向来源，而非同一差值的另一种符号参数。固定原单轨迹和强冻结参照，在既有跨组资料上对真实 Native 终态、终态阶段差与等能量纯历史方向做逐原件可辨效用分析。只有合法读出能稳定兑现真实完整误差收益时才冻结候选。 [本轮结论](utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md)
 
 共有实际时刻的秩与时钟约束试验已结束。复核入口为新目录下的 `python score_pairs.py factor measured` 和 `python score_zero_native.py`。接下来先分解单窗已发 Native 和最强纯历史的互补误差，固定物理时距与已登记网格，同几何按观测覆盖、真实运动和残差能量构造成对条件，检验加入当前窗几何局地对应后，原件外能否预测有符号净效用。强对照必须使用同样的可观测历史、Native 候选及预算。只在该机制比普通直接读出与经验组合更强时冻结候选，并继续保留 12 条独立确认。 [本轮结果和复现](utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md)
