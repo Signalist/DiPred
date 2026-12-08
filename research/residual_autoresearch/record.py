@@ -4,6 +4,7 @@ import datetime
 import hashlib
 import json
 import platform
+import shlex
 import subprocess
 import sys
 import time
@@ -33,10 +34,11 @@ def experiment(eid,parent,hypothesis,config):
     if used>=6000 or calls>=45000: raise RuntimeError("Registered research budget reached")
     attempt=1+sum(r["id"].split("@")[0]==eid and r["event"]=="start" for r in events)
     tag=f"{eid}@{attempt}"
-    cmd="python -m "+sys.argv[0].split("research/")[-1].replace("/",".").replace(".py","")+" "+" ".join(sys.argv[1:])
+    module=".".join(Path(sys.argv[0]).resolve().relative_to(ROOT).with_suffix("").parts)
+    cmd=shlex.join(["python","-m",module,*sys.argv[1:]])
     row=dict(id=tag,event="start",parent=parent,hypothesis=hypothesis,config=config,
         sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-        command=cmd.replace("python -m residual_autoresearch","python -m research.residual_autoresearch"),
+        command=cmd,
         torch=torch.__version__,cuda=torch.version.cuda,gpu=torch.cuda.get_device_name(),
         python=platform.python_version(),data=sha(OUT/"sources.json"),start_weights=config.get("start_weights","seeded fresh head plus fixed dependencies"))
     append(row); tic=time.perf_counter(); stat={"calls":0}
