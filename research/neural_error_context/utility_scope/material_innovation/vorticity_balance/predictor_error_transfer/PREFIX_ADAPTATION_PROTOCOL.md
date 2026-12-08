@@ -1,0 +1,11 @@
+# Train on issued prefixes and compare with matched direct prediction
+
+Replacing the latest earlier prefix value with truth in an isolated retrospective diagnosis reduced the auxiliary forecast risk by 42.0% in PIV and 47.5% in CFD. The common signed calibration that used legal observations added under 0.1% with issued inputs. Test whether training on the actual issued prefix can recover useful point-forecast skill on held original files.
+
+Use the same frozen full-resolution strong point as add-back center for three identical spatial readouts. Each readout gets the current strong point, latest observation, physical lead and cadence. Vary only the five input slots with 0.04 s spacing.
+
+- Issued-context draws take strictly earlier values from observations and the actual frozen issued point in source training and evaluation.
+- Clean-context draws replace only earlier future values with source truth during training. This control uses the exact issued-context predictor interface at evaluation. No held truth enters any learned readout.
+- Direct-history draws take the last five rate-aligned observations and repeat them for each future lead. This control can use the same current strong point, function class and lead signals. It tests whether any useful training effect specifically needs the earlier issued frames.
+
+The current target is never included in a prefix. No branch consumes its own corrected outputs. All arms preserve the fine component of the strong point and learn a zero-initialized coarse correction from the same full 20-frame real MSE, fold draw order and initialization. Use 240 steps per arm and fold with 120 and 240 checkpoints, seed 42. Compare 16 previously used held files per medium and keep the independent confirmation sealed. Primary tests are held full-window MSE against the strong point and matched direct-history control. A material improvement over both, without a first-frame or dynamic loss, justifies multiple seeds and tighter backbone-dependence tests. Comparison with the clean-context control estimates the cost of the input mismatch for this readout, including the loss of label information implicit in its source input. Native, SimpleRes, held empirical and previously trained direct references retain their original frozen predictions. One cached native trajectory supplies the entire issue.

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Strict observed phase perturbations were numerically verified. Local motion improves the frozen short auxiliary on later observed targets, with evidence beyond static shrinkage in measured files. Four matched neural phase-response readers did not improve the real 20-frame strong blend. An explicit two-center replay localized the transfer gap to predictor-dependent residuals, with the source motion scale changing sign between centers in numerical files.",
+  "phase": "Matched short predictors retained a shared observed error component but showed a cross-predictor transfer gap. A true 20-frame readout did not beat the strong frozen blend. Training on the actual issued prefix reduced the clean-to-issued mismatch without a robust full-window gain. Equal-capacity lead partition recovered first-frame skill in both used panels, and its full-window effect stayed negligible.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,52 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Test predictor-conditioned versus shared observed-error states with different short auxiliary forecasters that verify the same strictly observed target. Screen whether a calibrated correction learned from one aux can keep its sign after the predictor changes under matched energy, cadence and source budget. Preserve raw observation and direct decoder controls. Query the actual single-issue forecast only after the prequential evidence supports a transferable component, and require full-window physical gains over the frozen strong blend.",
+  "next_experiment": "On leads 2–20, test conditional joint residual structure at the frozen strong blend. Match per-frame risk and final-issue information, vary only chronological cross-frame alignment and same-issue stage input, and isolate source-fitted point correction from held-only error covariance diagnostics. Do not repeat observed cross-predictor coefficient transfer or add more first-frame capacity for a whole-window objective.",
+  "predictor_error_transfer": {
+    "status": "ARCHIVE_FULL_WINDOW_KEEP_FIRST_FRAME_CREDIT_ASSIGNMENT",
+    "report": "utility_scope/material_innovation/vorticity_balance/predictor_error_transfer/RESULTS.md",
+    "seed": 42,
+    "folds": 3,
+    "held_originals_per_medium": 16,
+    "paired_auxiliary_updates": 1440,
+    "shared_state_updates": 2880,
+    "issued_prefix_updates": 2160,
+    "lead_partition_updates": 1440,
+    "common_state_vs_frozen_blend_step240_pct": {
+      "measured": -0.734998,
+      "numerical": 0.111258
+    },
+    "offline_latest_truth_vs_issued_prefix_pct": {
+      "measured": 42.026891,
+      "numerical": 47.518524
+    },
+    "issued_training_vs_clean_training_step240_pct": {
+      "measured": 1.84702,
+      "numerical": 4.91465
+    },
+    "issued_training_vs_frozen_blend_step240_pct": {
+      "measured": -0.408509,
+      "numerical": 0.078745
+    },
+    "partition_first_frame_vs_matched_lead11_pct": {
+      "measured": 5.1602,
+      "numerical": 16.90935
+    },
+    "partition_first_frame_vs_frozen_blend_pct": {
+      "measured": 1.462759,
+      "numerical": 7.762
+    },
+    "partition_full_window_vs_frozen_blend_pct": {
+      "measured": -0.326583,
+      "numerical": 0.075947
+    },
+    "perfect_first_frame_full_effect_bound_pct": {
+      "measured": 0.721108,
+      "numerical": 0.33929
+    },
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
   "observed_phase_response": {
     "status": "ARCHIVE_PHASE_RESPONSE_LOCATE_PREDICTOR_DEPENDENT_TRANSFER",
     "report": "utility_scope/material_innovation/vorticity_balance/observed_phase_response/RESULTS.md",
