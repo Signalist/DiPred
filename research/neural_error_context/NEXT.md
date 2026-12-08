@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
+
 观测内同目标正反向辅助预测已通过五帧索引、方向差目标扰动和真实原件留出检查。双向自由头相对实测最强 p 退化 3.95%，相对同容量正向头的组区间跨零。离线局地时间方向在移除预测分歧后，半帧幅度内可降低原实测整窗误差 4.53%。用合法输入学习该方向上的作用，同时保留旋转方向、正向条件与完全自由正交输出对照。 [当前证据与复现](utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md)
 
 同次 DiPred 去噪的逐帧内部变化已完成匹配的真实、错窗、物理去噪差与能量重训。内部变化在四个数值面板相对物理对照最多改善 0.172%，组区间均跨零，实测比强 p 高 5.105%。下一轮转向同一观测段内的正反向辅助回测，分离相位与观测扰动，并直接以实测强 p 为 add-back 参照。对称的观测支撑、相同原件留出和预算先固定，测试未来不进入辅助器。 [完成的内部去噪筛选](utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md)

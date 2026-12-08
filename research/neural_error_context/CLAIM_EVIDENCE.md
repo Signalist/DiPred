@@ -459,3 +459,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 正反向观测误差没有兑现持续的物理预测收益
 
 同目标的两侧辅助预测严格留出目标速度，二者误差差值抵消了共享测量项。双向误差自由头相对强实测 p 退化 3.95%，相对正向重训为 +0.072%，组区间跨零。真值调幅的整窗上限为 0.43%。冻结 p 的局部时间切向先移除预测分歧后，真值辅助的半帧内可达降幅 4.53%，该方向的合法估计仍待验证。 [正反向与离线诊断](utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md)
+
+### 半帧物理时间切向具有离线容量，合法系数仍缺方向对齐
+
+从已发字段可构造预测分歧之外的局部时间方向。原实测的合法模型误差比强 p 高 0.246%，相对同容量自由正交头的 0.175% 优势区间跨零。时间作用很少触及半帧约束，且与真值辅助系数的余弦只有 0.016–0.025。真实与旋转时间方向组区间跨零。当前证据支持进一步检验来源覆盖对辨识的作用，无法证明半帧相位修正具有独立部署收益。 [拟合、分解和系数诊断](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Same-target, strictly disjoint forward/backward auxiliary prediction is verified. The two-sided residual head fails to beat the strongest measured point or the capacity-matched forward head. A half-step local temporal direction removes 4.53% of measured MSE with hindsight even outside the original forecast span.",
+  "phase": "The matched forward/backward correction and forecast temporal-direction screens are complete. The constrained half-step temporal direction has meaningful hindsight capacity, but the learned coefficients have almost no directional correlation on the original measured panel.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,19 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Evaluate neural signed phase coefficients and a free orthogonal increment behind the same p. Match output capacity, original forecast direction, phase norm and conditioning context. Keep confirmation closed unless the fixed candidate gains on the strong measured mixture.",
+  "next_experiment": "Hold the same strongest measured mixture fixed and separate data coverage from identifiability. Reuse the previously issued additional within-original development windows, match source exposure and point budget, and test whether denser rated measured support recovers the held-original sign of the orthogonal error. Retain numeric source rows and sealed confirmation.",
+  "learned_forecast_phase_error": {
+    "report": "utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md",
+    "status": "ARCHIVE",
+    "updates": 5760,
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0,
+    "seed": 42,
+    "measured_vs_experts_pct": -0.24642,
+    "measured_vs_free_pct": 0.17481,
+    "measured_vs_rotated_pct": 0.10108,
+    "measured_phase_coefficient_cosine_by_cadence": [0.01589, 0.02506]
+  },
   "bidirectional_observed_error": {
     "report": "utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md",
     "status": "ARCHIVE",
