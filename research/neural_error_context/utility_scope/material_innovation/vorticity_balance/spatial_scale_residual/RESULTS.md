@@ -33,6 +33,10 @@
 
 480 步时相对冻结组合的前五帧修正能量占该段误差的 **9.33%**、**13.98%**、**23.28%**，分别对应观察端积分、直接读出和镜像积分。在逐窗、逐预测段配平能量后，观察端积分全窗 MSE 高 **0.447%**，直接读出高 **0.401%**，镜像积分低 **0.413%**。镜像保留的末段方向对齐更好。观察端积分减轻初段过量修正，同时损失末段效果。此次不追加积分种子。初次实现遇到单精度残余窗均约 **7.6×10⁻⁷ m/s**，按已登记的零均值算子消除舍入残留后重新训练并通过检查。 [配平能量与离线幅值](integral_energy/by_region.csv) · [时间算子与权重回执](integral_readout/receipt.json)
 
+## 保持预测动作，更换原已发加回参照
+
+将三种子已经预测的同一速度增量，分别加到发布学习组合和冻结逆 MSE 组合。两个参照的物理风险与存档评分匹配，逐窗、逐帧的动作能量相等。逆 MSE 作为加回点时，240 步增量相对该点降低 **0.280% [−0.340%, +0.712%]**，480 步时高 **0.186%**。加回后与发布学习组合相比，MSE 分别高 **1.436%** 和 **1.910%**。480 步两种加回点的逐窗对齐内积相关为 **0.9955**，符号保持一致。较小的锚点变动没有把学习到的方向变成稳定增益。这是同权重反事实诊断。 [逐帧同动作](anchor_swap/same_action.csv.gz) · [原件配对](anchor_swap/paired.csv)
+
 ```bash
 source ../native_directional_response/env.sh
 export PYTHONPATH="$PWD/../actuation_state:$PYTHONPATH"
@@ -44,6 +48,7 @@ OPENBLAS_NUM_THREADS=1 python audit_readout_capacity.py
 OPENBLAS_NUM_THREADS=1 python issue_scale_readout.py --audit
 OPENBLAS_NUM_THREADS=1 python fit_integral_readout.py
 OPENBLAS_NUM_THREADS=1 python score_integral_energy.py
+OPENBLAS_NUM_THREADS=1 python audit_anchor_swap.py
 ```
 
 实际推理入口从物理速度历史读入 `{2,20,32,64}`，预测相同形状的未来速度。`--rate 1` 和 `--rate 2` 分别代表 0.02 秒及 0.04 秒采样。
