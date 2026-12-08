@@ -1,0 +1,15 @@
+{
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "products": {
+    "definition.json": "8e89a42e8f8aa27b2d2a9a7362b9703d66ed95e89c5ddd8aa5de8dfe7b9939fb",
+    "native_signed_train.csv": "4a95a0b6182a04417e0e0f9a50291377fed1a0f6ab38cc4be6983d8474130fe5",
+    "observed_motion_train.csv": "b16a8129b1b3e93cc0ed736d83d5a42b9c371e0cc5b96a736271597ceedf3251",
+    "runtime.log": "d12af601ec2278095d69b5c88bcae0184339a9b2dbdb382e03e358bdfa86a7ff",
+    "training_risk.csv.gz": "01525cb173bf00e0c9db03aea36d67d13fd69e3149b3bcce035a074d85f020b2"
+  },
+  "reason": "The nested scalar increment was added to the already corrected scalar point. Valid reruns add it to H before training and use the unchanged deployed scalar at evaluation.",
+  "status": "INVALID_ADDED_SCALAR_INCREMENT_AT_THE_WRONG_CENTER",
+  "updates": 960,
+  "whole_cohort_result": null
+}

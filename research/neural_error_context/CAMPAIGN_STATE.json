@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Fixed learned history and matched second-forecast controls support scoped Native-specific point value on numerical cylinder. Native supplies mostly velocity aligned with the history\u2013Native disagreement, while a same-norm observation-only orthogonal field improves the combined point on opened cylinder. Real foil and measured FSI retain stronger references.",
+  "phase": "Frozen scalar with directly learned perpendicular fields yields scoped Native directional value. The strongest prior split retains lower replay dynamic risk. Matching raw Native and history-twin directions isolates a real direction signal. Projected gradients are invariant to cross-fit scalar changes.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,41 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Three-seed full 20-frame source folds and known-use replay establish narrow directional evidence. Fixed scalar plus an equally sized observation-derived orthogonal field improves opened controlled cylinder. No candidate has stable cross-domain improvement or new independent confirmation."
+    "scope": "Three-seed source and known-use comparisons, paired Native direction controls, and a projected residual gradient invariance intervention identify scope. The strongest combined replay and measured FSI comparisons remain negative. New independent data remain closed."
   },
-  "next_experiment": "Freeze the actual strong scalar forecast, and train a matched observation-driven perpendicular head and a Native-query control directly on the remaining physical error. In parallel, test source-held identifiability of relative action utility beyond simple persistence or disagreement strength.",
+  "next_experiment": "Freeze the strongest already issued point. Test a causal one- or four-state correction with matched Native and observation-only trajectory inputs and a capacity-matched parallel readout. Inspect the late dynamic loss and protect measured FSI strong endpoints.",
+  "scalar_residual": {
+    "status": "SCOPED_NATIVE_TEMPORAL_DIRECTION_WITH_NEGATIVE_STRONG_REPLAY",
+    "report": "utility_scope/scalar_residual/RESULTS.md",
+    "next": "utility_scope/scalar_residual/NEXT.md",
+    "verification": "utility_scope/scalar_residual/verification.json",
+    "primary_training_seeds": [
+      42,
+      7,
+      109
+    ],
+    "source_originals": 130,
+    "source_windows": 1040,
+    "development_windows": 474,
+    "replay_originals": 30,
+    "replay_windows": 240,
+    "valid_fits": 127,
+    "optimizer_updates": 60960,
+    "invalid_optimizer_updates": 960,
+    "training_and_replay_new_native_denoises": 0,
+    "live_native_denoises": 4,
+    "new_confirmation_opened": 0,
+    "source_released_cylinder_mse_vs_frozen_scalar_pct": 3.083,
+    "source_released_cylinder_mse_vs_matched_observation_pct": 0.578,
+    "source_released_cylinder_mse_vs_prior_matched_comp_pct": 1.031,
+    "sim_cylinder_mse_vs_prior_matched_comp_pct": -1.33,
+    "sim_cylinder_late5_vs_prior_matched_comp_pct": -3.931,
+    "sim_raw_native_direction_vs_history_direction_pct": 1.46,
+    "sim_raw_native_direction_vs_strong_split_pct": -0.798,
+    "projected_center_crossfit_max_point_effect_pct": 3.54053e-05,
+    "conditional_scalar_oracle_source_balanced_ceiling_pct": 0.938,
+    "data_note": "All transfer scoring used already opened archives. Unopened confirmation remains sealed."
+  },
   "learned_history_anchor": {
     "status": "NATIVE_ALIGNED_VALUE_AND_OBSERVATION_ORTHOGONAL_CONTROL",
     "report": "utility_scope/learned_history_anchor/RESULTS.md",

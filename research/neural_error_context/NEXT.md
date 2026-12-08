@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+本轮冻结标量后，普通圆柱的整窗源发布 MSE 下降 3.08%，旧复放仍比强分离组合高 1.33%。交叉拟合和单窗口效用判别排除了两条主要解释，下一步直接检验实际强点后的末段动态。 [结果和复现](utility_scope/scalar_residual/RESULTS.md) · [后续协议](utility_scope/scalar_residual/NEXT.md)
+
 固定已学纯历史后，三种子普通圆柱源留出相对实发等权低 2.43%，相对等幅双历史低 1.67%。旧受控圆柱上，同范数纯观测垂直场配合 Native 条件标量比标量改善 2.12%。下轮用同一实际标量点训练剩余空间场，并保留实测翼型、流固耦合和热对流反例。 [结果与复现](utility_scope/learned_history_anchor/RESULTS.md) · [后续判别](utility_scope/learned_history_anchor/NEXT.md)
 
 显式有符号场在圆柱开发集相对真实等权点降 16.08% 整窗 MSE，与完全零 Native 的匹配历史网络接近。旧受控圆柱的实发复放支持相对该历史点 3.04% 的改善。普通圆柱的符号分量比无符号幅值更有用，保留有符号均值的时序反射复现了原机理优势。下一轮将已学纯历史作为起点，用源内成对剔除的真实发报比较 Native 的独立贡献。已完成六组双折排除权重及验收登记。复核命令为 `cd utility_scope/staged_blend_state && source env.sh && python -u complete_nested_pairs.py`。 [本轮结果](utility_scope/staged_blend_state/RESULTS.md) · [后续物理判别](utility_scope/staged_blend_state/NEXT_HISTORY_ANCHOR.md)

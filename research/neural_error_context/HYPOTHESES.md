@@ -34,3 +34,7 @@ After a frozen spatially corrected forecast, a recurrent low-band correction use
 ### 分离两点分歧方向与观测剩余场
 
 Native 提供有价值的分歧方向，纯观测表征负责两点差之外的误差。当前实际等范数方向替换在数值圆柱与受控圆柱支持这一解释，合并后实测流固耦合仍落后标量，因此用同一实际标量起点直接训练剩余场，比较同容量观测、运动和 Native 查询。能否从观测效用信号识别合理动作是并行假设。 [方向对照与限定](utility_scope/learned_history_anchor/RESULTS.md) · [实验选择](utility_scope/learned_history_anchor/NEXT.md)
+
+### 固定最佳已发点后的动态预测
+
+点优势集中在圆柱较早的帧段。当前候选相对强分离组合仍落后末五和 lag4。正确时间对应的 Native 空间方向对 lag1 和 lag4 有独立作用，原生 DiPred 方向可替代当前后处理方向。下一次检验状态持久性是否保留这部分信息，使用严格观测时间序列、已发 Native 缓存、零增量初始和容量匹配并行读出。 [时间对应与残差诊断](utility_scope/scalar_residual/RESULTS.md)

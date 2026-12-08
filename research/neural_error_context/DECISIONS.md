@@ -517,3 +517,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 固定已发标量端点，分离可学习的方向
 
 保留普通数值圆柱的 Native 方向信号。归档现有显式 Native 查询改善垂直场的解释。下一步固定逐提前量标量，比较从观测、真实同范数运动与 Native 查询直接学习剩余空间场。把实测翼型、流固耦合和热对流的反例留在同一选择记录。另行判别动作效用能否从合法观测预测。独立数据在冻结候选前保持封存。 [本轮对照](utility_scope/learned_history_anchor/RESULTS.md) · [后续判别](utility_scope/learned_history_anchor/NEXT.md)
+
+## 以实际强组合为起点考察末端动态
+
+归档单窗口标量效用读出的晋级。严格双折端点给出的真实系数上限相对固定混合不足一个百分点。训练内标量暴露无法改变纯正交梯度，未投影对照的增益也有反转。将资源用于实际可辨认的 Native 方向和末段动态，保留无回测、等幅历史方向、容量匹配并行与首帧参照。独立数据保持封存。 [本轮证据](utility_scope/scalar_residual/RESULTS.md) · [后续协议](utility_scope/scalar_residual/NEXT.md)

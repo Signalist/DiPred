@@ -1,0 +1,42 @@
+{
+  "code": "0c744e83cc78d3afb88e843fc13d13bce0e0078ef1ac9e96c00213809bb886f8",
+  "direct_fit": "df4851db7192f2fb304d80edacd5a81796848766823a9332db0cb6e9ce2ea41e",
+  "fit_inputs": {
+    "pair_0_1": "ff5eb1ecfa5eec20b34d1e44c276185f89740388ef8284522d2d3746edf3d7e4",
+    "pair_1_2": "7c98d9beaef7364e936b953fe23ef16d93ccde928deab5885ad9ec03241d887a",
+    "pair_1_3": "dc070b79e03623509561e8824bb8a0eeaaee2b0f45d407629133d719ccee45da"
+  },
+  "full_source": "e7687350cdcbc4fc644853ede5a969c2894d24e6e58f7616f1dfa92db0957979",
+  "original_group": 1,
+  "protocol": "864644ab7f70b610d5dc9ace72654b69fd67520435ad9164e14b134a136bd1e3",
+  "seed": 42,
+  "stopped_scalar_training": {
+    "0": {
+      "excluded": [
+        0,
+        1
+      ],
+      "weight": "9b930d51d72465a7440bda65526aa23cac17abcab16d4107df1dd1550c830101"
+    },
+    "2": {
+      "excluded": [
+        1,
+        2
+      ],
+      "weight": "e23df280344fa094b951e6a4808b030a0859313df4dff465a85f35abcf84ad09"
+    },
+    "3": {
+      "excluded": [
+        1,
+        3
+      ],
+      "weight": "e551ee90400963daa4af5295f69e4f935b843a98c5b5f93e312d29f14a731668"
+    }
+  },
+  "training_loss_scales": {
+    "numerical_controlled_cylinder": 0.0028851355891674757,
+    "numerical_cylinder": 0.00031513464637100697,
+    "numerical_foil": 0.0003743656852748245,
+    "numerical_fsi": 0.00037246718420647085
+  }
+}
