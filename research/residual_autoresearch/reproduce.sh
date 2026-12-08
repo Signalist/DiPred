@@ -56,7 +56,7 @@ case "$phase" in
     run audit final; run timing; run inputs
     ;;
   tables)
-    run analysis; run mechanisms; run decisions; run figures; run inventory
+    run analysis; run mechanisms; run evidence; run decisions; run figures; run inventory
     ;;
   *) echo 'Expected verify, source, confirm or tables.' >&2; exit 2 ;;
 esac
