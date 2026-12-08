@@ -47,7 +47,7 @@ def main():
     rows=[]
     for (role,task),d in perfile.groupby(["role","task"]):
         wide=d.pivot(index="file",columns="method",values="mse")
-        refs={"raw","simple",BASE[task],"spectral-teacher","spectral-plain","diffusion-control","transport-teacher","ordinary-mixed"}
+        refs={"raw","simple",BASE[task],"spectral-teacher","spectral-plain","diffusion-control","transport-teacher","ordinary-mixed","age-cosine","age-teacher"}
         for name in wide:
             for ref in sorted(refs.intersection(wide.columns)):
                 if ref==name: continue

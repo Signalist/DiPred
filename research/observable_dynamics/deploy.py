@@ -1,16 +1,16 @@
 """Physical forecast API for short, unobserved, and score-before-reveal streams."""
 import torch
 from research.temporal_residual.deploy import checked
-from .common import Native, SEEDS
+from .common import Native, SEEDS, OUT, read
 from .score import net_for, issue
 
 
 class Predictor:
-    def __init__(self,task="short",method="spectral-shared",seed=42):
+    def __init__(self,task="short",method=None,seed=42):
         if task not in ("short","unobserved","lttta") or seed not in SEEDS: raise ValueError((task,seed))
         self.task=task
         self.native=Native()
-        self.net=net_for(method,task,seed,self.native)
+        self.net=net_for(method or read(OUT/"freeze.json")["calibration_pick"],task,seed,self.native)
         self.pending=None
         self.h=None
 

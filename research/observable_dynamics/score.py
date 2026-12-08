@@ -1,5 +1,6 @@
 """Score issues in physical coordinates with file-level metadata and reconstruction receipts."""
 import argparse
+from functools import lru_cache
 import time
 import numpy as np
 import torch
@@ -48,6 +49,9 @@ def measures(p,y):
 
 
 def net_for(name,task,seed,native):
+    if name.startswith("age-"):
+        from .clock_model import Age
+        return Age(name,seed,native)
     if name.startswith("spectral-"):
         from .shared import Shared
         return Shared(name,seed,native)
@@ -65,27 +69,31 @@ def issue(net,task,h,b=None):
     return net.issue(h) if isinstance(net,Episode) else net.issue(h,b)
 
 
+@lru_cache(maxsize=32)
+def reserve_frames(file,start):
+    return torch.load(CACHE/f"reserve-{file}-{start}.pt",map_location="cpu")
+
+
 def reserve_block(ids,j):
-    return torch.stack([torch.load(CACHE/f"reserve-{r['file']}-{r['start']}.pt",map_location="cpu")
-                        [:,20*j:20*j+20] for r in ids]).cuda()
+    return torch.stack([reserve_frames(r["file"],r["start"])[:,20*j:20*j+20] for r in ids]).cuda()
 
 
 @torch.inference_mode()
 def run(role,task,name,seed,native):
-    if role in ("test","cylinder","reserve"):
+    if role in ("test","cylinder","reserve","gap"):
         from .freeze import verify
         verify()
     path=OUT/f"score_{role}_{task}_{name}_{seed}.npz"
     if path.exists(): return
     net=net_for(name,task,seed,native)
-    reader=reserve_block if role=="reserve" else load_block
-    if role=="reserve": meta=read(OUT/"reserve-source.json")
+    reader=reserve_block if role in ("reserve","gap") else load_block
+    if role in ("reserve","gap"): meta=read(OUT/f"{role}-source.json")
     elif task=="short": hcache,bcache,ycache,meta=panel(role)
     else: meta=origins(role)
     fs=[];ws=[];receipts=[];seconds=0.; calls=native.calls
     for off in range(0,len(meta),8):
         ids=meta[off:off+8]
-        cached=task=="short" and role!="reserve"
+        cached=task=="short" and role not in ("reserve","gap")
         h=hcache[off:off+8] if cached else reader(ids,0)
         if hasattr(net,"reset"): net.reset(h)
         blocks=[];bm=[];bw=[]
@@ -113,7 +121,7 @@ def run(role,task,name,seed,native):
         fs.append(np.stack(bm,1)); ws.append(np.stack(bw,1))
     np.savez_compressed(path,frame=np.concatenate(fs),window=np.concatenate(ws),
         frame_keys=FRAMES,window_keys=WINDOWS,files=[r["file"] for r in meta],starts=[r["start"] for r in meta],
-        seconds=seconds,calls=native.calls-calls,cached_native=task=="short" and role!="reserve",
+        seconds=seconds,calls=native.calls-calls,cached_native=task=="short" and role not in ("reserve","gap"),
         receipts=np.array(receipts))
     print(role,task,name,seed,flush=True)
 

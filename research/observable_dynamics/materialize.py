@@ -14,6 +14,7 @@ def main():
     verify()
     reg=read(HERE/"reservation.json")
     ids=set(reg["files"])
+    gaps={r["file"]:r["temporal_gap_origin"] for r in read(HERE/"overlap-audit.json")["rows"]}
     folder=Path(os.environ.get("PIV_ARCHIVE",ROOT.parents[1]/"OLD/DATASET-5PDE"))/"cylinder/hf_dataset/numerical"
     rows=[]
     for path in sorted(folder.glob("*.arrow")):
@@ -32,15 +33,18 @@ def main():
                     dt=np.frombuffer(batch["t"][i].as_buffer(),"<f8")[::stride]
                     assert np.allclose(np.diff(dt),reg["dt"],rtol=0,atol=.00002)
                     src=[np.frombuffer(batch[c][i].as_buffer(),"<f4").reshape(shape)[::stride] for c in ("u","v")]
-                    for start in reg["origins"]:
+                    origins=list(reg["origins"])
+                    if gaps[name] is not None: origins.append(gaps[name])
+                    for start in origins:
                         a=torch.from_numpy(np.stack([z[start:start+200] for z in src],1))
                         x=F.interpolate(a,size=(32,64),mode="area").transpose(0,1).contiguous()
                         assert x.shape==(2,200,32,64) and torch.isfinite(x).all()
                         torch.save(x,CACHE/f"reserve-{name}-{start}.pt")
-                        rows.append(dict(file=name,start=start,shard=path.name,batch=k,row=i,shape=shape,
+                        rows.append(dict(file=name,start=start,panel="gap" if start==gaps[name] else "reserve",shard=path.name,batch=k,row=i,shape=shape,
                             sha256=fingerprint(x),group=name[:-3],time=float(dt[start]),dt=reg["dt"]))
-    assert len(rows)==len(ids)*len(reg["origins"]) and {r["file"] for r in rows}==ids
-    write(OUT/"reserve-source.json",rows)
+    assert len(rows)==len(ids)*len(reg["origins"])+sum(s is not None for s in gaps.values())
+    for role in ("reserve","gap"):
+        write(OUT/f"{role}-source.json",[r for r in rows if r["panel"]==role])
 
 
 if __name__=="__main__": main()

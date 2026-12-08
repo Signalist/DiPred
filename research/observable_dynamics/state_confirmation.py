@@ -15,12 +15,12 @@ def run(role):
     native=Native()
     simple=Forecast("simple",42,native)
     shared=net_for("spectral-shared","short",42,native)
-    if role=="reserve": meta=read(OUT/"reserve-source.json")
+    if role in ("reserve","gap"): meta=read(OUT/f"{role}-source.json")
     else: hist,base,truth,meta=panel(role)
     rows=[];bounds=[]
     for i in range(0,len(meta),8):
         ids=meta[i:i+8]
-        if role=="reserve":
+        if role in ("reserve","gap"):
             h=reserve_block(ids,0);b=native(h);y=reserve_block(ids,1)
         else: h,b,y=hist[i:i+8],base[i:i+8],truth[i:i+8]
         s,_=simple.issue(h,b)
