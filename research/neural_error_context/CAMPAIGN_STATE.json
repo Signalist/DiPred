@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The shared phase readout improved the measured first lead and did not improve the full window. Recent lawful phase backtests are internally persistent but fail to transfer their sign to the strong forecast. Direct single-trajectory denoiser response is the next distinct mechanism.",
+  "phase": "The shared phase reader did not improve full-window error. A technical pilot now reads a cross-lead reverse derivative on the frozen single trajectory with native output parity. Predictive residual alignment remains open.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,18 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Audit a fixed conditional velocity-denoiser directional derivative using a backward linear response from a single native stage, counting any extra derivative cost and verifying unchanged native outputs, stages and future-label isolation. Compare the signed residual opportunity to the seed probe and to raw stage subtraction before training. Independent confirmation stays closed.",
+  "next_experiment": "Issue and hash denoiser directional responses on a registered content-unique development panel with future targets closed. Check signed residual opportunity against the fixed measured mixture, an equal-energy input probe, spatial mismatch, and raw stage subtraction before training. Independent confirmation stays closed.",
+  "native_directional_response": {
+    "report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/PILOT_RESULTS.md",
+    "status": "FEASIBLE_SIGNED_VALUE_UNTESTED",
+    "windows": 4,
+    "new_native_denoises": 16,
+    "new_confirmation_opened": 0,
+    "additional_batched_reverse_passes": 1,
+    "batch_reverse_ms": 27.6246,
+    "native_max_parity_rms_m_s": 2.04611e-8,
+    "observed_other_lead_energy_fraction_range": [0.69695, 0.71888]
+  },
   "coherent_phase_state": {
     "report": "utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md",
     "status": "ARCHIVE_COEFFICIENT_ESTIMATOR",

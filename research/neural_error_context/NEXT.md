@@ -1,6 +1,6 @@
 # Reproduce the active experiment
 
-实测高剂量覆盖相对冻结强 p 仅改善 0.051%。共享相位头的首帧 MSE 低 0.293%，整窗高 0.013%，有符号回测的独立增益约 0.001%。靠近观测终点的辅助回测在观测范围内相位一致，移到 p 首五帧时余弦只有 −0.032、0.084。下一项检验冻结 DiPred 去噪对单轨迹合法方向的局部线性响应。先检查原 4 步发报数值、方向和额外导数开销，从冻结 p 计算有符号对齐并匹配同幅输入和原阶段差分。真值只用来离线计分，独立确认继续封存。 [神经相位与迁移诊断](utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md)
+同轨迹的冻结去噪反向方向已在四个实测窗验证。扩散标签为 33 时，从第 5 个物理提前量施加方向，69.7%–71.9% 的平方响应落在其余提前量。正向仍用原四步，冻结 Native 对缓存的最大 RMS 差约 2.05×10⁻⁸ m/s。下一轮先签发内容排重开发窗的响应和同能量探针、空间错配及原阶段差分，再读取隔离真值，用冻结 p 的剩余误差评价方向和完整 20 帧物理精度。独立确认继续封存。 [单轨迹方向核验](utility_scope/material_innovation/vorticity_balance/native_directional_response/PILOT_RESULTS.md) · [前一轮迁移诊断](utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md)
 
 神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
 
