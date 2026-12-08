@@ -4,7 +4,7 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-from research.temporal_residual.episode import training_fields
+from .data import long_fit
 from research.temporal_residual.evaluation import origins,load_block
 from .record import OUT,MODELS,SEEDS,experiment,write
 from .window import Foundation,Window,DifferentiableNative
@@ -110,7 +110,7 @@ def train(kind,seed,steps,blocks,val,fixed,base,native):
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--kinds",nargs="+",default=["J-T","J-F","J-R","J-G","J-C"]);ap.add_argument("--seeds",nargs="+",type=int,default=[271]);ap.add_argument("--steps",type=int,default=180);a=ap.parse_args()
     native=DifferentiableNative()
-    blocks=[x.contiguous() for x in training_fields().split(20,2)]
+    blocks=[x.contiguous() for x in long_fit().split(20,2)]
     val=[load_block(origins("validation")[:8],i) for i in range(10)]
     if not (OUT/"gradient-check.json").exists(): write(OUT/"gradient-check.json",gradcheck(native,val[0][:2]))
     for seed in a.seeds:
