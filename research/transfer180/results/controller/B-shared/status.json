@@ -1,0 +1,50 @@
+{
+  "branch": "research/transfer180",
+  "event_count": 4,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work/autoresearch-results/events.jsonl",
+  "goal": "B shared-strength support versus next-window meta training",
+  "head": "4e4d9a0238a792fefb3a73289ad834e77d1a86d0",
+  "iterations": 2,
+  "last_event": {
+    "event": "stopped",
+    "head": "4e4d9a0238a792fefb3a73289ad834e77d1a86d0",
+    "metric": 1,
+    "reason": "configured iteration limit reached",
+    "run_id": "409714e81fda4a9cad539a4d64feb98c",
+    "schema_version": 2,
+    "seq": 3,
+    "time": "2026-12-08T20:01:37Z"
+  },
+  "metric": {
+    "current": 1,
+    "direction": "lower",
+    "name": "J_B",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work",
+  "repository": {
+    "branch_error": null,
+    "consistent": false,
+    "current_branch": "research/transfer180",
+    "current_head": "4e4d9a0238a792fefb3a73289ad834e77d1a86d0",
+    "dirty_paths": [
+      "research/transfer180/results/controller/B-shared/status.json"
+    ],
+    "expected_branch": "research/transfer180",
+    "expected_head": "4e4d9a0238a792fefb3a73289ad834e77d1a86d0"
+  },
+  "run_id": "409714e81fda4a9cad539a4d64feb98c",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/transfer180/candidates/B"
+  ],
+  "status": "stopped"
+}
