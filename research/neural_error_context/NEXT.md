@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+相同物理时距、支持条数和记录能量下，最近的有符号回测相对较早回测的整窗改善为实测 −0.044%、数值 +0.091%，分组区间都跨零。快慢档共用目标的创新已逐元素分解。保持相同合法初态时，绝对速度递推的整窗 MSE 分别高 112.43% 和 486.82%，差异在后续更新产生。下一项固定空间算子和合法输入，仅用末观测速度场作坐标原点，分别回放源拟合误差和留出误差，判断坐标偏置和组外风险的影响。继续保留相同预算的直接读出、原残差递推与冻结强组合。 [回测年龄对照](utility_scope/material_innovation/vorticity_balance/physical_support_age/RESULTS.md) · [物理创新分解](utility_scope/material_innovation/vorticity_balance/common_innovation_target/RESULTS.md)
+
 完整合法逐帧递推与并行、仅首步构造驱动的分支在冻结强组合后整窗差不到 0.03 个百分点。按 0.02 秒拟合得到的逐步创新可在实测和数值改善约 6.45% 和 4.72%，直接对这些估计进行递推却使完整 MSE 分别高 5.47% 和 2.41%。同一线性读出按完整闭环拟合可缓解该差距，仍没有稳定超过直接读出。重新估计每帧状态水平使数值动态指标略有改善，整窗仍未通过登记。下一项固定参照及匹配训练数据，检验实际发报时距下的共龄回测能否更准确预测逐帧创新方向。快慢档与中段/靠近发报支持应按真实物理时间、记录数量及范数对齐。独立确认保持封存。 [训练、持出物理分数和闭环误差](utility_scope/material_innovation/vorticity_balance/driven_residual_state/RESULTS.md)
 
 源组强组合上的 2,880 步匹配阶段试验完成。内部变化相对物理对照的整窗差不足 0.03 个百分点，恢复真实跨边界速度差亦未减少首帧退化。另用同一冻结组合拟合局部一步诊断，持续给真实前帧时后 19 帧低 55.56% 实测、69.09% 数值，仅给真实首帧并自由递推则高 0.55%、3.54%。下一项训练随合法发报新信息更新的残差创新，保持相同加回点、整窗访问与源划分，对同容量并行读出和只用合法首帧状态的分支。不能用离线刷新分数替代合法发报。 [完整阶段训练](utility_scope/material_innovation/vorticity_balance/blended_residual_edges/RESULTS.md) · [状态因果诊断](utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md)
