@@ -46,6 +46,17 @@ def main():
                         s.append(dict(phase=phase,endpoint=endpoint,fraction=frac,
                                       absolute_gain=(sub2[0]-sub2[frac]).mean(),**interval(sub2[frac],sub2[0])))
             push('fork',pd.DataFrame(s),role,proto)
+            if proto=='A':
+                issued=pd.read_csv(OUT/f'pulse-{role}-A-blocks.csv.gz')
+                raw=pd.read_csv(OUT/f'pulse-{role}-A-native.csv.gz')
+                pulse=[]
+                for endpoint,df,sl in [('issued180',issued,issued.block>0),('issued_tail',issued,issued.block>5),
+                                       ('native_tail',raw,raw.block>5)]:
+                    f=df[sl].groupby(['arm','file']).mse.mean().unstack(0)
+                    for a in ('physical','conditioned','direct','residual','scrambled'):
+                        for ref in (['reference','conditioned','direct','residual','scrambled'] if a=='physical' else ['reference']):
+                            pulse.append(dict(endpoint=endpoint,target=a,reference=ref,mse=f[a].mean(),**interval(f[a],f[ref])))
+                push('pulse',pd.DataFrame(pulse),role,proto)
             if role=='selection':
                 d=pd.read_csv(OUT/f'parameter-grad-{proto}.csv.gz')
                 d['improved']=(d.mse_change<0).astype(float)
