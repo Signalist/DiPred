@@ -45,5 +45,9 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("role");ap.add_argument("--steps",type=int,default=400);ap.add_argument("--seed",type=int,default=271);ap.add_argument("--kinds",nargs="+",default=list(KINDS));a=ap.parse_args()
     if a.role not in ("validation","calibration"):
         from .lock import verify
-        verify()
+        lock=verify()
+        if a.role not in lock["config"]["historical_confirmation"] or a.steps!=1000 or a.seed not in SEEDS:
+            raise ValueError("Unregistered oracle panel or weights")
+        for kind in a.kinds:
+            if kind not in KINDS:raise ValueError(kind)
     diagnose(a.role,a.seed,a.steps,a.kinds)

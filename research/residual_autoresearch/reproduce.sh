@@ -53,7 +53,7 @@ case "$phase" in
   confirm)
     run confirm test cylinder
     for r in test cylinder; do run oracle "$r" --steps 1000; done
-    run audit final; run timing
+    run audit final; run timing; run inputs
     ;;
   tables)
     run analysis; run mechanisms; run decisions; run figures; run inventory
