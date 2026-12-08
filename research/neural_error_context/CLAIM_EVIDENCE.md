@@ -463,3 +463,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 半帧物理时间切向具有离线容量，合法系数仍缺方向对齐
 
 从已发字段可构造预测分歧之外的局部时间方向。原实测的合法模型误差比强 p 高 0.246%，相对同容量自由正交头的 0.175% 优势区间跨零。时间作用很少触及半帧约束，且与真值辅助系数的余弦只有 0.016–0.025。真实与旋转时间方向组区间跨零。当前证据支持进一步检验来源覆盖对辨识的作用，无法证明半帧相位修正具有独立部署收益。 [拟合、分解和系数诊断](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
+
+### 有限的原件内加密未带来可确认的独立误差状态收益
+
+相同源原件、两档时距、数值抽样以及整体预算时，替换约 23%–26% 实测呈现只使加密双向头相对冻结强 p 改善 0.074%，相对同容量加密直接头改善 0.035%，组区间均跨零。保持原预测方向的离线逐窗调幅上限为 0.344%。另已准备 240 个跨更多既有源原件的训练窗，先锁定单条原生轨迹，随后对隔离监督做整帧排重。独立确认继续封存。 [覆盖交互、方向诊断与来源](utility_scope/material_innovation/vorticity_balance/strong_mixture_measured_coverage/RESULTS.md)
