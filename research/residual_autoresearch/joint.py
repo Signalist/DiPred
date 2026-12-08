@@ -58,6 +58,7 @@ def train(kind,seed,steps,blocks,val,fixed,base,native):
     path=MODELS/f"{kind}-{seed}-{steps}.pt"
     if path.exists():return
     torch.manual_seed(seed);net=Window(kind).cuda();opt=torch.optim.AdamW(net.parameters(),lr=.0007,weight_decay=.0001)
+    net.legacy_sum_order=(steps==180 and kind!="J-Z")
     gen=torch.Generator().manual_seed(3101+seed)
     cfg=dict(head_seed=seed,simple_seed=SEEDS[seed],steps=steps,batch=3,loss="dynamic + .5 mean",unroll=2,
              lr=.0007,foundation="episode_plain",source="all 205 fit origins",fixed_policy="episode_plain")

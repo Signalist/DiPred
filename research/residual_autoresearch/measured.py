@@ -52,6 +52,7 @@ def train(kind,seed,steps,fit,val,split):
     cfg=dict(steps=steps,batch=8,head_seed=seed,simple_seed=SEEDS[seed],lr=.0007,source="1189 measured short + 82x9 measured long",foundation="spectral-plain",objective="dynamic + .5 mean")
     with experiment(eid,"S-D" if kind=="W-MIX" else "W-MIX","Compare learned displacement with same-cell temporal reconstruction",cfg) as cost:
         torch.manual_seed(seed);net=Window(kind).cuda()
+        net.legacy_sum_order=(steps==500)
         gen=torch.Generator().manual_seed(3101+seed)
         opt=torch.optim.AdamW(net.parameters(),lr=.0007,weight_decay=.0001);rows=[]
         for i in range(1,steps+1):

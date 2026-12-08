@@ -43,6 +43,7 @@ class Window(nn.Module):
     def __init__(self,kind,width=24):
         super().__init__()
         self.kind=kind
+        self.legacy_sum_order=False
         self.stem=nn.Conv2d(36,width,3,padding=1)
         self.local=nn.Conv2d(width,width,3,padding=2,dilation=2)
         self.wide=nn.Conv2d(width,width,3,padding=4,dilation=4)
@@ -81,5 +82,7 @@ class Window(nn.Module):
         else:
             aug=sum(hc[:,:,k:k+1]*move[:,i:i+1].tanh() for i,k in enumerate((3,11,19)))
         dyn=dyn+aug
+        if self.legacy_sum_order:
+            return p+.02*(mu+dyn-dyn.mean(2,keepdim=True))
         centered=dyn-dyn.mean(2,keepdim=True)
         return p+.02*(centered if self.kind=="J-Z" else mu+centered)

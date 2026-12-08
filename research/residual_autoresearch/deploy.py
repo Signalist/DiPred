@@ -24,6 +24,8 @@ class Predictor:
         self.pole=kind.startswith("F-")
         if self.pole and task=="unobserved":raise ValueError((kind,task))
         head=Staggered(kind) if self.staggered else (State(kind) if self.state else Window(kind))
+        if isinstance(head,Window):
+            head.legacy_sum_order=(steps==180 and kind!="J-Z") or steps==500
         if self.pole:head=Poles(kind)
         self.head=head.cuda().eval().requires_grad_(False)
         if self.staggered:self.alternative=Forecast("simple",SEEDS[seed],self.native)
