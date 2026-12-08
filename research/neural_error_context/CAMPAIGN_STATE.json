@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The exact zero-mean forecast-orthogonal and adjacent-frame transfer screens are complete. The legal recurrent state has negligible independent value against matched parallel models. Truth-assisted projection and the decoder range leave substantial available error, including on measured files.",
+  "phase": "The exact projection, adjacent-frame transfer and per-lead single-trajectory denoising screens are complete. The captured internal changes show no independent advantage over matched physical stage changes, and all three legal correction families fail to improve the strongest measured predictor.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,20 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Test whether per-lead interaction between same-trajectory DiPred internal changes and physically issued features predicts signed directions after the fixed strong anchors. Match the input budget, learned head, earlier stages, equal local energy and same-original mispaired activation. Keep the independent confirmation sealed.",
+  "next_experiment": "Separate observation error and physical phase bias with matched legal forward and backward auxiliary prediction inside the same 20 observed frames. Keep the strongest measured mixture fixed. Compare directional agreement, time/norm-matched controls, and a parameter-matched direct model on original-group holdout before any independent confirmation.",
+  "lead_conditioned_denoising": {
+    "report": "utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md",
+    "status": "ARCHIVE",
+    "updates": 5760,
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0,
+    "seed": 42,
+    "numerical_internal_vs_span_mse_pct": [1.7353, 2.2733],
+    "numerical_internal_vs_physical_stage_mse_pct": [0.0048, 0.1721],
+    "measured_internal_vs_experts_mse_pct": -5.1050,
+    "measured_internal_vs_physical_stage_mse_pct": -0.0461,
+    "measured_internal_vs_stages_energy_mse_pct": -0.1886
+  },
   "orthogonal_dynamics_after_span": {
     "report": "utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md",
     "updates": 12960,

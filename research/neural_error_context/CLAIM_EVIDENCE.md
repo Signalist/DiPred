@@ -451,3 +451,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 精确零均值未产生独立的递推收益
 
 以已训练的更强预测组合为固定参照，全窗零均值正交递推在数值整窗改善 0.72%–1.19%，实测退化 0.24%，与匹配全前缀并行最多相差 0.002 个百分点。相邻帧传递缓解首帧误差，却使数值整窗收益降至 0.16%–0.22%。真值辅助在现有插值解码的输出空间内仍可降低原实测整窗误差 28.37%。后续证据需要来自合法状态对方向的预测，且应在实测的更强双专家 p 上复核。 [三折配对、真值容量、训练与实发核验](utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md)
+
+### 逐物理帧读取去噪内部变化后，匹配的物理变化仍能解释数值收益
+
+在固定 p★ 后，内部变化使数值整窗 MSE 下降 1.74%–2.27%。同容量物理变化对照保留绝大部分收益，数值严格配对区间全部跨零。实测比实际强 p 高 5.105%，并比能量对照高 0.189%。核验使用同轨迹四步，没有额外在线发报。证据适用于登记的内部投影和既有开发工况。 [原件级及逐帧证据](utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md)

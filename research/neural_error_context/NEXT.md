@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+同次 DiPred 去噪的逐帧内部变化已完成匹配的真实、错窗、物理去噪差与能量重训。内部变化在四个数值面板相对物理对照最多改善 0.172%，组区间均跨零，实测比强 p 高 5.105%。下一轮转向同一观测段内的正反向辅助回测，分离相位与观测扰动，并直接以实测强 p 为 add-back 参照。对称的观测支撑、相同原件留出和预算先固定，测试未来不进入辅助器。 [完成的内部去噪筛选](utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md)
+
 冻结学习组合 p★ 后，全窗正交零均值和相邻帧传递均完成三折短预算。匹配并行读出复现了递推结果，实测整体误差未降低。真值投影表明现有解码空间可表示相当比例的余差。下一轮先检验同次 DiPred 去噪中内部激活与每个物理预测帧的对应能否恢复有符号方向。固定强组合，在相同局地能量和相同网络预算下比较实际内部变化、同原件错窗及物理去噪场变化，保持独立确认封存。 [当前结果与复现](utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md)
 
 同目标共同误差的自由速度修正已完成三个种子与来源、查询、子空间对照。大型数值收益主要来自学习型局地预测组合。独立重训的正交余量在新的最强数值组合上仍有约 0.64%–1.28% 的动态收益，但原实测为负。接下来把学习型预测分歧组合固定为更强数值参照，研究合法观测是否能恢复真正正交的动态误差。先核对原件覆盖与匹配直接场，再用已用实测设施的前后段方向误差核对迁移。独立确认保持封存。 [本轮结果与复现](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
