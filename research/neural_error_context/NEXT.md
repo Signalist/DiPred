@@ -721,3 +721,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 切分初始位移可预测性和跨步遗忘
 
 固定同一相位空间，将合法观测位移逐提前量提供给同容量读出。对比初态一次注入、永久无位移、永久错位和持续输入的简单线性读出。训练沿用原件和雷诺数分折。先验证删去位移在末帧的影响仍然可见，再用真实整窗物理风险与提前量相位读出比较。旧 Poitiers 继续开发用途。 [既有状态敏感度](utility_scope/fixed_phase_tangents/state/support_effect/lead_effects.csv)
+
+## 分解辅助误差在实际预测链上的转移损失
+
+持续访问已解决末段几乎无影响的问题，正式预测仍没有超过提前量相位。相同未来首四帧和校正能量下，两个同设施面板的辅助侧比发布强场多获得 2.29 和 1.44 个百分点的相对收益。下一项固定同一批真实目标和作用能量，利用旧缓存比较同一观测误差方向在 Native、SimpleRes、强直接、纯历史和强组合上的残差对齐。检查强组合解释掉的方向、首帧尺度及用真值只做离线的各自方向余量，再决定新的机制。 [同提前量的配对证据](utility_scope/fixed_phase_tangents/persistent_phase/RESULTS.md)

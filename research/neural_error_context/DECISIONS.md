@@ -557,3 +557,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档仅靠初始化的有符号位移状态
 
 提前量相位读出保留为当前候选的实际强参照。48 个匹配拟合和长短预算未使初始化状态超过它。真值离线对齐余量与逐帧干预的影响衰减同时存在，下一项直接消除记忆瓶颈。保留无位移、错位和普通小回归。若仍无增益，换新的观测机制。 [三种子与预算](utility_scope/fixed_phase_tangents/STATE_RESULTS.md)
+
+## 归档观测位移的持续读取
+
+恢复跨步前向依赖后，持续有符号状态仍没有超过提前量相位。短辅助自身误差在三个面板能重复使用。同未来首四帧与同动作范数下，两个同设施面板仍显示从辅助器换到已发强场后的效用损失。后续改研究预测器间方向失配，避免继续只改读取位置或放大旧方向。 [强参照、配对消融与真实短时距](utility_scope/fixed_phase_tangents/persistent_phase/RESULTS.md)
