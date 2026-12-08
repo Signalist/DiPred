@@ -497,3 +497,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档首帧隐增广，追查后续场的跨原件效用
 
 保留 Native 物理顺序和相邻帧训练的动态证据。以首帧标量参照作为真实强点，保留数值圆柱的末段代价及实测翼型的组合参照。先在源原件分离有符号对齐和动作能量，检验合法观测能否预测何时后续场可以搬到新的物理设定。 [真实复放](utility_scope/staged_native_phase/RESULTS.md) · [推进条件](utility_scope/staged_native_phase/NEXT_TRANSFER.md)
+
+## 转向严格等量的源物理覆盖对照
+
+归档对当前后续场继续做逐段幅值标定，以及把 Native 差分简单拼到直接头的方案。登记已有数值训练缓存的 138 条去重原件。先用已登记的 472 个等量替换槽位，比较扩大数值圆柱与流固耦合覆盖和仅重抽已有源数据。原生发报、首帧及强标量参照冻结，独立确认未开启。 [可执行协议](utility_scope/staged_action_utility/COVERAGE_PROTOCOL.md)

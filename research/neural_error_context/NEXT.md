@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+互斥原件上的有符号净效用读出未超过强静态参照。五个旧几何的现有续场即使真值给出最佳非负幅值，整窗可达量也都不到 0.09%。相同容量的 Native 差分读出未稳定改善点预测。下一轮执行严格等量的地理和物理工况来源覆盖对照。在本轮目录运行 `source env.sh && OPENBLAS_NUM_THREADS=1 python -u preflight_sim_source.py && OPENBLAS_NUM_THREADS=1 python -u register_coverage_schedule.py` 可重建训练登记和已选槽位。 [本轮结果](utility_scope/staged_action_utility/RESULTS.md) · [下一项](utility_scope/staged_action_utility/COVERAGE_PROTOCOL.md)
+
 原生物理顺序在三个匹配重训中改善 lag1。实际相邻帧监督在旧复放四个几何降低 lag1，数值圆柱整窗增加 1.20%，新增场在五几何均未超过首帧标量参照。下一轮在未参与拟合的源原件上检验从合法过去估计带符号修正效用，保留冻结尺度和真实后续强参照。在本轮目录运行 `source env.sh && OPENBLAS_NUM_THREADS=1 python -u analyze_lag_fit.py && OPENBLAS_NUM_THREADS=1 python -u replay_opened_geometries.py` 可复核已归档结果。 [本轮结果](utility_scope/staged_native_phase/RESULTS.md) · [下一项](utility_scope/staged_native_phase/NEXT_TRANSFER.md)
 
 第 2 帧位置和首个跃迁可在热对流局部学习，剪切流的首跃迁仍退化。同容量纯历史下，完整 Native 的热对流优势几乎都来自融合基底。固定首帧和基底后，显式 Native 查询在两组热对流有 lag1 小幅改善，整窗区间跨零。下一轮保留这些强对照，只重训等能量错时序的后续查询。在本轮目录运行 `source env.sh && OPENBLAS_NUM_THREADS=1 python -u fit_crossed_queries.py && OPENBLAS_NUM_THREADS=1 python -u attribute_route.py` 复核目前可复现的对照。 [结果](utility_scope/early_residual_transition/RESULTS.md) · [下一对照](utility_scope/early_residual_transition/NEXT_NATIVE_ORDER.md)

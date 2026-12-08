@@ -591,3 +591,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 冻结发报上的物理顺序、lag1 监督与外部旧复放
 
 三种匹配重训支持带符号 Native 查询的正确物理顺序改善 lag1。直接监督实际预测的相邻帧变化在本域三面板和旧复放的四个几何改善 lag1。旧复放数值圆柱的整窗多错 1.20%，五几何均落后独立首帧加标量参照。固定已训练首帧隐状态的额外隐空间输入未超过已有强头。 [风险与强参照](utility_scope/staged_native_phase/RESULTS.md) · [旧复放原件配对](utility_scope/staged_native_phase/opened_geometries/paired.csv)
+
+## 后续场的组外符号效用与范围
+
+源预测器、效用读出和被评分原件三者分开的六次评分未支持有符号标定稳定超过静态和幅值参照。旧复放五几何对原有相邻帧后续场的离线最优非负缩放都仅能追回不到 0.09% 整窗 MSE。数值圆柱和实测流固耦合主要受方向失配限制。Native 按序速度差的离线可达空间在部分旧几何低于历史方向。 [组外结果](utility_scope/staged_action_utility/RESULTS.md) · [旧复放方向和能量](utility_scope/staged_action_utility/transfer_action/summary.csv)
