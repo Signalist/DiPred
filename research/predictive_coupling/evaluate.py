@@ -173,12 +173,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('mode',choices=['short','long','verify'])
     ap.add_argument('roles',nargs='*')
+    ap.add_argument('--protocol', choices=('A','B','both'), default='both')
     args = ap.parse_args()
     base = Bases() if args.mode != 'short' else None
     if args.mode == 'verify':
         verify(base)
     else:
-        for proto in 'AB':
+        for proto in ('AB' if args.protocol == 'both' else args.protocol):
             arms = models(proto)
             for role in args.roles or ROLES:
                 evaluate(base,proto,role,args.mode,arms)

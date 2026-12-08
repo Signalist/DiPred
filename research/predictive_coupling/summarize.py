@@ -83,9 +83,7 @@ def headroom():
             oracle_pct=100*(1-d.oracle.mean()/d.context.mean()),
             causal_pct=100*(1-d.actual.mean()/d.context.mean()),
             optimum_shared_scalar=d.target_dot_issued.sum()/d.issued_energy.sum(),
-            oracle_scalar_per_block_pct=100*(d.target_dot_issued.square()/d.issued_energy.clip(lower=1.e-30)).mean()/d.context.mean()
-              if hasattr(d.target_dot_issued,'square') else
-              100*(d.target_dot_issued**2/d.issued_energy.clip(lower=1.e-30)).mean()/d.context.mean(),
+            oracle_scalar_per_block_pct=100*(d.target_dot_issued**2/d.issued_energy.clip(lower=1.e-30)).mean()/d.context.mean(),
             oracle_scalar_shared_pct=100*(d.target_dot_issued.mean()**2/d.issued_energy.mean())/d.context.mean(),
             positive_direction=(d.target_dot_issued>0).mean()))
     pd.DataFrame(rows).to_csv(OUT/'headroom.csv',index=False)
