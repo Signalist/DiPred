@@ -737,3 +737,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 核验 Native 余量能否补足真实历史校正
 
 相位外的 Native 增量有过空间错位的同秩离线优势，但强历史的上限更高。数值追加激励的实测源零样本点结果从 Native 支持恶化 0.13%。下一步先固定真实源拟合历史方向加回点，用原来源组的完全组外历史误差生成训练标签，只保留 Native 在历史平面以外且能量预算尚未使用的分量。 [同物理时钟证据](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)
+
+
+## 检验剩余误差的局部空间表示
+
+保持实际历史校正点与同组同目标配对。比较按局部区域展开的相位外创新、同等秩及预算的空间错位方向与原全场压缩方向，统一剔除已发修正。先查局部空间是否有超出错位和纯历史的离线余量，再决定是否训练保留空间布局的读出。已开封旧数据只作开发，保留零新增主干采样。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Matched-energy ladder attribution shows better transport geometry at the field blend but less aligned residual on old Poitiers. A constrained three-ray model exhibits useful signed order against shifted support but does not outperform the actual lead-only phase readout or add a stable bounded orthogonal contribution.",
+  "phase": "Matched-clock non-phase Native directions retain offline room after a fitted history adjustment, but the rank-two global readout adds at most 0.27% and local Reynolds-out numerical coefficient fitting does not recover a 20-frame gain.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "The scoped numerical cylinder result stands. The new measured benefit is linked to supervised coverage. Old cross-facility, stronger measured-method, and matched-retraining comparisons limit the claim. New confirmation remains sealed."
   },
-  "next_experiment": "The common-clock, phase-orthogonal Native direction beats displaced Native offline but has lower oracle room than rank-matched history. Test whether its part outside the strong history-increment plane improves the actual history-corrected reference under the remaining joint full-grid budget. Use source-group out-of-fit history predictions, and retain the matched displaced and signed-support controls.",
+  "next_experiment": "Archive the global rank-two non-phase coefficient readout after history correction. On the identical frozen forecasts, test whether spatially distinct local innovation packets contain useful signed residual structure. Use the same joint RMS budget, the same rank and support in aligned and spatially displaced comparisons, and project away previously issued corrections before evaluating local and pooled directions. Run bounded development diagnostics before selecting a local neural state experiment. Keep the reserve sealed.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -786,42 +786,42 @@
     "signed_vs_strict_history_shear_pct": 1.57274
   },
   "rayleigh_member_extension": {
-     "status": "SOURCE_COVERAGE_GAIN_NATIVE_QUERY_LOCAL_SIGNED_UNCONFIRMED",
-     "report": "utility_scope/rayleigh_member_extension/RESULTS.md",
-     "seeds": [
-       42,
-       7,
-       109
-     ],
-     "added_original_members": 30,
-     "added_source_windows": 120,
-     "optimizer_updates": 15840,
-     "new_native_denoises": 484,
-     "source_cache_native_denoises": 480,
+    "status": "SOURCE_COVERAGE_GAIN_NATIVE_QUERY_LOCAL_SIGNED_UNCONFIRMED",
+    "report": "utility_scope/rayleigh_member_extension/RESULTS.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "added_original_members": 30,
+    "added_source_windows": 120,
+    "optimizer_updates": 15840,
+    "new_native_denoises": 484,
+    "source_cache_native_denoises": 480,
     "next_shear_originals": 8,
     "next_shear_windows": 76,
-     "new_confirmation_opened": 0,
-     "full_signed_expansion_mse_pct": {
-       "canonical": 4.002,
-       "activity": 2.446,
-       "shear": -5.6088
-     },
-     "full_motion_expansion_mse_pct": {
-       "canonical": 4.0618,
-       "activity": 2.7227,
-       "shear": -1.8503
-     },
-     "native_vs_history_query_at_ridge_mse_pct": {
-       "canonical": 1.168,
-       "activity": 0.8149,
-       "shear": -4.4858
-     },
-     "signed_timing_interaction_vs_ridge_pp": {
-       "canonical": 0.0191,
-       "activity": 0.2203,
-       "shear": -0.6106
-     }
-   },
+    "new_confirmation_opened": 0,
+    "full_signed_expansion_mse_pct": {
+      "canonical": 4.002,
+      "activity": 2.446,
+      "shear": -5.6088
+    },
+    "full_motion_expansion_mse_pct": {
+      "canonical": 4.0618,
+      "activity": 2.7227,
+      "shear": -1.8503
+    },
+    "native_vs_history_query_at_ridge_mse_pct": {
+      "canonical": 1.168,
+      "activity": 0.8149,
+      "shear": -4.4858
+    },
+    "signed_timing_interaction_vs_ridge_pp": {
+      "canonical": 0.0191,
+      "activity": 0.2203,
+      "shear": -0.6106
+    }
+  },
   "rayleigh_source_coverage": {
     "status": "ARCHIVE_PARAMETER_MATCHING_KEEP_MEMBER_DIVERSITY_DOSE",
     "report": "utility_scope/rayleigh_source_coverage/RESULTS.md",
@@ -1023,7 +1023,7 @@
     },
     "signed_donor_integrated_vs_direct_step240_pct": {
       "measured": -1.52642,
-      "numerical": -0.75260
+      "numerical": -0.7526
     },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
@@ -1079,13 +1079,28 @@
     "prediction_step_s": 0.04,
     "matched_sources_per_medium": 37,
     "held_originals_per_medium": 16,
-    "observed_phase_vs_auxiliary_pct": {"measured": 2.96822, "numerical": 2.05339},
-    "observed_local_motion_vs_static_convex_pct": {"measured": 15.07039, "numerical": 7.76888},
+    "observed_phase_vs_auxiliary_pct": {
+      "measured": 2.96822,
+      "numerical": 2.05339
+    },
+    "observed_local_motion_vs_static_convex_pct": {
+      "measured": 15.07039,
+      "numerical": 7.76888
+    },
     "neural_parameters_per_head": 22426,
     "neural_training_updates": 2880,
-    "phase_vs_frozen_blend_240_pct": {"measured": -0.695183, "numerical": -0.036787},
-    "motion_adaptation_vs_same_aux_center_pct": {"measured": 0.568160, "numerical": 0.844156},
-    "motion_adaptation_vs_frozen_blend_pct": {"measured": 0.028180, "numerical": -0.044578},
+    "phase_vs_frozen_blend_240_pct": {
+      "measured": -0.695183,
+      "numerical": -0.036787
+    },
+    "motion_adaptation_vs_same_aux_center_pct": {
+      "measured": 0.56816,
+      "numerical": 0.844156
+    },
+    "motion_adaptation_vs_frozen_blend_pct": {
+      "measured": 0.02818,
+      "numerical": -0.044578
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1093,14 +1108,26 @@
     "status": "EXACT_MIXTURE_ATTRIBUTION_AND_LOW_COEFFICIENT_RECOVERY",
     "report": "utility_scope/material_innovation/vorticity_balance/blend_momentum_interaction/RESULTS.md",
     "max_velocity_identity_error": 1.7596601259439734e-16,
-    "blend_momentum_vs_linear_held_pct": {"measured": 0.00020, "numerical": 0.00361},
-    "offline_two_endpoint_reach_held_pct": {"measured": 8.00987, "numerical": 11.06586},
+    "blend_momentum_vs_linear_held_pct": {
+      "measured": 0.0002,
+      "numerical": 0.00361
+    },
+    "offline_two_endpoint_reach_held_pct": {
+      "measured": 8.00987,
+      "numerical": 11.06586
+    },
     "reader_seed": 42,
     "reader_parameters": 16106,
     "reader_updates": 2880,
     "reader_smoke_updates": 32,
-    "reader_vs_frozen_blend_240_pct": {"measured": 0.053473, "numerical": 0.137936},
-    "reader_coefficient_cosine_range": [0.042028, 0.221209],
+    "reader_vs_frozen_blend_240_pct": {
+      "measured": 0.053473,
+      "numerical": 0.137936
+    },
+    "reader_coefficient_cosine_range": [
+      0.042028,
+      0.221209
+    ],
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1111,21 +1138,45 @@
     "seed": 42,
     "total_updates": 3600,
     "source_audit_updates": 40,
-    "observed_flux_vs_frozen_blend_240_pct": {"measured": -0.712669, "numerical": -0.125622},
+    "observed_flux_vs_frozen_blend_240_pct": {
+      "measured": -0.712669,
+      "numerical": -0.125622
+    },
     "max_same_weight_velocity_change_over_correction_power_pct": 0.5711,
-    "offline_signed_native_subfilter_reach_pct": {"measured": 2.33690, "numerical": 3.41414},
-    "offline_signed_native_resolved_reach_pct": {"measured": 3.17594, "numerical": 5.23328},
-    "offline_signed_history_resolved_reach_pct": {"measured": 2.59185, "numerical": 8.80290},
-    "offline_signed_blend_resolved_reach_pct": {"measured": 5.63575, "numerical": 8.85474},
+    "offline_signed_native_subfilter_reach_pct": {
+      "measured": 2.3369,
+      "numerical": 3.41414
+    },
+    "offline_signed_native_resolved_reach_pct": {
+      "measured": 3.17594,
+      "numerical": 5.23328
+    },
+    "offline_signed_history_resolved_reach_pct": {
+      "measured": 2.59185,
+      "numerical": 8.8029
+    },
+    "offline_signed_blend_resolved_reach_pct": {
+      "measured": 5.63575,
+      "numerical": 8.85474
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
   "observation_centered_state": {
     "status": "FIXED_PHYSICAL_STATE_FAILED_ON_SOURCE_AND_HELD",
     "report": "utility_scope/material_innovation/vorticity_balance/observation_centered_state/RESULTS.md",
-    "ridge_centered_vs_frozen_blend_held_pct": {"measured": -102.276966, "numerical": -436.364033},
-    "least_squares_centered_vs_frozen_blend_source_pct": {"measured": -87.353, "numerical": -516.457},
-    "least_squares_centered_vs_frozen_blend_held_pct": {"measured": -96.560265, "numerical": -410.475466},
+    "ridge_centered_vs_frozen_blend_held_pct": {
+      "measured": -102.276966,
+      "numerical": -436.364033
+    },
+    "least_squares_centered_vs_frozen_blend_source_pct": {
+      "measured": -87.353,
+      "numerical": -516.457
+    },
+    "least_squares_centered_vs_frozen_blend_held_pct": {
+      "measured": -96.560265,
+      "numerical": -410.475466
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1135,8 +1186,14 @@
     "seed": 42,
     "parameters_per_head": 22566,
     "total_updates": 2880,
-    "exchange_vs_frozen_blend_240_pct": {"measured": -0.461819, "numerical": 0.119239},
-    "exchange_vs_parallel_240_pct": {"measured": -0.0846, "numerical": -0.0733},
+    "exchange_vs_frozen_blend_240_pct": {
+      "measured": -0.461819,
+      "numerical": 0.119239
+    },
+    "exchange_vs_parallel_240_pct": {
+      "measured": -0.0846,
+      "numerical": -0.0733
+    },
     "online_parity_tested": true,
     "online_evidence": "utility_scope/material_innovation/vorticity_balance/learned_state_exchange/online_verification/receipt.json",
     "training_and_scoring_native_denoises": 0,
@@ -1146,10 +1203,20 @@
   "physical_support_age": {
     "status": "NO_STABLE_AGE_OR_SIGNED_GAIN",
     "report": "utility_scope/material_innovation/vorticity_balance/physical_support_age/RESULTS.md",
-    "source_matched_windows_by_fold": [208, 196, 188],
+    "source_matched_windows_by_fold": [
+      208,
+      196,
+      188
+    ],
     "held_matched_windows_each_medium": 32,
-    "recent_vs_earlier_whole_window_pct": {"measured": -0.0439, "numerical": 0.0910},
-    "recent_vs_equal_energy_motion_whole_window_pct": {"measured": -0.0324, "numerical": 0.0975},
+    "recent_vs_earlier_whole_window_pct": {
+      "measured": -0.0439,
+      "numerical": 0.091
+    },
+    "recent_vs_equal_energy_motion_whole_window_pct": {
+      "measured": -0.0324,
+      "numerical": 0.0975
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1157,10 +1224,22 @@
     "status": "SHARED_TARGET_IDENTITY_VERIFIED_ABSOLUTE_ROLLOUT_FAILED",
     "report": "utility_scope/material_innovation/vorticity_balance/common_innovation_target/RESULTS.md",
     "shared_interval_s": 0.04,
-    "rate_innovation_cosine": {"measured": 0.85589947, "numerical": 0.60397122},
-    "direct_vs_frozen_blend_pct": {"measured": -1.086088, "numerical": 0.066575},
-    "residual_rollout_vs_frozen_blend_pct": {"measured": -1.099924, "numerical": -0.155042},
-    "absolute_rollout_vs_frozen_blend_pct": {"measured": -112.427955, "numerical": -486.824492},
+    "rate_innovation_cosine": {
+      "measured": 0.85589947,
+      "numerical": 0.60397122
+    },
+    "direct_vs_frozen_blend_pct": {
+      "measured": -1.086088,
+      "numerical": 0.066575
+    },
+    "residual_rollout_vs_frozen_blend_pct": {
+      "measured": -1.099924,
+      "numerical": -0.155042
+    },
+    "absolute_rollout_vs_frozen_blend_pct": {
+      "measured": -112.427955,
+      "numerical": -486.824492
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1171,11 +1250,26 @@
     "primary_updates": 2880,
     "zero_mean_retrain_updates": 1440,
     "recentered_retrain_updates": 1440,
-    "driven_vs_frozen_blend_paired_pct": {"measured": -0.60523, "numerical": 0.03060},
-    "short_cadence_one_step_native_innovation_gain_pct": {"measured": 6.44653, "numerical": 4.72397},
-    "one_step_fit_free_rollout_vs_blend_pct": {"measured": -5.4725, "numerical": -2.4089},
-    "full_rollout_fit_vs_blend_pct": {"measured": -1.13160, "numerical": 0.29920},
-    "recentered_vs_frozen_blend_paired_pct": {"measured": -0.5113, "numerical": 0.1708},
+    "driven_vs_frozen_blend_paired_pct": {
+      "measured": -0.60523,
+      "numerical": 0.0306
+    },
+    "short_cadence_one_step_native_innovation_gain_pct": {
+      "measured": 6.44653,
+      "numerical": 4.72397
+    },
+    "one_step_fit_free_rollout_vs_blend_pct": {
+      "measured": -5.4725,
+      "numerical": -2.4089
+    },
+    "full_rollout_fit_vs_blend_pct": {
+      "measured": -1.1316,
+      "numerical": 0.2992
+    },
+    "recentered_vs_frozen_blend_paired_pct": {
+      "measured": -0.5113,
+      "numerical": 0.1708
+    },
     "recentered_vs_parallel_dynamic_numerical_pct": 0.1252,
     "new_native_denoises_for_training_or_scores": 0,
     "new_confirmation_opened": 0
@@ -1184,10 +1278,22 @@
     "status": "INITIALIZATION_AND_FREE_ROLLOUT_BOTTLENECK_SEPARATED",
     "report": "utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md",
     "windows_per_medium": 64,
-    "oracle_previous_spatial_vs_blend_frames_2_20_pct": {"measured": 55.562177, "numerical": 69.088099},
-    "oracle_every_four_vs_blend_frames_2_20_pct": {"measured": 39.25143, "numerical": 48.09425},
-    "oracle_true_initial_vs_blend_frames_2_20_pct": {"measured": -0.545408, "numerical": -3.541694},
-    "legal_initial_vs_blend_frames_2_20_pct": {"measured": -0.203537, "numerical": -0.477710},
+    "oracle_previous_spatial_vs_blend_frames_2_20_pct": {
+      "measured": 55.562177,
+      "numerical": 69.088099
+    },
+    "oracle_every_four_vs_blend_frames_2_20_pct": {
+      "measured": 39.25143,
+      "numerical": 48.09425
+    },
+    "oracle_true_initial_vs_blend_frames_2_20_pct": {
+      "measured": -0.545408,
+      "numerical": -3.541694
+    },
+    "legal_initial_vs_blend_frames_2_20_pct": {
+      "measured": -0.203537,
+      "numerical": -0.47771
+    },
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   },
@@ -1198,9 +1304,18 @@
     "updates": 2880,
     "boundary_retrain_updates": 1440,
     "head_parameters": 24026,
-    "latent_vs_frozen_blend_paired_pct": {"measured": -0.12374, "numerical": 0.50931},
-    "latent_vs_physical_paired_pct": {"measured": -0.01114, "numerical": 0.02936},
-    "latent_boundary_change_first_lead_pct": {"measured": -0.07724, "numerical": -0.68883},
+    "latent_vs_frozen_blend_paired_pct": {
+      "measured": -0.12374,
+      "numerical": 0.50931
+    },
+    "latent_vs_physical_paired_pct": {
+      "measured": -0.01114,
+      "numerical": 0.02936
+    },
+    "latent_boundary_change_first_lead_pct": {
+      "measured": -0.07724,
+      "numerical": -0.68883
+    },
     "new_native_denoises_for_training_or_scores": 0,
     "new_confirmation_opened": 0
   },
@@ -1208,15 +1323,33 @@
     "status": "SUPPORT_STATE_SCREEN_FAILED_NUMERICAL_BLEND_BENCHMARK_IMPROVED",
     "report": "utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md",
     "windows_per_medium": 64,
-    "sources_per_fold_both_media": [72, 72, 96],
-    "seeds": [42],
+    "sources_per_fold_both_media": [
+      72,
+      72,
+      96
+    ],
+    "seeds": [
+      42
+    ],
     "updates": 1440,
     "head_parameters": 24102,
-    "residual_outside_span_pct": {"measured": 90.414624, "numerical": 74.698266},
-    "signed_vs_matched_motion_paired_pct": {"measured": 0.039937, "numerical": 0.040478},
-    "signed_vs_dipred_frozen_paired_pct": {"measured": -1.51898, "numerical": -0.62053},
+    "residual_outside_span_pct": {
+      "measured": 90.414624,
+      "numerical": 74.698266
+    },
+    "signed_vs_matched_motion_paired_pct": {
+      "measured": 0.039937,
+      "numerical": 0.040478
+    },
+    "signed_vs_dipred_frozen_paired_pct": {
+      "measured": -1.51898,
+      "numerical": -0.62053
+    },
     "source_blend_vs_numerical_pure_history_paired_pct": 2.694941,
-    "band_oracle_extra_vs_source_blend_absolute_risk_pct": {"measured": 1.197903, "numerical": 2.353684},
+    "band_oracle_extra_vs_source_blend_absolute_risk_pct": {
+      "measured": 1.197903,
+      "numerical": 2.353684
+    },
     "new_native_denoises_for_training_or_scores": 0,
     "verified_single_issue_denoises_per_window": 4,
     "new_confirmation_opened": 0
@@ -1226,13 +1359,21 @@
     "report": "utility_scope/material_innovation/vorticity_balance/physical_medium_alignment/RESULTS.md",
     "conditions": 16,
     "windows_per_medium": 64,
-    "matched_source_windows_per_fold": [36, 36, 48],
-    "seeds": [42, 7, 109],
+    "matched_source_windows_per_fold": [
+      36,
+      36,
+      48
+    ],
+    "seeds": [
+      42,
+      7,
+      109
+    ],
     "updates": 8640,
     "piv_trained_vs_measured_expert_pct": -2.661406,
     "cfd_trained_vs_numerical_expert_pct": 10.625639,
     "cfd_trained_vs_strong_numerical_orthogonal_pct": -22.499393,
-    "mixed_vs_measured_expert_pct": -3.090420,
+    "mixed_vs_measured_expert_pct": -3.09042,
     "mixed_vs_numerical_expert_pct": 8.018448,
     "mixed_signed_vs_motion_measured_pct": -0.049153,
     "mixed_signed_vs_motion_numerical_pct": -0.036678,
@@ -1257,12 +1398,15 @@
       "learned_updates": 21600,
       "main_step": 480,
       "vs_expert_mixture_pct": -0.275987,
-      "vs_expert_mixture_group_interval_pct": [-0.935041, 0.645635],
+      "vs_expert_mixture_group_interval_pct": [
+        -0.935041,
+        0.645635
+      ],
       "vs_matched_motion_query_pct": 0.301129,
       "vs_wrong_window_native_pct": 0.437754,
       "vs_matched_motion_support_pct": -0.104531,
       "first_five_vs_p_pct": -8.512571,
-      "last_five_vs_p_pct": 1.596000,
+      "last_five_vs_p_pct": 1.596,
       "exact_output_space_oracle_pct": 35.978426,
       "online_audit_denoises": 8,
       "new_confirmation_opened": 0
@@ -1292,10 +1436,10 @@
     "report": "utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md",
     "files": 8,
     "windows": 32,
-    "observed_tail_vs_reverse_spatial_pct": 32.39560,
+    "observed_tail_vs_reverse_spatial_pct": 32.3956,
     "observed_tail_vs_last_observed_pct": -61.39813,
     "full_mse_gain_pct": -0.001688,
-    "unbounded_signed_ceiling_pct": 0.010250,
+    "unbounded_signed_ceiling_pct": 0.01025,
     "active_band_share_pct": 2.8858,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
@@ -1322,10 +1466,13 @@
       "represented_reynolds_groups": 4,
       "group_held": false,
       "vs_expert_mixture_pct": 0.209096,
-      "group_interval_pct": [-0.093334, 0.595035],
+      "group_interval_pct": [
+        -0.093334,
+        0.595035
+      ],
       "vs_fixed_oscillator_pct": -0.048825,
-      "vs_matched_motion_pct": 0.004080,
-      "fixed_activity_vs_fixed_ordered_pct": 0.060990,
+      "vs_matched_motion_pct": 0.00408,
+      "fixed_activity_vs_fixed_ordered_pct": 0.06099,
       "nominal_neural_vs_ordered_neural_pct": 0.126758,
       "new_native_denoises": 128,
       "new_confirmation_opened": 0
@@ -1342,7 +1489,7 @@
     "reverse_cross_block_vs_p_pct": -0.09695,
     "forward_signed_history_vs_p_pct": -0.12754,
     "local_hindsight_probe_motion_pct": 4.41308,
-    "propagated_held_vs_p_pct": -0.15010,
+    "propagated_held_vs_p_pct": -0.1501,
     "propagated_held_first_vs_p_pct": -5.39651,
     "propagated_held_vs_raw_motion_pct": 0.09867,
     "propagated_held_vs_free_pct": 0.02698,
@@ -1359,8 +1506,11 @@
     "new_confirmation_opened": 0,
     "additional_batched_reverse_passes": 1,
     "batch_reverse_ms": 27.6246,
-    "native_max_parity_rms_m_s": 2.04611e-8,
-    "observed_other_lead_energy_fraction_range": [0.69695, 0.71888]
+    "native_max_parity_rms_m_s": 2.04611e-08,
+    "observed_other_lead_energy_fraction_range": [
+      0.69695,
+      0.71888
+    ]
   },
   "coherent_phase_state": {
     "report": "utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md",
@@ -1370,11 +1520,14 @@
     "new_native_denoises": 8,
     "new_confirmation_opened": 0,
     "measured_full_vs_experts_pct": -0.012579,
-    "measured_first_vs_experts_pct": 0.29300,
+    "measured_first_vs_experts_pct": 0.293,
     "measured_full_vs_coarse_direct_pct": 0.000984,
     "measured_lag1_block_boundary_vs_experts_pct": -0.685453,
     "measured_lag1_inside_block_vs_experts_pct": -0.111486,
-    "recent_one_lead_phase_to_future_target_cosine_by_cadence": [-0.0324, 0.0840]
+    "recent_one_lead_phase_to_future_target_cosine_by_cadence": [
+      -0.0324,
+      0.084
+    ]
   },
   "broad_mixture_measured_coverage": {
     "report": "utility_scope/material_innovation/vorticity_balance/broad_mixture_measured_coverage/RESULTS.md",
@@ -1383,7 +1536,11 @@
     "updates": 5760,
     "new_native_denoises": 8,
     "new_confirmation_opened": 0,
-    "measured_added_originals_by_fold": [22, 21, 19],
+    "measured_added_originals_by_fold": [
+      22,
+      21,
+      19
+    ],
     "measured_wide_vs_experts_pct": 0.051485,
     "measured_wide_vs_direct_pct": 0.034258,
     "measured_matched_vs_legacy_pct": -0.13175,
@@ -1401,8 +1558,12 @@
     "new_confirmation_opened": 0,
     "measured_dense_vs_p_pct": 0.074104,
     "measured_dense_vs_same_density_direct_pct": 0.035255,
-    "measured_dense_by_context_interaction_pct": 0.05380,
-    "measured_replaced_draw_ratio": [0.22604, 0.23542, 0.26458],
+    "measured_dense_by_context_interaction_pct": 0.0538,
+    "measured_replaced_draw_ratio": [
+      0.22604,
+      0.23542,
+      0.26458
+    ],
     "captured_original_replays": 128,
     "development_windows_preissued_for_next_round": 240,
     "new_native_denoises": 1480
@@ -1417,7 +1578,10 @@
     "measured_vs_experts_pct": -0.24642,
     "measured_vs_free_pct": 0.17481,
     "measured_vs_rotated_pct": 0.10108,
-    "measured_phase_coefficient_cosine_by_cadence": [0.01589, 0.02506]
+    "measured_phase_coefficient_cosine_by_cadence": [
+      0.01589,
+      0.02506
+    ]
   },
   "bidirectional_observed_error": {
     "report": "utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md",
@@ -1439,9 +1603,15 @@
     "new_native_denoises": 8,
     "new_confirmation_opened": 0,
     "seed": 42,
-    "numerical_internal_vs_span_mse_pct": [1.7353, 2.2733],
-    "numerical_internal_vs_physical_stage_mse_pct": [0.0048, 0.1721],
-    "measured_internal_vs_experts_mse_pct": -5.1050,
+    "numerical_internal_vs_span_mse_pct": [
+      1.7353,
+      2.2733
+    ],
+    "numerical_internal_vs_physical_stage_mse_pct": [
+      0.0048,
+      0.1721
+    ],
+    "measured_internal_vs_experts_mse_pct": -5.105,
     "measured_internal_vs_physical_stage_mse_pct": -0.0461,
     "measured_internal_vs_stages_energy_mse_pct": -0.1886
   },
@@ -1453,13 +1623,19 @@
     "new_native_denoises": 8,
     "new_confirmation_opened": 0,
     "status": "ARCHIVE",
-    "numerical_exact_vs_span_mse_pct": [0.723765, 1.187317],
+    "numerical_exact_vs_span_mse_pct": [
+      0.723765,
+      1.187317
+    ],
     "measured_exact_vs_span_mse_pct": -0.241603,
     "measured_exact_vs_experts_mse_pct": -4.649434,
     "measured_exact_vs_parallel_mse_pct": -0.001847,
     "measured_adjacent_vs_span_mse_pct": -0.035974,
     "measured_future_assisted_decoder_range_pct": 28.374,
-    "numerical_future_assisted_decoder_range_pct": [24.281, 25.663]
+    "numerical_future_assisted_decoder_range_pct": [
+      24.281,
+      25.663
+    ]
   },
   "supervised_residual_state": {
     "report": "utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md",
@@ -1468,10 +1644,13 @@
     "new_native_denoises": 16,
     "new_confirmation_opened": 0,
     "seed": 42,
-    "measured_state_supervised_vs_issued_pct": 0.04160,
+    "measured_state_supervised_vs_issued_pct": 0.0416,
     "measured_state_supervised_vs_current_pct": 0.00024,
     "measured_fixed_coefficient_lag_state_pct": 0.00497,
-    "numerical_free_terminal_increment_pct_range": [0.79141, 0.98120],
+    "numerical_free_terminal_increment_pct_range": [
+      0.79141,
+      0.9812
+    ],
     "measured_free_terminal_increment_pct": -0.14194,
     "poitiers_free_terminal_increment_vs_issued_pct": -0.14198
   },
@@ -1480,17 +1659,37 @@
     "auxiliary_updates": 960,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0,
-    "measured_auxiliary_mse_reduction_pct": [52.623386, 59.594311, 67.06189],
+    "measured_auxiliary_mse_reduction_pct": [
+      52.623386,
+      59.594311,
+      67.06189
+    ],
     "future_predictor_status": "three_seed_core_and_subspace_attribution_complete",
     "forecast_updates": 28800,
     "forecast_new_native_denoises": 8,
-    "forecast_seeds": [42, 7, 109],
+    "forecast_seeds": [
+      42,
+      7,
+      109
+    ],
     "measured_signed_vs_issued_pct": -4.60005,
     "measured_signed_vs_disagreement_pct": 0.08892,
-    "numerical_signed_vs_issued_pct": [16.22076, 20.28161],
-    "numerical_seed42_span_vs_issued_pct": [21.81885, 25.25714],
-    "numerical_orthogonal_addition_vs_span_pct": [1.32305, 1.92132],
-    "numeric_demeaned_orthogonal_dynamic_pct": [0.62598, 1.22539],
+    "numerical_signed_vs_issued_pct": [
+      16.22076,
+      20.28161
+    ],
+    "numerical_seed42_span_vs_issued_pct": [
+      21.81885,
+      25.25714
+    ],
+    "numerical_orthogonal_addition_vs_span_pct": [
+      1.32305,
+      1.92132
+    ],
+    "numeric_demeaned_orthogonal_dynamic_pct": [
+      0.62598,
+      1.22539
+    ],
     "measured_span_pct": -4.39623,
     "measured_orthogonal_dynamic_pct": -0.31299
   },
@@ -1544,9 +1743,15 @@
     "mixed_native_strict_broader_middle_gain_percent": 4.3242,
     "shared_recurrent_vs_parallel_broader_middle_percent": -0.104653,
     "real_observed_short_windows": 336,
-    "matched_budget_updates": [480, 960],
+    "matched_budget_updates": [
+      480,
+      960
+    ],
     "long_budget_original_endpoint_vs_source_percent": 1.261393,
-    "long_budget_original_endpoint_source_group_ci": [-0.22536, 1.594972],
+    "long_budget_original_endpoint_source_group_ci": [
+      -0.22536,
+      1.594972
+    ],
     "long_budget_broader_middle_signed_vs_blank_percent": 0.390869,
     "completed_training_updates_including_prefix_replay": 79200,
     "max_live_prediction_rms_m_s": 6.359891358442837e-06,
@@ -1627,11 +1832,14 @@
     "observed_fine_past_full20_gain_over_midpoint_percent": 0.019,
     "next_archive_fit_issues": 31,
     "next_archive_held_issues": 15,
-    "next_archive_abs_final_native_difference_m_s": 1.79e-7,
+    "next_archive_abs_final_native_difference_m_s": 1.79e-07,
     "results": "utility_scope/residual_analogues/neural/fine_detail/RESULTS.md"
   },
   "measured_band_and_grid_contrast": {
-    "training_windows": [93, 961],
+    "training_windows": [
+      93,
+      961
+    ],
     "development_originals": 15,
     "staggered_midpoint_gain_over_simple_percent": 3.47,
     "staggered_midpoint_gain_over_ordinary_percent": 1.97,
@@ -1644,7 +1852,10 @@
     "collocated_sampling": "utility_scope/residual_analogues/neural/sampling_diagnostics/RESULTS.md"
   },
   "local_frame_and_auxiliary": {
-    "training_files_by_stage": [31, 28],
+    "training_files_by_stage": [
+      31,
+      28
+    ],
     "development_files": 15,
     "strain_transition_mse_gain_over_matched_motion_percent": 2.21,
     "strain_transition_gain_over_simple_percent": -2.73,
@@ -1658,7 +1869,20 @@
   "observed_clock_bridge": {
     "training_files": 31,
     "development_files": 15,
-    "overlapping_observed_prefixes": [[6, 8], [10, 12], [14, 16]],
+    "overlapping_observed_prefixes": [
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        14,
+        16
+      ]
+    ],
     "state_dimension": 24,
     "held_full_window_mse_gain_percent": -0.14,
     "held_first_frame_mse_gain_percent": 3.68,
@@ -1667,7 +1891,11 @@
   "latest_measured_phase": {
     "training_files": 31,
     "development_files": 15,
-    "seeds": [42, 7, 109],
+    "seeds": [
+      42,
+      7,
+      109
+    ],
     "matched_models": 5,
     "updates_per_fit": 720,
     "oracle_full20_gain_percent": 6.97,
@@ -1682,10 +1910,13 @@
     "matched_training_files": 31,
     "held_original_files": 15,
     "exact_common_target_frames": 1288,
-    "steps": [360, 720],
+    "steps": [
+      360,
+      720
+    ],
     "active_seed": 42,
     "transition_improvement_over_repeat_at_360_percent": 3.27,
-    "transition_mse_increase_over_simple_at_720_percent": 7.40,
+    "transition_mse_increase_over_simple_at_720_percent": 7.4,
     "staggered_mse_increase_over_simple_at_720_percent": 5.04,
     "independent_confirmation_opened": 0,
     "results": "utility_scope/residual_analogues/neural/shared_target/RESULTS.md"
@@ -3184,33 +3415,33 @@
     "independent_confirmation_opened": 0,
     "disposition": "FREEZE_SCOPED_CALIBRATED_BENCHMARK_AND_TEST_TRANSFER"
   },
-    "calibrated_cylinder_transfer": {
-      "files": 13,
-      "reynolds_groups": 7,
-      "windows": 52,
-      "seeds": [
-        42,
-        7,
-        109
-      ],
-      "native_window_denoises": 208,
-      "training_updates": 0,
-      "exact_content_matches": 0,
-      "gain_vs_spatial_pct": 12.255263,
-      "gain_vs_parallel_pct": 3.451169,
-      "gain_vs_history_query_pct": 4.355317,
-      "parallel_gain_by_dt_pct": {
-        "0.02": 7.704,
-        "0.04": 0.559
-      },
-      "common_time_parallel_gain_by_dt_pct": {
-        "0.02": 7.596,
-        "0.04": 1.102
-      },
-      "independent_confirmation_opened": 0,
-      "disposition": "REPLICATED_WITHIN_FACILITY_TEST_OBSERVATION_CADENCE_AND_SPAN",
-      "receipt": "utility_scope/material_innovation/vorticity_balance/calibrated_transfer/score.json"
+  "calibrated_cylinder_transfer": {
+    "files": 13,
+    "reynolds_groups": 7,
+    "windows": 52,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "native_window_denoises": 208,
+    "training_updates": 0,
+    "exact_content_matches": 0,
+    "gain_vs_spatial_pct": 12.255263,
+    "gain_vs_parallel_pct": 3.451169,
+    "gain_vs_history_query_pct": 4.355317,
+    "parallel_gain_by_dt_pct": {
+      "0.02": 7.704,
+      "0.04": 0.559
     },
+    "common_time_parallel_gain_by_dt_pct": {
+      "0.02": 7.596,
+      "0.04": 1.102
+    },
+    "independent_confirmation_opened": 0,
+    "disposition": "REPLICATED_WITHIN_FACILITY_TEST_OBSERVATION_CADENCE_AND_SPAN",
+    "receipt": "utility_scope/material_innovation/vorticity_balance/calibrated_transfer/score.json"
+  },
   "cylinder_sampling_and_clock": {
     "receipt": "utility_scope/material_innovation/vorticity_balance/sampling_context/results/receipt.json",
     "matched_fixed_receipt": "utility_scope/material_innovation/vorticity_balance/sampling_context/fixed_results/receipt.json",
@@ -4140,7 +4371,10 @@
     "seed": 42,
     "training_updates": 11520,
     "fit_count": 24,
-    "checkpoints": [160, 480],
+    "checkpoints": [
+      160,
+      480
+    ],
     "expanded_model_fold": 0,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0,
@@ -4156,9 +4390,18 @@
     "training_updates": 0,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0,
-    "strict_history_move_over_anchor_common_old_expanded": [0.188377, 0.175184],
-    "strict_history_move_over_anchor_residual_old_expanded": [0.656924, 0.643703],
-    "strict_history_mse_increase_common_old_expanded_pct": [4.88709, 5.17925]
+    "strict_history_move_over_anchor_common_old_expanded": [
+      0.188377,
+      0.175184
+    ],
+    "strict_history_move_over_anchor_residual_old_expanded": [
+      0.656924,
+      0.643703
+    ],
+    "strict_history_mse_increase_common_old_expanded_pct": [
+      4.88709,
+      5.17925
+    ]
   },
   "piv_training_window_density": {
     "results": "utility_scope/material_innovation/vorticity_balance/source_window_density/RESULTS.md",
@@ -4169,13 +4412,35 @@
     "new_native_denoises_online_audit": 8,
     "new_confirmation_opened": 0,
     "training_updates": 36000,
-    "seeds": [42, 7, 109],
-    "original_expanded_more_windows_vs_old_pct": [6.20936, 13.53757],
-    "original_expanded_vs_frozen_point_pct": [5.13163, 6.27603],
-    "original_expanded_vs_simple_pct": [42.42472, 34.02811],
-    "original_expanded_vs_no_hindcast_pct": [0.10187, -0.02642],
-    "original_expanded_native_query_fixed_point_pct": [0.193465, -0.005166],
-    "original_expanded_four_state_vs_parallel_no_hindcast_pct_seed42": [-0.510443, 0.177192]
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "original_expanded_more_windows_vs_old_pct": [
+      6.20936,
+      13.53757
+    ],
+    "original_expanded_vs_frozen_point_pct": [
+      5.13163,
+      6.27603
+    ],
+    "original_expanded_vs_simple_pct": [
+      42.42472,
+      34.02811
+    ],
+    "original_expanded_vs_no_hindcast_pct": [
+      0.10187,
+      -0.02642
+    ],
+    "original_expanded_native_query_fixed_point_pct": [
+      0.193465,
+      -0.005166
+    ],
+    "original_expanded_four_state_vs_parallel_no_hindcast_pct_seed42": [
+      -0.510443,
+      0.177192
+    ]
   },
   "piv_equal_window_time_factor": {
     "results": "utility_scope/material_innovation/vorticity_balance/training_window_factor/RESULTS.md",
@@ -4183,11 +4448,27 @@
     "new_training_updates": 12960,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0,
-    "seeds": [42, 7, 109],
-    "old_expanded_mixed_vs_edge_pct": [-0.550442, 9.018571],
-    "old_expanded_six_vs_edge_pct": [5.50414, 12.024358],
-    "old_expanded_global_scale_gap_closed_pct": [79.108, 78.695],
-    "old_expanded_calibrated_two_vs_six_pct": [-1.533821, -0.662274]
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "old_expanded_mixed_vs_edge_pct": [
+      -0.550442,
+      9.018571
+    ],
+    "old_expanded_six_vs_edge_pct": [
+      5.50414,
+      12.024358
+    ],
+    "old_expanded_global_scale_gap_closed_pct": [
+      79.108,
+      78.695
+    ],
+    "old_expanded_calibrated_two_vs_six_pct": [
+      -1.533821,
+      -0.662274
+    ]
   },
   "piv_ordered_native_after_strong_history": {
     "results": "utility_scope/material_innovation/vorticity_balance/ordered_native_residual/RESULTS.md",
@@ -4196,9 +4477,18 @@
     "updates_crossfit_and_valid_main": 10080,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0,
-    "old_expanded_vs_history_pct": [-2.434671, -1.860725],
-    "old_expanded_vs_current_query_pct": [0.123628, 0.034342],
-    "old_expanded_vs_reversed_query_pct": [-0.358833, -0.892206]
+    "old_expanded_vs_history_pct": [
+      -2.434671,
+      -1.860725
+    ],
+    "old_expanded_vs_current_query_pct": [
+      0.123628,
+      0.034342
+    ],
+    "old_expanded_vs_reversed_query_pct": [
+      -0.358833,
+      -0.892206
+    ]
   },
   "numerical_training_window_density": {
     "results": "utility_scope/material_innovation/vorticity_balance/numerical_window_density/RESULTS.md",
@@ -4421,7 +4711,10 @@
     ],
     "complete_training_updates": 59520,
     "rejected_training_updates": 480,
-    "original_expanded_mixed_direct_motion_vs_earlier_motion_percent": [1.15543, -0.34444]
+    "original_expanded_mixed_direct_motion_vs_earlier_motion_percent": [
+      1.15543,
+      -0.34444
+    ]
   },
   "measured_initial_state": {
     "results": "utility_scope/material_innovation/vorticity_balance/measured_initial_state/RESULTS.md",
@@ -4818,7 +5111,7 @@
   },
   "episode_kernel_response": {
     "report": "utility_scope/material_innovation/vorticity_balance/episode_kernel_response/RESULTS.md",
-    "measured_matched_anchor_gain_pct": 2.1850,
+    "measured_matched_anchor_gain_pct": 2.185,
     "measured_direct_moment_gain_pct": 0.0739,
     "measured_mispaired_gain_pct": -0.1592,
     "measured_mixed_anchor_gain_pct": -0.2612,
@@ -4829,7 +5122,7 @@
   },
   "paired_physical_residual": {
     "report": "utility_scope/material_innovation/vorticity_balance/paired_physical_residual/RESULTS.md",
-    "mixed_cross_clock_dynamic_covariance_cosine": 0.990,
+    "mixed_cross_clock_dynamic_covariance_cosine": 0.99,
     "mixed_oracle_rank4_reconstruction_pct": 80.57,
     "mixed_legal_unrestricted_dynamic_gain_pct": 4.34,
     "mixed_legal_rank4_dynamic_gain_pct": 2.86,
@@ -4845,7 +5138,7 @@
     "report": "utility_scope/material_innovation/vorticity_balance/local_native_correspondence/RESULTS.md",
     "measured_signed_anchor_gain_pct": 2.2807,
     "measured_signed_vs_same_seed_direct_pct": 0.1705,
-    "measured_signed_vs_absolute_pct": -0.1060,
+    "measured_signed_vs_absolute_pct": -0.106,
     "measured_signed_vs_mismatch_pct": -0.1521,
     "measured_aux_sign_vs_point_pct": -1.0701,
     "measured_isolated_sign_vs_point_pct": -0.3767,
@@ -4989,7 +5282,11 @@
   },
   "actual_predictor_transfer": {
     "report": "utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/RESULTS.md",
-    "pooled_seeds": [42, 7, 109],
+    "pooled_seeds": [
+      42,
+      7,
+      109
+    ],
     "projection_seed": 42,
     "updates": 46080,
     "new_confirmation_opened": 0,
@@ -4998,7 +5295,7 @@
     "pooled_shared_vs_inverse_pct": -2.658217,
     "pooled_shared_vs_motion_at_inverse_pct": -0.007053,
     "projected_shared_vs_inverse_pct": 0.487181,
-    "projected_shared_vs_motion_pct": 0.018980,
+    "projected_shared_vs_motion_pct": 0.01898,
     "next": "Compare a past-proxy residual outside the local span of the actual past forecasters with equal-energy raw error, motion, and spatial mismatch at the same frozen issue point."
   },
   "projected_support_and_grid": {
@@ -5007,15 +5304,22 @@
     "updates": 38880,
     "new_native_denoises": 16,
     "new_confirmation_opened": 0,
-    "fine_seeds": [42, 7, 109],
+    "fine_seeds": [
+      42,
+      7,
+      109
+    ],
     "support_vs_inverse_pct": 0.56885,
-    "support_vs_motion_pct": 0.01110,
+    "support_vs_motion_pct": 0.0111,
     "fine_vs_inverse_pct": 1.262008,
     "fine_vs_matched_interpolated_pct": 0.479178,
     "explicit_native_detail_pct": 0.147172,
     "fine_vs_inverse_old_poitiers_pct": -0.624383,
     "mixed_source_measured_pct": -1.573742,
-    "mixed_source_numerical_pct_minmax": [8.574204, 8.908775],
+    "mixed_source_numerical_pct_minmax": [
+      8.574204,
+      8.908775
+    ],
     "next": "Hold out original groups from both media and learn a shared fine correction conditioned on observation-only spectral and noise descriptors. Match capacity, empty and permuted descriptors, short support and clock; preserve fixed V and both source experts as references."
   },
   "observation_conditioned_grid": {
@@ -5023,16 +5327,23 @@
     "updates": 46080,
     "new_native_denoises": 8,
     "new_confirmation_opened": 0,
-    "seeds": [42, 7, 109],
+    "seeds": [
+      42,
+      7,
+      109
+    ],
     "single_head_measured_gain_pct": 0.04231,
     "expert_measured_gain_pct": 1.691377,
-    "expert_numerical_gain_pct_minmax": [9.970853, 10.469615],
+    "expert_numerical_gain_pct_minmax": [
+      9.970853,
+      10.469615
+    ],
     "expert_measured_gain_vs_motion_pct": -0.04751,
     "expert_measured_gain_vs_frozen_heads_pct": -0.060895,
     "explicit_native_query_measured_gain_pct": 1.19024,
     "old_poitiers_measured_gate_weight": 0.95959,
-    "old_poitiers_expert_gain_pct": -0.69860,
-    "old_poitiers_truth_assisted_window_gain_pct": -0.19640,
+    "old_poitiers_expert_gain_pct": -0.6986,
+    "old_poitiers_truth_assisted_window_gain_pct": -0.1964,
     "next": "Isolate scaling of realized correction directions across acquisition cadence under common physical lead, then compare lawful time-aware correction actions to the fixed experts. Keep all new confirmation closed."
   },
   "physical_clock_actions": {
@@ -5050,5 +5361,56 @@
     "poitiers_facility_only_loso_gain_pct": -3.093518,
     "poitiers_masked_fine_direction_ceiling_pct": 48.36962,
     "next": "Contrast an observation-matched local directional correction task on held original dynamics with a norm-only calibration. Separate source-condition coverage, common physical phase and temporal sign correspondence; benchmark against the already issued conditioned experts before confirmation."
+  },
+  "native_history_complement": {
+    "status": "ARCHIVE_GLOBAL_RANK_TWO_READOUT_RETAIN_MATCHED_NATIVE_GEOMETRY_EVIDENCE",
+    "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/after_history_verification.json",
+    "scope_order": [
+      "measured_original",
+      "measured_expanded",
+      "poitiers",
+      "numeric"
+    ],
+    "point_gain_pct": [
+      0.267121,
+      0.140825,
+      0.034114,
+      -0.081287
+    ],
+    "gain_vs_lead_only_pct": [
+      0.00739,
+      -0.00102,
+      0.01226,
+      0.00536
+    ],
+    "oracle_gain_pct": [
+      1.131696,
+      1.130418,
+      1.398951,
+      2.064176
+    ],
+    "displaced_oracle_gain_pct": [
+      0.401911,
+      0.488496,
+      0.475623,
+      1.31089
+    ],
+    "first_lead_gain_pct": [
+      -0.802645,
+      -0.913848,
+      -0.491175,
+      -4.33016
+    ],
+    "numeric_local_gain_pct": -0.024254,
+    "numeric_local_vs_zero_shot_pct": 0.056989,
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "closed_form_fits": 132,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
   }
 }

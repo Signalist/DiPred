@@ -573,3 +573,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留相位外方向对照并先检验历史校正后的独立效用
 
 冻结强点、统一物理时距和校正能量后，独立空间 Native 方向有条件性的离线可达收益。由于同秩历史方向有更高余量，先匹配已拟合历史实际修正和剩余预算再评估额外读出。 [首轮结果](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)
+
+
+## 归档全场双方向线性读出
+
+实测源零样本、历史方向正交和数值域分组重拟合均未建立有符号回测的独立整窗优势。固定强点继续作为参照，保留 Native 方向优于错位的等能量诊断，转向检验局部空间表示能否给出可辨识的残差结构。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)

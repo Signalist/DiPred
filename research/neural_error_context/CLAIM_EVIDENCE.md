@@ -667,3 +667,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 固定强点后相位外 Native 非等同于历史余量
 
 等秩等能量地剔除相位和已有校正后，Native 增量的离线上限在四个面板是 1.03%–1.95%，历史方向为 2.28%–3.96%。空间错位对照四个面板均低于 Native，实际有符号观测读出相对只读提前量的差很小。数值开发面板零样本实测源拟合的 Native 有符号读出提高误差 0.13%。 [完整配对和共有时点](utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md)
+
+
+## 历史已发修正后，Native 独立方向的读出受限
+
+正交补和联合能量限制下，Native 方向在四个开发面板均保留超过错位的离线上限。两组同设施点预测低 0.267% 和 0.141%，旧设施和数值开发的区间跨零。同方向的提前量读出基本复现该收益，同容量错位回测与实际回测的整窗区间均跨零。数值雷诺数组留出重拟合未恢复整窗收益。首帧均有代价，证据约束当前全场系数读出，不外推到局部有符号状态。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)
