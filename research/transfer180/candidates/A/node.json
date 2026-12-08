@@ -1,1 +1,10 @@
-{"reference": true}
+{
+  "name": "split_dual",
+  "parent": "split_stop",
+  "hypothesis": "A separately learned feedback gain receives the following losses",
+  "spec": {
+    "family": "separate",
+    "mode": "dual",
+    "cross": true
+  }
+}
