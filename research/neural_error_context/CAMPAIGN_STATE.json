@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Replay validates the strong DiPred-conditioned anchors. Four time-indexed signed support records do not improve those anchors over matched motion. A source-fitted DiPred/history blend improves the numerical strict-history ensemble while preserving the measured expert point.",
+  "phase": "Same-issue latent edges on the frozen source blend do not separate from physical, terminal, and matched-motion controls. In the same data, a real residual state supports spatial transfer only when repeatedly refreshed; giving the actual first state once is insufficient.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,31 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Freeze the source-fitted medium/cadence blend and retain both component forecasts as explicit controls. First compare cross-fold signed residual direction outside both forecasts with matched legal history features and the incremental Native features. Use the same source roster to separate amplitude, dynamic field alignment, and generalization before any new state fit. Keep independent confirmation closed.",
+  "next_experiment": "Freeze the same source-medium/cadence blend and train legal per-lead innovations to drive residual state using the observed window and this one issued trajectory. Unroll using the model state, with no true residual feedback. Hold capacity, source schedule and complete temporal access constant between recurrent, parallel and initialization-only fits. Check the first lead and full dynamic risk before extending seeds. Independent confirmation stays closed.",
+  "blend_state_transition": {
+    "status": "INITIALIZATION_AND_FREE_ROLLOUT_BOTTLENECK_SEPARATED",
+    "report": "utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md",
+    "windows_per_medium": 64,
+    "oracle_previous_spatial_vs_blend_frames_2_20_pct": {"measured": 55.562177, "numerical": 69.088099},
+    "oracle_every_four_vs_blend_frames_2_20_pct": {"measured": 39.25143, "numerical": 48.09425},
+    "oracle_true_initial_vs_blend_frames_2_20_pct": {"measured": -0.545408, "numerical": -3.541694},
+    "legal_initial_vs_blend_frames_2_20_pct": {"measured": -0.203537, "numerical": -0.477710},
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "blended_residual_edges": {
+    "status": "NO_INDEPENDENT_STAGE_OR_SIGNED_SUPPORT_GAIN",
+    "report": "utility_scope/material_innovation/vorticity_balance/blended_residual_edges/RESULTS.md",
+    "seed": 42,
+    "updates": 2880,
+    "boundary_retrain_updates": 1440,
+    "head_parameters": 24026,
+    "latent_vs_frozen_blend_paired_pct": {"measured": -0.12374, "numerical": 0.50931},
+    "latent_vs_physical_paired_pct": {"measured": -0.01114, "numerical": 0.02936},
+    "latent_boundary_change_first_lead_pct": {"measured": -0.07724, "numerical": -0.68883},
+    "new_native_denoises_for_training_or_scores": 0,
+    "new_confirmation_opened": 0
+  },
   "frozen_anchor_residual": {
     "status": "SUPPORT_STATE_SCREEN_FAILED_NUMERICAL_BLEND_BENCHMARK_IMPROVED",
     "report": "utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md",

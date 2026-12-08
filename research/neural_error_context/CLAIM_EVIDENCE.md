@@ -499,3 +499,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 严格纯历史仍是强竞争方法，DiPred 条件预测可提供互补
 
 固定实测专家组合与数值正交发报后，保留四个短回测并逐提前量检索的神经状态没有超越强点，实测和数值组外与等能量运动相差均约 0.04 个百分点。数值训练 MSE 降 5.74% 而留出无收益，实测训练同预算未下降。旧纯历史集成在数值侧独立领先冻结正交点，但源组固定的凸组合还能比纯历史低 2.69% 配对 MSE，去窗均动态和 lag1/lag4 同时改善。按波段和窗口使用真值选择权重仅有额外 1.20% 实测和 2.35% 数值的离线空间。以上是已用原件的参照互补证据，新增状态的独立增益和新队列泛化仍缺证据。 [完整证据、复现入口与发报名册](utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md)
+
+### 新强组合限制了阶段读出的增益，真实残差动态依赖持续状态更新
+
+同次去噪阶段在相同当前输入和等能量物理对照之上的数值整窗差 0.029%，实测为 −0.011%，区间均跨零。补足真实边界速度差后，数值首帧仍相对原分支退化约 0.69%。固定源组合的剩余误差有明确的一步空间关系。连续提供真实前帧时，按原件等权的后 19 帧 MSE 低 55.56% 和 69.09%。仅第一帧真误差或合法增量初始化时，后续自由递推均退化。每 4 帧离线给一次真残差，后 19 帧仍低 39.25% 和 48.09%。目前的合法预测未发现可以替代这些持续更新的信号。 [阶段方向、训练和独立发报](utility_scope/material_innovation/vorticity_balance/blended_residual_edges/RESULTS.md) · [预测状态与离线更新对照](utility_scope/material_innovation/vorticity_balance/blend_state_transition/RESULTS.md)
