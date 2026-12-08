@@ -631,3 +631,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 观测上下文写入与显式 Native 方向
 
 保持真正同样本和同容量，重复加入已观察上下文使三种子普通数值圆柱和原实测面板的整窗风险低 5.05% 和 2.57%。强纯数值或实测专用头仍有竞争力，旧设施岭回归领先。相同预算重训另一个采用真实双历史方向且逐提前量匹配范数的加法头，验证了数值普通圆柱追加显式 Native 方向的 8.30% 改善。旧实测两面板未复现这一方向收益。无符号和等能量观测运动重训没有证实回测符号提供独立改善。 [原件证据与真实逐帧](utility_scope/context_conditioned_writes/RESULTS.md)
+
+## 强实测 motion 点与 Native 加法点的场值互补
+
+同原件速度、目标和原生预报字节核验后，固定两支未来场等权的整窗风险相对实测专用头低 2.19%、6.32%，旧 Poitiers 降低 5.83%。相对旧 Poitiers 岭回归的 1.51% 降幅区间跨零。真实双采样档运行核验每窗四次去噪。等能量内部局部路由和强匹配重训未超过简单标量校准，数值工况也退化。后续需超过已验证的最终场等权参照并证实独立的有符号余差。 [物理风险和推理](utility_scope/native_query_reliability/RESULTS.md)

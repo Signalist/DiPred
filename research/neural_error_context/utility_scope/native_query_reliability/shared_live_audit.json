@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "unchanged_single_native": true,
+  "observed_only": true,
+  "used_future": false,
+  "fixed_fold": 3,
+  "windows": [
+    {
+      "rate": 1,
+      "scope": "previously_used_measured_expanded",
+      "observation_hash": "9c6d8aabc1647d87050b1f2a4262087078009180218b845f12436fb732c0ee49",
+      "component_rms_m_per_s": {
+        "native": 1.5762760767756845e-06,
+        "native_additive": 2.4776081772870384e-06,
+        "motion_specialist": 5.731501914851833e-06
+      },
+      "forecast_rms_m_per_s": 3.3980329590121983e-06,
+      "native_denoises": 4,
+      "native_steps": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "weights": [
+        "78b29e6a82b7f1aa8287c382f5c6facd59798408104fa819959f66deb8964d8e",
+        "f79232bf1beee0fdbd9955fe49a4e41be45d83aaa8be592c2445fe1aa923f033"
+      ]
+    },
+    {
+      "rate": 2,
+      "scope": "previously_used_measured_expanded",
+      "observation_hash": "31e3a6595ea71daea7b1ad8aa07209d66ffaad53f61daa9aee9d3193558028a6",
+      "component_rms_m_per_s": {
+        "native": 1.7564917698109639e-06,
+        "native_additive": 3.2503699003427755e-06,
+        "motion_specialist": 6.7688297349377535e-06
+      },
+      "forecast_rms_m_per_s": 3.973309503635392e-06,
+      "native_denoises": 4,
+      "native_steps": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "weights": [
+        "78b29e6a82b7f1aa8287c382f5c6facd59798408104fa819959f66deb8964d8e",
+        "f79232bf1beee0fdbd9955fe49a4e41be45d83aaa8be592c2445fe1aa923f033"
+      ]
+    }
+  ],
+  "new_native_denoises": 8,
+  "new_confirmation_opened": 0
+}

@@ -701,3 +701,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 在合法过去内辨识 Native 查询何时有用
 
 同训练种子和逐提前量范数匹配重训下，追加 Native 方向明显帮助普通数值圆柱，实测两面板未改善。原实测面板的短回测误差分层有信号，扩展面板未复验。下一项固定当前加法状态和两种真实查询，比较只依赖历史及同次预测的神经查询可信度与简单活动量、回测误差及保留全部 Native 的模型。训练使用受控范围的真实未来损失，禁止使用实验类别作部署门控。在同几何、同物理时距和原件留出下检查是否能保留有价值的查询方向，同时接近旧实测专用头。 [匹配方向和同几何分层](utility_scope/context_conditioned_writes/RESULTS.md)
+
+### 超过两支真实预报的固定等权组合
+
+两支共享原生发报的真实神经预测已经形成强实测参照。后验双端点线性余量有限，训练下一步优先检验两支场值分歧之外的附加向量。使用已登记且两套最终头均未拟合的 15 条开发原件，先核查内容、上下游训练原件和标签隔离，再按同一冻结协议发行两支预测。拟合只能使用真实未来速度，验证保留同容量普通残差、固定等权、实测专用头、完整 Native 和旧 Poitiers 岭回归。比较整体动态、实际原生调用和纯历史对照，独立确认继续封存。 [新增训练元数据](utility_scope/native_query_reliability/refinement_support_metadata/receipt.json)

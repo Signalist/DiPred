@@ -537,3 +537,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留加法写入的有界收益，归档单纯梯度方向投影
 
 数值普通圆柱与已用原实测面板有加法上下文增益。单纯投影仍使数值普通圆柱多错 4.05%，实测原面板低 1.64%。下一项保持原候选和强锚点，检验合法可观察的 Native 查询可信度是否带来独立收益，保留两种真实纯历史预测和简单经验校准。独立确认等候候选跨组超过更强实际参照。 [加法状态](utility_scope/context_conditioned_writes/RESULTS.md) · [投影对照](utility_scope/matched_gradient_projection/RESULTS.md)
+
+## 归档内部方向路由，保留更强的场值参照
+
+全 Native 数值方向被内部插值削弱，局部签名路由相对简单标量校准未取得整窗收益。另固定两支实际场三种子等权，原实测与扩展面板的原件组区间均支持其相对实测专用头的下降。旧设施岭回归竞争仍需保留。固定该半和作更强底座，在经过内容排重的旧开发原件上测试独立有符号修正。 [真实查询与场值对照](utility_scope/native_query_reliability/RESULTS.md)
