@@ -1,0 +1,77 @@
+[
+  {
+    "domain": "historical",
+    "file": "12675_10.h5",
+    "next_loss_full": 3.974092032876797e-05,
+    "next_corrector_direct_input": -1.2482256352086551e-05,
+    "through_native": 5.222317668085452e-05,
+    "stopped": 0.0,
+    "finite_differences": [
+      {
+        "eps": 0.01,
+        "finite_difference": 3.9815597282491164e-05,
+        "abs_error": 7.467695372319338e-08
+      },
+      {
+        "eps": 0.003,
+        "finite_difference": 4.0196853028490623e-05,
+        "abs_error": 4.5593269972265323e-07
+      },
+      {
+        "eps": 0.001,
+        "finite_difference": 3.838136242002529e-05,
+        "abs_error": 1.3595579087426809e-06
+      }
+    ]
+  },
+  {
+    "domain": "cylinder",
+    "file": "cylinder-4500.h5",
+    "next_loss_full": 4.230081685818732e-05,
+    "next_corrector_direct_input": 1.2659620551858097e-05,
+    "through_native": 2.964119630632922e-05,
+    "stopped": 0.0,
+    "finite_differences": [
+      {
+        "eps": 0.01,
+        "finite_difference": 4.272060124518363e-05,
+        "abs_error": 4.1978438699631117e-07
+      },
+      {
+        "eps": 0.003,
+        "finite_difference": 4.246059234566899e-05,
+        "abs_error": 1.5977548748167403e-07
+      },
+      {
+        "eps": 0.001,
+        "finite_difference": 4.161205046721494e-05,
+        "abs_error": 6.887663909723764e-07
+      }
+    ]
+  },
+  {
+    "domain": "controlled_cylinder",
+    "file": "controlled_cylinder-9000_1.4.h5",
+    "next_loss_full": -0.0003744084679055959,
+    "next_corrector_direct_input": 2.073137875413522e-05,
+    "through_native": -0.0003951398466597311,
+    "stopped": 0.0,
+    "finite_differences": [
+      {
+        "eps": 0.01,
+        "finite_difference": -0.00037456855243758573,
+        "abs_error": 1.6008453198983197e-07
+      },
+      {
+        "eps": 0.003,
+        "finite_difference": -0.00037184749562910874,
+        "abs_error": 2.560972276487161e-06
+      },
+      {
+        "eps": 0.001,
+        "finite_difference": -0.00037866320238980414,
+        "abs_error": 4.254734484208239e-06
+      }
+    ]
+  }
+]

@@ -11,6 +11,10 @@ def seal():
         for source in sorted((RESULTS/'controller').glob(task+'*')):
             for line in (source/'events.jsonl').read_text().splitlines():
                 e=json.loads(line)
+                if e['event']=='error':
+                    ledger.append(dict(run=source.name,task=task,commit=e.get('trial_commit'),
+                        controller='error',execution_error=e['reason'],log=str((source/e['log']).relative_to(HERE))))
+                    continue
                 if e['event']!='iteration':continue
                 head=e['trial_commit'];folder=CACHE/'trials'/task/head
                 log=load(source/e['verify_log'])
