@@ -505,3 +505,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留等预算的源覆盖干预，检验物理时钟与显式 Native
 
 保留宽源固定尺度和圆柱正确顺序的结果。将极端源内梯度剂量作为敏感性参照，保留其流固耦合 lag1 代价。当前有符号回测相对等能量运动没有稳定独立价值。下一轮围绕真实已核实的共同物理时刻，不采用几何路由，比较同容量纯观测查询以分开显式 Native 与早期共享 Native。独立确认继续封存。 [决策证据及复现](utility_scope/staged_source_coverage/RESULTS.md) · [共同物理时刻](utility_scope/staged_source_coverage/next_clock_verified/alignment.csv)
+
+## 固定实际等权跨时钟参照
+
+保留原件配对时钟的效应和同槽位纯历史反事实。归档显式 Native 查询在当前阶段作为主要点增益解释。在圆柱上使用更严格的实际两点半权组合。下一轮只有超过它及现有强单点的合法有符号动作才推进，实测流固耦合和热对流常规的风险回撤必须保留。继续封存独立原件。 [结果和下轮判别](utility_scope/staged_clock_query/RESULTS.md)

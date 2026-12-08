@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Fixed-budget source coverage restores signed directional alignment on the opened numerical cylinder. Correct chronological Native queries improve lag1 at three fitted seeds, but the signed backcast does not outperform the equal-energy motion control. Common physical training clocks have been verified for the next contrast.",
+  "phase": "Matched physical training clocks change cylinder downstream risk in both Native and strictly observed models. Coarse-clock Native leaves useful correction in a frozen equal history+Native blend. The matched observed query recovers the former explicit Native effect, and the blend becomes the stronger control for learned residual states.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,38 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The widened source improves the existing numerical cylinder by 1.09% on average against the frozen strong point. Signed backcast and independent whole-model Native value remain unresolved. FSI, measured foil, and some seed/rate combinations remain counterexamples. New independent confirmation is unopened."
+    "scope": "Coarse training in the matched cylinder comparison improves the strong Native scalar by 3.39%, while the same fixed half blend improves the scalar-only half blend by 3.71%. The two trained points are complementary on both observed clocks, with failures against standalone Native on measured FSI and thermal convection. New independent confirmation is unopened."
   },
-  "next_experiment": "Cache matched times on the four verified numerical-cylinder source originals and compare nominal cadences at shared physical leads. Separately refit the explicit Native query against a causal observation-only temporal query under identical wider source coverage.",
+  "next_experiment": "Keep the equal history+Native blend fixed. Using the four source-original-separated registered folds, fit a matched conditional scalar control and genuinely signed residual state from legal observed dynamics, and measure headroom outside the two endpoints' difference.",
+  "staged_clock_query": {
+    "status": "CLOCK_EFFECT_PRESENT_IN_BOTH_PATHS_STRONG_HALF_BLEND_RETAINS_LEARNED_CONTINUATION_GAIN",
+    "report": "utility_scope/staged_clock_query/RESULTS.md",
+    "next": "utility_scope/staged_clock_query/NEXT_STATE.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "archived_optimizer_updates": 12960,
+    "source_originals": 4,
+    "matched_boundaries": 16,
+    "evaluation_same_boundary_pairs": 30,
+    "source_clock_new_native_denoises": 64,
+    "live_smoke_native_denoises": 4,
+    "new_confirmation_opened": 0,
+    "native_coarse_mse_vs_frozen_native_pct": 3.39437,
+    "native_coarse_mse_vs_prior_wide_pct": 2.32544,
+    "native_coarse_mse_vs_native_fine_pct": 2.2549,
+    "history_coarse_mse_vs_history_fine_pct": 4.5879,
+    "whole_native_coarse_mse_vs_strict_history_scalar_pct": -0.8496,
+    "native_explicit_vs_observation_query_mse_pct": 0.1813,
+    "fixed_half_blend_mse_vs_best_locked_cylinder_endpoint_pct": 16.78851,
+    "fixed_half_blend_mse_vs_fixed_scalar_half_blend_pct": 3.711446,
+    "fixed_half_blend_lag1_vs_fixed_scalar_half_blend_pct": 3.667761,
+    "half_blend_measured_fsi_vs_native_mse_pct": -4.1504,
+    "next_registered_originals": 130,
+    "next_registered_windows": 1040
+  },
   "staged_source_coverage": {
     "status": "CYLINDER_DIRECTION_RECOVERED_QUERY_ORDER_LAG1_REPLICATES_SIGNED_BACKCAST_INCONCLUSIVE",
     "report": "utility_scope/staged_source_coverage/RESULTS.md",

@@ -22,3 +22,7 @@ After a frozen spatially corrected forecast, a recurrent low-band correction use
 ### 动态方向能否跨物理时钟，与 Native 显式查询是否互补
 
 固定扩源日程和首帧的数值圆柱信号可能依赖更长的回测及物理推进时距。四件同一训练原件的共同末观测和十个公共时刻提供物理尺度对照，完整两个 20 帧协议共同保留。固定首帧和标量预测的纯观测查询用于衡量当前显式 Native 的增量，而前一轮的等能量反射仍检验顺序。优先评价完整 MSE、lag1、lag4，保留测量翼型和流固耦合的负面效应。最多 64 次新的源缓存去噪，每个授权源输入一次原生预测。继续对独立数据封存。 [可复核条件](utility_scope/staged_source_coverage/NEXT_CLOCK.md)
+
+### 固定实发等权组合后的有符号剩余
+
+两个物理发报的误差可互相抵消，圆柱上等权已大幅优于各单点。保留同一强真实组合和四次原生去噪，按训练原件分折检验动态剩余能否从当前窗口中的有符号回测和两点的物理动力分歧学习。与同预算的合法标量读出、运动和去 Native 查询重训共同评价，并单列组合中两点分歧所能解释的改善。实测流固耦合的真实 Native 强反例保留。 [冻结源与判别](utility_scope/staged_clock_query/NEXT_STATE.md)

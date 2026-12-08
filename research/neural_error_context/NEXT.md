@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+同一末观测的训练粗档在圆柱上改善 Native 和纯历史两条路径。正确显式 Native 时序相对完全观测查询只剩 0.18% 点效应。同一纯历史端点的固定等权混合中，真实粗档 Native 后续场相对冻结两点组合降低 3.71% 整窗 MSE。下一项固定这组实发强组合，对已排除扩源八件原件的四折 130 条源原件，比较条件标量、合法回测状态的有符号动作和等能量运动。复核登记命令为 `cd utility_scope/staged_clock_query && source env.sh && python -u register_state_source.py`。独立确认保持封存。 [本轮真实结果](utility_scope/staged_clock_query/RESULTS.md) · [新状态判别](utility_scope/staged_clock_query/NEXT_STATE.md)
+
 等量扩源三种子在已用数值圆柱相对首帧加标量降低 1.09% 整窗 MSE 和 4.07% lag1。等能量 Native 时序反射降低了收益，有符号回测的平均点误差未超过等能量观测运动。已经登记并实测四件圆柱训练原件的 16 个共享末次观测，每对共同的十个未来物理时刻真值完全一致。后续先为这些源观测补同一次冻结主干缓存，再进行共同物理时间的重训对比及同容量纯观测查询重训。复核当前边界的命令为 `cd utility_scope/staged_source_coverage && source env.sh && python -u verify_clock.py`。独立确认继续封存。 [本轮结果](utility_scope/staged_source_coverage/RESULTS.md) · [后续判别](utility_scope/staged_source_coverage/NEXT_CLOCK.md) · [真实源时钟配对](utility_scope/staged_source_coverage/next_clock_verified/alignment.csv)
 
 互斥原件上的有符号净效用读出未超过强静态参照。五个旧几何的现有续场即使真值给出最佳非负幅值，整窗可达量也都不到 0.09%。相同容量的 Native 差分读出未稳定改善点预测。下一轮执行严格等量的地理和物理工况来源覆盖对照。在本轮目录运行 `source env.sh && OPENBLAS_NUM_THREADS=1 python -u preflight_sim_source.py && OPENBLAS_NUM_THREADS=1 python -u register_coverage_schedule.py` 可重建训练登记和已选槽位。 [本轮结果](utility_scope/staged_action_utility/RESULTS.md) · [下一项](utility_scope/staged_action_utility/COVERAGE_PROTOCOL.md)
