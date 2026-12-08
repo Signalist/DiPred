@@ -447,3 +447,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 强学习组合可解释显著的数值自由场收益
 
 观测内同目标共同误差对照中，三种子自由头的数值整窗降幅为 16.22%–20.28%。加入有符号误差的独立差距各面板组区间跨零。限制在实际预测分歧空间重训的模型在数值超过同等自由头与源拟合线性组合，原实测仍退化。独立正交余量在该新强数值参照上有 0.64%–1.28% 的动态收益，并使原实测动态误差升高 0.31%。旧普瓦捷源尺度配平也未超过实际强点。尚无同一合法训练机制在强实测及数值参照后稳定独立改善动态的证据。 [逐原件、三种子及正交组合](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
+
+### 精确零均值未产生独立的递推收益
+
+以已训练的更强预测组合为固定参照，全窗零均值正交递推在数值整窗改善 0.72%–1.19%，实测退化 0.24%，与匹配全前缀并行最多相差 0.002 个百分点。相邻帧传递缓解首帧误差，却使数值整窗收益降至 0.16%–0.22%。真值辅助在现有插值解码的输出空间内仍可降低原实测整窗误差 28.37%。后续证据需要来自合法状态对方向的预测，且应在实测的更强双专家 p 上复核。 [三折配对、真值容量、训练与实发核验](utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md)

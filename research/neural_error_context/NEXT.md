@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+冻结学习组合 p★ 后，全窗正交零均值和相邻帧传递均完成三折短预算。匹配并行读出复现了递推结果，实测整体误差未降低。真值投影表明现有解码空间可表示相当比例的余差。下一轮先检验同次 DiPred 去噪中内部激活与每个物理预测帧的对应能否恢复有符号方向。固定强组合，在相同局地能量和相同网络预算下比较实际内部变化、同原件错窗及物理去噪场变化，保持独立确认封存。 [当前结果与复现](utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md)
+
 同目标共同误差的自由速度修正已完成三个种子与来源、查询、子空间对照。大型数值收益主要来自学习型局地预测组合。独立重训的正交余量在新的最强数值组合上仍有约 0.64%–1.28% 的动态收益，但原实测为负。接下来把学习型预测分歧组合固定为更强数值参照，研究合法观测是否能恢复真正正交的动态误差。先核对原件覆盖与匹配直接场，再用已用实测设施的前后段方向误差核对迁移。独立确认保持封存。 [本轮结果与复现](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
 
 显式误差状态监督相对同容量当前读出只有 0.00024% 的原实测差距。末次激活的自由增量在数值面板改善 0.79%–0.98%，实测原件与旧普瓦捷均退化。新假设转到同一观测验证时刻的共同有符号误差。辅助器已完成三折训练和严格截点扰动核验。下一步复用这些权重，固定强已发点，以相同观测、网络和训练预算比较真实共同误差、等局部范数错配和仅有预测间分歧，继续用完整 20 帧评分。 [当前边界](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md) · [新辅助器和复现](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)

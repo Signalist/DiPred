@@ -1,0 +1,101 @@
+             scope                  arm  metric  effect_pct  group_lo  group_hi
+ broader_endpoints      exact_recurrent     mse     0.72376   0.50274   0.98977
+ broader_endpoints      exact_recurrent dynamic     1.01077   0.67563   1.50924
+ broader_endpoints      exact_recurrent    lag1     0.14862  -0.19001   0.27894
+ broader_endpoints      exact_recurrent    lag4     1.03573   0.79635   1.36365
+ broader_endpoints       exact_parallel     mse     0.72418   0.50438   0.99074
+ broader_endpoints       exact_parallel dynamic     1.01137   0.67726   1.51319
+ broader_endpoints       exact_parallel    lag1     0.15423  -0.17837   0.28531
+ broader_endpoints       exact_parallel    lag4     1.03707   0.79794   1.36717
+ broader_endpoints      exact_mispaired     mse     0.74139   0.51295   0.98950
+ broader_endpoints      exact_mispaired dynamic     1.03681   0.69070   1.48810
+ broader_endpoints      exact_mispaired    lag1     0.16148  -0.18601   0.23936
+ broader_endpoints      exact_mispaired    lag4     1.06057   0.81057   1.39251
+ broader_endpoints   exact_disagreement     mse     0.72088   0.50292   0.98035
+ broader_endpoints   exact_disagreement dynamic     1.00566   0.67370   1.48977
+ broader_endpoints   exact_disagreement    lag1     0.14986  -0.22224   0.29333
+ broader_endpoints   exact_disagreement    lag4     1.04063   0.79352   1.37336
+ broader_endpoints orthogonal_recurrent     mse     1.92798   1.59559   2.50720
+ broader_endpoints orthogonal_recurrent dynamic     1.03893   0.76525   1.22558
+ broader_endpoints orthogonal_recurrent    lag1     0.23447  -0.80610   0.38812
+ broader_endpoints orthogonal_recurrent    lag4     0.89522   0.42752   1.08460
+    broader_middle      exact_recurrent     mse     0.84315   0.56323   1.30316
+    broader_middle      exact_recurrent dynamic     1.19809   0.79443   1.93224
+    broader_middle      exact_recurrent    lag1     0.18661  -0.45564   0.30032
+    broader_middle      exact_recurrent    lag4     1.15339   0.78788   1.59146
+    broader_middle       exact_parallel     mse     0.84358   0.56379   1.30307
+    broader_middle       exact_parallel dynamic     1.19841   0.79486   1.93224
+    broader_middle       exact_parallel    lag1     0.19263  -0.44787   0.30318
+    broader_middle       exact_parallel    lag4     1.15430   0.78879   1.59648
+    broader_middle      exact_mispaired     mse     0.86664   0.57738   1.34761
+    broader_middle      exact_mispaired dynamic     1.23127   0.81836   2.00126
+    broader_middle      exact_mispaired    lag1     0.16972  -0.45399   0.30060
+    broader_middle      exact_mispaired    lag4     1.16776   0.80654   1.60682
+    broader_middle   exact_disagreement     mse     0.85027   0.56681   1.30671
+    broader_middle   exact_disagreement dynamic     1.20883   0.80633   1.93135
+    broader_middle   exact_disagreement    lag1     0.19020  -0.44517   0.30379
+    broader_middle   exact_disagreement    lag4     1.16465   0.81507   1.60146
+    broader_middle orthogonal_recurrent     mse     1.95678   1.61775   2.54535
+    broader_middle orthogonal_recurrent dynamic     1.25575   0.92002   1.80904
+    broader_middle orthogonal_recurrent    lag1     0.20647  -0.84738   0.43184
+    broader_middle orthogonal_recurrent    lag4     1.06219   0.31337   1.29685
+ measured_original      exact_recurrent     mse    -0.24160  -0.35557  -0.15210
+ measured_original      exact_recurrent dynamic    -0.36846  -0.52742  -0.24647
+ measured_original      exact_recurrent    lag1    -0.50565  -0.84611  -0.28235
+ measured_original      exact_recurrent    lag4    -0.31420  -0.51415  -0.17454
+ measured_original       exact_parallel     mse    -0.23975  -0.35312  -0.15076
+ measured_original       exact_parallel dynamic    -0.36574  -0.52388  -0.24402
+ measured_original       exact_parallel    lag1    -0.50347  -0.84417  -0.28003
+ measured_original       exact_parallel    lag4    -0.31194  -0.51118  -0.17286
+ measured_original      exact_mispaired     mse    -0.25022  -0.37571  -0.15007
+ measured_original      exact_mispaired dynamic    -0.38186  -0.55877  -0.24519
+ measured_original      exact_mispaired    lag1    -0.51383  -0.87935  -0.27862
+ measured_original      exact_mispaired    lag4    -0.31862  -0.54045  -0.16436
+ measured_original   exact_disagreement     mse    -0.24176  -0.36443  -0.14520
+ measured_original   exact_disagreement dynamic    -0.36865  -0.54067  -0.23572
+ measured_original   exact_disagreement    lag1    -0.50633  -0.84413  -0.27294
+ measured_original   exact_disagreement    lag4    -0.31418  -0.53294  -0.16064
+ measured_original orthogonal_recurrent     mse    -0.79247  -0.91012   0.00553
+ measured_original orthogonal_recurrent dynamic    -0.54964  -0.72611  -0.17803
+ measured_original orthogonal_recurrent    lag1    -0.42165  -0.75470  -0.26357
+ measured_original orthogonal_recurrent    lag4    -0.47511  -0.65894  -0.22188
+original_endpoints      exact_recurrent     mse     1.18732   0.86261   1.27531
+original_endpoints      exact_recurrent dynamic     1.70688   1.45218   1.88771
+original_endpoints      exact_recurrent    lag1     0.67512   0.02044   0.82833
+original_endpoints      exact_recurrent    lag4     1.65188   1.27380   1.74566
+original_endpoints       exact_parallel     mse     1.18692   0.86604   1.27369
+original_endpoints       exact_parallel dynamic     1.70606   1.44817   1.88761
+original_endpoints       exact_parallel    lag1     0.67863   0.03114   0.82924
+original_endpoints       exact_parallel    lag4     1.65029   1.27805   1.74438
+original_endpoints      exact_mispaired     mse     1.19167   0.89323   1.32512
+original_endpoints      exact_mispaired dynamic     1.71396   1.48154   1.97184
+original_endpoints      exact_mispaired    lag1     0.66671   0.10812   0.85156
+original_endpoints      exact_mispaired    lag4     1.64579   1.37119   1.73934
+original_endpoints   exact_disagreement     mse     1.17621   0.85614   1.28067
+original_endpoints   exact_disagreement dynamic     1.69073   1.43585   1.88985
+original_endpoints   exact_disagreement    lag1     0.65693   0.03004   0.80247
+original_endpoints   exact_disagreement    lag4     1.63016   1.29802   1.70844
+original_endpoints orthogonal_recurrent     mse     2.54355   2.19812   2.64945
+original_endpoints orthogonal_recurrent dynamic     1.76685   0.99554   2.09310
+original_endpoints orthogonal_recurrent    lag1     0.69014  -0.82325   1.37693
+original_endpoints orthogonal_recurrent    lag4     1.67235   0.45250   1.76538
+   original_middle      exact_recurrent     mse     0.93635   0.70870   1.22577
+   original_middle      exact_recurrent dynamic     1.36619   1.08646   1.80833
+   original_middle      exact_recurrent    lag1     0.22976  -0.78022   0.30116
+   original_middle      exact_recurrent    lag4     1.32522   0.97132   1.54021
+   original_middle       exact_parallel     mse     0.93600   0.70826   1.22577
+   original_middle       exact_parallel dynamic     1.36569   1.08687   1.80828
+   original_middle       exact_parallel    lag1     0.23334  -0.76860   0.30275
+   original_middle       exact_parallel    lag4     1.32440   0.97362   1.54081
+   original_middle      exact_mispaired     mse     0.92443   0.70122   1.23572
+   original_middle      exact_mispaired dynamic     1.35108   1.05486   1.82133
+   original_middle      exact_mispaired    lag1     0.20822  -0.71756   0.29789
+   original_middle      exact_mispaired    lag4     1.29439   1.05960   1.53128
+   original_middle   exact_disagreement     mse     0.92386   0.69221   1.22877
+   original_middle   exact_disagreement dynamic     1.34997   1.06251   1.81048
+   original_middle   exact_disagreement    lag1     0.22022  -0.76054   0.29015
+   original_middle   exact_disagreement    lag4     1.30217   0.99076   1.54348
+   original_middle orthogonal_recurrent     mse     2.05763   1.86753   2.84473
+   original_middle orthogonal_recurrent dynamic     1.29032   0.87541   1.97494
+   original_middle orthogonal_recurrent    lag1    -0.05307  -0.96793   0.78716
+   original_middle orthogonal_recurrent    lag4     1.06432   0.64007   1.54621
