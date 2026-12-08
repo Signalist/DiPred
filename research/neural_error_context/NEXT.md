@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+数值强正交预测与实测专家组合已经重放，四条逐提前量有符号回测相对等容量运动的改善均约 0.04%，没有超过冻结强点。旧纯历史三头集成是更强的数值竞争方法。源组拟合的介质和时距组合比数值纯历史低 2.69% 配对 MSE，同时保留实测强点，现纳入正式参照。下一项冻结该组合，先在源组与留出原件上量化组合之外额外 Native 表示的符号增益，采用相同合法历史、等能量和匹配容量的对照。外推和自由空间修正先证实独立价值，再开启长预算或独立确认。 [强点回放、真实训练和单次发报](utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md)
+
 同工况、同端点和时距的实测与数值对照已完成。三种子等样本替换训练介质后，数值专训相对冻结专家组合改善 10.63%，相对现有最强数值正交参照却高 22.50%。混合训练的实测误差比对应强专家组合高 3.09%；有符号支持与同能量运动的差距不足 0.05 个百分点。下一轮先在批准的源折重建现有强数值参照，实测保留现有强组合，利用同物理尺度数据定位预测组合之外的真实有符号余差，再决定训练。 [介质、时距与物理频带复核](utility_scope/material_innovation/vorticity_balance/physical_medium_alignment/RESULTS.md)
 
 观测终点振荡读出的两批实测重放均已完成。原队列降低 0.360% 的整窗 MSE。另 8 条同 Reynolds 组外迫端点原件上相对同折强 p 低 0.209%，组区间跨零，三个种子均输给固定同向对照。使用档案频率仅额外降低 0.127%，奇回测独立增益仍未建立。归档学习读出并保留固定对照。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)

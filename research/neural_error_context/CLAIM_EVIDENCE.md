@@ -495,3 +495,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 等工况训练介质替换的作用可区分，有符号回测收益仍缺证据
 
 在相同配置、端点、时距和预发原生阶段完整的源槽，更换训练介质会改变实测与数值余差的可学习性。三种子数值专训比该试验固定参照低 10.63%，比强数值正交方法高 22.50%。混合签名与等能量观察运动的差距在两侧都不足 0.05 个百分点。已有方向的物理能量配平和同观测目标低通对照没有证明实测噪声是单一原因。 [配对、强参照和完整曲线](utility_scope/material_innovation/vorticity_balance/physical_medium_alignment/RESULTS.md)
+
+### 严格纯历史仍是强竞争方法，DiPred 条件预测可提供互补
+
+固定实测专家组合与数值正交发报后，保留四个短回测并逐提前量检索的神经状态没有超越强点，实测和数值组外与等能量运动相差均约 0.04 个百分点。数值训练 MSE 降 5.74% 而留出无收益，实测训练同预算未下降。旧纯历史集成在数值侧独立领先冻结正交点，但源组固定的凸组合还能比纯历史低 2.69% 配对 MSE，去窗均动态和 lag1/lag4 同时改善。按波段和窗口使用真值选择权重仅有额外 1.20% 实测和 2.35% 数值的离线空间。以上是已用原件的参照互补证据，新增状态的独立增益和新队列泛化仍缺证据。 [完整证据、复现入口与发报名册](utility_scope/material_innovation/vorticity_balance/frozen_anchor_residual/RESULTS.md)
