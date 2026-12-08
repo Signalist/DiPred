@@ -579,3 +579,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 已有融合张成空间之外存在可学的慢变化
 
 相同物理 MSE 和折外发报下，五帧内正交高通修正至多追回约 0.1%。在整窗去均且每块与两点分歧正交时，慢快并行头在三组开发面板相对真实拟合选择器下降 0.75%、0.59%、0.56%。整窗均值未获修正，真实首帧与 lag1 构成反例，显式 Native 查询没有独立增益。剪切流相对严格历史的区间仍跨零。解码器可达量和八窗延长拟合说明可表达空间与训练充分性均需单列，目前读出的外推能力仍有待检验。 [约束、参照与逐帧](utility_scope/projected_dynamic_state/RESULTS.md)
+
+## 独立首帧预测与后续帧间修正
+
+独立学习首帧再直接建模后续场，使冻结强融合的整窗物理 MSE 下降 1.02%、0.89%、0.82%。三组开发面板的显式 Native 查询在独立首帧头上建立了 1.31%–2.02% 的净收益。容量匹配空间递推未在三个面板都取得优势，积分读出也未修复第 1→2 帧误差。剪切流相对严格历史的原件配对区间跨零。 [物理结果](utility_scope/continuous_projected_state/RESULTS.md) · [精确区间](utility_scope/continuous_projected_state/original_bootstrap/paired.csv)

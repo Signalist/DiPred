@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "A learned field outside the two-point span lowers MSE on the already opened thermal and shear panels after retaining slow zero-mean changes. The projected fast branch gains under 0.1%, recurrence has no independent advantage, and piecewise slow changes increase first-step and lag1 risk.",
+  "phase": "Separately learning the first residual preserves the early point improvement and supports an explicit Native-query effect. Direct later corrections have small added twenty-frame benefit, with poor first-to-second lag1 and no broad recurrence advantage.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,10 +28,47 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "The outside-span field effect replicates across three new head seeds at fixed endpoints. The shear point comparison to strict history remains inconclusive, explicit Native query does not help the new branch, and first-frame and lag1 counterexamples prevent independent confirmation."
+    "scope": "Three-seed staged results improve the frozen learned selector on the three opened panels. The shear comparison with strict history is unresolved. The first Native query is useful, but the later propagation mechanism has not passed matched controls."
   },
-  "next_experiment": "Fit the same projected field with three continuous temporal modes. Contrast matched direct and recurrent support and a legal learned initial state. Verify physical first-frame and lag1 changes, rank against strong fixed selector and strict history, and keep independent test velocities sealed.",
-    "projected_dynamic_state": {
+  "next_experiment": "Use source-original leaveouts to separate first-to-second transition predictability from projection cost. Compare matched heads and preserve the already learned first point, complete-window metric, and all independent reserves.",
+  "continuous_projected_state": {
+    "status": "FIRST_NATIVE_QUERY_REPLICATES_RECURRENCE_INCONCLUSIVE",
+    "report": "utility_scope/continuous_projected_state/RESULTS.md",
+    "next": "utility_scope/continuous_projected_state/NEXT_TRANSITION.md",
+    "head_seeds": [
+      42,
+      7,
+      109
+    ],
+    "fixed_endpoints_seed": 42,
+    "source_windows": 1305,
+    "archived_optimizer_updates": 25440,
+    "repeated_pilot_optimizer_updates": 3360,
+    "cached_experiment_native_denoises": 0,
+    "online_smoke_native_denoises": 4,
+    "new_confirmation_opened": 0,
+    "staged_direct_vs_frozen_selector_pct": {
+      "canonical": 1.0235,
+      "activity": 0.8896,
+      "shear": 0.8162
+    },
+    "first_explicit_native_query_pct": {
+      "canonical": 1.6855,
+      "activity": 2.0176,
+      "shear": 1.3143
+    },
+    "recurrent_vs_direct_pct": {
+      "canonical": 0.0324,
+      "activity": 0.3558,
+      "shear": -0.1197
+    },
+    "first_to_second_lag1_vs_source_scalar_pct": {
+      "canonical": -6.5581,
+      "activity": -6.9099,
+      "shear": -18.3907
+    }
+  },
+  "projected_dynamic_state": {
     "status": "SLOW_DYNAMIC_OUTSIDE_SPAN_SIGNAL_FIRST_FRAME_AND_LAG1_COST",
     "report": "utility_scope/projected_dynamic_state/RESULTS.md",
     "checkpoint": 480,

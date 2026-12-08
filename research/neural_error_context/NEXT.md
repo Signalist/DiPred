@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+独立首帧与直接后续场在三面板上使冻结融合的物理 MSE 再降 1.02%、0.89%、0.82%。显式 Native 在首帧建立独立贡献。首个跃迁仍退化，积分对照未修复。下一轮保留已学习的首帧，从源原件留出区分第 2 帧的合法可预测性与场头的投影代价。在新目录运行 `source env.sh && OPENBLAS_NUM_THREADS=1 python -u fit_integrated.py && OPENBLAS_NUM_THREADS=1 python -u audit_exact_originals.py` 可复核当前已有权重和配对证据。 [本轮结果](utility_scope/continuous_projected_state/RESULTS.md) · [下一项判别](utility_scope/continuous_projected_state/NEXT_TRANSITION.md)
+
 在固定选择器之后，超出两点逐块重加权空间的场更新在三种子分别下降三面板的整窗 MSE 0.75%、0.59%、0.56%。递推与显式 Native 查询均未增加独立效用。初始帧变差仍严重，块间不连续解释了主要 lag1 损失。固定权重的三余弦重构能改善 lag1，首帧变差反而扩大。下一轮分别重训连续投影和合法初态对照，保持完整 20 帧物理 MSE、相同强端点与预算。执行 `cd utility_scope/projected_dynamic_state && source env.sh && python -u audit_block_edges.py && python -u probe_smooth_lift.py` 核对现有物理跳变与连续对照，再试验匹配的连续场和初态模型。独立原件仍封存。 [真实逐帧及强参照](utility_scope/projected_dynamic_state/RESULTS.md) · [后续协议](utility_scope/projected_dynamic_state/NEXT_CONTINUOUS.md)
 
 等预算补入剪切流后，相对旧读出的剪切流整窗 MSE 降低 25.00%，有符号扩源头仍比严格历史高 23.69%。源原件组外选择器在固定三组端点上重放，整窗有符号与运动的差都未稳定。五帧块真值选择相对整窗真值选择仅多出 0.24%–0.56%。下一轮固定组外端点及源常数组合，检验经过块内去均值并投影出两点分歧之后的剩余动态能否由合法历史和同次 Native 预测。保留同预算直接头、等能量运动和纯历史参照。先运行 `cd utility_scope/source_relative_reliability && source env.sh && python -u replay_relative_endpoints.py && python -u probe_lead_headroom.py` 核对来源、权重和组合空间，独立确认继续封存。 [覆盖与加回点](utility_scope/rayleigh_member_extension/SHEAR_RESULTS.md) · [折外选择器和真实逐帧](utility_scope/source_relative_reliability/RESULTS.md) · [动态场预登记](utility_scope/source_relative_reliability/NEXT_FIELD.md)

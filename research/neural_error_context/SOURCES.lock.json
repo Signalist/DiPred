@@ -443,6 +443,18 @@
       "use": "Official documentation for the reverse-over-reverse computation. The study differentiates one observed four-step primal graph with multiple legal input directions. No documentation example or third-party model is copied."
     }
   ],
+  "continuous_initial_state_reference": [
+    {
+      "title": "Exact imposition of boundary conditions with distance functions in physics-informed deep neural networks",
+      "url": "https://arxiv.org/abs/2104.08426",
+      "use": "Reference on restricting a function space analytically. The first future correction here is unknown and learned from observed inputs and true source targets. Only legal forecast subspace constraints are imposed. No external code or models reused."
+    },
+    {
+      "title": "Gradient Surgery for Multi-Task Learning",
+      "url": "https://proceedings.neurips.cc/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html",
+      "use": "Motivates inspecting direction and relative size of gradients. Only an offline source-cohort gradient diagnostic is used here. The fitted continuous method still optimizes the original physical MSE."
+    }
+  ],
   "projected_dynamic_residual_reference": [
     {
       "title": "On the Spectral Bias of Neural Networks",

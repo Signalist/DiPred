@@ -485,3 +485,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留慢快场增量为诊断，推进连续时间和初态
 
 保留固定融合与严格历史的主比较。三种子并行头有亚百分点整窗效用，原始块状态递推没有额外优势。跨块 lag1 退化定位为阶跃成本，连续重放仍暴露更差首帧。冻结数据与点参照后，下一轮匹配重训连续模态和观测条件初态，要求首帧、滞后指标和整窗强参照共同通过。 [配对结果](utility_scope/projected_dynamic_state/RESULTS.md) · [下轮机制](utility_scope/projected_dynamic_state/NEXT_CONTINUOUS.md)
+
+## 独立首帧，继续源原件上的跃迁机制
+
+保留独立首帧与直接后续场为对照，归档联合首帧、朴素积分和当前跨面板递推主张。先区分第 2 帧位置与第 1→2 帧增量在源原件的可学性及投影代价，再决定启动全窗约束结构。独立数据仍封存。 [新证据](utility_scope/continuous_projected_state/RESULTS.md) · [下一次对照](utility_scope/continuous_projected_state/NEXT_TRANSITION.md)
