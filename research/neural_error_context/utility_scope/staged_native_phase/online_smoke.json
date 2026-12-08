@@ -1,0 +1,39 @@
+{
+  "cache": "712d4c8c17a1f6694377688038799f27e825c82a523e674c8ebdcaa3994b8af0",
+  "code": "298f308c2e7fea7263f6f8a2b32d76706c8f9f4d7673b3b00ddf93f79fad07fc",
+  "input_sha256": "50bb8994edf7ea7d239e29e6af4e31994efa93afe6171b0a6e4578dacd670160",
+  "native_denoises": 4,
+  "new_confirmation_opened": 0,
+  "rate": 1,
+  "results": {
+    "causal_direct": {
+      "replay_rms": 1.1547081157914363e-06,
+      "seconds_heads": 0.015121538192033768,
+      "weights": "a115eb789e97b53009a1b6d6d528a9c89b175bb07ca283dffb5a45f8da0bf3c9"
+    },
+    "ordered_lag1": {
+      "replay_rms": 1.1320715884721722e-06,
+      "seconds_heads": 0.004928126931190491,
+      "weights": "453ceddd3f2c6aa59b0c7dc6fc6465d399e0a622b4087fb5cd28622f4c428d5b"
+    },
+    "paired_reflection": {
+      "replay_rms": 1.1467458307379275e-06,
+      "seconds_heads": 0.005979372188448906,
+      "weights": "a9df5c0d257c3c68652bbc3e9c6a36383e74c3400a43e32c7f3d3017eb99f170"
+    },
+    "permuted_signed_snapshots": {
+      "replay_rms": 1.1501322205731412e-06,
+      "seconds_heads": 0.0050488244742155075,
+      "weights": "2162b0a01a580346716d1d1222004e6dcc9f6479f56c56ba96f56238b7f4086c"
+    },
+    "reversed_local_norm": {
+      "replay_rms": 1.1518778819663567e-06,
+      "seconds_heads": 0.006616048514842987,
+      "weights": "051202eafdd9fb8896ebd7d2f19ba57ddd0af69a03776810e7a24bb3db5564f2"
+    }
+  },
+  "seconds_issue": 3.6235817223787308,
+  "seconds_pack": 0.221833024173975,
+  "seed": 42,
+  "true_future_used": false
+}

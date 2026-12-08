@@ -587,3 +587,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 完整 Native 信息与后续显式查询的独立效用
 
 与完整同容量纯历史重训配对，Native 方案两组热对流整窗改善 5.90%、4.08%，剪切流 1.00% 的区间跨零。三种子的热对流整窗方案差值几乎都已存在于融合基底。固定首帧和基底后，后续显式 Native 查询改善两组热对流的 lag1，整窗效应区间均跨零。原始后续读出误差在应用约束后变小。局部监督在热对流修好第 2 帧的一部分，剪切流首个跃迁仍有明显过度修正。 [完整对照](utility_scope/early_residual_transition/RESULTS.md) · [条件重训](utility_scope/early_residual_transition/crossed_query/paired.csv)
+
+## 冻结发报上的物理顺序、lag1 监督与外部旧复放
+
+三种匹配重训支持带符号 Native 查询的正确物理顺序改善 lag1。直接监督实际预测的相邻帧变化在本域三面板和旧复放的四个几何改善 lag1。旧复放数值圆柱的整窗多错 1.20%，五几何均落后独立首帧加标量参照。固定已训练首帧隐状态的额外隐空间输入未超过已有强头。 [风险与强参照](utility_scope/staged_native_phase/RESULTS.md) · [旧复放原件配对](utility_scope/staged_native_phase/opened_geometries/paired.csv)

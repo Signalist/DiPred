@@ -493,3 +493,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留配对纯历史，检验后续 Native 的时序贡献
 
 归档以投影删除修复首个跃迁的解释及局部第 2 帧方案。保存严格历史的新强对照和完整 Native 方案。下一轮固定融合及首帧，反驳等能量时序错配对后续 lag1 的替代解释。独立确认仍封存。 [本轮结果](utility_scope/early_residual_transition/RESULTS.md) · [判别协议](utility_scope/early_residual_transition/NEXT_NATIVE_ORDER.md)
+
+## 归档首帧隐增广，追查后续场的跨原件效用
+
+保留 Native 物理顺序和相邻帧训练的动态证据。以首帧标量参照作为真实强点，保留数值圆柱的末段代价及实测翼型的组合参照。先在源原件分离有符号对齐和动作能量，检验合法观测能否预测何时后续场可以搬到新的物理设定。 [真实复放](utility_scope/staged_native_phase/RESULTS.md) · [推进条件](utility_scope/staged_native_phase/NEXT_TRANSFER.md)
