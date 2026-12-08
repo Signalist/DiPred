@@ -443,3 +443,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 显式监督可传递梯度，留出原件的真实剩余仍难恢复
 
 同一个 20→20 强已发点上，原实测的前一帧状态监督与匹配当前帧读出差距仅 0.00024%。末次隐藏状态在四数值面板的方向探针胜过局地等能量物理查询，直接自由加回的完整 MSE 相对 p 低 0.79%–0.98%。其去均动态只低 0.13%–0.39%，原实测和旧普瓦捷均退化 0.14%。同原件错窗可拟合训练批，但在来源外数值中普遍更弱。这是单种子、已用开发资料中的有限信号。 [逐帧状态、直接与迁移对照](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md)
+
+### 强学习组合可解释显著的数值自由场收益
+
+观测内同目标共同误差对照中，三种子自由头的数值整窗降幅为 16.22%–20.28%。加入有符号误差的独立差距各面板组区间跨零。限制在实际预测分歧空间重训的模型在数值超过同等自由头与源拟合线性组合，原实测仍退化。独立正交余量在该新强数值参照上有 0.64%–1.28% 的动态收益，并使原实测动态误差升高 0.31%。旧普瓦捷源尺度配平也未超过实际强点。尚无同一合法训练机制在强实测及数值参照后稳定独立改善动态的证据。 [逐原件、三种子及正交组合](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)

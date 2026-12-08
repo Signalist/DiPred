@@ -1,5 +1,7 @@
 # Decisions
 
+不晋级同目标有符号共同误差读出。三种子匹配去除共同误差仍保留绝大多数数值收益，原实测和已用外设施继续退化。保留已训练预测分歧组合作为强数值竞争方法。其后的正交模式继续作为研究对象，已单种子验证的外推收益范围仅限既有数值条件。 [覆盖、子空间和读出区间](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
+
 停止扩大当前切向状态监督和末次激活自由加回的预算。观察到数值上的内部特征有独立小幅信息，原实测及旧设施迁移仍缺失，动态改善也偏小。下一次对照要把有符号真观测误差中各辅助预测共同的部分与纯辅助预测分歧分开。新观测内辅助器已经完成其自身任务验证。 [状态最强对照](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md) · [同验证时刻分解](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/PROTOCOL.md)
 
 归档基于当前六向量过去字典的固定能量旋转、可逆白化及仅由点 MSE 学得的门控状态。真实方向上限和匹配的运动、错位字典接近。真实前一帧的剩余误差可在各面板持续帮助后续修正，首帧单点的效用显著更弱。把下一轮的主要假设缩小到从合法输入恢复当前强点之后的局部一帧剩余误差方向。在线协议及独立确认状态沿用既有登记。 [位置、状态与匹配对照](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)

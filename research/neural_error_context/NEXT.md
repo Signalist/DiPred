@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+同目标共同误差的自由速度修正已完成三个种子与来源、查询、子空间对照。大型数值收益主要来自学习型局地预测组合。独立重训的正交余量在新的最强数值组合上仍有约 0.64%–1.28% 的动态收益，但原实测为负。接下来把学习型预测分歧组合固定为更强数值参照，研究合法观测是否能恢复真正正交的动态误差。先核对原件覆盖与匹配直接场，再用已用实测设施的前后段方向误差核对迁移。独立确认保持封存。 [本轮结果与复现](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
+
 显式误差状态监督相对同容量当前读出只有 0.00024% 的原实测差距。末次激活的自由增量在数值面板改善 0.79%–0.98%，实测原件与旧普瓦捷均退化。新假设转到同一观测验证时刻的共同有符号误差。辅助器已完成三折训练和严格截点扰动核验。下一步复用这些权重，固定强已发点，以相同观测、网络和训练预算比较真实共同误差、等局部范数错配和仅有预测间分歧，继续用完整 20 帧评分。 [当前边界](utility_scope/material_innovation/vorticity_balance/supervised_residual_state/RESULTS.md) · [新辅助器和复现](utility_scope/material_innovation/vorticity_balance/observed_error_diagonal/RESULTS.md)
 
 同冻结强已发点的旋转、白化、空间状态重训和离线误差供体已完成。原实测固定角度参数时，真实前一帧余差带来 8.54% 的整窗降幅，真实首帧仅 0.12%。合法四状态相对同容量并行改善 0.004%。下一实验固定同一已发点，用源真实未来残差监督一个具有明确物理量的局地状态，按原件留出检验状态读出和真正预测两件事。用匹配直接模型、训练目标时序错配和前向状态移除定位是否存在独立机制，完成短预算测试后按证据筛选。上一轮从新目录执行 `source env.sh && python verify_dictionary.py` 可复核。 [实现与逐帧证据](utility_scope/material_innovation/vorticity_balance/observed_direction_dictionary/RESULTS.md)
