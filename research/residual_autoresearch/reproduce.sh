@@ -52,7 +52,9 @@ case "$phase" in
     ;;
   confirm)
     run confirm test cylinder
-    for r in test cylinder; do run oracle "$r" --steps 1000; done
+    for r in test cylinder; do
+        for s in "${seeds[@]}"; do run oracle "$r" --steps 1000 --seed "$s"; done
+    done
     run audit final; run timing; run inputs
     ;;
   tables)
