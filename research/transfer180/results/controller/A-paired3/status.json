@@ -1,0 +1,50 @@
+{
+  "branch": "research/transfer180",
+  "event_count": 4,
+  "events_path": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work/autoresearch-results/events.jsonl",
+  "goal": "A three window matched lower step gradient comparison",
+  "head": "8de0437769aebe0c2fd7b1df1c2a9d6f13c3d21c",
+  "iterations": 2,
+  "last_event": {
+    "event": "stopped",
+    "head": "8de0437769aebe0c2fd7b1df1c2a9d6f13c3d21c",
+    "metric": 1,
+    "reason": "configured iteration limit reached",
+    "run_id": "c71c255a588a48858da716908cac4538",
+    "schema_version": 2,
+    "seq": 3,
+    "time": "2026-12-08T19:58:21Z"
+  },
+  "metric": {
+    "current": 1,
+    "direction": "lower",
+    "name": "J_A",
+    "target": 0.95
+  },
+  "mode": "foreground",
+  "repo": "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/transfer180-work",
+  "repository": {
+    "branch_error": null,
+    "consistent": false,
+    "current_branch": "research/transfer180",
+    "current_head": "8de0437769aebe0c2fd7b1df1c2a9d6f13c3d21c",
+    "dirty_paths": [
+      "research/transfer180/results/controller/A-paired3/status.json"
+    ],
+    "expected_branch": "research/transfer180",
+    "expected_head": "8de0437769aebe0c2fd7b1df1c2a9d6f13c3d21c"
+  },
+  "run_id": "c71c255a588a48858da716908cac4538",
+  "runtime": {
+    "child_alive": false,
+    "child_pid": null,
+    "controller_alive": false,
+    "controller_pid": null,
+    "state": "not_applicable"
+  },
+  "runtime_log": null,
+  "scope": [
+    "research/transfer180/candidates/A"
+  ],
+  "status": "stopped"
+}
