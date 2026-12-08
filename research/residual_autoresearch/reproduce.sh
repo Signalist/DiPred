@@ -48,7 +48,7 @@ case "$phase" in
     done
     run memory_train --seeds "${seeds[@]}"
     run evaluate calibration --tasks unobserved --steps 850 --kinds M-ANCH M-CURRENT --seeds "${seeds[@]}"
-    run replay; run audit source; run lock
+    run memory_diagnostic; run replay; run audit source; run lock
     ;;
   confirm)
     run confirm test cylinder
