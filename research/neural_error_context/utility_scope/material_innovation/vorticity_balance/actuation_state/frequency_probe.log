@@ -1,0 +1,42 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Fold 0 trained on 22 originals and scored on 7
+Fold 1 trained on 21 originals and scored on 6
+Fold 2 trained on 19 originals and scored on 3
+  view part      arm  rate  windows  files  mae_hz  rmse_hz
+   all held activity     1       32     16 0.08934  0.11590
+   all held activity     2       32     16 0.10623  0.12284
+   all held     mean     1       32     16 0.15914  0.19848
+   all held     mean     2       32     16 0.15914  0.19848
+   all held  ordered     1       32     16 0.10177  0.12496
+   all held  ordered     2       32     16 0.07340  0.09278
+   all held shuffled     1       32     16 0.10030  0.12581
+   all held shuffled     2       32     16 0.09768  0.11342
+   all held activity     0       64     16 0.09779  0.11942
+   all held     mean     0       64     16 0.15914  0.19848
+   all held  ordered     0       64     16 0.08758  0.11005
+   all held shuffled     0       64     16 0.09899  0.11978
+  seen held activity     1       26     13 0.07046  0.08819
+  seen held activity     2       26     13 0.09605  0.11216
+  seen held     mean     1       26     13 0.14634  0.19291
+  seen held     mean     2       26     13 0.14634  0.19291
+  seen held  ordered     1       26     13 0.08649  0.10910
+  seen held  ordered     2       26     13 0.07237  0.09445
+  seen held shuffled     1       26     13 0.08422  0.10947
+  seen held shuffled     2       26     13 0.09733  0.11490
+  seen held activity     0       52     13 0.08326  0.10089
+  seen held     mean     0       52     13 0.14634  0.19291
+  seen held  ordered     0       52     13 0.07943  0.10203
+  seen held shuffled     0       52     13 0.09077  0.11222
+unseen held activity     1        6      3 0.17118  0.19478
+unseen held activity     2        6      3 0.15036  0.16114
+unseen held     mean     1        6      3 0.21457  0.22097
+unseen held     mean     2        6      3 0.21457  0.22097
+unseen held  ordered     1        6      3 0.16797  0.17806
+unseen held  ordered     2        6      3 0.07786  0.08521
+unseen held shuffled     1        6      3 0.16998  0.18025
+unseen held shuffled     2        6      3 0.09922  0.10680
+unseen held activity     0       12      3 0.16077  0.17876
+unseen held     mean     0       12      3 0.21457  0.22097
+unseen held  ordered     0       12      3 0.12291  0.13958
+unseen held shuffled     0       12      3 0.13460  0.14815

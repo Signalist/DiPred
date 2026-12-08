@@ -479,3 +479,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 冻结主干的跨帧导数可计算，仍缺稳定的剩余误差收益
 
 64 个已用实测窗上的局部反向响应、跨块分量及有符号观测误差前向传播在固定等能量下均未改善 p。按区域真值辅助，原探针加运动切向的误差上限为 4.41%，有符号误差切向为 4.00%。相同网络学习的传播头在源上低 0.64%，组外高 0.15%，相对未传播运动头只低 0.099% 且组区间跨零。对齐余弦由 0.080 降至 0.026，首帧和 lag1 均退化。两个实际在线样本核对了原四步轨迹，独立确认仍未开封。 [匹配导数和真实修正](utility_scope/material_innovation/vorticity_balance/native_directional_response/motion_response_readout/RESULTS.md)
+
+### 保持观测终点的振荡修正有小幅开发增益
+
+从实际 20 帧历史估计外迫，准确度优势主要见于慢档。把观测相位直接外推可得到有用的修正方向。连续边界的神经头三种子整窗比冻结强 p 低 0.360%，首末五帧表现分别为 −0.057% 和 +0.733%。相对同向固定幅值的全窗差 0.034% 且区间跨零，替换奇回测为同范数运动也无稳定退化。外迫端点的频率重放更弱，仍需速度外推核验。 [真实结果、区间及组外轨迹](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)

@@ -1,0 +1,40 @@
+           arm       reference metric  effect_pct  group_lo  group_hi
+      anchored  issued_experts    mse     0.40457   0.12488   0.57577
+      anchored  issued_experts  first     0.03376   0.00927   0.08170
+      anchored  issued_experts  late5     0.88693   0.28073   1.08072
+      anchored   fixed_dynamic    mse     0.08046  -0.01734   0.13157
+      anchored   fixed_dynamic  first     1.31009   0.88002   1.90518
+      anchored   fixed_dynamic  late5     0.29448  -0.03953   0.42720
+      anchored  anchored_fixed    mse     0.07856  -0.00769   0.18219
+      anchored  anchored_fixed  first     0.03216   0.02395   0.10165
+      anchored  anchored_fixed  late5     0.34747   0.04505   0.54562
+      anchored      oscillator    mse     0.06097  -0.02331   0.12535
+      anchored      oscillator  first     3.11284   1.05054   3.93212
+      anchored      oscillator  late5     0.03157  -0.11417   0.14041
+        offset  issued_experts    mse     0.35208   0.09927   0.59304
+        offset  issued_experts  first    -2.22834  -2.83494  -0.67224
+        offset  issued_experts  late5     0.86940   0.25605   1.18575
+        offset   fixed_dynamic    mse     0.02794  -0.06316   0.15651
+        offset   fixed_dynamic  first    -0.91856  -1.21535   1.11927
+        offset   fixed_dynamic  late5     0.27681  -0.08275   0.54440
+        offset  anchored_fixed    mse     0.02602  -0.10186   0.20757
+        offset  anchored_fixed  first    -2.22994  -2.82058  -0.64390
+        offset  anchored_fixed  late5     0.32982   0.01173   0.66308
+        offset      oscillator    mse     0.00850  -0.00040   0.01224
+        offset      oscillator  first     0.92509   0.33293   1.20804
+        offset      oscillator  late5     0.01384  -0.01244   0.02279
+      anchored          offset    mse     0.05247  -0.02731   0.11278
+      anchored          offset  first     2.20844   0.72004   2.75640
+      anchored          offset  late5     0.01774  -0.12027   0.11922
+      anchored   anchored_damp    mse     0.38201   0.13986   0.44811
+      anchored   anchored_damp  first     0.02082   0.00495   0.17126
+      anchored   anchored_damp  late5     1.00000   0.17771   1.14067
+      anchored anchored_motion    mse     0.01196   0.00110   0.01990
+      anchored anchored_motion  first    -0.00000  -0.00167   0.00644
+      anchored anchored_motion  late5     0.01666  -0.00465   0.03310
+anchored_fixed  issued_experts    mse     0.32677   0.11807   0.39770
+anchored_fixed  issued_experts  first     0.00161  -0.02815   0.02512
+anchored_fixed  issued_experts  late5     0.54327   0.23221   0.60079
+anchored_fixed   fixed_dynamic    mse     0.00183  -0.05158   0.04223
+anchored_fixed   fixed_dynamic  first     1.27830   0.84849   1.81672
+anchored_fixed   fixed_dynamic  late5    -0.05332  -0.12325   0.00478

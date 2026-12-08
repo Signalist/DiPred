@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Single-trajectory reverse and forward directional screens are complete. A learned local motion-transport head fits source windows, lacks held original-group gain, and was audited online at the unchanged four native stages.",
+  "phase": "Estimated forcing frequencies support an observation-anchored oscillator direction on the already-open measured cylinder panel. Three seeds retain a small whole-window gain and remove the unanchored first-lead deterioration. Incremental benefit over the fixed oscillator and transfer remain open.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,23 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Test whether externally forced cylinder dynamics can identify a transferable state from a 20-frame velocity observation. Start with group-held observability of forcing from near-wake velocity, against activity-only and time-disordering controls. Use the recorded forcing metadata only as a development label and keep independent confirmation closed.",
+  "next_experiment": "Freeze the observation-anchored oscillator and establish forecast parity in the same-Re file-held forcing extremes separately from group-held assessment. The expanded frequency replay already degrades versus activity-only, so pre-register the cadence and failure strata and retain a fixed oscillator and the same strong p. Keep independent confirmation closed.",
+  "actuation_state": {
+    "report": "utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md",
+    "status": "SMALL_DEVELOPMENT_GAIN_TRANSFER_OPEN",
+    "held_originals": 16,
+    "held_windows": 64,
+    "frequency_mae_hz": 0.08758,
+    "expanded_seen_group_frequency_mae_hz": 0.18944,
+    "three_seed_boundary_whole_mse_gain_pct": 0.36047,
+    "three_seed_boundary_first_mse_gain_pct": 0.03144,
+    "three_seed_boundary_late5_mse_gain_pct": 0.73268,
+    "three_seed_boundary_vs_fixed_anchored_pct": 0.03416,
+    "three_seed_boundary_vs_matched_motion_pct": -0.00312,
+    "learning_updates": 46080,
+    "new_online_native_denoises": 24,
+    "new_confirmation_opened": 0
+  },
   "native_response_development_screen": {
     "report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/RESULTS.md",
     "learned_report": "utility_scope/material_innovation/vorticity_balance/native_directional_response/motion_response_readout/RESULTS.md",

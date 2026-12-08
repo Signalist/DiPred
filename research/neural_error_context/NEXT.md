@@ -1,6 +1,6 @@
 # Reproduce the active experiment
 
-同轨迹导数的完整反向、跨块反向和有符号历史前向三种等能量方向均未降低实测整窗误差。按局地真值辅助系数时，原探针与传播运动的双方向空间有 4.41% 上限。学习读出在拟合源低 0.64%，原件组外高 0.15%。暂归档固定切向。下一轮先检验仅凭 20 帧速度能否识别受控圆柱外迫状态，按 Reynolds 原件留出，比较局部时间观测、活动量及时间错置。数据集给出的外迫频率只作开发监督和诊断，独立确认仍封存。 [冻结导数方向实验](utility_scope/material_innovation/vorticity_balance/native_directional_response/RESULTS.md) · [同容量学习比较](utility_scope/material_innovation/vorticity_balance/native_directional_response/motion_response_readout/RESULTS.md)
+观测终点连续的振荡读出在三种子实测开发面板的整窗 MSE 降低 0.360%，末五帧低 0.733%，首帧低 0.031%。同向固定修正的差距只有 0.034%，奇回测的独立贡献仍未建立。已用的外迫端点面板对频率估计更难，且四个 Reynolds 组都在训练覆盖内。下一轮冻结候选和同一强 p，先把该外迫端点的文件留出速度诊断与新 Reynolds 组的比较分开，单独登记时距和组外频率状态。独立确认继续封存。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
 
 神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
 
