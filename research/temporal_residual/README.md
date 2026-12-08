@@ -13,8 +13,10 @@ short = Predictor("short", seed=42)(history)              # [N,2,20,32,64]
 free = Predictor("unobserved", seed=42)(history)          # [N,2,180,32,64]
 stream = Predictor("lttta", seed=42)
 stream.reset(history)
-for measured_block in measurements:                     # 连续九个窗口
+for _ in range(9):
     issued = stream.issue()
+    publish(issued)                                      # 调用方发布预测
+    measured_block = receive_measurements()              # 随后接收这 20 帧测量
     mse_by_channel_and_lead = stream.score_and_reveal(measured_block)
 ```
 
