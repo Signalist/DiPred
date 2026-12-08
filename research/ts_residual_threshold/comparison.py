@@ -49,6 +49,7 @@ def count_outcomes(valid, improves):
 
 def main():
     rng = np.random.default_rng(610501)
+    pooled_rng = np.random.default_rng(610502)
     thresholds = sorted(read(HERE/'thresholds.json')['epsilon_physical'])
     coverage, pairs, outcomes, audits = [], [], [], []
     draw_tables, ensemble_tables = [], []
@@ -116,11 +117,9 @@ def main():
                 for name,improves in [('low',better_low),('fixed',better_fixed),('both',better_low&better_fixed)]:
                     outcomes.append(dict(epsilon=e,role=role,unit=unit,control=name,
                                          **count_outcomes(valid,improves)))
-                if role=='all_roles':
-                    continue
                 for scope,sub in [('all',tab),('reached',tab[valid]),('after_update',tab[valid & ~entry])]:
                     for ctrl in ('low','fixed','simple'):
-                        info = paired(sub,ctrl,rng)
+                        info = paired(sub,ctrl,pooled_rng if role=='all_roles' else rng)
                         gain = sub[ctrl+'_mse']-sub.threshold_mse
                         uv = sub.groupby('file')[['threshold_u','threshold_v',ctrl+'_u',ctrl+'_v']].mean().mean()
                         pairs.append(dict(epsilon=e,role=role,unit=unit,scope=scope,control=ctrl,n=len(sub),
