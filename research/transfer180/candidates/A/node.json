@@ -1,1 +1,12 @@
-{"reference": true}
+{
+  "name": "closed_stop3",
+  "parent": "closed_stop2",
+  "hypothesis": "Smaller steps on own histories with an equal three-window detached training budget",
+  "spec": {
+    "family": "closed",
+    "cross": false,
+    "span": 3,
+    "epochs": 12,
+    "lr": 0.00012
+  }
+}
