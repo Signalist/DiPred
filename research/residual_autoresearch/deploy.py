@@ -5,6 +5,7 @@ from research.temporal_residual.evaluation import Forecast
 from research.observable_dynamics.score import measures
 from .window import Foundation,Window,DifferentiableNative
 from .state import State,inputs
+from .poles import Poles,coordinates
 from .staggered import Staggered,shifted,spectra
 from .record import MODELS,SEEDS
 
@@ -20,7 +21,10 @@ class Predictor:
         if kind.startswith("W-") and task=="unobserved": raise ValueError((kind,task))
         self.staggered=kind.startswith("V-")
         if self.staggered and task!="lttta": raise ValueError((kind,task))
+        self.pole=kind.startswith("F-")
+        if self.pole and task=="unobserved":raise ValueError((kind,task))
         head=Staggered(kind) if self.staggered else (State(kind) if self.state else Window(kind))
+        if self.pole:head=Poles(kind)
         self.head=head.cuda().eval().requires_grad_(False)
         if self.staggered:self.alternative=Forecast("simple",SEEDS[seed],self.native)
         self.head.load_state_dict(ck["model"])
@@ -41,6 +45,7 @@ class Predictor:
             s,b,tile=self.base.issue(self.initial,self.h,self.j,self.prior,b)
             if self.staggered:
                 p=s if self.previous is None else s+self.head(spectra(self.h,b,s,shifted(self.alternative,self.previous,self.h)))
+            elif self.pole:p=s+self.head(*coordinates(self.h,b,s,self.prior))
             else:p=self.head(self.initial,self.h,b,s,self.prior,self.j)
         if not torch.isfinite(p).all(): raise FloatingPointError((self.kind,self.j))
         self.j+=1
