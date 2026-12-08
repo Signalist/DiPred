@@ -1,0 +1,44 @@
+[
+  {
+    "name": "raw",
+    "task": "short",
+    "first_batch_mse": 6.344475696096197e-05,
+    "matched_archive": true
+  },
+  {
+    "name": "simple",
+    "task": "short",
+    "first_batch_mse": 6.287202995736152e-05,
+    "matched_archive": true
+  },
+  {
+    "name": "tile16_phase",
+    "task": "short",
+    "first_batch_mse": 6.119825411587954e-05,
+    "matched_archive": true
+  },
+  {
+    "name": "episode_plain",
+    "task": "unobserved",
+    "first_batch_mse": 0.00037622376112267375,
+    "matched_archive": true
+  },
+  {
+    "name": "age-learned",
+    "task": "unobserved",
+    "first_batch_mse": 0.0003643315576482564,
+    "matched_archive": true
+  },
+  {
+    "name": "episode_pooled_prior",
+    "task": "lttta",
+    "first_batch_mse": 0.0001769924274412915,
+    "matched_archive": true
+  },
+  {
+    "name": "spectral-plain",
+    "task": "lttta",
+    "first_batch_mse": 0.0001782190811354667,
+    "matched_archive": true
+  }
+]
