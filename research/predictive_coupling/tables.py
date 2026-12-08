@@ -32,7 +32,7 @@ def render():
                 else:vals.append('—')
             rows.append('| '+name+' | '+' | '.join(vals)+' |')
         rows.append('')
-    (HERE/'TABLES.md').write_text('\n'.join(rows)+'\n')
+    (HERE/'TABLES.md').write_text('\n'.join(rows).rstrip()+'\n')
 
 if __name__=='__main__':
     render()

@@ -93,6 +93,7 @@ def headroom():
         d=pd.read_csv(p)
         rows.append(dict(role=d.role.iloc[0],protocol=d.protocol.iloc[0],
             oracle_pct=100*(1-d.oracle.mean()/d.context.mean()),
+            fixed_cosine_oracle_pct=100*(1-d.fixed_cosine_oracle.mean()/d.context.mean()),
             causal_pct=100*(1-d.actual.mean()/d.context.mean()),
             optimum_shared_scalar=d.target_dot_issued.sum()/d.issued_energy.sum(),
             oracle_scalar_per_block_pct=100*(d.target_dot_issued**2/d.issued_energy.clip(lower=1.e-30)).mean()/d.context.mean(),

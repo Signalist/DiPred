@@ -42,13 +42,18 @@ def run(proto):
                     if mask.any():
                         projected[:,mask] = modes[:,mask] @ proj
             oracle = f.inverse(projected)
+            # Two nonconstant temporal cosine modes per velocity channel give four
+            # label-independent temporal directions per spatial frequency.
+            dct = f.dct[1:3]
+            fixed = torch.einsum('bctyx,kt->bckyx',target,dct)
+            smooth = torch.einsum('bckyx,kt->bctyx',fixed,dct)
             vals = [target.square(),(target-cause).square(),(target-oracle).square(),
-                    cause.square(),target*cause]
+                    cause.square(),target*cause,(target-smooth).square()]
             means = torch.stack([v.double().mean((1,2,3,4)) for v in vals],1)
             for row, values in zip(group,means.cpu().tolist()):
                 records.append([role,proto,row['file'],row['start'],j+1,*values])
         pd.DataFrame(records,columns=['role','protocol','file','start','block','context',
-            'actual','oracle','issued_energy','target_dot_issued']).to_csv(
+            'actual','oracle','issued_energy','target_dot_issued','fixed_cosine_oracle']).to_csv(
                 OUT/f'observability-{role}-{proto}.csv.gz',index=False)
         print(role,proto,flush=True)
 

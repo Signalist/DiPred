@@ -87,6 +87,10 @@ def extra(p, y, previous_p, previous_y):
 
 @torch.no_grad()
 def evaluate(base, proto, role, mode, arms):
+    if mode == 'long' and proto == 'A':
+        from .rollout import run
+        run([role])
+        return
     uv, rows, pair = tapes(role, proto)
     scores = Scores(rows)
     cols = ['phase_dynamic', 'increment', 'boundary']
@@ -175,11 +179,15 @@ if __name__ == '__main__':
     ap.add_argument('roles',nargs='*')
     ap.add_argument('--protocol', choices=('A','B','both'), default='both')
     args = ap.parse_args()
-    base = Bases() if args.mode != 'short' else None
+    base = Bases() if args.mode == 'verify' else None
     if args.mode == 'verify':
         verify(base)
     else:
         for proto in ('AB' if args.protocol == 'both' else args.protocol):
+            if args.mode == 'long' and proto == 'A':
+                from .rollout import run
+                run(args.roles or ROLES)
+                continue
             arms = models(proto)
             for role in args.roles or ROLES:
                 evaluate(base,proto,role,args.mode,arms)

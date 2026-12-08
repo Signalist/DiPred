@@ -9,6 +9,7 @@ from .fit import HERE, OUT, digest
 
 def provenance():
     lock=json.loads((HERE/'fit-lock.json').read_text())
+    lock['results/transition-B.pt']=json.loads((HERE/'transition-protocol.json').read_text())['weights_sha256']
     assert all(digest(HERE/name)==expected for name,expected in lock.items())
     ids, names, sequences, inventory = {}, {}, {}, {}
     duplicate_sequences = set()
