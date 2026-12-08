@@ -1,6 +1,6 @@
 """Synthetic mechanism tests keep the user's scientific epsilon independent of test fixtures."""
 import torch
-from .sampler import refine
+from .sampler import refine,refine_thresholds
 
 class Unit:
     def __init__(self,z,mode):
@@ -53,6 +53,27 @@ def test_backtracking_and_failure_paths():
 def test_stop_at_entry_with_no_budget():
     rows,_,_=exercise([.5,1.],.25,limit=0)
     assert [r['status'] for r in rows]==['reached','update_budget']
+
+def test_multiple_thresholds_publish_independently_on_first_crossing():
+    values=[.5,1.5,2.5,8.]
+    z=torch.tensor(values).reshape(-1,1,1,1,1)
+    cutoffs=(.25,2.25,6.25)
+    outputs={e:{} for e in cutoffs}
+    events={e:[] for e in cutoffs}
+    def emit(e,idx,clean,past):
+        for i,c,h in zip(idx.tolist(),clean.flatten().tolist(),past.flatten().tolist()):
+            assert i not in outputs[e]
+            outputs[e][i]=(c,h)
+    def record(e,event,mask,loss,updates,alpha):
+        for i in mask.nonzero(as_tuple=True)[0].tolist():
+            events[e].append((i,event,float(loss[i])))
+    rows=refine_thresholds(Unit(z,'linear'),z,cutoffs,1.,3,4,emit,record)
+    for e in cutoffs:
+        solo,fields,trace=exercise(values,e,limit=3)
+        assert outputs[e]==fields and events[e]==trace
+        for a,b in zip(solo,rows[e]):
+            assert {k:v for k,v in a.items() if k!='refine_seconds'}=={
+                k:v for k,v in b.items() if k!='refine_seconds'}
 
 def test_memory_exhaustion_keeps_last_accepted_readout():
     # Reads 4 and 5 are respectively the second gradient and the second trial.

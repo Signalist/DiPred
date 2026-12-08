@@ -26,6 +26,11 @@ class Level:
         past, clean = self.model.net(self.known_s, z, self.fields, self.clock)
         return past*self.model.scale, clean*self.model.scale
 
+    def read_selected(self,z,index):
+        fields=tuple(x.index_select(0,index) for x in self.fields)
+        past,clean=self.model.net(self.known_s.index_select(0,index),z,fields,self.clock.index_select(0,index))
+        return past*self.model.scale,clean*self.model.scale
+
 
 @torch.no_grad()
 def start(model, history, previous_raw, current_raw, files, j, seed, fixed, low_time):
@@ -63,70 +68,102 @@ def start(model, history, previous_raw, current_raw, files, j, seed, fixed, low_
 
 def refine(level,z,epsilon,step,max_updates,max_backtracks,emit,trace,initial_readout=None):
     """Histories are physical residuals. emit receives the clean correction from the exact accepted call."""
-    if not math.isfinite(epsilon) or epsilon<0:
+    def publish(e,index,clean,past):
+        emit(index,clean,past)
+    def record(e,event,mask,loss,updates,alpha):
+        trace(event,mask,loss,updates,alpha)
+    return refine_thresholds(level,z,[epsilon],step,max_updates,max_backtracks,publish,record,
+                             initial_readout)[epsilon]
+
+
+def refine_thresholds(level,z,thresholds,step,max_updates,max_backtracks,emit,trace,initial_readout=None):
+    """Archive each first crossing online; stricter thresholds continue from the same state."""
+    thresholds=sorted(set(thresholds),reverse=True)
+    if not thresholds or any(not math.isfinite(e) or e<0 for e in thresholds):
         raise ValueError('epsilon must be finite and nonnegative in squared physical velocity units')
     if not math.isfinite(step) or step<=0 or max_updates<0 or max_backtracks<0:
         raise ValueError('Invalid line-search budget')
     tick = now(z.device)
     n=len(z)
-    shape=(n,)+(1,)*(z.ndim-1)
     with torch.no_grad():
         past,clean=level.read(z) if initial_readout is None else initial_readout
         loss=physical_loss(past,level.target)
     initial=loss.clone()
-    active=torch.ones(n,dtype=torch.bool,device=z.device)
+    waiting={e:torch.ones(n,dtype=torch.bool,device=z.device) for e in thresholds}
+    active=waiting[min(thresholds)]
     updates=torch.zeros_like(active,dtype=torch.long)
     trials=torch.zeros_like(updates)
-    rows=[None]*n
+    rows={e:[None]*n for e in thresholds}
 
-    def finish(mask,reason):
-        mask=active & mask
-        if not mask.any():return
-        index=mask.nonzero(as_tuple=True)[0]
+    def finish(mask,reason,cutoffs):
+        # Snapshot the event before clearing a mask shared with the strictest run.
+        match=mask.clone()
         elapsed=now(z.device)-tick
-        # Persist before any later gradient or future observation. All cases
-        # retain their last accepted field, including resource/stall failures.
-        emit(index,clean[index],past[index])
-        for i in index.tolist():
-            rows[i]=dict(initial_history_mse=float(initial[i]),stop_history_mse=float(loss[i]),
-                         updates=int(updates[i]),trials=int(trials[i]),reached=(reason=='reached'),
-                         status=reason,refine_seconds=elapsed)
-        active[mask]=False
+        for e in cutoffs:
+            selected=waiting[e] & match
+            index=selected.nonzero(as_tuple=True)[0]
+            if not len(index):continue
+            emit(e,index,clean[index],past[index])
+            for i in index.tolist():
+                rows[e][i]=dict(initial_history_mse=float(initial[i]),stop_history_mse=float(loss[i]),
+                                updates=int(updates[i]),trials=int(trials[i]),reached=(reason=='reached'),
+                                status=reason,refine_seconds=elapsed)
+            waiting[e][selected]=False
+
+    def record(event,mask,loss,updates,alpha):
+        for e in thresholds:
+            selected=waiting[e] & mask
+            if selected.any():
+                trace(e,event,selected,loss,updates,alpha)
 
     def stop():
         finite=(torch.isfinite(loss) & torch.isfinite(clean).flatten(1).all(1))
-        finish(~finite,'nonfinite_readout')
-        finish(loss<=epsilon,'reached')
-        finish(updates>=max_updates,'update_budget')
+        finish(~finite,'nonfinite_readout',thresholds)
+        for e in thresholds:
+            finish(loss<=e,'reached',[e])
+        finish(updates>=max_updates,'update_budget',thresholds)
+
+    def read_selected(variable,idx):
+        if hasattr(level,'read_selected'):
+            return level.read_selected(variable,idx)
+        history,clean=level.read(z.index_copy(0,idx,variable))
+        return history.index_select(0,idx),clean.index_select(0,idx)
 
     @torch.enable_grad()
     def gradient_direction():
-        variable=z.detach().requires_grad_(True)
-        history,_=level.read(variable)
-        obj=physical_loss(history,level.target)[active].sum()
+        idx=active.nonzero(as_tuple=True)[0]
+        variable=z.index_select(0,idx).detach().requires_grad_(True)
+        history,_=read_selected(variable,idx)
+        obj=physical_loss(history,level.target.index_select(0,idx)).sum()
         g=torch.autograd.grad(obj,variable,allow_unused=True)[0] if obj.requires_grad else None
         if g is None:
             return None,None
-        rms=g.double().square().flatten(1).mean(1).sqrt()
-        direction=(g.double()/rms.clamp_min(1e-300).reshape(shape)).to(z.dtype)
-        return rms,direction
+        magnitude=g.double().square().flatten(1).mean(1).sqrt()
+        dims=(-1,)+(1,)*(z.ndim-1)
+        local=(g.double()/magnitude.clamp_min(1e-300).reshape(dims)).to(z.dtype)
+        return (magnitude.new_zeros(n).index_copy_(0,idx,magnitude),
+                torch.zeros_like(z).index_copy_(0,idx,local))
 
     @torch.no_grad()
     def proposal(alpha,pending,direction):
-        proposed=torch.where(pending.reshape(shape),z-alpha*direction,z)
-        hp,cp=level.read(proposed)
-        lp=physical_loss(hp,level.target)
-        accept=pending & torch.isfinite(lp) & (lp<loss) & torch.isfinite(cp).flatten(1).all(1)
-        mask=accept.reshape(shape)
+        idx=pending.nonzero(as_tuple=True)[0]
+        proposed=z.index_select(0,idx)-alpha*direction.index_select(0,idx)
+        hp,cp=read_selected(proposed,idx)
+        lp=physical_loss(hp,level.target.index_select(0,idx))
+        improve=torch.isfinite(lp) & (lp<loss.index_select(0,idx)) & torch.isfinite(cp).flatten(1).all(1)
+        use=idx[improve]
+        accept=torch.zeros_like(pending)
+        accept[use]=True
         # Compute the entire next state before replacing any accepted field.
-        return (accept,lp,torch.where(mask,proposed,z),torch.where(accept,lp,loss),
-                torch.where(mask,cp,clean),torch.where(mask,hp,past))
+        return (accept,loss.index_copy(0,idx,lp),z.index_copy(0,use,proposed[improve]),
+                loss.index_copy(0,use,lp[improve]),clean.index_copy(0,use,cp[improve]),
+                past.index_copy(0,use,hp[improve]))
 
     def exhausted():
         if z.is_cuda:
             torch.cuda.empty_cache()
-        trace('resource_exhausted',active,loss,updates,None)
-        finish(active,'resource_exhausted')
+        record('resource_exhausted',active,loss,updates,None)
+        finish(active,'resource_exhausted',thresholds)
 
     def attempt(operation,*args):
         try:
@@ -135,7 +172,7 @@ def refine(level,z,epsilon,step,max_updates,max_backtracks,emit,trace,initial_re
             # Drop the failed forward's traceback and its tensors before archiving.
             return None
 
-    trace('initial',active,loss,updates,None)
+    record('initial',active,loss,updates,None)
     stop()
     while active.any():
         grad=attempt(gradient_direction)
@@ -144,10 +181,10 @@ def refine(level,z,epsilon,step,max_updates,max_backtracks,emit,trace,initial_re
             break
         rms,direction=grad
         if rms is None:
-            finish(active,'zero_gradient')
+            finish(active,'zero_gradient',thresholds)
             break
-        finish(~torch.isfinite(rms),'nonfinite_gradient')
-        finish(rms==0,'zero_gradient')
+        finish(~torch.isfinite(rms),'nonfinite_gradient',thresholds)
+        finish(rms==0,'zero_gradient',thresholds)
         pending=active.clone()
         for k in range(max_backtracks+1):
             if not pending.any():break
@@ -159,11 +196,11 @@ def refine(level,z,epsilon,step,max_updates,max_backtracks,emit,trace,initial_re
                 break
             accept,lp,z,loss,clean,past=state
             reject=pending & ~accept
-            if reject.any():trace('reject',reject,lp,updates,alpha)
+            if reject.any():record('reject',reject,lp,updates,alpha)
             updates+=accept.long()
-            if accept.any():trace('accept',accept,loss,updates,alpha)
+            if accept.any():record('accept',accept,loss,updates,alpha)
             pending &= ~accept
             stop()
             pending &= active
-        finish(pending,'line_search_stalled')
+        finish(pending,'line_search_stalled',thresholds)
     return rows

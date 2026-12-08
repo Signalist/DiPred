@@ -1,6 +1,6 @@
 # 冻结 TS 残差扩散的历史重建阈值实验
 
-这项实验检验一个问题：前 20 帧的残差重建首次达标时，同一次读出的后 20 帧预测是否更准？源验证已完成，正式评估需要实验发起人给出 `--epsilon`。当前提交没有使用任何默认阈值评估未来预测。
+这项实验检验前 20 帧的残差重建首次达标时，同一次读出的后 20 帧预测是否更准。正式评估前，根据源验证的入点历史 MSE 分布锁定三档物理阈值：2.5×10⁻⁵、5×10⁻⁵、1×10⁻⁴。三档均报告。[阈值登记](thresholds.json)
 
 ## 采样和停止
 
@@ -22,12 +22,15 @@
 
 在具有原数据和权重的环境下，`python -m research.ts_residual_threshold.entry` 可重建或校验首窗归档。正式运行自动从已有归档恢复，保留生成初态时实测的采样和首次读出耗时。在固定时刻求梯度或试探更新时若耗尽 GPU 显存，记录 `resource_exhausted` 并归档最后一次接受的读出。
 
-在仓库根目录运行，使用原实验的 HDF5、冻结权重和带哈希收据的原生 DiPred 发布缓存。将实验发起人给定的数值放入环境变量 `EPSILON`。
+在仓库根目录运行，使用原实验的 HDF5、冻结权重和带哈希收据的原生 DiPred 发布缓存。多档阈值可以共享同一条仅由历史损失决定的更新轨迹。每档在各自首次达标时单独记录时间并发布同次前向的预测。只有这个窗口各档预测和两个对照都已归档，才读取它的未来真值。单独传入一个数值也可运行。
 
 ```bash
 source research/ts_residual_threshold/env.sh
-python -m research.ts_residual_threshold.experiment --epsilon "${EPSILON:?请设置物理 MSE 阈值}"
-python -m research.ts_residual_threshold.summary --epsilon "$EPSILON"
+python -m research.ts_residual_threshold.experiment --epsilon 2.5e-5 5e-5 1e-4
+for epsilon in 2.5e-5 5e-5 1e-4; do
+    python -m research.ts_residual_threshold.summary --epsilon "$epsilon"
+done
+python -m research.ts_residual_threshold.comparison
 ```
 
 主评估集为 locked12。selection、historical22、short 各自单列。每个权重种子的有效窗口数依次为 selection 145、locked12 348、historical22 638、short 12。每套权重和初始噪声均保留。完整面板含 13,716 条路径，其中 locked12 占 4,176 条。
