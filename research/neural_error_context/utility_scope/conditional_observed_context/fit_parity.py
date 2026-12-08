@@ -1,6 +1,6 @@
 """Train matched odd and even neural responses to a legal observed hindcast."""
 
-from context_data import MOTION, ROOT, SIGNED, load_groups
+from context_data import MOTION, ROOT, SEEDS, SIGNED, load_groups
 
 import argparse
 from dataclasses import replace
@@ -23,7 +23,6 @@ from strict_motion import motion_only
 ARMS = ("odd_aligned","odd_displaced","even_aligned")
 EVEN = "even_aligned"
 STAGES = (240,480)
-SEED = 42
 REFERENCES = ("native","simple_refit","strong_direct","prior_final","strict_history","empirical","fforma6")
 
 
@@ -83,12 +82,12 @@ def verify(net,pack,idx,arm):
     return float(values[3].square().mean())
 
 
-def fit(folder,pack,truth,scales,draw,arm,identity,stages):
+def fit(folder,pack,truth,scales,draw,arm,identity,stages,seed):
     if (folder/"receipt.json").is_file():
         assert trusted(folder,"train.csv")["definition"]==identity
         return
     folder.mkdir(parents=True,exist_ok=True)
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     net = ParityCorrector(pack.shared.shape[1]).cuda()
     opt = torch.optim.AdamW(net.parameters(),lr=.0008,weight_decay=.001)
     logs,checks = [],{}
@@ -124,7 +123,7 @@ def fit(folder,pack,truth,scales,draw,arm,identity,stages):
     trace = pd.DataFrame(logs,columns=keys)
     assert np.isfinite(trace.to_numpy()).all()
     trace.to_csv(folder/"train.csv",index=False)
-    save(folder,definition=identity,arm=arm,seed=SEED,parameters=sum(p.numel() for p in net.parameters()),
+    save(folder,definition=identity,arm=arm,seed=seed,parameters=sum(p.numel() for p in net.parameters()),
          updates=len(draw),window_presentations=draw.size,distinct_windows=len(np.unique(draw)),
          parity_energy_checks=checks,new_native_denoises=0)
 
@@ -137,26 +136,26 @@ def replay_model(folder,pack,arm,stage):
     return infer(net,pack,arm)
 
 
-def run(smoke):
-    out = ROOT/("parity_smoke" if smoke else "parity")
+def run(smoke,seed):
+    out = ROOT/(f"parity_smoke_{seed}" if smoke else f"parity_{seed}")
     out.mkdir(exist_ok=True)
     (src,data),held,fixed,identities = load_groups(with_shear=not smoke)
     anchor = fixed["anchor"]
     pack = parity_pack(src,data,anchor)
     truth = data["y"].cuda()
     scales = truth.new_tensor([fixed["fixed_risk"][k] for k in src.domain])
-    draw = order(src,8 if smoke else STAGES[-1],SEED)
+    draw = order(src,8 if smoke else STAGES[-1],seed)
     stages = () if smoke else STAGES
     spec = out/"definition.json"
     specs = ("PARITY.md","fit_parity.py","context_data.py","fit_crossfit.py")
-    write(spec,dict(code={f:digest(ROOT/f) for f in specs},data=identities,seed=SEED,
+    write(spec,dict(code={f:digest(ROOT/f) for f in specs},data=identities,seed=seed,
                     fixed=digest(COVERAGE/"receipt.json"),anchor=anchor,smoke=smoke,arms=ARMS,
                     prior_pairs=trusted(ROOT/"crossfit","held.csv.gz")["definition"]))
     pd.DataFrame(draw).stack().reset_index(name="source_index").to_csv(out/"draws.csv.gz",index=False,compression=GZIP)
     receipts = {}
     for arm in ARMS:
         folder = out/arm
-        fit(folder,pack,truth,scales,draw,arm,digest(spec),stages)
+        fit(folder,pack,truth,scales,draw,arm,digest(spec),stages,seed)
         receipts[arm] = digest(folder/"receipt.json")
         print(f"{arm}: {len(draw)} updates",flush=True)
     if stages:
@@ -165,16 +164,16 @@ def run(smoke):
             q = parity_pack(rows,fields,anchor)
             base,y = fields[anchor],fields["y"]
             for k in (*REFERENCES,"frozen_point"):
-                output_rows(results,rows,k,0,SEED,base if k=="frozen_point" else fields[k],y,base)
-            s,m = final_pair(q,SEED)
+                output_rows(results,rows,k,0,seed,base if k=="frozen_point" else fields[k],y,base)
+            s,m = final_pair(q,seed)
             for k,pred in (("prior_aligned",s),("prior_motion",m)):
-                output_rows(results,rows,k,0,SEED,pred,y,base)
+                output_rows(results,rows,k,0,seed,pred,y,base)
             for arm in ARMS:
                 for stage in stages:
                     p,b = replay_model(out/arm,q,arm,stage)
-                    output_rows(results,rows,arm,stage,SEED,p,y,base)
+                    output_rows(results,rows,arm,stage,seed,p,y,base)
                     if arm=="odd_aligned":
-                        output_rows(results,rows,"odd_response_removed",stage,SEED,b,y,base)
+                        output_rows(results,rows,"odd_response_removed",stage,seed,b,y,base)
         pd.DataFrame(results).to_csv(out/"physical_leads.csv.gz",index=False,compression=GZIP)
     save(out,definition=digest(spec),fits=receipts,new_native_denoises=0,new_confirmation_opened=0)
 
@@ -182,9 +181,10 @@ def run(smoke):
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--smoke",action="store_true")
+    p.add_argument("--seed",type=int,choices=SEEDS,default=42)
     opt = p.parse_args()
     device()
     native_defaults()
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
-    run(opt.smoke)
+    run(opt.smoke,opt.seed)
