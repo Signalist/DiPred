@@ -1,1 +1,11 @@
-{"reference": true}
+{
+  "name": "next_shared",
+  "parent": "next_group",
+  "hypothesis": "Use the same two shared parameters under next-query supervision",
+  "spec": {
+    "family": "online",
+    "kind": "meta",
+    "objective": "next",
+    "shared": true
+  }
+}
