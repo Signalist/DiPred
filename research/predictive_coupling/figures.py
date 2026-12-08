@@ -47,10 +47,16 @@ def long():
     for ax,(role,proto) in zip(axes.flat,[('locked12','A'),('locked12','B'),('historical22','A'),('historical22','B')]):
         sub=curves[(curves.role==role)&(curves.protocol==proto)]
         for name,color in sets:
-            g=sub[sub.method==name].groupby('frame').mse.mean()
-            ax.plot(g.index,1e6*g,color=color,lw=1.2,label=name)
+            g=sub[sub.method==name].groupby('frame').mse.agg(lambda v: np.asarray(v).mean())
+            finite=np.isfinite(g)
+            ax.plot(g.index,np.where(finite,1e6*g,np.nan),color=color,lw=1.2,label=name)
+            if (~finite).any() and finite.any():
+                last=g.index[finite][-1]
+                ax.plot(last,1e6*g.loc[last],marker='x',color=color)
         for x in range(20,180,20):ax.axvline(x+.5,color='0.85',lw=.6,zorder=-1)
         ax.set(title=f'{role} · protocol {proto}',ylabel='Velocity MSE × 10⁶',xlabel='Published lead (frame)')
+        if proto=='A':
+            ax.set_yscale('log')
     axes[0,0].legend(ncol=2,fontsize=8)
     fig.savefig(OUT/'rollouts.png',dpi=170)
     plt.close(fig)

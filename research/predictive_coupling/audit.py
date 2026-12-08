@@ -49,6 +49,17 @@ def check_table(role,proto,prefix,arms):
     assert np.allclose(lead[finite],b.mse[finite],rtol=1e-8,atol=1e-15)
     mask=np.isfinite(d.mse)
     assert np.allclose(d.mse[mask],(d['mean']+d.dynamic)[mask],rtol=1e-8,atol=1e-15)
+    assert not d[['mse','mean','dynamic','high_k','high_t','phase_dynamic','boundary','increment']].isna().any().any()
+    assert not q.mse.isna().any()
+    if proto=='A':
+        failures=pd.read_csv(OUT/(prefix+'-failures.csv.gz'))
+        failkey=['arm','file','start']
+        assert not failures.duplicated(failkey).any()
+        start=failures[failkey+['first_unissued_block']]
+        for table in (d,q):
+            merged=table.merge(start,on=failkey,how='left',validate='many_to_one')
+            unavailable=merged.block>=merged.first_unissued_block
+            assert np.array_equal(np.isposinf(merged.mse), unavailable)
     return dict(role=role,protocol=proto,table=prefix,arms=arms,files=len({f for f,s in expected}),
         origins=len(expected),frames=len(q),blocks=len(d),flagged=int(d.failed.sum()),
         nonfinite=int((~mask).sum()))

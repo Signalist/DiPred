@@ -14,7 +14,7 @@ def average(values):
     return float(x.mean()) if np.isfinite(x).all() else np.inf
 
 def assemble():
-    files, curves = [], []
+    files, curves, stability = [], [], []
     for role in ROLES:
         for proto in 'AB':
             parts=[f'long-{role}-{proto}']
@@ -22,6 +22,15 @@ def assemble():
             for prefix in parts:
                 d=pd.read_csv(OUT/(prefix+'-blocks.csv.gz'))
                 frames=pd.read_csv(OUT/(prefix+'-frames.csv.gz'))
+                d['method']=d.arm.str.split('/').str[0]
+                for method, sub in d.groupby('method'):
+                    issue=sub.groupby(['arm','file','start','block']).agg(
+                        complete=('mse',lambda v:np.isfinite(v).all()), flagged=('failed','max'))
+                    runs=issue.groupby(level=[0,1,2]).agg({'complete':'all','flagged':'max'})
+                    stability.append(dict(role=role,protocol=proto,method=method,
+                        full_180=int(runs.complete.sum()),origin_seed_runs=len(runs),
+                        published=int(issue.complete.sum()),scheduled=len(issue),
+                        flagged_runs=int(runs.flagged.sum())))
                 group=['arm','file']
                 g=d.groupby(group)
                 f=g[[k for k in METRICS if k!='tail']].agg(average)
@@ -31,6 +40,7 @@ def assemble():
                 curves.append(frames.groupby(['arm','frame','file']).mse.agg(average).groupby(
                     ['arm','frame']).agg(average).rename('mse').reset_index().assign(protocol=proto,role=role))
     files=pd.concat(files)
+    pd.DataFrame(stability).to_csv(OUT/'stability.csv',index=False)
     files.to_csv(OUT/'new-seed-files.csv.gz',index=False)
     curves=pd.concat(curves)
     curves.to_csv(OUT/'lead-curves.csv.gz',index=False)
@@ -62,17 +72,19 @@ def comparisons(data):
                     x=a[metric].to_numpy(); y=b[metric].to_numpy()
                     if np.isnan(y).all():continue  # archived metric unavailable
                     assert not (np.isnan(x).any() or np.isnan(y).any())
-                    with np.errstate(invalid='ignore',divide='ignore'):
+                    if np.isfinite(x).all() and np.isfinite(y).all():
                         gain=100*(1-x.mean()/y.mean())
                         draws=100*(1-x[ids].mean(1)/y[ids].mean(1))
-                    if np.isnan(draws).any():
-                        lo=hi=np.nan
-                    else:
                         sorted_draws=np.sort(draws)
                         lo,hi=sorted_draws[[125,4874]]
+                    else:
+                        # A relative effect and its interval require finite cohort risks.
+                        gain=lo=hi=np.nan
                     rows.append(dict(role=role,protocol=proto,target=target,reference=ref,metric=metric,
                         gain=gain,lo=lo,hi=hi,wins=int((x<y).sum()),files=n,
-                        candidate_mse_units=x.mean(),reference_mse_units=y.mean()))
+                        candidate_value=x.mean(),reference_value=y.mean(),
+                        nonfinite_candidate=int((~np.isfinite(x)).sum()),
+                        nonfinite_reference=int((~np.isfinite(y)).sum())))
     pd.DataFrame(rows).to_csv(OUT/'contrasts.csv',index=False)
 
 def headroom():
