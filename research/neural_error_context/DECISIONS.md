@@ -549,3 +549,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档观测局部轴上的重缩放
 
 四折三种子中，同能量的观测运动主轴相对方向外单系数仅变动 0.015%、−0.043% 和 −0.045%。固定和旋转轴给出同量级变化。旧 Poitiers 允许真值逐帧反向仍仅有约 0.77% 理想降幅。保留便宜的方向外单系数参照，扩大表示的方向空间。 [掩码、能量与原件结果](utility_scope/observed_action_axis/RESULTS.md)
+
+## 保留同秩相位信号并归档压缩回测读出
+
+同预测场的八维对齐方案有可复验的方向容量，压缩回测却不能可靠恢复方向系数。保留同场相位提前量读出、源组两段校准和固定等权。复用过去三个合法回测的全分辨率速度误差，先转换为各自的空间位移坐标，进入同架构配对的状态实验。 [真实场对照](utility_scope/fixed_phase_tangents/RESULTS.md)

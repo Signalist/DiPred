@@ -643,3 +643,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 局部观测主轴没有改善跨设施方向对齐
 
 十九个合法速度差分的局部协方差主轴，经过源组跨拟合、旋转与固定轴重训、相同波幅和同一锁定等权点检验后，未产生可复验的跨面板 MSE 优势。旧 Poitiers 的现有方向外修正经真值逐帧正向缩放和允许反向时，可分别回收 0.44% 和 0.77%。这些界限只约束当前向量，支持转向能生成新空间方向的候选。 [物理原件配对与逐帧上界](utility_scope/observed_action_axis/RESULTS.md)
+
+## 校准岭之外的相位表示量
+
+对齐相位方向与同秩同能量的错位方向相比，离线三面板分别多回收约 3.0、3.2 和 4.2 个百分点的相对预测风险。使用可部署的压缩回测读出未超过提前量读出，在旧 Poitiers 相对强两段岭多错 0.22%。结果将结构表达能力与可观测系数恢复分开，当前尚缺有符号信息的独立收益。 [离线能量与实际预测](utility_scope/fixed_phase_tangents/RESULTS.md)

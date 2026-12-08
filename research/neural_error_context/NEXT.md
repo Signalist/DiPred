@@ -713,3 +713,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 测试现有方向外余差以外的可迁移表示
 
 观测局部主轴在等能量重训下未超过固定轴和旋转轴，旧 Poitiers 的现有方向外场逐帧允许符号反转也只有 0.77% 的离线余量。保留等权、两段岭及方向外单系数三个参照。下一项先在固定已发场上比较空间相位切向量与同秩同能量的空间错配，用同设施组留出和旧 Poitiers 双向反证。真实未来只用于源拟合、离线诊断和已锁定评分。 [运动轴与符号上界](utility_scope/observed_action_axis/RESULTS.md)
+
+## 直接检验观测内位移状态
+
+对齐相位在三个面板均超过同能量错位离线对照，但现有压缩回测未超过简单提前量读出。固定相同输出方向和所有真实预报，分别用实际回测位移、空间错位、幅值和无位移的输入训练同一神经状态。保留同伦早停检查、强实际参照和旧设施，继续封存独立预留。 [对齐容量判别](utility_scope/fixed_phase_tangents/RESULTS.md)
