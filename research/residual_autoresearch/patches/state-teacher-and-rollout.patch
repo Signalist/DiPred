@@ -64,6 +64,3 @@ index 000000000..aefe8d157
 +            if teacher is not None: last=teacher[:,:,j-1]
 +            p=self.advance(ctx[:,j],last);out.append(p)
 +        return torch.stack(out,2)
--- 
-2.25.1
-
