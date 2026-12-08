@@ -18,3 +18,7 @@ After a frozen spatially corrected forecast, a recurrent low-band correction use
 ### 匹配抗扰训练与两个真实神经预测的误差抵消
 
 真实跨时钟预测差提供结构化应激，但等能量空间错配的风险表现大体相近。此路线的强反证是正常真实发行和同容量错配在三个原件组外折上的结果。对两个真实神经预测，预期先由它们的误差内积决定平均后的改善，再由可识别的条件风险差决定是否值得动态分配。主要比较必须在真正同时发行的相同预测上做，直接等权和源拟合权重均需有组外参照。 [研究记录](utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/RESULTS.md)
+
+### 动态方向能否跨物理时钟，与 Native 显式查询是否互补
+
+固定扩源日程和首帧的数值圆柱信号可能依赖更长的回测及物理推进时距。四件同一训练原件的共同末观测和十个公共时刻提供物理尺度对照，完整两个 20 帧协议共同保留。固定首帧和标量预测的纯观测查询用于衡量当前显式 Native 的增量，而前一轮的等能量反射仍检验顺序。优先评价完整 MSE、lag1、lag4，保留测量翼型和流固耦合的负面效应。最多 64 次新的源缓存去噪，每个授权源输入一次原生预测。继续对独立数据封存。 [可复核条件](utility_scope/staged_source_coverage/NEXT_CLOCK.md)

@@ -501,3 +501,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 转向严格等量的源物理覆盖对照
 
 归档对当前后续场继续做逐段幅值标定，以及把 Native 差分简单拼到直接头的方案。登记已有数值训练缓存的 138 条去重原件。先用已登记的 472 个等量替换槽位，比较扩大数值圆柱与流固耦合覆盖和仅重抽已有源数据。原生发报、首帧及强标量参照冻结，独立确认未开启。 [可执行协议](utility_scope/staged_action_utility/COVERAGE_PROTOCOL.md)
+
+## 保留等预算的源覆盖干预，检验物理时钟与显式 Native
+
+保留宽源固定尺度和圆柱正确顺序的结果。将极端源内梯度剂量作为敏感性参照，保留其流固耦合 lag1 代价。当前有符号回测相对等能量运动没有稳定独立价值。下一轮围绕真实已核实的共同物理时刻，不采用几何路由，比较同容量纯观测查询以分开显式 Native 与早期共享 Native。独立确认继续封存。 [决策证据及复现](utility_scope/staged_source_coverage/RESULTS.md) · [共同物理时刻](utility_scope/staged_source_coverage/next_clock_verified/alignment.csv)

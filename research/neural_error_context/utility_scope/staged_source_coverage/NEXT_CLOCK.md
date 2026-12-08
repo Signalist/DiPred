@@ -1,0 +1,13 @@
+# Separate the observation clock from exposure and the explicit Native query
+
+The fixed-loss mixture repairs cylinder alignment on the old development originals. The direction-matched motion control closes the mean signed-backcast gap. The correct chronological query improves lag1 across three refits, but point gain is stronger at rate 2 and one seed loses to the reflected control. The two source families' marginal gains overlap at seed 42. Keep the wide training set frozen while testing the observation clock and the explicit Native query.
+
+## Physical clock contrast
+
+Register shared final observation times for the same four numerical-cylinder training originals used in this stage. Use raw frame indices, verify observed final fields exactly and verify equal targets on every common physical lead, fine leads 2,4,…,20 against coarse leads 1,2,…,10. Verify content against the existing source and already opened evaluation sets as in the current study. Reuse any same-hash cached Native forecast. Where unavailable, each registered source input may be cached once, using a single four-denoise trajectory. The first gate is feasibility and source identity. If it passes, refit the same chronological and paired-reflected heads. Match original identities, slots, seed, fixed loss scale and first-stage weights. Compare rates within each original, additionally retaining each rate's entire 20-frame point and lag metrics. This intervention varies the physical history and forecast span. The common lead analysis separates span effects from differences in the sampling grid. Do not use these old development values to define a test-time routing rule.
+
+## Identify the independent Native contribution
+
+In parallel at the next fitting boundary, keep the mixture, frozen first and scalar, total learned capacity, and training updates fixed. Replace the continuation's explicit Native chronological query by observation-only chronological structure at the same scale and model interface. Refit and compare to the actual chronological and equal-energy reflected continuations. This separates the continuation's incremental use of Native from Native already present in the frozen first and scalar. A separate fully history-only matched retrain is needed to test the whole system. Priority is full 20-frame point risk, then lag1 and lag4, across both rates and per file. Keep numerical FSI and measured foil as downside checks. A stable effect requires independent cold confirmation after a single frozen choice. Additional evidence of phase use alone does not establish a globally useful latent state.
+
+The metadata registration does not open current or reserve velocity. Confirmatory data remain sealed.

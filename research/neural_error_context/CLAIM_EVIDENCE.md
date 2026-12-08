@@ -595,3 +595,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 后续场的组外符号效用与范围
 
 源预测器、效用读出和被评分原件三者分开的六次评分未支持有符号标定稳定超过静态和幅值参照。旧复放五几何对原有相邻帧后续场的离线最优非负缩放都仅能追回不到 0.09% 整窗 MSE。数值圆柱和实测流固耦合主要受方向失配限制。Native 按序速度差的离线可达空间在部分旧几何低于历史方向。 [组外结果](utility_scope/staged_action_utility/RESULTS.md) · [旧复放方向和能量](utility_scope/staged_action_utility/transfer_action/summary.csv)
+
+## 等量源覆盖修复数值圆柱的有符号失配，正确时序改善 lag1
+
+固定冻结首帧、强标量、训练预算和其余七槽，模拟新源三种子在旧数值圆柱的整窗风险比等量旧源低 5.03%，比强标量低 1.09% [0.73%, 1.50%]，lag1 低 4.07%。动作能量略增，方向内积的改善解释净收益。数值流固耦合、实测翼型和档 1 复制区间给出反例。等能量相位反射继续保留 Native 共同输入和首帧，新源上的正确顺序能在三个种子改善 lag1，整窗有一个种子反转。有符号回测平均没有超过同能量合法运动。当前证据把范围限定为已开数值圆柱及其实际采样时钟，对充分的纯历史替代和新数据仍缺证据。 [等量数据、强参照和机制](utility_scope/staged_source_coverage/RESULTS.md)
