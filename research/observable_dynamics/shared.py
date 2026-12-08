@@ -81,7 +81,7 @@ class Stats:
 
 
 @torch.inference_mode()
-def fit(seed):
+def fit(seed,data):
     # Shared sample indices across architecture and distribution controls.
     start=time.perf_counter()
     available=("spectral-shared","spectral-teacher","spectral-plain")
@@ -95,12 +95,13 @@ def fit(seed):
         _,s,p=net.fields(z,b[ids])
         for arm,stat in short.items():
             stat.add(features(arm,z,z,s,p,torch.zeros_like(z[:,:,:1]),0),y[ids]-p)
-    data=training_fields().unflatten(0,(-1,5))[:,[1,3]].flatten(0,1)
     init_seconds=time.perf_counter()-start
     rows=[]
     for name in available:
         source=short["spectral-plain" if name=="spectral-plain" else "spectral-shared"]
-        w=source.solve()
+        # Collection starts from the trained CL tile forecast. Short windows alone
+        # cannot identify a response to generated histories with collapsed variance.
+        w=torch.zeros_like(source.solve())
         for epoch in range(2):
             tic=time.perf_counter()
             g=Stats()
@@ -114,11 +115,13 @@ def fit(seed):
                         _,s,p=net.fields(h)
                         x=features(name,z,h,s,p,prev,int(j>0 and task=="unobserved"))
                         pred=p+invert(x@w[g.g],p)
+                        if not torch.isfinite(pred).all(): raise FloatingPointError((name,seed,epoch,j))
                         target=batch[:,:,20*(j+1):20*(j+2)]
                         g.add(x,target-p)
                         if task=="lttta": prev=(target-p).mean(2,keepdim=True)
                         h=target if task=="lttta" or name=="spectral-teacher" else pred
             w=g.solve()
+            if not torch.isfinite(w).all(): raise FloatingPointError((name,epoch))
             torch.save(w.cpu(),WEIGHTS/f"{name}-{seed}.pt")
             rows.append(dict(method=name,round=epoch+1,seconds=time.perf_counter()-tic,init_seconds=init_seconds,
                              short_examples=len(ix),episode_examples=len(data)*18))
@@ -127,4 +130,5 @@ def fit(seed):
 
 
 if __name__=="__main__":
-    for seed in map(int,sys.argv[1:]): fit(seed)
+    data=training_fields().unflatten(0,(-1,5))[:,[1,3]].flatten(0,1)
+    for seed in map(int,sys.argv[1:]): fit(seed,data)

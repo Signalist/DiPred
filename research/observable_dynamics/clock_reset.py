@@ -21,6 +21,7 @@ def main():
                     net.reset(h)
                     for j in range(9):
                         p,_=issue(net,"unobserved",h)
+                        if not torch.isfinite(p).all(): raise FloatingPointError((name,j))
                         h=p
                         if j==3:
                             if measured: h=load_block(ids,4)

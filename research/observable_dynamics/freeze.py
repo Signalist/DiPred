@@ -20,8 +20,8 @@ def freeze():
     path=OUT/"freeze.json"
     if path.exists(): raise FileExistsError(path)
     files=[HERE/v for v in ("protocol.json","reservation.json","score.py","operator.py","shared.py","diffusion.py","deploy.py","train.py",
-        "materialize.py","common.py","freeze.py")]
-    files+=[ROOT/"reliability/checkpoints/current.pt"]
+        "materialize.py","common.py","freeze.py","state_confirmation.py","transition.py")]
+    files+=[ROOT/"reliability/checkpoints/current.pt",WEIGHTS/"state-transition.pt"]
     for seed in SEEDS:
         files+=[WEIGHTS/f"{a}-{seed}.pt" for a in (*ALL,"diffusion-control","diffusion-tape")]
         files+=[MODELS/f"{a}-{seed}.pt" for a in ("tile16_phase","conditioned","episode-unobserved-plain","episode-lttta-pooled_prior")]
