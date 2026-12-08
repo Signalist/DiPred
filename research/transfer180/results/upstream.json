@@ -1,0 +1,53 @@
+{
+  "overlap": {
+    "train": {
+      "backbone": [
+        "11400_10.h5",
+        "12675_10.h5",
+        "17775_10.h5",
+        "17775_5.h5",
+        "21600_15.h5",
+        "24150_0.h5"
+      ],
+      "conv": [
+        "11400_10.h5",
+        "12675_10.h5",
+        "17775_10.h5",
+        "17775_5.h5",
+        "21600_15.h5",
+        "24150_0.h5"
+      ]
+    },
+    "inner": {
+      "backbone": [
+        "20325_0.h5",
+        "24150_15.h5",
+        "25425_10.h5"
+      ],
+      "conv": [
+        "20325_0.h5",
+        "24150_15.h5",
+        "25425_10.h5"
+      ]
+    },
+    "dev": {
+      "backbone": [
+        "16500_10.h5",
+        "16500_20.h5",
+        "16500_5.h5"
+      ],
+      "conv": []
+    },
+    "outer": {
+      "backbone": [],
+      "conv": []
+    }
+  },
+  "backbone_files": 47,
+  "manifest": "addb9330a402834b79caca41f563b3f88139d5f293644eca43a8ef1e91ddcea1",
+  "lineage": "results/corrector_spacetime_validation/reference_lineage.json",
+  "fit_frames": [
+    0,
+    200
+  ]
+}

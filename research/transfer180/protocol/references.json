@@ -1,0 +1,399 @@
+{
+  "A": {
+    "reference": "A2-spectral",
+    "spec": {
+      "family": "parent",
+      "arm": "A2-spectral"
+    },
+    "dev": {
+      "domain": {
+        "controlled_cylinder": 0.0011109939707361813,
+        "cylinder": 0.0023267474303988165,
+        "historical": 0.0002719419305409127
+      },
+      "tail": {
+        "controlled_cylinder": 0.0013414281741169775,
+        "cylinder": 0.002844539115437767,
+        "historical": 0.00028366344353998417
+      }
+    },
+    "inner": {
+      "native": {
+        "domain": {
+          "controlled_cylinder": 0.0038116236713756045,
+          "cylinder": 0.0041645251837793855,
+          "historical": 0.0005372122821198068
+        },
+        "tail": {
+          "controlled_cylinder": 0.004604160374796783,
+          "cylinder": 0.004781190582338917,
+          "historical": 0.0006649339285881667
+        }
+      },
+      "legacy_simple": {
+        "domain": {
+          "controlled_cylinder": 0.00374351692194934,
+          "cylinder": 0.004126749340706532,
+          "historical": 0.0005368769774547208
+        },
+        "tail": {
+          "controlled_cylinder": 0.004479092943523367,
+          "cylinder": 0.004749551147775494,
+          "historical": 0.0006633074430457
+        }
+      },
+      "simple_open": {
+        "domain": {
+          "controlled_cylinder": 0.0034903956296384185,
+          "cylinder": 0.003335463852955378,
+          "historical": 0.0005589165523207091
+        },
+        "tail": {
+          "controlled_cylinder": 0.004164641478667167,
+          "cylinder": 0.004034739617630439,
+          "historical": 0.0006635570272000444
+        }
+      },
+      "simple": {
+        "domain": {
+          "controlled_cylinder": 0.0035724098765752984,
+          "cylinder": 0.003745471342998972,
+          "historical": 0.0005870670547685654
+        },
+        "tail": {
+          "controlled_cylinder": 0.0043307015979595605,
+          "cylinder": 0.004210171697191161,
+          "historical": 0.0007754857326459333
+        }
+      },
+      "direct_open": {
+        "domain": {
+          "controlled_cylinder": 0.002581481662677239,
+          "cylinder": 0.0021884766294362635,
+          "historical": 0.0005148183078021927
+        },
+        "tail": {
+          "controlled_cylinder": 0.0026828238046095777,
+          "cylinder": 0.0018260110585093167,
+          "historical": 0.0005958239211937951
+        }
+      },
+      "A2-spectral": {
+        "domain": {
+          "controlled_cylinder": 0.002490681791609914,
+          "cylinder": 0.0021529157194575253,
+          "historical": 0.0005161479384539902
+        },
+        "tail": {
+          "controlled_cylinder": 0.002564563783170278,
+          "cylinder": 0.0018479034032045276,
+          "historical": 0.0005976380554592926
+        }
+      },
+      "A3-closed": {
+        "domain": {
+          "controlled_cylinder": 0.002542144640068035,
+          "cylinder": 0.002102465594172063,
+          "historical": 0.0005201159500487824
+        },
+        "tail": {
+          "controlled_cylinder": 0.0026479734156054334,
+          "cylinder": 0.0018311639665050943,
+          "historical": 0.0005886793330347578
+        }
+      },
+      "simple72": {
+        "domain": {
+          "controlled_cylinder": 0.003465663913761787,
+          "cylinder": 0.0032121766037968985,
+          "historical": 0.0005525299876212132
+        },
+        "tail": {
+          "controlled_cylinder": 0.004151753896517372,
+          "cylinder": 0.003901525317093117,
+          "historical": 0.0006504101190936722
+        }
+      },
+      "anchor72": {
+        "domain": {
+          "controlled_cylinder": 0.002937604287008743,
+          "cylinder": 0.0024087842280695678,
+          "historical": 0.0005249984650401883
+        },
+        "tail": {
+          "controlled_cylinder": 0.0031832877350160722,
+          "cylinder": 0.0021229448746676056,
+          "historical": 0.0006137628282229389
+        }
+      }
+    },
+    "rank": {
+      "native": 1.0,
+      "legacy_simple": 0.9908122687863563,
+      "simple_open": 0.9190162403401719,
+      "simple": 0.976473025258986,
+      "direct_open": 0.7203615245637013,
+      "A2-spectral": 0.7103995959022172,
+      "A3-closed": 0.713324129293836,
+      "simple72": 0.9030225741957868,
+      "anchor72": 0.7754554152968027
+    }
+  },
+  "B": {
+    "reference": "readout_cum",
+    "spec": {
+      "family": "online",
+      "kind": "cum"
+    },
+    "dev": {
+      "domain": {
+        "controlled_cylinder": 0.0003965967486963061,
+        "cylinder": 0.0008714367103919377,
+        "historical": 0.00013384391753850443
+      },
+      "tail": {
+        "controlled_cylinder": 0.00040417627682208334,
+        "cylinder": 0.0007915684972570106,
+        "historical": 0.00011892284891520064
+      }
+    },
+    "inner": {
+      "native": {
+        "domain": {
+          "controlled_cylinder": 0.002327942093081128,
+          "cylinder": 0.0020026891606437333,
+          "historical": 0.0003387026694870191
+        },
+        "tail": {
+          "controlled_cylinder": 0.002333093980505387,
+          "cylinder": 0.0017070544353458498,
+          "historical": 0.0003494957943724691
+        }
+      },
+      "legacy_simple": {
+        "domain": {
+          "controlled_cylinder": 0.0023034245478890797,
+          "cylinder": 0.0019703554223979105,
+          "historical": 0.00033647173215624505
+        },
+        "tail": {
+          "controlled_cylinder": 0.002310768710424502,
+          "cylinder": 0.0016751920445553221,
+          "historical": 0.0003457887694574065
+        }
+      },
+      "simple": {
+        "domain": {
+          "controlled_cylinder": 0.002047788422951441,
+          "cylinder": 0.0013254795982996527,
+          "historical": 0.00034243038699971717
+        },
+        "tail": {
+          "controlled_cylinder": 0.002068255493194258,
+          "cylinder": 0.0011362588229398556,
+          "historical": 0.0003491276271465228
+        }
+      },
+      "simple_online": {
+        "domain": {
+          "controlled_cylinder": 0.002019927016220722,
+          "cylinder": 0.0012745409116633871,
+          "historical": 0.00034145481713674926
+        },
+        "tail": {
+          "controlled_cylinder": 0.002020146258439243,
+          "cylinder": 0.0010639057285569446,
+          "historical": 0.00034880929085985747
+        }
+      },
+      "patch": {
+        "domain": {
+          "controlled_cylinder": 0.001575309106724488,
+          "cylinder": 0.001014202739801646,
+          "historical": 0.00033856453121995037
+        },
+        "tail": {
+          "controlled_cylinder": 0.001624858059303059,
+          "cylinder": 0.0009238549109680722,
+          "historical": 0.00034974058626922557
+        }
+      },
+      "prefix_direct": {
+        "domain": {
+          "controlled_cylinder": 0.0016294958041911233,
+          "cylinder": 0.0010637127596055454,
+          "historical": 0.00035065437244887485
+        },
+        "tail": {
+          "controlled_cylinder": 0.0015565273905930332,
+          "cylinder": 0.0008624336160844333,
+          "historical": 0.00036653490295667835
+        }
+      },
+      "B3-spatial-online": {
+        "domain": {
+          "controlled_cylinder": 0.001514142341077031,
+          "cylinder": 0.0008991441379743903,
+          "historical": 0.00044370421225939475
+        },
+        "tail": {
+          "controlled_cylinder": 0.0013702490908939864,
+          "cylinder": 0.0008369309634327777,
+          "historical": 0.0005054771576294429
+        }
+      },
+      "simple72": {
+        "domain": {
+          "controlled_cylinder": 0.0019920458468804998,
+          "cylinder": 0.0012161917561842978,
+          "historical": 0.00034186622170769444
+        },
+        "tail": {
+          "controlled_cylinder": 0.0020146429870929786,
+          "cylinder": 0.0010628523928418114,
+          "historical": 0.0003483629358517136
+        }
+      },
+      "simple72_adam": {
+        "domain": {
+          "controlled_cylinder": 0.001959946767009205,
+          "cylinder": 0.0011680689930326001,
+          "historical": 0.0003410030708022552
+        },
+        "tail": {
+          "controlled_cylinder": 0.001958899758699073,
+          "cylinder": 0.0010035444646483112,
+          "historical": 0.0003482657474016475
+        }
+      },
+      "simple72_slow": {
+        "domain": {
+          "controlled_cylinder": 0.0019883764068105523,
+          "cylinder": 0.001210484295468084,
+          "historical": 0.00034172155729389676
+        },
+        "tail": {
+          "controlled_cylinder": 0.002007531108768803,
+          "cylinder": 0.0010543077238741776,
+          "historical": 0.00034821013695875386
+        }
+      },
+      "patch72": {
+        "domain": {
+          "controlled_cylinder": 0.0014765551667497686,
+          "cylinder": 0.0009315028229961685,
+          "historical": 0.0003423920084905154
+        },
+        "tail": {
+          "controlled_cylinder": 0.0015216225527913086,
+          "cylinder": 0.0008668615982691444,
+          "historical": 0.00035648593157654976
+        }
+      },
+      "patch72_adam": {
+        "domain": {
+          "controlled_cylinder": 0.001404665503135672,
+          "cylinder": 0.0008746567404290473,
+          "historical": 0.000341175301921496
+        },
+        "tail": {
+          "controlled_cylinder": 0.0014030175911880045,
+          "cylinder": 0.0008361452921670556,
+          "historical": 0.0003592048014007204
+        }
+      },
+      "patch72_slow": {
+        "domain": {
+          "controlled_cylinder": 0.0014654478821371113,
+          "cylinder": 0.000920679486616783,
+          "historical": 0.00034188055008619727
+        },
+        "tail": {
+          "controlled_cylinder": 0.001500979865695172,
+          "cylinder": 0.0008517948150533333,
+          "historical": 0.00035640132574954437
+        }
+      },
+      "readout_frozen": {
+        "domain": {
+          "controlled_cylinder": 0.0014047568783088946,
+          "cylinder": 0.0009016113109379984,
+          "historical": 0.0003413936648819
+        },
+        "tail": {
+          "controlled_cylinder": 0.0014217649161089732,
+          "cylinder": 0.0008317922629513388,
+          "historical": 0.00035451246783688167
+        }
+      },
+      "readout_cum": {
+        "domain": {
+          "controlled_cylinder": 0.0012403423865646052,
+          "cylinder": 0.0007500883709663643,
+          "historical": 0.0003421445040608042
+        },
+        "tail": {
+          "controlled_cylinder": 0.0011862183256927162,
+          "cylinder": 0.0006931634105805611,
+          "historical": 0.0003441706727050935
+        }
+      },
+      "readout_last": {
+        "domain": {
+          "controlled_cylinder": 0.001291221200497034,
+          "cylinder": 0.000798796683625195,
+          "historical": 0.0003445438374646479
+        },
+        "tail": {
+          "controlled_cylinder": 0.0013058747715327685,
+          "cylinder": 0.0007589268091199223,
+          "historical": 0.00034922657642954
+        }
+      },
+      "readout_prefix": {
+        "domain": {
+          "controlled_cylinder": 0.0012793445695372344,
+          "cylinder": 0.0007948813863609752,
+          "historical": 0.0003404908970071282
+        },
+        "tail": {
+          "controlled_cylinder": 0.0012429601148390551,
+          "cylinder": 0.0007281205353957112,
+          "historical": 0.0003501965662445351
+        }
+      },
+      "readout_window": {
+        "domain": {
+          "controlled_cylinder": 0.0012723498262072633,
+          "cylinder": 0.0007908324926317979,
+          "historical": 0.0003411482926146338
+        },
+        "tail": {
+          "controlled_cylinder": 0.0012337534914842849,
+          "cylinder": 0.0007252270506559444,
+          "historical": 0.0003499762216518374
+        }
+      }
+    },
+    "rank": {
+      "native": 1.0,
+      "legacy_simple": 0.9889120908778751,
+      "simple": 0.8508372805544862,
+      "simple_online": 0.8374093761822183,
+      "patch": 0.7275695344899148,
+      "prefix_direct": 0.7554671934109217,
+      "B3-spatial-online": 0.8031334427498886,
+      "simple72": 0.8241102095415617,
+      "simple72_adam": 0.8106548485064041,
+      "simple72_slow": 0.8224924525725971,
+      "patch72": 0.7034311470168292,
+      "patch72_adam": 0.6824783673499041,
+      "patch72_slow": 0.6995358997236693,
+      "readout_frozen": 0.6871927486029161,
+      "readout_cum": 0.6391695923755448,
+      "readout_last": 0.6569232761262103,
+      "readout_prefix": 0.6505823213791959,
+      "readout_window": 0.6495538228351806
+    }
+  }
+}
