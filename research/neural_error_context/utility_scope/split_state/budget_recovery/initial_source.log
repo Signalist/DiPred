@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "budget_split_state.py", line 94, in <module>
+    run(r,x,s,k)
+  File "budget_split_state.py", line 43, in run
+    torch.testing.assert_close(old,replay,rtol=3e-5,atol=2e-6)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 12 / 36 (33.3%)
+Greatest absolute difference: 0.0009960830211639404 at index (18,) (up to 2e-06 allowed)
+Greatest relative difference: 0.026020705471748173 at index (16,) (up to 3e-05 allowed)
+
+The failure occurred for item ['attention.bias']

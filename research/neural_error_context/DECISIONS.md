@@ -521,3 +521,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 以实际强组合为起点考察末端动态
 
 归档单窗口标量效用读出的晋级。严格双折端点给出的真实系数上限相对固定混合不足一个百分点。训练内标量暴露无法改变纯正交梯度，未投影对照的增益也有反转。将资源用于实际可辨认的 Native 方向和末段动态，保留无回测、等幅历史方向、容量匹配并行与首帧参照。独立数据保持封存。 [本轮证据](utility_scope/scalar_residual/RESULTS.md) · [后续协议](utility_scope/scalar_residual/NEXT.md)
+
+## 固定长训练候选，检验实测域的传递
+
+保留同预算普通圆柱的后程状态证据。归档短预算独立结构收益作为充分证据的解释。首帧以及实测翼型、实测流固耦合的代价要求改变监督覆盖或物理条件适配。已整理正式实测训练档案的元数据。下一轮以相同窗口预算检查混合物理来源，保留此前最强真实基线，按原件和内容隔离。 [本轮复现](utility_scope/split_state/RESULTS.md) · [已发行实测登记](utility_scope/split_state/measured_preflight/inventory.json)

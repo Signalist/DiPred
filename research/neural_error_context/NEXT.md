@@ -1,5 +1,7 @@
 # Reproduce the latest experiments
 
+本轮在相同 1440 步下确认普通圆柱单状态相对强并行低 3.68%，旧数值复放低 2.76%，末段改善与首帧代价并存。实测仍是反例，下轮核查和匹配已经发行的实测训练原件。 [完整结果和运行命令](utility_scope/split_state/RESULTS.md) · [下轮数据及对照](utility_scope/split_state/NEXT.md)
+
 本轮冻结标量后，普通圆柱的整窗源发布 MSE 下降 3.08%，旧复放仍比强分离组合高 1.33%。交叉拟合和单窗口效用判别排除了两条主要解释，下一步直接检验实际强点后的末段动态。 [结果和复现](utility_scope/scalar_residual/RESULTS.md) · [后续协议](utility_scope/scalar_residual/NEXT.md)
 
 固定已学纯历史后，三种子普通圆柱源留出相对实发等权低 2.43%，相对等幅双历史低 1.67%。旧受控圆柱上，同范数纯观测垂直场配合 Native 条件标量比标量改善 2.12%。下轮用同一实际标量点训练剩余空间场，并保留实测翼型、流固耦合和热对流反例。 [结果与复现](utility_scope/learned_history_anchor/RESULTS.md) · [后续判别](utility_scope/learned_history_anchor/NEXT.md)

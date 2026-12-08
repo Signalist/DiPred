@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "train_state.py", line 11, in <module>
+    from audit_coverage import write
+  File "<repository>/neural_error_context/utility_scope/native_phase_transfer/audit_coverage.py", line 3, in <module>
+    from phase_regime_data import ROOT, REFERENCES, load, select_anchor
+  File "<repository>/neural_error_context/utility_scope/native_phase_transfer/phase_regime_data.py", line 3, in <module>
+    from issue_panel import RESULT as ACTIVITY, load_panel
+  File "<repository>/neural_error_context/utility_scope/activity_transitions/issue_panel.py", line 13, in <module>
+    from cadence_data import lock
+  File "<repository>/neural_error_context/utility_scope/cadence_train/cadence_data.py", line 19, in <module>
+    from stage_data import DIFF,AMP,device,history_endpoint,q_patch,refill,file_hash
+  File "<repository>/neural_error_context/utility_scope/stage_field/stage_data.py", line 17, in <module>
+    from differential_data import prepare as differential, TRAIN, VALID, bundle, stream, device, file_hash
+  File "<repository>/neural_error_context/utility_scope/differential_residual/differential_data.py", line 16, in <module>
+    from operating_data import TRAIN, VALID, source_id, bundle, stream, Support, device, file_hash
+  File "<repository>/neural_error_context/utility_scope/fixed_operating/operating_data.py", line 17, in <module>
+    from evidence import Support
+  File "<repository>/neural_error_context/utility_scope/support_match/evidence.py", line 15, in <module>
+    from issued import bundle as issued_bundle, source_id
+  File "<repository>/neural_error_context/utility_scope/reverse_observer/issued.py", line 5, in <module>
+    from utility_scope.score_panel import ROOT
+  File "<repository>/neural_error_context/utility_scope/score_panel.py", line 13, in <module>
+    from panel_data import iteration
+  File "<repository>/neural_error_context/utility_scope/cohorts/panel_data.py", line 8, in <module>
+    from fit_state import WEIGHTS,device,restored
+  File "<repository>/residual_state_20x20/fit_state.py", line 12, in <module>
+    from spatial_state import network
+ImportError: cannot import name 'network' from 'spatial_state' (<repository>/neural_error_context/utility_scope/split_state/spatial_state.py)
