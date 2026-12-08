@@ -1,0 +1,47 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Fold 0 piv_signed: 36 source windows, 240 updates.
+Fold 0 cfd_signed: 36 source windows, 240 updates.
+Fold 0 mixed_signed: 36 source windows, 240 updates.
+Fold 0 mixed_motion: 36 source windows, 240 updates.
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+Fold 1 piv_signed: 36 source windows, 240 updates.
+Fold 1 cfd_signed: 36 source windows, 240 updates.
+Fold 1 mixed_signed: 36 source windows, 240 updates.
+Fold 1 mixed_motion: 36 source windows, 240 updates.
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+Fold 2 piv_signed: 48 source windows, 240 updates.
+Fold 2 cfd_signed: 48 source windows, 240 updates.
+Fold 2 mixed_signed: 48 source windows, 240 updates.
+Fold 2 mixed_motion: 48 source windows, 240 updates.
+             scope  checkpoint          arm      reference  effect_pct   group_lo   group_hi
+ measured_original         120   piv_signed issued_experts   -0.422340  -1.650101   0.468691
+ measured_original         120   cfd_signed issued_experts  -25.578895 -27.620767 -13.024163
+ measured_original         120 mixed_signed issued_experts   -3.035907  -3.560392  -1.062934
+ measured_original         120 mixed_motion issued_experts   -3.046243  -3.618811  -0.885040
+ measured_original         120 mixed_signed     piv_signed   -2.602645  -3.963221  -0.904801
+ measured_original         120 mixed_signed     cfd_signed   17.933989  10.386031  18.998759
+ measured_original         120 mixed_signed   mixed_motion    0.010069  -0.187506   0.060959
+ measured_original         240   piv_signed issued_experts   -2.480724  -2.944490  -0.109723
+ measured_original         240   cfd_signed issued_experts  -34.031395 -37.138493 -16.056551
+ measured_original         240 mixed_signed issued_experts   -1.840797  -1.975384  -1.315326
+ measured_original         240 mixed_motion issued_experts   -1.800612  -1.925244  -1.157379
+ measured_original         240 mixed_signed     piv_signed    0.624360  -1.208913   1.053661
+ measured_original         240 mixed_signed     cfd_signed   23.964689  12.504082  25.631127
+ measured_original         240 mixed_signed   mixed_motion   -0.039523  -0.178335   0.010931
+original_endpoints         120   piv_signed issued_experts   -6.409836  -7.475882  -1.308608
+original_endpoints         120   cfd_signed issued_experts    9.246766   6.931547   9.707955
+original_endpoints         120 mixed_signed issued_experts    6.807962   5.192301   7.534876
+original_endpoints         120 mixed_motion issued_experts    6.850554   5.410961   7.521404
+original_endpoints         120 mixed_signed     piv_signed   12.410409   6.402070  13.022473
+original_endpoints         120 mixed_signed     cfd_signed   -2.692204  -3.783568  -1.060565
+original_endpoints         120 mixed_signed   mixed_motion   -0.045615  -0.197876   0.018113
+original_endpoints         240   piv_signed issued_experts  -18.498971 -22.787763  -3.837865
+original_endpoints         240   cfd_signed issued_experts   10.451418   9.428977  10.800930
+original_endpoints         240 mixed_signed issued_experts    7.741688   6.542982   7.903497
+original_endpoints         240 mixed_motion issued_experts    7.729237   6.703128   7.917154
+original_endpoints         240 mixed_signed     piv_signed   22.111142   9.977595  24.716729
+original_endpoints         240 mixed_signed     cfd_signed   -3.028558  -3.640756  -2.138439
+original_endpoints         240 mixed_signed   mixed_motion    0.012909  -0.175861   0.065122

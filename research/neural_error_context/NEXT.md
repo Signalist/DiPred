@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+同工况、同端点和时距的实测与数值对照已完成。三种子等样本替换训练介质后，数值专训相对冻结专家组合改善 10.63%，相对现有最强数值正交参照却高 22.50%。混合训练的实测误差比对应强专家组合高 3.09%；有符号支持与同能量运动的差距不足 0.05 个百分点。下一轮先在批准的源折重建现有强数值参照，实测保留现有强组合，利用同物理尺度数据定位预测组合之外的真实有符号余差，再决定训练。 [介质、时距与物理频带复核](utility_scope/material_innovation/vorticity_balance/physical_medium_alignment/RESULTS.md)
+
 观测终点振荡读出的两批实测重放均已完成。原队列降低 0.360% 的整窗 MSE。另 8 条同 Reynolds 组外迫端点原件上相对同折强 p 低 0.209%，组区间跨零，三个种子均输给固定同向对照。使用档案频率仅额外降低 0.127%，奇回测独立增益仍未建立。归档学习读出并保留固定对照。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
 
 上游延迟在观测内超越三种同延迟错配，但弱于持续性。强 p 后前五帧中部波带的已测供体方向做无约束真值调幅，也只有 0.010% 的整窗空间。 [上游到达和离线边界](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)

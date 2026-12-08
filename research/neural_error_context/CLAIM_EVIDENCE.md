@@ -491,3 +491,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 对齐的 Native 在同容量训练中有用，仍未超过冻结强组合
 
 固定强 p 和 4–8、8–16 单元正交空间带，三种子 480 步相对同容量观察运动和错窗 Native 低 0.301% 与 0.438%。相对冻结强 p 高 0.276%，前五帧高 8.51%，末五帧低 1.60%。相同 Native 查询下替换有符号短回测的对照基本持平。留出真值投影可表达 35.98% 的整窗误差，实际源侧方向余弦 0.220–0.229 到组外降为 0.109–0.126，能量随预算增长。保留组外早段退化、来源优化与部署边界。 [逐种子、逐帧、在线及真值容量](utility_scope/material_innovation/vorticity_balance/spatial_scale_residual/RESULTS.md)
+
+### 等工况训练介质替换的作用可区分，有符号回测收益仍缺证据
+
+在相同配置、端点、时距和预发原生阶段完整的源槽，更换训练介质会改变实测与数值余差的可学习性。三种子数值专训比该试验固定参照低 10.63%，比强数值正交方法高 22.50%。混合签名与等能量观察运动的差距在两侧都不足 0.05 个百分点。已有方向的物理能量配平和同观测目标低通对照没有证明实测噪声是单一原因。 [配对、强参照和完整曲线](utility_scope/material_innovation/vorticity_balance/physical_medium_alignment/RESULTS.md)

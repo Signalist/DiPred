@@ -1,0 +1,24 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Traceback (most recent call last):
+  File "fit_medium_coverage.py", line 267, in <module>
+    run(cli.parse_args().seed)
+  File "fit_medium_coverage.py", line 217, in run
+    data,truth,pairs,held=matched_inputs(bank,archive,fold,config,geometry_rows)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "fit_medium_coverage.py", line 184, in matched_inputs
+    values.append(make(panel,ids,row,mode,source=True))
+  File "fit_medium_coverage.py", line 172, in make
+    legal=input_bundle(panel,ids,archive,stem,proxy,mains,coef,s)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/fit_actual_predictors.py", line 43, in input_bundle
+    z = assemble(panel,idx,archive,base,proxy)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/observed_response_reliability/fit_response_reliability.py", line 37, in assemble
+    stages, _ = archive.lookup(x)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/hidden_cache.py", line 174, in lookup
+    ids=[self.index[k] for k in tensor_keys(observed)]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/native_hidden_crosslead/hidden_cache.py", line 174, in <listcomp>
+    ids=[self.index[k] for k in tensor_keys(observed)]
+KeyError: '6ce27c28c19575c7307011582ac11332b9f186624bc1612d23596e4516ab5af5'

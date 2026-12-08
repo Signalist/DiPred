@@ -1,0 +1,10 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Traceback (most recent call last):
+  File "fit_medium_coverage.py", line 272, in <module>
+    run(cli.parse_args().seed)
+  File "fit_medium_coverage.py", line 236, in run
+    fit(location,data,truth,order,arm,seed,sha_file(spec),held)
+  File "fit_medium_coverage.py", line 144, in fit
+    assert np.isfinite(trace).all() and log.mean_defect.max()<2e-7
+AssertionError
