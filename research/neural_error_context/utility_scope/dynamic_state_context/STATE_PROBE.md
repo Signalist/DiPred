@@ -1,0 +1,5 @@
+# Freeze the learned state and test a matched local readout
+
+Use the aligned four-state checkpoint at step 480. Its spatial state and direct stem are kept frozen. Each probe uses the same current stem plus lead, local forecast anomaly magnitude and receiver speed. Add either the learned state, the direct causal prefix average, or elementwise current stem energy with the same channel count. Supervise the genuine velocity residual after the frozen receiver at the coarse grid resolution. Fit a local linear map with a fixed ridge penalty using the original-file and domain weights. Remove the temporal mean of the resulting field. The physical forecast comparison uses bilinear upsampling and the same committed receiver throughout.
+
+Fit separate readout maps on two source folds and score on the omitted original files. The state encoder itself was exposed to those source windows. The already registered development and transfer evaluations hold out the encoder and readout together. This screen diagnoses how useful the trained representation is to a small readout. The probe does not add external observations or count as a successful recurrent corrector.
