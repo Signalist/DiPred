@@ -471,3 +471,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 宽覆盖的整窗收益很小，局部相位的离线持续性仍可检验
 
 每折 19–22 条已用实测原件、高剂量替换 68.5%–73.9% 的呈现时，对冻结 p 的整窗改善为 0.051%，对同容量直接头为 0.034%，组区间均跨零。控制替换次数后，扩大原件覆盖也缺少稳定增益。共享于 5 帧、16×16 格点的半帧相位系数保留 2.32% 真值辅助上限，同能量正交旋转为 0.47%。只从前一真值帧得到的区域相位系数也有约 2.32% 的整窗改善。可部署推断仍需单独验证，独立确认继续封存。 [宽覆盖与相位诊断](utility_scope/material_innovation/vorticity_balance/broad_mixture_measured_coverage/RESULTS.md)
+
+### 时空共享恢复少量首帧性能，当前辅助相位向强未来预测迁移失败
+
+对 p 的实测首帧改善 0.293%，整窗改善 −0.013%，去有符号值对照的整窗差仅 0.001%。lag1 损失同时出现在时块边界及块内。相同前缀预测器在观测内两处的 1 帧回测系数余弦 0.609 与 0.826。最近一组相位与 p 的前五帧真值辅助系数余弦降到 −0.032 与 0.084，直接移用的前五帧物理 MSE 升高 1.048%。诊断限制的是当前辅助相位迁移形式。 [神经头、逐步 MSE 与合法迁移](utility_scope/material_innovation/vorticity_balance/coherent_phase_state/RESULTS.md)
