@@ -431,3 +431,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 由合法观测组合两条已学残差
 
 三种子双分支在已用同设施面板相对 V 得到实测 1.69%、数值 9.97%–10.47% 的整窗收益。运动对照复现了这项双域效应，冻结两分支再训练组合在实测与联合重训相近。固定 V 后重训 Native 查询消融，种子 42 实测显示显式 Native 有 1.19% 的条件增益。旧普瓦捷约 96% 权重已投向实测分支；学习组合和逐窗真值辅助最优凸组合仍分别退化 0.70% 和 0.20%。证据支持开发域介质适配与 Native 互补，独立的回测方向效应和跨设施稳定性尚待验证。 [分支、消融与部署证据](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/RESULTS.md)
+
+### 动作方向错配比采样强度变化更关键
+
+同一实测原件的共同物理时刻，快档自身的 MSE 降低 2.37%。换用慢档动作能量仍降低 2.40%，换成慢档方向则增加 0.66%。旧普瓦捷正幅值离线上限为 +0.91%，合法增益模型为 −0.12%，原动作 −0.70%。混合旧设施原件留一相对 V 为 −0.52%。同一真实空间评价掩码下，细网格离线可达降幅为 48.37%。时钟重索引和幅值标定的有限效用，与残差方向学习的差距可以明确分开。 [物理时钟与跨设施证据](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)

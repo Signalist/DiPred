@@ -607,3 +607,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ### 区分物理时钟和残差方向的跨设施衰减
 
 旧普瓦捷的已学组合已主要选择实测分支，连真值辅助窗口加权也无法超过固定 V。复用 `observation_conditioned_grid/diagnose_poitiers_routing.py` 的发报和对齐明细，先在源的共同时刻对比实际时钟、尺度与动力状态下的有符号修正方向。用同物理时距、观测速率扰动和历时对照验证为何现有源段的方向无法跨设施。部署仍使用冻结 DiPred 的原生输入和一次采样，旧设施保持开发用途，独立确认继续封存。 [方向上限与回放原始表](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/facility/routing/paired.csv)
+
+### 在同一观测状态附近验证方向迁移
+
+固定原已发双专家的 V 和共同物理时刻。复用 `physical_clock_actions/audit_actions.py`，训练时分开测量合法观察状态可预测的向量对齐、同一动力条件内的幅值以及不同来源中的符号。先用源训练原件和原始组留出决定局部方向条件什么样才可转移。保留等能量运动、空间错配和旧强读出，不由外域原件编号设定硬分流，也不增加主干调用。 [当前动作互换与场地留一](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)

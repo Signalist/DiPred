@@ -451,3 +451,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 保留双分支作为强参照
 
 双分支缓解了已有开发面板中的介质权衡。运动对照和冻结专家组合限制了回测与联合训练的独立解释。归档局部二阶矩坐标，保留相对风险训练作尺度对照。旧设施真值辅助组合仍未领先 V，下一轮优先改进已发方向的物理迁移。 [当前证据](utility_scope/material_innovation/vorticity_balance/observation_conditioned_grid/RESULTS.md)
+
+### 归档当前时钟与幅值融合作主候选
+
+保留共同物理时刻跨采样档方向互换、保持方向只换强度、旧设施原件留一以及相同有效格点的空间可达上限。时间改标和合法幅值头没有消除外部退化，旧设施加标签训练也没有建立跨原件优势。下一轮直接检验局部有符号方向对齐在源条件变化下能否学习。 [真实评分与可复现入口](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)
