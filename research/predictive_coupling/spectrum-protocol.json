@@ -1,0 +1,13 @@
+{
+  "trigger": "Source-only learned inverse failed to improve on strong anchor in A or B. Before long or held readout test cross-location phase and condition on forecast context.",
+  "features": "Orthonormal full velocity spatial FFT, canonical conjugate orientation, 4 radial bins (DC, (0,.125], (.125,.25], higher), first five temporal DCT coefficients of h,b,p, full 20 previous residual observations, centered target. Source-only input RMS normalization, ridge .01 in normalized units, rank 4. Identical fit sufficient statistics for coupled and direct. No postprocessing besides enforcing real output and removing temporal DC.",
+  "arms": [
+    "spectral via whitened cross-covariance SVD",
+    "spectral_direct via independent target-side eigenproblem of exact same direct prediction objective",
+    "context-only",
+    "past_pca: top four observation covariance components",
+    "shuffle: fit and evaluate independent per-origin/block time permutations of residual, same input shape"
+  ],
+  "readout": "All four held/selection roles and both protocols regardless of source scores. Report best possible retrospective projection into trained incremental spectral output span and actual coefficient transfer. This is an offline observability bound on common reference states; never used for issue.",
+  "weights": "Frozen after 41 fit files, before long or held scoring; 20 archived weights hashed in fit-lock.json."
+}
