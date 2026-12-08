@@ -51,6 +51,7 @@ def main():
     rng = np.random.default_rng(610501)
     thresholds = sorted(read(HERE/'thresholds.json')['epsilon_physical'])
     coverage, pairs, outcomes, audits = [], [], [], []
+    draw_tables, ensemble_tables = [], []
     fixed = None
     previous = None
     settings = read(HERE/'settings.json')
@@ -81,6 +82,17 @@ def main():
         np.testing.assert_array_equal(valid_window['sum'],ens.reached_draws)
         ens['at_entry'] = initially
         ensembles = ens.reset_index()
+        scores = [model+'_'+metric for model in ('threshold','low','fixed','simple')
+                  for metric in ('mse','u','v')]
+        draws['outcome_both'] = np.select(
+            [~draws.reached, (draws.threshold_mse < draws.low_mse) & (draws.threshold_mse < draws.fixed_mse)],
+            ['not_reached','reached_improved_both'], default='reached_not_improved_both')
+        draw_tables.append(draws[['epsilon',*KEYS,'history_start','forecast_start','noise_seed',
+            'initial_history_mse','stop_history_mse','updates','trials','status','reached','path_seconds_to_stop',
+            *scores,'outcome_low','outcome_fixed','outcome_both']])
+        ensembles['epsilon'] = e
+        ensemble_tables.append(ensembles[['epsilon',*KEYS[:-1],'reached_draws','all_four','at_entry',
+                                          *scores,'outcome_low','outcome_fixed']])
         audits.append(dict(epsilon=e,draws=len(draws),ensembles=len(ens),trace_events=n_trace,
                            files_by_role=draws.groupby(['role','file']).ngroups,
                            immediate_equal_low=int((draws.reached & (draws.updates==0)).sum()),
@@ -117,6 +129,8 @@ def main():
                             control_v=uv[ctrl+'_v'],**info))
     for name, rows in [('coverage',coverage),('paired',pairs),('outcomes',outcomes),('audit',audits)]:
         pd.DataFrame(rows).to_csv(RESULT/f'sweep-{name}.csv',index=False)
+    pd.concat(draw_tables,ignore_index=True).to_csv(RESULT/'sweep-draws.csv.gz',index=False)
+    pd.concat(ensemble_tables,ignore_index=True).to_csv(RESULT/'sweep-ensembles.csv.gz',index=False)
 
 
 if __name__ == '__main__':
