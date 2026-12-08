@@ -1,5 +1,7 @@
 # Reproduce the active experiment
 
+观测内同目标正反向辅助预测已通过五帧索引、方向差目标扰动和真实原件留出检查。双向自由头相对实测最强 p 退化 3.95%，相对同容量正向头的组区间跨零。离线局地时间方向在移除预测分歧后，半帧幅度内可降低原实测整窗误差 4.53%。用合法输入学习该方向上的作用，同时保留旋转方向、正向条件与完全自由正交输出对照。 [当前证据与复现](utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md)
+
 同次 DiPred 去噪的逐帧内部变化已完成匹配的真实、错窗、物理去噪差与能量重训。内部变化在四个数值面板相对物理对照最多改善 0.172%，组区间均跨零，实测比强 p 高 5.105%。下一轮转向同一观测段内的正反向辅助回测，分离相位与观测扰动，并直接以实测强 p 为 add-back 参照。对称的观测支撑、相同原件留出和预算先固定，测试未来不进入辅助器。 [完成的内部去噪筛选](utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md)
 
 冻结学习组合 p★ 后，全窗正交零均值和相邻帧传递均完成三折短预算。匹配并行读出复现了递推结果，实测整体误差未降低。真值投影表明现有解码空间可表示相当比例的余差。下一轮先检验同次 DiPred 去噪中内部激活与每个物理预测帧的对应能否恢复有符号方向。固定强组合，在相同局地能量和相同网络预算下比较实际内部变化、同原件错窗及物理去噪场变化，保持独立确认封存。 [当前结果与复现](utility_scope/material_innovation/vorticity_balance/orthogonal_dynamics_after_span/RESULTS.md)

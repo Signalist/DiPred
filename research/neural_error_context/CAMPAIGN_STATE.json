@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "The exact projection, adjacent-frame transfer and per-lead single-trajectory denoising screens are complete. The captured internal changes show no independent advantage over matched physical stage changes, and all three legal correction families fail to improve the strongest measured predictor.",
+  "phase": "Same-target, strictly disjoint forward/backward auxiliary prediction is verified. The two-sided residual head fails to beat the strongest measured point or the capacity-matched forward head. A half-step local temporal direction removes 4.53% of measured MSE with hindsight even outside the original forecast span.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,20 @@
     "status": "ACTIVE",
     "scope": "Scoped recurrence and Native-query gains survive the stronger spatial reference. Fitted lead coefficients repair the first frame on the two used controlled-cylinder panels. Learned confidence, matched spatial reallocation and rotations lack a supported incremental gain. Confirmatory data and other geometries remain untested."
   },
-  "next_experiment": "Separate observation error and physical phase bias with matched legal forward and backward auxiliary prediction inside the same 20 observed frames. Keep the strongest measured mixture fixed. Compare directional agreement, time/norm-matched controls, and a parameter-matched direct model on original-group holdout before any independent confirmation.",
+  "next_experiment": "Evaluate neural signed phase coefficients and a free orthogonal increment behind the same p. Match output capacity, original forecast direction, phase norm and conditioning context. Keep confirmation closed unless the fixed candidate gains on the strong measured mixture.",
+  "bidirectional_observed_error": {
+    "report": "utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md",
+    "status": "ARCHIVE",
+    "updates": 7200,
+    "observed_auxiliary_updates": 1920,
+    "new_native_denoises": 8,
+    "new_confirmation_opened": 0,
+    "seed": 42,
+    "measured_vs_experts_pct": -3.94664,
+    "measured_vs_forward_pct": 0.07195,
+    "measured_vs_motion_pct": 0.10281,
+    "measured_subspace_clock_half_step_truth_assisted_pct": 4.529974
+  },
   "lead_conditioned_denoising": {
     "report": "utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md",
     "status": "ARCHIVE",

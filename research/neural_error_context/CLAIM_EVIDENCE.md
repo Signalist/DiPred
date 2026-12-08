@@ -455,3 +455,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ### 逐物理帧读取去噪内部变化后，匹配的物理变化仍能解释数值收益
 
 在固定 p★ 后，内部变化使数值整窗 MSE 下降 1.74%–2.27%。同容量物理变化对照保留绝大部分收益，数值严格配对区间全部跨零。实测比实际强 p 高 5.105%，并比能量对照高 0.189%。核验使用同轨迹四步，没有额外在线发报。证据适用于登记的内部投影和既有开发工况。 [原件级及逐帧证据](utility_scope/material_innovation/vorticity_balance/lead_conditioned_denoising/RESULTS.md)
+
+### 正反向观测误差没有兑现持续的物理预测收益
+
+同目标的两侧辅助预测严格留出目标速度，二者误差差值抵消了共享测量项。双向误差自由头相对强实测 p 退化 3.95%，相对正向重训为 +0.072%，组区间跨零。真值调幅的整窗上限为 0.43%。冻结 p 的局部时间切向先移除预测分歧后，真值辅助的半帧内可达降幅 4.53%，该方向的合法估计仍待验证。 [正反向与离线诊断](utility_scope/material_innovation/vorticity_balance/bidirectional_observed_error/RESULTS.md)
