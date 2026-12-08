@@ -26,3 +26,7 @@ After a frozen spatially corrected forecast, a recurrent low-band correction use
 ### 固定实发等权组合后的有符号剩余
 
 两个物理发报的误差可互相抵消，圆柱上等权已大幅优于各单点。保留同一强真实组合和四次原生去噪，按训练原件分折检验动态剩余能否从当前窗口中的有符号回测和两点的物理动力分歧学习。与同预算的合法标量读出、运动和去 Native 查询重训共同评价，并单列组合中两点分歧所能解释的改善。实测流固耦合的真实 Native 强反例保留。 [冻结源与判别](utility_scope/staged_clock_query/NEXT_STATE.md)
+
+### 学得的纯历史场之后是否还有独立的 Native 有符号方向
+
+当前空间修正在普通圆柱相对固定组合的净收益几乎全在两点差之外，已学习的严格历史同样达到该风险。受控圆柱保留 Native 复放的真实优势。下一次应零增量起步于已学历史，采用六组实际双折排除发报去除间接评分标签影响，匹配原时距、强实际两点组合、误差幅值和纯观测查询。分开检验原始强点与局部有符号剩余。 [已完成权重登记](utility_scope/staged_blend_state/nested_pair_bank/index.json) · [下轮判别](utility_scope/staged_blend_state/NEXT_HISTORY_ANCHOR.md)

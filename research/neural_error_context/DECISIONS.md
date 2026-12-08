@@ -509,3 +509,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 固定实际等权跨时钟参照
 
 保留原件配对时钟的效应和同槽位纯历史反事实。归档显式 Native 查询在当前阶段作为主要点增益解释。在圆柱上使用更严格的实际两点半权组合。下一轮只有超过它及现有强单点的合法有符号动作才推进，实测流固耦合和热对流常规的风险回撤必须保留。继续封存独立原件。 [结果和下轮判别](utility_scope/staged_clock_query/RESULTS.md)
+
+## 将新的最强历史预测作为修正起点
+
+保留真实等权之后的场动作、匹配纯历史和原件嵌套对照。普通圆柱的大幅收益已有完全零 Native 的强替代，受控圆柱存在窄而复现的 Native 信号。下一轮固定充分学习的纯历史场和合法 Native 增量，保持当前实发强组合为门槛。双折排除发报已形成完整六组。独立确认继续封存。 [本轮反事实与后续入口](utility_scope/staged_blend_state/RESULTS.md)
