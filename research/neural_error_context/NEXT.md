@@ -2,7 +2,9 @@
 
 观测终点振荡读出的两批实测重放均已完成。原队列降低 0.360% 的整窗 MSE。另 8 条同 Reynolds 组外迫端点原件上相对同折强 p 低 0.209%，组区间跨零，三个种子均输给固定同向对照。使用档案频率仅额外降低 0.127%，奇回测独立增益仍未建立。归档学习读出并保留固定对照。 [实测结果](utility_scope/material_innovation/vorticity_balance/actuation_state/RESULTS.md)
 
-上游延迟在观测内超越三种同延迟错配，但弱于持续性。强 p 后前五帧中部波带的已测供体方向做无约束真值调幅，也只有 0.010% 的整窗空间。下一项保持冻结 p，先将真实余差按正交空间尺度和预测段分解，核对源跨原件可重复的有符号分量。比较同一尺度的 Native 增量、已测运动和匹配相位扰动，分开报告能量、对齐和真实 MSE。只有在相同尺度的合法读出有足够容量且胜过幅度对照时才训练跨尺度状态。独立确认继续封存。 [上游到达和离线边界](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)
+上游延迟在观测内超越三种同延迟错配，但弱于持续性。强 p 后前五帧中部波带的已测供体方向做无约束真值调幅，也只有 0.010% 的整窗空间。 [上游到达和离线边界](utility_scope/material_innovation/vorticity_balance/observed_wake_arrival/RESULTS.md)
+
+强 p 剩余误差的正交空间分解已跑通。两条 4–16 网格尺度的中末段占 46.11% 完整误差。实际 Native 和观察趋势等能量净收益分别为 0.074% 和 0.092%，但在第 6–15 帧两条尺度内 Native 的对齐较好。下一项固定两条尺度、三段时距和同一 p，在已用源原件中交叉拟合有符号读出，与观察运动、同源错配及仅幅值对照比较，同步保留完整 20 帧分母。独立确认继续封存。 [空间尺度初筛](utility_scope/material_innovation/vorticity_balance/spatial_scale_residual/RESULTS.md)
 
 神经局部时间方向已完成。原实测相对最强 p 为 −0.246%，相对同容量自由头为 +0.175%，原件组区间均跨零。实际时间系数与离线最优半帧系数的余弦只有 0.016–0.025。下一轮把同一 p 冻结，核对已发的实测中段训练窗能否按相同原件与时距恢复匹配特征。继而用相同训练样本呈现数和同容量直接对照，区分可增加的测量数据覆盖与方向估计瓶颈。已经使用的扩展资料保持开发身份，独立确认封存。 [阶段结果](utility_scope/material_innovation/vorticity_balance/learned_forecast_phase_error/RESULTS.md)
 
