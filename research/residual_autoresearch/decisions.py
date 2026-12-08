@@ -27,6 +27,7 @@ def summarize():
     events=[json.loads(l) for l in (OUT/"ledger.jsonl").read_text().splitlines()]
     starts={r["id"]:r for r in events if r["event"]=="start"}
     finished={r["id"]:r for r in events if r["event"]=="finish"}
+    validation={r["id"]:r for r in events if r["event"]=="validation"}
     decisions={r["id"] for r in events if r["event"]=="decision"}
     # First event format shortened module names in historical invocations. Preserve original lines.
     decide=df.groupby("method").decision.apply(lambda s:"KEEP_DEPLOY" if "KEEP_DEPLOY" in set(s) else (
@@ -34,7 +35,7 @@ def summarize():
     runs=[]
     for id,s in starts.items():
         if id not in finished:raise RuntimeError("Unfinished experiment "+id)
-        f=finished[id];cmd=shlex.split(s["command"])
+        f={**finished[id],**validation.get(id,{})};cmd=shlex.split(s["command"])
         if len(cmd)>=3 and cmd[:2]==["python","-m"] and "." not in cmd[2]:cmd[2]="research.residual_autoresearch."+cmd[2]
         name=id.split("@")[0];dest=f.get("result","");receipt=""
         for p in (OUT/dest,OUT/"models"/dest,OUT/"oracle"/dest):
