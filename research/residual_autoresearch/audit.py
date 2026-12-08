@@ -5,7 +5,7 @@ import math
 import numpy as np
 import torch
 from research.observable_dynamics.score import measures,FRAMES,WINDOWS
-from research.temporal_residual.data import OUT as SOURCE, CACHE as CACHES
+from research.temporal_residual.data import OUT as SOURCE, CACHE as CACHES, panel
 from research.temporal_residual.evaluation import load_block,origins,fingerprint
 from .deploy import Predictor
 from .record import ROOT,OUT,MODELS,SEEDS,sha,read,write,experiment
@@ -75,6 +75,33 @@ def source_stream():
                 protected_publication=True,duplicate_release_rejected=True,measurement_copy=True)
 
 
+@torch.inference_mode()
+def replay_locked(lock):
+    comparisons=[]
+    for task,family in lock["selected"].items():
+        k,n=family.split(":")
+        for seed in SEEDS:
+            stream=Predictor(k,seed,int(n),task)
+            if task=="short":
+                h,b,y,_=panel("calibration");stream.reset(h[:8])
+            else:
+                ids=origins("calibration")[:8];stream.reset(load_block(ids,0))
+            path=OUT/"legal"/f"calibration_{task}_{k}_{seed}_{n}.npz"
+            with np.load(path) as archive:
+                issued=[];diff=0.
+                for j in range(1 if task=="short" else 9):
+                    assert fingerprint(stream.h)==archive["receipts"][j,2]
+                    p=stream.issue(b[:8] if task=="short" else None)
+                    assert fingerprint(p)==archive["receipts"][j,3];issued.append(p)
+                    if task=="lttta":stream.score_and_reveal(load_block(ids,j+1))
+                for j,p in enumerate(issued):
+                    f,w=measures(p,y[:8] if task=="short" else load_block(ids,j+1))
+                    diff=max(diff,float(abs(f-archive["frame"][:8,j]).max()),float(abs(w-archive["window"][:8,j]).max()))
+                assert diff==0.
+            comparisons.append(dict(task=task,seed=seed,calls=stream.native.calls,identical_fields=len(issued),max_metric_difference=diff))
+    return comparisons
+
+
 def run(phase):
     src=read(OUT/"sources.json");s=src["source"]
     for a,b in itertools.combinations(s,2):assert not set(s[a]["ids"]).intersection(s[b]["ids"])
@@ -87,9 +114,10 @@ def run(phase):
         verify();roles=set(s)
     with experiment("AUD-"+phase,"B0","Verify physical scores and forecast ownership",dict(phase=phase)) as cost:
         checks=check_arrays(roles,s);release=source_stream()
-        write(OUT/f"audit-{phase}.json",dict(**checks,release=release,dependencies=len(src["dependencies"]),
+        replay=replay_locked(verify()) if phase=="final" else []
+        write(OUT/f"audit-{phase}.json",dict(**checks,release=release,selected_replay=replay,dependencies=len(src["dependencies"]),
             file_counts={r:len(v["ids"]) for r,v in s.items()},disjoint_trajectory_ids=True))
-        cost.update(calls=release["calls"],result=f"audit-{phase}.json")
+        cost.update(calls=release["calls"]+sum(i["calls"] for i in replay),result=f"audit-{phase}.json")
 
 
 if __name__=="__main__":
