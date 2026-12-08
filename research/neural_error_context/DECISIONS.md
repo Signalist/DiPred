@@ -533,3 +533,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 风险尺度判别完成
 
 固定完全相同的混合训练样本后，弱化实测权重能减轻部分数值代价，实测增益也缩小。将统一尺度保留为简单竞争对照。后续条件特化只有同时接近纯数值头的数值成绩及实测专用头才值得升级。 [四折实测](utility_scope/mixed_risk_scale/RESULTS.md)
+
+## 保留加法写入的有界收益，归档单纯梯度方向投影
+
+数值普通圆柱与已用原实测面板有加法上下文增益。单纯投影仍使数值普通圆柱多错 4.05%，实测原面板低 1.64%。下一项保持原候选和强锚点，检验合法可观察的 Native 查询可信度是否带来独立收益，保留两种真实纯历史预测和简单经验校准。独立确认等候候选跨组超过更强实际参照。 [加法状态](utility_scope/context_conditioned_writes/RESULTS.md) · [投影对照](utility_scope/matched_gradient_projection/RESULTS.md)

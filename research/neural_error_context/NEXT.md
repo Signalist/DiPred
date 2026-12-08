@@ -697,3 +697,7 @@ The next discriminating experiment is a local direction calibration trained on t
 已完成上述梯度预检，混合检查点八个分折采样格中五个数值与实测整体梯度方向相抵，等混合方向在两个域仍有正的一阶下降量。按相同槽位与相同标签优先做风险权重和共享参数的匹配复训，逐原件判断哪种改变保留同设施收益并缓和数值工况损失。 [梯度预检结果](utility_scope/mixed_piv_state/supervision_gradients/mean_gradient.csv)
 
 同样本风险尺度对照已经完成，统一分母使普通数值圆柱低 4.52%，两个实测面板分别多错 4.64% 和 6.07%。下一轮固定损失尺度并匹配可训练参数，从合法过去学习局部条件的特化状态。继续保留完全共享头与静态混合训练，同时评估方向、动态和完整物理风险。 [尺度敏感性](utility_scope/mixed_risk_scale/RESULTS.md)
+
+### 在合法过去内辨识 Native 查询何时有用
+
+同训练种子和逐提前量范数匹配重训下，追加 Native 方向明显帮助普通数值圆柱，实测两面板未改善。原实测面板的短回测误差分层有信号，扩展面板未复验。下一项固定当前加法状态和两种真实查询，比较只依赖历史及同次预测的神经查询可信度与简单活动量、回测误差及保留全部 Native 的模型。训练使用受控范围的真实未来损失，禁止使用实验类别作部署门控。在同几何、同物理时距和原件留出下检查是否能保留有价值的查询方向，同时接近旧实测专用头。 [匹配方向和同几何分层](utility_scope/context_conditioned_writes/RESULTS.md)
