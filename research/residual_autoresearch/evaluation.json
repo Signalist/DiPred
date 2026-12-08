@@ -1,0 +1,14 @@
+{
+  "start_commit": "8493ce16fab31be92a30a4fa8d49eccd21db5641",
+  "labels_for_search": ["fit","validation","calibration"],
+  "historical_confirmation": ["test","cylinder"],
+  "exposure": "Both physical datasets, their exact windows and published baseline outcomes were used in prior CL research. Geometry transfer is historical.",
+  "head_to_simpleres": {"271":42,"811":7,"1601":109},
+  "foundation": {"short":"spectral-plain","unobserved":"episode_plain","lttta":"spectral-plain"},
+  "mse_noninferiority_percentage": {"short":0.5,"unobserved":2.0,"lttta":0.2},
+  "primary": "trajectory-equal within-window dynamic MSE; average head and underlying SimpleRes seeds within file",
+  "selection": "eligible full three-seed candidates satisfy the physical MSE point ceiling. Choose lowest dynamic MSE separately within task. Report Pareto set. If none qualify retain frozen foundation for deployment and test closest noninferiority challenger.",
+  "confirmation": "Fixed per-task source comparisons, physical and dynamic file-paired 95% bootstrap intervals (10000 draws seed 263). KEEP_DEPLOY requires strictly positive dynamic lower bound and full-MSE point guard. Disclose full-MSE interval separately. Transfer reported separately.",
+  "auxiliary": "one calibration replacement after block four; frozen foundation counter remains four; head counter 0 or 4",
+  "training_budget": {"gpu_wall_seconds":6000,"batched_backbone_issues":45000,"parallel_gpu_jobs":1,"new_bytes":8589934592,"external_api_calls":0}
+}
