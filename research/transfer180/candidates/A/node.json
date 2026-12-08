@@ -1,1 +1,11 @@
-{"reference": true}
+{
+  "name": "closed_stop2",
+  "parent": "A3-closed",
+  "hypothesis": "Train on own issued histories with equal two-block exposure and detached edges",
+  "spec": {
+    "family": "closed",
+    "cross": false,
+    "span": 2,
+    "epochs": 8
+  }
+}
