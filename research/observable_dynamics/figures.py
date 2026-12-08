@@ -31,6 +31,23 @@ def main():
         axs[1].plot(r.index,100*(1-r.mse/r.base),"o-",color=COL[i],label=mode)
     axs[1].set(xticks=[1,4,12],xlabel="Output rank (velocity and lead)",ylabel="MSE reduction vs SimpleRes (%)",title="Inference with legal features");axs[1].legend()
     save(fig,"state.png")
+    paired=pd.read_csv(OUT/"mechanism-paired.csv")
+    fig,axes=plt.subplots(1,2,figsize=(9.5,3.3))
+    roles=["test","cylinder","reserve","gap"]
+    labels=["Foil","Controlled cyl.","Cylinder","Cylinder gap"]
+    for i,variant in enumerate(["simple/4","simple/12"]):
+        g=paired[(paired.experiment=="spatial_span")&(paired.condition==variant)].set_index("role").loc[roles]
+        axes[0].errorbar(np.arange(4)+.07*(2*i-1),g.gain,yerr=np.stack([g.gain-g.lo,g.hi-g.gain]),
+                         fmt="o",capsize=3,color=COL[i],label=variant.split("/")[1]+" modes")
+    for i,variant in enumerate(["0","20","4","1"]):
+        g=paired[(paired.experiment=="state")&(paired.condition==variant)].set_index("role").loc[roles]
+        axes[1].errorbar(np.arange(4)+.065*(2*i-3),g.gain,yerr=np.stack([g.gain-g.lo,g.hi-g.gain]),
+                         fmt="o",capsize=2,color=COL[i],label={"0":"Inferred","20":"First only","4":"Every 4","1":"Every 1"}[variant])
+    for ax in axes:
+        ax.set(xticks=range(4),xticklabels=labels);ax.tick_params(axis="x",labelrotation=15);ax.legend(fontsize=7);ax.axhline(0,lw=.6,color=".6")
+    axes[0].set_ylabel("E captured by history span (%)")
+    axes[1].set_ylabel("Late residual MSE reduction (%)")
+    save(fig,"geometry-boundary.png")
     q=pd.read_csv(OUT/"clock-reset.csv.gz")
     fig,axs=plt.subplots(1,3,figsize=(11,3.3),sharey=True)
     for ax,method in zip(axs,["episode_plain","transport-mixed","spectral-shared"]):

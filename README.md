@@ -1,3 +1,9 @@
+## 残差状态的可观测性与闭环修正
+
+在 12 条翼型历史测试轨迹上，同一邻域转移器每帧获得真实残差时可修复尾段误差的 87.60%，只给首帧真残差时尾段误差增加 3.02%。源校准选择的统一读出相对 SimpleRes 在短窗、完全无观测和 LTTTA 上分别改善 3.70%、18.60%、4.43%；无观测任务仍落后原逐窗专用 CL 2.55%。另有三组圆柱评估、状态刷新和时间索引干预。[中文报告](research/observable_dynamics/REPORT.md) · [配对结果](research/observable_dynamics/results/paired.csv) · [结构与数学定义](research/observable_dynamics/METHOD.md) · [推理与复现](research/observable_dynamics/README.md)
+
+---
+
 ## CL 分支的时序残差修正研究
 
 翼型测试集上，20→20、完全无观测 20→180 和逐窗计分后揭示真值的 LTTTA 20→180，分别比 SimpleRes 降低 3.25%、20.62% 和 4.26% 的物理 MSE。长程收益集中于窗口均值漂移，圆柱迁移实验给出跨几何边界。[研究报告](research/temporal_residual/REPORT.md) · [复现与推理](research/temporal_residual/README.md)
