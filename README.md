@@ -1,3 +1,9 @@
+## CL 分支的时序残差修正研究
+
+翼型测试集上，20→20、完全无观测 20→180 和逐窗计分后揭示真值的 LTTTA 20→180，分别比 SimpleRes 降低 3.25%、20.62% 和 4.26% 的物理 MSE。长程收益集中于窗口均值漂移，圆柱迁移实验给出跨几何边界。[研究报告](research/temporal_residual/REPORT.md) · [复现与推理](research/temporal_residual/README.md)
+
+---
+
 ## 49 个独立 XPF16 双分位模型与 8/32/256-noise
 
 [实验报告、49 组汇总、权重及图表](results/reliability/xpf16_independent49/REPORT.md)。每个 XPF16 头单独训练并只输出两个分位数，覆盖 Q01–Q49；对照使用真实 8/32/256 扩散路径。逐窗口及逐帧分组表按分片提供，完整 20 帧揭示后才更新在线状态。历史测试轨迹已反复用于开发，结果仅供探索。
