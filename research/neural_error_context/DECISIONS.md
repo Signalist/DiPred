@@ -461,3 +461,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ### 归档当前时钟与幅值融合作主候选
 
 保留共同物理时刻跨采样档方向互换、保持方向只换强度、旧设施原件留一以及相同有效格点的空间可达上限。时间改标和合法幅值头没有消除外部退化，旧设施加标签训练也没有建立跨原件优势。下一轮直接检验局部有符号方向对齐在源条件变化下能否学习。 [真实评分与可复现入口](utility_scope/material_innovation/vorticity_balance/physical_clock_actions/RESULTS.md)
+
+### 归档固定强点后的零窗均递推和固定时间切向系数
+
+保留配对重训、状态探针和调用记录。三种子无独立动态优势。将首帧退化分到实际修正能量及偏移，保留原生确定性噪声差恒等式作为约束。小样本激活筛选不能证明主干内部状态无价值。 [实际对照与后续判据](utility_scope/dynamic_state_context/RESULTS.md)

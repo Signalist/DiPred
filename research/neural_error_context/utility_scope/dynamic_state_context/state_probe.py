@@ -2,6 +2,7 @@
 
 from dynamic_corrector import RECEIVER_PATH, package, restore
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,6 @@ from phase_regime_data import pool
 from score_phase import pairs
 
 OUT = HERE/"probe"
-WEIGHT = HERE/"fits_42_480"/"state4"/"step480.pt"
 REP = ("current_energy","direct_prefix","trained_state")
 PENALTY = .001
 
@@ -27,10 +27,10 @@ def center(x):
 
 
 @torch.inference_mode()
-def pack_data(rows,fields,anchor):
+def pack_data(rows,fields,anchor,weight):
     pack = package(rows,{k:v for k,v in fields.items() if k!="y"},anchor)
-    trusted(WEIGHT.parent,WEIGHT.name)
-    model = restore(WEIGHT,pack)
+    trusted(weight.parent,weight.name)
+    model = restore(weight,pack)
     z,f = [],[]
     for ix in torch.arange(len(rows),device=pack.base.device).split(12):
         _,_,a,b = model(pack,ix,"state4")
@@ -57,6 +57,22 @@ def sufficient(x,y):
     cross = torch.bmm(a.transpose(1,2),b)/(t*h*w)
     matrix = torch.bmm(a.transpose(1,2),a)/(t*h*w)
     return matrix.cpu().numpy(),cross.cpu().numpy()
+
+
+def full_sufficient(x,error):
+    g,b = [],[]
+    t,h,w,c = x.shape[1:]
+    size = error.shape[-2:]
+    at = torch.arange(len(x),device=x.device)
+    for ix in at.split(10):
+        f = x[ix].permute(0,1,4,2,3).reshape(-1,c,h,w)
+        v = F.interpolate(f,size=size,mode="bilinear",align_corners=False)
+        a = v.reshape(len(ix),t,c,*size).permute(0,1,3,4,2)
+        y = center(error[ix]).permute(0,2,3,4,1)
+        power,align = sufficient(a,y)
+        g.append(power)
+        b.append(align)
+    return np.concatenate(g),np.concatenate(b)
 
 
 def readout(g,b,weights):
@@ -115,16 +131,18 @@ def scores(raw):
     return pd.DataFrame(out)
 
 
-def run():
-    OUT.mkdir(exist_ok=True)
+def run(seed,full):
+    weight = HERE/f"fits_{seed}_480"/"state4"/"step480.pt"
+    output = HERE/f"probe_physical_{seed}" if full else OUT if seed==42 else HERE/f"probe_{seed}"
+    output.mkdir(exist_ok=True)
     (source,fields),held,fixed,identities = load_groups(with_shear=True)
     anchor = fixed["anchor"]
-    x,y,e = pack_data(source,fields,anchor)
+    x,y,e = pack_data(source,fields,anchor,weight)
     weights = rng_weights(source)/source.domain.map(fixed["fixed_risk"]).to_numpy()
     folds = fold_plan(source)
     fit,all_results = {},[]
     for arm in REP:
-        g,b = sufficient(x[arm],y)
+        g,b = full_sufficient(x[arm],e) if full else sufficient(x[arm],y)
         for fold in sorted(set(folds)):
             good = folds!=fold
             assert set(source.loc[good,"file"]).isdisjoint(source.loc[~good,"file"])
@@ -134,7 +152,7 @@ def run():
         fit[arm] = readout(g,b,weights)
     del x,y,e
     for rows,fields in held:
-        x,y,e = pack_data(rows,fields,anchor)
+        x,y,e = pack_data(rows,fields,anchor,weight)
         for arm in REP:
             all_results.append(evaluate(rows,x[arm],y,e,fit[arm],arm).assign(probe_fold=-1))
     raw = pd.concat(all_results,ignore_index=True)
@@ -143,14 +161,18 @@ def run():
     for metric,result in (("mse","base_mse"),("dynamic","base_dynamic"),("coarse_mse","coarse_base")):
         nul[metric] = nul[result]
     combined = pd.concat((raw,nul),ignore_index=True)
-    combined.to_csv(OUT/"risks.csv.gz",index=False,compression=GZIP)
-    scores(combined).to_csv(OUT/"paired.csv",index=False)
-    np.savez(OUT/"weights.npz",**fit)
-    save(OUT,data=identities,code=digest(Path(__file__)),definition=digest(HERE/"STATE_PROBE.md"),
-         point=digest(RECEIVER_PATH/"receipt.json"),encoder=digest(WEIGHT),penalty=PENALTY,
+    combined.to_csv(output/"risks.csv.gz",index=False,compression=GZIP)
+    scores(combined).to_csv(output/"paired.csv",index=False)
+    np.savez(output/"weights.npz",**fit)
+    save(output,data=identities,code=digest(Path(__file__)),definition=digest(HERE/"STATE_PROBE.md"),
+         point=digest(RECEIVER_PATH/"receipt.json"),encoder=digest(weight),penalty=PENALTY,seed=seed,objective="physical" if full else "coarse",
          no_joint_source_holdout_claim=True,new_native_denoises=0,new_confirmation_opened=0)
 
 
 if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed",type=int,choices=(42,7,109),default=42)
+    parser.add_argument("--physical",action="store_true")
+    args = parser.parse_args()
     setup()
-    run()
+    run(args.seed,args.physical)
