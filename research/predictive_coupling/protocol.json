@@ -1,0 +1,13 @@
+{
+  "parent": "c74160eadd068a78cedfa3fc105df57cfd4a263c",
+  "split": "ordered_feedback/source-lock.json; fit41, select5, locked12, historical22, cylinder7; all origins and 180 leads. Already-used panels are replications, not untouched external tests.",
+  "diagnosis": "Frozen genuine TS; 5 source trajectories x windows 2,16,30 x seeds 42,7,109 x 4 draws; DDIM t .0625,.125,.375. Future gradients offline only.",
+  "hypothesis": "Independent TS Jacobians give nearly perpendicular histories and futures. Fit context-conditioned low-rank history and future decoders jointly through a regularized historical inverse. Comparator uses an unconstrained feed-forward encoder with identical parameterization, initial weights, inputs, and updates.",
+  "reference": {
+    "A": "affine_mask rolled on actual issued predictions",
+    "B": "stack, then reveal actual window; conditioning residual against previous native forecast"
+  },
+  "budget": "Projection, direct, and time-mean ablation each 400 AdamW steps x 1536 fit pixels per seed per protocol, same random indices. Fixed final weights; unit ridge expresses unit latent prior. Dynamic-only output; full-state unrestricted baseline comparisons. No checkpoint search.",
+  "tests": "Full and time-centered MSE, individual leads and last60, spatial frequencies, temporal increments, phase, stability. Historical SimpleRes, TS, source reference and strongest published comparators. Paired whole-file 95% CI; new methods average seeds within file. For mechanism claim require >=3% dynamic improvement vs matched direct and strong reference on primary, positive total and tail, replication, and time-order control. If absent, test a different hypothesis on source before expanding it.",
+  "no_selection": "Do not use locked12/historical22/cylinder7 scores to select a configuration."
+}
