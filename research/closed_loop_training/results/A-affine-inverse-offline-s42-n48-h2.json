@@ -1,0 +1,57 @@
+{
+  "name": "A-affine-inverse-offline-s42-n48-h2",
+  "protocol": "A",
+  "anchor": "affine",
+  "kind": "inverse",
+  "regime": "offline",
+  "seed": 42,
+  "steps": 48,
+  "horizon": 2,
+  "no_action": false,
+  "spatial": false,
+  "wide": false,
+  "source_indices": [
+    0,
+    4,
+    7,
+    13,
+    16,
+    19,
+    26,
+    31,
+    34,
+    38
+  ],
+  "params": 17128,
+  "targets": 192,
+  "training_native_samples": 0,
+  "cache_native_samples": 450,
+  "cache_note": "One shared offline source tape per reference; B reuses archived stack tape",
+  "training_seconds": 0.5000401623547077,
+  "peak_MiB": 100.09814453125,
+  "frozen_hash": "efa7c05f7cc1885bd8ddabd583b5dde13650ba920f427d3d05bf4b7191784db9",
+  "weight_sha": "2646500c7a5386fc4458cb886704be40f47403f7209e318b16d6a6767aa6c7ad",
+  "curves": [
+    {
+      "update": 12,
+      "mse": 0.000207245839902396,
+      "dynamic": 0.0001319724846359929,
+      "tail": 0.00022736527804077865,
+      "short": 0.00010767278399320687
+    },
+    {
+      "update": 24,
+      "mse": 0.0002068390783706095,
+      "dynamic": 0.00013188999776637999,
+      "tail": 0.00022633779536660028,
+      "short": 0.00010760131815517533
+    },
+    {
+      "update": 48,
+      "mse": 0.000206971449285263,
+      "dynamic": 0.00013190849569052077,
+      "tail": 0.00022698391305392215,
+      "short": 0.00010737814658886304
+    }
+  ]
+}

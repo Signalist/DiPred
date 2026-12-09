@@ -66,9 +66,9 @@ def validation(ep,net,proto,anchor,val,pair):
     m=pd.DataFrame(metrics,columns=['j','mse','dynamic'])
     return dict(mse=m.mse.mean(),dynamic=m.dynamic.mean(),tail=m[m.j>=6].mse.mean(),short=m[m.j==0].mse.mean())
 
-def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide,budget=0):
+def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide,budget=0,budget_label=None):
     name=tag(proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide)
-    if budget:name+=f'-wall{budget:g}'
+    if budget:name+=budget_label or f'-wall{budget:g}'
     if (OUT/(name+'.json')).exists():
         return
     net=network(kind,seed,no_action,spatial)

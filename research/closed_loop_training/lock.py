@@ -19,10 +19,9 @@ def groups():
     follow.extend(f'A-corr-direct-full-s{s}-n144-h2-noaction-allfit' for s in seeds)
     for kind in ('inverse','direct'):
         affine.extend(f'A-affine-{kind}-{regime}-s42-n48-h2' for regime in ('offline','stop'))
-    affine.append('A-affine-direct-stop-s42-n48-h2-noaction')
     stack=[f'B-stack-{kind}-offline-s{s}-n144-h2{extra}-allfit' for s in seeds
            for kind,extra in (('inverse',''),('direct',''),('direct','-noaction'))]
-    return dict(core=core,follow=follow,affine=affine,stack=stack)
+    return dict(core=core,follow=follow,cold=[f'A-corr-direct-{k}-s42-n20000-h2-allfit-cold60' for k in ('offline','stop','full')],affine=affine,affineab=['A-affine-direct-stop-s42-n48-h2-noaction'],stack=stack)
 
 def freeze(shard):
     names=groups()[shard]

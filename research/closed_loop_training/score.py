@@ -83,7 +83,7 @@ def evaluate(ep,seq,rows,pair,net,spec,name):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--roles',nargs='+',default=ROLES)
-    ap.add_argument('--shard',required=True,choices=('core','follow','affine','stack'))
+    ap.add_argument('--shard',required=True,choices=('core','follow','cold','affine','affineab','stack'))
     args=ap.parse_args()
     shard=args.shard
     lock=json.loads((OUT/f'candidate-lock-{shard}.json').read_text())
@@ -94,9 +94,10 @@ def main():
             if name.startswith(proto+'-'):
                 assert sha(OUT/(name+'.pt'))==digest
                 specs[name]=load(name)
-        for anchor in {'core':['corr'],'follow':[],'affine':['affine'],'stack':['stack']}[shard]:
+        for anchor in {'core':['corr'],'follow':[],'cold':[],'affine':['affine'],'affineab':[],'stack':['stack']}[shard]:
             specs['ref/'+anchor]=(None,dict(anchor=anchor,protocol=proto))
         for role in args.roles:
+            if shard=='affineab' and role!='selection':continue
             if proto=='B' and role!='extra26':
                 seq,rows,pair=tapes(role,proto)
             else:

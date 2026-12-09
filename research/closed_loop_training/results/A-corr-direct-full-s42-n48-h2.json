@@ -1,0 +1,57 @@
+{
+  "name": "A-corr-direct-full-s42-n48-h2",
+  "protocol": "A",
+  "anchor": "corr",
+  "kind": "direct",
+  "regime": "full",
+  "seed": 42,
+  "steps": 48,
+  "horizon": 2,
+  "no_action": false,
+  "spatial": false,
+  "wide": false,
+  "source_indices": [
+    0,
+    4,
+    7,
+    13,
+    16,
+    19,
+    26,
+    31,
+    34,
+    38
+  ],
+  "params": 17128,
+  "targets": 192,
+  "training_native_samples": 506,
+  "cache_native_samples": 90,
+  "cache_note": "One shared offline source tape per reference; B reuses archived stack tape",
+  "training_seconds": 9.025503965094686,
+  "peak_MiB": 147.6357421875,
+  "frozen_hash": "efa7c05f7cc1885bd8ddabd583b5dde13650ba920f427d3d05bf4b7191784db9",
+  "weight_sha": "108b6fb1d33bdad4f5ac70544d77000be423912d598e89b22a67fad2b327f43a",
+  "curves": [
+    {
+      "update": 12,
+      "mse": 0.00021938791806099127,
+      "dynamic": 0.0001334909921399036,
+      "tail": 0.0002425961150424842,
+      "short": 0.00011248445740529879
+    },
+    {
+      "update": 24,
+      "mse": 0.00021821231410179098,
+      "dynamic": 0.00013398502777662284,
+      "tail": 0.00023895437973211117,
+      "short": 0.00011248298013496565
+    },
+    {
+      "update": 48,
+      "mse": 0.000217574281021007,
+      "dynamic": 0.00013355418431333123,
+      "tail": 0.0002364821931867386,
+      "short": 0.00011249932329245775
+    }
+  ]
+}

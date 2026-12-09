@@ -1,0 +1,15 @@
+{
+  "primary_A": "A-corr-direct-full, 41 fit files, 144 updates, all three seeds; paired tests vs stop and offline",
+  "primary_B": "staggered/late_only, CL-7, all three fit masks; see b-decision.json",
+  "gate": "protocol.json, all cohorts known, equal file weight, no per-file or per-panel selection",
+  "source_only": [
+    "A-affine-inverse-offline-s42-n48-h2",
+    "A-affine-inverse-stop-s42-n48-h2"
+  ],
+  "runs": {
+    "A-affine-inverse-offline-s42-n48-h2": "2646500c7a5386fc4458cb886704be40f47403f7209e318b16d6a6767aa6c7ad",
+    "A-affine-inverse-stop-s42-n48-h2": "f5f867bf8790d2670f421a8e17ac2a39728f6a4edf5084d032275d4b16792ab9",
+    "A-affine-direct-offline-s42-n48-h2": "1cfcfff8a64d143cd62581ffe711275ba4b172e11bfb02cc5fa44b7b5d08a478",
+    "A-affine-direct-stop-s42-n48-h2": "187ebe7de1cf182c92ee04c25ba33e2db3525e12d44523458a498dea3b915105"
+  }
+}
