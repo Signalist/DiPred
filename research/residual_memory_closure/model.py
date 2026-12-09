@@ -80,6 +80,12 @@ class Closure(nn.Module):
         pred=p+delta.unflatten(1,(2,20))
         diag=dict(rho=rho.mean(),z=z.square().mean().sqrt(),gate=gate.mean(),sat=(raw.abs()>2).float().mean(),
                   input=x.abs().amax(),increment=delta.square().mean().sqrt())
+        if getattr(self,"record_fields",False):
+            mean=lambda v:v.reshape(len(h),-1).mean(1)
+            diag=dict(rho=mean(rho),rho_min=rho.flatten(1).min(1).values,rho_max=rho.flatten(1).max(1).values,
+                      z=mean(z.square()).sqrt(),gate=mean(gate),gate_saturated=mean(((gate<.05)|(gate>.95)).float()),
+                      readout_abs_above_two=mean((raw.abs()>2).float()),input=x.abs().flatten(1).max(1).values,
+                      input_scale=mean(scale),anchor_scale=mean(initial_scale),increment=mean(delta.square()).sqrt())
         return pred,z,anchor,initial_scale,diag
 
     def reveal(self,z,issued,truth,scale,mode):

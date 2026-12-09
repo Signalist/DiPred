@@ -23,12 +23,14 @@ def run(name,seed,role):
     ids=origins(role)[::2] if role!="cylinder" else origins(role)
     h=load_block(ids,0);rows=[]
     with job(f"G-{role}-{name}-{seed}",name,"stability",dict(seed=seed,role=role,eps=[2e-5,2e-4],directions=["white","smooth","temporal","latent"]),90) as stat:
-        base=Predictor("unobserved",name,seed);base.reset(h);nom=[];states=[];diagnostics=[]
+        base=Predictor("unobserved",name,seed);base.trace=True
+        if base.head is not None:base.head.record_fields=True
+        base.reset(h);nom=[];states=[];diagnostics=[];conditionals=[]
         for j in range(9):
             nom.append(base.issue());states.append(base.z)
-            diagnostics.append({k:float(v) for k,v in base.diag.items()})
+            diagnostics.append({k:v.cpu().tolist() for k,v in base.diag.items()});conditionals.append(base.conditional)
         ys=[load_block(ids,j+1) for j in range(9)]
-        starts=base.native.calls
+        
         for d in ["white","smooth","temporal"]+(["latent"] if base.head is not None and base.head.persistent else []):
             for eps in (2e-5,2e-4):
                 base.reset(h if d=="latent" else h+eps*perturb(h,d))
@@ -44,7 +46,8 @@ def run(name,seed,role):
                     ratio=rms(original-original.mean(2,keepdim=True)).square()/rms(ys[j]-ys[j].mean(2,keepdim=True)).square().clamp_min(1e-16)
                     for k,m in enumerate(ids):
                         rows.append(dict(file=m["file"],start=m["start"],block=j+1,direction=d,eps=eps,physical_gain=float(gain[k]),latent_gain=float(state_gain[k]),
-                            mse=float(e[k].square().mean()),dynamic=float(dyn[k].square().mean()),power_ratio=float(ratio[k]),**diagnostics[j]))
+                            mse=float(e[k].square().mean()),dynamic=float(dyn[k].square().mean()),power_ratio=float(ratio[k]),conditional_mse=float((conditionals[j][k]-ys[j][k]).square().mean()),
+                            **{key:values[k] for key,values in diagnostics[j].items()}))
         dest=OUT/f"response-{role}-{name}-{seed}.csv"
         pd.DataFrame(rows).to_csv(dest,index=False);stat.update(result=dest.name,calls=base.native.calls)
 if __name__=="__main__":

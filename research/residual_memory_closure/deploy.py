@@ -31,6 +31,7 @@ class Predictor:
     def issue(self,b=None):
         if self.h is None or self.j>=(1 if self.task=="short" else 9) or self.pending is not None:raise RuntimeError("Invalid issue sequence")
         p,b,tile=self.base.issue(self.initial,self.h,self.j,self.prior,b)
+        if getattr(self,"trace",False):self.conditional=p
         if self.head is not None:
             if self.direct:self.z=self.anchor=self.scale=None
             p,self.z,self.anchor,self.scale,self.diag=self.head.correct(self.h,b,p,self.z,self.anchor,self.scale,self.mode)
