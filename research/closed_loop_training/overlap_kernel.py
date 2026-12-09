@@ -53,4 +53,3 @@ def issue(n,h,s,w,regime,train=False):
         internal=torch.cat([internal[:,:,5:],action],2)
         if regime=='stop':internal=internal.detach()
     return torch.cat(parts,2)
-

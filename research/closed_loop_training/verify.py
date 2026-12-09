@@ -56,7 +56,7 @@ def main():
     aa=torch.autograd.grad(a.square().sum(),variables)
     zz=torch.autograd.grad(z.square().sum(),variables)
     discrepancy=max(float((u-v).abs().max()) for u,v in zip(aa,zz))
-    assert discrepancy<1e-9
+    assert float((a-z).abs().max())<1e-9 and discrepancy<1e-9
     dump(OUT/'parity.json',dict(native_max=float((b-raw).abs().max()),corr_max=float((s-old).abs().max()),
         denoising_labels=labels,all_frozen=True,frozen_state_sha256=before,finite_difference=checks,
         actual_loss_change=improved,fold_output=float((a-z).abs().max()),fold_gradient=discrepancy,

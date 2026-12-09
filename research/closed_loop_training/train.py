@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 import time
 import numpy as np
 import pandas as pd
@@ -30,7 +31,9 @@ def source(proto,anchor,ids,ep):
         fields=torch.load(path,map_location='cpu')
     else:
         fields=reference_tape(ep,seq,anchor)
-        torch.save(fields,path)
+        temp=path.with_suffix(f".{os.getpid()}.partial")
+        torch.save(fields,temp)
+        temp.replace(path)
     return seq,fields,rows
 
 def cached_input(seq,tape,idx,j,proto):

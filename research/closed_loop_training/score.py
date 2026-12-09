@@ -74,7 +74,9 @@ def evaluate(ep,seq,rows,pair,net,spec,name):
                         scores.frames[ix]=(*scores.frames[ix][:-1],np.inf)
             extras.extend(vals.reshape(-1,3).tolist())
             previous,truth_previous=p[:,:,-1],y[:,:,-1]
-    for i in range(0,len(rows),6):batch(i,min(6,len(rows)-i))
+    # The archived affine release contains a tree observer and used batches of five.
+    size=5 if spec['anchor']=='affine' else 6
+    for i in range(0,len(rows),size):batch(i,min(size,len(rows)-i))
     blocks=pd.DataFrame(scores.blocks,columns=KEYS+scores.keys)
     blocks[['phase','increment','boundary']]=extras
     return (blocks,pd.DataFrame(scores.frames,columns=KEYS+['frame','mse']),
@@ -83,7 +85,7 @@ def evaluate(ep,seq,rows,pair,net,spec,name):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--roles',nargs='+',default=ROLES)
-    ap.add_argument('--shard',required=True,choices=('core','follow','cold','affine','affineab','stack'))
+    ap.add_argument('--shard',required=True,choices=('core','follow','h3','cold','affine','affineab','stack'))
     args=ap.parse_args()
     shard=args.shard
     lock=json.loads((OUT/f'candidate-lock-{shard}.json').read_text())
@@ -94,7 +96,7 @@ def main():
             if name.startswith(proto+'-'):
                 assert sha(OUT/(name+'.pt'))==digest
                 specs[name]=load(name)
-        for anchor in {'core':['corr'],'follow':[],'cold':[],'affine':['affine'],'affineab':[],'stack':['stack']}[shard]:
+        for anchor in {'core':['corr'],'follow':[],'h3':[],'cold':[],'affine':['affine'],'affineab':[],'stack':['stack']}[shard]:
             specs['ref/'+anchor]=(None,dict(anchor=anchor,protocol=proto))
         for role in args.roles:
             if shard=='affineab' and role!='selection':continue

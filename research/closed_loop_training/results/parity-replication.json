@@ -1,0 +1,53 @@
+{
+  "native_max": 0.0,
+  "corr_max": 0.0,
+  "frozen_state_sha256": "efa7c05f7cc1885bd8ddabd583b5dde13650ba920f427d3d05bf4b7191784db9",
+  "finite_difference": [
+    {
+      "direction": "loss_gradient",
+      "epsilon": 0.0001,
+      "autograd": 0.49925465490540755,
+      "central": 0.4304391400193548,
+      "relative": 0.1378365012922935
+    },
+    {
+      "direction": "loss_gradient",
+      "epsilon": 3e-05,
+      "autograd": 0.49925465490540755,
+      "central": 0.4910476330780195,
+      "relative": 0.016438548437656512
+    },
+    {
+      "direction": "loss_gradient",
+      "epsilon": 1e-05,
+      "autograd": 0.49925465490540755,
+      "central": 0.4982497458704722,
+      "relative": 0.0020128185587487976
+    },
+    {
+      "direction": "physical_change",
+      "epsilon": 0.0001,
+      "autograd": 0.002439479413635539,
+      "central": 0.002439662283093894,
+      "relative": 7.496249295345481e-05
+    },
+    {
+      "direction": "physical_change",
+      "epsilon": 3e-05,
+      "autograd": 0.002439479413635539,
+      "central": 0.0024401209455174374,
+      "relative": 0.00026297901032182634
+    },
+    {
+      "direction": "physical_change",
+      "epsilon": 1e-05,
+      "autograd": 0.002439479413635539,
+      "central": 0.002440524555731083,
+      "relative": 0.0004284283317588633
+    }
+  ],
+  "actual_loss_change": -4.7960391933803115e-06,
+  "fold_output": 8.673617379884035e-18,
+  "fold_gradient": 1.1102230246251565e-16,
+  "note": "Second process using the published training entry; floating gradient reductions can differ at low-order digits."
+}

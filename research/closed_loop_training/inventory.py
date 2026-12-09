@@ -32,9 +32,9 @@ def run():
            'research/ordered_feedback/results/cylinder-identities.json','research/physical_state/results/extra-identities.json',
            'research/physical_state/extra-panel.json','research/physical_state/results/delay-lock.json',
            'research/physical_state/results/common-only-weights-A.json','research/physical_state/results/common-only-weights-B.json',
-           'research/predictive_coupling/fit-lock.json','research/closed_loop_training/results/parity.json']
+           'research/predictive_coupling/fit-lock.json']
     dump(OUT/'source-lock.json',dict(parent='4764c1b8615c250cf52ba20dbe5035aad757925b',CL=PIN,
-        artifacts={p:sha(ROOT/p) for p in locks},panels=table.groupby('role').agg(files=('file','nunique'),origins=('start','size')).T.to_dict(),
+        artifacts={p:sha(ROOT/p) for p in locks},parity_sha=sha(OUT/'parity.json'),panels=table.groupby('role').agg(files=('file','nunique'),origins=('start','size')).T.to_dict(),
         cross_role_file_or_20frame_matches=0,distinct_20frame_hashes=len(sequences),origin_sha=sha(OUT/'origins.csv')))
     ep=Endpoints()
     seq,_=cases('fit')

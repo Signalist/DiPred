@@ -1,6 +1,7 @@
 """Training-only input gradients through the released native and CORR endpoint."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import numpy as np
 import torch
@@ -9,7 +10,8 @@ from research.predictive_coupling.model import Projection, inputs, UNIT, RANK
 from research.predictive_coupling.fit import tapes
 
 HERE=Path(__file__).resolve().parent
-OUT=HERE/'results'
+OUT=Path(os.environ.get('DIPRED_CLOSED_LOOP_OUT', HERE/'results')).resolve()
+OUT.mkdir(parents=True,exist_ok=True)
 ROOT=HERE.parents[1]
 PILOT=[0,4,7,13,16,19,26,31,34,38]
 ROLES=('selection','locked12','historical22','cylinder7','extra26')
