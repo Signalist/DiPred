@@ -1,0 +1,60 @@
+"""Serial source experiments. Every expensive child writes its own append-only receipts."""
+import argparse
+import shutil
+import subprocess
+import sys
+import pandas as pd
+from .common import OUT,MODELS,events,read,append,sha,ROOT
+
+PKG="research.residual_memory_closure."
+
+
+def run(module,*args):
+    cmd=[sys.executable,"-m",PKG+module,*map(str,args)]
+    print(" ".join(cmd),flush=True);subprocess.run(cmd,check=True)
+
+
+def prepare():
+    if not (OUT/"capture-profile.json").exists():run("capture")
+    profile=read(OUT/"capture-profile.json")
+    pilot="unobserved-RESET-337-w32"
+    spent=next(r["seconds"] for r in events() if r["id"]==pilot+"@1" and "seconds" in r)
+    cut=min(profile["original_seconds"])>.060 or spent/260>1.5
+    use=profile["exact"] and profile["capture_seconds"]<.85*min(profile["original_seconds"])
+    if cut:
+        dest=OUT/"pilots";backup=dest/(pilot+"-260.pt")
+        model=MODELS/(pilot+".pt");curve=OUT/f"curve-{pilot}.csv"
+        if not backup.exists():
+            shutil.copyfile(model,backup)
+            shutil.copyfile(curve,dest/"curve-RESET-337-260.csv")
+            shutil.copyfile(dest/"RESET-337-step65.pt",model)
+            pd.read_csv(curve).query("step<=65").to_csv(curve,index=False)
+            append(dict(id=pilot+"-matched65",parent=pilot+"@1",event="selection",step=65,
+                        checkpoint=sha(model),pilot=sha(backup),reason="equal truncated schedule across seeds"))
+    return (["--cut",65] if cut else []),(["--capture"] if use else [])
+
+
+def main(stage):
+    clip,graph=prepare()
+    if stage=="main":
+        run("sequence","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301,*clip,*graph)
+        run("score","calibration","unobserved","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301)
+        run("regional_train")
+        for task in ("short","lttta"):
+            run("score","calibration",task,"direct","--kinds","RPOOL","RFULL","RTIED","POOL","FULL","--seeds",337,719,1301)
+        run("sequence","lttta","--kinds","RESET","CARRY","NOREVEAL","--steps",160)
+        run("score","calibration","lttta","lttta","--kinds","RESET","CARRY","NOREVEAL")
+        run("oracle")
+    elif stage=="controls":
+        run("sequence","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER",*clip,*graph)
+        run("score","calibration","unobserved","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER")
+        run("stability")
+        for task in ("unobserved","lttta"):
+            modes=["zero","reset","freeze","initial"]
+            if task=="lttta":modes+=["no-reveal"]
+            run("score","calibration",task,task,"--kinds","CARRY","--modes",*modes)
+        run("audit","source")
+        run("analysis","source")
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("stage",choices=["main","controls"]);main(p.parse_args().stage)
