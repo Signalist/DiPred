@@ -9,10 +9,10 @@ from .score import archive
 
 REF={"short":"spectral-plain","unobserved":"episode_plain","lttta":"spectral-plain"}
 GUARD={"short":.5,"unobserved":2.,"lttta":.2}
-MATCH={"FULL":"POOL","POOL":"FULL","RFULL":"RPOOL","RPOOL":"RFULL","RTIED":"RFULL","CARRY":"RESET","RESET":"CARRY","OPEN":"CARRY","CARRY260":"RESET260","RESET260":"CARRY260","RLOW":"RSHRINK","RSHRINK":"RLOW"}
+MATCH={"FULL":"POOL","POOL":"FULL","RFULL":"RPOOL","RPOOL":"RFULL","RTIED":"RFULL","CARRY":"RESET","RESET":"CARRY","OPEN":"CARRY","CARRY260":"RESET260","RESET260":"CARRY260","RLOW":"RSHRINK","RSHRINK":"RLOW","FIXED":"CARRY"}
 def families(task):
     measured=[("direct",k) for k in ("POOL","FULL","RPOOL","RFULL","RTIED","RLOW","RSHRINK")]
-    recurrent=[(task,k) for k in ("CARRY","RESET","OPEN")+(("CARRY260","RESET260") if task=="unobserved" else ())]
+    recurrent=[(task,k) for k in ("CARRY","RESET","OPEN")+(("CARRY260","RESET260","FIXED") if task=="unobserved" else ())]
     return measured if task=="short" else (recurrent if task=="unobserved" else measured+recurrent)
 
 def freeze():
@@ -36,7 +36,7 @@ def freeze():
             v=np.mean([reduce(p) for p in ps],axis=(0,1));gain=100*(1-v/base)
             vals[family+"-"+k]=dict(mse=float(v[0]),dynamic=float(v[1]),mse_gain=float(gain[0]),dynamic_gain=float(gain[1]),eligible=bool(gain[0]>=-GUARD[task]))
             files.extend(ps)
-        required={"unobserved-CARRY","unobserved-RESET","unobserved-CARRY260","unobserved-RESET260"} if task=="unobserved" else {"direct-POOL","direct-FULL","direct-RFULL","direct-RPOOL","direct-RTIED","direct-RLOW","direct-RSHRINK"}
+        required={"unobserved-CARRY","unobserved-RESET","unobserved-CARRY260","unobserved-RESET260","unobserved-FIXED"} if task=="unobserved" else {"direct-POOL","direct-FULL","direct-RFULL","direct-RPOOL","direct-RTIED","direct-RLOW","direct-RSHRINK"}
         if task=="lttta" and read(OUT/"measured-expansion.json")["expand"]:required.update(["lttta-CARRY","lttta-RESET"])
         if not required.issubset(vals):raise RuntimeError(("incomplete source comparison",task,required-set(vals)))
         eligible=[key for key,v in vals.items() if v["eligible"]]
