@@ -800,3 +800,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 从位置与缺测转向局部有符号效用
 
 在已有组外训练折与真实留出原件上，先比较冻结强点减历史预测的局部方向是否与过去窗口内可核对的有符号回测同向。记录预测基线难度、修正方向内积和实际增量能量，比较等能量空间错位及观测增量对照。源留出可分辨信号后才训练新增方向读出。遮罩增强保留为压力对照。 [Poitiers 归因和复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observation_support_transfer/RESULTS.md)
+
+## 用同预测器和跨预测器回测区分错误状态错配
+
+先在已批准源折复核一个变长合法辅助模型。同候选和跨候选共用组隔离、实际窗口与等容量正确器，严格保持 20→20。只有同候选回测先取得相对观测运动的物理收益，再将该证据用于新主干机制。 [回测及独立发报](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)

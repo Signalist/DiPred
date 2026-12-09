@@ -746,3 +746,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 真实缺测只解释部分头部敏感性
 
 旧 Poitiers 的未匹配区域显示损失集中在视场边缘和过去缺口附近。匹配相同图像深度、流向位置、过去运动和原生预测分歧后，连续可见处也损失效用，邻近缺口的相对损失反而小 9.10 个百分点。源训练显式可见性仅比同容量干净训练少错 0.13%，完整 20 帧比冻结强直接预测多错 1.49%、比当地岭多错 6.56%。同权重的缺测插补相对等能量置换只剩不足 0.09% 的收益。旧原件复放和正反时钟位移都沿用已发行的 Native 单轨迹。 [真实掩码、匹配及强对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observation_support_transfer/RESULTS.md)
+
+## 恢复回测的局部有符号方向未改善实测留出
+
+沿 Native 差场及垂直轴学习的修正，真实拟合窗少错 3.71%–4.72%。原实测和扩展实测的留出比冻结点多错 2.33% 和 0.46%，比同容量幅值对照也多错。对相同输出轴的真值解仍可大幅减小误差，留出内积下降远大于对应修正能量的变化。 [匹配结果和离线诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)

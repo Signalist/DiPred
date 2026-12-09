@@ -644,3 +644,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 暂缓遮罩条件作为主要机制
 
 源训练遮罩和真实可见性对匹配直接头的额外整窗贡献小于 0.2%。几何和合法难度代理改变了初始位置关联，而已发路径的固定时钟重标定同时降低两个同设施参照及旧 Poitiers 的得分。保留这些负结果，下一项优先判别局部差场在观测支持内的运动方向能否迁移到实际逐帧净校正。 [对照与边界](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observation_support_transfer/RESULTS.md)
+
+## 归档当前回测方向读出
+
+将末步留出失败定位到有符号修正的对齐迁移。组外真实现状和同块离线解支持继续辨别辅助回测预测器与加回点错配。现有同块方向读出演练停止扩种子。 [匹配结果和离线诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)
