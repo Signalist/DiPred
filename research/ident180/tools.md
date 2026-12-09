@@ -1,3 +1,5 @@
 使用本地 codex-autoresearch 固定 0089369d803a2f3fa2a804aaf854c194cbc00241，MIT，按其 CLI 和 foreground workflow 执行。研究树及证据表由本研究维护。[控制器](https://github.com/leo-lilinxiao/codex-autoresearch/tree/0089369d803a2f3fa2a804aaf854c194cbc00241)
 
 学习基与小维闭式读出源于既有工作。ALPaCA 固定 d06391a1bf11beda573078a6a1d62418aac367c4，MIT；R2-D2 固定 fc0c13ec991bb9f84395cb12de57cb150ce76f8d，MIT。MOCA 固定 a4eb2d950b9a54e221786734665ed5d7d9e34646，递归文件树未找到 LICENSE/COPYING。本研究使用现有 PyTorch 的 solve、eigh、svd、autograd 独立实现；未安装或复制这些项目的代码。这里的 Gram 来自相关速度场像素，不作独立噪声假定或校准后验可信度声明。[ALPaCA](https://github.com/StanfordASL/ALPaCA/tree/d06391a1bf11beda573078a6a1d62418aac367c4) · [MOCA](https://github.com/StanfordASL/moca/tree/a4eb2d950b9a54e221786734665ed5d7d9e34646) · [R2-D2](https://github.com/bertinetto/r2d2/tree/fc0c13ec991bb9f84395cb12de57cb150ce76f8d)
+
+ALPaCA 将离线学习的有限维特征和权重先验用于在线线性回归。R2-D2 将可微闭式求解器纳入外层训练。本轮使用这些既有思想检验已成熟支持上的拟合能否迁移到冻结骨干的下一个速度窗。研究结论来自同父预测器、同物理信息及同维度的配对。 [ALPaCA 论文](https://arxiv.org/abs/1807.08912) · [R2-D2 论文](https://arxiv.org/abs/1805.08136)
