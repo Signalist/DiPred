@@ -30,5 +30,6 @@ python -m "$pkg.integrity" historical
 python -m "$pkg.audit" final
 python -m "$pkg.timing"
 python -m "$pkg.analysis" final
+python -m "$pkg.stability_analysis"
 python -m "$pkg.figures"
 python -m "$pkg.decisions"
