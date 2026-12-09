@@ -578,3 +578,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档全场双方向线性读出
 
 实测源零样本、历史方向正交和数值域分组重拟合均未建立有符号回测的独立整窗优势。固定强点继续作为参照，保留 Native 方向优于错位的等能量诊断，转向检验局部空间表示能否给出可辨识的残差结构。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)
+
+
+## 保留六维 Native 容量，归档四象限作为主要归因
+
+同秩在数值圆柱中，全场平滑空间有更大的离线余量，四象限无独立优势。保留纯历史方向与匹配错位作对照，下一步测试合法观测能否在已发强点上恢复六维系数。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)

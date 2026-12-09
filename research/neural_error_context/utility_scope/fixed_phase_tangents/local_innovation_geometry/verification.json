@@ -1,0 +1,24 @@
+{
+  "cohort_windows_per_seed": {
+    "measured_expanded": 32,
+    "measured_original": 64,
+    "numeric": 52,
+    "poitiers": 35
+  },
+  "global_two_reference_parity": true,
+  "minimum_paired_coverage": 1.0,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "physical_partitions": 18,
+  "rank_six_arms": [
+    "local_native",
+    "global_envelopes_native",
+    "local_displaced",
+    "local_history"
+  ],
+  "scripts": {
+    "local_ceiling.py": "a68ccfee05016dcb0d6fc55e4e3e19453a6053e1387f3a441490209a21f7b324",
+    "verify_local_ceiling.py": "5b335993657522192de83eef9cd2cabecdf38e3165631f2a2db791d4b722f4cd"
+  },
+  "seed_count": 3
+}

@@ -742,3 +742,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 检验剩余误差的局部空间表示
 
 保持实际历史校正点与同组同目标配对。比较按局部区域展开的相位外创新、同等秩及预算的空间错位方向与原全场压缩方向，统一剔除已发修正。先查局部空间是否有超出错位和纯历史的离线余量，再决定是否训练保留空间布局的读出。已开封旧数据只作开发，保留零新增主干采样。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)
+
+
+## 诊断量可见后验证可学性
+
+更高秩扩大离线 Native 余量，局部四象限未超过同秩全场平滑方向。下一轮固定强场和六维方向，先保持有符号原始空间权重坐标的稳定性，再用合法过去训练低预算读出。保留同输入时序感受野的非递推、回测错位、提前量读出及纯历史重训，只有真实整窗风险改善才扩大投入。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)

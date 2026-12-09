@@ -672,3 +672,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 历史已发修正后，Native 独立方向的读出受限
 
 正交补和联合能量限制下，Native 方向在四个开发面板均保留超过错位的离线上限。两组同设施点预测低 0.267% 和 0.141%，旧设施和数值开发的区间跨零。同方向的提前量读出基本复现该收益，同容量错位回测与实际回测的整窗区间均跨零。数值雷诺数组留出重拟合未恢复整窗收益。首帧均有代价，证据约束当前全场系数读出，不外推到局部有符号状态。 [原始结果和核验](utility_scope/fixed_phase_tangents/beyond_phase_innovations/HEADROOM_RESULTS.md)
+
+
+## 扩大方向秩后仍需分开表示容量和可预测性
+
+已发历史修正与总能量固定，六维 Native 全场平滑方向在四组的离线上限为 2.52%、2.64%、2.82%、5.04%，同数值物理目标的两个步幅为 4.05% 和 4.32%。四象限相对等秩全场形状在三个实测开发面板区间跨零，在数值开发面板多错 1.22%。上限供可学性筛选使用，真实未来不得用于部署读出。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)
