@@ -636,3 +636,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档当前预测驱动路径，转向参考场的可迁移适用条件
 
 预指定的 Native 驱动没有胜真实历史和错位。强相似的普通递推和并行模型保留作为预算匹配竞争方法。主干通过强参考场的正证据在本阶段优先于继续添加同类递推特征。 [路径对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md) · [三种子 Native 作用位置](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md)
+
+## 归档当前局部选择器，以实际测量支持为后续可证伪解释
+
+现有两个参考场的局部凸选权在旧数值上连真值下限也弱于旧递推。合法有符号回测在弱点和强点的匹配对照均没建立增益。保留扩展同设施简洁直接头作为竞争参照，继续剖分真实跨设施失败中的观测掩码、时距和修正方向。 [分开实测和数值](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)

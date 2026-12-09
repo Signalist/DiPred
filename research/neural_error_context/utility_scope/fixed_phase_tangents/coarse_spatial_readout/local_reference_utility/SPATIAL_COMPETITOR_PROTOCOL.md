@@ -1,0 +1,3 @@
+# Source-only local reference competitors
+
+The diagnostic ceiling is also checked against a stronger static source spatial competitor and a non-iterative readout. Fit one per-cadence, per-lead, per-patch convex coefficient on source-only data, with a fixed quarter-strength partial pooling prior centred on the source global-lead weight. Fit a quadratic physical-action ridge readout with the same lawful local fields, with or without signed and spatially shifted observed support. These simple comparators isolate spatial calibration and possible optimization shortfall. They stay separate from the proposed free-field residual.

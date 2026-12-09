@@ -792,3 +792,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 固定主干参考后，检验可迁移的适用条件
 
 主干通过参考场的价值在两批已开封数值窗同向，显式读取和路径增量都未建立匹配整窗收益。下轮把带 Native 的实际参考和严格纯历史路径作为两个冻结的完整竞争者，先对已有数值与实际实测原件分开估计带主干参考的效用。使用相同物理时点的观测动态与两路已发预测的合法分歧，检验能否在源训练下识别在哪些原件、帧段应利用主干。保持物理完整 20 帧主指标，加入经验和学习组合参照，不以外域真值挑分支。 [真实主干贡献](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md) · [路径零结果](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md)
+
+## 查明旧设施退化是否与观测支持有关
+
+扩展实测空回测直接的有限改善在旧 Poitiers 复放消失。冻结两套设施用的原参考场与现有修正权重，只根据真实过去的测速有效区定义边沿和支持缺口附近。逐原件比较净校正、误差内积和修正能量，并保留实际与等效时距。只有定量表明局部效用与可见性共变，再比较同预算的源观测遮罩训练、同容量普通直接头与真正强参照。未来真值与测速标签继续严格隔离。 [已发设施结果和训练身份](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)

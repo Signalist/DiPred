@@ -734,3 +734,11 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 用合法发报增量驱动的路径状态没有独立整窗价值
 
 当前同一宽度、数据和预算下，Native 路径和真实历史驱动、空间错位驱动的整窗物理 MSE 无可判别优势。递推相对同容量并行路径改善快档首帧 9.48%，仍未超过原混合递推的快首。该实现与已核对的 Neural CDE 路径机制有近邻，研究比较的区别是空间和原生单轨迹协议，以及匹配移位和历史驱动。 [四臂重训、动态分解和近邻](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md)
+
+## 局部参考互补的可达空间未转化为回测机制收益
+
+当前两个数值参考场的逐帧逐块真值选权可少错约 10%，同容量局部混合和闭式线性读出均未从同位置回测取得有效收益。旧数值即使用真值选权，两个现有参考场的局部凸组合也落后于旧强递推。把自由场分解为预测分歧与本地正交分量同样未超过匹配直接头。 [离线可达空间与可部署匹配对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)
+
+## 扩展实测有小幅同设施直接收益，跨设施仍受限
+
+组外强锚点的三种子空回测直接头在扩展实测相对固定点少错 2.51%，相对旧扩展运动头少错 1.83%，其原件区间跨零。原实测比更强旧隐藏递推多错 12.72%。旧 Poitiers 在同一历史参考发报协议及实际掩码下复放，空回测相对固定点多错 0.65%，相对当地岭回归多错 5.68%。正负两个设施的实际帧间时钟不同。 [实测强点和旧设施](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)

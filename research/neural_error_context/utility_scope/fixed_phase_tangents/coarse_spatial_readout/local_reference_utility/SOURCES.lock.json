@@ -1,0 +1,20 @@
+{
+  "inherits": "../../../../SOURCES.lock.json",
+  "references": [
+    {
+      "name": "Bayesian hierarchical stacking",
+      "paper": "https://arxiv.org/abs/2101.08954",
+      "repository": "https://github.com/yao-yl/hierarchical-stacking-code",
+      "commit": "03458d5e59a1f945e480a8546f59b56c99c43e14",
+      "use": "Source for partial pooling and input-conditioned forecast averaging. Here the controls use physical MSE of fixed point fields and a closed-form source fit. No external code was reused."
+    },
+    {
+      "name": "FFORMA",
+      "paper": "https://robjhyndman.com/publications/fforma/",
+      "repository": "https://github.com/pmontman/fforma",
+      "commit": "b90d6185527a0a8b31d48e43dc9facb274fb3da1",
+      "license": "GPL-3.0",
+      "use": "Author-provided source for the feature-based combination concept. The DiPred backtest uses its existing physical-velocity adapter. No external code was reused or reinstalled."
+    }
+  ]
+}
