@@ -1,0 +1,7 @@
+{
+  "parent": "4764c1b8615c250cf52ba20dbe5035aad757925b",
+  "panels": "existing ordered_feedback origins, plus 26 previously scored controlled-cylinder files. No new blind set.",
+  "pilot": "A CORR/seed42, fit indices [0,4,7,13,16,19,26,31,34,38], 48 updates x 2 trajectories x 2 target windows, paired schedules covering lawful ages 0..7; physical full MSE scaled by a constant. Offline vs own-stop vs own-full. Separate offline/stop runs on affine_mask. Compare field-normalized inverse and direct, and remove action by retraining.",
+  "primary": "Freeze candidates on source; ≥3% dynamic AND tail improvement over CL-7 and strong existing delay/physical and common/shared, total degradation ≤1%, no added failures. Report all historical baselines. File bootstrap CI >0 on primary and replicated on a second panel for a positive mechanism claim.",
+  "escalation": "If source own-full or own-stop improves either dynamic or tail ≥2% vs matched offline with no >2% harm on the other, test longer credit assignment with 3 seeds. Otherwise test a matched-capacity spatial input and an equal-cost competitor before stopping. Source-promising models run 3 seeds; publish also negative primary candidates. B compares stack-residual and no-observation; add persistent state only if causal source evidence for outstanding error."
+}
