@@ -1,0 +1,72 @@
+{
+  "archives": 130,
+  "feedback_matches": 792,
+  "measured_history_matches": 1323,
+  "max_abs_errors": {
+    "mean": 1.0244548299953582e-09,
+    "frequency": 1.065200195410343e-09,
+    "phase": 2.3283064365386963e-09
+  },
+  "release": {
+    "protected_issue": true,
+    "duplicate_rejected": true,
+    "copied_measurement": true,
+    "frozen_native_parameters": 1616872,
+    "exact_replays": [
+      {
+        "task": "short",
+        "seed": 337,
+        "windows": 1,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "short",
+        "seed": 719,
+        "windows": 1,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "short",
+        "seed": 1301,
+        "windows": 1,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "unobserved",
+        "seed": 337,
+        "windows": 9,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "unobserved",
+        "seed": 719,
+        "windows": 9,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "unobserved",
+        "seed": 1301,
+        "windows": 9,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "lttta",
+        "seed": 337,
+        "windows": 9,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "lttta",
+        "seed": 719,
+        "windows": 9,
+        "max_score_difference": 0.0
+      },
+      {
+        "task": "lttta",
+        "seed": 1301,
+        "windows": 9,
+        "max_score_difference": 0.0
+      }
+    ]
+  }
+}

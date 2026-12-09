@@ -1,0 +1,64 @@
+{
+  "ceiling": {
+    "gpu_seconds": 6000,
+    "batch_calls": 52000,
+    "new_bytes": 7516192768
+  },
+  "total": {
+    "seconds": 3138.5743324737996,
+    "batch_calls": 30177,
+    "conservative_upper_batch_calls": 30195,
+    "interrupted_partial_batches_upper_bound": 18,
+    "first_to_last_gpu_event_seconds": 3474.495471
+  },
+  "categories": {
+    "audit": {
+      "calls": 179,
+      "seconds": 100.58513791486621
+    },
+    "controls": {
+      "calls": 0,
+      "seconds": 27.532070262357593
+    },
+    "historic-diagnostic": {
+      "calls": 18,
+      "seconds": 4.679978087544441
+    },
+    "legal-phase-fit": {
+      "calls": 0,
+      "seconds": 14.998560220003128
+    },
+    "numerical-profile": {
+      "calls": 37,
+      "seconds": 1.5224023722112179
+    },
+    "oracle": {
+      "calls": 0,
+      "seconds": 8.759765844792128
+    },
+    "sampling": {
+      "calls": 2691,
+      "seconds": 195.68059953302145
+    },
+    "score": {
+      "calls": 2403,
+      "seconds": 570.930516993627
+    },
+    "stability": {
+      "calls": 1188,
+      "seconds": 103.17158329300582
+    },
+    "timing": {
+      "calls": 342,
+      "seconds": 6.007179826498032
+    },
+    "train": {
+      "calls": 23319,
+      "seconds": 2104.7065381258726
+    }
+  },
+  "explicit_capture_warmup_calls": 0,
+  "new_results_bytes": 59708615,
+  "external_api_cost": 0,
+  "scope": "Single active GPU worker. Job wall times include synchronized work and any in-job I/O. Process startup and out-of-job dataset loads are excluded. Calls count batched native 20-frame predictions; four frozen denoiser evaluations each. Interrupted training prefixes flush their counters at the preceding update and can contribute up to nine further calls per interruption."
+}

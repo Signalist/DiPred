@@ -1,6 +1,6 @@
 # DiPred 整窗时序编码与跨窗隐状态
 
-输入和发布场的形状均为 `[批次, 2, 20, 32, 64]`，通道为物理单位的 u、v。A 发布一次。B 从首段真实历史出发，连续回填本模型的九个发布场。C 每次发布并保存独立副本，测量到达后先计分，再更新历史和状态。权重在部署时冻结。[中文报告](REPORT.md) · [登记与调整](program.md) · [主比较](results/primary.csv) · [决策](results/decisions.csv)
+输入和发布场的形状均为 `[批次, 2, 20, 32, 64]`，通道为物理单位的 u、v。A 发布一次。B 从首段真实历史出发，连续回填本模型的九个发布场。C 每次发布并保存独立副本，测量到达后先计分，再更新历史和状态。权重在部署时冻结。[中文报告](REPORT.md) · [方法](METHOD.md) · [执行记录](execution.md) · [登记与调整](program.md) · [主比较](results/primary.csv) · [决策](results/decisions.csv)
 
 ## 读取已发布模型
 
@@ -41,3 +41,5 @@ python -m "$pkg.figures"
 ```
 
 `results/legal` 每个归档保存原物理评分器的逐帧、逐通道、逐窗指标，含文件、起点、输入与发布指纹。`tables` 给出轨迹配对区间、种子分布、工况、区域、u/v、频带、幅相、波动功率及逐文件最坏窗口。单次特权刷新仅存于 `results/oracle`，解析波正对照仅存于 `results/controls`。[文件清单与 SHA-256](results/artifacts.csv) · [历史失稳重放](results/historic-811-9843.csv) · [最终审计](results/audit-final.json)
+
+发布后可从仓库根目录运行 `python research/residual_memory_closure/verify_remote.py`，在全新裸仓库核对 CL 的树及关键文件，回执写入本地缓存。

@@ -1,3 +1,9 @@
+## 整窗时序信息、独立隐状态与闭环稳定性
+
+在 12 条历史翼型轨迹上，分区整窗回归使 A/C 的动态 MSE 比 spectral-plain 降低 **0.661%/0.770%**；在 7 条受控圆柱上，完整 MSE 分别恶化 **6.828%/7.758%**，三个协议均保留原部署强基础。源配对显示，经强收缩的组内时序细节有小幅净收益，合法相位更新能改善特定冻结传播器的尾段预测。另附独立隐状态反证、811/9843 失稳逐窗重放及逐轨迹审计。[中文报告](research/residual_memory_closure/REPORT.md) · [主比较](research/residual_memory_closure/results/primary.csv) · [推理与复现](research/residual_memory_closure/README.md)
+
+---
+
 ## 冻结 DiPred 的残差传播与跨窗训练
 
 按轨迹交叉拟合，真实双帧残差差分可解释一步创新的 **18.79%**，合法局部特征可解释 **0.39%**。在 12 条历史翼型上，源校准锁定的 A、B、C 三个候选相对强基线的动态 MSE 改善分别为 **+0.120%、+0.158%、−0.0003%**，三个轨迹配对区间均跨零。逐窗实测更新降低完整 MSE **0.211%**，收益集中在均值；完全无观测跨至受控圆柱时动态 MSE 恶化 **41.38%**。本轮保留原部署基线，并发布所有真实训练权重、闭环梯度复核及失败证据。[中文报告](research/residual_autoresearch/REPORT.md) · [主比较与区间](research/residual_autoresearch/results/primary.csv) · [复现命令](research/residual_autoresearch/README.md) · [残差研究索引](research/README.md)
