@@ -1,0 +1,44 @@
+exact {'head': '8a1edbb0940e4711759742a996adee7b0952d612', 'instruction': 'Run is complete. Stop experimenting and report the result.', 'iteration': 1, 'outcome': 'keep', 'retained_metric': 0, 'status': 'complete', 'target': 1e-09, 'trial_metric': 0}
+frozen {'head': 'eb32547a6be63d4cedd41bb45bab583707c2a7f6', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 1, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1389832610040016}
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/ident180-work/research/ident180/controller.py", line 45, in <module>
+    if __name__=='__main__':family(sys.argv[1])
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/ident180-work/research/ident180/controller.py", line 28, in family
+    save(node,{'name':n});out=invoke('finish','--repo','.','--description',n);evt=json.loads(out)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.cache/ident180-work/research/ident180/controller.py", line 16, in invoke
+    if p.returncode:raise RuntimeError(p.stderr+p.stdout)
+RuntimeError: error: git add -A -- :(literal)research/ident180/candidates/B/node.json failed: fatal: Unable to create '/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-DY/.git/worktrees/ident180-work/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+
+last {'head': '7ea5af1c5d4643b8c7f2709f8033328ab94cf441', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 2, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0636223638634241}
+prefix {'head': '34c1d5868edd80e74cf92f264e4975faee3a4294', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 3, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.053812462495624}
+window {'head': '105b55caab66a224ffe93e68df0b569445d39feb', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 4, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0555308759706634}
+prefix_half {'head': '952ed5cbe45a92f6995a243752024e7528c36b31', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 5, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0263611278159395}
+prefix_two {'head': 'bc5193d0776ec9b224a0b83e3176df4a80d9bd8e', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 6, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.9981066636959426}
+prefix_warm {'head': '8ba760315d93a2f04b0966f1f81e15b3f2d46815', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 7, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.995580208961614}
+exact {'head': '920ceb43becddc4b2e7ed315d31e313346247a5b', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 8, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.9885566001439362}
+last_exact {'head': '851036600352d007b93ae0384251c87d4e6a0724', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 9, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0528992960615842}
+repeat2 {'head': '282c7b5032b5194e6172fd02d347dfa63bbc7c77', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 10, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.00149545288543}
+duplicate_exact {'head': '9d2ed50960cacd08da7bba1c9e81395a4fe234d4', 'instruction': 'Run is stopped. Stop experimenting and report the result.', 'iteration': 11, 'outcome': 'discard', 'retained_metric': 1, 'status': 'stopped', 'target': 0.95, 'trial_metric': 1.0508036200699875}
+B3_frozen {'head': '311ad87d38774633179d19a384ef2378d3efdfc7', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 1, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1732412758294304}
+B3_original {'head': '4fd1d816e6cc07c712a6a1b84d32debe11a4a093', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 2, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1660257132434992}
+B3_seq {'head': 'e1748aa4d52dc30bf1f1561991f50f1bfe66e26e', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 3, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0569653778641863}
+B3parent_frozen {'head': '567319e57c1467ce65d45f09c06f4b127a56635a', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 4, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1291182830486617}
+B3parent_cum {'head': '765f289b9f6da925c36628a16d56a49032c1c27a', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 5, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.0294282615364672}
+shared_frozen {'head': 'cb96a08be1d02e116e67729bb9c5348fe938b068', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 6, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1436687446169913}
+shared_cum {'head': 'c04debd2525267f039230c95390fe788bb853281', 'instruction': 'Run is stopped. Stop experimenting and report the result.', 'iteration': 7, 'outcome': 'discard', 'retained_metric': 1, 'status': 'stopped', 'target': 0.95, 'trial_metric': 1.0106965477076368}
+prior_support {'head': 'c3162e05d560359af185aa4383fab248478efb62', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 1, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.9969580433161989}
+prior_next {'head': '3dfbb203194819f4b59e39cd747b4c74a0c1f701', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 2, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.979082369067323}
+basis_support {'head': '2596a0a8e769250668fd1b2af7b3d3c23df70c4e', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 3, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.992040784447747}
+basis_next {'head': 'b45ffede5caa4dedced3bbe79c877cca571eae33', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 4, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 0.993338414633941}
+basis_next_frozen {'head': '141067a12cce0867a47d8760ea640dab4c4e61a1', 'instruction': 'Continue with the next experiment using the recorded evidence.', 'iteration': 5, 'outcome': 'discard', 'retained_metric': 1, 'status': 'active', 'target': 0.95, 'trial_metric': 1.1343229869999636}
+basis_direct {'head': '243becb8d5a42155cd5458a65a6d827c202fd8f0', 'instruction': 'Run is stopped. Stop experimenting and report the result.', 'iteration': 6, 'outcome': 'discard', 'retained_metric': 1, 'status': 'stopped', 'target': 0.95, 'trial_metric': 1.1310131982089087}

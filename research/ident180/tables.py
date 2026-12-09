@@ -23,5 +23,5 @@ def render():
     d=RESULTS/'outer/B';frame=pd.read_csv(d/'contrasts.csv')
     frame=frame[(frame.control=='native')&(frame.domain=='historical')].drop_duplicates('arm')
     table(['方法','历史/Native','改善 % [95%]','胜出文件'],[[r.arm,f'{r.J:.4f}',f'{r.gain:.2f} [{r.low:.2f}, {r.high:.2f}]',f'{int(r.wins)}/{int(r.files)}'] for r in frame.itertuples()])
-    (HERE/'TABLES.md').write_text('\n'.join(lines)+'\n')
+    (HERE/'TABLES.md').write_text('\n'.join(lines).rstrip()+'\n')
 if __name__=='__main__':render()

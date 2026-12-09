@@ -1,0 +1,1528 @@
+[
+  {
+    "task": "A",
+    "node": "fit_zero",
+    "run": "anchor",
+    "trial": "8992b49f337f68fc95ea1b51ae8324ddb9ed013e",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2543488936339016,
+    "seconds": 8.809288,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "simple72",
+    "outer": {
+      "J": 1.6020849409802682,
+      "worst": 1.72809539151054,
+      "absolute": 1.5120603308041471,
+      "paired_gain": 1.5149566498010913,
+      "interval": [
+        1.0315309044286736,
+        1.8985043238245962
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0846384958219972,
+      "worst": 1.1222630685683173,
+      "absolute": 1.0719396344808785,
+      "paired_gain": -0.14053661431296938,
+      "interval": [
+        -0.17936222526342416,
+        0.2652208107065085
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_global",
+    "run": "anchor",
+    "trial": "043d1cadb2a68ed5aca3944b833b400ea52f52b3",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2077343119868944,
+    "seconds": 8.832923,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.3589966983177362,
+      "worst": 1.5375715147062017,
+      "absolute": 1.4054859148412713,
+      "paired_gain": 14.408532538345609,
+      "interval": [
+        13.16601706479977,
+        16.469125805705527
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.059961260129874,
+      "worst": 1.093666012525122,
+      "absolute": 1.0485853973369643,
+      "paired_gain": 2.2653472835913457,
+      "interval": [
+        -0.2008740040897239,
+        2.8519268770196726
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_edge",
+    "run": "anchor",
+    "trial": "e9725d3f85c49eb8d8b7b8df302a3f86e0a6f67a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2371561872881995,
+    "seconds": 9.760039,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.572759208804988,
+      "worst": 1.7186479498906926,
+      "absolute": 1.4783782119024915,
+      "paired_gain": 1.8129426137640792,
+      "interval": [
+        0.6218776646925193,
+        2.721595043752177
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0840057990537444,
+      "worst": 1.1223059217284947,
+      "absolute": 1.0710789294126253,
+      "paired_gain": 0.060565903979836744,
+      "interval": [
+        -0.20331184058521856,
+        0.26937663704572623
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_interior",
+    "run": "anchor",
+    "trial": "4dad48ea4744857bb7079303897a33db1e0b9c22",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0497491438222077,
+    "seconds": 8.777844,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.1347255373898102,
+      "worst": 1.1551637844895868,
+      "absolute": 1.1509530629349936,
+      "paired_gain": 28.406326475661714,
+      "interval": [
+        25.765276170689322,
+        32.55151555970914
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.007856968315437,
+      "worst": 1.0253628660557166,
+      "absolute": 1.0137654730991188,
+      "paired_gain": 6.9109964541940405,
+      "interval": [
+        2.0810096846985426,
+        7.546451885371774
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_mean",
+    "run": "anchor",
+    "trial": "8aec5be59ea64c81406a758736ce488ee206b67d",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0345403073622335,
+    "seconds": 8.67984,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.0958222437552456,
+      "worst": 1.1261496306509842,
+      "absolute": 1.1133956462145,
+      "paired_gain": 30.884491841165808,
+      "interval": [
+        27.72607524046048,
+        35.04644937183765
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0024967708045025,
+      "worst": 1.026686988139835,
+      "absolute": 1.0106613343684292,
+      "paired_gain": 7.3843805627413435,
+      "interval": [
+        2.493218162112498,
+        8.07867034399765
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_last",
+    "run": "anchor",
+    "trial": "a361285523fea8bd4c326bd53c689d476e72abab",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0737746311529734,
+    "seconds": 8.195841,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.1810132597951963,
+      "worst": 1.2336069974832358,
+      "absolute": 1.2188534203472052,
+      "paired_gain": 25.40155797093554,
+      "interval": [
+        22.96876354577909,
+        30.359118112376787
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0545841694691287,
+      "worst": 1.076116771390527,
+      "absolute": 1.0473165912309124,
+      "paired_gain": 2.722718599031393,
+      "interval": [
+        0.6913438284369512,
+        5.510600134436883
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_anomaly",
+    "run": "anchor",
+    "trial": "216f67a7edb8fa820125ce962921e524e7202290",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.210989857709894,
+    "seconds": 8.239742,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.4659811233049196,
+      "worst": 1.5487097362347433,
+      "absolute": 1.4062400070973782,
+      "paired_gain": 8.264952286426553,
+      "interval": [
+        4.016145371413235,
+        10.880244450065312
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0494758319460975,
+      "worst": 1.1016020930640116,
+      "absolute": 1.0318824318394588,
+      "paired_gain": 3.292219039618738,
+      "interval": [
+        0.6937235303226541,
+        5.311455662917265
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_shuffle",
+    "run": "anchor",
+    "trial": "9e92a8aa5abea38495a91cff8d357dc8735031fd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0423545727557517,
+    "seconds": 8.397168,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.1167614454595671,
+      "worst": 1.1556639543309746,
+      "absolute": 1.1415683298970716,
+      "paired_gain": 29.52544574069451,
+      "interval": [
+        26.602224696339906,
+        33.919733484424384
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0218516017319832,
+      "worst": 1.040434164776608,
+      "absolute": 1.0281234973109,
+      "paired_gain": 5.6157366548326815,
+      "interval": [
+        1.9582739217881115,
+        6.405300664969438
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "A",
+    "node": "fit_full",
+    "run": "anchor",
+    "trial": "81a8fb611be528f38385c0275e2f567433053fb8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0671507974692236,
+    "seconds": 7.670119,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    },
+    "control": "fit_zero",
+    "outer": {
+      "J": 1.1640208901270537,
+      "worst": 1.2102554077439998,
+      "absolute": 1.1916006607774825,
+      "paired_gain": 26.542043593305596,
+      "interval": [
+        23.736721356231705,
+        31.460840388978713
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0013002431538944,
+      "worst": 1.074613356776872,
+      "absolute": 1.026044525850764,
+      "paired_gain": 7.3375366226990035,
+      "interval": [
+        -0.48877871011652196,
+        11.679406684315774
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "information under matched retraining"
+  },
+  {
+    "task": "B",
+    "node": "prior_support",
+    "run": "learn",
+    "trial": "b7c2f6c6f25a4bcbfa6b2c9fed613a66d7663c8d",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9969580433161989,
+    "seconds": 16.86256,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 0.9958287634336856,
+      "worst": 0.9998494848557078,
+      "absolute": 0.9992697847978552,
+      "paired_gain": 0.4171236566317238,
+      "interval": [
+        0.30443123398872174,
+        0.621069816376049
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9956302274971398,
+      "worst": 1.0001011222622125,
+      "absolute": 0.9987051193186776,
+      "paired_gain": 0.43697725028588597,
+      "interval": [
+        0.1866201035187598,
+        1.2673562104148943
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "prior_next",
+    "run": "learn",
+    "trial": "1180b152c497b282e42104d9afda21e74b4cf020",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.979082369067323,
+    "seconds": 12.025996,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "prior_support",
+    "outer": {
+      "J": 0.9746595383306652,
+      "worst": 1.0052829639239085,
+      "absolute": 0.998388841503815,
+      "paired_gain": 2.140574279384355,
+      "interval": [
+        1.7814299531845021,
+        2.514092658121342
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9902899618175742,
+      "worst": 0.9932371266037636,
+      "absolute": 0.9923168967766736,
+      "paired_gain": 0.5356939499951974,
+      "interval": [
+        -0.6624522456061044,
+        1.3833139505407877
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "basis_support",
+    "run": "learn",
+    "trial": "222a00f010d0c65b6609f10fdc47a5a70c4ef957",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.992040784447747,
+    "seconds": 26.583671,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 0.9829267088293292,
+      "worst": 0.9992442977452328,
+      "absolute": 0.9951181006625982,
+      "paired_gain": 1.7073291170673688,
+      "interval": [
+        1.3261680795796496,
+        2.3325773432233667
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.004463297607712,
+      "worst": 1.007994824027596,
+      "absolute": 1.006892131717358,
+      "paired_gain": -0.44632976077072506,
+      "interval": [
+        -1.4728383703648706,
+        4.488235688920583
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "basis_next",
+    "run": "learn",
+    "trial": "5e6fae8fedf56828c75b9eea469449b073369165",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.993338414633941,
+    "seconds": 26.10776,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "basis_support",
+    "outer": {
+      "J": 0.9860435158445634,
+      "worst": 1.0011813745537343,
+      "absolute": 0.9965402450556724,
+      "paired_gain": -0.3223221392194553,
+      "interval": [
+        -0.4429494283448515,
+        -0.22264857650295403
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0056441061713268,
+      "worst": 1.0113375662458208,
+      "absolute": 1.0095598265671817,
+      "paired_gain": -0.11680088943235578,
+      "interval": [
+        -2.5975311040094207,
+        1.0964120322206217
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "basis_next_frozen",
+    "run": "learn",
+    "trial": "930ccbd570a8147962da5c1c2dc29270710f514a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1343229869999636,
+    "seconds": 28.635732,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "frozen",
+    "outer": {
+      "J": 1.14053266094428,
+      "worst": 1.1654837743899236,
+      "absolute": 1.1261492270596325,
+      "paired_gain": 0.22394703683769057,
+      "interval": [
+        0.046768373511404115,
+        0.46786076760825335
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.2528334350411385,
+      "worst": 3.216414513440483,
+      "absolute": 1.5901232320398104,
+      "paired_gain": 0.22918831181042432,
+      "interval": [
+        -0.4063627235035838,
+        0.5361802301321106
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "basis_direct",
+    "run": "learn",
+    "trial": "fc229618855078037adb22213d86cf732f3d1ba2",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1310131982089087,
+    "seconds": 26.472508,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "basis_next_frozen",
+    "outer": {
+      "J": 1.1346443947477591,
+      "worst": 1.168910116253465,
+      "absolute": 1.127054112653069,
+      "paired_gain": 0.5121239378168441,
+      "interval": [
+        0.2971765086767397,
+        0.7080738826513845
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.2462480774264355,
+      "worst": 3.2061068300786677,
+      "absolute": 1.5860979322207664,
+      "paired_gain": 0.2712701978143772,
+      "interval": [
+        0.13987076390060138,
+        0.6680648162482816
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "nested prior or representation objective"
+  },
+  {
+    "task": "B",
+    "node": "B3_frozen",
+    "run": "parents",
+    "trial": "2b12c22fd2d0a8333f2b472dca9a331604dfcdb4",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1732412758294304,
+    "seconds": 44.492101,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "patch72",
+    "outer": {
+      "J": 1.172472837847117,
+      "worst": 1.3016873208883548,
+      "absolute": 1.189344903307212,
+      "paired_gain": -0.706385987341096,
+      "interval": [
+        -5.965967079607224,
+        1.2583263663582578
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.176314357686152,
+      "worst": 3.2571508051477966,
+      "absolute": 1.432960884309118,
+      "paired_gain": 6.776260408556112,
+      "interval": [
+        4.259608900672229,
+        17.53413836612634
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "B3_original",
+    "run": "parents",
+    "trial": "5d7d1f359411db94e201ea4f46bb36b2f22dc24a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1660257132434992,
+    "seconds": 46.394658,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "B3_frozen",
+    "outer": {
+      "J": 1.166577233936836,
+      "worst": 1.3297793812958514,
+      "absolute": 1.288116864704762,
+      "paired_gain": 0.9358221231645092,
+      "interval": [
+        -3.1707280352659906,
+        13.918552461655942
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9044225079359376,
+      "worst": 1.0531601220545144,
+      "absolute": 1.0067179313892447,
+      "paired_gain": 40.331078411669665,
+      "interval": [
+        30.845936150321744,
+        46.58348391028759
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "B3_seq",
+    "run": "parents",
+    "trial": "87f2002bf757d0540c7956eed0db1e2a898cfb3f",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0569653778641863,
+    "seconds": 48.546163,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "B3_original",
+    "outer": {
+      "J": 1.0321537751237384,
+      "worst": 1.1317205605165566,
+      "absolute": 1.0776308610421694,
+      "paired_gain": 10.031233168922249,
+      "interval": [
+        3.0320830849482223,
+        11.575865474888012
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9887814737464312,
+      "worst": 1.124455140683095,
+      "absolute": 0.8954708791601522,
+      "paired_gain": -14.902020556171003,
+      "interval": [
+        -19.337824435415406,
+        -1.8449399535519273
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "B3parent_frozen",
+    "run": "parents",
+    "trial": "c26eb51065c7e685e96e0a778f3d774cbf5f1b76",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1291182830486617,
+    "seconds": 58.051281,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "frozen",
+    "outer": {
+      "J": 1.1266376077641216,
+      "worst": 1.18927253688432,
+      "absolute": 1.0770194249476996,
+      "paired_gain": 1.54801401914485,
+      "interval": [
+        -1.0610201899338467,
+        2.815270216098876
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.4135855796043857,
+      "worst": 3.668376224299701,
+      "absolute": 1.5505937862707595,
+      "paired_gain": -1.7097125045551165,
+      "interval": [
+        -6.735369115166634,
+        13.08812686182167
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "B3parent_cum",
+    "run": "parents",
+    "trial": "e6e1d12610bdc65d59f04b2fc6ff2b8256ddeb7f",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0294282615364672,
+    "seconds": 60.343036,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "B3parent_frozen",
+    "outer": {
+      "J": 1.0254799562697543,
+      "worst": 1.07591262505429,
+      "absolute": 0.981397191483702,
+      "paired_gain": 8.92961690154328,
+      "interval": [
+        7.647340900351218,
+        10.34769867845987
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0457525482221717,
+      "worst": 1.1593550081459063,
+      "absolute": 0.9676215938425262,
+      "paired_gain": 43.977314781831744,
+      "interval": [
+        30.11706737461988,
+        48.63962241469474
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "shared_frozen",
+    "run": "parents",
+    "trial": "a4a775bcb12096e1dff7d58d1e3c637fa8d496fa",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1436687446169913,
+    "seconds": 36.253286,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "frozen",
+    "outer": {
+      "J": 1.1492528885076814,
+      "worst": 1.1815682756797967,
+      "absolute": 1.1396410025963228,
+      "paired_gain": -0.5398666826878395,
+      "interval": [
+        -0.6327529239934854,
+        -0.2735464786937692
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.284088929410005,
+      "worst": 3.26830229381146,
+      "absolute": 1.6071887150527528,
+      "paired_gain": -0.985866780773037,
+      "interval": [
+        -1.1774549501304632,
+        -0.26659912804454233
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "shared_cum",
+    "run": "parents",
+    "trial": "f58ea7476e110aa6bbf554de046cb5f7bc3241f8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0106965477076368,
+    "seconds": 33.095057,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "shared_frozen",
+    "outer": {
+      "J": 1.0226331147264232,
+      "worst": 1.0513148126050402,
+      "absolute": 1.0365373240661269,
+      "paired_gain": 10.939630338052575,
+      "interval": [
+        9.159317526391808,
+        13.246852497729012
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.168807228398301,
+      "worst": 1.2573608125274207,
+      "absolute": 1.1079038285389045,
+      "paired_gain": 39.2121183604739,
+      "interval": [
+        21.2173099489219,
+        47.42755450076
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "parent/space/rule decomposition"
+  },
+  {
+    "task": "B",
+    "node": "frozen",
+    "run": "solvers",
+    "trial": "77af94034ef31607a9dd6682f25a93b199ceedff",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1389832610040016,
+    "seconds": 37.824388,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 1.1431476498044402,
+      "worst": 1.1733402066879757,
+      "absolute": 1.1292889632719152,
+      "paired_gain": -14.314764980438333,
+      "interval": [
+        -17.85141636988026,
+        -11.992781999415062
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 2.259861694578976,
+      "worst": 3.2299731909964824,
+      "absolute": 1.5926601470011343,
+      "paired_gain": -125.98616945790151,
+      "interval": [
+        -174.3077260367964,
+        -55.73286227610086
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "last",
+    "run": "solvers",
+    "trial": "fc9763fd14efa441581309640b7de355c3759400",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0636223638634241,
+    "seconds": 45.539013,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 1.0558217885459504,
+      "worst": 1.0853989123981542,
+      "absolute": 1.0363439581803946,
+      "paired_gain": -5.582178854585496,
+      "interval": [
+        -7.432064256026542,
+        -4.453513674814864
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.3156684688427205,
+      "worst": 1.5569953013452236,
+      "absolute": 1.149694107429284,
+      "paired_gain": -31.566846884272604,
+      "interval": [
+        -40.91419531106588,
+        -20.900402655367945
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "prefix",
+    "run": "solvers",
+    "trial": "1670028fcb4e20a0d664ede2b46832c0a6752273",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.053812462495624,
+    "seconds": 59.509272,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "last",
+    "outer": {
+      "J": 1.0624292738466066,
+      "worst": 1.090856390425568,
+      "absolute": 1.0447318122035696,
+      "paired_gain": -0.6321728082402389,
+      "interval": [
+        -1.056686057118733,
+        -0.2987917497652905
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.3331622951283737,
+      "worst": 1.600633508700392,
+      "absolute": 1.149206937123863,
+      "paired_gain": -0.9987616864793214,
+      "interval": [
+        -2.127877511654161,
+        0.5203307459776818
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "window",
+    "run": "solvers",
+    "trial": "7108e98b4c844171694a1379368f1785c636b9a8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0555308759706634,
+    "seconds": 60.273944,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "last",
+    "outer": {
+      "J": 1.059443249824697,
+      "worst": 1.0888934682727305,
+      "absolute": 1.0421563666081206,
+      "paired_gain": -0.3509616743621491,
+      "interval": [
+        -0.7202544549588918,
+        -0.042584793355197534
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.3141354790566706,
+      "worst": 1.564902718588289,
+      "absolute": 1.1416684060293112,
+      "paired_gain": 0.25677136437518566,
+      "interval": [
+        -0.9411544735293431,
+        1.80587200155784
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "prefix_half",
+    "run": "solvers",
+    "trial": "f3cecd3bff08914cf93a706f47aade17dbfcf703",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0263611278159395,
+    "seconds": 55.069925,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "prefix",
+    "outer": {
+      "J": 1.0341781176275004,
+      "worst": 1.041692092455658,
+      "absolute": 1.0311232965861243,
+      "paired_gain": 2.6202885122699526,
+      "interval": [
+        2.105329209365886,
+        3.4117709390695303
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.2882149349742766,
+      "worst": 1.5218466651596754,
+      "absolute": 1.1275329386072312,
+      "paired_gain": 2.9822727804661,
+      "interval": [
+        2.245843514075718,
+        6.34041011098645
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "prefix_two",
+    "run": "solvers",
+    "trial": "960fa97a0494b760c20e1d341035bb54801cb0c7",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9981066636959426,
+    "seconds": 57.894839,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "prefix_half",
+    "outer": {
+      "J": 1.004709235370328,
+      "worst": 1.0115921222605373,
+      "absolute": 1.009075239421989,
+      "paired_gain": 2.8457775318750156,
+      "interval": [
+        2.3322812640031336,
+        3.6050268754943326
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0517332551684233,
+      "worst": 1.0957880824134376,
+      "absolute": 1.0214342132287142,
+      "paired_gain": 16.221932312253394,
+      "interval": [
+        9.801616410610926,
+        20.059350210481366
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "prefix_warm",
+    "run": "solvers",
+    "trial": "716bb07736cd050e0784cfc1a7f72d050578535f",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.995580208961614,
+    "seconds": 55.887358,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "prefix_half",
+    "outer": {
+      "J": 1.0048661326649129,
+      "worst": 1.0131894967738566,
+      "absolute": 1.0113092525462055,
+      "paired_gain": 2.830089219060783,
+      "interval": [
+        2.274557570192092,
+        3.6705824956814497
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0365229973599002,
+      "worst": 1.0705018837461713,
+      "absolute": 1.013153760250958,
+      "paired_gain": 17.296134574413113,
+      "interval": [
+        11.396657017448874,
+        20.726943435463575
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "exact",
+    "run": "solvers",
+    "trial": "24dca359ce1a717d8a92536b7ec03882acf33f5b",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9885566001439362,
+    "seconds": 59.246244,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 0.991917604761056,
+      "worst": 1.00675936106003,
+      "absolute": 1.0050503584702626,
+      "paired_gain": 0.8082395238955153,
+      "interval": [
+        0.2463422655959055,
+        1.4668987821733204
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9814793655375366,
+      "worst": 1.007892796258023,
+      "absolute": 0.999645403068922,
+      "paired_gain": 1.8520634462463992,
+      "interval": [
+        -0.4743328224594556,
+        4.0253363286676205
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "last_exact",
+    "run": "solvers",
+    "trial": "bd741a1aa697bf4cc0758d7ed8a970a2d54a862e",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0528992960615842,
+    "seconds": 58.809898,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "last",
+    "outer": {
+      "J": 1.0352711824778762,
+      "worst": 1.046805230452537,
+      "absolute": 1.0314378937396032,
+      "paired_gain": 1.900925841192247,
+      "interval": [
+        1.0360191680134962,
+        3.937804345688158
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.003299270966217,
+      "worst": 1.0648518757801724,
+      "absolute": 1.0456325422870671,
+      "paired_gain": 20.199217054676822,
+      "interval": [
+        10.271724863922383,
+        26.34216501848026
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "repeat2",
+    "run": "solvers",
+    "trial": "41457caa219b5f356218aba43df8bd954d4847dd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.00149545288543,
+    "seconds": 60.810493,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "readout_cum",
+    "outer": {
+      "J": 0.9908003828579868,
+      "worst": 1.011081026691245,
+      "absolute": 1.0071817284075373,
+      "paired_gain": 0.9199617142009342,
+      "interval": [
+        0.4150306291723829,
+        2.188242014531172
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9613145657675852,
+      "worst": 1.020468038928132,
+      "absolute": 1.0019978160775431,
+      "paired_gain": 3.868543423241988,
+      "interval": [
+        0.34150321687632657,
+        6.696940984303401
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "B",
+    "node": "duplicate_exact",
+    "run": "solvers",
+    "trial": "1d531c5d976de63233baba088be682cf962764dd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0508036200699875,
+    "seconds": 56.584069,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "exact",
+    "outer": {
+      "J": 1.0198330768440105,
+      "worst": 1.0633728194251444,
+      "absolute": 1.0407034357939775,
+      "paired_gain": -2.7751417435480263,
+      "interval": [
+        -3.733196691966991,
+        -0.7406928451978922
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9891382824714025,
+      "worst": 1.075932877219584,
+      "absolute": 1.0488319240283064,
+      "paired_gain": -0.6152264871783553,
+      "interval": [
+        -5.837280812938372,
+        3.8394241863054814
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "support set, state inheritance and degree of solve"
+  },
+  {
+    "task": "A",
+    "node": "state_current",
+    "run": "state",
+    "trial": "39b995285272e91a4c5f85079ef6c9a4e390b53b",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0068049264672487,
+    "seconds": 9.299044,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "A2-spectral",
+    "outer": {
+      "J": 0.9982264714825017,
+      "worst": 1.00018806564364,
+      "absolute": 0.9977547776205766,
+      "paired_gain": 0.17735285175192184,
+      "interval": [
+        -0.19679901168900282,
+        0.6450853575861193
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 0.9957325681879065,
+      "worst": 0.9980752135377634,
+      "absolute": 0.9965232463617112,
+      "paired_gain": 0.426743181209599,
+      "interval": [
+        0.023458788361363503,
+        1.0533921972179403
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "initial versus rolling physical state"
+  },
+  {
+    "task": "A",
+    "node": "state_mean",
+    "run": "state",
+    "trial": "17a88876162ba30c74677406f2af0aefc69d7fa8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.00156981655354,
+    "seconds": 9.450927,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "state_current",
+    "outer": {
+      "J": 1.0035353835286054,
+      "worst": 1.007770780817817,
+      "absolute": 1.0038909130389089,
+      "paired_gain": -0.532864903549779,
+      "interval": [
+        -1.4097545886081113,
+        0.059466644977822364
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.0003131662533349,
+      "worst": 1.0008845657635106,
+      "absolute": 1.0001203102919125,
+      "paired_gain": -0.4607139943703764,
+      "interval": [
+        -1.1575372722202708,
+        0.006676346141924499
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "initial versus rolling physical state"
+  },
+  {
+    "task": "A",
+    "node": "state_order",
+    "run": "state",
+    "trial": "15f2fa25bc41009d99a233da3211a80efde2b791",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9993493293485466,
+    "seconds": 9.925666,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    },
+    "control": "state_mean",
+    "outer": {
+      "J": 1.0048859143225823,
+      "worst": 1.0239793664771957,
+      "absolute": 1.0096419826804914,
+      "paired_gain": -0.13905663343731778,
+      "interval": [
+        -1.9231875016718496,
+        1.2007704317640988
+      ],
+      "retained_on_development": false
+    },
+    "numerical": {
+      "J": 1.022380416470903,
+      "worst": 1.031027684747786,
+      "absolute": 1.0194618328748053,
+      "paired_gain": -2.2055737201079673,
+      "interval": [
+        -3.778296025709582,
+        -0.5400159630834602
+      ],
+      "retained_on_development": false
+    },
+    "evidence_role": "initial versus rolling physical state"
+  },
+  {
+    "task": "mechanism",
+    "node": "exact",
+    "run": "stats",
+    "trial": "8a1edbb0940e4711759742a996adee7b0952d612",
+    "outcome": "keep",
+    "guard": "pass",
+    "J": 0.0,
+    "seconds": 14.415518,
+    "evidence": "results/controller/stats/events.jsonl",
+    "gate": null,
+    "control": "chronological vs reversed mature statistics",
+    "role": "retrospective invariance"
+  }
+]

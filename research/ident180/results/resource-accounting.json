@@ -1,0 +1,87 @@
+{
+  "begin_utc": "2026-12-09T03:46:26Z",
+  "latest_experimental_check_utc": "2026-12-09T04:41:16Z",
+  "elapsed_minutes": 54.833333333333336,
+  "budget_minutes": 150,
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "offline_seconds": {
+    "A_matched_retraining": 2154.927917504683,
+    "A_state_shared_across_decoders": 19.525576835498214,
+    "B_calibration_and_learning": 75.33560975641012
+  },
+  "fit_counts": {
+    "A_anchor": 27,
+    "A_state": 15,
+    "B": 21
+  },
+  "peak_fit_mib": 716.271484375,
+  "evaluation": [
+    {
+      "panel": "development",
+      "task": "A",
+      "blocks": 6318,
+      "native_calls": 162,
+      "verified_cache": 6156,
+      "summed_run_seconds": 84.33198295719922,
+      "issue_seconds": 34.525681188330054,
+      "reveal_seconds": 0.0,
+      "peak_mib": 22.55859375
+    },
+    {
+      "panel": "development",
+      "task": "B",
+      "blocks": 12150,
+      "native_calls": 162,
+      "verified_cache": 11988,
+      "summed_run_seconds": 1013.2119581736624,
+      "issue_seconds": 112.14592888019979,
+      "reveal_seconds": 85.37969220988452,
+      "peak_mib": 41.1884765625
+    },
+    {
+      "panel": "outer",
+      "task": "A",
+      "blocks": 23328,
+      "native_calls": 3744,
+      "verified_cache": 19584,
+      "summed_run_seconds": 371.09382378309965,
+      "issue_seconds": 200.442460777238,
+      "reveal_seconds": 0.0,
+      "peak_mib": 23.25
+    },
+    {
+      "panel": "outer",
+      "task": "B",
+      "blocks": 24192,
+      "native_calls": 3744,
+      "verified_cache": 20448,
+      "summed_run_seconds": 921.918447971344,
+      "issue_seconds": 155.9709880463779,
+      "reveal_seconds": 61.54657730832696,
+      "peak_mib": 40.76171875
+    },
+    {
+      "panel": "numerical",
+      "task": "A",
+      "blocks": 11664,
+      "native_calls": 1872,
+      "verified_cache": 9792,
+      "summed_run_seconds": 186.32167175598443,
+      "issue_seconds": 100.48719435930252,
+      "reveal_seconds": 0.0,
+      "peak_mib": 23.25
+    },
+    {
+      "panel": "numerical",
+      "task": "B",
+      "blocks": 12096,
+      "native_calls": 1872,
+      "verified_cache": 10224,
+      "summed_run_seconds": 659.9508948773146,
+      "issue_seconds": 96.9985724594444,
+      "reveal_seconds": 50.45534353516996,
+      "peak_mib": 40.76171875
+    }
+  ],
+  "live_api_cost_rows": 330
+}

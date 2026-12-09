@@ -4,9 +4,10 @@
 
 ## 从发布权重重放
 
-在仓库根目录执行。restore 核验 81 个父权重和 63 个新权重，按清单补齐缺少的本地文件。smoke 使用仓库自带的示例在默认 A、B 部署接口上各发布九窗，并检查重置。minimal 另外需要已核验的 protocol180 观测目录，每主域取一个开发 episode，通过真实骨干和部署 API 重放所列对照。以下子 shell 的独立缓存保存物理双场与逐窗回执。
+在仓库根目录执行。本次授权工作区的观测目录为主 DY 工作树下的 `.cache/study180/.cache/protocol180`。从主工作树可按下式设置，其他环境改成已还原的观测目录。restore 核验 81 个父权重和 63 个新权重，按清单补齐缺少的本地文件。smoke 使用仓库自带的示例在默认 A、B 部署接口上各发布九窗，并检查重置。minimal 另外需要已核验的 protocol180 观测目录，每主域取一个开发 episode，通过真实骨干和部署 API 重放所列对照。以下子 shell 的独立缓存保存物理双场与逐窗回执。
 
 ```bash
+export DIPRED180_CACHE="$PWD/.cache/study180/.cache/protocol180"
 python -B -m research.ident180.restore
 python -B -m research.ident180.smoke
 mkdir -p .cache
@@ -65,6 +66,7 @@ for panel in outer numerical; do
     python -m research.ident180.spectrum "$panel"
     python -m research.ident180.trajectory_modes "$panel"
 done
+python -m research.ident180.fit_summary
 python -m research.ident180.components
 python -m research.ident180.tables
 python -m research.ident180.evidence
@@ -91,4 +93,4 @@ for k in range(9):
     model.reveal(wait_for_complete_block(k), last_frame=end, observed_through=t0+(end-1)*dt)
 ```
 
-物理 float32 块形状为 [1,2,20,32,64]。A 用相同 reset、predict_block 接口只发布九窗。state() 返回当前位置、待揭示状态和当前物理历史的副本，有适应读出的模型还返回系数。调用方提供真实到达时钟、持久化和揭示，单个实例仅服务一个 episode 流。原始场只存在于授权本地，公开的逐帧四项是空间均方、校正方向项和能量项，能够按通道和位置复算全程误差。
+物理 float32 块形状为 [1,2,20,32,64]。A 用相同 reset、predict_block 接口只发布九窗。state() 返回当前位置、待揭示状态和当前物理历史的副本，有适应读出的模型还返回系数。调用方提供真实到达时钟、持久化和揭示，单个实例仅服务一个 episode 流。各域的原始全分量速度场和双场发布归档只存在于授权本地。完整确认缓存位于主 DY 工作树的 `.cache/ident180-work/.cache/ident180/measured`；文件相对路径及字节哈希参见 results/issued.csv。公开的逐帧四项是空间均方、校正方向项和能量项，能够按通道和位置复算全程误差。

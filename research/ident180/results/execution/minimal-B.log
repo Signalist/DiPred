@@ -1,0 +1,40 @@
+{
+  "task": "B",
+  "seed": 42,
+  "comparison": [
+    "exact",
+    "readout_cum"
+  ],
+  "scope": "three development episodes, nine real windows each",
+  "domain_ratios": {
+    "historical": 0.9901587991837456,
+    "cylinder": 1.0021051746505916,
+    "controlled_cylinder": 0.9971686883265679
+  },
+  "physical": {
+    "readout_cum": {
+      "domain": {
+        "controlled_cylinder": 0.0003373004193480766,
+        "cylinder": 0.001386396924422691,
+        "historical": 0.00011069671623996893
+      },
+      "tail": {
+        "controlled_cylinder": 0.000368963674463277,
+        "cylinder": 0.0013750751308916835,
+        "historical": 0.00011967178783923141
+      }
+    },
+    "exact": {
+      "domain": {
+        "controlled_cylinder": 0.00033634541673332286,
+        "cylinder": 0.0013893155320836438,
+        "historical": 0.00010960732762575146
+      },
+      "tail": {
+        "controlled_cylinder": 0.00036931385246183595,
+        "cylinder": 0.0013878180172787874,
+        "historical": 0.00011703100065342501
+      }
+    }
+  }
+}

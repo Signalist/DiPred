@@ -1,0 +1,40 @@
+{
+  "task": "A",
+  "seed": 42,
+  "comparison": [
+    "fit_mean",
+    "A2-spectral"
+  ],
+  "scope": "three development episodes, nine real windows each",
+  "domain_ratios": {
+    "historical": 0.9517222912254295,
+    "cylinder": 1.0482796563533106,
+    "controlled_cylinder": 1.0524760989848712
+  },
+  "physical": {
+    "A2-spectral": {
+      "domain": {
+        "controlled_cylinder": 0.0010011464571294192,
+        "cylinder": 0.003780728086340535,
+        "historical": 0.00024731884281244555
+      },
+      "tail": {
+        "controlled_cylinder": 0.0006440920360190991,
+        "cylinder": 0.00443841650705898,
+        "historical": 0.00024041117474702086
+      }
+    },
+    "fit_mean": {
+      "domain": {
+        "controlled_cylinder": 0.0010536827177120957,
+        "cylinder": 0.003963260339114366,
+        "historical": 0.00023537885574468253
+      },
+      "tail": {
+        "controlled_cylinder": 0.000855776510099451,
+        "cylinder": 0.0039220274822054455,
+        "historical": 0.000248766212011371
+      }
+    }
+  }
+}
