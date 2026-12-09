@@ -1,0 +1,43 @@
+{
+  "primary_A": "A-corr-direct-full, 41 fit files, 144 updates, all three seeds; paired tests vs stop and offline",
+  "primary_B": "staggered/late_only, CL-7, all three fit masks; see b-decision.json",
+  "gate": "protocol.json, all cohorts known, equal file weight, no per-file or per-panel selection",
+  "source_only": [
+    "A-corr-inverse-offline-s42-n48-h2",
+    "A-corr-direct-offline-s42-n48-h2",
+    "A-corr-inverse-stop-s42-n48-h2",
+    "A-corr-direct-stop-s42-n48-h2",
+    "A-corr-inverse-full-s42-n48-h2",
+    "A-corr-direct-full-s42-n48-h2",
+    "A-corr-direct-stop-s42-n48-h2-space",
+    "A-corr-inverse-stop-s42-n48-h2-space",
+    "A-corr-direct-stop-s42-n48-h2-noaction",
+    "A-corr-direct-pairedclean-s42-n64-h2-allfit",
+    "A-corr-direct-pulsefit-s42-n64-h2-allfit"
+  ],
+  "runs": {
+    "A-corr-inverse-offline-s42-n48-h2": "ab06e2bb5cee69bb4eb9eb3ceb3ff0ef59959cb4af707b107547f06c05280a06",
+    "A-corr-direct-offline-s42-n48-h2": "b29d327801a58057d7d3250b959f5e6d5762525100a29f42e007ce1377c4f4e9",
+    "A-corr-direct-offline-s42-n144-h2-allfit": "2ee9911d1cdd2c622ed8d2d3f22b2130d738a25eb1bef0a72ebe16d571129165",
+    "A-corr-direct-offline-s7-n144-h2-allfit": "9ddd8f9ccf8ab77f0a5adfa8165efaabe7eafb1c633e53c385d5a77842615b35",
+    "A-corr-direct-offline-s109-n144-h2-allfit": "a149cd13d29ed79e266e7efea28474355da76cc8f36efd30dbebd384c1ba3258",
+    "A-corr-inverse-stop-s42-n48-h2": "1c3cb91e6a076313eff05c8a8101e1466237031258cba3d8dd4e45782a2188b0",
+    "A-corr-direct-stop-s42-n48-h2": "cc34f7cf777592bcf9ae78ab819cff909f97d6b9532e3893bdf99bda6d308146",
+    "A-corr-direct-stop-s42-n144-h2-allfit": "a5e3ca15c572f5a9e79678146b2353e4f661ad6165056f886b08767926b5c17a",
+    "A-corr-direct-stop-s7-n144-h2-allfit": "50673f30e0afeec9170cf700e149f224e04ece17233f4932fd56694ed254e273",
+    "A-corr-direct-stop-s109-n144-h2-allfit": "1f9cf1c3fdcd71d8bebc7f0837cd4e1e6b8958e7e654c9901390a787e45b1902",
+    "A-corr-inverse-full-s42-n48-h2": "0abc1789b76efbfc7bb99ada65e889c322ab3f2aedc019e055385dbe5867525f",
+    "A-corr-direct-full-s42-n48-h2": "108b6fb1d33bdad4f5ac70544d77000be423912d598e89b22a67fad2b327f43a",
+    "A-corr-direct-full-s42-n144-h2-allfit": "a52f40f32cf1cdd1216ed4d3ac357bc296b1bafee18e2bb1b38d2bb95c06235f",
+    "A-corr-direct-full-s7-n144-h2-allfit": "1e738f322a3a89538708c254e8aea9c2af5b17dd4ec77276de77b6c022d9050e",
+    "A-corr-direct-full-s109-n144-h2-allfit": "6f9e581329d5c94c4cfd7b341a8eacaa4d38d71747d4bb320488a7bdd9186cbb",
+    "A-corr-raw-offline-s42-n144-h2-allfit": "2548db274c9668864c7ed8bef1c7a8ff71ed6cec3ea5d313f69722f95f175325",
+    "A-corr-raw-offline-s7-n144-h2-allfit": "a1431f8f500a823c7737ebe36327f27a68f9f26e13e273317a9012496af5283c",
+    "A-corr-raw-offline-s109-n144-h2-allfit": "7058175ed9bce73e5b9ebb49116be40c215a7afdfcc1bb17c7d6bebc14b9d39e",
+    "A-corr-direct-stop-s42-n48-h2-space": "8db05636bf9e3ff8745d2c5f7ebfbb5b1eba6eb27b4b0b365ab8c114344cff9f",
+    "A-corr-inverse-stop-s42-n48-h2-space": "b948db68cde3c79d8f7396c3f648700a24c545e8e246b71c4246183144e9d6bf",
+    "A-corr-direct-stop-s42-n48-h2-noaction": "1e64e00ded8a3d7bff1d01a6107ea8fe7cafefd3843aff7e8847dee7efae0f29",
+    "A-corr-direct-pairedclean-s42-n64-h2-allfit": "eb42a6d0872c526030eeafd7a460d67ca6e066e843029a4191ff80014cd48e11",
+    "A-corr-direct-pulsefit-s42-n64-h2-allfit": "5778e55351b41606d65012ea9d89b393aed513aac51265e4b0a2123b95c0c84b"
+  }
+}

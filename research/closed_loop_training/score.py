@@ -83,17 +83,18 @@ def evaluate(ep,seq,rows,pair,net,spec,name):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--roles',nargs='+',default=ROLES)
-    ap.add_argument('--protocol',default='AB')
+    ap.add_argument('--shard',required=True,choices=('core','follow','affine','stack'))
     args=ap.parse_args()
-    lock=json.loads((OUT/'candidate-lock.json').read_text())
+    shard=args.shard
+    lock=json.loads((OUT/f'candidate-lock-{shard}.json').read_text())
     ep=Endpoints()
-    for proto in args.protocol:
+    for proto in ('B' if shard=='stack' else 'A',):
         specs={}
         for name,digest in lock['runs'].items():
             if name.startswith(proto+'-'):
                 assert sha(OUT/(name+'.pt'))==digest
                 specs[name]=load(name)
-        for anchor in (('corr','affine') if proto=='A' else ('stack',)):
+        for anchor in {'core':['corr'],'follow':[],'affine':['affine'],'stack':['stack']}[shard]:
             specs['ref/'+anchor]=(None,dict(anchor=anchor,protocol=proto))
         for role in args.roles:
             if proto=='B' and role!='extra26':
@@ -107,7 +108,7 @@ def main():
                 parts=evaluate(ep,seq,rows,pair,net,spec,name)
                 for section,part in zip(sections,parts):section.append(part)
             for section,suffix in zip(sections,('blocks','frames','failures')):
-                pd.concat(section,ignore_index=True).to_csv(OUT/f'{role}-{proto}-{suffix}.csv.gz',index=False,float_format='%.10g')
+                pd.concat(section,ignore_index=True).to_csv(OUT/f'{role}-{proto}-{shard}-{suffix}.csv.gz',index=False,float_format='%.10g')
             print(role,proto,len(sections[0]),flush=True)
 
 if __name__=='__main__':main()
