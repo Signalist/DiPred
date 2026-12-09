@@ -1,0 +1,89 @@
+{
+  "sha256": "8179c71241aba2843882e1ab94a3c3f87bc4ed750e5e61ee0fb92087f1537726",
+  "cost": [
+    {
+      "regime": "fixed",
+      "seed": 42,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 6.360946977511048,
+      "peak_MiB": 304.40869140625
+    },
+    {
+      "regime": "stop",
+      "seed": 42,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 4.736038079485297,
+      "peak_MiB": 304.40869140625
+    },
+    {
+      "regime": "full",
+      "seed": 42,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 6.329213734716177,
+      "peak_MiB": 599.21923828125
+    },
+    {
+      "regime": "fixed",
+      "seed": 7,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 4.717756271362305,
+      "peak_MiB": 305.0322265625
+    },
+    {
+      "regime": "stop",
+      "seed": 7,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 4.793728778138757,
+      "peak_MiB": 304.40869140625
+    },
+    {
+      "regime": "full",
+      "seed": 7,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 7.694709686562419,
+      "peak_MiB": 598.2177734375
+    },
+    {
+      "regime": "fixed",
+      "seed": 109,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 4.813471555709839,
+      "peak_MiB": 305.0322265625
+    },
+    {
+      "regime": "stop",
+      "seed": 109,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 5.035814620554447,
+      "peak_MiB": 304.40869140625
+    },
+    {
+      "regime": "full",
+      "seed": 109,
+      "updates": 144,
+      "targets": 576,
+      "native_sample_calls": 1728,
+      "seconds": 6.692803198471665,
+      "peak_MiB": 598.21923828125
+    }
+  ],
+  "native_hash": "33e7038af03ce4afa05edcbe5456da7d58d75b30f50bb974f8bb367c1055317e",
+  "reason": "On source CL-7, a later auxiliary origin improved dynamic and tail; adding the earlier origin/observed overlap did worse. Test one further dyadic subdivision.",
+  "gate": "Same 3% dynamic and 3% tail improvement over strong incumbents, total noninferiority 1%, paired file CI and domain replication. All fit before held scores."
+}

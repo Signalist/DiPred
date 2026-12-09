@@ -97,6 +97,10 @@ class Corrector(Projection):
         gram_g=g.transpose(1,2)@g
         size=((gram_g*(k@k.transpose(1,2))).sum((1,2)).clamp_min(1e-14)).sqrt()
         gain=.5*torch.tanh(g.square().sum((1,2)).clamp_min(1e-14).sqrt()/2)
+        if self.arm=='raw':
+            # Match the nominal gain of orthonormal initial dictionaries, then
+            # let the field gain change freely during supervised training.
+            gain=size*(.25*np.tanh(1.))
         z=k@x.unsqueeze(2)
         direction=(g@z).squeeze(2)*(gain/size)[:,None]
         if self.no_action or ablate:

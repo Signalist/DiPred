@@ -66,8 +66,9 @@ def validation(ep,net,proto,anchor,val,pair):
     m=pd.DataFrame(metrics,columns=['j','mse','dynamic'])
     return dict(mse=m.mse.mean(),dynamic=m.dynamic.mean(),tail=m[m.j>=6].mse.mean(),short=m[m.j==0].mse.mean())
 
-def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide):
+def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide,budget=0):
     name=tag(proto,anchor,kind,regime,seed,steps,horizon,no_action,spatial,wide)
+    if budget:name+=f'-wall{budget:g}'
     if (OUT/(name+'.json')).exists():
         return
     net=network(kind,seed,no_action,spatial)
@@ -75,6 +76,7 @@ def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,
     rng=np.random.RandomState(42)  # identical file/age schedule across every arm and seed
     frozen=module_hash(ep.n,ep.corr)
     losses=[];curves=[];calls=0;elapsed=0.;peak=0
+    thresholds=[budget/4,budget/2,budget] if budget else []
     for it in range(steps):
         idx=rng.choice(len(seq),2,replace=False)
         j0=rng.randint(0,10-horizon)
@@ -107,15 +109,19 @@ def train(ep,seq,tape,rows,ids,val,val_tape,proto,anchor,kind,regime,seed,steps,
         peak=max(peak,torch.cuda.max_memory_allocated())
         losses.append(dict(update=it+1,loss=float(loss),gradient_norm=float(norm),first_block=j0+1,
                            file1=rows[ids[idx[0]]]['file'],file2=rows[ids[idx[1]]]['file']))
-        if it+1 in {max(1,steps//4),max(1,steps//2),steps}:
+        timed_check=thresholds and elapsed>=thresholds[0]
+        if timed_check or (not budget and it+1 in {max(1,steps//4),max(1,steps//2),steps}):
             curves.append(dict(update=it+1,**validation(ep,net,proto,anchor,val,val_tape)))
+        if timed_check:thresholds.pop(0)
+        if budget and elapsed>=budget:break
+    if budget and elapsed<budget:raise RuntimeError('Update ceiling reached before matched budget')
     assert frozen==module_hash(ep.n,ep.corr)
     assert all(t.grad is None and not t.requires_grad for m in (ep.n,ep.corr) for t in m.parameters())
     weights=OUT/(name+'.pt')
     torch.save(net.state_dict(),weights)
     dump(OUT/(name+'.json'),dict(name=name,protocol=proto,anchor=anchor,kind=kind,regime=regime,seed=seed,
-        steps=steps,horizon=horizon,no_action=no_action,spatial=spatial,wide=wide,source_indices=ids,
-        params=sum(p.numel() for p in net.parameters()),targets=steps*2*horizon,training_native_samples=calls*(5 if anchor=='affine' else 1),
+        steps=it+1,time_budget_seconds=budget,horizon=horizon,no_action=no_action,spatial=spatial,wide=wide,source_indices=ids,
+        params=sum(p.numel() for p in net.parameters()),targets=(it+1)*2*horizon,training_native_samples=calls*(5 if anchor=='affine' else 1),
         cache_native_samples=(len(ids)*9*(5 if anchor=='affine' else 1) if anchor!='stack' else None),
         cache_note='One shared offline source tape per reference; B reuses archived stack tape',
         training_seconds=elapsed,peak_MiB=peak/2**20,frozen_hash=frozen,weight_sha=sha(weights),curves=curves))
@@ -133,6 +139,7 @@ def main():
     ap.add_argument('--no-action',action='store_true')
     ap.add_argument('--spatial',action='store_true')
     ap.add_argument('--wide',action='store_true')
+    ap.add_argument('--budget-seconds',type=float,default=0.)
     a=ap.parse_args()
     proto='B' if a.anchor=='stack' else 'A'
     if proto=='B' and a.regimes!=['offline']:raise ValueError('B has no publication-dependent successor here')
@@ -150,6 +157,6 @@ def main():
         for kind in a.kinds:
             for regime in a.regimes:
                 train(ep,seq,tape,rows,ids,val,val_tape,proto,a.anchor,kind,regime,seed,a.steps,
-                      a.horizon,a.no_action,a.spatial,a.wide)
+                      a.horizon,a.no_action,a.spatial,a.wide,a.budget_seconds)
 
 if __name__=='__main__':main()
