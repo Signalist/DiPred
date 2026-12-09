@@ -4,6 +4,7 @@ set -euo pipefail
 source research/temporal_residual/env.sh
 pkg=research.residual_memory_closure
 python -m "$pkg.integrity" source
+python -m "$pkg.capacity"
 python -m "$pkg.control"
 python -m "$pkg.direct_train"
 for task in short lttta; do
