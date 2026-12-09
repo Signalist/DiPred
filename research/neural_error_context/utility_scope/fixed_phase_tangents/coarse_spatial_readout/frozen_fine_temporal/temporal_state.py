@@ -65,7 +65,7 @@ class FineTemporalState(nn.Module):
         delays = [z[:,:,4-lag:24-lag] for lag,z in enumerate(window.split(self.lanes,1),1)]
         return self.transition(torch.cat((issued,*delays),1)).tanh()
 
-    def forward(self,query,anchor,scale,mode):
+    def evolution(self,query,mode):
         now = F.silu(self.spatial(query))
         full = self.window(now.movedim(2,-1)).movedim(-1,2)
         given = F.silu(now + full)
@@ -77,6 +77,10 @@ class FineTemporalState(nn.Module):
             state = self.sequential(given,initial,lags)
         else:
             raise ValueError(f"Invalid temporal path {mode}")
+        return given,state
+
+    def forward(self,query,anchor,scale,mode):
+        given,state=self.evolution(query,mode)
         middle,fine = self.readout(torch.cat((given,state),1)).split(2,1)
         middle = grow(F.avg_pool3d(middle,(1,2,2)),2)
         low = grow(F.avg_pool3d(fine,(1,2,2)),2)

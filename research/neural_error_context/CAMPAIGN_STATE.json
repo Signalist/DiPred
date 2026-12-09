@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Fine-scale temporal arms are matched against the frozen strong forecast. Three seeds reproduce a small measured gain shared by direct and recurrent routes. The shifted path control separates numerical initial-lead alignment. True-previous residual diagnostics expose substantial remaining state transfer room which is not available to the deployed states.",
+  "phase": "The replicated temporal study isolates a small onset effect without an independent whole-window recurrence gain. Removing coarse mean does not rescue measured-to-numeric dynamics. A distinct single-path stage-affinity reader has no incremental signed effect over matched controls.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "A tiny strong-point measured improvement and the matched first-frame temporal differences are verified. Recurrence, numerical whole-window transfer, and independent signed-state gains over strong references remain unconfirmed."
   },
-  "next_experiment": "Use the same fixed strong point and features to isolate learnable coarse-scale motion from the coarse window mean. Compare a temporally centered coarse component with joint coarse/fine emissions and a matched direct temporal control. Keep observations and backbone unchanged and score each emission against physical residuals.",
+  "next_experiment": "Test whether a jointly carried spatial state that includes an explicitly decoded signed residual learns to use previous fitted state. Compare against an immediate-emission recurrence and an independent matched update, under only full physical MSE.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -6052,6 +6052,10 @@
     "measured_recurrent_vs_conv_pct": 0.015,
     "legal_deployment_state_oracle_gap": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/availability/paired.csv",
     "new_native_denoises": 0,
-    "new_confirmation_opened": 0
+    "new_confirmation_opened": 0,
+    "coarse_dynamic_status": "NO_STABLE_POINT_GAIN_DYNAMIC_COMPONENT_HARMS_NUMERIC",
+    "coarse_report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/COARSE_RESULTS.md",
+    "stage_relation_status": "NO_INCREMENT_OVER_MAGNITUDE_AND_PLACEMENT_CONTROLS",
+    "stage_report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/DENOISE_RESULTS.md"
   }
 }

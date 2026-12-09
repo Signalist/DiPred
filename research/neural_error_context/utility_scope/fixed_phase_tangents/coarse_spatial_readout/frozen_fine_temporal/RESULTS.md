@@ -50,3 +50,8 @@ python compare_current.py
 ```
 
 独立发报使用 `python issue_temporal.py ARM AUXILIARY FINE_WEIGHT TEMPORAL_WEIGHT LEGAL_PACKET OUTPUT`。两次离线诊断初始运行对不同批量矩阵乘法路径使用了过严的首帧等价断言。改用同一个逐步调用路径后，首帧逐值一致并完整出表。 [失败记录](invalid_initial/)
+
+## 后续机制检查
+
+- 去掉粗尺度输出的窗均有助于缓和原混合输出的一些误差，但四个数值面板的粗尺度动态分量本身也增加误差。离线幅值校准与递推方向正交分解进一步限定现有校正的可达空间。 [结果与原始数据](COARSE_RESULTS.md)
+- 复用同一次轨迹的四个阶段，匹配去噪变化的有符号关系、幅值、错位和物理关系。整窗差异均小于 0.01 个百分点。 [发报与结果](DENOISE_RESULTS.md)

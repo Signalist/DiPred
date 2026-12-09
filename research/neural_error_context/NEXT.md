@@ -836,3 +836,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 检查可预测粗尺度运动与窗均场是否互相抵消
 
 在同一细尺度强点上恢复可学习的 8×8 粗尺度动态分量，精确去除该分量的窗均。用同容量全粗尺度加细尺度输出作反例，比较直接卷积与单状态。逐原件分解粗尺度窗均、粗尺度动态以及细尺度对完整物理误差的贡献，保持全窗真实速度监督和现有单轨迹预算。 [先前实际递推与真实前残差离线效用](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)
+
+## 将有符号速度估计作为空间状态的一部分
+
+以冻结强细尺度点为基准，把每步合法估计的带符号细尺度残差和保持空间布局的潜状态共同携带。保留即时输出支路，以相同容量比较即时提案式递推、从合法已发特征独立生成前向量的并行控制、以及真正沿用上一次拟合残差的更新。使用当前合规信息和整窗物理 MSE，不回填真实前序残差。 [现阶段归因](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/COARSE_RESULTS.md)
