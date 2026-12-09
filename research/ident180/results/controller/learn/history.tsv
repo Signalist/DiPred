@@ -1,0 +1,9 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			1	Initial measurement			1010785f00e7f735b45e83a90760758ef397bb62	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-09T04:17:17Z
+1	1	discard	1	0.9969580433161989	1	prior_support	b7c2f6c6f25a4bcbfa6b2c9fed613a66d7663c8d	c3162e05d560359af185aa4383fab248478efb62	c3162e05d560359af185aa4383fab248478efb62	logs/0001-verify.json	fail	logs/0001-guard.json	2026-12-09T04:17:36Z
+2	2	discard	1	0.979082369067323	1	prior_next	1180b152c497b282e42104d9afda21e74b4cf020	3dfbb203194819f4b59e39cd747b4c74a0c1f701	3dfbb203194819f4b59e39cd747b4c74a0c1f701	logs/0002-verify.json	fail	logs/0002-guard.json	2026-12-09T04:17:51Z
+3	3	discard	1	0.992040784447747	1	basis_support	222a00f010d0c65b6609f10fdc47a5a70c4ef957	2596a0a8e769250668fd1b2af7b3d3c23df70c4e	2596a0a8e769250668fd1b2af7b3d3c23df70c4e	logs/0003-verify.json	fail	logs/0003-guard.json	2026-12-09T04:18:21Z
+4	4	discard	1	0.993338414633941	1	basis_next	5e6fae8fedf56828c75b9eea469449b073369165	b45ffede5caa4dedced3bbe79c877cca571eae33	b45ffede5caa4dedced3bbe79c877cca571eae33	logs/0004-verify.json	fail	logs/0004-guard.json	2026-12-09T04:18:49Z
+5	5	discard	1	1.1343229869999636	1	basis_next_frozen	930ccbd570a8147962da5c1c2dc29270710f514a	141067a12cce0867a47d8760ea640dab4c4e61a1	141067a12cce0867a47d8760ea640dab4c4e61a1	logs/0005-verify.json	not_run		2026-12-09T04:19:19Z
+6	6	discard	1	1.1310131982089087	1	basis_direct	fc229618855078037adb22213d86cf732f3d1ba2	243becb8d5a42155cd5458a65a6d827c202fd8f0	243becb8d5a42155cd5458a65a6d827c202fd8f0	logs/0006-verify.json	not_run		2026-12-09T04:19:46Z
+7	6	stopped			1	configured iteration limit reached			243becb8d5a42155cd5458a65a6d827c202fd8f0				2026-12-09T04:19:46Z
