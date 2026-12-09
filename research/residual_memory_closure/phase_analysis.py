@@ -23,7 +23,7 @@ def main():
         data[k]=np.stack(runs)
     rows=[]
     for k in ("phase","amplitude"):
-        for ref in ("legal","spectral-plain"):
+        for ref in (("legal","spectral-plain","amplitude") if k=="phase" else ("legal","spectral-plain")):
             for span,sl in [("all",slice(None)),("tail",slice(5,None))]+[(str(i),slice(i-1,i)) for i in range(1,21)]:
                 for j,key in [(0,"mse"),(1,"dynamic")]:
                     a=data[k][:,:,sl,j].mean(2);b=data[ref][:,:,sl,j].mean(2)
