@@ -1,0 +1,43 @@
+{
+  "stage": "development sufficient-statistic diagnostic only",
+  "methods": {
+    "cum": {
+      "domains": {
+        "controlled_cylinder": 0.00039659674506832814,
+        "cylinder": 0.0008714367022436403,
+        "historical": 0.0001338439160687734
+      },
+      "J": 1.0,
+      "worst": 1.0
+    },
+    "cum_with_next_prior": {
+      "domains": {
+        "controlled_cylinder": 0.00039549493315316344,
+        "cylinder": 0.0008608381132136047,
+        "historical": 0.0001274444996369435
+      },
+      "J": 0.9790823666815897,
+      "worst": 0.9972218331873226
+    },
+    "exact": {
+      "domains": {
+        "controlled_cylinder": 0.000395176624110325,
+        "cylinder": 0.0008682952587903092,
+        "historical": 0.00013021078454282056
+      },
+      "J": 0.9885565968399369,
+      "worst": 0.9964192319385817
+    },
+    "exact_with_next_prior": {
+      "domains": {
+        "controlled_cylinder": 0.00039375499909510836,
+        "cylinder": 0.0008573586331934806,
+        "historical": 0.00012438460751941475
+      },
+      "J": 0.9686684948278922,
+      "worst": 0.9928346714677898
+    }
+  },
+  "ratio_to_both": 0.9891830143291478,
+  "investigate": false
+}
