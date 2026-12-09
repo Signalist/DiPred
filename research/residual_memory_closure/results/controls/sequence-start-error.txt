@@ -1,0 +1,28 @@
+/usr/bin/python -m research.residual_memory_closure.capture
+/usr/bin/python -m research.residual_memory_closure.sequence unobserved --kinds RESET CARRY --seeds 337 719 1301 --cut 65
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 116, in <module>
+    if __name__=="__main__":main()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 112, in main
+    train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut,args.pilot_snapshot)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 71, in train
+    pred=path(net,base,task,data,ids,bank)
+UnboundLocalError: local variable 'path' referenced before assignment
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 65, in <module>
+    p=argparse.ArgumentParser();p.add_argument("stage",choices=["main","controls"]);main(p.parse_args().stage)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 45, in main
+    run("sequence","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301,*clip,*graph)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 15, in run
+    print(" ".join(cmd),flush=True);subprocess.run(cmd,check=True)
+  File "/usr/lib/python3.8/subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python', '-m', 'research.residual_memory_closure.sequence', 'unobserved', '--kinds', 'RESET', 'CARRY', '--seeds', '337', '719', '1301', '--cut', '65']' returned non-zero exit status 1.

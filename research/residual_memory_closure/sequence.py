@@ -1,6 +1,7 @@
 """Train an independent cross-window state on real measured or self-issued paths."""
 import argparse
 import math
+import time
 import pandas as pd
 import torch
 from research.temporal_residual.evaluation import load_block,origins
@@ -66,13 +67,18 @@ def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False)
     with job(name,"direct-FULL","train",cfg,limit*9+64 if bank is None else 60) as stat:
         start=native.calls;torch.manual_seed(seed);net=Closure(kind,width).cuda();opt=torch.optim.AdamW(net.parameters(),lr=cfg["lr"],weight_decay=.002)
         rng=torch.Generator().manual_seed(seed+707);best=float("inf");rows=[];buf=[]
+        torch.cuda.reset_peak_memory_stats()
         for i in range(1,limit+1):
             ids=torch.randint(len(data[0]),(4,),generator=rng)
+            if i==1:torch.cuda.synchronize();tic=time.perf_counter()
             pred=path(net,base,task,data,ids,bank)
             l=torch.stack([objective(q,y[ids]) for q,y in zip(pred,data[1:])]).mean()
+            if i==1:torch.cuda.synchronize();stat["first_forward_seconds"]=time.perf_counter()-tic;tic=time.perf_counter()
             opt.zero_grad();l.backward();g=torch.nn.utils.clip_grad_norm_(net.parameters(),1.)
             if not torch.isfinite(g):raise FloatingPointError(i)
-            opt.step();buf.append(float(l));stat["calls"]=native.calls-start
+            opt.step();buf.append(float(l));
+            if i==1:stat["first_backward_step_seconds"]=time.perf_counter()-tic
+            stat["peak_mib"]=torch.cuda.max_memory_allocated()/2**20;stat["calls"]=native.calls-start
             opt.param_groups[0]["lr"]=cfg["lr"]*(.12+.88*(1+math.cos(math.pi*i/steps))/2)
             if i in (1,steps//4,steps//2,limit):
                 mse,dynamic=validate(net,base,task,val);stat["calls"]=native.calls-start
@@ -80,10 +86,10 @@ def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False)
                 buf=[]
                 pd.DataFrame(rows).to_csv(curve.with_suffix(".partial.csv"),index=False)
                 if pilot_snapshot and i==65:
-                    path=OUT/"pilots";path.mkdir(exist_ok=True)
+                    pilot_dir=OUT/"pilots";pilot_dir.mkdir(exist_ok=True)
                     torch.save(dict(weights=net.state_dict(),config=dict(cfg,best_step=65),seed=seed,
                                     simple_seed=SEEDS[seed],source_sha=sha(SRC)),
-                               path/"RESET-337-step65.pt")
+                               pilot_dir/"RESET-337-step65.pt")
                 if i>1 and (cut is None or i==cut) and dynamic<best:
                     best=dynamic;save_model(net,name,seed,dict(cfg,best_step=i))
         pd.DataFrame(rows).to_csv(curve,index=False)
