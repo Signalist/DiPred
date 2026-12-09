@@ -21,6 +21,9 @@ def freeze():
     allowed={};selected={};controls={};values={};files=[SRC,PREVIOUS/"lock.json",PREVIOUS/"long-input-hashes.csv",HERE/"program.md",OUT/"audit-source.json",OUT/"integrity-source.json",OUT/"capture-profile.json"]
     files.extend(HERE/p for p in ("model.py","regional.py","deploy.py","score.py","lock.py","common.py","direct_train.py","sequence.py","regional_train.py","source_run.py","capture.py","confirm.py","analysis.py","audit.py","decisions.py","bias_profile.py","shrink_train.py"))
     files.extend([ROOT/"research/observable_dynamics/score.py",ROOT/"research/residual_autoresearch/window.py",ROOT/"reliability/checkpoints/current.pt"])
+    files.extend(ROOT/p for p in read(SRC)["dependencies"])
+    files.extend(ROOT/p for p in ("reliability/networks.py","reliability/backbone.py","research/structured_residual/core.py"))
+    files.extend(OUT/p for p in ("bias-profile.json","measured-expansion.json","inputs-source.csv"))
     for task,ref in REF.items():
         refs=[reference("calibration",task,ref,s) for s in SEEDS.values()];files+=refs;base=np.mean([reduce(p) for p in refs],axis=(0,1))
         vals={}
@@ -34,6 +37,7 @@ def freeze():
             vals[family+"-"+k]=dict(mse=float(v[0]),dynamic=float(v[1]),mse_gain=float(gain[0]),dynamic_gain=float(gain[1]),eligible=bool(gain[0]>=-GUARD[task]))
             files.extend(ps)
         required={"unobserved-CARRY","unobserved-RESET","unobserved-CARRY260","unobserved-RESET260"} if task=="unobserved" else {"direct-POOL","direct-FULL","direct-RFULL","direct-RPOOL","direct-RTIED","direct-RLOW","direct-RSHRINK"}
+        if task=="lttta" and read(OUT/"measured-expansion.json")["expand"]:required.update(["lttta-CARRY","lttta-RESET"])
         if not required.issubset(vals):raise RuntimeError(("incomplete source comparison",task,required-set(vals)))
         eligible=[key for key,v in vals.items() if v["eligible"]]
         if not vals:raise ValueError(task)
