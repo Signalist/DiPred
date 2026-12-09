@@ -1,0 +1,7 @@
+# Physical-time residual tendency compared with direct displacement
+
+The full-field model can inject a large update at the first fast lead. Use the shared observed origin as the residual initial condition and learn the first and subsequent physical increments in the same model.
+
+Reuse the fixed issued strong spatial field, 16-channel spatial state, identical training slots and scale of the existing old/current mixture, same group and content exclusions, and unchanged 128/384 checkpoints. Learn either a local tendency at every interval and integrate it in physical time, or learn the mean tendency from the observed origin to each lead. The latter shares first-lead units but does not accumulate other outputs. Both have the same model topology and parameters as the existing direct displacement reader. A common time unit of 0.4 seconds uses the verified native cadence and lets all first-frame coefficients train. The primary objective is full 20-frame physical MSE with no post hoc interpolation, explicit first-frame gate, extra observations or added DiPred calls.
+
+Report complete windows, the first lead at each native cadence, the common ten physical targets, and the lag errors. The existing mixture's same-budget fitted displacement is the primary training control and the frozen strong forecast is the principal deployment reference. A positive strong-point comparison plus advantage over the mean-tendency parameterization is required to attribute a gain to integration. This group-held run on previously used files does not open independent confirmation.

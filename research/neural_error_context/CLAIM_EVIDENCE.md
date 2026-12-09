@@ -697,3 +697,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 在当前数值窗上匹配训练参照能减轻失配
 
 固定推理强场，强场训练较弱场训练整窗少错 6.77%，两者较冻结强空间场均退化。强场训练快档首帧仍多错 71.98%。固定源窗口上训练风险下降，现有同域组外覆盖不足以恢复部署增益。 [匹配参照、训练复放和物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md)
+
+
+## 同组排除后的混合训练收益与首帧能量代价
+
+三种子混合直接读出的整窗物理 MSE 比固定强空间场低 3.43% [0.69, 5.36]，0.02 秒首帧多错 50.60%。相同抽样和参数时，加入有符号误差的整窗点风险比空回测多 0.67%，与错位通道接近。三种子平均倾向读出首帧多错 1.02%，整窗低 2.39% [−0.45, 4.38]，相同容量逐间隔积分未胜平均倾向。所有评价来自已用开发数据。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Matched reference training reduces the same held-group strong-anchor error substantially versus training on the weaker anchor, but fails to improve the frozen strong spatial point. The fit improves its own source subsets while the faster first-frame penalty persists.",
+  "phase": "Reynolds-out mixed numerical source coverage gives a three-seed 3.43% full-window gain against the frozen spatial point, with an unacceptable faster first-lead excess. Mean-tendency coordinates reduce that first-lead increase from 50.60% to 1.02%, with a 2.39% full-window mean gain whose group interval crosses zero. Correctly located observed signed context and explicit local integration show no independent matched advantage.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "The scoped numerical cylinder result stands. The new measured benefit is linked to supervised coverage. Old cross-facility, stronger measured-method, and matched-retraining comparisons limit the claim. New confirmation remains sealed."
   },
-  "next_experiment": "Isolate training coverage versus capacity for the strong-anchor full-field branch. Use expanding source coverage from the 28 existing numerical files and the exact strong-anchor numerical subsets. When holding out a Reynolds group, remove it and exact-content duplicates from both source pools. Compare matched shallow direct, full-field recurrence and no-update strong spatial references in 20-to-20. Prioritize the faster first lead and physical clock, keep the legal causal input and reserve fixed.",
+  "next_experiment": "Keep the frozen spatial competitor, mixed direct readout and physically normalized mean-tendency readout. Test a clock-matched observed error state on the existing numerical development sources by giving its auxiliary forecasts the same physical cutoff and verification intervals across both archived cadences. Keep the actual observations, model size, mixed draws, and 20-frame single-trajectory forecasts fixed. Compare signed state, spatially displaced state, and an equally informative no-error encoder. Track whether any effect survives the strong direct and mean-tendency comparators, and leave independent confirmation sealed until stronger whole-window plus early-lead evidence.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -5558,6 +5558,53 @@
     "weak_fit_vs_frozen_spatial_gain_pct": -9.131298,
     "fast_first_strong_fit_gain_pct": -71.981472,
     "optimizer_updates": 5376,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "coverage_capacity": {
+    "status": "MIXED_DIRECT_GAIN_REPLICATED_SIGNED_SUPPORT_NO_INDEPENDENT_WIN",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/supplement_verification.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "strong_anchor_gain_pct_by_seed": [
+      4.50403,
+      2.676492,
+      3.105947
+    ],
+    "three_seed_strong_anchor_gain_pct": 3.428823,
+    "group_interval": [
+      0.68819,
+      5.362616
+    ],
+    "three_seed_fast_first_gain_pct": -50.602043,
+    "signed_given_mixture_vs_empty_gain_pct": -0.666778,
+    "optimizer_updates": 24192,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "residual_tendency": {
+    "status": "CLOCK_PARAMETERIZATION_REDUCES_FAST_FIRST_PENALTY_INTEGRATION_NO_ADDITIONAL_WIN",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/verification.json",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "three_seed_mean_tendency_window_gain_pct": 2.389942,
+    "three_seed_mean_tendency_group_interval": [
+      -0.45148,
+      4.377249
+    ],
+    "three_seed_mean_tendency_fast_first_gain_pct": -1.022072,
+    "three_seed_mean_vs_direct_fast_first_gain_pct": 32.921181,
+    "three_seed_mean_vs_direct_window_gain_pct": -1.075767,
+    "integrated_vs_mean_window_gain_pct_at_42": -1.823975,
+    "optimizer_updates": 10752,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   }

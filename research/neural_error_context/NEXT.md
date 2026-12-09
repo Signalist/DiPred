@@ -767,3 +767,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 在严格组外隔离下检查训练覆盖和空间容量
 
 训练参照匹配减轻了失配，但在 13 个当前开发文件上仍未超过冻结强点，固定训集却取得约 20% 降幅。下轮把旧数值源覆盖和真实强点的训练槽结合起来，并保持两个池都按雷诺数组及内容隔离。与较轻空间头、原全场模型以及原空间参照对照。 [匹配参照、训练复放和物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md)
+
+
+## 匹配两种采样步幅的回测物理时长
+
+保留固定强空间点以及混合直接、平均倾向两种已验证竞争读出。在相同可用 20 帧内，优先对齐辅助回测的截点与验证时间段。比较相同信息和容量下真实有符号、空间错位和无回测编码。部署继续单轨迹、四次原生去噪，对完整 20 帧及快档首帧单独保留结论。独立预留继续封存。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)

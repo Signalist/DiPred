@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "verify_coverage.py", line 115, in <module>
+    run()
+  File "verify_coverage.py", line 106, in run
+    folds=verify_data()
+  File "verify_coverage.py", line 70, in verify_data
+    assert fit.loc[0,"energy"]==0 and fit.loc[1,["encoder_gradient","state_gradient","decoder_gradient"]].min()>0
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1067, in __getitem__
+    return self._getitem_tuple(key)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1247, in _getitem_tuple
+    return self._getitem_lowerdim(tup)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 991, in _getitem_lowerdim
+    return getattr(section, self.name)[new_key]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1073, in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1301, in _getitem_axis
+    return self._getitem_iterable(key, axis=axis)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1239, in _getitem_iterable
+    keyarr, indexer = self._get_listlike_indexer(key, axis)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexing.py", line 1432, in _get_listlike_indexer
+    keyarr, indexer = ax._get_indexer_strict(key, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6113, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6176, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['state_gradient'] not in index"

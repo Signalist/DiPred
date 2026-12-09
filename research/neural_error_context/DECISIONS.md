@@ -603,3 +603,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 不晋级仅匹配参照的数值组留出头
 
 保留原强空间参照和旧源全场神经候选。训练参照失配是有证据的次要因素，下一项判别严格组外覆盖和训练容量。独立预留继续封存。 [匹配参照、训练复放和物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md)
+
+
+## 保留混合训练的数值全场竞争方法，继续检验物理时钟回测
+
+扩大旧数值源覆盖后，混合直接模型三种子完整 20 帧误差下降 3.43%，有符号匹配未改善同条件空回测。物理时间平均倾向把快档首帧的误差代价降到 1.02%，整窗优势依然不确定。直接位移与平均倾向均作为强竞争参照，逐间隔积分未建立独立增益。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)
