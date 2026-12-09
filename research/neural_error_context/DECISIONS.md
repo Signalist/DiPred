@@ -593,3 +593,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 提高数值开发的实际竞争门槛
 
 保持旧空间、错位与时间系数，空间校正在当前强点上带来明确降幅。将它纳入强竞争参照，不作为神经新方法。原实测和另一设施的对应回放尚未建立，独立确认继续封存。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)
+
+
+## 保留全场神经数值竞争方法
+
+较弱空间点可重复改善，当前最强空间点的整窗区间跨零。快档首帧代价显著，匹配删去回测和非递推重训没有支持最强点上的有符号状态收益。继续保持冻结空间参照，改测训练和评估的已发中心失配。 [全场结果、消融与逐帧曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/full_field/RESULTS.md)

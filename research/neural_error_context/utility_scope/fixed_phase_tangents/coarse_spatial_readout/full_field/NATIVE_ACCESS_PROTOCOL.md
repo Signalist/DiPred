@@ -1,0 +1,5 @@
+# Match the strong anchor while changing explicit Native features
+
+The spatial network improves the frozen numerical spatial point, including with empty signed context. Its history-only comparison uses a different initial point. To isolate the additive network's dependence on Native, keep the same empty-context recurrent architecture, all checkpoints, existing frozen center and source slots. Train two additional heads. The first zeros only the explicit Native field and Native-minus-history channels. The second spatially displaces those channels with matched magnitudes. Both still receive the issued, Native-dependent anchor as a feature and use it as the additive base. These are same-anchor access tests. The separately trained history-only head remains the true zero-Native competitor.
+
+Use the three fixed seeds and all existing numerical panels. Do not reopen label selection, refit a spatial coefficient or change the applied correction budget. Compare full-window physical MSE against the ordinary, unshifted empty-context head with exact matching of original file, rate, origin and seed.

@@ -757,3 +757,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 使用更强的数值空间竞争参照
 
 原空间系数在当前强点与真实同目标上获益 2.72%，且相同十个物理时刻仍有 3.49% 和 2.85%。正式加入强空间参照，与训练的粗细尺度神经余差模型做匹配比较。动力改善须与冻结空间参照、同容量普通头和纯历史条件共同复核。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)
+
+
+## 在同原件、同读出下改变训练参照
+
+快档 0.02 秒首帧相对强空间参照多错 66.98%。固定 13 原件的雷诺数组留出、网络容量、源数据和真实物理目标，仅改变训练时加回强空间场或弱各半空间场。两个固定模型都在同一个已发强空间场上测试。分别保留快慢首帧、末段和整窗，独立确认继续封存。 [全场结果、消融与逐帧曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/full_field/RESULTS.md)

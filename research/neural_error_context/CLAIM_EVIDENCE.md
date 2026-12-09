@@ -687,3 +687,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 已有空间校正在当前同目标仍保留数值收益
 
 在 52 个当前数值开发窗上，固定旧空间系数的整窗物理 MSE 下降 2.72% [2.44, 3.31]，时序控制下降 0.67%，错位方向多错 0.02%。首帧多错 1.96%，去窗均误差少 2.53%。该路径可作为神经残差研究的真实竞争解释，不证明可迁移的有符号空间或时序状态。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)
+
+
+## 完整空间解码有数值作用，最强参照仍受首帧约束
+
+仅用 28 原件训练的有符号全场读出在九文件复放改善 13.52%，换到 13 原件的当前最强空间点后只改善 1.15%，原组区间跨零。同样窗口把输入和加回点换成弱各半空间场时改善 11.74%，绝对误差仍高于当前强点。去显式 Native、切断跨帧梯度和固定权重重置进一步限制机制归因。 [全场结果、消融与逐帧曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/full_field/RESULTS.md)

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "verify_full_field.py", line 145, in <module>
+    run()
+  File "verify_full_field.py", line 130, in run
+    fits=check_receipts()
+  File "verify_full_field.py", line 36, in check_receipts
+    assert l.update.tolist()==list(range(1,STEPS[-1]+1))
+AttributeError: 'function' object has no attribute 'tolist'
