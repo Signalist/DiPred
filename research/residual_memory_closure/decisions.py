@@ -54,7 +54,7 @@ def main():
         end=next((i for i in history if i["id"]==start["id"] and i["event"]=="end"),{})
         validation=next((i for i in history if i["id"]==start["id"] and i["event"]=="validation"),{})
         rows.append(dict(id=start["id"],parent=start["parent"],category=start["category"],code_sha=start["sha"],source=start["source"],
-                         gpu=start["gpu"],torch=start["torch"],command=start["command"],config=json.dumps(start["config"],sort_keys=True),
+                         registration=start["sha"]+":research/residual_memory_closure/program.md",gpu=start["gpu"],torch=start["torch"],command=start["command"],config=json.dumps(start["config"],sort_keys=True),
                          started=start["utc"],ended=end.get("utc"),seconds=end.get("seconds",0),calls=end.get("calls",0),
                          artifact=validation.get("artifact",end.get("result","")),weight_or_result_sha=end.get("sha256",""),
                          status=validation.get("decision",end.get("decision","completed" if end else "incomplete"))))
