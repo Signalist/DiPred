@@ -76,7 +76,7 @@ class Closure(nn.Module):
         feature=F.silu(fine+self.fuse(context))
         raw=self.output(feature)+self.linear(x)
         gate=self.mix(feature).sigmoid().repeat_interleave(20,1)
-        delta=gate*raw.tanh()*initial_scale if self.bounded else gate*raw*scale
+        delta=gate*(raw.tanh() if self.bounded else raw)*initial_scale
         pred=p+delta.unflatten(1,(2,20))
         diag=dict(rho=rho.mean(),z=z.square().mean().sqrt(),gate=gate.mean(),sat=(raw.abs()>2).float().mean(),
                   input=x.abs().amax(),increment=delta.square().mean().sqrt())
