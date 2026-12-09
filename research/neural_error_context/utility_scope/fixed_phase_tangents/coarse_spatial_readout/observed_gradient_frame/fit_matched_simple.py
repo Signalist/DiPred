@@ -1,5 +1,6 @@
 """Refit the canonical SimpleRes and a similar-size variant on the identical mixed draws."""
 
+import argparse
 import importlib.util
 import json
 from time import perf_counter
@@ -57,7 +58,7 @@ def forecast(model,data,scale):
                       for h,p,b in zip(*(z.split(4) for z in data))])
 
 
-def fit(kind, data, truth, ledger, all_held, folder):
+def fit(kind, data, truth, ledger, all_held, folder, checkpoints):
     torch.manual_seed(42)
     model = architecture(WIDTHS[kind])
     params = sum(x.numel() for x in model.parameters())
@@ -85,21 +86,21 @@ def fit(kind, data, truth, ledger, all_held, folder):
         assert np.isfinite(values).all()
         logs.append(values)
         optimizer.step()
-        if step in STEPS:
+        if step in checkpoints:
             torch.save(model.state_dict(),folder/f"step{step}.pt")
             predictions[step] = {name:forecast(model,fields,scale) for name,fields in all_held.items()}
     headers = ["step","mse","first","early5","late5","correction_energy","first_grad","middle_grad","readout_grad"]
     pd.DataFrame(logs,columns=headers).to_csv(folder/"train.csv",index=False)
-    save(folder, params=params, seed=42, steps=STEPS, update_count=len(ledger),
+    save(folder, params=params, seed=42, steps=checkpoints, update_count=len(ledger),
          input_normalization=filestamp(CHECKPOINT), residual_scale=scale, seconds=perf_counter()-start)
     return predictions
 
 
-def run():
+def run(steps, output):
     setup()
     torch.set_num_threads(4)
     norm = normalization()
-    SIMPLE.mkdir(exist_ok=True,parents=True)
+    output.mkdir(exist_ok=True,parents=True)
     trusted(SOURCE,"files.csv")
     registration = pd.read_csv(SOURCE/"files.csv")
     note = trusted(TRANSFER,"registration.csv")
@@ -121,16 +122,16 @@ def run():
             k,scope = tag.split("/")
             if int(k)==j:
                 queries[scope] = pack(rec,norm)
-        md,nd = (draw(pd.DataFrame(a["rows"]),STEPS[-1],42) for a in (m,n))
+        md,nd = (draw(pd.DataFrame(a["rows"]),steps[-1],42) for a in (m,n))
         plan = [np.r_[a[:2],b[:2]+len(my)] for a,b in zip(md,nd)]
         original = BAND/"42"/str(j)
         trusted(original,"mixed_order.csv")
         np.testing.assert_array_equal(plan[:384],pd.read_csv(original/"mixed_order.csv",header=None).to_numpy())
-        dest = SIMPLE/str(j)
+        dest = output/str(j)
         dest.mkdir(exist_ok=True)
         pd.DataFrame(plan).to_csv(dest/"mixed_order.csv",index=False,header=False)
-        fit_result = {kind:fit(kind,data,truth,plan,queries,dest/kind) for kind in WIDTHS}
-        path = CACHE/f"fine-band-matched-simple-{j}.pt"
+        fit_result = {kind:fit(kind,data,truth,plan,queries,dest/kind,steps) for kind in WIDTHS}
+        path = CACHE/f"fine-band-{output.name}-{j}.pt"
         torch.save(fit_result,path)
         evidence = dict(fold=j, packet=path.name, packet_sha256=filestamp(path))
         save(dest, **evidence, measured_source=len(my), numerical_source=len(ny),
@@ -158,12 +159,18 @@ def run():
                     row=point_scores(p,y,ref,{arm:field},scope,j).assign(checkpoint=step)
                     scored.append(row)
     data=pd.concat(scored,ignore_index=True)
-    data.to_csv(SIMPLE/"physical_leads.csv.gz",index=False,compression=GZIP)
-    save(SIMPLE, code=filestamp(__file__), protocol=filestamp(HERE/"BAND_PROTOCOL.md"),
+    data.to_csv(output/"physical_leads.csv.gz",index=False,compression=GZIP)
+    save(output, code=filestamp(__file__), protocol=filestamp(HERE/"SIMPLE_PROTOCOL.md"),
          canonical_model=filestamp(SOURCE_MODEL), normalization=filestamp(CHECKPOINT),
-         train_model_widths=WIDTHS, updates=3*len(WIDTHS)*STEPS[-1], new_native_denoises=0, new_confirmation_opened=0)
+         train_model_widths=WIDTHS, updates=3*len(WIDTHS)*steps[-1], new_native_denoises=0, new_confirmation_opened=0)
     print("Scored all SimpleRes lead forecasts",len(data),flush=True)
 
 
 if __name__ == "__main__":
-    run()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--extend-to",type=int,choices=[2000])
+    args = cli.parse_args()
+    if args.extend_to:
+        run((*STEPS,args.extend_to), HERE/"matched_simple_extended")
+    else:
+        run(STEPS,SIMPLE)

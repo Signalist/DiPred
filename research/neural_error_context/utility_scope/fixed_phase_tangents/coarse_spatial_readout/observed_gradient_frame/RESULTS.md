@@ -79,3 +79,14 @@ python measure_band_runtime.py
 ```
 
 独立预测入口为 `python issue_band_fit.py fine AUXILIARY WEIGHT LEGAL_PACKET OUTPUT`。它只接收当前观测、Native、历史、冻结强参考与采样档。
+
+## SimpleRes 延长至 2,000 步
+
+同训练表和优化器重放后延长至 2,000 次更新。128、384、768 步的逐帧 MSE 复放先前 **46,560** 条评分，最大 MSE 差为 8×10⁻⁹。与 768 步相比，2,000 步的原版 SimpleRes 在数值面板进一步降错 **2.17%–6.76%**，实测变化约 **0.20%**，原件区间跨零。新增细尺度完整系统相对 2,000 步原版与近容量 SimpleRes 在实测仍下降 **50.17%** 与 **49.90%**，四个数值面板分别下降 **70.19%–77.23%** 与 **69.87%–76.94%**。计算新增方法本身的优势继续使用相同冻结强点。延长预算的 **15,520** 条原版与近容量发报也逐值复放一致。 [延长预算的配对统计](matched_simple_extended/budget_comparison/paired.csv) · [复放收据](matched_simple_extended/audit/receipt.json)
+
+```bash
+source env.sh
+python fit_matched_simple.py --extend-to 2000
+python score_simple_budget.py
+python audit_matched_simple.py --extended
+```
