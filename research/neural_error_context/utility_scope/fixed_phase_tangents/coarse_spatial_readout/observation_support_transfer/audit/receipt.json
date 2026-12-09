@@ -1,0 +1,44 @@
+{
+  "code": "3c618bf4450ea64639650ffbc0f4f17ccbfc2adc09ace8488358fa467b6f3edc",
+  "corrected_issue": "7f717b118828fc7d8506501f7ea448940322c3940796223d546bf24ed8d3575b",
+  "figures": [
+    "measured_expanded_clean_mse.png",
+    "measured_expanded_clean_native_gain.png",
+    "measured_original_clean_mse.png",
+    "measured_original_clean_native_gain.png",
+    "poitiers_real_mask_mse.png",
+    "poitiers_real_mask_native_gain.png"
+  ],
+  "frames": 20,
+  "future_values_read": 0,
+  "inference_code": "c673cb6ae347dbedf9590245fa321eca6ce8d6b7d8519bde516fec5b5c2f0c40",
+  "max_abs_physical_diff": {
+    "clean_control": {
+      "cpu": 5.960464477539063e-08,
+      "cuda": 0.0
+    },
+    "gaps_and_visibility": {
+      "cpu": 5.960464477539063e-08,
+      "cuda": 0.0
+    },
+    "random_gaps": {
+      "cpu": 5.960464477539063e-08,
+      "cuda": 0.0
+    }
+  },
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "observed_mask": "848089e5ae98f0aa46c524f586a0b1e25588e45cd2cad9339f3aba711ced4414",
+  "products": {},
+  "samples": 35,
+  "timing": {
+    "batch": 12,
+    "cpu_batch_ms": 47.43241146206856,
+    "cuda_batch_ms": 19.092170521616936,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "repeats": 8,
+    "windows": 35
+  },
+  "verified_products": 62,
+  "weights": 24
+}

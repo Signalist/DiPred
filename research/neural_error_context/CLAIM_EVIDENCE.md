@@ -742,3 +742,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 扩展实测有小幅同设施直接收益，跨设施仍受限
 
 组外强锚点的三种子空回测直接头在扩展实测相对固定点少错 2.51%，相对旧扩展运动头少错 1.83%，其原件区间跨零。原实测比更强旧隐藏递推多错 12.72%。旧 Poitiers 在同一历史参考发报协议及实际掩码下复放，空回测相对固定点多错 0.65%，相对当地岭回归多错 5.68%。正负两个设施的实际帧间时钟不同。 [实测强点和旧设施](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)
+
+## 真实缺测只解释部分头部敏感性
+
+旧 Poitiers 的未匹配区域显示损失集中在视场边缘和过去缺口附近。匹配相同图像深度、流向位置、过去运动和原生预测分歧后，连续可见处也损失效用，邻近缺口的相对损失反而小 9.10 个百分点。源训练显式可见性仅比同容量干净训练少错 0.13%，完整 20 帧比冻结强直接预测多错 1.49%、比当地岭多错 6.56%。同权重的缺测插补相对等能量置换只剩不足 0.09% 的收益。旧原件复放和正反时钟位移都沿用已发行的 Native 单轨迹。 [真实掩码、匹配及强对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observation_support_transfer/RESULTS.md)

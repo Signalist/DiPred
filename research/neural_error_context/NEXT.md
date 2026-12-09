@@ -796,3 +796,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 查明旧设施退化是否与观测支持有关
 
 扩展实测空回测直接的有限改善在旧 Poitiers 复放消失。冻结两套设施用的原参考场与现有修正权重，只根据真实过去的测速有效区定义边沿和支持缺口附近。逐原件比较净校正、误差内积和修正能量，并保留实际与等效时距。只有定量表明局部效用与可见性共变，再比较同预算的源观测遮罩训练、同容量普通直接头与真正强参照。未来真值与测速标签继续严格隔离。 [已发设施结果和训练身份](utility_scope/fixed_phase_tangents/coarse_spatial_readout/local_reference_utility/RESULTS.md)
+
+## 从位置与缺测转向局部有符号效用
+
+在已有组外训练折与真实留出原件上，先比较冻结强点减历史预测的局部方向是否与过去窗口内可核对的有符号回测同向。记录预测基线难度、修正方向内积和实际增量能量，比较等能量空间错位及观测增量对照。源留出可分辨信号后才训练新增方向读出。遮罩增强保留为压力对照。 [Poitiers 归因和复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observation_support_transfer/RESULTS.md)
