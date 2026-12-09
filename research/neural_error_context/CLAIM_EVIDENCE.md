@@ -766,3 +766,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 细尺度修正在原实测首次稳定越过最强参照
 
 三个种子相对真正冻结强隐藏点平均减少 3.30% 物理 MSE，去窗均动态减少 1.69%。细尺度相对等容量粗分支减少 3.69%，比块内错位少错 2.73%。有符号辅助增量为 0.025%，区间跨零。首帧仍多错 8.44%；四数值面板的固定跨介质迁移失败，训练介质匹配才恢复到数值强直接附近。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)
+
+## 局部输入尺度能缓解但不能消除数值迁移损失
+
+仅用 20 帧观测估计的局部尺度使固定实测头在四个既有数值面板相对全局尺度少错 1.67%–2.89%，但相对各自真实强点仍多错 5.98%–8.33%。再按局部尺度缩放输出相对全局版本多错 1.70%–1.99%。原实测使用局部输入的整窗改善为 2.41%。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)

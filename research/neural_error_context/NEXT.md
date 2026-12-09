@@ -820,3 +820,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 检查观测可见的局部细尺度分布与迁移校准
 
 已冻结的细尺度头在原实测强点上的正结果完成三种子和完整逐帧核对。后续先用当前20帧的细尺度速度与增量，定位数值与实测推理时的无量纲输入暴露；在可复核物理特征上比较局部尺度版本、同容量全局版本和错位尺度，而非在外域直接选修正强度。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)
+
+## 在混合训练参照上分离方向与尺度
+
+四个已有时距数值面板的局部归一化和物理复放均存档。下一项可以先固定真实强场和输出能量，在观察可得的局部速度梯度坐标中比对有符号、幅值以及错位的短回测，并同时保留混合细尺度头作强基准。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)

@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Measured fine-grid detail improves the actually strongest released hidden reference on all three paired seeds. Matched coarse-only and spatially permuted controls are weaker, and explicit fine signed support adds no reliable whole-window gain. First-lead degradation persists. Fixed cross-medium issuance fails on all four numerical panels and does not beat local ridge at old Poitiers. Mixed refits bring numerical forecasts back near their strong reference while retaining measured skill.",
+  "phase": "Measured three-seed fine-scale gains above the strongest hidden reference are verified. Lawful local input scales reduce numerical zero-shot damage on all four opened panels, but leave numerical strong-point losses. Scaling emitted detail by local texture RMS further amplifies the error. First-lead restitution and a transferable signed state mechanism remain open.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "A reproducible original measured strong-point gain is attributable to local detail representation. Independent signed observed-error contribution, stable cross-medium gain against actual strongest references, first-lead robustness and independent confirmation remain open."
+    "scope": "Original measured detail point skill is reproducible and not reducible to pure-history inference. The incremental role of signed context and cross-medium strongest-reference gain are not established."
   },
-  "next_experiment": "Quantify whether sub-block velocity scales known from the past account for the extreme correction energy on numerical transfer, before trying local dimensionless feature and detail-head normalization. Keep the stronger mixed/no-input baselines and matched adequate controls. Resolve first-lead error relative to the truly strongest frozen measured reference without a hand-designed lead freeze. All confirmation remains sealed pending a candidate with independent mechanism and generalization.",
+  "next_experiment": "Test the separable error-direction part of the learned detail on frozen strong measured and numerical references. First measure original-level direction transfer in observed local velocity-gradient coordinates with energy matched controls; compare signed, absolute, and spatially mismatched observed support. Use the source-mixed and frozen detail readers as strong references. Only train a new coordinate-conditioned state if signed information improves across actual leads, and keep independent confirmation unopened until the nominated model is fixed.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -5966,6 +5966,30 @@
     "signed_increment_pct": 0.024572,
     "detail_first_vs_published_gain_pct": -8.436204,
     "mixed_detail_vs_original_hidden_gain_pct": 2.504898,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "hidden_local_scale": {
+    "status": "NORMALIZED_INPUT_NARROWS_TRANSFER_LOSS_WITHOUT_NUMERIC_GAIN",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md",
+    "diagnostic": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/scale_diagnostic/receipt.json",
+    "fit": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/scale_fit/receipt.json",
+    "verification": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/audit/receipt.json",
+    "updates": 4608,
+    "seed": 42,
+    "measured_vs_strong_gain_pct": 2.4124,
+    "numeric_input_vs_global_gain_pct": [
+      1.8624,
+      1.6659,
+      2.8895,
+      1.9143
+    ],
+    "numeric_vs_strong_gain_pct": [
+      -6.8727,
+      -6.8,
+      -8.3271,
+      -5.9823
+    ],
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   }

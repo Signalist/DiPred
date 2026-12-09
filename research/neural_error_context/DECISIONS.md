@@ -664,3 +664,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留实测细尺度增益，跨介质与回测机制继续拆分
 
 使用已有真实数值源可大幅挽回固定实测权重的 9%–13% 迁移损失，但仍未稳定超过数值强点。按观测局部细尺度量级核查校正能量失配，再决定是否加入尺度归一化。独立确认继续封存。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)
+
+## 归一化输入留作迁移对照，转向方向表示
+
+保留已复验的实测细尺度模型。观测尺度移位和输出再缩放说明其无法单独解决数值失配。下一阶段优先检验低能耗的方向表示及其跨工况稳定性。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)
