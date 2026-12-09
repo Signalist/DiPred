@@ -82,6 +82,23 @@ def release_and_replay(phase):
     return dict(protected_issue=True,duplicate_rejected=True,copied_measurement=True,frozen_native_parameters=sum(v.numel() for v in net.native.parameters()),exact_replays=results),calls
 
 
+@torch.no_grad()
+def coordinates():
+    from .regional import Regional
+    from .model import observed
+    h,b,_,_=panel("validation");x=h[:2].double()
+    haar=Regional("RSHRINK").haar.double()
+    block=x.unflatten(2,(5,4));co=torch.einsum("nctkyx,lk->nctlyx",block,haar)
+    restored=torch.einsum("nctlyx,lk->nctkyx",co,haar).reshape_as(x)
+    flip=block.flip(3).reshape_as(x)
+    full_rms=float((x-flip).square().mean().sqrt())
+    pooled_diff=float((observed(x,True)-observed(flip,True)).abs().max())
+    inverse_error=float((x-restored).abs().max())
+    assert full_rms>1e-5 and pooled_diff<1e-12 and inverse_error<1e-7
+    return dict(haar_inverse_max_absolute=inverse_error,within_group_reversal_physical_rms=full_rms,
+                pooled_reversal_max_absolute=pooled_diff,time_coordinates_per_three_fields=[120,30])
+
+
 def gradients():
     name=ck_name("unobserved","CARRY",337,32);net=Predictor("unobserved",name,337)
     net.reset(load_block(origins("validation")[:1],0));inputs=[]
@@ -154,7 +171,7 @@ def main(phase):
         if phase=="source":
             grad,g=gradients();repeat,r=refit();calls+=g+r
             comparison,n=matched_refits();calls+=n
-            checks.update(conditional_gradient=grad,refit=repeat,matched_closed_loop_refits=comparison)
+            checks.update(conditional_gradient=grad,refit=repeat,matched_closed_loop_refits=comparison,coordinates=coordinates())
         dest=OUT/f"audit-{phase}.json";write(dest,dict(**checks,release=release))
         cost.update(result=dest.name,calls=calls)
 if __name__=="__main__":
