@@ -5,6 +5,7 @@ from research.residual_autoresearch.window import Foundation,DifferentiableNativ
 from research.observable_dynamics.score import measures
 from .common import MODELS,SEEDS,SRC,sha
 from .model import Closure
+from .regional import Regional
 
 class Predictor:
     def __init__(self,task,name,seed,mode="normal"):
@@ -15,7 +16,8 @@ class Predictor:
             ck=torch.load(MODELS/(name+".pt"),map_location="cpu");cfg=ck["config"]
             assert ck["seed"]==seed and ck["simple_seed"]==SEEDS[seed] and ck["source_sha"]==sha(SRC)
             if cfg["task"]!=task and not (cfg["task"]=="direct" and task in ("short","lttta")):raise ValueError(cfg["task"])
-            self.head=Closure(cfg["kind"],cfg["width"]).cuda().eval().requires_grad_(False)
+            head=Regional(cfg["kind"]) if cfg["kind"] in ("RPOOL","RFULL","RTIED") else Closure(cfg["kind"],cfg["width"])
+            self.head=head.cuda().eval().requires_grad_(False)
             self.head.load_state_dict(ck["weights"])
         self.pending=None;self.h=None
 
