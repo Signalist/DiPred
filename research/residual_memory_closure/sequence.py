@@ -55,13 +55,13 @@ def validate(net,base,task,data):
     return [float(torch.stack(v).mean()) for v in zip(*scores)]
 
 
-def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False,explicit_bias=False):
-    width=32;name=ck_name(task,kind,seed,width);dest=MODELS/(name+".pt")
+def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False,explicit_bias=False,suffix=""):
+    width=32;name=ck_name(task,kind+suffix,seed,width);dest=MODELS/(name+".pt")
     curve=OUT/("curve-"+name+".csv")
     if dest.exists() and curve.exists():return
     limit=cut or steps
     cfg=dict(task=task,kind=kind,width=width,steps=steps,seed=seed,simple=SEEDS[seed],lr=.0005,batch=4,
-             cut=limit,explicit_bias=explicit_bias,policy="measured" if task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else "current"),
+             cut=limit,suffix=suffix,explicit_bias=explicit_bias,policy="measured" if task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else "current"),
              gradient="physical feedback detached; latent unrolled 9 windows",selection="minimum validation dynamic after first quarter")
     native=base.net.base.native
     with job(name,"direct-FULL","train",cfg,limit*9+64 if bank is None else 60) as stat:
@@ -100,7 +100,8 @@ def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False,
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");ap.add_argument("--pilot-snapshot",action="store_true");ap.add_argument("--explicit-bias",action="store_true");args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");ap.add_argument("--pilot-snapshot",action="store_true");ap.add_argument("--explicit-bias",action="store_true");ap.add_argument("--suffix",choices=["260"],default="");args=ap.parse_args()
+    if args.suffix and (args.cut or args.task!="unobserved" or (args.steps or 260)!=260):raise ValueError("260 suffix is reserved for full B fits")
     if args.explicit_bias:
         from .common import read
         assert read(OUT/"bias-profile.json")["enabled"]
@@ -119,7 +120,7 @@ def main():
             if src and src not in banks:
                 with job(f"BANK-{args.task}-{src}-{seed}","source","sampling",dict(seed=seed,simple=SEEDS[seed],source=src),250) as stat:
                     start=native.calls;banks[src]=sample_bank(data,base,src);stat["calls"]=native.calls-start
-            train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut,args.pilot_snapshot,args.explicit_bias)
+            train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut,args.pilot_snapshot,args.explicit_bias,args.suffix)
         if replay is not None and replay.warm_denoisers:
             from .common import append
             append(dict(event="account",id="capture-warmup",seed=seed,calls=replay.warm_denoisers//4,denoiser_calls=replay.warm_denoisers))

@@ -84,6 +84,22 @@ def main(stage):
         run("score","calibration","lttta","lttta","--kinds","RESET","CARRY","NOREVEAL")
         run("oracle")
     elif stage=="controls":
+        run("sequence","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301,"--suffix","260",*graph,*bias)
+        run("score","calibration","unobserved","unobserved","--kinds","RESET260","CARRY260","--seeds",337,719,1301)
+        from research.residual_autoresearch.analysis import reduce,reference
+        from .score import archive
+        import numpy as np
+        def cvalue(k):return reduce(archive("calibration","lttta","lttta-"+k+"-337-w32")).mean(axis=0)
+        carry=cvalue("CARRY");reset=cvalue("RESET")
+        ref=reduce(reference("calibration","lttta","spectral-plain",42)).mean(axis=0)
+        gain=100*(1-carry/ref)
+        expand=carry[1]<reset[1] and gain[1]>.05 and gain[0]>=-.2
+        from .common import write
+        write(OUT/"measured-expansion.json",dict(seed=337,carry=carry.tolist(),reset=reset.tolist(),
+              gain_vs_strong=gain.tolist(),expand=bool(expand)))
+        if expand:
+            run("sequence","lttta","--kinds","RESET","CARRY","--seeds",719,1301,"--steps",160,*bias)
+            run("score","calibration","lttta","lttta","--kinds","RESET","CARRY","--seeds",719,1301)
         run("sequence","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER",*clip,*graph,*bias)
         run("score","calibration","unobserved","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER")
         run("stability")
