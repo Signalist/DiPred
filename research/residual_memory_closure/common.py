@@ -4,6 +4,7 @@ import datetime
 import json
 import platform
 import shlex
+import signal
 import subprocess
 import sys
 import time
@@ -36,12 +37,19 @@ def job(eid,parent,category,config,max_calls=0):
     module=".".join(Path(sys.argv[0]).resolve().relative_to(ROOT).with_suffix("").parts)
     append(dict(id=tag,name=eid,event="start",category=category,parent=parent,config=config,sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),source=sha(SRC),torch=torch.__version__,cuda=torch.version.cuda,gpu=torch.cuda.get_device_name(),python=platform.python_version(),command=shlex.join(["python","-m",module,*sys.argv[1:]])))
     t=time.monotonic();stat=dict(calls=0)
+    remaining=6000-sum(r.get("seconds",0) for r in rows)
+    def out_of_time(signum,frame):
+        raise TimeoutError("Registered GPU job-wall budget exhausted")
+    old=signal.signal(signal.SIGALRM,out_of_time)
+    signal.setitimer(signal.ITIMER_REAL,remaining)
     try:
         yield stat
         torch.cuda.synchronize()
         assert stat["calls"]<=max_calls,(stat,max_calls)
     except BaseException as exc:
         append(dict(id=tag,event="end",decision="FAILED",error=repr(exc),seconds=time.monotonic()-t,**stat));raise
+    finally:
+        signal.setitimer(signal.ITIMER_REAL,0);signal.signal(signal.SIGALRM,old)
     append(dict(id=tag,event="end",seconds=time.monotonic()-t,**stat))
 
 def save_model(net,name,seed,config):
