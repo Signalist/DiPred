@@ -1,0 +1,233 @@
+{
+  "archives": 94,
+  "feedback_matches": 600,
+  "measured_history_matches": 1107,
+  "max_abs_errors": {
+    "mean": 6.257323543860938e-11,
+    "frequency": 6.257323543860938e-11,
+    "phase": 1.7462298274040222e-10
+  },
+  "conditional_gradient": {
+    "adjoint": 0.014133711619941841,
+    "finite_difference": [
+      0.014133711715658137,
+      0.014133712511466001,
+      0.014133718195807886
+    ],
+    "rate_gradient_norm": 0.099961859678876,
+    "batch": 1,
+    "windows": 3,
+    "definition": "conditional latent path with issued physical histories held fixed, head float64"
+  },
+  "refit": {
+    "updates": 12,
+    "real_fit_windows": 24,
+    "max_parameter_difference": 3.3993273973464966e-07,
+    "max_physical_difference": 2.9802322387695312e-08,
+    "exact": false,
+    "parameter_tolerance": 2e-05,
+    "physical_tolerance": 2e-06,
+    "published_hashes": [
+      "192cfb91352f3f967e3da3611c08de27ae43ea18860fd6e0a461d982079424a1",
+      "fd8df5a89da3d23694ce22f7b116336119be1a3d77e3f43ed5de54d6ad83f108"
+    ]
+  },
+  "matched_closed_loop_refits": [
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 1,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 4.362314939498901e-06,
+      "physical_rms_diff": 2.7669352675729897e-07,
+      "original_mse": 0.0001031772480928339,
+      "refit_mse": 0.00010317716805730015
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 2,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 7.1711838245391846e-06,
+      "physical_rms_diff": 7.756622721899475e-07,
+      "original_mse": 0.00017515383660793304,
+      "refit_mse": 0.00017515364743303508
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 3,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 1.150369644165039e-05,
+      "physical_rms_diff": 1.404938643645437e-06,
+      "original_mse": 0.00023752625565975904,
+      "refit_mse": 0.0002375263866269961
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 4,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 1.977384090423584e-05,
+      "physical_rms_diff": 2.125166247424204e-06,
+      "original_mse": 0.00022226468718145043,
+      "refit_mse": 0.00022226704459171742
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 5,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 3.234855830669403e-05,
+      "physical_rms_diff": 2.582947900009458e-06,
+      "original_mse": 0.00020971117191947997,
+      "refit_mse": 0.00020971643971279263
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 6,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 3.1560659408569336e-05,
+      "physical_rms_diff": 3.042715434276033e-06,
+      "original_mse": 0.00022596376948058605,
+      "refit_mse": 0.00022596596681978554
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 7,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 2.853013575077057e-05,
+      "physical_rms_diff": 3.3931964935618453e-06,
+      "original_mse": 0.00023271716781891882,
+      "refit_mse": 0.00023272607359103858
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 8,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 5.269050598144531e-05,
+      "physical_rms_diff": 4.537133463600185e-06,
+      "original_mse": 0.0002600005827844143,
+      "refit_mse": 0.00026004642131738365
+    },
+    {
+      "kind": "RESET",
+      "step": 65,
+      "block": 9,
+      "parameter_max_diff": 5.095265805721283e-05,
+      "physical_max_diff": 3.835558891296387e-05,
+      "physical_rms_diff": 4.163761786912801e-06,
+      "original_mse": 0.00025561192887835205,
+      "refit_mse": 0.00025560561334714293
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 1,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 3.025401383638382e-06,
+      "physical_rms_diff": 2.699115668747254e-07,
+      "original_mse": 0.00010320200090063736,
+      "refit_mse": 0.00010320209548808634
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 2,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 6.98678195476532e-06,
+      "physical_rms_diff": 7.134502197914117e-07,
+      "original_mse": 0.00017516656953375787,
+      "refit_mse": 0.00017516742809675634
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 3,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 1.4178454875946045e-05,
+      "physical_rms_diff": 1.4842484006294399e-06,
+      "original_mse": 0.00023751168919261545,
+      "refit_mse": 0.0002375170006416738
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 4,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 2.0548701286315918e-05,
+      "physical_rms_diff": 2.3505642730015097e-06,
+      "original_mse": 0.00022187999275047332,
+      "refit_mse": 0.00022188689035829157
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 5,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 3.1054019927978516e-05,
+      "physical_rms_diff": 2.762551503110444e-06,
+      "original_mse": 0.00020970279001630843,
+      "refit_mse": 0.00020970341574866325
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 6,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 2.9966235160827637e-05,
+      "physical_rms_diff": 3.105335508735152e-06,
+      "original_mse": 0.00022568424174096435,
+      "refit_mse": 0.00022570019064005464
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 7,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 2.788752317428589e-05,
+      "physical_rms_diff": 3.2887078305066098e-06,
+      "original_mse": 0.0002322397631360218,
+      "refit_mse": 0.00023225425684358925
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 8,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 3.910064697265625e-05,
+      "physical_rms_diff": 3.7736620015493827e-06,
+      "original_mse": 0.0002594580582808703,
+      "refit_mse": 0.00025947659742087126
+    },
+    {
+      "kind": "CARRY",
+      "step": 65,
+      "block": 9,
+      "parameter_max_diff": 5.188584327697754e-05,
+      "physical_max_diff": 3.428012132644653e-05,
+      "physical_rms_diff": 3.923896656488068e-06,
+      "original_mse": 0.00025575386825948954,
+      "refit_mse": 0.00025575782638043165
+    }
+  ],
+  "coordinates": {
+    "haar_inverse_max_absolute": 9.342073781226645e-10,
+    "within_group_reversal_physical_rms": 0.0055900800273415195,
+    "pooled_reversal_max_absolute": 0.0,
+    "time_coordinates_per_three_fields": [
+      120,
+      30
+    ]
+  },
+  "release": {
+    "protected_issue": true,
+    "duplicate_rejected": true,
+    "copied_measurement": true,
+    "frozen_native_parameters": 1616872,
+    "exact_replays": []
+  }
+}
