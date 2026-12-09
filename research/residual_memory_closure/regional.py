@@ -43,7 +43,7 @@ class Regional(nn.Module):
     def correct(self,h,b,p,state=None,anchor=None,initial_scale=None,mode="normal"):
         d,c=self.components(h,b,p)
         if self.linear:return p+d.unflatten(1,(2,20)),None,None,None,dict(increment=d.square().mean().sqrt())
-        g=2*self.gain(c).sigmoid()
+        g=torch.ones_like(d) if mode=="unit-gain" else 2*self.gain(c).sigmoid()
         return p+(g*d).unflatten(1,(2,20)),None,None,None,dict(gate=g.mean(),increment=(g*d).square().mean().sqrt())
 
     def reveal(self,z,issued,truth,scale,mode):return None

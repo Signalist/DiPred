@@ -13,6 +13,9 @@ def main():
     run("score","calibration","unobserved","unobserved","--kinds","FIXED","--seeds",719,1301)
     run("score","calibration","unobserved","unobserved","--kinds","FIXED","--modes","reset","no-state")
     run("stability","--kinds","FIXED","--seeds",337,719,1301)
+    # A/C selected the initialized multiplicative gate for all six regional fits.
+    for task in ("short","lttta"):
+        run("score","calibration",task,"direct","--kinds","RPOOL","RFULL","--seeds",337,719,1301,"--modes","unit-gain")
     rows=[]
     for comp in ("episode_plain","CARRY"):
         for seed in SEEDS:
