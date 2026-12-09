@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from .common import OUT,read
 from .lock import REF
+from research.residual_autoresearch.analysis import reference
 
 COLORS=["#204a70","#c26535","#308376","#724f84","#626c76"]
 TASK={"short":"A","unobserved":"B","lttta":"C"}
@@ -40,6 +41,19 @@ def main():
     axs[0].set_ylabel("MSE improvement over legal (%)");axs[-1].legend(fontsize=8)
     pd.DataFrame(records,columns=["model","strength","refresh","lead","mse_gain"]).to_csv(OUT/"oracle/decay.csv",index=False)
     save(fig,"single-refresh")
+    legal=[]
+    paths=[(p.stem.split("_")[2],p) for p in (OUT/"legal").glob("calibration_short_*_normal.npz")]
+    paths.extend([("spectral-plain-"+str(s),reference("calibration","short","spectral-plain",s)) for s in (42,7,109)])
+    for label,path in paths:
+        with np.load(path) as data:
+            f=data["frame"][:,0,:,:,0].mean(1);ids=data["files"]
+            per=np.mean([f[ids==k].mean(0) for k in np.unique(ids)],axis=0)
+            legal.extend([(label,i+1,float(v)) for i,v in enumerate(per)])
+    for path in (OUT/"oracle").glob("single-*.csv.gz"):
+        data=pd.read_csv(path);g=data[(data.refresh=="legal")&(data.strength=="component")]
+        per=g.groupby(["file","lead"]).mse.mean().groupby("lead").mean()
+        legal.extend([(path.name.split(".")[0],i,float(v)) for i,v in per.items()])
+    pd.DataFrame(legal,columns=["source_method","lead","mse"]).to_csv(OUT/"oracle/comparable-legal-leads.csv",index=False)
     fig,axs=plt.subplots(1,2,figsize=(8.2,3.3));response=[]
     for j,k in enumerate(["REF","RESET","CARRY","OPEN","DAMP"]):
         name="REF" if k=="REF" else "unobserved-"+k+"-337-w32"

@@ -128,14 +128,33 @@ def refit():
                 published_hashes=[fingerprint(qa),fingerprint(qb)]),source.native.calls
 
 
+@torch.inference_mode()
+def matched_refits():
+    ids=origins("validation")[::2];h=load_block(ids,0);rows=[];calls=0
+    for kind in ("RESET","CARRY"):
+        name=ck_name("unobserved",kind,337,32);old=OUT/"pilots"/(kind+"-337-original65.pt")
+        if not old.exists():continue
+        net=Predictor("unobserved",name,337);net.reset(h);new=[net.issue() for _ in range(9)]
+        ck=torch.load(old,map_location="cpu")
+        diff=max(float((v.cpu()-ck["weights"][k]).abs().max()) for k,v in net.head.state_dict().items())
+        net.head.load_state_dict(ck["weights"]);net.reset(h);original=[net.issue() for _ in range(9)]
+        for j,(a,b) in enumerate(zip(new,original)):
+            y=load_block(ids,j+1)
+            rows.append(dict(kind=kind,step=65,block=j+1,parameter_max_diff=diff,physical_max_diff=float((a-b).abs().max()),
+                 physical_rms_diff=float((a-b).square().mean().sqrt()),original_mse=float((b-y).square().mean()),refit_mse=float((a-y).square().mean())))
+        calls+=net.native.calls
+    return rows,calls
+
+
 def main(phase):
     roles=["validation","calibration"]
     if phase=="final":verify();roles+=["cylinder","test"]
-    with job("AUDIT-"+phase,"source","audit",dict(phase=phase),70) as cost:
+    with job("AUDIT-"+phase,"source","audit",dict(phase=phase),100) as cost:
         checks=arrays(roles);release,calls=release_and_replay(phase)
         if phase=="source":
             grad,g=gradients();repeat,r=refit();calls+=g+r
-            checks.update(conditional_gradient=grad,refit=repeat)
+            comparison,n=matched_refits();calls+=n
+            checks.update(conditional_gradient=grad,refit=repeat,matched_closed_loop_refits=comparison)
         dest=OUT/f"audit-{phase}.json";write(dest,dict(**checks,release=release))
         cost.update(result=dest.name,calls=calls)
 if __name__=="__main__":
