@@ -87,7 +87,7 @@ def coordinates():
     from .regional import Regional
     from .model import observed
     h,b,_,_=panel("validation");x=h[:2].double()
-    haar=Regional("RSHRINK").haar.double()
+    haar=Regional("RSHRINK").haar.to(x)
     block=x.unflatten(2,(5,4));co=torch.einsum("nctkyx,lk->nctlyx",block,haar)
     restored=torch.einsum("nctlyx,lk->nctkyx",co,haar).reshape_as(x)
     flip=block.flip(3).reshape_as(x)
@@ -167,10 +167,11 @@ def main(phase):
     roles=["validation","calibration"]
     if phase=="final":verify();roles+=["cylinder","test"]
     with job("AUDIT-"+phase,"source","audit",dict(phase=phase),100) as cost:
-        checks=arrays(roles);release,calls=release_and_replay(phase)
+        checks=arrays(roles);release,calls=release_and_replay(phase);cost["calls"]=calls
         if phase=="source":
-            grad,g=gradients();repeat,r=refit();calls+=g+r
-            comparison,n=matched_refits();calls+=n
+            grad,g=gradients();calls+=g;cost["calls"]=calls
+            repeat,r=refit();calls+=r;cost["calls"]=calls
+            comparison,n=matched_refits();calls+=n;cost["calls"]=calls
             checks.update(conditional_gradient=grad,refit=repeat,matched_closed_loop_refits=comparison,coordinates=coordinates())
         dest=OUT/f"audit-{phase}.json";write(dest,dict(**checks,release=release))
         cost.update(result=dest.name,calls=calls)
