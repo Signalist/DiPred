@@ -11,11 +11,12 @@ class Predictor:
     def __init__(self,task,name,seed,mode="normal"):
         if task not in ("short","unobserved","lttta"):raise ValueError(task)
         self.task=task;self.mode=mode;self.name=name;self.native=DifferentiableNative()
-        self.base=Foundation(task,SEEDS[seed],self.native);self.head=None
+        self.base=Foundation(task,SEEDS[seed],self.native);self.head=None;self.direct=False
         if name!="REF":
             ck=torch.load(MODELS/(name+".pt"),map_location="cpu");cfg=ck["config"]
             assert ck["seed"]==seed and ck["simple_seed"]==SEEDS[seed] and ck["source_sha"]==sha(SRC)
             if cfg["task"]!=task and not (cfg["task"]=="direct" and task in ("short","lttta")):raise ValueError(cfg["task"])
+            self.direct=cfg["task"]=="direct"
             head=Regional(cfg["kind"]) if cfg["kind"] in ("RPOOL","RFULL","RTIED") else Closure(cfg["kind"],cfg["width"])
             self.head=head.cuda().eval().requires_grad_(False)
             self.head.load_state_dict(ck["weights"])
@@ -31,6 +32,7 @@ class Predictor:
         if self.h is None or self.j>=(1 if self.task=="short" else 9) or self.pending is not None:raise RuntimeError("Invalid issue sequence")
         p,b,tile=self.base.issue(self.initial,self.h,self.j,self.prior,b)
         if self.head is not None:
+            if self.direct:self.z=self.anchor=self.scale=None
             p,self.z,self.anchor,self.scale,self.diag=self.head.correct(self.h,b,p,self.z,self.anchor,self.scale,self.mode)
         if not torch.isfinite(p).all():raise FloatingPointError((self.name,self.j))
         self.j+=1
