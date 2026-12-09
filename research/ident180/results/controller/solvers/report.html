@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Codex Autoresearch Report - Improve B under fixed domain, absolute and terminal protections: solvers</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #647084; --line: #d7dde7; --panel: #f6f8fb; --blue: #2563eb; --green: #15803d; --red: #b42318; --amber: #a15c00; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5; letter-spacing: 0; }
+    header { border-bottom: 1px solid var(--line); background: #f9fafc; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .header-inner { padding: 34px 0 30px; }
+    .product { margin: 0 0 8px; color: var(--blue); font-size: 13px; font-weight: 700; }
+    h1 { max-width: 900px; margin: 0; font-size: 30px; line-height: 1.2; font-weight: 720; overflow-wrap: anywhere; }
+    .header-meta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; color: var(--muted); }
+    .status { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 9px; border: 1px solid currentColor; border-radius: 4px; font-weight: 700; }
+    .status.complete { color: var(--green); background: #f0fdf4; } .status.error { color: var(--red); background: #fef3f2; }
+    .status.blocked, .status.stopped { color: var(--amber); background: #fff8e7; } .status.active { color: var(--blue); background: #eff6ff; }
+    main { padding: 28px 0 44px; }
+    section { margin-top: 34px; } section:first-child { margin-top: 0; }
+    h2 { margin: 0 0 14px; font-size: 18px; line-height: 1.3; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+    .summary-grid > div { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    dt { color: var(--muted); font-size: 12px; } dd { margin: 5px 0 0; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .chart-shell { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 4px; overflow: hidden; background: #fff; }
+    .metric-chart { display: block; width: 100%; height: auto; aspect-ratio: 24 / 7; }
+    .grid-line { stroke: #e7ebf1; stroke-width: 1; } .axis-line { stroke: #8993a4; stroke-width: 1; }
+    .target-line { stroke: #a15c00; stroke-width: 1.5; stroke-dasharray: 6 5; } .target-label { fill: #815000; font-size: 12px; }
+    .retained-line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .retained-point { fill: #fff; stroke: var(--blue); stroke-width: 3; } .trial-point { stroke-width: 2; }
+    .trial-point.keep { fill: #dcfce7; stroke: var(--green); } .trial-point.discard { fill: #fee4e2; stroke: var(--red); }
+    .axis-label, .legend text { fill: var(--muted); font-size: 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+    table { width: 100%; min-width: 1060px; border-collapse: collapse; background: #fff; }
+    th { padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); color: #485468; font-size: 12px; text-align: left; font-weight: 700; }
+    td { padding: 11px 12px; border-bottom: 1px solid #e8ecf2; vertical-align: top; } tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafcff; } .numeric { text-align: right; font-variant-numeric: tabular-nums; } .retained { font-weight: 700; }
+    .description { min-width: 240px; max-width: 420px; overflow-wrap: anywhere; } .time { white-space: nowrap; color: var(--muted); font-size: 12px; }
+    .event-label { display: inline-block; min-width: 66px; padding: 2px 6px; border-radius: 4px; background: #edf1f6; color: #465268; font-size: 12px; font-weight: 700; text-align: center; }
+    .event-label.keep, .event-label.complete { color: var(--green); background: #e9f8ee; } .event-label.discard, .event-label.crash, .event-label.error { color: var(--red); background: #fdf0ef; }
+    .event-label.blocked, .event-label.stopped { color: var(--amber); background: #fff4d8; } .event-label.resumed { color: var(--blue); background: #eaf2ff; }
+    code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 12px; overflow-wrap: anywhere; }
+    a { color: #175cd3; text-decoration-thickness: 1px; text-underline-offset: 2px; } .muted { color: #8a94a5; } .commit-separator { margin-left: 5px; color: var(--muted); font-size: 11px; }
+    .config { display: grid; grid-template-columns: 160px minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+    .config dt, .config dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; } .config dd { font-weight: 500; overflow-wrap: anywhere; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) { .wrap { width: min(100% - 24px, 1180px); } .header-inner { padding: 24px 0; } h1 { font-size: 24px; } .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .config { grid-template-columns: 1fr; } .config dt { padding-bottom: 2px; border-bottom: 0; } .config dd { padding-top: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <p class="product">CODEX AUTORESEARCH</p>
+      <h1>Improve B under fixed domain, absolute and terminal protections: solvers</h1>
+      <div class="header-meta">
+        <span class="status stopped">stopped</span>
+        <span>Run <code>755b67b655a7</code></span>
+        <span>foreground</span>
+        <span>research/ident180</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Run summary</h2>
+      <dl class="summary-grid">
+        <div><dt>Baseline</dt><dd>1</dd></div>
+        <div><dt>Current</dt><dd>1</dd></div>
+        <div><dt>Target</dt><dd>0.95</dd></div>
+        <div><dt>Iterations</dt><dd>11</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="trajectory-heading">
+      <h2 id="trajectory-heading">Metric trajectory</h2>
+      <div class="chart-shell"><svg class="metric-chart" viewBox="0 0 960 280" role="img" aria-label="Retained and trial metric trajectory">
+  <line class="grid-line" x1="72.00" y1="28.00" x2="936.00" y2="28.00" /><line class="grid-line" x1="72.00" y1="77.00" x2="936.00" y2="77.00" /><line class="grid-line" x1="72.00" y1="126.00" x2="936.00" y2="126.00" /><line class="grid-line" x1="72.00" y1="175.00" x2="936.00" y2="175.00" /><line class="grid-line" x1="72.00" y1="224.00" x2="936.00" y2="224.00" />
+  <line class="axis-line" x1="72.00" y1="224.00" x2="936.00" y2="224.00" />
+  <line class="target-line" x1="72.00" y1="210.48" x2="936.00" y2="210.48" />
+  <polyline class="retained-line" points="72.00,165.78 150.55,165.78 229.09,165.78 307.64,165.78 386.18,165.78 464.73,165.78 543.27,165.78 621.82,165.78 700.36,165.78 778.91,165.78 857.45,165.78 936.00,165.78" />
+  <circle class="trial-point discard" cx="150.55" cy="41.52" r="6"><title>Iteration 1: 1.1389832610040016 (discard)</title></circle><circle class="trial-point discard" cx="229.09" cy="108.90" r="6"><title>Iteration 2: 1.0636223638634241 (discard)</title></circle><circle class="trial-point discard" cx="307.64" cy="117.67" r="6"><title>Iteration 3: 1.053812462495624 (discard)</title></circle><circle class="trial-point discard" cx="386.18" cy="116.13" r="6"><title>Iteration 4: 1.0555308759706634 (discard)</title></circle><circle class="trial-point discard" cx="464.73" cy="142.21" r="6"><title>Iteration 5: 1.0263611278159395 (discard)</title></circle><circle class="trial-point discard" cx="543.27" cy="167.47" r="6"><title>Iteration 6: 0.9981066636959426 (discard)</title></circle><circle class="trial-point discard" cx="621.82" cy="169.73" r="6"><title>Iteration 7: 0.995580208961614 (discard)</title></circle><circle class="trial-point discard" cx="700.36" cy="176.01" r="6"><title>Iteration 8: 0.9885566001439362 (discard)</title></circle><circle class="trial-point discard" cx="778.91" cy="118.48" r="6"><title>Iteration 9: 1.0528992960615842 (discard)</title></circle><circle class="trial-point discard" cx="857.45" cy="164.44" r="6"><title>Iteration 10: 1.00149545288543 (discard)</title></circle><circle class="trial-point discard" cx="936.00" cy="120.36" r="6"><title>Iteration 11: 1.0508036200699875 (discard)</title></circle>
+  <circle class="retained-point" cx="72.00" cy="165.78" r="4"><title>Iteration 0: 1 retained</title></circle><circle class="retained-point" cx="150.55" cy="165.78" r="4"><title>Iteration 1: 1 retained</title></circle><circle class="retained-point" cx="229.09" cy="165.78" r="4"><title>Iteration 2: 1 retained</title></circle><circle class="retained-point" cx="307.64" cy="165.78" r="4"><title>Iteration 3: 1 retained</title></circle><circle class="retained-point" cx="386.18" cy="165.78" r="4"><title>Iteration 4: 1 retained</title></circle><circle class="retained-point" cx="464.73" cy="165.78" r="4"><title>Iteration 5: 1 retained</title></circle><circle class="retained-point" cx="543.27" cy="165.78" r="4"><title>Iteration 6: 1 retained</title></circle><circle class="retained-point" cx="621.82" cy="165.78" r="4"><title>Iteration 7: 1 retained</title></circle><circle class="retained-point" cx="700.36" cy="165.78" r="4"><title>Iteration 8: 1 retained</title></circle><circle class="retained-point" cx="778.91" cy="165.78" r="4"><title>Iteration 9: 1 retained</title></circle><circle class="retained-point" cx="857.45" cy="165.78" r="4"><title>Iteration 10: 1 retained</title></circle><circle class="retained-point" cx="936.00" cy="165.78" r="4"><title>Iteration 11: 1 retained</title></circle>
+  <text class="axis-label" x="60.00" y="45.52" text-anchor="end">1.1389832610040016</text>
+  <text class="axis-label" x="60.00" y="214.48" text-anchor="end">0.95</text>
+  <text class="target-label" x="80.00" y="202.48">Target 0.95</text>
+  <text class="axis-label" x="72.00" y="250.00">0</text>
+  <text class="axis-label" x="936.00" y="250.00" text-anchor="end">11</text>
+  <g class="legend" transform="translate(650 252)">
+    <line class="retained-line" x1="0" y1="0" x2="24" y2="0" /><text x="32" y="4">Retained</text>
+    <circle class="trial-point keep" cx="122" cy="0" r="5" /><text x="134" y="4">Keep</text>
+    <circle class="trial-point discard" cx="200" cy="0" r="5" /><text x="212" y="4">Discard</text>
+  </g>
+</svg></div>
+    </section>
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">Experiment history</h2>
+      <div class="table-wrap" role="region" aria-label="Experiment history table" tabindex="0">
+        <table>
+          <thead><tr><th>Iter</th><th>Event</th><th>Previous</th><th>Trial</th><th>Retained</th><th>Description</th><th>Commits</th><th>Logs</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="numeric">0</td>
+              <td><span class="event-label baseline">baseline</span></td>
+              <td class="numeric">-</td>
+              <td class="numeric">-</td>
+              <td class="numeric retained">1</td>
+              <td class="description">Initial measurement</td>
+              <td><span class="muted">-</span></td>
+              <td><a href="logs/0000-baseline-verify.json">verify</a> / <a href="logs/0000-baseline-guard.json">guard</a></td>
+              <td class="time">2026-12-09T04:00:33Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">1</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.1389832610040016</td>
+              <td class="numeric retained">1</td>
+              <td class="description">frozen</td>
+              <td><code title="77af94034ef31607a9dd6682f25a93b199ceedff">77af9403</code> <span class="commit-separator">revert</span> <code title="eb32547a6be63d4cedd41bb45bab583707c2a7f6">eb32547a</code></td>
+              <td><a href="logs/0001-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:01:11Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">2</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.0636223638634241</td>
+              <td class="numeric retained">1</td>
+              <td class="description">last</td>
+              <td><code title="fc9763fd14efa441581309640b7de355c3759400">fc9763fd</code> <span class="commit-separator">revert</span> <code title="7ea5af1c5d4643b8c7f2709f8033328ab94cf441">7ea5af1c</code></td>
+              <td><a href="logs/0002-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:02:29Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">3</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.053812462495624</td>
+              <td class="numeric retained">1</td>
+              <td class="description">prefix</td>
+              <td><code title="1670028fcb4e20a0d664ede2b46832c0a6752273">1670028f</code> <span class="commit-separator">revert</span> <code title="34c1d5868edd80e74cf92f264e4975faee3a4294">34c1d586</code></td>
+              <td><a href="logs/0003-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:03:30Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">4</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.0555308759706634</td>
+              <td class="numeric retained">1</td>
+              <td class="description">window</td>
+              <td><code title="7108e98b4c844171694a1379368f1785c636b9a8">7108e98b</code> <span class="commit-separator">revert</span> <code title="105b55caab66a224ffe93e68df0b569445d39feb">105b55ca</code></td>
+              <td><a href="logs/0004-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:04:31Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">5</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.0263611278159395</td>
+              <td class="numeric retained">1</td>
+              <td class="description">prefix_half</td>
+              <td><code title="f3cecd3bff08914cf93a706f47aade17dbfcf703">f3cecd3b</code> <span class="commit-separator">revert</span> <code title="952ed5cbe45a92f6995a243752024e7528c36b31">952ed5cb</code></td>
+              <td><a href="logs/0005-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:05:27Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">6</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">0.9981066636959426</td>
+              <td class="numeric retained">1</td>
+              <td class="description">prefix_two</td>
+              <td><code title="960fa97a0494b760c20e1d341035bb54801cb0c7">960fa97a</code> <span class="commit-separator">revert</span> <code title="bc5193d0776ec9b224a0b83e3176df4a80d9bd8e">bc5193d0</code></td>
+              <td><a href="logs/0006-verify.json">verify</a> / <a href="logs/0006-guard.json">guard</a></td>
+              <td class="time">2026-12-09T04:06:28Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">7</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">0.995580208961614</td>
+              <td class="numeric retained">1</td>
+              <td class="description">prefix_warm</td>
+              <td><code title="716bb07736cd050e0784cfc1a7f72d050578535f">716bb077</code> <span class="commit-separator">revert</span> <code title="8ba760315d93a2f04b0966f1f81e15b3f2d46815">8ba76031</code></td>
+              <td><a href="logs/0007-verify.json">verify</a> / <a href="logs/0007-guard.json">guard</a></td>
+              <td class="time">2026-12-09T04:07:27Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">8</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">0.9885566001439362</td>
+              <td class="numeric retained">1</td>
+              <td class="description">exact</td>
+              <td><code title="24dca359ce1a717d8a92536b7ec03882acf33f5b">24dca359</code> <span class="commit-separator">revert</span> <code title="920ceb43becddc4b2e7ed315d31e313346247a5b">920ceb43</code></td>
+              <td><a href="logs/0008-verify.json">verify</a> / <a href="logs/0008-guard.json">guard</a></td>
+              <td class="time">2026-12-09T04:08:30Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">9</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.0528992960615842</td>
+              <td class="numeric retained">1</td>
+              <td class="description">last_exact</td>
+              <td><code title="bd741a1aa697bf4cc0758d7ed8a970a2d54a862e">bd741a1a</code> <span class="commit-separator">revert</span> <code title="851036600352d007b93ae0384251c87d4e6a0724">85103660</code></td>
+              <td><a href="logs/0009-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:09:29Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">10</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.00149545288543</td>
+              <td class="numeric retained">1</td>
+              <td class="description">repeat2</td>
+              <td><code title="41457caa219b5f356218aba43df8bd954d4847dd">41457caa</code> <span class="commit-separator">revert</span> <code title="282c7b5032b5194e6172fd02d347dfa63bbc7c77">282c7b50</code></td>
+              <td><a href="logs/0010-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:10:31Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">11</td>
+              <td><span class="event-label discard">discard</span></td>
+              <td class="numeric">1</td>
+              <td class="numeric">1.0508036200699875</td>
+              <td class="numeric retained">1</td>
+              <td class="description">duplicate_exact</td>
+              <td><code title="1d531c5d976de63233baba088be682cf962764dd">1d531c5d</code> <span class="commit-separator">revert</span> <code title="9d2ed50960cacd08da7bba1c9e81395a4fe234d4">9d2ed509</code></td>
+              <td><a href="logs/0011-verify.json">verify</a></td>
+              <td class="time">2026-12-09T04:11:29Z</td>
+            </tr>
+            <tr>
+              <td class="numeric">11</td>
+              <td><span class="event-label stopped">stopped</span></td>
+              <td class="numeric">-</td>
+              <td class="numeric">-</td>
+              <td class="numeric retained">1</td>
+              <td class="description">configured iteration limit reached</td>
+              <td><span class="muted">-</span></td>
+              <td><span class="muted">-</span></td>
+              <td class="time">2026-12-09T04:11:29Z</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="config-heading">
+      <h2 id="config-heading">Configuration</h2>
+      <dl class="config">
+        <dt>Metric</dt><dd>J (lower is better)</dd>
+        <dt>Scope</dt><dd><code>research/ident180/candidates/B</code></dd>
+        <dt>Verify</dt><dd><code>OPENBLAS_NUM_THREADS=1 python -B -m research.ident180.score measure B</code></dd>
+        <dt>Guard</dt><dd><code>OPENBLAS_NUM_THREADS=1 python -B -m research.ident180.score guard B</code></dd>
+        <dt>Iteration limit</dt><dd>11</dd>
+      </dl>
+    </section>
+    <footer>Generated 2026-12-09T04:11:29Z from validated <code>run.json</code> and <code>events.jsonl</code>.</footer>
+  </main>
+</body>
+</html>
