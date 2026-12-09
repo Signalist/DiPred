@@ -668,3 +668,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归一化输入留作迁移对照，转向方向表示
 
 保留已复验的实测细尺度模型。观测尺度移位和输出再缩放说明其无法单独解决数值失配。下一阶段优先检验低能耗的方向表示及其跨工况稳定性。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)
+
+## 归档速度梯度符号路线，保留细尺度跨介质开发结果
+
+把旧冻结混合结果拆成正交分量后，粗尺度在数值面板的统一损失可以直接量化。独立三种子重训验证细尺度约束的作用。保持有符号回测的等能量负结果和数值线性的实际竞争结果。新的判断应锁定相同历史锚点，检验 Native 明确输入能否带来独立净收益。继续封存独立原件。 [证据和复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)

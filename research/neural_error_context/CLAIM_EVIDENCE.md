@@ -770,3 +770,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 局部输入尺度能缓解但不能消除数值迁移损失
 
 仅用 20 帧观测估计的局部尺度使固定实测头在四个既有数值面板相对全局尺度少错 1.67%–2.89%，但相对各自真实强点仍多错 5.98%–8.33%。再按局部尺度缩放输出相对全局版本多错 1.70%–1.99%。原实测使用局部输入的整窗改善为 2.41%。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)
+
+观测速度梯度坐标内，幅值、错位和观测运动经过逐帧等能量比较后，有符号回测在实测与四个数值开发面板没有稳定优势。旧混合神经头的粗校正在四个数值面板分别增加 0.34%–0.61% 的强点物理误差。固定相同参照、训练窗及参数量后，三种子细尺度重训在四个面板都优于全尺度头，相对冻结强点有 0.09%–0.90% 改善；三个面板的原件区间高于零。实测相对冻结强点改善 2.97%，首帧仍回退 2.06%。数值上未建立相对线性细尺度读出的优势。真实同源 SimpleRes 与近容量对照已重训并复放。 [统一结果及线性归因](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)

@@ -824,3 +824,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 在混合训练参照上分离方向与尺度
 
 四个已有时距数值面板的局部归一化和物理复放均存档。下一项可以先固定真实强场和输出能量，在观察可得的局部速度梯度坐标中比对有符号、幅值以及错位的短回测，并同时保留混合细尺度头作强基准。 [真实逐帧、各尺度消融及复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_local_scale/RESULTS.md)
+
+## 用同一纯历史强锚点识别 Native 的真正增量
+
+冻结细尺度头的输出分带与训练协议。在实测及四个数值开发面板各自使用严格组外的纯历史强锚点。重训同容量的纯历史细尺度头与显式 Native 查询细尺度头，保持相同输入身份和训练预算，分别与固定强点上的完整细尺度头及笛卡尔读出配对比较。逐帧检查首段与末段，优先保留真实的后程收益。只有数值强线性/纯历史竞争、首帧退化与不可替代的 Native 增益有稳定证据，再冻结候选并开启独立确认。 [三种子与输入归因](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)

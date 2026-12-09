@@ -1,0 +1,15 @@
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/ablate_cartesian.py", line 166, in <module>
+    run()
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/ablate_cartesian.py", line 117, in run
+    torch.testing.assert_close(estimate["full_cartesian"],replay,atol=2e-6,rtol=6e-6)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 83 / 983040 (0.0%)
+Greatest absolute difference: 2.6971101760864258e-06 at index (7, 0, 19, 17, 16) (up to 2e-06 allowed)
+Greatest relative difference: 0.0016771511831995141 at index (7, 0, 11, 18, 8) (up to 6e-06 allowed)

@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/ablate_cartesian.py", line 163, in <module>
+    run()
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/ablate_cartesian.py", line 99, in run
+    torch.testing.assert_close(coeff["full_cartesian"],full,atol=9e-6,rtol=9e-5)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 1 / 150 (0.7%)
+Greatest absolute difference: 1.2745149433612823e-05 at index (1, 28) (up to 9e-06 allowed)
+Greatest relative difference: 0.0014396766035035954 at index (1, 28) (up to 9e-05 allowed)
