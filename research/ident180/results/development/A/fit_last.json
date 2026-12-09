@@ -1,0 +1,33 @@
+{
+  "name": "fit_last",
+  "task": "A",
+  "J": 1.0737746311529734,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.001163845061881448,
+      "cylinder": 0.002787131409324528,
+      "historical": 0.0002653845932039836
+    },
+    "tail": {
+      "controlled_cylinder": 0.001278955168039388,
+      "cylinder": 0.00336788793664966,
+      "historical": 0.0002879758646781526
+    }
+  },
+  "ratios": {
+    "historical": 0.9758869942421676,
+    "cylinder": 1.197865901950002,
+    "controlled_cylinder": 1.0475709972667502
+  },
+  "worst": 1.197865901950002,
+  "physical_mse": 0.0014054536881366534,
+  "absolute_ratio": 1.1365824754926317,
+  "tail_ratio": 1.104077554512066,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": false,
+    "target": false
+  }
+}

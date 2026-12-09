@@ -1,0 +1,33 @@
+{
+  "name": "A2-spectral",
+  "task": "A",
+  "J": 1.0,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0011109939707361813,
+      "cylinder": 0.0023267474303988165,
+      "historical": 0.0002719419305409127
+    },
+    "tail": {
+      "controlled_cylinder": 0.0013414281741170378,
+      "cylinder": 0.002844539115437819,
+      "historical": 0.0002836634435400167
+    }
+  },
+  "ratios": {
+    "historical": 1.0,
+    "cylinder": 1.0,
+    "controlled_cylinder": 1.0
+  },
+  "worst": 1.0,
+  "physical_mse": 0.0012365611105586369,
+  "absolute_ratio": 1.0,
+  "tail_ratio": 1.0000000000000324,
+  "gate": {
+    "finite": true,
+    "domain": true,
+    "absolute": true,
+    "tail": true,
+    "target": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "B3_seq",
+  "task": "B",
+  "J": 1.0569653778641863,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0004039680110083767,
+      "cylinder": 0.000978349341213243,
+      "historical": 0.000137808958416634
+    },
+    "tail": {
+      "controlled_cylinder": 0.00035828811157268616,
+      "cylinder": 0.0009317397149781339,
+      "historical": 0.00013237677610408895
+    }
+  },
+  "ratios": {
+    "historical": 1.0296243635949234,
+    "cylinder": 1.1226854796755352,
+    "controlled_cylinder": 1.0185862903221004
+  },
+  "worst": 1.1226854796755352,
+  "physical_mse": 0.0005067087702127512,
+  "absolute_ratio": 1.084350411799954,
+  "tail_ratio": 1.0819499756259547,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

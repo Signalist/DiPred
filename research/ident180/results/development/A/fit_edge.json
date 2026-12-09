@@ -1,0 +1,33 @@
+{
+  "name": "fit_edge",
+  "task": "A",
+  "J": 1.2371561872881995,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0013321483563957027,
+      "cylinder": 0.0033747537578448666,
+      "historical": 0.000288800085249193
+    },
+    "tail": {
+      "controlled_cylinder": 0.0015611753231787888,
+      "cylinder": 0.004626704015975937,
+      "historical": 0.0002885385776575914
+    }
+  },
+  "ratios": {
+    "historical": 1.0619917446152867,
+    "cylinder": 1.4504168839960496,
+    "controlled_cylinder": 1.1990599332532625
+  },
+  "worst": 1.4504168839960496,
+  "physical_mse": 0.0016652340664965876,
+  "absolute_ratio": 1.346665403171454,
+  "tail_ratio": 1.448982769171204,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": false,
+    "target": false
+  }
+}

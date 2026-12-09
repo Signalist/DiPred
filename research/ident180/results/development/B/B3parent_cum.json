@@ -1,0 +1,33 @@
+{
+  "name": "B3parent_cum",
+  "task": "B",
+  "J": 1.0294282615364672,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0003813766286491531,
+      "cylinder": 0.0008977025382696899,
+      "historical": 0.00014676263513666794
+    },
+    "tail": {
+      "controlled_cylinder": 0.0003865747567763597,
+      "cylinder": 0.0008117704998168443,
+      "historical": 0.00013402068260139952
+    }
+  },
+  "ratios": {
+    "historical": 1.096520767142422,
+    "cylinder": 1.0301408324489094,
+    "controlled_cylinder": 0.9616231850180702
+  },
+  "worst": 1.096520767142422,
+  "physical_mse": 0.0004752806006851703,
+  "absolute_ratio": 1.017094523264529,
+  "tail_ratio": 1.013462198270312,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

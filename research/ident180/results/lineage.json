@@ -1,0 +1,662 @@
+[
+  {
+    "task": "A",
+    "node": "fit_zero",
+    "run": "anchor",
+    "trial": "8992b49f337f68fc95ea1b51ae8324ddb9ed013e",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2543488936339016,
+    "seconds": 8.809288,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_global",
+    "run": "anchor",
+    "trial": "043d1cadb2a68ed5aca3944b833b400ea52f52b3",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2077343119868944,
+    "seconds": 8.832923,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_edge",
+    "run": "anchor",
+    "trial": "e9725d3f85c49eb8d8b7b8df302a3f86e0a6f67a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.2371561872881995,
+    "seconds": 9.760039,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_interior",
+    "run": "anchor",
+    "trial": "4dad48ea4744857bb7079303897a33db1e0b9c22",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0497491438222077,
+    "seconds": 8.777844,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_mean",
+    "run": "anchor",
+    "trial": "8aec5be59ea64c81406a758736ce488ee206b67d",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0345403073622335,
+    "seconds": 8.67984,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_last",
+    "run": "anchor",
+    "trial": "a361285523fea8bd4c326bd53c689d476e72abab",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0737746311529734,
+    "seconds": 8.195841,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_anomaly",
+    "run": "anchor",
+    "trial": "216f67a7edb8fa820125ce962921e524e7202290",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.210989857709894,
+    "seconds": 8.239742,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_shuffle",
+    "run": "anchor",
+    "trial": "9e92a8aa5abea38495a91cff8d357dc8735031fd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0423545727557517,
+    "seconds": 8.397168,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "fit_full",
+    "run": "anchor",
+    "trial": "81a8fb611be528f38385c0275e2f567433053fb8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0671507974692236,
+    "seconds": 7.670119,
+    "evidence": "results/controller/anchor/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": false,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prior_support",
+    "run": "learn",
+    "trial": "b7c2f6c6f25a4bcbfa6b2c9fed613a66d7663c8d",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9969580433161989,
+    "seconds": 16.86256,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prior_next",
+    "run": "learn",
+    "trial": "1180b152c497b282e42104d9afda21e74b4cf020",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.979082369067323,
+    "seconds": 12.025996,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "basis_support",
+    "run": "learn",
+    "trial": "222a00f010d0c65b6609f10fdc47a5a70c4ef957",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.992040784447747,
+    "seconds": 26.583671,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "basis_next",
+    "run": "learn",
+    "trial": "5e6fae8fedf56828c75b9eea469449b073369165",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.993338414633941,
+    "seconds": 26.10776,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "basis_next_frozen",
+    "run": "learn",
+    "trial": "930ccbd570a8147962da5c1c2dc29270710f514a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1343229869999636,
+    "seconds": 28.635732,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "basis_direct",
+    "run": "learn",
+    "trial": "fc229618855078037adb22213d86cf732f3d1ba2",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1310131982089087,
+    "seconds": 26.472508,
+    "evidence": "results/controller/learn/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "B3_frozen",
+    "run": "parents",
+    "trial": "2b12c22fd2d0a8333f2b472dca9a331604dfcdb4",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1732412758294304,
+    "seconds": 44.492101,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "B3_original",
+    "run": "parents",
+    "trial": "5d7d1f359411db94e201ea4f46bb36b2f22dc24a",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1660257132434992,
+    "seconds": 46.394658,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "B3_seq",
+    "run": "parents",
+    "trial": "87f2002bf757d0540c7956eed0db1e2a898cfb3f",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0569653778641863,
+    "seconds": 48.546163,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "B3parent_frozen",
+    "run": "parents",
+    "trial": "c26eb51065c7e685e96e0a778f3d774cbf5f1b76",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1291182830486617,
+    "seconds": 58.051281,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "B3parent_cum",
+    "run": "parents",
+    "trial": "e6e1d12610bdc65d59f04b2fc6ff2b8256ddeb7f",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0294282615364672,
+    "seconds": 60.343036,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "shared_frozen",
+    "run": "parents",
+    "trial": "a4a775bcb12096e1dff7d58d1e3c637fa8d496fa",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1436687446169913,
+    "seconds": 36.253286,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "shared_cum",
+    "run": "parents",
+    "trial": "f58ea7476e110aa6bbf554de046cb5f7bc3241f8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0106965477076368,
+    "seconds": 33.095057,
+    "evidence": "results/controller/parents/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "frozen",
+    "run": "solvers",
+    "trial": "77af94034ef31607a9dd6682f25a93b199ceedff",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.1389832610040016,
+    "seconds": 37.824388,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "last",
+    "run": "solvers",
+    "trial": "fc9763fd14efa441581309640b7de355c3759400",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0636223638634241,
+    "seconds": 45.539013,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prefix",
+    "run": "solvers",
+    "trial": "1670028fcb4e20a0d664ede2b46832c0a6752273",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.053812462495624,
+    "seconds": 59.509272,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "window",
+    "run": "solvers",
+    "trial": "7108e98b4c844171694a1379368f1785c636b9a8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0555308759706634,
+    "seconds": 60.273944,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prefix_half",
+    "run": "solvers",
+    "trial": "f3cecd3bff08914cf93a706f47aade17dbfcf703",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0263611278159395,
+    "seconds": 55.069925,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prefix_two",
+    "run": "solvers",
+    "trial": "960fa97a0494b760c20e1d341035bb54801cb0c7",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9981066636959426,
+    "seconds": 57.894839,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "prefix_warm",
+    "run": "solvers",
+    "trial": "716bb07736cd050e0784cfc1a7f72d050578535f",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.995580208961614,
+    "seconds": 55.887358,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "exact",
+    "run": "solvers",
+    "trial": "24dca359ce1a717d8a92536b7ec03882acf33f5b",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9885566001439362,
+    "seconds": 59.246244,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": true,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "last_exact",
+    "run": "solvers",
+    "trial": "bd741a1aa697bf4cc0758d7ed8a970a2d54a862e",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0528992960615842,
+    "seconds": 58.809898,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "repeat2",
+    "run": "solvers",
+    "trial": "41457caa219b5f356218aba43df8bd954d4847dd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.00149545288543,
+    "seconds": 60.810493,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "B",
+    "node": "duplicate_exact",
+    "run": "solvers",
+    "trial": "1d531c5d976de63233baba088be682cf962764dd",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0508036200699875,
+    "seconds": 56.584069,
+    "evidence": "results/controller/solvers/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": false,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "state_current",
+    "run": "state",
+    "trial": "39b995285272e91a4c5f85079ef6c9a4e390b53b",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.0068049264672487,
+    "seconds": 9.299044,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "state_mean",
+    "run": "state",
+    "trial": "17a88876162ba30c74677406f2af0aefc69d7fa8",
+    "outcome": "discard",
+    "guard": "not_run",
+    "J": 1.00156981655354,
+    "seconds": 9.450927,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "A",
+    "node": "state_order",
+    "run": "state",
+    "trial": "15f2fa25bc41009d99a233da3211a80efde2b791",
+    "outcome": "discard",
+    "guard": "fail",
+    "J": 0.9993493293485466,
+    "seconds": 9.925666,
+    "evidence": "results/controller/state/events.jsonl",
+    "gate": {
+      "finite": true,
+      "domain": true,
+      "absolute": false,
+      "tail": true,
+      "target": false
+    }
+  },
+  {
+    "task": "mechanism",
+    "node": "exact",
+    "run": "stats",
+    "trial": "8a1edbb0940e4711759742a996adee7b0952d612",
+    "outcome": "keep",
+    "guard": "pass",
+    "J": 0.0,
+    "seconds": 14.415518,
+    "evidence": "results/controller/stats/events.jsonl",
+    "gate": null
+  }
+]

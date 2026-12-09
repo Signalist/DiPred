@@ -1,0 +1,33 @@
+{
+  "name": "fit_interior",
+  "task": "A",
+  "J": 1.0497491438222077,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0011656979507380803,
+      "cylinder": 0.002591322796584718,
+      "historical": 0.00026821585421136297
+    },
+    "tail": {
+      "controlled_cylinder": 0.0013487203825445927,
+      "cylinder": 0.003117951788831516,
+      "historical": 0.0002903179094448053
+    }
+  },
+  "ratios": {
+    "historical": 0.9862982647724156,
+    "cylinder": 1.1137103936289947,
+    "controlled_cylinder": 1.0492387730652133
+  },
+  "worst": 1.1137103936289947,
+  "physical_mse": 0.0013417455338447205,
+  "absolute_ratio": 1.0850620502197137,
+  "tail_ratio": 1.064291518670318,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": false,
+    "target": false
+  }
+}

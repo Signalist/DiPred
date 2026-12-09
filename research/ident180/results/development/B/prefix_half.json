@@ -1,0 +1,33 @@
+{
+  "name": "prefix_half",
+  "task": "B",
+  "J": 1.0263611278159395,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.00040257340830267973,
+      "cylinder": 0.0008882938399016935,
+      "historical": 0.00013982265195846278
+    },
+    "tail": {
+      "controlled_cylinder": 0.0004094579603165034,
+      "cylinder": 0.0008573440759828102,
+      "historical": 0.00012951718934991696
+    }
+  },
+  "ratios": {
+    "historical": 1.0446694517757102,
+    "cylinder": 1.0193440663088134,
+    "controlled_cylinder": 1.0150698653632944
+  },
+  "worst": 1.0446694517757102,
+  "physical_mse": 0.000476896633387612,
+  "absolute_ratio": 1.0205528129752814,
+  "tail_ratio": 1.0621081718502856,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

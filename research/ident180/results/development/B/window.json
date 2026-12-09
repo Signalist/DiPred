@@ -1,0 +1,33 @@
+{
+  "name": "window",
+  "task": "B",
+  "J": 1.0555308759706634,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.00040979369375182496,
+      "cylinder": 0.0009034364366835467,
+      "historical": 0.00014677277136463185
+    },
+    "tail": {
+      "controlled_cylinder": 0.0004244858781799629,
+      "cylinder": 0.0008807959512543833,
+      "historical": 0.00014681957142744442
+    }
+  },
+  "ratios": {
+    "historical": 1.0965964988465615,
+    "cylinder": 1.0367206544204648,
+    "controlled_cylinder": 1.0332754746449635
+  },
+  "worst": 1.0965964988465615,
+  "physical_mse": 0.0004866676339333345,
+  "absolute_ratio": 1.0414626315699018,
+  "tail_ratio": 1.1045388016436246,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

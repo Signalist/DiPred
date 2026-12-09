@@ -1,0 +1,33 @@
+{
+  "name": "last_exact",
+  "task": "B",
+  "J": 1.0528992960615842,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.00041469487975991077,
+      "cylinder": 0.0009263286218694633,
+      "historical": 0.00014054604120310673
+    },
+    "tail": {
+      "controlled_cylinder": 0.00043572938313636653,
+      "cylinder": 0.0008501462823516899,
+      "historical": 0.00015112817418516403
+    }
+  },
+  "ratios": {
+    "historical": 1.0500741743656317,
+    "cylinder": 1.062990129774126,
+    "controlled_cylinder": 1.045633584044995
+  },
+  "worst": 1.062990129774126,
+  "physical_mse": 0.0004938565142774935,
+  "absolute_ratio": 1.0568467453248234,
+  "tail_ratio": 1.0930548638600317,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

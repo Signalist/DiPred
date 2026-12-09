@@ -1,0 +1,33 @@
+{
+  "name": "shared_cum",
+  "task": "B",
+  "J": 1.0106965477076368,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0004019869284259945,
+      "cylinder": 0.0008864212035327888,
+      "historical": 0.00013401836966238468
+    },
+    "tail": {
+      "controlled_cylinder": 0.00040941658389869736,
+      "cylinder": 0.0008242241226820536,
+      "historical": 0.00011897675370325245
+    }
+  },
+  "ratios": {
+    "historical": 1.0013033997142982,
+    "cylinder": 1.017195159398451,
+    "controlled_cylinder": 1.0135910840101614
+  },
+  "worst": 1.017195159398451,
+  "physical_mse": 0.000474142167207056,
+  "absolute_ratio": 1.0146582899025491,
+  "tail_ratio": 1.0288664880962644,
+  "gate": {
+    "finite": true,
+    "domain": true,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

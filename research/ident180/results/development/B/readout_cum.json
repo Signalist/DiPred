@@ -1,0 +1,33 @@
+{
+  "name": "readout_cum",
+  "task": "B",
+  "J": 1.0,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0003965967486963061,
+      "cylinder": 0.0008714367103919377,
+      "historical": 0.00013384391753850443
+    },
+    "tail": {
+      "controlled_cylinder": 0.00040417627682214443,
+      "cylinder": 0.000791568497257043,
+      "historical": 0.00011892284891524088
+    }
+  },
+  "ratios": {
+    "historical": 1.0,
+    "cylinder": 1.0,
+    "controlled_cylinder": 1.0
+  },
+  "worst": 1.0,
+  "physical_mse": 0.0004672924588755827,
+  "absolute_ratio": 1.0,
+  "tail_ratio": 1.000000000000102,
+  "gate": {
+    "finite": true,
+    "domain": true,
+    "absolute": true,
+    "tail": true,
+    "target": false
+  }
+}

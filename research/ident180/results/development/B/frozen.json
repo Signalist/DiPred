@@ -1,0 +1,33 @@
+{
+  "name": "frozen",
+  "task": "B",
+  "J": 1.1389832610040016,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.00042978262381162933,
+      "cylinder": 0.0009878810157203726,
+      "historical": 0.00016056582879358678
+    },
+    "tail": {
+      "controlled_cylinder": 0.00044436083196329907,
+      "cylinder": 0.0009975736794443314,
+      "historical": 0.00015693479191071199
+    }
+  },
+  "ratios": {
+    "historical": 1.1996497991580002,
+    "cylinder": 1.1336233646572713,
+    "controlled_cylinder": 1.083676619196733
+  },
+  "worst": 1.1996497991580002,
+  "physical_mse": 0.0005260764894418629,
+  "absolute_ratio": 1.1257970879900965,
+  "tail_ratio": 1.2161775914711799,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "B3parent_frozen",
+  "task": "B",
+  "J": 1.1291182830486617,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0004100184021980635,
+      "cylinder": 0.0009762005789089443,
+      "historical": 0.00016506877634375004
+    },
+    "tail": {
+      "controlled_cylinder": 0.00043486123530581485,
+      "cylinder": 0.000994218591704555,
+      "historical": 0.00015892361049890633
+    }
+  },
+  "ratios": {
+    "historical": 1.2332930728530327,
+    "cylinder": 1.1202197098971054,
+    "controlled_cylinder": 1.0338420663958467
+  },
+  "worst": 1.2332930728530327,
+  "physical_mse": 0.0005170959191502526,
+  "absolute_ratio": 1.1065787802236504,
+  "tail_ratio": 1.2079124865739297,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": true,
+    "target": false
+  }
+}

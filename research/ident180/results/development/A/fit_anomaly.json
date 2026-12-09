@@ -1,0 +1,33 @@
+{
+  "name": "fit_anomaly",
+  "task": "A",
+  "J": 1.210989857709894,
+  "values": {
+    "domain": {
+      "controlled_cylinder": 0.0013075033165169125,
+      "cylinder": 0.0032726391417666496,
+      "historical": 0.0002854201640995851
+    },
+    "tail": {
+      "controlled_cylinder": 0.001467842641419606,
+      "cylinder": 0.004246771482660124,
+      "historical": 0.0002921552092021726
+    }
+  },
+  "ratios": {
+    "historical": 1.0495629104782156,
+    "cylinder": 1.4065296039483333,
+    "controlled_cylinder": 1.1768770587031336
+  },
+  "worst": 1.4065296039483333,
+  "physical_mse": 0.001621854207461049,
+  "absolute_ratio": 1.3115843556881306,
+  "tail_ratio": 1.3439072916707986,
+  "gate": {
+    "finite": true,
+    "domain": false,
+    "absolute": false,
+    "tail": false,
+    "target": false
+  }
+}
