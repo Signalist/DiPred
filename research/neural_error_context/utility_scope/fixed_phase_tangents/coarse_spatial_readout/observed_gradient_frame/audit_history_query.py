@@ -1,5 +1,6 @@
 """Check the two history-anchor heads through the legal packet inputs."""
 
+import argparse
 import json
 
 import pandas as pd
@@ -25,10 +26,10 @@ def observer(record, native):
 
 
 @torch.inference_mode()
-def run():
+def run(output_root):
     setup()
     torch.set_num_threads(4)
-    proof=trusted(DESTINATION,"physical_leads.csv.gz")
+    proof=trusted(output_root,"physical_leads.csv.gz")
     name=trusted(TRANSFER,"registration.csv")
     original=torch.load(archive(name,"packet_file","packet_sha256"),map_location="cpu",weights_only=True)
     audit=[]
@@ -39,11 +40,11 @@ def run():
             fold,scope=tag.split("/")
             if int(fold)==j:
                 pilots[scope]=rec
-        note=json.loads((DESTINATION/str(j)/"receipt.json").read_text())
+        note=json.loads((output_root/str(j)/"receipt.json").read_text())
         old=torch.load(archive(note,"issue","issue_sha256"),map_location="cpu",weights_only=True)
         for arm in VARIANTS:
             use=arm=="history_native_fine"
-            net=model_for(DESTINATION/str(j)/arm/"step384.pt")
+            net=model_for(output_root/str(j)/arm/"step384.pt")
             for scope,f in pilots.items():
                 input_fields=observer(f,use)
                 if scope=="measured_original":
@@ -60,7 +61,7 @@ def run():
                 audit.append(dict(scope=scope,fold=j,arm=arm,windows=len(current),
                                   maximum_diff=(current-previous).abs().max().item()))
     rows=pd.DataFrame(audit)
-    output=DESTINATION/"audit"
+    output=output_root/"audit"
     output.mkdir(exist_ok=True)
     rows.to_csv(output/"replay.csv",index=False)
     history_provenance = [VORTICITY/"prospective_full_band"/"issue_prospective_band.py",
@@ -76,4 +77,8 @@ def run():
 
 
 if __name__=="__main__":
-    run()
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--seed",type=int,choices=[42,7,109],default=42)
+    args=cli.parse_args()
+    root=DESTINATION if args.seed==42 else HERE/"history_repeat"/str(args.seed)
+    run(root)

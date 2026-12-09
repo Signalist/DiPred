@@ -828,3 +828,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 用同一纯历史强锚点识别 Native 的真正增量
 
 冻结细尺度头的输出分带与训练协议。在实测及四个数值开发面板各自使用严格组外的纯历史强锚点。重训同容量的纯历史细尺度头与显式 Native 查询细尺度头，保持相同输入身份和训练预算，分别与固定强点上的完整细尺度头及笛卡尔读出配对比较。逐帧检查首段与末段，优先保留真实的后程收益。只有数值强线性/纯历史竞争、首帧退化与不可替代的 Native 增益有稳定证据，再冻结候选并开启独立确认。 [三种子与输入归因](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)
+
+## 在冻结强细尺度点上分离首帧 Native 信息与帧间残差传递
+
+同历史锚点实验已复验。以相同强点和同一发报的历史、Native 路径为输入，先检查首帧局部时序对应和经过去窗均的真实剩余递推是否能区分。训练有空间布局的状态候选及同容量时序卷积，保留合法即时读出与零增量初始化，分别比较完整 20 帧、首帧、lag1、lag4 和末五帧。只在有差异时添加滚动状态或断梯度重训。原开的开发面板继续使用，独立文件继续封存。 [当前已完成的同锚点证据](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)

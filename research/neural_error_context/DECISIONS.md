@@ -672,3 +672,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档速度梯度符号路线，保留细尺度跨介质开发结果
 
 把旧冻结混合结果拆成正交分量后，粗尺度在数值面板的统一损失可以直接量化。独立三种子重训验证细尺度约束的作用。保持有符号回测的等能量负结果和数值线性的实际竞争结果。新的判断应锁定相同历史锚点，检验 Native 明确输入能否带来独立净收益。继续封存独立原件。 [证据和复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)
+
+## 保留 Native 的实测独立作用，转向观测与预测接口
+
+同锚点的 Native 查询对原实测时间接口有可重复贡献，四个数值开发面板的整窗效应仍未分辨。保持现有实测强点与数值线性读出的比较。下一阶段需要用相同未来物理时刻的 Native 输入、时间错配对照和同预算重训，把首帧效用与真正帧间传播拆开。 [三种子实测及数值诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)

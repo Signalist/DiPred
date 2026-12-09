@@ -90,3 +90,5 @@ python fit_matched_simple.py --extend-to 2000
 python score_simple_budget.py
 python audit_matched_simple.py --extended
 ```
+
+纯历史强锚点的另一个三种子实验将同一锚点上的 Native 查询独立出来。实测整窗少错 **1.04% [0.79%, 1.36%]**，首帧少错 **5.64%**，数值四组整窗区间跨零。这里的参照是匹配同锚点纯历史读出。 [同锚点真实 MSE 与复现](HISTORY_RESULTS.md)

@@ -57,16 +57,16 @@ def model_for(weight):
     return q
 
 
-def fit():
+def fit(seed, output):
     setup()
     torch.set_num_threads(4)
-    existing=trusted(BAND/"42","physical_leads.csv.gz")
+    existing=trusted(BAND/str(seed),"physical_leads.csv.gz")
     trusted(SOURCE,"files.csv")
     rows=pd.read_csv(SOURCE/"files.csv")
     note=trusted(TRANSFER,"registration.csv")
     hold=torch.load(archive(note,"packet_file","packet_sha256"),map_location="cpu",weights_only=True)
     labels_path=archive(note,"targets_file","targets_sha256")
-    DESTINATION.mkdir(exist_ok=True)
+    output.mkdir(exist_ok=True,parents=True)
     receipts=[]
     for row in rows.itertuples(index=False):
         j=int(row.fold)
@@ -76,16 +76,16 @@ def fit():
         src,y,_=m["fitting"]
         pred,_,_=m["held"]
         targets=torch.cat((y,nt)).cuda()
-        manifest=BAND/"42"/str(j)
+        manifest=BAND/str(seed)/str(j)
         trusted(manifest,"mixed_order.csv")
         draws=pd.read_csv(manifest/"mixed_order.csv",header=None).to_numpy()
-        at=DESTINATION/str(j)
+        at=output/str(j)
         forecasts={}
         for route in VARIANTS:
             use = route=="history_native_fine"
             source=join(legal(src,use),legal(n,use))
             held=legal(pred,use)
-            fitted,_=fit_model(BandReadout,"fine",FEATURE,source,held,targets,draws,at/route,42)
+            fitted,_=fit_model(BandReadout,"fine",FEATURE,source,held,targets,draws,at/route,seed)
             forecasts[route]={"measured_original":fitted}
             del source, held
             for ident,p in hold.items():
@@ -94,7 +94,7 @@ def fit():
                     continue
                 q=legal(p,use)
                 forecasts[route][name]={s:forecast(model_for(at/route/f"step{s}.pt"),q,"fine",FEATURE) for s in STEPS}
-        dest=CACHE/f"gradient-fine-history-query-{j}.pt"
+        dest=CACHE/f"gradient-fine-history-query-{seed}-{j}.pt"
         torch.save(forecasts,dest)
         tape=dict(fold=j,issue=dest.name,issue_sha256=filestamp(dest))
         save(at,**tape,source_measured=len(y),source_numerical=len(nt),
@@ -116,8 +116,8 @@ def fit():
                 fields,label=hold[k],truth[k]
             for step in STEPS:
                 p={a:pred[scope][step] for a,pred in table.items()}
-                out.append(point_scores(fields,label,fields["h"],{"frozen_history":fields["h"],**p},scope,j).assign(checkpoint=step))
-    fixed=pd.read_csv(BAND/"42"/"physical_leads.csv.gz",low_memory=False).query(
+                out.append(point_scores(fields,label,fields["h"],{"frozen_history":fields["h"],**p},scope,j).assign(checkpoint=step,seed=seed))
+    fixed=pd.read_csv(BAND/str(seed)/"physical_leads.csv.gz",low_memory=False).query(
         'arm in ["fine_no_auxiliary","reference","cartesian_signed","native"]')
     records=pd.concat([*out,fixed],ignore_index=True)
     records=records.assign(first=records.mse.where(records.lead.eq(1)),
@@ -133,11 +133,11 @@ def fit():
                         scoring.append(dict(scope=scope,checkpoint=step,metric=metric,arm=left,reference=right,
                                             **boot(pivot[[left,right]],gain)))
     result=pd.DataFrame(scoring)
-    records.to_csv(DESTINATION/"physical_leads.csv.gz",index=False,compression=GZIP)
-    result.to_csv(DESTINATION/"paired.csv",index=False)
-    save(DESTINATION, code=filestamp(__file__), protocol=filestamp(HERE/"HISTORY_QUERY_PROTOCOL.md"),
+    records.to_csv(output/"physical_leads.csv.gz",index=False,compression=GZIP)
+    result.to_csv(output/"paired.csv",index=False)
+    save(output, code=filestamp(__file__), protocol=filestamp(HERE/"HISTORY_QUERY_PROTOCOL.md"),
          prematched=existing["products"]["physical_leads.csv.gz"], issue_predecessor=note["packet_sha256"],
-         seed=42,models=6,updates=2304,new_native_denoises=0,new_confirmation_opened=0)
+         seed=seed,models=6,updates=2304,new_native_denoises=0,new_confirmation_opened=0)
     print(result.query('checkpoint==384 and metric=="mse"')[
         ["scope","arm","reference","effect_pct","file_lo","file_hi"]].to_string(index=False),flush=True)
 
@@ -154,7 +154,8 @@ def issue(args):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     command=cli.add_subparsers(dest="action",required=True)
-    command.add_parser("fit")
+    training=command.add_parser("fit")
+    training.add_argument("--seed",type=int,choices=[42,7,109],default=42)
     issued=command.add_parser("issue")
     issued.add_argument("weights",type=Path)
     issued.add_argument("packet",type=Path)
@@ -162,6 +163,7 @@ if __name__=="__main__":
     issued.add_argument("--native",action="store_true")
     opt=cli.parse_args()
     if opt.action=="fit":
-        fit()
+        output = DESTINATION if opt.seed==42 else HERE/"history_repeat"/str(opt.seed)
+        fit(opt.seed,output)
     else:
         issue(opt)

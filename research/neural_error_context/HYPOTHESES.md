@@ -50,3 +50,7 @@ Native 提供有价值的分歧方向，纯观测表征负责两点差之外的�
 ### 修正已发报细节能否脱离复杂强锚点
 
 普通线性读出中的一部分数值增益可由当前强场自身细尺度和历史预测查询解释。原生输入在相同强锚点上的局部显式贡献不确定。候选将各折严格历史预测作为共同锚点，检验同容量网络能否利用 Native 提供历史预测没有的物理改善。细尺度约束不再承担证明符号回测有效的任务。 [最新对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/RESULTS.md)
+
+### 最后观察与第一预测的 Native 作用是否依赖正确的时间对应
+
+在同一个纯历史锚点上，显式 Native 查询在实测第一帧获益明显，在数值面板主要体现为较小的 lag1 改善。候选应检验正确时序能否在更强冻结点上转换成动态增益，同时保留非递推匹配对照。 [当前跨介质限制](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)
