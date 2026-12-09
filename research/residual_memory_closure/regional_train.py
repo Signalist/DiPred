@@ -74,4 +74,3 @@ def main():
         gram=None
         for k in ("RPOOL","RFULL","RTIED"):gram=train(k,seed,fit,val,split,gram)
 if __name__=="__main__":main()
-

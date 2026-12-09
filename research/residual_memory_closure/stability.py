@@ -33,7 +33,7 @@ def run(name,seed,role):
             nom.append(base.issue());states.append(base.z)
             diagnostics.append({k:v.cpu().tolist() for k,v in base.diag.items()});conditionals.append(base.conditional)
         ys=[load_block(ids,j+1) for j in range(9)]
-        
+
         for d in ["white","smooth","temporal"]+(["latent"] if base.head is not None and base.head.persistent else []):
             for eps in (2e-5,2e-4):
                 base.reset(h if d=="latent" else h+eps*perturb(h,d))
@@ -57,4 +57,3 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--role",default="validation",choices=["fit","validation","calibration"]);ap.add_argument("--kinds",nargs="+",default=["REF","RESET","CARRY","OPEN","DAMP"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);a=ap.parse_args()
     for seed in a.seeds:
         for k in a.kinds:run(k if k=="REF" else ck_name("unobserved",k,seed,32),seed,a.role)
-

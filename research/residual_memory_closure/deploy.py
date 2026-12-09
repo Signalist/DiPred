@@ -50,4 +50,3 @@ class Predictor:
         if self.head is not None:self.z=self.head.reveal(self.z,self.pending,y,self.scale,self.mode)
         self.prior=(y-self.tile).mean(2,keepdim=True);self.h=y.clone();self.pending=None
         return metrics
-

@@ -102,4 +102,3 @@ class Closure(nn.Module):
         if not self.persistent or self.kind=="NOREVEAL" or mode=="no-reveal":return z
         innovation=((truth-issued)/scale[:,None]).flatten(1,2)
         return z+.25*self.measurement(F.avg_pool2d(innovation,4)).tanh()
-

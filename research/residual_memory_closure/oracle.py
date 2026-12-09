@@ -56,4 +56,3 @@ def main():
             pd.DataFrame(rows,columns="file start refresh strength lead mse injected_rms near_zero_fraction".split()).to_csv(dest,index=False)
             stat.update(result="oracle/"+dest.name,sha256=sha(dest))
 if __name__=="__main__":main()
-

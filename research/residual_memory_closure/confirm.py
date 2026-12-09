@@ -6,4 +6,3 @@ if __name__=="__main__":
     for r in lock["historic_panels"]:
         for t,allowed in lock["allowed"].items():
             for n in allowed:run(r,t,n,int(n.rsplit("-",2)[1]))
-

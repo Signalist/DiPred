@@ -47,4 +47,3 @@ class Regional(nn.Module):
         return p+(g*d).unflatten(1,(2,20)),None,None,None,dict(gate=g.mean(),increment=(g*d).square().mean().sqrt())
 
     def reveal(self,z,issued,truth,scale,mode):return None
-

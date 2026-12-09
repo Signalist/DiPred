@@ -52,4 +52,3 @@ if __name__=="__main__":
     for seed in a.seeds:
         for kind in a.kinds:
             for mode in a.modes:run(a.role,a.task,ck_name(a.family,kind,seed,a.width),seed,mode)
-

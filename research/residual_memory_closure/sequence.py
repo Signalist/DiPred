@@ -125,4 +125,3 @@ def main():
             from .common import append
             append(dict(event="account",id="capture-warmup",seed=seed,calls=replay.warm_denoisers//4,denoiser_calls=replay.warm_denoisers))
 if __name__=="__main__":main()
-

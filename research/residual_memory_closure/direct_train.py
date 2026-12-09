@@ -63,4 +63,3 @@ def main():
         for k,w in [("POOL",32),("FULL",32)]+([("FULL",64)] if seed==337 else []):
             train(k,seed,w,args.steps,fit,val,split)
 if __name__=="__main__":main()
-

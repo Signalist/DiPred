@@ -38,4 +38,3 @@ def main():
             stat.update(result="controls/waves.csv",final_nmse=v)
             pd.DataFrame(rows,columns=["kind","steps","window1","window2","window3"]).to_csv(OUT/"controls/waves.csv",index=False)
 if __name__=="__main__":main()
-

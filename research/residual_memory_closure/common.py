@@ -67,4 +67,3 @@ def rel_mse(p,y):
 def objective(p,y):
     full,dynamic=rel_mse(p,y)
     return (.5*full+.5*dynamic)/.02**2
-
