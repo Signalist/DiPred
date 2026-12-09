@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import torch
 from .common import OUT,ROOT,HERE,PRIOR,SRC,SEEDS,events,append,read,sha,write
 from .lock import verify,REF,GUARD
 
@@ -27,6 +28,9 @@ def main():
                               deployed=REF[task] if fail else method))
     primary=pd.concat(primary).drop_duplicates()
     primary.to_csv(OUT/"primary.csv",index=False)
+    pd.DataFrame(decisions).to_csv(OUT/"deployment.csv",index=False)
+    from .mechanisms import build
+    build()
     # Every fit is retained for reproducibility, independently of promotion.
     for path in sorted((OUT/"models").glob("*.pt")):
         family,s,width=path.stem.rsplit("-",2)
@@ -54,6 +58,18 @@ def main():
                          artifact=validation.get("artifact",end.get("result","")),weight_or_result_sha=end.get("sha256",""),
                          status=validation.get("decision",end.get("decision","completed" if end else "incomplete"))))
     exp=pd.DataFrame(rows);exp.to_csv(OUT/"experiments.csv",index=False)
+    weight_rows=[]
+    start_by_id={r["id"]:r for r in history if r["event"]=="start"}
+    for path in sorted(list((OUT/"models").glob("*.pt"))+list((OUT/"phase").glob("*.pt"))):
+        ck=torch.load(path,map_location="cpu");cfg=ck["config"];digest=sha(path)
+        matching=[r for r in history if r["event"]=="end" and
+                  (r.get("sha256")==digest or r.get("checkpoint")==digest or
+                   isinstance(r.get("sha256"),list) and digest in r["sha256"])]
+        prior=start_by_id[matching[-1]["id"]] if matching else {}
+        weight_rows.append(dict(file=str(path.relative_to(OUT)),sha256=digest,training_id=prior.get("id","see pilot selection receipt"),
+            code_sha=prior.get("sha",""),head_seed=cfg["seed"],simple_seed=cfg["simple"],
+            source=sha(SRC),basis=cfg.get("task","S-NT phase diagnostic"),config=json.dumps(cfg,sort_keys=True)))
+    pd.DataFrame(weight_rows).to_csv(OUT/"weights.csv",index=False)
     cost=exp.groupby("category")[["calls","seconds"]].sum().to_dict("index")
     totals=dict(seconds=sum(r.get("seconds",0) for r in history),batch_calls=sum(r.get("calls",0) for r in history))
     write(OUT/"resources.json",dict(ceiling=dict(gpu_seconds=6000,batch_calls=52000,new_bytes=7*2**30),total=totals,
