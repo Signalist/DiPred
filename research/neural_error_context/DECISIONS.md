@@ -620,3 +620,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档以中点参考为增广的当前直接校正
 
 改善较弱中点参考伴随强参考的整窗和快首代价。保留两种实际参照，先在已准入的同窗口训练数据测早末损失和参考场之间的梯度方向，判断下一轮是否有足够依据专门调整训练机制。 [组外真实评估](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)
+
+## 单独检验首帧训练权重
+
+梯度测量未支持两参考整窗监督彼此反向，首帧和末段的梯度相容性较低。固定最强直接对照和当前强参考，只检验由训练数据确定的一次首帧梯度尺度变化。若只有局部改善或整窗代价，保留原直接方法并转向首帧的状态构造。 [训练窗梯度](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)

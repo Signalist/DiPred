@@ -784,3 +784,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 对同组训练窗测量梯度相容性
 
 用原单参考和配对训练的已有检查点冻结网络参数，计算相同训练窗口上强场早段、末段和中点整窗的损失梯度内积及范数。先区分少量快首帧的梯度弱、参考之间冲突和留出分布转移。该诊断不参与挑选留出预测，不调整冻结竞争参照，独立确认仍封存。 [配对训练的风险转移](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)
+
+## 只改变首帧的训练信用分配
+
+在原混合直接读出的训练槽、固定强空间场和配置上，试一次由训练梯度确定的首帧梯度尺度变化。用未经调整的物理整窗、首帧、末段和增量误差量化实际取舍。多参考不再同时变化，避免归因混合。相同窗口的单轨迹和四次原生去噪维持原设定。 [起点和梯度证据](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)

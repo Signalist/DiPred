@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Clock-aligned and learned backtest errors did not improve matched empty readers. Older-file replay fell behind the earlier trained competitor. On identical current labels, paired-reference training improved the weaker reference and worsened the actual strong reference at both checkpoints.",
+  "phase": "The affected strong-reference first-lead objective has a weak, near-orthogonal training gradient. Full-window strong and midpoint gradients are aligned at both checkpoints, despite the paired-reference fit's held strong-risk penalty. Short signed context and old-file transfer remain limited by the actual trained competitors.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "Measured and numerical evidence remains scoped development. The signed short-support route has no matched independent gain on the current numerical group holds. The frozen mixed readers have not beaten the stronger old numerical competitor. Independent confirmation remains sealed."
   },
-  "next_experiment": "Measure optimization compatibility on admitted training windows only. With the unchanged direct reader at fixed checkpoints, compare signed gradients for strong-reference early and late leads and the full midpoint reference on the same samples. Keep the registered strong whole-window loss and all deployed models fixed. Distinguish a measured training conflict from held generalization before considering a new state or main objective.",
+  "next_experiment": "Use the original strong reference and matched one-seed mixed draws for a limited first-lead credit screen. Isolate only the first-lead gradient scale, retain the unchanged full physical MSE and stronger direct model as the primary evaluation and frozen competitor, and compare early gain against all-20 and late/lag risk before considering a larger or recurrent neural branch. Do not add reference augmentation, pick held lead weights, or open sealed confirmation.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -5697,6 +5697,25 @@
     ],
     "strong_fast_first_gain_pct": -3.633448,
     "optimizer_updates": 2688,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "reference_gradient_geometry": {
+    "status": "ANCHOR_FULL_GRADIENTS_ALIGNED_FIRST_LEAD_GRADIENT_WEAK",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/results/receipt.json",
+    "held_groups": 7,
+    "checkpoint_count": 28,
+    "gradient_pairs": 4992,
+    "fast_first_late_gradient_ratio": [
+      0.197592,
+      0.207299
+    ],
+    "fast_first_late_gradient_cosine": [
+      0.062191,
+      0.129126
+    ],
+    "optimizer_updates": 0,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   }

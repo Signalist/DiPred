@@ -718,3 +718,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 配对参考训练将收益分配到较弱参考
 
 复用相同训练槽、真值、容量和预算，配对参考训练相对原混合模型在中点上少错 2.75%，在实际强点上多错 2.09%，两组方向均有配对区间支持。快档首帧在强点也多错 3.63%。这是单种子组外结果，当前模型和损失下的配对训练未缓解强点的动态代价。 [训练对照、组区间和逐帧图](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)
+
+## 首帧梯度偏弱，整窗两参考之间未见系统性反向
+
+准入训练数据上，两参考整窗全参数梯度在 384 步的平均余弦为 0.65 至 0.70。快档强参考首帧与末五帧范数比为 0.20 和 0.21，方向近正交。该证据来自相同训练原件上的检查点诊断，未建立改变梯度分配就会改善组外整窗。 [梯度对、损失范围和限制](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)
