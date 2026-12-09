@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Same-grid source-trained full-field neural corrections improve the weaker spatial center strongly. On the current numerical strong center, the three-seed improvement is small and uncertain, with a substantial first-lead penalty at the faster cadence. Signed support and matched recurrence do not account for the strong-center point risk. A fixed-anchor training comparison can test the reference mismatch.",
+  "phase": "Matched reference training reduces the same held-group strong-anchor error substantially versus training on the weaker anchor, but fails to improve the frozen strong spatial point. The fit improves its own source subsets while the faster first-frame penalty persists.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -30,7 +30,7 @@
     "status": "ACTIVE",
     "scope": "The scoped numerical cylinder result stands. The new measured benefit is linked to supervised coverage. Old cross-facility, stronger measured-method, and matched-retraining comparisons limit the claim. New confirmation remains sealed."
   },
-  "next_experiment": "With the existing 13 numeric development originals, compare Reynolds-out training centered on the current strong predictor with training centered on today's weaker midpoint, as both readers are applied to the exact same strong prediction. Use only the existing numerical labels, same draws, same explicit Native input, same optimizer, and full 20-frame MSE. Prioritize the measured faster-cadence first-lead degradation and keep the independent reserve sealed.",
+  "next_experiment": "Isolate training coverage versus capacity for the strong-anchor full-field branch. Use expanding source coverage from the 28 existing numerical files and the exact strong-anchor numerical subsets. When holding out a Reynolds group, remove it and exact-content duplicates from both source pools. Compare matched shallow direct, full-field recurrence and no-update strong spatial references in 20-to-20. Prioritize the faster first lead and physical clock, keep the legal causal input and reserve fixed.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -5543,6 +5543,21 @@
     "strong_empty_state_vs_detached_pct": 0.296193,
     "strong_explicit_native_gain_pct": 0.172521,
     "optimizer_updates": 10368,
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
+  },
+  "matched_anchor_training": {
+    "status": "ANCHOR_MATCH_REDUCES_TRANSFER_PENALTY_WITHOUT_STRONG_BASELINE_GAIN",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md",
+    "verification": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/results/figures/receipt.json",
+    "seed": 42,
+    "development_files": 13,
+    "held_groups": 7,
+    "strong_fit_vs_weak_fit_gain_pct": 6.768764,
+    "strong_fit_vs_frozen_spatial_gain_pct": -1.744458,
+    "weak_fit_vs_frozen_spatial_gain_pct": -9.131298,
+    "fast_first_strong_fit_gain_pct": -71.981472,
+    "optimizer_updates": 5376,
     "new_native_denoises": 0,
     "new_confirmation_opened": 0
   }

@@ -762,3 +762,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 在同原件、同读出下改变训练参照
 
 快档 0.02 秒首帧相对强空间参照多错 66.98%。固定 13 原件的雷诺数组留出、网络容量、源数据和真实物理目标，仅改变训练时加回强空间场或弱各半空间场。两个固定模型都在同一个已发强空间场上测试。分别保留快慢首帧、末段和整窗，独立确认继续封存。 [全场结果、消融与逐帧曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/full_field/RESULTS.md)
+
+
+## 在严格组外隔离下检查训练覆盖和空间容量
+
+训练参照匹配减轻了失配，但在 13 个当前开发文件上仍未超过冻结强点，固定训集却取得约 20% 降幅。下轮把旧数值源覆盖和真实强点的训练槽结合起来，并保持两个池都按雷诺数组及内容隔离。与较轻空间头、原全场模型以及原空间参照对照。 [匹配参照、训练复放和物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md)

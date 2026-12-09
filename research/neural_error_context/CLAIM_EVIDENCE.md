@@ -692,3 +692,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 完整空间解码有数值作用，最强参照仍受首帧约束
 
 仅用 28 原件训练的有符号全场读出在九文件复放改善 13.52%，换到 13 原件的当前最强空间点后只改善 1.15%，原组区间跨零。同样窗口把输入和加回点换成弱各半空间场时改善 11.74%，绝对误差仍高于当前强点。去显式 Native、切断跨帧梯度和固定权重重置进一步限制机制归因。 [全场结果、消融与逐帧曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/full_field/RESULTS.md)
+
+
+## 在当前数值窗上匹配训练参照能减轻失配
+
+固定推理强场，强场训练较弱场训练整窗少错 6.77%，两者较冻结强空间场均退化。强场训练快档首帧仍多错 71.98%。固定源窗口上训练风险下降，现有同域组外覆盖不足以恢复部署增益。 [匹配参照、训练复放和物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_anchor_fit/RESULTS.md)
