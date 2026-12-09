@@ -1,0 +1,44 @@
+{
+  "geometry": "controlled_cylinder",
+  "role": "cylinder",
+  "file": "9843_0.5.h5",
+  "start": 19,
+  "source": "controlled_cylinder/hf_dataset/numerical/data-00087-of-00096.arrow",
+  "Re": 9843.0,
+  "aoa_deg": null,
+  "dt": 0.020000000000000018,
+  "time": "fields/b0/b0d1ab18c2ba8c5d8027e2a3657c7c03a4373cae469ffa9bc2fcaa081e728e2e.npz",
+  "source_frame_indices": "fields/f3/f391f7a484b74fa88c4a911381ca0289fc1027f0dba75274fc931e2c56bae386.npz",
+  "original_shape": [
+    128,
+    256
+  ],
+  "model_shape": [
+    32,
+    64
+  ],
+  "spatial_sampling": "area-average physical cell centers and velocities",
+  "original_x": "fields/be/be364e2fa261d6d44edad4b5383176a79b884dc6a270ecb81e0caaf5db0e0802.npz",
+  "original_y": "fields/3f/3fb29fa9bc4afd9d9af5fe3db7dd31abac96d9fb2faa856318a8494b43211bb8.npz",
+  "x": "fields/da/da3fd702ae959e966ed5c9a76124cdeb9d04c102f6780ca1f0810572f1f59315.npz",
+  "y": "fields/af/afdb1df23bc1fc17ed20f04ced630e5742f1315ba7bbe6db54b7353086ae07fa.npz",
+  "u_v_unit": "original source velocity units; SI scale not explicitly declared in array metadata",
+  "mask": null,
+  "boundary": null,
+  "mask_note": "No labeled obstacle/fluid mask or boundary in this registered velocity source.",
+  "axis": "u/v, time, source row, source column",
+  "source_keys": null,
+  "true_history_sha256": "cc77c48307db7b7c930d046fbf68d7426c1a1ff870237f173ee6cd63244a4dad",
+  "true_future_sha256": "a55f5faf23c6029573c2a08b69e3ce6c9941c645d7b45075aaab6502ecc4966b",
+  "source_locator": {
+    "batch": 0,
+    "domain": "numerical_controlled_cylinder",
+    "geometry": "controlled_cylinder",
+    "group": "9843",
+    "modality": "numerical",
+    "row": 0,
+    "shard": "data-00087-of-00096.arrow",
+    "stride": 4
+  },
+  "control_frequency_Hz": 0.5
+}

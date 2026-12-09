@@ -1,0 +1,28 @@
+{
+  "source": "provenance/temporal_residual/field_figures.py",
+  "implementation": "fields()",
+  "upstream_kit": "Local RealPDECompetition Track 2 starting kit v6 provides inference and scoring. The CL research code below makes the registered field figure.",
+  "original_colormap": "RdBu_r",
+  "original_interpolation": "nearest",
+  "original_origin": "lower",
+  "original_colorbar": "Physical velocity",
+  "original_bounds": "symmetric extrema over true residual, SimpleRes increment and remaining error at all four displayed leads together",
+  "original_channel": "v",
+  "original_leads": [
+    1,
+    6,
+    12,
+    20
+  ],
+  "example": "examples/plotting_example.py",
+  "example_orientation": "source x,y via pcolormesh, shading=nearest, equal aspect",
+  "example_bounds": "common symmetric maximum across truth and methods for velocity; a separate common symmetric maximum for signed errors",
+  "error_sign": "plotting example uses prediction - truth; remaining_residual in the data uses truth - prediction",
+  "competition_kit": "RealPDECompetition public Track 2 starting kit v6",
+  "competition_forecast_plotting_preset": null,
+  "competition_style_evidence": "Checked all shipped Python modules in v6 for imshow, pcolormesh, cmap/origin/interpolation and Matplotlib plotting calls. No velocity forecast display preset is implemented. rpde_baselines/utils/metrics.py mentions a removed Matplotlib dependency in its docstring.",
+  "benchmark_code_revision": "469217ee515097e9519ece925075b325d605724e",
+  "benchmark_rendering_scope": "FloodPlot.pde files belong to simulation generators for cylinder, controlled cylinder and FSI; the CL evaluation figure is defined in field_figures.py.",
+  "competition_source": "https://huggingface.co/datasets/AI4Science-WestlakeU/RealPDE-Competition-Data",
+  "benchmark_source": "https://github.com/AI4Science-WestlakeU/RealPDEBench/tree/469217ee515097e9519ece925075b325d605724e"
+}

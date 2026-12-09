@@ -1,0 +1,41 @@
+{
+  "geometry": "airfoil",
+  "role": "test",
+  "file": "3750_5.h5",
+  "start": 40,
+  "source": "train_real/3750_5.h5",
+  "Re": 3750.0,
+  "aoa_deg": 5.0,
+  "dt": 0.019999980926513672,
+  "time": "fields/12/12a6303b8cef9792469d05e9b05a9a8c1129d35a695744cf5c6ac06f5e64739a.npz",
+  "source_frame_indices": "fields/4f/4fdfc16c590ee90371133ce2d8aa9c3b62cc4c856a8cb7461f689ed444b5a59f.npz",
+  "original_shape": [
+    64,
+    128
+  ],
+  "model_shape": [
+    32,
+    64
+  ],
+  "spatial_sampling": "u,v,x,y [::2,::2]",
+  "original_x": "fields/03/03f7e1b7c5b638572a568f71b143c4a3eb8294bd9f782ccb2850d4d62636b342.npz",
+  "original_y": "fields/80/8050e4a93feab03aa553bab6115b041f7b2f0f400a04e0fa23e2993ad35ee902.npz",
+  "x": "fields/b5/b58e3c85c6dc65505a5a080ad8a6f8bcf4167bfb34e1f91a44809726f575503f.npz",
+  "y": "fields/09/09e29a193beacfb83a207398e972dc04cc1c1400e230a36a67f5788ae029cd43.npz",
+  "u_v_unit": "original source velocity units; SI scale not explicitly declared in array metadata",
+  "mask": null,
+  "boundary": null,
+  "mask_note": "No labeled obstacle/fluid mask or boundary in this registered velocity source.",
+  "axis": "u/v, time, source row, source column",
+  "source_keys": [
+    "aoa",
+    "re",
+    "t",
+    "u",
+    "v",
+    "x",
+    "y"
+  ],
+  "true_history_sha256": "368ed14767bef0d1cb8f9b879348dbbe90c0102391fb2d5e6112a3afbfd6bc3f",
+  "true_future_sha256": "8d76546df298138550b4b43f1c30f5df14647d3fb78332e3ef36db3a81b9592d"
+}
