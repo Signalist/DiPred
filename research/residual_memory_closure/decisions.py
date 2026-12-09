@@ -1,5 +1,6 @@
 """Apply the registered deployment gates and publish the experiment/resource index."""
 import json
+from datetime import datetime
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -72,10 +73,14 @@ def main():
     pd.DataFrame(weight_rows).to_csv(OUT/"weights.csv",index=False)
     cost=exp.groupby("category")[["calls","seconds"]].sum().to_dict("index")
     totals=dict(seconds=sum(r.get("seconds",0) for r in history),batch_calls=sum(r.get("calls",0) for r in history))
+    interrupted=sum(r.get("error")=="KeyboardInterrupt()" for r in history)
+    totals["conservative_upper_batch_calls"]=totals["batch_calls"]+9*interrupted
+    totals["interrupted_partial_batches_upper_bound"]=9*interrupted
+    totals["first_to_last_gpu_event_seconds"]=(datetime.fromisoformat(exp.ended.dropna().max())-datetime.fromisoformat(exp.started.min())).total_seconds()
     write(OUT/"resources.json",dict(ceiling=dict(gpu_seconds=6000,batch_calls=52000,new_bytes=7*2**30),total=totals,
         categories=cost,explicit_capture_warmup_calls=sum(i.get("calls",0) for i in history if i["event"]=="account"),
         new_results_bytes=sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()),external_api_cost=0,
-        scope="Single active GPU worker. Job wall times include synchronized work and any in-job I/O. Process startup and out-of-job dataset loads are excluded. Calls count batched native 20-frame predictions; four frozen denoiser evaluations each."))
+        scope="Single active GPU worker. Job wall times include synchronized work and any in-job I/O. Process startup and out-of-job dataset loads are excluded. Calls count batched native 20-frame predictions; four frozen denoiser evaluations each. Interrupted training prefixes flush their counters at the preceding update and can contribute up to nine further calls per interruption."))
     manifest=[(str(p.relative_to(ROOT)),p.stat().st_size,sha(p)) for p in sorted(OUT.rglob("*")) if p.is_file() and p.name!="artifacts.csv"]
     pd.DataFrame(manifest,columns=["path","bytes","sha256"]).to_csv(OUT/"artifacts.csv",index=False)
 
