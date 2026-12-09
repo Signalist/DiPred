@@ -32,7 +32,7 @@ def forecast(model,fields,mode,key):
                       for i in range(0,len(fields[1]),12)])
 
 
-def fit_model(cl,mode,key,training,held,truth,ledger,folder,seed):
+def fit_model(cl,mode,key,training,held,truth,ledger,folder,seed,checkpoints=STEPS):
     torch.manual_seed(seed)
     model=cl().cuda()
     optimizer=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.002)
@@ -58,7 +58,7 @@ def fit_model(cl,mode,key,training,held,truth,ledger,folder,seed):
         train.append([i,loss.item(),risk[:,0].mean().item(),risk[:,:5].mean().item(),risk[:,-5:].mean().item(),
                       (p-a).square().mean().item(),h.var().item(),*norms])
         optimizer.step()
-        if i in STEPS:
+        if i in checkpoints:
             folder.mkdir(exist_ok=True,parents=True)
             torch.save(model.state_dict(),folder/f"step{i}.pt")
             issues[i]=forecast(model,held,mode,key)

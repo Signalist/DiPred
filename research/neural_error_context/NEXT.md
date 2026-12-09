@@ -840,3 +840,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 将有符号速度估计作为空间状态的一部分
 
 以冻结强细尺度点为基准，把每步合法估计的带符号细尺度残差和保持空间布局的潜状态共同携带。保留即时输出支路，以相同容量比较即时提案式递推、从合法已发特征独立生成前向量的并行控制、以及真正沿用上一次拟合残差的更新。使用当前合规信息和整窗物理 MSE，不回填真实前序残差。 [现阶段归因](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/COARSE_RESULTS.md)
+
+## 从共同目标区分观测内误差有效时距
+
+四状态的同预算延长、显式速度状态和阶段关系均完成。用已核验的 194 对窗口作为预先锁定的物理目标身份。先量化过去 20 帧中的短回测误差随真实观察跨度改变时的状态可辨性，以训练源组拟合、其它源组留出。学习允许不同前缀长度且感知真实时距的误差编码，强预测后的整窗校正与同容量直接无回测组共享全部合法路径、源窗口和训练预算。先比较共同物理目标上的实际点误差，若通过再验证完整20帧和独立数据。复查样本身份可执行 `source env.sh && python common_clock.py`。 [共同时间与延长预算结果](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/BUDGET_AND_CLOCK_RESULTS.md)

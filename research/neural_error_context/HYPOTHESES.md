@@ -58,3 +58,7 @@ Native 提供有价值的分歧方向，纯观测表征负责两点差之外的�
 ### 粗尺度残差中可预测的帧间分量是否被窗均偏差抵消
 
 真实前序残差揭示粗尺度的条件价值，但实际先前的粗校正扩大了跨介质误差。固定同一个强点和编码，单独允许粗尺度去窗均后的动态变化，保留两种参数匹配的读出，评价完整 20 帧。 [已证实的条件传播范围](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)
+
+### 观测跨度与物理时距是否决定合法误差上下文的迁移
+
+相同真实目标、相同最后观测场的两种采样档仍得到方向不同的首段效果。下一版需要从实际观测的短预测误差中辨别覆盖时长与目标物理时距，先验证在共同真实目标上的独立益处。 [已对齐的 194 对窗口](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/BUDGET_AND_CLOCK_RESULTS.md)

@@ -680,3 +680,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留时间对应结果，退出细尺度递推的架构微调
 
 普通时序卷积已解释实测整窗的小幅改善。时间位置对应有部分首段价值，但递推没有可复核的整窗独立收益。真实前帧残差的持续供给和首帧一次供给需分开。下一判别先开放粗尺度动态而固定其窗均。 [验证与负结果](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)
+
+## 归档当前递推家族，转为识别法定时间下的可预测误差
+
+相同目标、相同观察终点的结果支持把时间对应与观察跨度作为下一阶段条件，不能从帧号或第一次发报单独归因。保持冻结强点与成熟的直接卷积参照。空间残差显式携带、在粗尺度投影时间均值和加入单轨迹阶段关系都没有兑现真实前序误差所示的空间。 [证据和可恢复阶段](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)

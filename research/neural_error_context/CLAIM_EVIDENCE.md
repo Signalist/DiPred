@@ -778,3 +778,5 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 冻结强细尺度预测后，三种子单状态整窗实际改善实测 0.43%，同容量卷积改善 0.42%，两者差的原件区间跨零。四状态首帧相对卷积在五个面板有小幅改善。首次发报在相同权重和输入下逐值一致，说明首帧差出现在重训参数而非通过先前的未来状态传递。持续提供真实前一残差的离线读出分开修正粗或细分量，可分别在各面板降低约 31%–40% 和 26%–37% 的整窗误差。只提供真实首帧或用读出自由滚动没有兑现该空间。 [真实逐帧、自由递推与离线对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)
 
 冻结既有最强点后，粗尺度去窗均模型在四个数值窗组中仍输细尺度卷积。实际粗尺度动态分量本身增加误差，说明原风险并非都来自背景修改。对齐的单轨迹阶段有符号关系相对幅值和乱序的变化小于 0.01 个百分点。递推校正在卷积校正方向之外的净效用在实测区间跨零，四个数值面板点估计均为负。 [误差分量与幅值上界](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/COARSE_RESULTS.md) · [阶段匹配对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/DENOISE_RESULTS.md)
+
+给递推空间状态加两条显式带符号速度通道后，状态干预会改变实际输出，匹配重训仍没有整窗优势。同目标的 194 对快慢采样窗已按张量逐值核验，实测首个共同物理目标的正确时序收益在快档为 1.55%，慢档反向为 −0.45%。将主对照同预算延长到 768 步，四状态相对卷积未在任一数值面板建立独立整窗增益，实测点估计仍落后。 [速度状态](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/OUTPUT_STATE_RESULTS.md) · [共同目标与预算](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/BUDGET_AND_CLOCK_RESULTS.md)
