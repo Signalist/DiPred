@@ -816,3 +816,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 用真正强参照定位剩余首段问题
 
 最强参考、近全源组外发报和固定正确器均已存档。先在已许可源组按提前量分解首四帧可复核的参考中心误差、向量对齐和修正能量，再决定可改变结论的新状态表示。任何候选仍须以完整 20 帧相对最强参考物理风险为主要判断。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)
+
+## 检查观测可见的局部细尺度分布与迁移校准
+
+已冻结的细尺度头在原实测强点上的正结果完成三种子和完整逐帧核对。后续先用当前20帧的细尺度速度与增量，定位数值与实测推理时的无量纲输入暴露；在可复核物理特征上比较局部尺度版本、同容量全局版本和错位尺度，而非在外域直接选修正强度。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)

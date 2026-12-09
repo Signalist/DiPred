@@ -660,3 +660,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留近全源组外参照，停止现有回测方向读出的重复扩种子
 
 同窗口的参考替换证实部分跨训练质量失败。进一步缩小这一偏差只是把普通读出拉回强点附近，递推新鲜回测继续退化。退出当前状态方向读出的追加调参，后续只在能解释首帧误差与后段效用的机制对照下改动结构。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)
+
+## 保留实测细尺度增益，跨介质与回测机制继续拆分
+
+使用已有真实数值源可大幅挽回固定实测权重的 9%–13% 迁移损失，但仍未稳定超过数值强点。按观测局部细尺度量级核查校正能量失配，再决定是否加入尺度归一化。独立确认继续封存。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)

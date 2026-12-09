@@ -762,3 +762,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 较强组外源参照缩小部分差距
 
 在完全相同的原实测窗口上，按单工况组留一训练的参考使三折源 MSE 下降 4.11%、4.82%、10.19%。使用该参考训练的原始头比原半源训练少错 1.36%，与真正强点相比仍多错 0.06%，区间跨零。新鲜回测递推仍劣于同容量并行，不能将参考匹配收益归为隐状态动力学。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)
+
+## 细尺度修正在原实测首次稳定越过最强参照
+
+三个种子相对真正冻结强隐藏点平均减少 3.30% 物理 MSE，去窗均动态减少 1.69%。细尺度相对等容量粗分支减少 3.69%，比块内错位少错 2.73%。有符号辅助增量为 0.025%，区间跨零。首帧仍多错 8.44%；四数值面板的固定跨介质迁移失败，训练介质匹配才恢复到数值强直接附近。 [逐帧、消融与跨介质](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_boundary_task/RESULTS.md)
