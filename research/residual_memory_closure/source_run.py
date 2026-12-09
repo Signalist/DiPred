@@ -51,6 +51,24 @@ def prepare():
             src.unlink();curve.unlink()
             append(dict(id=name+"-original65",event="selection",parent=name,artifact=str(dest.relative_to(OUT)),
                         checkpoint=sha(dest),reason="preserve original implementation before identical-seed replication"))
+    if bias and cut:
+        # A completed fit from the worker already in flight at the implementation transition.
+        import torch
+        for seed in (719,1301):
+            for kind in ("RESET","CARRY"):
+                name=f"unobserved-{kind}-{seed}-w32"
+                model=MODELS/(name+".pt");curve=OUT/("curve-"+name+".csv")
+                if not model.exists() or not curve.exists():continue
+                if torch.load(model,map_location="cpu")["config"].get("explicit_bias",False):continue
+                dest=OUT/"pilots"/f"{kind}-{seed}-original65.pt"
+                shutil.copyfile(model,dest);shutil.copyfile(curve,dest.with_suffix(".csv"))
+                model.unlink();curve.unlink()
+                score=OUT/"legal"/("calibration_unobserved_"+name+"_normal.npz")
+                if score.exists():score.rename(dest.with_suffix(".npz"))
+                append(dict(id=name+"-original65",event="selection",parent=name,artifact=str(dest.relative_to(OUT)),
+                            checkpoint=sha(dest),reason="same implementation for all shortlisted refits"))
+                run("sequence","unobserved","--kinds",kind,"--seeds",seed,*clip,*graph,*bias)
+                run("score","calibration","unobserved","unobserved","--kinds",kind,"--seeds",seed)
     return clip,graph,bias
 
 
