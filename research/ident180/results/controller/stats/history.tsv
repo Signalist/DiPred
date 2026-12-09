@@ -1,0 +1,4 @@
+seq	iteration	event	previous_metric	trial_metric	retained_metric	description	trial_commit	revert_commit	head	verify_log	guard	guard_log	time
+0	0	baseline			0.05257893440676386	Initial measurement			8d6999da671ce7d3cde4aabeec79a3e4a84e350e	logs/0000-baseline-verify.json		logs/0000-baseline-guard.json	2026-12-09T03:59:43Z
+1	1	keep	0.05257893440676386	0	0	exact	8a1edbb0940e4711759742a996adee7b0952d612		8a1edbb0940e4711759742a996adee7b0952d612	logs/0001-verify.json	pass	logs/0001-guard.json	2026-12-09T04:00:00Z
+2	1	complete			0	retained metric satisfies the target			8a1edbb0940e4711759742a996adee7b0952d612				2026-12-09T04:00:00Z
