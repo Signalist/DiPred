@@ -31,7 +31,7 @@ def main():
                     tic=time.perf_counter();issue_episode();torch.cuda.synchronize()
                     ms.append(1000*(time.perf_counter()-tic))
                 inc=sum(v.numel() for v in net.head.parameters()) if net.head is not None else 0
-                if isinstance(net.head,Regional):inc+=(1 if k=="RTIED" else 16)*200*40
+                if isinstance(net.head,Regional):inc+=(1 if k=="RTIED" else 16)*(110 if k=="RLOW" or (k=="RSHRINK" and not net.head.w[:,:120].reshape(16,30,4,40)[:,:,1:].any()) else 200)*40
                 old=parameters(REF[task],simple_size)[1]
                 rows.append(dict(task=task,method=name,p50_ms=np.median(ms),p90_ms=np.quantile(ms,.9),
                     times_ms=" ".join(f"{v:.4f}" for v in ms),calls_per_episode=net.native.calls/9,

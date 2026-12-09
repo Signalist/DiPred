@@ -9,9 +9,9 @@ from .score import archive
 
 REF={"short":"spectral-plain","unobserved":"episode_plain","lttta":"spectral-plain"}
 GUARD={"short":.5,"unobserved":2.,"lttta":.2}
-MATCH={"FULL":"POOL","POOL":"FULL","RFULL":"RPOOL","RPOOL":"RFULL","RTIED":"RFULL","CARRY":"RESET","RESET":"CARRY","OPEN":"CARRY","CARRY260":"RESET260","RESET260":"CARRY260"}
+MATCH={"FULL":"POOL","POOL":"FULL","RFULL":"RPOOL","RPOOL":"RFULL","RTIED":"RFULL","CARRY":"RESET","RESET":"CARRY","OPEN":"CARRY","CARRY260":"RESET260","RESET260":"CARRY260","RLOW":"RSHRINK","RSHRINK":"RLOW"}
 def families(task):
-    measured=[("direct",k) for k in ("POOL","FULL","RPOOL","RFULL","RTIED")]
+    measured=[("direct",k) for k in ("POOL","FULL","RPOOL","RFULL","RTIED","RLOW","RSHRINK")]
     recurrent=[(task,k) for k in ("CARRY","RESET","OPEN")+(("CARRY260","RESET260") if task=="unobserved" else ())]
     return measured if task=="short" else (recurrent if task=="unobserved" else measured+recurrent)
 
@@ -19,7 +19,7 @@ def freeze():
     path=OUT/"lock.json"
     if path.exists():raise FileExistsError(path)
     allowed={};selected={};controls={};values={};files=[SRC,PREVIOUS/"lock.json",PREVIOUS/"long-input-hashes.csv",HERE/"program.md",OUT/"audit-source.json",OUT/"integrity-source.json",OUT/"capture-profile.json"]
-    files.extend(HERE/p for p in ("model.py","regional.py","deploy.py","score.py","lock.py","common.py","direct_train.py","sequence.py","regional_train.py","source_run.py","capture.py","confirm.py","analysis.py","audit.py","decisions.py","bias_profile.py"))
+    files.extend(HERE/p for p in ("model.py","regional.py","deploy.py","score.py","lock.py","common.py","direct_train.py","sequence.py","regional_train.py","source_run.py","capture.py","confirm.py","analysis.py","audit.py","decisions.py","bias_profile.py","shrink_train.py"))
     files.extend([ROOT/"research/observable_dynamics/score.py",ROOT/"research/residual_autoresearch/window.py",ROOT/"reliability/checkpoints/current.pt"])
     for task,ref in REF.items():
         refs=[reference("calibration",task,ref,s) for s in SEEDS.values()];files+=refs;base=np.mean([reduce(p) for p in refs],axis=(0,1))
@@ -33,7 +33,7 @@ def freeze():
             v=np.mean([reduce(p) for p in ps],axis=(0,1));gain=100*(1-v/base)
             vals[family+"-"+k]=dict(mse=float(v[0]),dynamic=float(v[1]),mse_gain=float(gain[0]),dynamic_gain=float(gain[1]),eligible=bool(gain[0]>=-GUARD[task]))
             files.extend(ps)
-        required={"unobserved-CARRY","unobserved-RESET","unobserved-CARRY260","unobserved-RESET260"} if task=="unobserved" else {"direct-POOL","direct-FULL","direct-RFULL","direct-RPOOL","direct-RTIED"}
+        required={"unobserved-CARRY","unobserved-RESET","unobserved-CARRY260","unobserved-RESET260"} if task=="unobserved" else {"direct-POOL","direct-FULL","direct-RFULL","direct-RPOOL","direct-RTIED","direct-RLOW","direct-RSHRINK"}
         if not required.issubset(vals):raise RuntimeError(("incomplete source comparison",task,required-set(vals)))
         eligible=[key for key,v in vals.items() if v["eligible"]]
         if not vals:raise ValueError(task)

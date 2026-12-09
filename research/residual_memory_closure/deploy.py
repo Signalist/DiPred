@@ -17,7 +17,7 @@ class Predictor:
             assert ck["seed"]==seed and ck["simple_seed"]==SEEDS[seed] and ck["source_sha"]==sha(SRC)
             if cfg["task"]!=task and not (cfg["task"]=="direct" and task in ("short","lttta")):raise ValueError(cfg["task"])
             self.direct=cfg["task"]=="direct"
-            head=Regional(cfg["kind"]) if cfg["kind"] in ("RPOOL","RFULL","RTIED") else Closure(cfg["kind"],cfg["width"])
+            head=Regional(cfg["kind"]) if cfg["kind"] in ("RPOOL","RFULL","RTIED","RLOW","RSHRINK") else Closure(cfg["kind"],cfg["width"])
             self.head=head.cuda().eval().requires_grad_(False)
             self.head.load_state_dict(ck["weights"])
         self.pending=None;self.h=None

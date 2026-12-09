@@ -18,6 +18,8 @@ class Regional(nn.Module):
         haar=torch.tensor([[.5,.5,.5,.5],[.5,.5,-.5,-.5],[.70710678,-.70710678,0,0],[0,0,.70710678,-.70710678]])
         self.register_buffer("haar",haar)
         self.register_buffer("w",torch.zeros(16,200,40))
+        self.linear=kind in ("RLOW","RSHRINK")
+        if self.linear:return
         self.gain=nn.Sequential(nn.Conv2d(6,24,3,padding=1),nn.SiLU(),nn.Conv2d(24,40,1))
         nn.init.normal_(self.gain[-1].weight,std=.01);nn.init.zeros_(self.gain[-1].bias)
 
@@ -40,6 +42,7 @@ class Regional(nn.Module):
 
     def correct(self,h,b,p,state=None,anchor=None,initial_scale=None,mode="normal"):
         d,c=self.components(h,b,p)
+        if self.linear:return p+d.unflatten(1,(2,20)),None,None,None,dict(increment=d.square().mean().sqrt())
         g=2*self.gain(c).sigmoid()
         return p+(g*d).unflatten(1,(2,20)),None,None,None,dict(gate=g.mean(),increment=(g*d).square().mean().sqrt())
 

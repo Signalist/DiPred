@@ -75,7 +75,7 @@ def main(phase):
             for candidate in methods:
                 if not candidate.startswith(("direct-","unobserved-","lttta-","previous-")):continue
                 compare=set([REF[task],BASE[task],"raw","simple","age-learned","previous-"+PREV[task][0]])
-                for k in ["direct-FULL","direct-POOL","direct-RFULL","direct-RPOOL","direct-RTIED",task+"-CARRY",task+"-RESET"]:
+                for k in ["direct-FULL","direct-POOL","direct-RFULL","direct-RPOOL","direct-RTIED","direct-RLOW","direct-RSHRINK",task+"-CARRY",task+"-RESET",task+"-CARRY260",task+"-RESET260"]:
                     if k in methods:compare.add(k)
                 for ref in sorted(compare.intersection(methods)-{candidate}):
                     sub=tab[[candidate,ref]].dropna()
