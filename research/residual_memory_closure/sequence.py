@@ -7,6 +7,7 @@ from research.temporal_residual.evaluation import load_block,origins
 from research.residual_autoresearch.window import DifferentiableNative,Foundation
 from research.residual_autoresearch.data import long_fit
 from .model import Closure
+from .capture import DenoiserReplay
 from .common import OUT,MODELS,SEEDS,job,ck_name,save_model,sha,objective,rel_mse
 
 
@@ -53,17 +54,19 @@ def validate(net,base,task,data):
     return [float(torch.stack(v).mean()) for v in zip(*scores)]
 
 
-def train(kind,seed,task,steps,base,data,val,bank):
+def train(kind,seed,task,steps,base,data,val,bank,cut=None):
     width=32;name=ck_name(task,kind,seed,width);dest=MODELS/(name+".pt")
-    if dest.exists():return
+    curve=OUT/("curve-"+name+".csv")
+    if dest.exists() and curve.exists():return
+    limit=cut or steps
     cfg=dict(task=task,kind=kind,width=width,steps=steps,seed=seed,simple=SEEDS[seed],lr=.0005,batch=4,
-             policy="measured" if task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else "current"),
+             cut=limit,policy="measured" if task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else "current"),
              gradient="physical feedback detached; latent unrolled 9 windows",selection="minimum validation dynamic after first quarter")
     native=base.net.base.native
-    with job(name,"direct-FULL","train",cfg,steps*9+60 if bank is None else 60) as stat:
+    with job(name,"direct-FULL","train",cfg,limit*9+64 if bank is None else 60) as stat:
         start=native.calls;torch.manual_seed(seed);net=Closure(kind,width).cuda();opt=torch.optim.AdamW(net.parameters(),lr=cfg["lr"],weight_decay=.002)
         rng=torch.Generator().manual_seed(seed+707);best=float("inf");rows=[];buf=[]
-        for i in range(1,steps+1):
+        for i in range(1,limit+1):
             ids=torch.randint(len(data[0]),(4,),generator=rng)
             pred=path(net,base,task,data,ids,bank)
             l=torch.stack([objective(q,y[ids]) for q,y in zip(pred,data[1:])]).mean()
@@ -71,27 +74,38 @@ def train(kind,seed,task,steps,base,data,val,bank):
             if not torch.isfinite(g):raise FloatingPointError(i)
             opt.step();buf.append(float(l));stat["calls"]=native.calls-start
             opt.param_groups[0]["lr"]=cfg["lr"]*(.12+.88*(1+math.cos(math.pi*i/steps))/2)
-            if i in (1,steps//4,steps//2,steps):
+            if i in (1,steps//4,steps//2,limit):
                 mse,dynamic=validate(net,base,task,val);stat["calls"]=native.calls-start
                 rows.append(dict(step=i,train=sum(buf)/len(buf),mse=mse,dynamic=dynamic,grad=float(g)))
                 buf=[]
-                if i>1 and dynamic<best:
+                pd.DataFrame(rows).to_csv(curve.with_suffix(".partial.csv"),index=False)
+                if i>1 and (cut is None or i==cut) and dynamic<best:
                     best=dynamic;save_model(net,name,seed,dict(cfg,best_step=i))
-        pd.DataFrame(rows).to_csv(OUT/("curve-"+name+".csv"),index=False)
+        pd.DataFrame(rows).to_csv(curve,index=False)
+        curve.with_suffix(".partial.csv").unlink()
         stat.update(result=dest.name,sha256=sha(dest),parameters=sum(v.numel() for v in net.parameters()))
         print(name,rows,flush=True)
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");args=ap.parse_args()
     data=blocks("fit");val=blocks("validation")
     for seed in args.seeds:
         native=DifferentiableNative();base=Foundation(args.task,SEEDS[seed],native);banks={}
+        replay=None
+        if args.capture:
+            import json
+            profile=json.loads((OUT/"capture-profile.json").read_text())
+            assert profile["exact"] and profile["capture_seconds"]<.85*min(profile["original_seconds"])
+            replay=DenoiserReplay(native,4);replay.enable()
         for kind in args.kinds:
             src="measured" if args.task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else None)
             if src and src not in banks:
                 with job(f"BANK-{args.task}-{src}-{seed}","source","sampling",dict(seed=seed,simple=SEEDS[seed],source=src),250) as stat:
                     start=native.calls;banks[src]=sample_bank(data,base,src);stat["calls"]=native.calls-start
-            train(kind,seed,args.task,260 if args.task=="unobserved" else 650,base,data,val,banks.get(src))
+            train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut)
+        if replay is not None and replay.warm_denoisers:
+            from .common import append
+            append(dict(event="account",id="capture-warmup",seed=seed,calls=replay.warm_denoisers//4,denoiser_calls=replay.warm_denoisers))
 if __name__=="__main__":main()
 
