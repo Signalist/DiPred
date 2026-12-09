@@ -832,3 +832,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 在冻结强细尺度点上分离首帧 Native 信息与帧间残差传递
 
 同历史锚点实验已复验。以相同强点和同一发报的历史、Native 路径为输入，先检查首帧局部时序对应和经过去窗均的真实剩余递推是否能区分。训练有空间布局的状态候选及同容量时序卷积，保留合法即时读出与零增量初始化，分别比较完整 20 帧、首帧、lag1、lag4 和末五帧。只在有差异时添加滚动状态或断梯度重训。原开的开发面板继续使用，独立文件继续封存。 [当前已完成的同锚点证据](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)
+
+## 检查可预测粗尺度运动与窗均场是否互相抵消
+
+在同一细尺度强点上恢复可学习的 8×8 粗尺度动态分量，精确去除该分量的窗均。用同容量全粗尺度加细尺度输出作反例，比较直接卷积与单状态。逐原件分解粗尺度窗均、粗尺度动态以及细尺度对完整物理误差的贡献，保持全窗真实速度监督和现有单轨迹预算。 [先前实际递推与真实前残差离线效用](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)

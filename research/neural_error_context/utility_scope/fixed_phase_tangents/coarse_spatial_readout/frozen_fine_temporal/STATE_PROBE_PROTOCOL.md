@@ -1,0 +1,5 @@
+# Does the trained latent state expose additional remaining error?
+
+Freeze the trained four-state head and use its existing observed and issued inputs. Keep its instantaneous feature representation in every decoder. Add either the previous instantaneous feature, the previous recurrent state, its absolute value, or the same state displaced by five physical-frame positions inside the issued window. All readouts have the same number of columns. The comparison conditions on the same instantaneous feature representation and measures the ability to predict the fine part of the residual remaining after the frozen direct forecast.
+
+Fit these local linear readouts on the original training sources and evaluate only on the registered outer held panels. Fix the readout penalty and physical scaling to the earlier availability study. The recurrent encoder was itself trained on those original source groups, so only outer held scores describe generalization. This is a representation diagnostic for the seed-42 trained state. Its comparisons cannot demonstrate an extra observation signal or a deployable state mechanism on their own.

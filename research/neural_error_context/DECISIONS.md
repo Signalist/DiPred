@@ -676,3 +676,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留 Native 的实测独立作用，转向观测与预测接口
 
 同锚点的 Native 查询对原实测时间接口有可重复贡献，四个数值开发面板的整窗效应仍未分辨。保持现有实测强点与数值线性读出的比较。下一阶段需要用相同未来物理时刻的 Native 输入、时间错配对照和同预算重训，把首帧效用与真正帧间传播拆开。 [三种子实测及数值诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)
+
+## 保留时间对应结果，退出细尺度递推的架构微调
+
+普通时序卷积已解释实测整窗的小幅改善。时间位置对应有部分首段价值，但递推没有可复核的整窗独立收益。真实前帧残差的持续供给和首帧一次供给需分开。下一判别先开放粗尺度动态而固定其窗均。 [验证与负结果](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)

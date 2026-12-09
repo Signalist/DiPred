@@ -54,3 +54,7 @@ Native 提供有价值的分歧方向，纯观测表征负责两点差之外的�
 ### 最后观察与第一预测的 Native 作用是否依赖正确的时间对应
 
 在同一个纯历史锚点上，显式 Native 查询在实测第一帧获益明显，在数值面板主要体现为较小的 lag1 改善。候选应检验正确时序能否在更强冻结点上转换成动态增益，同时保留非递推匹配对照。 [当前跨介质限制](utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md)
+
+### 粗尺度残差中可预测的帧间分量是否被窗均偏差抵消
+
+真实前序残差揭示粗尺度的条件价值，但实际先前的粗校正扩大了跨介质误差。固定同一个强点和编码，单独允许粗尺度去窗均后的动态变化，保留两种参数匹配的读出，评价完整 20 帧。 [已证实的条件传播范围](utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md)

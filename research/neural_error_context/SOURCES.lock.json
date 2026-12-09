@@ -173,7 +173,15 @@
     {
       "name": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling (Bai, Kolter and Koltun)",
       "url": "https://arxiv.org/abs/1803.01271",
-      "use": "Motivates a causal non-recurrent sequence control when testing recurrence. The PDE experiment uses a common trainable state mixer and full-prefix local attention with the same spatial features. No implementation or weights reused."
+      "repository": "https://github.com/locuslab/TCN",
+      "commit": "2f8c2b817050206397458dfd1f5a25ce8a32fe65",
+      "license": "MIT",
+      "use": "Motivates a causal non-recurrent sequence control when testing recurrence. The PDE experiment uses a common trainable state mixer and full-prefix local attention with the same spatial features. The later frozen-fine control also matches input window access and parameters across recurrence and convolution. No implementation or weights reused."
+    },
+    {
+      "name": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting (Shi et al.)",
+      "url": "https://proceedings.neurips.cc/paper/2015/hash/07563a3fe3bbe7e3ba84431ad9d055af-Abstract.html",
+      "use": "Motivates preserving spatial structure in recurrent convolutions. The DiPred branch tests ungated additive residual state against a matched temporal convolution, with no implementation or weights reused."
     },
     {
       "name": "Computation of component image velocity from local phase information (Fleet and Jepson)",

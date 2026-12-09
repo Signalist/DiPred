@@ -3,7 +3,7 @@
   "study_complete": false,
   "parent": "f5707e4fce6afaa3225d15def2fd3f7172040439",
   "branch": "neural-error-context-v5",
-  "phase": "Three-seed fine bands retain measured improvement on the frozen strong forecast and avoid coarse-scale numerical losses. On a fixed strict historical forecast, the explicit Native query improves measured initial and complete lead risks across three seeds. Numerical whole-window benefits over matched history and ordinary fine linear readout remain unconfirmed.",
+  "phase": "Fine-scale temporal arms are matched against the frozen strong forecast. Three seeds reproduce a small measured gain shared by direct and recurrent routes. The shifted path control separates numerical initial-lead alignment. True-previous residual diagnostics expose substantial remaining state transfer room which is not available to the deployed states.",
   "first_confirmation": {
     "commit": "c3e211bc",
     "lock_sha256": "29578ffa73e915fb2172d41add790f2a89fb28477bc88107e2210ba699bb7ae4",
@@ -28,9 +28,9 @@
   "known_limit": "Plain neural residuals explain much of extra signed-context performance on source; a source-only win does not answer independent generalization.",
   "readiness": {
     "status": "ACTIVE",
-    "scope": "Measured independent Native-query contribution and measured strong-point fine gain are reflected in separate matched comparisons on development originals. A transferable signed state, a reliable numerical gain over linear readout, and independent confirmation are still open."
+    "scope": "A tiny strong-point measured improvement and the matched first-frame temporal differences are verified. Recurrence, numerical whole-window transfer, and independent signed-state gains over strong references remain unconfirmed."
   },
-  "next_experiment": "Hold the strongest fine forecast fixed and test whether Native adds time-specific residual information at the observation boundary. Use a same-budget learnable space-preserving state and a direct temporal convolution with the same observed and issued path features. Check the complete MSE, initial error, lag1, and full-window shifts separately. Preserve identical examples, legal clock and output scale, with within-window time correspondence controls.",
+  "next_experiment": "Use the same fixed strong point and features to isolate learnable coarse-scale motion from the coarse window mean. Compare a temporally centered coarse component with joint coarse/fine emissions and a matched direct temporal control. Keep observations and backbone unchanged and score each emission against physical residuals.",
   "nonphase_native_innovation": {
     "status": "NATIVE_BEATS_SHIFTED_OFFLINE_HISTORY_HAS_LARGER_SPAN_NO_STABLE_POINT_GAIN",
     "report": "utility_scope/fixed_phase_tangents/beyond_phase_innovations/RESULTS.md",
@@ -6036,5 +6036,22 @@
     "history_query_report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/HISTORY_RESULTS.md",
     "simple_budget": 2000,
     "simple_budget_receipt": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/matched_simple_extended/budget_comparison/receipt.json"
+  },
+  "frozen_fine_temporal": {
+    "status": "MATCHED_RECURRENCE_NO_WHOLE_WINDOW_EDGE",
+    "report": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/RESULTS.md",
+    "seeds": [
+      42,
+      7,
+      109
+    ],
+    "anchor_refits": 24,
+    "measured_windows": 64,
+    "numeric_windows": 324,
+    "measured_recurrent_gain_pct": 0.43,
+    "measured_recurrent_vs_conv_pct": 0.015,
+    "legal_deployment_state_oracle_gap": "utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/availability/paired.csv",
+    "new_native_denoises": 0,
+    "new_confirmation_opened": 0
   }
 }
