@@ -583,3 +583,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留六维 Native 容量，归档四象限作为主要归因
 
 同秩在数值圆柱中，全场平滑空间有更大的离线余量，四象限无独立优势。保留纯历史方向与匹配错位作对照，下一步测试合法观测能否在已发强点上恢复六维系数。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)
+
+
+## 归档秩六固定方向上的递推读出
+
+历史方向与能量固定后，保留符号及加长递推未超过同输入的非递推和实际强点。数值域重训减轻跨域误差，两档共同物理时刻仍未出现正收益。下轮用相同强点测试可学习全场粗尺度修正，保留匹配容量的普通直接头、历史分支与有符号干预。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)

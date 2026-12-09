@@ -1,0 +1,5 @@
+# Does numerical supervision recover the same six-direction action?
+
+The measured-trained rank-six update on the registered numerical cylinder windows has negative alignment and excessive energy at the extended budget. Keep the exact previously issued numerical center, measured-trained history addition, canonical Native basis, scale and cap. Restore training with the numerical cohort's already used labels, leaving all windows of one Reynolds group out. Evaluate on the same 52 windows, 13 originals and seven groups. Use the same initialized reader, draws per update, physical loss, 64/192 checkpoints and four controls. Compare with the measured-source predictions on each original. A result inside this reused numerical cohort cannot establish transfer. Its role is to isolate source supervision as an explanation for failure of the new representation.
+
+The four arms are signed recurrence k=1, signed nonrecurrence, shifted recurrence k=1, and empty support recurrence k=1. No architecture, geometry, label, threshold or data-split changes after inspecting numerical scores. The independent reserve stays sealed and no backbone forecasts are regenerated.

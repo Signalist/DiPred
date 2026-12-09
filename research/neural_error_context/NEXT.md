@@ -747,3 +747,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 诊断量可见后验证可学性
 
 更高秩扩大离线 Native 余量，局部四象限未超过同秩全场平滑方向。下一轮固定强场和六维方向，先保持有符号原始空间权重坐标的稳定性，再用合法过去训练低预算读出。保留同输入时序感受野的非递推、回测错位、提前量读出及纯历史重训，只有真实整窗风险改善才扩大投入。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)
+
+
+## 在同一强点测试学习到的全场粗尺度修正
+
+复用输运缺陷实验中同点监督的空间读出及频带诊断，先对齐旧各半参照和真正已发的历史修正强点。由真实余差直接训练空间更新。相同参数、样本、提前量和预算对照无回测、错位回测及不读 Native 的新增路径，检查收益是否由粗空间结构解释。继续使用相同完整 20 帧评价和强竞争参照。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)

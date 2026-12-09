@@ -1,0 +1,52 @@
+{
+  "canonical_oracle_max_abs_risk_gain_difference": 3.0117503022758507e-10,
+  "figures": 21,
+  "measured_optimizer_updates": 4608,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "numeric_crossfit": {
+    "groups": 7,
+    "optimizer_updates": 5376,
+    "originals": 13,
+    "windows": 52
+  },
+  "parameters_per_head": 5422,
+  "receipts": 75,
+  "runtime": {
+    "cached_single_window_pack_gpu_ms": 44.36756018549204,
+    "equal_batch_issuance_parity": true,
+    "independent_cli_max_abs_point_difference": 1.1995434761047363e-06,
+    "independent_single_vs_batch_delta_rms": 1.2639920043966413e-07,
+    "independent_single_vs_batch_relative_delta_rms": 0.0001958199281943962,
+    "one_head_cached_pack_median_wall_ms": {
+      "empty_recurrent1": 3.585360012948513,
+      "history_nonrecurrent": 1.9562803208827972,
+      "shifted_recurrent1": 3.584706224501133,
+      "signed_nonrecurrent": 1.966368407011032,
+      "signed_recurrent1": 3.5918056964874268,
+      "signed_recurrent4": 4.001615568995476
+    },
+    "query_difference_single_vs_batch": {
+      "basis": 0.0,
+      "projector": 0.0,
+      "query": 2.384185791015625e-07,
+      "signed": 2.2351741790771484e-08
+    }
+  },
+  "scripts": {
+    "PROTOCOL.md": "18403d535312ddf39000b80a9dfdd5f3b3c2a7e9c82f1efe44db98786350a3cc",
+    "assess_rank_state.py": "e3c314f870995bd58f80a72e4d1f830cfb011d477d945c1d6d2219f3670c79d8",
+    "audit_rank_actions.py": "4520653620b34200e65fc14786d092b30743477811129dce2b5f54f8bf8a5a50",
+    "audit_source_fit.py": "0a94d6e6267d638a057c3b9899935d88b357772cc133bf788a2f5e5090ee70d1",
+    "env.sh": "b4b05078bedaf9181f993653ca2c3b171fb0783e43aced32e54ab0e053893809",
+    "issue_rank_state.py": "1a6a3316bf2925a5bc61351ed31e0fa0c42f0f91a8492e2d882f76f60e61728a",
+    "numeric_rank_refit.py": "4be8fe1f88c07439c067aa76c46c0a2021285d21386e620a09d942d6248f1ec3",
+    "rank_model.py": "4bfd2722c95a20e1f66cca242c6481dc58b451405cfa65d1587ddd421cc6960e",
+    "rank_packets.py": "a9fe9d4325ff0ce034e08d4f5a8e83bf2a33c63f5ace02977ec2a615d89cf241",
+    "run_rank_state.py": "a31457fc68abe958bb5ff4fc5baeb7687063ca09a7ecfddab7b8b0a08c388486",
+    "verify_rank_state.py": "80303eb5d76942a3d3ee5c0b128ce1d13555e884288644dcbd148cc30a62124a"
+  },
+  "seeds": [
+    42
+  ]
+}

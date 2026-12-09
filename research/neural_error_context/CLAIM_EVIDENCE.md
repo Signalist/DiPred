@@ -677,3 +677,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 扩大方向秩后仍需分开表示容量和可预测性
 
 已发历史修正与总能量固定，六维 Native 全场平滑方向在四组的离线上限为 2.52%、2.64%、2.82%、5.04%，同数值物理目标的两个步幅为 4.05% 和 4.32%。四象限相对等秩全场形状在三个实测开发面板区间跨零，在数值开发面板多错 1.22%。上限供可学性筛选使用，真实未来不得用于部署读出。 [等秩同能量诊断](utility_scope/fixed_phase_tangents/local_innovation_geometry/RESULTS.md)
+
+
+## 可达秩六空间没有变成可迁移的状态更新
+
+规范坐标、精确零增量、真实梯度与两种递推通过运行验证。有符号单状态对强点在原实测低 0.272%，扩展实测低 0.011%，旧 Poitiers 和数值分别多错 0.558%、2.412%。数值项的对齐为 −0.351%，校正能量为基准风险的 2.060%。数值组留出重训对强点仍多错 0.159%，对照同域非递推也落后。结果来自预登记单种子开发筛选，没有独立确认。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)
