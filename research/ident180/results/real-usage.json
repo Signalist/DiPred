@@ -1,0 +1,70 @@
+{
+  "cylinder_sources": {
+    "cylinder": {
+      "records": 92,
+      "records_with_prior_role": 92,
+      "per_role": {
+        "original_stationary_backbone_train": 46,
+        "normalization_all_frames": 50,
+        "risk_training_windows": 50,
+        "validation": 11,
+        "calibration": 11,
+        "evaluated": 20
+      }
+    },
+    "controlled_cylinder": {
+      "records": 96,
+      "records_with_prior_role": 96,
+      "per_role": {
+        "original_stationary_backbone_train": 0,
+        "normalization_all_frames": 54,
+        "risk_training_windows": 54,
+        "validation": 11,
+        "calibration": 11,
+        "evaluated": 20
+      }
+    }
+  },
+  "historical_duplicate": {
+    "7575_0.h5": {
+      "u": {
+        "shape": [
+          868,
+          64,
+          128
+        ],
+        "first200_float64": "01c1479870ad19df1a266b2b244b341df990a625886d6428f56bb48fecdd9756",
+        "all_float64": "a8bb298ada3fc7ba6b6055f743fd72ebd5e2a0d15822797923ae51b62d9f2d9a"
+      },
+      "v": {
+        "shape": [
+          868,
+          64,
+          128
+        ],
+        "first200_float64": "323dbe036734aabce533b25b968eca1f83bec4f805452b38f9be160b351427ca",
+        "all_float64": "09d45be9e25d673ecf4fc4562c4e095d4496b9bb26c3940c244445e75b6e5285"
+      }
+    },
+    "6300_0.h5": {
+      "u": {
+        "shape": [
+          868,
+          64,
+          128
+        ],
+        "first200_float64": "01c1479870ad19df1a266b2b244b341df990a625886d6428f56bb48fecdd9756",
+        "all_float64": "a8bb298ada3fc7ba6b6055f743fd72ebd5e2a0d15822797923ae51b62d9f2d9a"
+      },
+      "v": {
+        "shape": [
+          868,
+          64,
+          128
+        ],
+        "first200_float64": "323dbe036734aabce533b25b968eca1f83bec4f805452b38f9be160b351427ca",
+        "all_float64": "09d45be9e25d673ecf4fc4562c4e095d4496b9bb26c3940c244445e75b6e5285"
+      }
+    }
+  }
+}

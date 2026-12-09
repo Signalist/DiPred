@@ -1,0 +1,9 @@
+task,stage,seed,seconds,native_calls,peak_mib,verification
+B,train,42.0,14.312822112813592,324,56.474609375,all stored Gram/response tensors bitwise equal
+B,inner,42.0,7.190498789772391,162,57.90576171875,all stored Gram/response tensors bitwise equal
+B,train,7.0,5.954315274953842,324,60.89599609375,all stored Gram/response tensors bitwise equal
+B,inner,7.0,3.30482891574502,162,56.76513671875,all stored Gram/response tensors bitwise equal
+B,train,109.0,6.85045050829649,324,60.67822265625,all stored Gram/response tensors bitwise equal
+B,inner,109.0,3.3170815762132406,162,55.33251953125,all stored Gram/response tensors bitwise equal
+A,train,,4.496094452217221,324,641.95068359375,identical deterministic teacher shared by fit seeds
+A,inner,,2.4541912358254194,162,330.2587890625,identical deterministic teacher shared by fit seeds
