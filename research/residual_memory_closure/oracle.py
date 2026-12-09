@@ -24,6 +24,8 @@ def replacements(p,t,random):
 
 @torch.inference_mode()
 def main():
+    from reliability.backbone import configure
+    configure()
     u,e,meta=dataset("calibration",simple(42))
     for kind in ("S-NT","S-NR","S-D"):
         ck=OLD/f"{kind}-271-1000.pt";net=State(kind).cuda().eval();net.load_state_dict(torch.load(ck)["model"])

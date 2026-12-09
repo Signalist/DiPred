@@ -14,6 +14,7 @@ done
 python -m "$pkg.sequence" unobserved --kinds RESET --pilot-snapshot
 export DIPRED_MEMORY_MATCHED_UPDATES=65
 python -m "$pkg.source_run" main
+python -m "$pkg.legal_phase"
 python -m "$pkg.shrink_train"
 for task in short lttta; do
     python -m "$pkg.score" calibration "$task" direct --kinds RLOW RSHRINK --seeds 337 719 1301
