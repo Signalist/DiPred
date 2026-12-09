@@ -750,3 +750,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 恢复回测的局部有符号方向未改善实测留出
 
 沿 Native 差场及垂直轴学习的修正，真实拟合窗少错 3.71%–4.72%。原实测和扩展实测的留出比冻结点多错 2.33% 和 0.46%，比同容量幅值对照也多错。对相同输出轴的真值解仍可大幅减小误差，留出内积下降远大于对应修正能量的变化。 [匹配结果和离线诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)
+
+## 同预测器方向只在新鲜支持和前四帧取得可复核收益
+
+同源与跨源回测在整窗都无稳定差别。只改变支持截点后，实际预测前四帧在两个已开封实测队列有 0.33%–0.97% 的相对观测运动收益，整窗比较反转。三种子观测运动在扩展实测比固定强点少错 4.19%，而原实测比旧强隐藏递推多错 14.18%。复放已核实旧强隐藏点的全部 64 个原实测留出窗。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)

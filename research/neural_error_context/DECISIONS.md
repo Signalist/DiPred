@@ -648,3 +648,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档当前回测方向读出
 
 将末步留出失败定位到有符号修正的对齐迁移。组外真实现状和同块离线解支持继续辨别辅助回测预测器与加回点错配。现有同块方向读出演练停止扩种子。 [匹配结果和离线诊断](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)
+
+## 将更强原实测隐藏参考纳入可训练组外协议
+
+同源身份不足以恢复整窗有符号效用。新鲜回测的首段差异与扩展实测运动分支的末段收益可以区分。新一轮先生成旧强隐藏模型的内层组外发报，再在其固定预测之上比较输入对齐和末段残差，避免以较弱加回点制造进展。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)

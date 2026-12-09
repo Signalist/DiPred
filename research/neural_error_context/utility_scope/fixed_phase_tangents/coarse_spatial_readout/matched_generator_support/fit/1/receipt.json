@@ -1,0 +1,67 @@
+{
+  "auxiliary_issue": "measured-aux1-d67068b452cc.pt",
+  "auxiliary_sha256": "7d481ec0b9aef29cbfcb3d4e38a56251951d5f5a93a4f85a1bf6bd681a62c9f6",
+  "excluded": {
+    "file_windows": 0,
+    "group_windows": 0,
+    "identical_frame_windows": 0
+  },
+  "fold": 1,
+  "inner_groups": [
+    {
+      "excluded": {
+        "file_windows": 80,
+        "group_windows": 80,
+        "identical_frame_windows": 80
+      },
+      "fit_groups": [
+        2625,
+        4406,
+        5343,
+        7125
+      ],
+      "fit_windows": 56,
+      "inner": 0,
+      "issued_groups": [
+        1781,
+        6281,
+        9000,
+        9843
+      ],
+      "issued_windows": 80
+    },
+    {
+      "excluded": {
+        "file_windows": 56,
+        "group_windows": 56,
+        "identical_frame_windows": 56
+      },
+      "fit_groups": [
+        1781,
+        6281,
+        9000,
+        9843
+      ],
+      "fit_windows": 80,
+      "inner": 1,
+      "issued_groups": [
+        2625,
+        4406,
+        5343,
+        7125
+      ],
+      "issued_windows": 56
+    }
+  ],
+  "issue_proof": "d67068b452cc6076591f48a2187a0625fcb1b90dccd591fbde09f4e00da361b0",
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "products": {
+    "auxiliary_separation.csv": "5862f4ecbebdeb3a9c686072936c7edffa8aca3755dcd92e49a985d0062a6918",
+    "correction_draws.csv": "39789ddadbafd30b3c2804f18d1fc1da49116a845bb777b35813355689b1781a",
+    "leads.csv.gz": "f67f6bd24806b8362e922910459326d3adb96409f642bc39143f607c6e50d0e2"
+  },
+  "scope": "measured_original",
+  "windows_held": 24,
+  "windows_source": 136
+}

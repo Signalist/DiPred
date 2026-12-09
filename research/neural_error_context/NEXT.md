@@ -804,3 +804,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 用同预测器和跨预测器回测区分错误状态错配
 
 先在已批准源折复核一个变长合法辅助模型。同候选和跨候选共用组隔离、实际窗口与等容量正确器，严格保持 20→20。只有同候选回测先取得相对观测运动的物理收益，再将该证据用于新主干机制。 [回测及独立发报](utility_scope/fixed_phase_tangents/coarse_spatial_readout/directional_support_probe/RESULTS.md)
+
+## 复用旧强隐藏点做实际冻结参考
+
+完全登录的原实测隐藏发报已经复放到原物理分数，保留已采集单轨迹字段。下一条命令须在旧强模型各外层折的许可源组内生成严格内层组外发报。随后在同参考上复训新鲜回测、观测运动和对齐控制，保留完整 20 帧与各帧段指标。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)
