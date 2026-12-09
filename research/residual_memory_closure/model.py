@@ -18,6 +18,15 @@ def scale_of(x):
     return (.000004+rms).sqrt()
 
 
+class DilatedConv(nn.Conv2d):
+    explicit_bias=False
+
+    def forward(self,x):
+        if not self.explicit_bias:return super().forward(x)
+        result=F.conv2d(x,self.weight,None,self.stride,self.padding,self.dilation,self.groups)
+        return result+self.bias.view(1,-1,1,1)
+
+
 class Closure(nn.Module):
     def __init__(self,kind,width=32):
         super().__init__()
@@ -29,7 +38,7 @@ class Closure(nn.Module):
         self.front=nn.Conv2d(122,width,1)
         self.fine=nn.Conv2d(width,width,3,padding=1)
         self.coarse=nn.Sequential(nn.Conv2d(width,width,3,padding=1),nn.SiLU(),
-                                  nn.Conv2d(width,width,3,padding=2,dilation=2),nn.SiLU(),
+                                  DilatedConv(width,width,3,padding=2,dilation=2),nn.SiLU(),
                                   nn.Conv2d(width,width,3,padding=1))
         self.encoder=nn.Conv2d(width,latent,1)
         self.drive=nn.Conv2d(width,latent,1)
