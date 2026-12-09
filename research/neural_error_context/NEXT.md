@@ -772,3 +772,15 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 匹配两种采样步幅的回测物理时长
 
 保留固定强空间点以及混合直接、平均倾向两种已验证竞争读出。在相同可用 20 帧内，优先对齐辅助回测的截点与验证时间段。比较相同信息和容量下真实有符号、空间错位和无回测编码。部署继续单轨迹、四次原生去噪，对完整 20 帧及快档首帧单独保留结论。独立预留继续封存。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)
+
+## 分开检验读入参考场与输出加回点
+
+时钟对齐和学习短回测均未改善匹配空回测。不同旧原件上，两个混合读出的三种子整窗仍落后于旧空回测递推。下一次在相同真实当前窗口上固定权重，交叉替换模型读入的强空间场和中点空间场及其输出加回点。先分辨同一读出是否对读入的参考敏感。根据结果在同组隔离下选择多参考场真残差监督或同参考场的来源覆盖控制。 [旧原件复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_clock_transfer/RESULTS.md) · [参考场干预协议](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_anchor_intervention/PROTOCOL.md)
+
+## 执行配对参考场监督
+
+同加回点更换读入参考的两组风险代价分别为 2.64% 和 2.32%。本轮保留相同训练窗口、雷诺数组隔离、宽度、预算和真实标签，仅在现有混合批次的两个当前槽中交替替换一个参考场。保留固定强点上的完整 20 帧风险为主指标，同时用同目标的另一参考场、快档首帧和末段检查训练是否只在不同风险之间重新分配。 [配对参考训练与运行入口](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/PROTOCOL.md)
+
+## 对同组训练窗测量梯度相容性
+
+用原单参考和配对训练的已有检查点冻结网络参数，计算相同训练窗口上强场早段、末段和中点整窗的损失梯度内积及范数。先区分少量快首帧的梯度弱、参考之间冲突和留出分布转移。该诊断不参与挑选留出预测，不调整冻结竞争参照，独立确认仍封存。 [配对训练的风险转移](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)

@@ -702,3 +702,19 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 同组排除后的混合训练收益与首帧能量代价
 
 三种子混合直接读出的整窗物理 MSE 比固定强空间场低 3.43% [0.69, 5.36]，0.02 秒首帧多错 50.60%。相同抽样和参数时，加入有符号误差的整窗点风险比空回测多 0.67%，与错位通道接近。三种子平均倾向读出首帧多错 1.02%，整窗低 2.39% [−0.45, 4.38]，相同容量逐间隔积分未胜平均倾向。所有评价来自已用开发数据。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)
+
+## 辅助回测时钟和训练方式未给出独立的数值点预测增益
+
+快慢两档共享的观察与因果发报已逐值核对。时钟对齐后有符号直接和有符号平均倾向分别比配对空回测多错 1.14% 和 1.03%。同权重空间错配改变实际输出，说明网络读取了误差。换成真实速度监督的组外交叉短预测后，观察内短预测比持续性好 57.06%，相对同输入 FFORMA 不占优，其误差下游仍未超过空回测。两套均为单种子开发筛选。 [时钟及错配对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/physical_clock_context/RESULTS.md) · [学习短预测器及配对下游](utility_scope/fixed_phase_tangents/coarse_spatial_readout/learned_clock_support/RESULTS.md)
+
+## 数值混合读出未超过分开的旧原件竞争参照
+
+预训练混合直接与平均倾向在六个旧留出原件复放，相对固定空间场点估计少错 9.11% 和 6.95%，相对锁定的同原件旧空回测递推分别多错 4.19% 和 6.67%。三种子都同向。复放改变了原件和参考场条件，该比较本身不能分别估计两者。 [原件、权重和逐帧复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_clock_transfer/RESULTS.md)
+
+## 参考场进入网络后改变了实际校正
+
+同一当前原件和强加回点上，读入变为中点场使直接和平均倾向分别多错 2.64% 和 2.32%，组区间在零以上。同一中点校正换到强加回点后分别少错 14.26% 和 15.90%。干预区分了模型对读入参考的依赖与输出基础场的改善，两个效应均基于原权重组外复放。当前文件上的两因素干预不能单独解释旧文件迁移差距。 [交叉干预与逐帧证据](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_anchor_intervention/RESULTS.md)
+
+## 配对参考训练将收益分配到较弱参考
+
+复用相同训练槽、真值、容量和预算，配对参考训练相对原混合模型在中点上少错 2.75%，在实际强点上多错 2.09%，两组方向均有配对区间支持。快档首帧在强点也多错 3.63%。这是单种子组外结果，当前模型和损失下的配对训练未缓解强点的动态代价。 [训练对照、组区间和逐帧图](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)

@@ -608,3 +608,15 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 保留混合训练的数值全场竞争方法，继续检验物理时钟回测
 
 扩大旧数值源覆盖后，混合直接模型三种子完整 20 帧误差下降 3.43%，有符号匹配未改善同条件空回测。物理时间平均倾向把快档首帧的误差代价降到 1.02%，整窗优势依然不确定。直接位移与平均倾向均作为强竞争参照，逐间隔积分未建立独立增益。 [覆盖与有符号对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/coverage_capacity/RESULTS.md) · [实际逐帧倾向读出](utility_scope/fixed_phase_tangents/coarse_spatial_readout/residual_tendency/RESULTS.md)
+
+## 归档当前数值有符号短回测编码
+
+物理截点和验证时长对齐后，两个读出均落后于对应空回测。真实观察监督的组外短预测器也没有改善下游整窗。保留短回测和统计模型为竞争条件。在同一当前窗口、同一权重上介入网络所读参考场和输出加回点，以拆分旧原件复放中的两类变化。 [物理时钟](utility_scope/fixed_phase_tangents/coarse_spatial_readout/physical_clock_context/RESULTS.md) · [学习短回测](utility_scope/fixed_phase_tangents/coarse_spatial_readout/learned_clock_support/RESULTS.md) · [旧原件复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_clock_transfer/RESULTS.md)
+
+## 用配对参考场监督检验能否减轻已实测的参考失配
+
+相同加回点的风险仍随读入参考改变。只改变每批一个当前窗口采用的参考场，保留它的合法输入历史和未来速度标签、所有其余采样槽及原强场的损失尺度。评估已知强加回点和中点加回点，两个评估都使用真实同源留组窗。 [交叉干预](utility_scope/fixed_phase_tangents/coarse_spatial_readout/mixed_anchor_intervention/RESULTS.md) · [训练协议](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/PROTOCOL.md)
+
+## 归档以中点参考为增广的当前直接校正
+
+改善较弱中点参考伴随强参考的整窗和快首代价。保留两种实际参照，先在已准入的同窗口训练数据测早末损失和参考场之间的梯度方向，判断下一轮是否有足够依据专门调整训练机制。 [组外真实评估](utility_scope/fixed_phase_tangents/coarse_spatial_readout/paired_reference_training/RESULTS.md)
