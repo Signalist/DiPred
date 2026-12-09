@@ -8,7 +8,7 @@ from research.residual_autoresearch.window import DifferentiableNative,Foundatio
 from research.residual_autoresearch.data import long_fit
 from .model import Closure
 from .capture import DenoiserReplay
-from .common import OUT,MODELS,SEEDS,job,ck_name,save_model,sha,objective,rel_mse
+from .common import OUT,MODELS,SRC,SEEDS,job,ck_name,save_model,sha,objective,rel_mse
 
 
 def blocks(role):
@@ -54,7 +54,7 @@ def validate(net,base,task,data):
     return [float(torch.stack(v).mean()) for v in zip(*scores)]
 
 
-def train(kind,seed,task,steps,base,data,val,bank,cut=None):
+def train(kind,seed,task,steps,base,data,val,bank,cut=None,pilot_snapshot=False):
     width=32;name=ck_name(task,kind,seed,width);dest=MODELS/(name+".pt")
     curve=OUT/("curve-"+name+".csv")
     if dest.exists() and curve.exists():return
@@ -79,6 +79,11 @@ def train(kind,seed,task,steps,base,data,val,bank,cut=None):
                 rows.append(dict(step=i,train=sum(buf)/len(buf),mse=mse,dynamic=dynamic,grad=float(g)))
                 buf=[]
                 pd.DataFrame(rows).to_csv(curve.with_suffix(".partial.csv"),index=False)
+                if pilot_snapshot and i==65:
+                    path=OUT/"pilots";path.mkdir(exist_ok=True)
+                    torch.save(dict(weights=net.state_dict(),config=dict(cfg,best_step=65),seed=seed,
+                                    simple_seed=SEEDS[seed],source_sha=sha(SRC)),
+                               path/"RESET-337-step65.pt")
                 if i>1 and (cut is None or i==cut) and dynamic<best:
                     best=dynamic;save_model(net,name,seed,dict(cfg,best_step=i))
         pd.DataFrame(rows).to_csv(curve,index=False)
@@ -88,7 +93,8 @@ def train(kind,seed,task,steps,base,data,val,bank,cut=None):
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");ap.add_argument("--pilot-snapshot",action="store_true");args=ap.parse_args()
+    if args.pilot_snapshot and (args.task!="unobserved" or args.kinds!=["RESET"] or args.seeds!=[337]):raise ValueError("pilot is RESET seed 337")
     data=blocks("fit");val=blocks("validation")
     for seed in args.seeds:
         native=DifferentiableNative();base=Foundation(args.task,SEEDS[seed],native);banks={}
@@ -103,7 +109,7 @@ def main():
             if src and src not in banks:
                 with job(f"BANK-{args.task}-{src}-{seed}","source","sampling",dict(seed=seed,simple=SEEDS[seed],source=src),250) as stat:
                     start=native.calls;banks[src]=sample_bank(data,base,src);stat["calls"]=native.calls-start
-            train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut)
+            train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut,args.pilot_snapshot)
         if replay is not None and replay.warm_denoisers:
             from .common import append
             append(dict(event="account",id="capture-warmup",seed=seed,calls=replay.warm_denoisers//4,denoiser_calls=replay.warm_denoisers))

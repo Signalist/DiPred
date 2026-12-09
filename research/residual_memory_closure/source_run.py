@@ -1,5 +1,6 @@
 """Serial source experiments. Every expensive child writes its own append-only receipts."""
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,10 @@ def prepare():
     pilot="unobserved-RESET-337-w32"
     spent=next(r["seconds"] for r in events() if r["id"]==pilot+"@1" and "seconds" in r)
     cut=min(profile["original_seconds"])>.060 or spent/260>1.5
+    fixed=os.environ.get("DIPRED_MEMORY_MATCHED_UPDATES")
+    if fixed is not None:
+        if fixed not in ("65","260"):raise ValueError(fixed)
+        cut=fixed=="65"
     use=profile["exact"] and profile["capture_seconds"]<.85*min(profile["original_seconds"])
     if cut:
         dest=OUT/"pilots";backup=dest/(pilot+"-260.pt")
