@@ -29,7 +29,8 @@ def restore():
                 with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as temp:
                     temp.write(data);tmp=temp.name
                 try:
-                    if not p.exists():os.link(tmp,p)
+                    try:os.link(tmp,p)
+                    except FileExistsError:pass
                     if digest(p)!=expected[str(p.relative_to(ROOT))]:raise ValueError(str(p))
                 finally:os.unlink(tmp)
         print(archive.name,len(expected),'verified;',len(payload),'restored')

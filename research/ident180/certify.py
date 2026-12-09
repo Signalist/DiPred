@@ -24,7 +24,11 @@ def check():
                 assert len(re.findall(rb'/Type\s*/Page\b',pdf))==3*len(lock['arms'][task])
             for name in lock['arms'][task]:
                 for seed in SEEDS:
-                    row=rows(stage)[SEEDS.index(seed)*2];o=observe(row)
+                    index=SEEDS.index(seed);panel=rows(stage)
+                    domains=[d for d in DOMAINS if any(r['domain']==d for r in panel)]
+                    domain=domains[index%len(domains)]
+                    options=[r for r in panel if r['domain']==domain]
+                    row=options[index%len(options)];o=observe(row)
                     dt=row['dt'];t0=row['issue_time']-19*dt;api=Predictor(task,seed,name)
                     torch.cuda.reset_peak_memory_stats()
                     reference=trace[(trace.arm==name)&(trace.seed==seed)&(trace.file==row['file'])&(trace.start==row['start'])].sort_values('k')

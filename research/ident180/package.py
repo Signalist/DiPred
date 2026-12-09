@@ -1,5 +1,5 @@
 """Export private checkpoints locally and index independently verifiable public evidence."""
-import csv,hashlib,sys,tarfile
+import csv,hashlib,os,sys,tarfile,tempfile
 from .common import *
 def hashfile(p):
     h=hashlib.sha256()
@@ -12,10 +12,16 @@ def bundle():
     assert weights
     key=digest(HERE/'protocol/seal.json')[:12]
     out=dest/('correctors-'+key+'.tar.gz')
-    with tarfile.open(out,'w:gz',compresslevel=3) as f:
-        for n in weights:f.add(ROOT/n,arcname=n,recursive=False)
+    if not out.exists():
+        with tempfile.NamedTemporaryFile(dir=dest,delete=False) as temp:tmp=Path(temp.name)
+        try:
+            with tarfile.open(tmp,'w:gz',compresslevel=3) as f:
+                for n in weights:f.add(ROOT/n,arcname=n,recursive=False)
+            try:os.link(tmp,out)
+            except FileExistsError:pass
+        finally:tmp.unlink()
     with tarfile.open(out) as f:
-        assert {m.name for m in f.getmembers()}==set(weights)
+        assert len(f.getmembers())==len(weights) and {m.name for m in f.getmembers()}==set(weights)
         for m in f:assert m.isfile() and sha(f.extractfile(m).read())==weights[m.name]
     save(RESULTS/'weights.json',weights)
     save(RESULTS/'bundle.json',dict(file=out.name,sha256=hashfile(out),bytes=out.stat().st_size,weights=len(weights),
@@ -29,8 +35,18 @@ def issued():
                 for seed in SEEDS:
                     f=CACHE/'measured'/stage/task/n/str(seed)/'fields.f32'
                     assert f.stat().st_size==len(rows(stage))*9*2*2*20*32*64*4
+                    receipts=pd.read_csv(f.with_name('receipts.csv.gz'),usecols=['offset','b','z'])
+                    frame_bytes=2*20*32*64*4;h=hashlib.sha256()
+                    assert len(receipts)==len(rows(stage))*9
+                    with f.open('rb') as src:
+                        for receipt in receipts.itertuples():
+                            assert receipt.offset==src.tell()
+                            block=memoryview(src.read(2*frame_bytes));assert len(block)==2*frame_bytes
+                            assert sha(block[:frame_bytes])==receipt.b and sha(block[frame_bytes:])==receipt.z
+                            h.update(block)
+                        assert not src.read(1)
                     out.append(dict(panel=stage,task=task,arm=n,seed=seed,cache=str(f.relative_to(CACHE)),
-                        bytes=f.stat().st_size,sha256=hashfile(f)))
+                        bytes=f.stat().st_size,verified_block_pairs=len(receipts),sha256=h.hexdigest()))
     pd.DataFrame(out).to_csv(RESULTS/'issued.csv',index=False)
 def index():
     dest=RESULTS/'artifacts.csv'

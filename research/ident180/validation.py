@@ -31,7 +31,12 @@ def verification():
             ratio=per.div(per[REF[task]],axis=0)
             ratio.to_csv(d/'seed-domain-ratios.csv')
             ratio[ratio.index.get_level_values('domain').isin(DOMAINS)].groupby('seed').mean().T.to_csv(d/'seed-J.csv')
-        d=RESULTS/stage/'A';table=pd.read_csv(d/'full-horizon-modes.csv.gz')
+        d=RESULTS/stage/'A'
+        receipts=pd.read_csv(d/'receipts.csv.gz')
+        comparison=receipts[receipts.arm.isin(['fit_full','anchor72'])].pivot(index=['file','start','seed','k'],columns='arm',values='z')
+        assert comparison.fit_full.eq(comparison.anchor72).all()
+        save(d/'matched-retraining.json',dict(full_matches_anchor72=len(comparison),bitwise=True))
+        table=pd.read_csv(d/'full-horizon-modes.csv.gz')
         contrasts=[('fit_mean','fit_zero'),('fit_full','fit_mean'),('fit_shuffle','fit_full'),('fit_mean','fit_global'),
             ('fit_edge','fit_zero'),('fit_interior','fit_zero'),('state_mean','state_current'),('state_order','state_mean'),
             ('mask_mean','anchor72'),('mask_shuffle','anchor72')]
