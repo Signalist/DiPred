@@ -90,6 +90,14 @@ def fit(kind,seed,transition,train,val,cal,weight):
                     best=v
                     torch.save(dict(weights=net.state_dict(),config=cfg,step=i,source=sha(SRC)),ck)
         net.load_state_dict(torch.load(ck)["weights"]);score=assess(net,transition,cal,dest)
+        with torch.no_grad():
+            h,b,s,ctx,pre=[v[:8] for v in val[0]];old=pre[:,:,4];new=net(h,b,s,old)
+            a,v=[torch.fft.fft2(f,norm="ortho") for f in (old,new)]
+            if kind=="phase":error=float((a.abs()-v.abs()).abs().max()/a.abs().max())
+            else:
+                cross=v*a.conj();error=float(torch.maximum(cross.imag.abs(),(-cross.real).clamp_min(0)).max()/cross.abs().max())
+            assert error<2e-5,(kind,error)
+            stat["preserved_component_relative_error"]=error
         pd.DataFrame(rows).to_csv(PHASE/f"curve-{kind}-{seed}.csv",index=False)
         stat.update(result=str(dest.relative_to(OUT)),sha256=sha(dest),checkpoint=sha(ck),tail_mse=score)
 
