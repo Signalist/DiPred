@@ -36,22 +36,37 @@ def prepare():
             pd.read_csv(curve).query("step<=65").to_csv(curve,index=False)
             append(dict(id=pilot+"-matched65",parent=pilot+"@1",event="selection",step=65,
                         checkpoint=sha(model),pilot=sha(backup),reason="equal truncated schedule across seeds"))
-    return (["--cut",65] if cut else []),(["--capture"] if use else [])
+    clip=["--cut",65] if cut else []
+    graph=["--capture"] if use else []
+    if not (OUT/"bias-profile.json").exists():run("bias_profile")
+    bias=["--explicit-bias"] if read(OUT/"bias-profile.json")["enabled"] else []
+    if bias and cut:
+        for kind in ("RESET","CARRY"):
+            name="unobserved-"+kind+"-337-w32"
+            dest=OUT/"pilots"/(kind+"-337-original65.pt")
+            if dest.exists():continue
+            src=MODELS/(name+".pt");curve=OUT/("curve-"+name+".csv")
+            if not src.exists() or not curve.exists():run("sequence","unobserved","--kinds",kind,*clip,*graph)
+            shutil.copyfile(src,dest);shutil.copyfile(curve,dest.with_suffix(".csv"))
+            src.unlink();curve.unlink()
+            append(dict(id=name+"-original65",event="selection",parent=name,artifact=str(dest.relative_to(OUT)),
+                        checkpoint=sha(dest),reason="preserve original implementation before identical-seed replication"))
+    return clip,graph,bias
 
 
 def main(stage):
-    clip,graph=prepare()
+    clip,graph,bias=prepare()
     if stage=="main":
-        run("sequence","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301,*clip,*graph)
+        run("sequence","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301,*clip,*graph,*bias)
         run("score","calibration","unobserved","unobserved","--kinds","RESET","CARRY","--seeds",337,719,1301)
         run("regional_train")
         for task in ("short","lttta"):
             run("score","calibration",task,"direct","--kinds","RPOOL","RFULL","RTIED","POOL","FULL","--seeds",337,719,1301)
-        run("sequence","lttta","--kinds","RESET","CARRY","NOREVEAL","--steps",160)
+        run("sequence","lttta","--kinds","RESET","CARRY","NOREVEAL","--steps",160,*bias)
         run("score","calibration","lttta","lttta","--kinds","RESET","CARRY","NOREVEAL")
         run("oracle")
     elif stage=="controls":
-        run("sequence","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER",*clip,*graph)
+        run("sequence","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER",*clip,*graph,*bias)
         run("score","calibration","unobserved","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER")
         run("stability")
         for task in ("unobserved","lttta"):
