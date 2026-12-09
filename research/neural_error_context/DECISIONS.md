@@ -652,3 +652,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 将更强原实测隐藏参考纳入可训练组外协议
 
 同源身份不足以恢复整窗有符号效用。新鲜回测的首段差异与扩展实测运动分支的末段收益可以区分。新一轮先生成旧强隐藏模型的内层组外发报，再在其固定预测之上比较输入对齐和末段残差，避免以较弱加回点制造进展。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)
+
+## 优先缩小组外训练参照与发布参照的质量差
+
+保留最强已发布原实测隐藏权重，测试按单工况组留一替代二路内层划分。先核实来源质量、腐蚀幅度和真实输出空间，匹配固定强参照的正式评价。仅靠新鲜方向或重复调状态宽度尚无依据。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)

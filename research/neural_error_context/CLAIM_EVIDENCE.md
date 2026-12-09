@@ -754,3 +754,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 同预测器方向只在新鲜支持和前四帧取得可复核收益
 
 同源与跨源回测在整窗都无稳定差别。只改变支持截点后，实际预测前四帧在两个已开封实测队列有 0.33%–0.97% 的相对观测运动收益，整窗比较反转。三种子观测运动在扩展实测比固定强点少错 4.19%，而原实测比旧强隐藏递推多错 14.18%。复放已核实旧强隐藏点的全部 64 个原实测留出窗。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)
+
+## 真正强实测隐藏参照上的受控失效
+
+128 和 384 步的七个等容量修正均落后于已发布强隐藏点。递推新鲜回测相对匹配并行差距 +0.24%，区间跨零。真实同窗交换参照确认原始头匹配半源时降 3.98%，匹配强点时退化 1.44%，错配的结果更差。失效定位在参照依赖的残差对齐，尚不能由整个时序家族不可预测解释。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)

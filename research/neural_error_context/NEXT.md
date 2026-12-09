@@ -808,3 +808,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 复用旧强隐藏点做实际冻结参考
 
 完全登录的原实测隐藏发报已经复放到原物理分数，保留已采集单轨迹字段。下一条命令须在旧强模型各外层折的许可源组内生成严格内层组外发报。随后在同参考上复训新鲜回测、观测运动和对齐控制，保留完整 20 帧与各帧段指标。 [真实结果、逐帧与复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/matched_generator_support/RESULTS.md)
+
+## 从匹配半源效用到同强点残差转移
+
+在同许可外层源组内按单个工况组留一发出更接近全源强度的训练参照。用二路内层和留一的实际发报作相同源窗控制，再训练匹配原始、运动及局部新鲜状态。原 64 个真实留出继续固定最强已发布隐藏点。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)

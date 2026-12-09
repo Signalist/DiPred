@@ -1,0 +1,54 @@
+{
+  "fold": 2,
+  "held_release": "fa4c09a1659dee10336e59ac9563fea1f6e2fee14bb636449565fe6d1e0c3817",
+  "held_windows": 12,
+  "inner": [
+    {
+      "data": "f73a3cee03c5b4b44a4fa11e46869bfd5bd064283257cfafa47f137bbfda1f7b",
+      "fit_groups": [
+        3562,
+        5343,
+        9000,
+        9843
+      ],
+      "fit_windows": 100,
+      "full_physical_mse": 0.0010836730943992734,
+      "group_held_windows": 88,
+      "held_groups": [
+        1781,
+        2625,
+        7125,
+        8062
+      ],
+      "inner": 0,
+      "weight": "36825d1f8241ff4022838ac4064b2cbfe1ac59837ba8a6922c497cc73559fcee"
+    },
+    {
+      "data": "2a0643f072935e2edf38e7adf7f0c9c61c3c9c10bcffe17aad113fa058f0a085",
+      "fit_groups": [
+        1781,
+        2625,
+        7125,
+        8062
+      ],
+      "fit_windows": 88,
+      "full_physical_mse": 0.001634872634895146,
+      "group_held_windows": 100,
+      "held_groups": [
+        3562,
+        5343,
+        9000,
+        9843
+      ],
+      "inner": 1,
+      "weight": "561ddfea68b1e9cf54f04332e719048a68252ac6067f92f0fcf806f93a14f9ab"
+    }
+  ],
+  "label_archive": "strict-hidden-outer-2-fa4c09a1659d-targets.pt",
+  "label_sha256": "47e76aa64442f5483dc343015cf1e819e47b5d88cb7782daad6a563f0a76e34a",
+  "no_native_reissue": true,
+  "predictors": "strict-hidden-outer-2-fa4c09a1659d.pt",
+  "predictors_sha256": "da961e442ca13582cde853c036ef3adc7b158c7dc6ac2bc9cdbfefa0ac37d2d4",
+  "products": {},
+  "source_windows": 188
+}
