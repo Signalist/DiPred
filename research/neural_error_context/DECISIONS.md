@@ -588,3 +588,8 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 归档秩六固定方向上的递推读出
 
 历史方向与能量固定后，保留符号及加长递推未超过同输入的非递推和实际强点。数值域重训减轻跨域误差，两档共同物理时刻仍未出现正收益。下轮用相同强点测试可学习全场粗尺度修正，保留匹配容量的普通直接头、历史分支与有符号干预。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)
+
+
+## 提高数值开发的实际竞争门槛
+
+保持旧空间、错位与时间系数，空间校正在当前强点上带来明确降幅。将它纳入强竞争参照，不作为神经新方法。原实测和另一设施的对应回放尚未建立，独立确认继续封存。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)

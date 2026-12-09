@@ -682,3 +682,8 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 可达秩六空间没有变成可迁移的状态更新
 
 规范坐标、精确零增量、真实梯度与两种递推通过运行验证。有符号单状态对强点在原实测低 0.272%，扩展实测低 0.011%，旧 Poitiers 和数值分别多错 0.558%、2.412%。数值项的对齐为 −0.351%，校正能量为基准风险的 2.060%。数值组留出重训对强点仍多错 0.159%，对照同域非递推也落后。结果来自预登记单种子开发筛选，没有独立确认。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)
+
+
+## 已有空间校正在当前同目标仍保留数值收益
+
+在 52 个当前数值开发窗上，固定旧空间系数的整窗物理 MSE 下降 2.72% [2.44, 3.31]，时序控制下降 0.67%，错位方向多错 0.02%。首帧多错 1.96%，去窗均误差少 2.53%。该路径可作为神经残差研究的真实竞争解释，不证明可迁移的有符号空间或时序状态。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)

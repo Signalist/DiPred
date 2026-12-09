@@ -752,3 +752,8 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 在同一强点测试学习到的全场粗尺度修正
 
 复用输运缺陷实验中同点监督的空间读出及频带诊断，先对齐旧各半参照和真正已发的历史修正强点。由真实余差直接训练空间更新。相同参数、样本、提前量和预算对照无回测、错位回测及不读 Native 的新增路径，检查收益是否由粗空间结构解释。继续使用相同完整 20 帧评价和强竞争参照。 [训练、可部署回放和物理配对](utility_scope/fixed_phase_tangents/rank_six_state/RESULTS.md)
+
+
+## 使用更强的数值空间竞争参照
+
+原空间系数在当前强点与真实同目标上获益 2.72%，且相同十个物理时刻仍有 3.49% 和 2.85%。正式加入强空间参照，与训练的粗细尺度神经余差模型做匹配比较。动力改善须与冻结空间参照、同容量普通头和纯历史条件共同复核。 [固定系数真实回放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/RESULTS.md)
