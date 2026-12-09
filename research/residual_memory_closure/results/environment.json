@@ -1,0 +1,19 @@
+{
+  "source_branch": "CL",
+  "starting_remote_head": "b74a3e374def068f2d115e2444471a4916ecc20a",
+  "platform": "Linux-3.10.0-1160.el7.x86_64-x86_64-with-glibc2.29",
+  "python": "3.8.10 (default, Nov 14 2022, 12:59:47) \n[GCC 9.4.0]",
+  "packages": {
+    "torch": "1.14.0a0+44dac51",
+    "numpy": "1.22.2",
+    "pandas": "1.5.2",
+    "h5py": "3.11.0",
+    "matplotlib": "3.6.2"
+  },
+  "torch_cuda": "12.0",
+  "device": "NVIDIA A100-SXM4-80GB, 81920 MiB, 550.54.14",
+  "available_MiB_at_registration": 80452,
+  "source_sha256": "2aa8e71d7f4d57ae4be911fc50b9f686794319de50aae8d326b5c5dcf46c530b",
+  "env_entry": "source research/temporal_residual/env.sh",
+  "resources": "one existing A100, one research GPU worker at a time, no purchases"
+}
