@@ -81,6 +81,7 @@ class Closure(nn.Module):
         rotated=torch.cat([rho*(cos*a-sin*beta),rho*(sin*a+cos*beta)],1)
         z=rotated+.25*self.drive(coarse).tanh()
         if mode=="freeze":z=anchor
+        if mode=="no-state":z=torch.zeros_like(encoded)
         context=F.interpolate(torch.cat([coarse,z],1),size=fine.shape[-2:],mode="bilinear",align_corners=False)
         feature=F.silu(fine+self.fuse(context))
         raw=self.output(feature)+self.linear(x)

@@ -70,7 +70,7 @@ def main(stage):
         run("score","calibration","unobserved","unobserved","--kinds","OPEN","DAMP","FIXED","TEACHER")
         run("stability")
         for task in ("unobserved","lttta"):
-            modes=["zero","reset","freeze","initial"]
+            modes=["zero","reset","freeze","initial","no-state"]
             if task=="lttta":modes+=["no-reveal"]
             run("score","calibration",task,task,"--kinds","CARRY","--modes",*modes)
         run("audit","source")
