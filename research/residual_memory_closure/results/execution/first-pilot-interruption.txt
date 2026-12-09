@@ -1,0 +1,29 @@
+unobserved-RESET-337-w32 [{'step': 1, 'train': 0.4340301752090454, 'mse': 0.00021728650608565658, 'dynamic': 0.00013883419160265476, 'grad': 0.03532969206571579}, {'step': 65, 'train': 0.5767514482140541, 'mse': 0.00021443491277750582, 'dynamic': 0.00013713510998059064, 'grad': 0.016730336472392082}, {'step': 130, 'train': 0.5100828414926162, 'mse': 0.00021636609744746238, 'dynamic': 0.00013924120867159218, 'grad': 0.022572245448827744}, {'step': 260, 'train': 0.523230241640256, 'mse': 0.0002162789460271597, 'dynamic': 0.00013879868492949754, 'grad': 0.04587878659367561}]
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 96, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument("task",choices=["unobserved","lttta"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);ap.add_argument("--kinds",nargs="+",required=True);ap.add_argument("--steps",type=int);ap.add_argument("--cut",type=int);ap.add_argument("--capture",action="store_true");ap.add_argument("--pilot-snapshot",action="store_true");args=ap.parse_args()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 95, in main
+    def main():
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 68, in train
+    rng=torch.Generator().manual_seed(seed+707);best=float("inf");rows=[];buf=[]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 39, in path
+    else:h,b,p=(v[j][ids] for v in bank)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/model.py", line 60, in correct
+    x,fine,coarse,scale=self.encode(h,b,p)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/model.py", line 56, in encode
+    coarse=coarse+self.coarse(coarse)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/container.py", line 204, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/conv.py", line 463, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/conv.py", line 459, in _conv_forward
+    return F.conv2d(input, weight, bias, self.stride,
+KeyboardInterrupt

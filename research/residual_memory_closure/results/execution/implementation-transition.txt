@@ -1,0 +1,41 @@
+/usr/bin/python -m research.residual_memory_closure.sequence unobserved --kinds RESET CARRY --seeds 337 719 1301 --cut 65
+unobserved-CARRY-337-w32 [{'step': 1, 'train': 0.4340301752090454, 'mse': 0.000217310109292157, 'dynamic': 0.00013889312685932964, 'grad': 0.03513767570257187}, {'step': 65, 'train': 0.5767689610365778, 'mse': 0.00021435199596453458, 'dynamic': 0.00013708352344110608, 'grad': 0.017078055068850517}]
+unobserved-RESET-719-w32 [{'step': 1, 'train': 0.31417927145957947, 'mse': 0.00021409922919701785, 'dynamic': 0.00013741388102062047, 'grad': 0.022298326715826988}, {'step': 65, 'train': 0.5342067332239822, 'mse': 0.00021408383327070624, 'dynamic': 0.00013725455210078508, 'grad': 0.0033480993006378412}]
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 122, in <module>
+    train(kind,seed,args.task,args.steps or (260 if args.task=="unobserved" else 650),base,data,val,banks.get(src),args.cut,args.pilot_snapshot,args.explicit_bias)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 118, in main
+    src="measured" if args.task=="lttta" or kind=="TEACHER" else ("fixed" if kind=="FIXED" else None)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 74, in train
+    if i==1:torch.cuda.synchronize();tic=time.perf_counter()
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/sequence.py", line 39, in path
+    with torch.no_grad():p,b,tile=base.issue(initial,h.contiguous(),j,prior)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_autoresearch/window.py", line 30, in issue
+    p=s if j==0 else step(self.net.weights[j-1],"current",initial,h,s,None)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/temporal_residual/episode.py", line 33, in step
+    return short+invert(features(kind,initial,h,short,prev,intervention) @ ck,short)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/temporal_residual/episode.py", line 20, in features
+    parts=[transform(h[:,:,:-1]-anchor),transform(short-anchor)]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/temporal_residual/spectral.py", line 45, in transform
+    keep = frequencies(z.device)[2]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/temporal_residual/spectral.py", line 21, in frequencies
+    return fy[keep], fx[keep], keep, self_conjugate[keep]
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/usr/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 65, in <module>
+    run("sequence","lttta","--kinds","RESET","CARRY","NOREVEAL","--steps",160,*bias)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 45, in main
+    name="unobserved-"+kind+"-337-w32"
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/DiPred-MC/research/residual_memory_closure/source_run.py", line 15, in run
+    print(" ".join(cmd),flush=True);subprocess.run(cmd,check=True)
+  File "/usr/lib/python3.8/subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python', '-m', 'research.residual_memory_closure.sequence', 'unobserved', '--kinds', 'RESET', 'CARRY', '--seeds', '337', '719', '1301', '--cut', '65']' died with <Signals.SIGINT: 2>.
