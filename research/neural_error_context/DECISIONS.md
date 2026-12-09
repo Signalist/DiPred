@@ -656,3 +656,7 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 优先缩小组外训练参照与发布参照的质量差
 
 保留最强已发布原实测隐藏权重，测试按单工况组留一替代二路内层划分。先核实来源质量、腐蚀幅度和真实输出空间，匹配固定强参照的正式评价。仅靠新鲜方向或重复调状态宽度尚无依据。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)
+
+## 保留近全源组外参照，停止现有回测方向读出的重复扩种子
+
+同窗口的参考替换证实部分跨训练质量失败。进一步缩小这一偏差只是把普通读出拉回强点附近，递推新鲜回测继续退化。退出当前状态方向读出的追加调参，后续只在能解释首帧误差与后段效用的机制对照下改动结构。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)

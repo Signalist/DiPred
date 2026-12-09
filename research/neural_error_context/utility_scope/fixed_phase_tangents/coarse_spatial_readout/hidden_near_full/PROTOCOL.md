@@ -1,0 +1,5 @@
+# Close the training-reference strength gap without using held labels
+
+The same frozen corrector helps the matching weak inner reference but deteriorates on the released strong point in identical held cases. Train a hidden reference for each held source operating group using all other eligible measured groups in the same published outer fold. Remove shared complete-field content and files in every inner partition. Keep the released outer predictor unchanged. Test whether the routine procedure reduces baseline risk on the same source windows compared with the earlier two-way cross fit.
+
+Keep the original observed features, both existing auxiliary prediction caches, true velocities, correction architecture and minibatch order fixed. Refit parallel raw, motion, fresh signed and recurrent fresh signed corrections by changing only the source forecast reference. Judge them on the exact previously published strong reference and origin registry. The main decision is original-file paired twenty-lead physical MSE. Record source reference risk, actual length-specific errors, candidate utility and retained competitors. Full Native sampling and data usage remain unchanged.

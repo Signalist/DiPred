@@ -812,3 +812,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 从匹配半源效用到同强点残差转移
 
 在同许可外层源组内按单个工况组留一发出更接近全源强度的训练参照。用二路内层和留一的实际发报作相同源窗控制，再训练匹配原始、运动及局部新鲜状态。原 64 个真实留出继续固定最强已发布隐藏点。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)
+
+## 用真正强参照定位剩余首段问题
+
+最强参考、近全源组外发报和固定正确器均已存档。先在已许可源组按提前量分解首四帧可复核的参考中心误差、向量对齐和修正能量，再决定可改变结论的新状态表示。任何候选仍须以完整 20 帧相对最强参考物理风险为主要判断。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)

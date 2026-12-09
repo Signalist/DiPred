@@ -758,3 +758,7 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 真正强实测隐藏参照上的受控失效
 
 128 和 384 步的七个等容量修正均落后于已发布强隐藏点。递推新鲜回测相对匹配并行差距 +0.24%，区间跨零。真实同窗交换参照确认原始头匹配半源时降 3.98%，匹配强点时退化 1.44%，错配的结果更差。失效定位在参照依赖的残差对齐，尚不能由整个时序家族不可预测解释。 [组外强点、独立复放与实际配对](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_fresh_support/RESULTS.md)
+
+## 较强组外源参照缩小部分差距
+
+在完全相同的原实测窗口上，按单工况组留一训练的参考使三折源 MSE 下降 4.11%、4.82%、10.19%。使用该参考训练的原始头比原半源训练少错 1.36%，与真正强点相比仍多错 0.06%，区间跨零。新鲜回测递推仍劣于同容量并行，不能将参考匹配收益归为隐状态动力学。 [成对试验、物理曲线与复现](utility_scope/fixed_phase_tangents/coarse_spatial_readout/hidden_near_full/RESULTS.md)
