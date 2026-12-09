@@ -722,3 +722,15 @@ Primary measurements, file counts, immutable locks, raw twenty leads, dynamic er
 ## 首帧梯度偏弱，整窗两参考之间未见系统性反向
 
 准入训练数据上，两参考整窗全参数梯度在 384 步的平均余弦为 0.65 至 0.70。快档强参考首帧与末五帧范数比为 0.20 和 0.21，方向近正交。该证据来自相同训练原件上的检查点诊断，未建立改变梯度分配就会改善组外整窗。 [梯度对、损失范围和限制](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)
+
+## 首帧信用分配和递推的效用局限在快档首帧
+
+相同采样槽、容量和训练预算下，首帧训练加权三种子使 0.02 秒首帧比原混合递推少错 13.75%，仍比原固定空间场多错 29.89%。与原混合递推相比，整窗少错 0.13%，区间跨零。同容量并行模型快档首帧多错 14.70%，整窗几乎相同。旧原件复放保留这两种快首方向，整窗仍落后于旧强竞争方法。 [三种子配对和旧工况复放](utility_scope/fixed_phase_tangents/coarse_spatial_readout/first_lead_credit/RESULTS.md)
+
+## 当前规模下可确认的主干价值来自发出的较强参考场
+
+纠正字段索引后，真实对照在当前七个留出组给出三种子结论。原模型和仅在参考场中使用 Native 的模型，比匹配纯历史重训分别少错 17.79% 和 18.07%。同一参考场上的显式 Native 去除重训改善点估计 0.35%，组区间跨零。独立纯历史入口核验未来场及 Native 均不进入。在分开的已开封旧原件上，含 Native 相对纯历史仍少错，但未胜旧强竞争方法。 [原场、强组合和相同容量对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md)
+
+## 用合法发报增量驱动的路径状态没有独立整窗价值
+
+当前同一宽度、数据和预算下，Native 路径和真实历史驱动、空间错位驱动的整窗物理 MSE 无可判别优势。递推相对同容量并行路径改善快档首帧 9.48%，仍未超过原混合递推的快首。该实现与已核对的 Neural CDE 路径机制有近邻，研究比较的区别是空间和原生单轨迹协议，以及匹配移位和历史驱动。 [四臂重训、动态分解和近邻](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md)

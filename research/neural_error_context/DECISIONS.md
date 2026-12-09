@@ -624,3 +624,15 @@ Keep the gain over the stronger frozen history center as source-scoped evidence 
 ## 单独检验首帧训练权重
 
 梯度测量未支持两参考整窗监督彼此反向，首帧和末段的梯度相容性较低。固定最强直接对照和当前强参考，只检验由训练数据确定的一次首帧梯度尺度变化。若只有局部改善或整窗代价，保留原直接方法并转向首帧的状态构造。 [训练窗梯度](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)
+
+## 保留快首训练诊断，归档五倍首帧权重的主方法竞争资格
+
+快档首帧收益跨三种子和旧开发原件，完整 20 帧相对原模型的差低于一个百分点，且快档仍未超过固定强参照。用同容量并行版本作为后续机制参照，将研究投入转向主干在空间参考中的作用及真正的预测路径驱动。 [原始检查点和真实曲线](utility_scope/fixed_phase_tangents/coarse_spatial_readout/first_lead_credit/RESULTS.md)
+
+## 固定包含 Native 的空间参考，要求新增路径提供独立效用
+
+正式复放在多种子上支持主干通过参考场的价值。原显式输入没有超出同条件的屏蔽重训。把仅参考场含 Native 的读出保留为强竞争方法，已有有符号辅助回测继续归档。首个通道错误版本被独立发报核验推翻并保留为无效实验。 [Native 作用位置核验](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md)
+
+## 归档当前预测驱动路径，转向参考场的可迁移适用条件
+
+预指定的 Native 驱动没有胜真实历史和错位。强相似的普通递推和并行模型保留作为预算匹配竞争方法。主干通过强参考场的正证据在本阶段优先于继续添加同类递推特征。 [路径对照](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md) · [三种子 Native 作用位置](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md)

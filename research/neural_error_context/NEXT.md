@@ -788,3 +788,7 @@ The next discriminating experiment is a local direction calibration trained on t
 ## 只改变首帧的训练信用分配
 
 在原混合直接读出的训练槽、固定强空间场和配置上，试一次由训练梯度确定的首帧梯度尺度变化。用未经调整的物理整窗、首帧、末段和增量误差量化实际取舍。多参考不再同时变化，避免归因混合。相同窗口的单轨迹和四次原生去噪维持原设定。 [起点和梯度证据](utility_scope/fixed_phase_tangents/coarse_spatial_readout/reference_gradient_geometry/RESULTS.md)
+
+## 固定主干参考后，检验可迁移的适用条件
+
+主干通过参考场的价值在两批已开封数值窗同向，显式读取和路径增量都未建立匹配整窗收益。下轮把带 Native 的实际参考和严格纯历史路径作为两个冻结的完整竞争者，先对已有数值与实际实测原件分开估计带主干参考的效用。使用相同物理时点的观测动态与两路已发预测的合法分歧，检验能否在源训练下识别在哪些原件、帧段应利用主干。保持物理完整 20 帧主指标，加入经验和学习组合参照，不以外域真值挑分支。 [真实主干贡献](utility_scope/fixed_phase_tangents/coarse_spatial_readout/native_reference_access/RESULTS.md) · [路径零结果](utility_scope/fixed_phase_tangents/coarse_spatial_readout/forecast_path_state/RESULTS.md)

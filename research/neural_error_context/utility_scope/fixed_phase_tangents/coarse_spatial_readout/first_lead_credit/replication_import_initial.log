@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "replicate_credit.py", line 87, in <module>
+    parser.add_argument("method",choices=trial.METHODS)
+AttributeError: module 'fit_credit' has no attribute 'METHODS'
