@@ -10,7 +10,7 @@ def waves(n,rng):
     x=torch.arange(64)[None,None,None,:]*2*torch.pi/64
     y=torch.arange(32)[None,None,:,None]*2*torch.pi/32
     t=torch.arange(20)[None,:,None,None]*torch.pi/2
-    field=amp*torch.stack([torch.sin(t+x+y+phase),torch.cos(t+x+y+phase)],1)
+    field=amp[:,None]*torch.stack([torch.sin(t+x+y+phase),torch.cos(t+x+y+phase)],1)
     # Construct exact zero-mean four-frame groups even in finite precision.
     first=field[:,:,:2];return torch.cat([first,-first],2).repeat(1,1,5,1,1).cuda()
 
