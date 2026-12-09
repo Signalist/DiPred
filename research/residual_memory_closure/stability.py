@@ -20,7 +20,10 @@ def perturb(h,kind):
 
 @torch.inference_mode()
 def run(name,seed,role):
-    ids=origins(role)[::2] if role!="cylinder" else origins(role)
+    if role=="fit":
+        first={m["file"]:m for m in reversed(origins(role))}
+        ids=[first[k] for k in sorted(first)[::9]][:5]
+    else:ids=origins(role)[::2]
     h=load_block(ids,0);rows=[]
     with job(f"G-{role}-{name}-{seed}",name,"stability",dict(seed=seed,role=role,eps=[2e-5,2e-4],directions=["white","smooth","temporal","latent"]),90) as stat:
         base=Predictor("unobserved",name,seed);base.trace=True
@@ -51,7 +54,7 @@ def run(name,seed,role):
         dest=OUT/f"response-{role}-{name}-{seed}.csv"
         pd.DataFrame(rows).to_csv(dest,index=False);stat.update(result=dest.name,calls=base.native.calls)
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--role",default="validation",choices=["validation","calibration"]);ap.add_argument("--kinds",nargs="+",default=["REF","RESET","CARRY","OPEN","DAMP"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--role",default="validation",choices=["fit","validation","calibration"]);ap.add_argument("--kinds",nargs="+",default=["REF","RESET","CARRY","OPEN","DAMP"]);ap.add_argument("--seeds",nargs="+",type=int,default=[337]);a=ap.parse_args()
     for seed in a.seeds:
         for k in a.kinds:run(k if k=="REF" else ck_name("unobserved",k,seed,32),seed,a.role)
 

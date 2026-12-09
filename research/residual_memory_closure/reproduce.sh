@@ -20,6 +20,8 @@ for task in short lttta; do
     python -m "$pkg.score" calibration "$task" direct --kinds RLOW RSHRINK --seeds 337 719 1301
 done
 python -m "$pkg.source_run" controls
+python -m "$pkg.stability" --role fit --kinds REF CARRY260
+python -m "$pkg.stability" --kinds CARRY260 RESET260 --seeds 337 719 1301
 python -m "$pkg.lock"
 python -m "$pkg.confirm"
 python -m "$pkg.history"
