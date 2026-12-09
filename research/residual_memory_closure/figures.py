@@ -14,8 +14,8 @@ TASK={"short":"A","unobserved":"B","lttta":"C"}
 
 def main():
     out=OUT/"figures";out.mkdir(exist_ok=True)
-    def save(fig,name):
-        fig.tight_layout();fig.savefig(out/(name+".png"),dpi=165,bbox_inches="tight");plt.close(fig)
+    def save(fig,name,folder=out):
+        fig.tight_layout();fig.savefig(folder/(name+".png"),dpi=165,bbox_inches="tight");plt.close(fig)
     p=pd.read_csv(OUT/"tables/paired.csv");lock=read(OUT/"lock.json")
     fig,axs=plt.subplots(1,3,figsize=(10.6,3.9))
     for ax,(task,method) in zip(axs,lock["selected"].items()):
@@ -40,7 +40,7 @@ def main():
         ax.set_title(kind);ax.set_xlabel("Lead");ax.axhline(0,color="#888",lw=.6);ax.set_xticks([5,10,15,20])
     axs[0].set_ylabel("MSE improvement over legal (%)");axs[-1].legend(fontsize=8)
     pd.DataFrame(records,columns=["model","strength","refresh","lead","mse_gain"]).to_csv(OUT/"oracle/decay.csv",index=False)
-    save(fig,"single-refresh")
+    save(fig,"single-refresh",OUT/"oracle")
     legal=[]
     paths=[(p.stem.split("_")[2],p) for p in (OUT/"legal").glob("calibration_short_*_normal.npz")]
     paths.extend([("spectral-plain-"+str(s),reference("calibration","short","spectral-plain",s)) for s in (42,7,109)])
