@@ -8,6 +8,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from .records import read_stats
+
 METHODS = {'M0': 'Native', 'M1': 'SimpleRes', 'M2': 'Calibrated SimpleRes',
            'M3': 'Optimized SimpleRes', 'M4': 'Matched CNN', 'M5': 'Selected candidate'}
 COLORS = dict(zip(METHODS, ('#252525','#ba5038','#896db2','#236591','#717b20','#00856e')))
@@ -23,7 +25,7 @@ def save(fig, output, name):
 
 def curves(stats, output):
     data = pd.read_csv(stats/'paired.csv').query('lead > 0 and reference == "M0"')
-    attr = pd.read_csv(stats/'attribution.csv.gz')
+    attr = read_stats(stats,'attribution')
     lead = attr.query('dimension == "field"').groupby(['arm','lead'])[['mse','r2','two_A','Q']].mean()
     lead['rho'] = lead.two_A/(2*(lead.r2*lead.Q).pow(.5)).clip(lower=1e-30)
     seeds = attr.query('dimension == "field"').groupby(['arm','seed','lead']).mse.mean().unstack('lead')
@@ -90,13 +92,13 @@ def fields(stats,output):
                     ((b+c5)[k],'Corrected field',flow),(r[k],'True residual',err),
                     (c0[k],'SimpleRes correction',err),(c5[k],'Candidate correction',err),
                     (r[k],'Native error',err),((r-c0)[k],'SimpleRes error',err),
-                    ((r-c5)[k],'Candidate error',err),(gain,'Local net MSE reduction',np.abs(gain).max())]
+                    ((r-c5)[k],'Candidate error',err),(gain,'Local MSE gain',np.abs(gain).max())]
             for ax,(value,title,limit) in zip(axes.flat,values):
                 color=panel(ax,x,y,value,title,'RdBu_r',max(limit,1e-12))
                 fig.colorbar(color,ax=ax,shrink=.69)
             for ax in list(axes.flat)[len(values):]:
                 ax.axis('off')
-            fig.suptitle(f"{f['case']} · Origin 0 · Lead {f['lead']} · {ch}")
+            fig.suptitle(f"{f['case']} · Origin 0 · Lead {f['lead']} · {ch} (m/s)")
             save(fig,output,'field_'+ch)
         feats=f['features']
         score=f['energy']
@@ -122,7 +124,7 @@ def fields(stats,output):
         vv=max(np.abs(b).max(),np.abs(b+c).max())
         for ax,(value,title,limit) in zip(axes.flat,[(vort,'True vorticity',extent),(vor,'Native vorticity',extent),
                  (b[1],'Native v',vv),((b+c)[1],'Oracle corrected v',vv),
-                 (c[1],'Residual explained by projection',vmax),((r-c)[1],'Residual after projection',vmax)]):
+                 (c[1],'Explained residual',vmax),((r-c)[1],'Remaining residual',vmax)]):
             m=panel(ax,x,y,value,title,'RdBu_r',limit)
             fig.colorbar(m,ax=ax,shrink=.75)
         coeff=f['coeff']
@@ -133,6 +135,33 @@ def fields(stats,output):
         save(fig,output,'phase_oracle')
 
 
+def autonomous(stats,output):
+    d = read_stats(stats,'autonomous_180')
+    curves = d.groupby(['arm','lead'])[['mse','velocity_energy','true_energy','Q']].mean().reset_index()
+    curves['energy_ratio'] = curves.velocity_energy/curves.true_energy
+    marks = pd.read_csv(stats/'autonomous_paired.csv').query('window > 0')
+    fig,axes = plt.subplots(2,2,figsize=(10,6.2),constrained_layout=True)
+    labels = {**METHODS,'M5_native_feedback':'Candidate / Native feedback'}
+    palette = {**COLORS,'M5_native_feedback':'#d69e2e'}
+    for arm, group in curves.groupby('arm',sort=True):
+        color = palette[arm]
+        for ax,key in zip((axes[0,0],axes[1,0],axes[1,1]), ('mse','energy_ratio','Q')):
+            ax.plot(group.lead,group[key],color=color,label=labels[arm])
+            ax.set(xlabel='Autonomous Lead', xlim=(1,180))
+        z = marks[marks.arm==arm]
+        if len(z):
+            axes[0,1].plot(z.window,z.gain_pct,color=color,label=labels[arm])
+            axes[0,1].fill_between(z.window.to_numpy(),z.lower95.to_numpy(),z.upper95.to_numpy(),
+                                   color=color,alpha=.11)
+    for axis,label in zip(axes.flat,('Physical MSE (m²/s²)','MSE reduction vs. Native (%)',
+                                    'Velocity energy / measured energy','Correction energy Q (m²/s²)')):
+        axis.set_ylabel(label)
+    axes[0,1].set(xlabel='Feedback window (20 frames)',xticks=list(range(1,10)))
+    axes[0,1].axhline(0,color='black',lw=.7,alpha=.7)
+    axes[0,0].legend(fontsize=7,frameon=False,ncol=2)
+    save(fig,output,'autonomous_180')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('statistics',type=Path)
@@ -141,6 +170,8 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     curves(args.statistics,args.output)
     fields(args.statistics,args.output)
+    if (args.statistics/'autonomous_paired.csv').is_file():
+        autonomous(args.statistics,args.output)
 
 
 if __name__=='__main__':

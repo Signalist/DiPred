@@ -22,10 +22,11 @@ python -m pytest -q research/residual_research/test_diagnostics.py \
 python -m research.predictable_residual.evaluate "$raw" "$previous" "$replay" "$replay/statistics"
 cp "$replay/phase_case.npz" "$replay/statistics/"
 python -m research.predictable_residual.summarize "$replay/statistics"
+python -m research.predictable_residual.rollout "$raw" "$previous" "$replay" "$replay/statistics"
 python -m research.predictable_residual.figures "$replay/statistics" "$replay/figures"
 ```
 
-`previous` 由[上一轮复现命令](../residual_research/reproduce.md)生成或从原评估缓存复用。重放时检查冻结模型及 HDF5 签名、历史预测缓存 SHA-256 和每个滑窗的起点。异硬件重放如产生不同的预测缓存字节，需要把它作为数值复现实验重新确认与发布队列的一致性。正式归档绑定同一份原预测。Excel/CSV 中的低频、中频和高频均按全网格归一化，可相加得到全场物理误差。推理计时由 CUDA 同步后测定单窗 35 次循环平均。卷积 MACs 不包括差分、门乘、激活和加法。
+`previous` 由[上一轮复现命令](../residual_research/reproduce.md)生成或从原评估缓存复用。重放时检查冻结模型及 HDF5 签名、历史预测缓存 SHA-256 和每个滑窗的起点。异硬件重放如产生不同的预测缓存字节，需要把它作为数值复现实验重新确认与发布队列的一致性。正式归档绑定同一份原预测。Excel/CSV 中的低频、中频和高频均按全网格归一化，可相加得到全场物理误差。两张大表随发布按轨迹无损分卷，重放可用 records 模块重新分卷。推理计时由 CUDA 同步后测定单窗 35 次循环平均。卷积 MACs 不包括差分、门乘、激活和加法。
 
 只向部署入口提供 `torch.Tensor[batch,2,20,32,64]`，物理单位 u/v。冻结主干可验证权重签名，应用选择时锁定的头。
 

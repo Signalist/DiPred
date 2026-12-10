@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .records import read_stats
+
 from research.residual_20to20.data import digest
 from research.structured_residual.core import SOURCE_PROTOCOL
 from .protocol import PRIOR
@@ -43,7 +45,7 @@ def verify(report):
     official = json.loads(SOURCE_PROTOCOL.read_text())['records']['test']
     require(len(coverage) == 12 and [x['file'] for x in coverage] == [x['file'] for x in official], 'Test files')
     require(sum(x['origins'] for x in coverage) == 9948, 'Test origins')
-    attr = pd.read_csv(stats/'attribution.csv.gz')
+    attr = read_stats(stats,'attribution')
     require(set(attr.file) == {x['file'] for x in coverage}, 'Per-trajectory evidence')
     for arm in (f'M{k}' for k in range(6)):
         subset = attr.query('arm == @arm and dimension == "field"')
@@ -59,10 +61,25 @@ def verify(report):
     require(np.isclose(old_value.mse, result.mse, atol=2e-10,rtol=0), 'Published C0 replay MSE')
     require(np.isclose(old_value.reference_mse, result.reference_mse, atol=2e-10,rtol=0),
             'Published Native replay MSE')
-    for fig in ('failure_mechanism','field_u','field_v','observable','phase_oracle','final_mse','final_gain_pct'):
+    rollout = read_stats(stats,'autonomous_180')
+    require(len(rollout) == 224640 and set(rollout.lead) == set(range(1,181)),
+            'Closed-loop trace completeness')
+    require(set(rollout.start) == {0,200,400,600} and set(rollout.file) == set(attr.file),
+            'Closed-loop origins')
+    for arm, count in [('M0',1),('M1',3),('M2',3),('M5',3),('M5_native_feedback',3)]:
+        subset = rollout[rollout.arm==arm]
+        require(len(subset)==12*4*180*2*count and subset.seed.nunique()==count,
+                f'Closed-loop seed and Lead coverage: {arm}')
+    first = rollout.query('window == 1 and arm in ["M5","M5_native_feedback"]')
+    means = first.groupby('arm').mse.mean()
+    require(np.isclose(means.M5,means.M5_native_feedback,rtol=0,atol=1e-11),
+            'Feedback ablation should share the same first forecast')
+    require(np.isfinite(rollout[['mse','velocity_energy','true_energy','bias','Q']]).all().all(),
+            'Nonfinite closed-loop metric')
+    for fig in ('failure_mechanism','field_u','field_v','observable','phase_oracle','final_mse','final_gain_pct','autonomous_180'):
         for ext in ('pdf','png'):
             require((report/'figures'/f'{fig}.{ext}').stat().st_size > 1024, f'Incomplete figure: {fig}.{ext}')
-    print('Verified the frozen artifacts, all historical origins, MSE identity, baselines, and 14 rendered figures.')
+    print('Verified the frozen artifacts, all historical origins, MSE identity, baselines, closed-loop traces, and 16 rendered figures.')
 
 
 def main():

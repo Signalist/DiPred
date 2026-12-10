@@ -5,11 +5,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .records import read_stats
+
 from research.residual_research.aggregate import paired
 
 
 def assemble(directory):
-    frame = pd.read_csv(directory/'attribution.csv.gz')
+    frame = read_stats(directory,'attribution')
     metadata = pd.read_json(directory/'coverage.json')[['file','group','re','aoa']]
     native = frame[frame.arm == 'M0']
     frame = pd.concat([frame, *[native.assign(seed=seed)
@@ -36,7 +38,7 @@ def assemble(directory):
     conditions.to_csv(directory/'conditions.csv',index=False)
     grouped = field.groupby(['file','arm','lead']).mse.mean().unstack('arm')
     outcomes = []
-    for ref in ('M0','M1','M2','M3','M4'):
+    for ref in ('M0','M1','M2','M3','M4','M5','amplitude','phase'):
         for arm in grouped:
             if arm == ref:
                 continue
