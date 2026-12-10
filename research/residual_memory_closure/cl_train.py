@@ -6,9 +6,9 @@ from dataclasses import asdict
 
 import torch
 
-from research.temporal_residual.data import Native, correction, simple
+from research.temporal_residual.data import correction
 from .cl_model import Arm, CLHead, auxiliary, prediction_loss
-from .cl_source import CACHE, SEEDS, foundation_tape, save_atomic
+from .cl_source import CACHE, SEEDS, foundation_tape, frozen_native, frozen_simple, save_atomic
 
 RESULTS = CACHE / "runs"
 BATCH = 4
@@ -20,15 +20,16 @@ def screen_arms():
     grams = [Arm("gram", weight=w, variant=v) for v, w in [
         ("default", .005), ("default", .05), ("default", .2), ("off-diagonal", .05),
         ("distance", .05), ("dynamic", .05), ("direction-amplitude", .05)]]
-    conditional = [Arm("conditional", variant=v) for v in ("default", "supcon", "continuous", "align")]
+    conditional = [Arm("conditional", variant=v) for v in ("default", "supcon", "continuous", "align", "same-lead")]
     cross = [Arm("cross-window", variant=v, intra=i, inter=j) for v, i, j in [
         ("default", True, False), ("default", False, True), ("default", True, True),
-        ("full", True, True), ("multiscale", True, True), ("increment", True, True)]]
+        ("full", True, True), ("multiscale", True, True), ("increment", True, True),
+        ("trajectory-scale", True, True), ("state-propagation", True, True)]]
     diffusion = [Arm("diffusion", f) for f in ("X", "XP", "XPF", "XPF0", "XPF1", "XPF2", "XPF3")]
     controls = [Arm(m, f, random=True, intra=m == "cross-window", inter=m == "cross-window")
                 for m, f in [("gram", "XP"), ("conditional", "XP"), ("cross-window", "XP"),
                              ("regime", "XP"), ("diffusion", "XPF")]]
-    return plain + grams + conditional + cross + [Arm("regime",variant=v) for v in ("default","shape","flow","split")] + diffusion + controls
+    return plain + grams + conditional + cross + [Arm("regime",variant=v) for v in ("default","shape","flow","split","phase-flow")] + diffusion + controls
 
 
 def name(arm, seed, stage, fold):
@@ -101,8 +102,9 @@ def train(arm, seed, stage, steps, fit, held_out=None):
     optimizer = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=.002)
     ids = fitting_ids(fit, held_out)
     rng = torch.Generator().manual_seed(seed + 9187)
-    native = Native() if stage == "closed" else None
-    sr = simple(seed) if native is not None else None
+    native = frozen_native() if stage == "closed" else None
+    before = native.calls if native is not None else 0
+    sr = frozen_simple(seed) if native is not None else None
     span = 9 if stage == "closed" or arm.variant == "full" else 3
     # Fixed sample starts, data order, horizon and update count across all screen arms.
     if stage in ("screen","shared-screen"):
@@ -128,9 +130,9 @@ def train(arm, seed, stage, steps, fit, held_out=None):
                              total_gradient=float(norm), **stat))
     torch.cuda.synchronize()
     config = dict(arm=asdict(arm), seed=seed, stage=stage, steps=steps, span=span, held_out=held_out,
-                  training_time=time.monotonic() - elapsed, parameter_count=net.inference_count(),
+                  stage_grouped=True, training_time=time.monotonic() - elapsed, parameter_count=net.inference_count(),
                   training_parameter_count=sum(p.numel() for p in net.parameters()),
-                  backbone_calls=native.calls if native else 0)
+                  backbone_calls=native.calls-before if native is not None else 0)
     cols = list(dict.fromkeys(k for row in selected for k in row))
     with log.with_suffix(".partial").open("w", newline="") as f:
         writer = csv.DictWriter(f, cols)

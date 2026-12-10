@@ -2,6 +2,7 @@
 import argparse
 from functools import lru_cache
 import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,16 @@ from research.temporal_residual.evaluation import fingerprint, load_block, origi
 SEEDS = (42, 7, 109)
 STAGES = (99, 66, 33, 0)
 CACHE = ROOT / ".cache/memory_closure/cl-study"
+
+
+@lru_cache(maxsize=1)
+def frozen_native():
+    return Native()
+
+
+@lru_cache(maxsize=3)
+def frozen_simple(seed):
+    return simple(seed)
 
 
 def foundation_tape(native, history):
@@ -33,9 +44,15 @@ def foundation_tape(native, history):
 
 def save_atomic(payload, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(".partial")
-    torch.save(payload, temp)
-    temp.replace(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent,prefix=path.name+".",suffix=".partial",delete=False) as handle:
+        temp=Path(handle.name)
+        try:
+            torch.save(payload,handle)
+            handle.flush()
+            temp.replace(path)
+        finally:
+            if temp.exists():
+                temp.unlink()
 
 
 @torch.no_grad()

@@ -9,11 +9,11 @@ from torch.nn import functional as F
 
 from research.observable_dynamics.shared import Shared
 from research.residual_autoresearch.window import Foundation
-from research.temporal_residual.data import Native, correction, panel, simple
+from research.temporal_residual.data import correction, panel
 from research.temporal_residual.evaluation import fingerprint, origins
 from research.temporal_residual.neural import FrameHead
 from .cl_model import CLHead, SCALE, frames, gram
-from .cl_source import CACHE, evaluation_block, foundation_tape, save_atomic
+from .cl_source import CACHE, evaluation_block, foundation_tape, frozen_native, frozen_simple, save_atomic
 
 EVAL = CACHE / "evaluations"
 BASELINES = ("Backbone", "SimpleRes", "Strong")
@@ -94,7 +94,7 @@ def open_run(cp, seed, baseline):
     if info["stage"] == "reproduction":
         net = FrameHead(info["arm"]["variant"].split("-")[-1]).cuda().eval()
     else:
-        net = CLHead(info["arm"]["features"]).cuda().eval()
+        net = CLHead(info["arm"]["features"], stage_grouped=info.get("stage_grouped", False)).cuda().eval()
     net.load_state_dict(saved["weights"])
     return net, info
 
@@ -134,8 +134,9 @@ def evaluate(checkpoint, role, task, *, seed=42, baseline=None, label_lock=None,
         raise ValueError("Only trained B heads support interventions")
     net, info = open_run(checkpoint, seed, baseline)
     seed = info["seed"]
-    native = Native()
-    sr = None if baseline == "Backbone" else simple(seed)
+    native = frozen_native()
+    before = native.calls
+    sr = None if baseline == "Backbone" else frozen_simple(seed)
     strong_b = Foundation("unobserved", seed, native) if baseline == "Strong" and task == "B" else None
     strong_c = Shared("spectral-plain",seed,native) if baseline == "Strong" and task != "B" else None
     if registered_a:
@@ -275,16 +276,17 @@ def evaluate(checkpoint, role, task, *, seed=42, baseline=None, label_lock=None,
                                        segments=short_segments,mats=[m for m in mats if m[0]<9],fields=short_fields,
                                        probe=tuple(v[:,:9] for v in probe) if probe else None,
                                        forecast_prefix_sha256=prefix_hash))
-    assert native.calls == ((len(meta)+batch_size-1)//batch_size)*horizon
+    calls=native.calls-before
+    assert calls == ((len(meta)+batch_size-1)//batch_size)*horizon
     info_payload=dict(experiment=eid,checkpoint=str(checkpoint.name) if checkpoint else None,
-                      config=info,role=role,task=task,leads=leads,diagnostic=diagnostic,backbone_calls=native.calls)
+                      config=info,role=role,task=task,leads=leads,diagnostic=diagnostic,backbone_calls=calls)
     if shared_prefix:
         short_dest=EVAL/f"{eid}-{role}-{task}-{diagnostic}.pt"
         if not short_dest.exists():
-            save_atomic(dict(info_payload,leads=180,backbone_calls=native.calls//2,shared_issue=True,
+            save_atomic(dict(info_payload,leads=180,backbone_calls=calls//2,shared_issue=True,
                              results=prefix_results),short_dest)
     save_atomic(dict(info_payload,results=results),dest)
-    print(eid,role,task,leads,diagnostic,len(meta),native.calls,flush=True)
+    print(eid,role,task,leads,diagnostic,len(meta),calls,flush=True)
     return dest
 
 

@@ -1,11 +1,15 @@
-"""Consolidate the experiment into one long-form, gzip-compressed CSV."""
+"""Consolidate the experiment into one long-form CSV with optional XZ sharding."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+import subprocess
 import contextlib
 import csv
 import gzip
+import hashlib
 import io
 import json
 import lzma
+import math
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -26,6 +30,7 @@ COLUMNS = ("experiment_id method contrastive_type input_features cl_enabled cl_w
            "field_x field_y field_type prediction_horizon").split()
 MATCH_METRICS = ("physical_mse", "mean_mse", "dynamic_mse", "dynamic_phase", "phase_alignment_error",
                  "fluctuation_ratio")
+REP_METRICS = ("gram_mse","effective_rank")
 
 
 def columns(eid, cfg, checkpoint):
@@ -48,7 +53,7 @@ def origin(row, role):
 
 def write_value(write, info, metric, value, **extra):
     v = float(value)
-    if not np.isfinite(v):
+    if not math.isfinite(v):
         raise ValueError((info, metric, v))
     write({**info,**extra,"metric":metric,"value":v})
 
@@ -69,13 +74,14 @@ def confidence(a,b,seed=2026):
 def make_rows(write):
     indexed = defaultdict(lambda: defaultdict(list))
     configs = {}
-    checkpoints=[(cp,False) for cp in sorted(RESULTS.glob("*.pt"))]
-    checkpoints.extend((cp,True) for cp in sorted((CACHE/"superseded").glob("*.pt")))
+    checkpoints=[(cp,"") for cp in sorted(RESULTS.glob("*.pt"))]
+    checkpoints.extend((cp,"superseded") for cp in sorted((CACHE/"superseded").glob("*.pt")))
+    checkpoints.extend((cp,"legacy-feature") for cp in sorted((CACHE/"legacy-feature"/"runs").glob("*.pt")))
     for cp,pilot in checkpoints:
         cfg = torch.load(cp,map_location="cpu")["config"]
-        eid = ("superseded-" if pilot else "")+cp.stem
+        eid = (pilot+"-" if pilot else "")+cp.stem
         if pilot:
-            cfg=dict(cfg,stage="superseded")
+            cfg=dict(cfg,stage=pilot)
         configs[eid] = cfg
         hdr = columns(eid,cfg,eid+".pt")
         for k in ("backbone_calls","training_parameter_count","steps"):
@@ -94,16 +100,29 @@ def make_rows(write):
         write_value(write,hdr,"backbone_batch_calls",frozen["batches"])
         write_value(write,hdr,"frozen_training_episodes",len(frozen["meta"]))
         del frozen
+    def calibration_rows(v,eid,split):
+        hdr=columns(eid,configs[eid],eid+".pt")
+        for record in v["by_origin"]:
+            meta=origin(record,"calibration")
+            meta["split"]=split
+            for k,m in zip(v["metrics"],record["values"]):
+                write_value(write,hdr,k,m,**meta,task="B",segment="1-180",prediction_horizon=180)
     for calibration in (PROBE,CACHE/"screen-calibration.pt"):
-        if not calibration.is_file():
-            continue
-        for eid,v in torch.load(calibration,map_location="cpu").items():
-            hdr=columns(eid,configs[eid],eid+".pt")
-            for record in v["by_origin"]:
-                metadata = origin(record,"calibration")
-                metadata["split"] = "source_calibration_screen"
-                for k,m in zip(v["metrics"],record["values"]):
-                    write_value(write,hdr,k,m,**metadata,task="B",segment="1-180")
+        if calibration.is_file():
+            for eid,v in torch.load(calibration,map_location="cpu").items():
+                calibration_rows(v,eid,"source_calibration_screen")
+    for p in sorted((CACHE/"legacy-feature"/"shared-screen-scores").glob("*.pt")):
+        calibration_rows(torch.load(p,map_location="cpu"),"legacy-feature-"+p.stem,"source_calibration_screen")
+    for p in sorted((CACHE/"spacetime").glob("st-coarse-*-cal.pt")):
+        calibration_rows(torch.load(p,map_location="cpu"),p.stem[:-4],"source_calibration_coarse")
+    scale=CACHE/"gram-scale-diagnostic.json"
+    if scale.is_file():
+        for row in json.loads(scale.read_text()):
+            h=dict(row)
+            value=h.pop("value")
+            metric=h.pop("metric")
+            write_value(write,h,metric,value)
+
     def split_name(meta):
         return (meta["experiment"],meta["task"],meta["diagnostic"])
 
@@ -131,9 +150,15 @@ def make_rows(write):
         scale=max(float(np.trace(g)/len(g)),1e-10)
         beta=np.linalg.solve(g+np.eye(len(g))*.01*scale,xs.T@(y-offset))
         probes[split_name(e)]=(mean,offset,beta)
-    for p in sorted(EVAL.glob("*.pt")):
+    predictions=[(p,False) for p in sorted(EVAL.glob("*.pt"))]
+    predictions.extend((p,True) for p in sorted((CACHE/"legacy-feature"/"evaluations").glob("*.pt")))
+    for p,legacy in predictions:
         e = torch.load(p,map_location="cpu")
         cfg = e["config"]
+        if legacy:
+            cfg=e["config"]=dict(cfg,stage="legacy-feature")
+            e["experiment"]="legacy-feature-"+e["experiment"]
+            e["checkpoint"]="legacy-feature-"+e["checkpoint"]
         hdr = columns(e["experiment"],cfg,e["checkpoint"])
         role,task = e["role"],e["task"]
         horizon=e.get("leads",20 if task=="A" else 180)
@@ -148,7 +173,7 @@ def make_rows(write):
                 for i,meta in enumerate(batch["meta"]):
                     per_file[meta["file"]].append(float(batch["segments"][f"1-{horizon}"]["physical_mse"][i].mean()))
             write_value(write,hdr,"worst_trajectory_mse",max(np.mean(v) for v in per_file.values()),split=role)
-        for batch in e["results"]:
+        for batch_id, batch in enumerate(e["results"]):
             probe = probes.get(split_name(e))
             if probe is not None and role in ("test","cylinder") and batch["probe"] is not None:
                 mean,offset,beta=probe
@@ -165,14 +190,21 @@ def make_rows(write):
                     for j,(error,constant) in enumerate(zip(probe_mse[i],probe_baseline[i])):
                         write_value(write,item,"source_ridge_probe_mse",error,window_id=j+1)
                         write_value(write,item,"source_constant_probe_mse",constant,window_id=j+1)
+                    if e["diagnostic"]=="legal":
+                        indexed[e["experiment"],role,task,horizon,f"1-{horizon}","source_ridge_probe_mse"][meta["file"]].append(float(probe_mse[i].mean()))
                 for j, metrics in batch["frame"].items():
                     for key,a in metrics.items():
                         for ch,label in enumerate(("u","v")):
-                            for t,x in enumerate(a[i,ch]):
+                            for t,x in enumerate(a[i,ch].tolist()):
                                 if key=="increment_mse" and j==0 and t==0:
                                     continue
                                 write_value(write,item,key,x,window_id=j+1,lead=j*20+t+1,channel=label,
                                     **({"reference_method":reference} if key=="residual_reduction" else {}))
+                if e["diagnostic"]=="legal":
+                    for key in REP_METRICS:
+                        values=[float(m[key][i]) for m in batch["window"].values() if key in m]
+                        if values:
+                            indexed[e["experiment"],role,task,horizon,f"1-{horizon}",key][meta["file"]].append(float(np.mean(values)))
                 all_windows=torch.stack([m["physical_mse"][i] for m in batch["window"].values()])
                 for channel,value in zip(("u","v"),all_windows.max(dim=0).values):
                     write_value(write,item,"worst_window_mse",value,channel=channel)
@@ -199,8 +231,8 @@ def make_rows(write):
                         for name, a in [("latent_gram",g),("target_gram",l)]:
                             for rc,num in np.ndenumerate(a.numpy()):
                                 write_value(write,item,name,num,window_id=j+1,matrix_row=rc[0]+1,matrix_col=rc[1]+1)
-            # Keep one complete example per task for seed 42 and primary geometry only.
-            if role=="test" and cfg["seed"]==42 and task=="B" and e["diagnostic"]=="legal" and not hdr["random_cl_enabled"]:
+            # Keep a common first-origin snapshot for the primary geometry and task.
+            if batch_id==0 and role=="test" and cfg["seed"]==42 and task=="B" and e["diagnostic"]=="legal" and not hdr["random_cl_enabled"]:
                 item=dict(hdr,**origin(batch["meta"][0],role))
                 for field,a in batch["fields"].items():
                     for (ch,y,x),v in np.ndenumerate(a.numpy()):
@@ -225,7 +257,7 @@ def summarize(write,index,cfgs,lock):
         if len(matches)!=1:
             continue
         ref=index.get((matches[0],role,task,horizon,segment,metric),{})
-        if not ref:
+        if not ref or set(ref)!=set(by):
             continue
         combo=combos.setdefault(candidate,(defaultdict(list),defaultdict(list),set(),a))
         combo[2].add(cfg["seed"])
@@ -237,24 +269,27 @@ def summarize(write,index,cfgs,lock):
         if len(seeds)!=3 or not a:
             continue
         role,task,horizon,segment,metric,stage,method,var,feat,weight,intra,inter,random,fold=k
-        effect,lo,hi,n=confidence(a,b) if metric!="fluctuation_ratio" else (0,0,0,len(a))
+        direct_metric=metric in ("fluctuation_ratio","effective_rank")
+        effect,lo,hi,n=confidence(a,b) if not direct_metric else (0,0,0,len(a))
         index_id=f"bootstrap-{stage}-{method}-{var}-{feat}-{weight:g}-{int(intra)}{int(inter)}{int(random)}-{fold}"
         desc=dict(experiment_id=index_id,split=role,task=task,prediction_horizon=horizon,segment=segment,stage=stage,method=method,
                   contrastive_type=var,input_features=feat,cl_enabled=1,cl_weight=weight,
                   intra_cl_enabled=int(intra),inter_cl_enabled=int(inter),random_cl_enabled=int(random),
                   fold=fold,reference_method="matched No-CL")
-        if metric=="fluctuation_ratio":
+        if direct_metric:
             plain=float(np.mean([np.mean(v) for v in a.values()]))
             adjusted=float(np.mean([np.mean(v) for v in b.values()]))
-            write_value(write,desc,"fluctuation_ratio_matched_nocl",plain)
-            write_value(write,desc,"fluctuation_ratio_cl",adjusted)
+            write_value(write,desc,metric+"_matched_nocl",plain)
+            write_value(write,desc,metric+"_cl",adjusted)
         else:
             for label,res in zip(("gain","ci95_low","ci95_high","trajectories"),(effect,lo,hi,n)):
                 write_value(write,desc,metric+"_"+label,res)
-        if (role in ("test","cylinder") and task=="B" and segment in (f"1-{horizon}","121-180","181-360","301-360")
-                and not random and arm==lock["selected"].get(method)):
-            line=dict(role=role,method=method,metric=metric,horizon=horizon,segment=segment,n=n)
-            if metric=="fluctuation_ratio":
+        if (stage=="closed" and task=="B" and
+                (role in ("test","cylinder","fit")) and
+                segment in (f"1-{horizon}","121-180","181-360","301-360")):
+            line=dict(role=role,method=method,metric=metric,horizon=horizon,segment=segment,n=n,fold=fold,
+                      primary=not random and arm==lock["selected"].get(method),arm=arm)
+            if direct_metric:
                 line.update(no_cl=plain,cl=adjusted)
             else:
                 line.update(gain=effect,low=lo,high=hi)
@@ -262,10 +297,89 @@ def summarize(write,index,cfgs,lock):
     return summary
 
 
+def write_shards(index_path,lock,limit):
+    """Write complete independently readable pieces of one ordered logical CSV."""
+    scratch=CACHE/"export-parts"
+    scratch.mkdir(parents=True,exist_ok=True)
+    suffix="-index.json"
+    if not index_path.name.endswith(suffix):
+        raise ValueError(f"Index filename must end in {suffix}")
+    prefix=index_path.name[:-len(suffix)]
+    futures=[]
+    raw=None
+    count=0
+    num=0
+    catalog_fields=("stage","split","task","prediction_horizon","experiment_id")
+    catalog={k:set() for k in catalog_fields}
+    def compress(src,i,rows,values):
+        dest=index_path.parent/f"{prefix}.part-{i:03}.csv.xz"
+        partial=dest.with_suffix(".partial")
+        with partial.open("wb") as f:
+            subprocess.run(["xz","-T2","-4","-c",str(src)],stdout=f,check=True)
+        h=hashlib.sha256()
+        with partial.open("rb") as f:
+            for b in iter(lambda:f.read(2**20),b""):
+                h.update(b)
+        partial.replace(dest)
+        src.unlink()
+        result=dict(file=dest.name,rows=rows,bytes=dest.stat().st_size,sha256=h.hexdigest(),
+                    contains={k:sorted(v) for k,v in values.items() if v})
+        assert result["bytes"]<60_000_000,result
+        print(result["file"],rows,result["bytes"],result["sha256"],flush=True)
+        return result
+    seq=0
+    with ThreadPoolExecutor(4) as pool:
+        def flush():
+            nonlocal raw,count,catalog
+            if raw is not None:
+                raw.close()
+                futures.append(pool.submit(compress,path,seq,count,catalog))
+                catalog={k:set() for k in catalog_fields}
+                raw=None
+                count=0
+        def write(row):
+            nonlocal raw,writer,path,seq,count,num
+            if raw is None:
+                seq+=1
+                path=scratch/f"part-{seq:03}.csv"
+                raw=path.open("w",encoding="utf8",newline="",buffering=2**20)
+                writer=csv.writer(raw)
+                writer.writerow(COLUMNS)
+            for k, distinct in catalog.items():
+                value=row.get(k)
+                if value not in (None, ""):
+                    distinct.add(str(value))
+            writer.writerow(map(row.get,COLUMNS))
+            count+=1
+            num+=1
+            if count==limit:
+                flush()
+        writer=path=None
+        indexed,configs=make_rows(write)
+        summary=summarize(write,indexed,configs,lock)
+        flush()
+        parts=[x.result() for x in futures]
+    assert {x["method"] for x in summary if x["primary"]}==set(DIRECTIONS)
+    assert sum(x["rows"] for x in parts)==num
+    data=dict(format="ordered independently readable XZ-compressed CSV shards",rows=num,
+              parts=parts,columns=COLUMNS,reader="pandas.read_csv(path, compression='xz', chunksize=250000)")
+    tmp=index_path.with_suffix(".partial")
+    tmp.write_text(json.dumps(data,indent=2)+"\n")
+    tmp.replace(index_path)
+    (CACHE/"summary.json").write_text(json.dumps(dict(rows=num,summary=summary),indent=2)+"\n")
+    print(num,len(parts),index_path,flush=True)
+
+
+
 def main():
     arg=argparse.ArgumentParser()
     arg.add_argument("--output",type=Path,default=OUT/"contrastive-long.csv.gz")
+    arg.add_argument("--index",type=Path)
+    arg.add_argument("--rows-per-part",type=int,default=2_000_000)
     opts=arg.parse_args()
+    if opts.index:
+        write_shards(opts.index,json.loads(LOCK.read_text()),opts.rows_per_part)
+        return
     temp=opts.output.with_suffix(".partial")
     lock=json.loads(LOCK.read_text())
     num=0
@@ -284,7 +398,7 @@ def main():
                 num+=1
             index,configs=make_rows(write)
             summary=summarize(write,index,configs,lock)
-    assert {x["method"] for x in summary}==set(DIRECTIONS)
+    assert {x["method"] for x in summary if x["primary"]}==set(DIRECTIONS)
     temp.replace(opts.output)
     (CACHE/"summary.json").write_text(json.dumps(dict(rows=num,summary=summary),indent=2)+"\n")
     print(num,opts.output,opts.output.stat().st_size,flush=True)
