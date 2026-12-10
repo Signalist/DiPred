@@ -43,3 +43,36 @@ python -m "$pkg.figures"
 `results/legal` 每个归档保存原物理评分器的逐帧、逐通道、逐窗指标，含文件、起点、输入与发布指纹。`tables` 给出轨迹配对区间、种子分布、工况、区域、u/v、频带、幅相、波动功率及逐文件最坏窗口。单次特权刷新仅存于 `results/oracle`，解析波正对照仅存于 `results/controls`。[文件清单与 SHA-256](results/artifacts.csv) · [历史失稳重放](results/historic-811-9843.csv) · [最终审计](results/audit-final.json)
 
 发布后可从仓库根目录运行 `python research/residual_memory_closure/verify_remote.py`，在全新裸仓库核对 CL 的树及关键文件，回执写入本地缓存。
+
+## 残差输运与时空 Gram 消融
+
+用冻结 SimpleRes 自主回填的训练及源校准历史，在原始评估网格上计算逐通道 Pearson 相关。对每条轨迹先平均起点，再按 Re 汇总。空间位移采用有效重叠区，无环绕。全域、上游和下游均保留 dx=-6…6、dy=-2…2 的所有值。G 的 20×20 轴涵盖同窗及相邻窗，另汇总 0…179 的全部时滞。在训练集选定位移后应用到源校准集，避免把取最大值本身当作输运证据。动态残差按窗去时间均值。
+
+四组使用同一无窗龄输入预测头、种子和每臂 120 次更新。Temporal 只监督零空间位移的非对角时间元素。Spatial 只监督同时间的非零位移。Spatiotemporal 同时监督时间和空间。辅助目标使用原始动态残差在 2×4 网格上的相关关系。λ 扫描采用标准窗内 Gram，粗调 λ 0.005、0.05、0.5 只在源校准评分。
+
+| 组别 | 整体 MSE gain | Dynamic MSE gain |
+|---|---:|---:|
+| Gram λ=0.005 | +0.068% [+0.007, +0.188] | +0.020% [+0.000, +0.074] |
+| Gram λ=0.5 | -2.144% [-4.330, -1.013] | -0.926% [-1.609, -0.585] |
+| Gram λ=5 | -6.185% [-12.689, -2.838] | -2.070% [-3.803, -1.468] |
+| Gram λ=50 | -7.673% [-16.230, -3.319] | -2.350% [-4.732, -1.498] |
+| temporal | +0.004% [-0.263, +0.481] | +0.039% [-0.152, +0.514] |
+| spatial | +1.236% [-0.020, +3.770] | +0.248% [-0.099, +1.252] |
+| joint | +0.265% [-0.223, +1.223] | +0.107% [-0.120, +0.725] |
+
+上表是翼型历史测试的 20→180 配对结果，区间按物理轨迹 Bootstrap。远期 360 帧评分使用同一权重，结果与区域相关性、三种子逐帧和逐窗数值一起存于[长表 CSV 的 8 个分片与校验索引](results/spacetime-gram-index.json)。[实验配置与 SHA-256](results/spacetime-gram-protocol.json)。
+
+`pandas.read_csv(path, compression='xz', chunksize=250_000)` 可逐分片读取。索引记录顺序、行数及 SHA-256。
+
+```bash
+source research/temporal_residual/env.sh
+p=research.residual_memory_closure
+python -m "$p.cl_source"
+python -m "$p.cl_correlation"
+python -m "$p.cl_correlation" --long-lag
+python -m "$p.cl_spacetime" --phase lambda
+python -m "$p.cl_spacetime" --phase coarse
+python -m "$p.cl_spacetime" --phase factorial
+python -m "$p.cl_spacetime" --phase extrapolate
+python -m "$p.cl_spacetime_results"
+```

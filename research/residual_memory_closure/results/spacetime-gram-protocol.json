@@ -1,0 +1,213 @@
+{
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "requested_lambda": [
+    0.005,
+    0.5,
+    5.0,
+    50.0
+  ],
+  "arms": [
+    {
+      "method": "no-cl",
+      "features": "XP",
+      "weight": 0,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "gram",
+      "features": "XP",
+      "weight": 0.005,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "gram",
+      "features": "XP",
+      "weight": 0.5,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "gram",
+      "features": "XP",
+      "weight": 5.0,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "gram",
+      "features": "XP",
+      "weight": 50.0,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "temporal",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "spatial",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "joint",
+      "intra": false,
+      "inter": false,
+      "random": false
+    }
+  ],
+  "optimizer_steps": 120,
+  "coarse": [
+    {
+      "method": "no-cl",
+      "features": "XP",
+      "weight": 0,
+      "variant": "default",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.005,
+      "variant": "temporal",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.005,
+      "variant": "spatial",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.005,
+      "variant": "joint",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "temporal",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "spatial",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.05,
+      "variant": "joint",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.5,
+      "variant": "temporal",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.5,
+      "variant": "spatial",
+      "intra": false,
+      "inter": false,
+      "random": false
+    },
+    {
+      "method": "spacetime",
+      "features": "XP",
+      "weight": 0.5,
+      "variant": "joint",
+      "intra": false,
+      "inter": false,
+      "random": false
+    }
+  ],
+  "coarse_updates": 50,
+  "score_split": [
+    "calibration",
+    "test",
+    "cylinder"
+  ],
+  "task": "B",
+  "horizon": 180,
+  "primary_metrics": [
+    "physical_mse",
+    "dynamic_mse"
+  ],
+  "spatial_domain": {
+    "dx_cells": [
+      -6,
+      6
+    ],
+    "dy_cells": [
+      -2,
+      2
+    ]
+  },
+  "primary_selection": "Factorial weight .05 fixed before scores; other weights are source-only coarse tuning.",
+  "training": "identical frozen SimpleRes foundation and identical self-generated rolling histories by protocol, same frame head architecture across arms, no window-age input",
+  "archive": {
+    "bytes": 174781732,
+    "sha256": "258e064806f852d27250b104e93c8244c7d00a2c144c9eaaebc18cb8b7bef543",
+    "rows": 19094628,
+    "joint_matrix_entries": 10296000,
+    "long_lag_entries": 2316600,
+    "format": "Split XZ-compressed CSV with header in each part",
+    "index": "spacetime-gram-index.json"
+  }
+}
