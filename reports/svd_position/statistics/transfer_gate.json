@@ -1,0 +1,145 @@
+{
+  "results": {
+    "P1-sub.rho.0.48": {
+      "validation_gain_pct": 0.44979281823142037,
+      "historical_gain_pct": 0.3665161178907694,
+      "historical_lower95": 0.2438908330373579,
+      "seed_gains": [
+        0.1005659278439763,
+        0.7182030487238422,
+        0.2787101472803144
+      ],
+      "eligible": true
+    },
+    "P1-tail.projected.0.01": {
+      "validation_gain_pct": 0.0530278494409564,
+      "historical_gain_pct": 0.0614032225822125,
+      "historical_lower95": 0.0448306005534965,
+      "seed_gains": [
+        0.0441004879621065,
+        0.0600282295235343,
+        0.080083195928382
+      ],
+      "eligible": true
+    },
+    "P1-tail.rho.0.01": {
+      "validation_gain_pct": 0.05391007898427613,
+      "historical_gain_pct": 0.061648683309512,
+      "historical_lower95": 0.0450547520533498,
+      "seed_gains": [
+        0.0436058854253795,
+        0.0612573786238135,
+        0.0800792450085019
+      ],
+      "eligible": true
+    },
+    "P1-teacher.rho.3": {
+      "validation_gain_pct": 1.0119026563751854,
+      "historical_gain_pct": 0.7740011398109092,
+      "historical_lower95": 0.4722250564514385,
+      "seed_gains": [
+        0.4897253430018344,
+        1.0237390107831423,
+        0.8070392726316045
+      ],
+      "eligible": true
+    },
+    "P2-sub.rho.0.03": {
+      "validation_gain_pct": 0.019904520200519915,
+      "historical_gain_pct": -0.0072004099968658,
+      "historical_lower95": -0.0914885733222015,
+      "seed_gains": [
+        -0.0318123898603861,
+        0.0430113952324839,
+        -0.0330914114267111
+      ],
+      "eligible": false
+    },
+    "P2-teacher.rho.3": {
+      "validation_gain_pct": -0.022682916076588455,
+      "historical_gain_pct": 0.2897870135801117,
+      "historical_lower95": 0.053737330358326,
+      "seed_gains": [
+        0.0792943142297608,
+        0.4036941035156061,
+        0.3856628020789454
+      ],
+      "eligible": false
+    },
+    "P2-time.rho.0.03": {
+      "validation_gain_pct": 1.9992826763201021,
+      "historical_gain_pct": 0.8642442818988072,
+      "historical_lower95": 0.6284662054522977,
+      "seed_gains": [
+        0.5075554167285001,
+        1.2448583257722912,
+        0.8380577323571892
+      ],
+      "eligible": true
+    },
+    "P3-spectrum.rho.0.48": {
+      "validation_gain_pct": 0.274927395862401,
+      "historical_gain_pct": 0.3750017935781224,
+      "historical_lower95": 0.1869327372024937,
+      "seed_gains": [
+        0.1727189118134076,
+        0.9272143575289826,
+        0.0218916461897311
+      ],
+      "eligible": true
+    },
+    "P3-sub.rho.0.03": {
+      "validation_gain_pct": 0.04607872381681144,
+      "historical_gain_pct": 0.0753552784433009,
+      "historical_lower95": 0.0574920358107872,
+      "seed_gains": [
+        -0.0004677451281187,
+        0.2095449418127559,
+        0.0162072770318433
+      ],
+      "eligible": false
+    },
+    "P4-spectrum.rho.0.01": {
+      "validation_gain_pct": -0.2372821175221418,
+      "historical_gain_pct": -0.0191139731338774,
+      "historical_lower95": -0.0706623463953165,
+      "seed_gains": [
+        -0.0188014913769629,
+        0.0090179139034196,
+        -0.0477169843349001
+      ],
+      "eligible": false
+    },
+    "P4-spectrum.rho.1": {
+      "validation_gain_pct": -17.815659850437584,
+      "historical_gain_pct": -10.988329520138794,
+      "historical_lower95": -19.98850760424364,
+      "seed_gains": [
+        -10.841377882174829,
+        -11.55406204127094,
+        -10.566309511669855
+      ],
+      "eligible": false
+    },
+    "P5-energy.rho.3": {
+      "validation_gain_pct": 0.3605475643235101,
+      "historical_gain_pct": -0.8272634033128279,
+      "historical_lower95": -1.2576536365417084,
+      "seed_gains": [
+        -0.4824974347076072,
+        -1.283977216406984,
+        -0.7126285728921156
+      ],
+      "eligible": false
+    }
+  },
+  "eligible": [
+    "P1-sub.rho.0.48",
+    "P1-tail.projected.0.01",
+    "P1-tail.rho.0.01",
+    "P1-teacher.rho.3",
+    "P2-time.rho.0.03",
+    "P3-spectrum.rho.0.48"
+  ],
+  "matched_new_blind": "No compatible new blind Foil track is available in the audited local inventory."
+}

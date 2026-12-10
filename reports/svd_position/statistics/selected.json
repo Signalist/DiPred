@@ -1,0 +1,128 @@
+{
+  "run_sha256": "8f3e7e18cd3288bc9bba91046efe89b52fdf743a06e340ec19888b28df4bff0d",
+  "arms": [
+    [
+      "B",
+      0.0,
+      "rho"
+    ],
+    [
+      "P1-teacher",
+      3.0,
+      "rho"
+    ],
+    [
+      "P2-teacher",
+      3.0,
+      "rho"
+    ],
+    [
+      "P3-spectrum",
+      0.48,
+      "rho"
+    ],
+    [
+      "P4-spectrum",
+      0.01,
+      "rho"
+    ],
+    [
+      "P5-energy",
+      3.0,
+      "rho"
+    ],
+    [
+      "P2-sub",
+      0.03,
+      "rho"
+    ],
+    [
+      "P2-time",
+      0.03,
+      "rho"
+    ],
+    [
+      "P1-sub",
+      0.48,
+      "rho"
+    ],
+    [
+      "P3-sub",
+      0.03,
+      "rho"
+    ],
+    [
+      "P1-tail",
+      0.01,
+      "rho"
+    ],
+    [
+      "P1-tail",
+      0.01,
+      "projected"
+    ],
+    [
+      "P4-spectrum",
+      1,
+      "rho"
+    ]
+  ],
+  "selection_only": true,
+  "selection_rows": 94,
+  "decisions": [
+    {
+      "position": 1,
+      "validation_winner": "extended.42.P1-teacher.rho.3",
+      "win_pct": 0.7662665119255063
+    },
+    {
+      "position": 2,
+      "validation_winner": "extended.42.P2-teacher.rho.3",
+      "win_pct": 1.8211839864548218
+    },
+    {
+      "position": 3,
+      "validation_winner": "screen.42.P3-spectrum.rho.0.48",
+      "win_pct": 0.47902049048687
+    },
+    {
+      "position": 4,
+      "validation_winner": "screen.42.P4-spectrum.rho.0.01",
+      "win_pct": -0.10765200561151378
+    },
+    {
+      "position": 5,
+      "validation_winner": "extended.42.P5-energy.rho.3",
+      "win_pct": 1.640036801724909
+    },
+    {
+      "arm": "P2-sub",
+      "screen": "screen.42.P2-sub.rho.0.03",
+      "reason": "same-position ordinary smoothness comparator"
+    },
+    {
+      "arm": "P1-sub",
+      "screen": "screen.42.P1-sub.rho.0.48",
+      "reason": "shared subspace loss at different taps"
+    },
+    {
+      "arm": "P3-sub",
+      "screen": "screen.42.P3-sub.rho.0.03",
+      "reason": "shared subspace loss at different taps"
+    },
+    {
+      "arm": "P3-spectrum",
+      "screen": "screen.42.P3-spectrum.rho.0.48",
+      "validation_gain_pct": 0.4790187744765695,
+      "better_validation_tracks": 4
+    },
+    {
+      "arm": "P5-energy",
+      "screen": "extended.42.P5-energy.rho.3",
+      "validation_gain_pct": 1.6400404690277481,
+      "better_validation_tracks": 4
+    }
+  ],
+  "projection_candidate": "screen.42.P1-tail.rho.0.01",
+  "full_negative_control": "screen.42.P4-spectrum.rho.1"
+}
