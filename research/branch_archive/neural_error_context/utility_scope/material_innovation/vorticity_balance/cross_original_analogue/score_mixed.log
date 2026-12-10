@@ -1,0 +1,29 @@
+                 arm                  reference  effect_pct  group_lo  group_hi
+        equal_native              equal_history    -0.28250  -0.42349  -0.22345
+        equal_native              equal_shifted    -0.04171  -0.36525   0.44678
+        equal_native             equal_activity     1.12447   0.18238   1.25577
+        equal_native                 equal_past     0.48142   0.23563   0.71094
+        equal_native            analogue_anchor     2.68943   2.11660   3.29125
+          raw_native                raw_history    -0.44070  -0.68482  -0.25297
+          raw_native                raw_shifted    -0.00345  -0.25107   0.38767
+          raw_native               raw_activity     1.25137   0.58570   1.39658
+          raw_native                   raw_past     0.67304   0.42773   0.93197
+          raw_native            analogue_anchor     2.53752   2.06963   3.07441
+          raw_native                     native    45.18571  41.31287  50.34099
+          raw_native               simple_refit    44.99109  41.02032  49.96359
+          raw_native               strong_fixed     3.18940   2.75084   3.83156
+          raw_native          complement_native     2.54631   2.07234   3.10696
+          raw_native  measured_hidden_reference    -7.29144  -8.08406  -5.04092
+          raw_native   measured_clock_reference    -9.60532 -11.38800  -7.59846
+          raw_native      published_combination    35.29067  28.51021  38.26553
+          raw_native   published_strict_history    39.13254  33.89461  41.71141
+          raw_native             ordinary_ridge    25.48582  17.89445  30.76001
+          raw_native         empirical_replayed    56.88906  53.57649  63.08980
+          raw_native     previous_row_transport     0.70535  -0.58830   2.45663
+       equal_history            analogue_anchor     2.96113   2.38800   3.64985
+      equal_activity            analogue_anchor     1.58752   1.11418   2.36923
+offline_shell_oracle            analogue_anchor     8.66585   8.10092   9.29507
+         raw_history            analogue_anchor     2.96113   2.38800   3.64985
+        equal_native         cross_equal_native     2.90405   2.38551   3.49698
+       equal_history        cross_equal_history     3.14131   2.58613   3.83619
+offline_shell_oracle cross_offline_shell_oracle     7.12039   6.54689   7.72821

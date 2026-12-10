@@ -1,0 +1,288 @@
+{
+  "code": "39ea3251e046da9ee55cb7799dd452b693fd3b02dbe2b2eb0cff4bf5b6f81130",
+  "model_code": "b29abe3671bc208ed5661ef282a11c4584c207f785c4a7dca85a4a6d448e2185",
+  "fit": 1815,
+  "validation": 308,
+  "trained": 1800,
+  "seed": 42,
+  "selected": 1650,
+  "head": "adapt_matrix",
+  "source": {
+    "sim_fit": "39260ffdc63a00b7806f4a783137ef9ccb09626797bb4ba7b10eb96bacbd64ca",
+    "fit": "9baff2658f23747fb0df0814e0e566f2274ead81c25d008a2f930737ac75c39b",
+    "train": "c949173e3c718df9a2be4c9a0143c7d7584f11f9b85d4a84ecb2ff75c72f0e05",
+    "sim_validation": "2cd90801fd4bd3b9ccc82ba7199278d89d4a51c8d68ce41497ae7cb55a202a3a",
+    "source_selection": "937c29045422720110ea6cba13437a65fa8a4e1546fec2eb7c4aeac497a41c7f",
+    "valid": "e086b38b9683210c7054725ff234cf8aa4c72c8d7ae2b825ff94c2c16e55675b"
+  },
+  "checkpoint_sha": "4044582b0ffae2e0279826d3cb53a001da73ad616f63b6fc44b42b1f75771d01",
+  "adaptation_code": "e7df07f1c3c88a6f289ea591b10cc79f94eaff18ae4651a6c47605fbd456867f",
+  "run_code": "bc3d25c1e4cbd21e3d4cc474a726a08b2da387bc8ab9417f9894be1c95723bf6",
+  "center": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+  "exclusion": {
+    "sim_fit": {
+      "total": 1104,
+      "retained": 720,
+      "identities": [
+        [
+          "numerical_controlled_cylinder",
+          "2625_1.0.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "3562_1.2.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "3562_1.3.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "3562_1.4.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "4406_0.9.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "4406_1.1.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "4406_1.2.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "4406_1.4.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "5343_0.8.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "6281_1.1.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "6281_1.3.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "7125_0.8.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "7125_1.3.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "9843_1.0.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "9843_1.2.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "9843_1.3.h5"
+        ],
+        [
+          "numerical_foil",
+          "10000_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "10000_15.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "11562_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "11562_5.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "12343_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "13906_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "13906_5.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "14687_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "14687_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "14687_15.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "15468_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "15468_5.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "16250_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "16250_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "17031_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "2968_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "3750_10.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "3750_15.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "4531_20.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "5312_15.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "7656_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "7656_20.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "8437_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "8437_10.0.h5"
+        ],
+        [
+          "numerical_fsi",
+          "3272_18.2_0.8_3.h5"
+        ],
+        [
+          "numerical_fsi",
+          "3545_18.2_0.8_1.h5"
+        ],
+        [
+          "numerical_fsi",
+          "4091_20.8_0.8_2.h5"
+        ],
+        [
+          "numerical_fsi",
+          "4091_20.8_0.8_3.h5"
+        ],
+        [
+          "numerical_fsi",
+          "4636_18.2_0.8_3.h5"
+        ],
+        [
+          "numerical_fsi",
+          "5045_18.2_0.8_2.h5"
+        ],
+        [
+          "numerical_fsi",
+          "5045_20.8_0.8_1.h5"
+        ],
+        [
+          "numerical_fsi",
+          "9068_18.2_0.8_3.h5"
+        ]
+      ]
+    },
+    "fit": {
+      "total": 899,
+      "retained": 899,
+      "identities": []
+    },
+    "train": {
+      "total": 196,
+      "retained": 196,
+      "identities": []
+    },
+    "sim_validation": {
+      "total": 240,
+      "retained": 176,
+      "identities": [
+        [
+          "numerical_controlled_cylinder",
+          "8062_0.8.h5"
+        ],
+        [
+          "numerical_controlled_cylinder",
+          "8062_1.1.h5"
+        ],
+        [
+          "numerical_foil",
+          "10781_0.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "17812_15.0.h5"
+        ],
+        [
+          "numerical_foil",
+          "6875_5.0.h5"
+        ],
+        [
+          "numerical_fsi",
+          "3955_20.8_0.8_3.h5"
+        ],
+        [
+          "numerical_fsi",
+          "6682_18.2_0.8_1.h5"
+        ],
+        [
+          "numerical_fsi",
+          "6682_20.8_0.8_1.h5"
+        ]
+      ]
+    },
+    "source_selection": {
+      "total": 60,
+      "retained": 60,
+      "identities": []
+    },
+    "valid": {
+      "total": 72,
+      "retained": 72,
+      "identities": []
+    }
+  },
+  "episodes": {
+    "sim_fit": "ba5614454bd2f599606fe8bd4ebcc650dc203c748727ad73249b3b938101c851",
+    "fit": "7015010f25a9dab7e998ec47ff726e75849cdd9552193230ca303a9be98726ac",
+    "train": "42a4596c68a2e457ec628cd291c1dc293c7a8aafc26da6ec38d400ce7bbd88a5",
+    "sim_validation": "eb7bb1ecde7d3a9d283f3c40b81fbe9c858f13eda5a4880e227a95e9b304f1d2",
+    "source_selection": "722d694b8fec4958a9e8a7794d1c81eda5377d4e9aecc89cc571550087979514",
+    "valid": "563b255220b6a4ed7a33d7864ddc7077012c62ac5f0943faa00987c0c715cb48"
+  }
+}

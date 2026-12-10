@@ -1,0 +1,16 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "issue_prefix_adapt.py", line 115, in <module>
+    audit(p.parse_args().seed)
+  File "issue_prefix_adapt.py", line 103, in audit
+    write(HERE / "online_receipt.json", dict(code=digest(__file__), csv=digest(path), windows=len(table),
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/observed_kinematics/kinematics_data.py", line 18, in digest
+    with path.open("rb") as stream:
+AttributeError: 'str' object has no attribute 'open'

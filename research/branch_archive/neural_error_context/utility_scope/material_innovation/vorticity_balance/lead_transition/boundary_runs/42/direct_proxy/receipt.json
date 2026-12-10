@@ -1,0 +1,19 @@
+{
+  "arm": "direct_proxy",
+  "parameters": 14176,
+  "physical_leads": 2880,
+  "products": {
+    "physical_leads.csv.gz": "6ea225603b9cb4869bc7b2eceece45030ebabb1b1e1419e146013caaf1b6d8ab",
+    "step240.pt": "ebccde17920c3cc092ad087c1030a364149b9b926ae506a3ae86d20206577d0c",
+    "step480.pt": "9f25e46896344fdcb7e3d176dd001279660a2f0646d74c25a0f2443dcc979cfa",
+    "step600.pt": "7ef01f505a271fe8d2cdc6fa82091b5ca06db6d1c1bc3511ed53a3c1de757eff",
+    "train.csv": "4f3547c54628418268a3e54a662cefea9cabea58ebca2874dbcd3622732066a6"
+  },
+  "seed": 42,
+  "step4_gradients": {
+    "query_gradient": 0.0001406073715770617,
+    "support_gradient": 0.00011775366874644533
+  },
+  "updates": 600,
+  "zero_readout_at_initialization": true
+}

@@ -1,0 +1,28 @@
+{
+  "definition": "14c0d0f3df26bd94b82c88caa7186e5125d1c185c53fcb6ce65281f76ad37b3f",
+  "model": {
+    "heads": {
+      "parallel": {
+        "params": 29918,
+        "step4_gradient": {
+          "initial_grad": 2.7964435503236018e-05,
+          "input_grad": 0.0010925916722044349,
+          "state_grad": 4.575669208861655e-06
+        },
+        "train_seconds": 4.0249357130378485,
+        "weights": {
+          "360": "7b77f74cc56f28b2db16997349771750652d154a0b90f005e1b7f847acea2c02",
+          "600": "a6d63c2d30c4d817f546841e6ed8fdfaa4ecaf2d3586b2967bd8ddb027324744"
+        },
+        "zero_start": true
+      }
+    }
+  },
+  "products": {
+    "order.json": "e0217ffeb2146a5607e973e5bdfb46c7d3b2995fcf868a8d5316f1f927be752c",
+    "parallel_360.pt": "7b77f74cc56f28b2db16997349771750652d154a0b90f005e1b7f847acea2c02",
+    "parallel_600.pt": "a6d63c2d30c4d817f546841e6ed8fdfaa4ecaf2d3586b2967bd8ddb027324744",
+    "parallel_training.csv": "a433624a7162a2e6749d5ab941c34e69dd775b5f4034519db7e4a4b3eccd530e"
+  },
+  "updates": 600
+}

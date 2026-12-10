@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "report_reverse.py", line 53, in <module>
+    if __name__=='__main__':main()
+  File "report_reverse.py", line 19, in main
+    assert 'member' in d and d.member.notna().all()
+AssertionError

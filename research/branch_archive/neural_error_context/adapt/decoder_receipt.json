@@ -1,0 +1,169 @@
+{
+  "models": {
+    "dec_q_42.pt": {
+      "weights": "6a895e5c5e62d6da55663ce4acbe1ca9d68983947a7343dd95e4ef82ba4966fe",
+      "step": 0,
+      "budget": 1500,
+      "mse": 0.00012302142567932606,
+      "end": 0.0001242948346771,
+      "params": 16598
+    },
+    "dec_q_internal_42.pt": {
+      "weights": "db2b4b42d072afa7b2a61aa38c4d6e04abfdc7691b4d156c3d8ae456ce7c4776",
+      "step": 0,
+      "budget": 1500,
+      "mse": 0.00012302142567932606,
+      "end": 0.0001249978377018,
+      "params": 16598
+    },
+    "dec_q_mismatch_42.pt": {
+      "weights": "90536746933da8f1d29d77c68064c7e7d5979bb8ed1ef6cab36aa53ad09029f9",
+      "step": 0,
+      "budget": 1500,
+      "mse": 0.00012302142567932606,
+      "end": 0.0001247781910933,
+      "params": 16598
+    },
+    "dec_x_internal_109.pt": {
+      "weights": "1703629b3cb54f39dcf94062e2d816f2cb7f3c926dfeb18a9905d64996106168",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016521612997166812,
+      "end": 0.0001652161299716,
+      "params": 16598
+    },
+    "dec_x_internal_42.pt": {
+      "weights": "25e25c57eeeaf7ff204337e8eb6bf44830a208abc7405f24bda2305653d26b8d",
+      "step": 1250,
+      "budget": 1500,
+      "mse": 0.0001642843708395958,
+      "end": 0.0001644314761506,
+      "params": 16598
+    },
+    "dec_x_internal_7.pt": {
+      "weights": "84b240f93817f85af047c0e422ac2a1aaa8b058ca24add7d27d534c0deebc897",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016501283971592784,
+      "end": 0.0001650128397159,
+      "params": 16598
+    },
+    "dec_x_mismatch_109.pt": {
+      "weights": "972de676edd383cb5590783425ba67d977059dea0f4e3c87c29f5e710a62279f",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016625614080112427,
+      "end": 0.0001662561408011,
+      "params": 16598
+    },
+    "dec_x_mismatch_42.pt": {
+      "weights": "f46fdcb901eb8c8df448cdb62f32bfa2316ad6855dd7655bf028d4b310e2144a",
+      "step": 1375,
+      "budget": 1500,
+      "mse": 0.00016557892377022654,
+      "end": 0.0001659966364968,
+      "params": 16598
+    },
+    "dec_x_mismatch_7.pt": {
+      "weights": "fa29e0c3899b1fd94c179c2cdc88d12b246ccd8e79176fd801a4ddd0fbb7f165",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016638152010273188,
+      "end": 0.0001663815201027,
+      "params": 16598
+    },
+    "dec_x_only_109.pt": {
+      "weights": "472495e94972d654bb8a30c16bd3002fb7aee0fdc42d52b6f3ebd90922bafd20",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016627430159132928,
+      "end": 0.0001662743015913,
+      "params": 16598
+    },
+    "dec_x_only_42.pt": {
+      "weights": "a5d34bf1cb57cb13829228e751428ae6fe315fcc51c3b91820f164580e9d2b7d",
+      "step": 1375,
+      "budget": 1500,
+      "mse": 0.00016644454444758594,
+      "end": 0.0001667544274823,
+      "params": 16598
+    },
+    "dec_x_only_7.pt": {
+      "weights": "13b40954829e2f76458dfe1802ce39f5c7f376fa780f95db30aa13008d8f5781",
+      "step": 1500,
+      "budget": 1500,
+      "mse": 0.00016605248674750328,
+      "end": 0.0001660524867475,
+      "params": 16598
+    }
+  },
+  "steps": 18000,
+  "source_only": true,
+  "n_files": 15,
+  "n_windows": 60,
+  "fit_files": 31,
+  "fit_windows": 899,
+  "additional_native_calls": 0,
+  "stages": [
+    2,
+    3
+  ],
+  "offsets": [
+    160,
+    224
+  ],
+  "field_equality_old": 0.0,
+  "S_backbone_replacement_error": 0.0,
+  "all_donors_other_file_same_re": true,
+  "batch_check": "c6cdec8bb0b5b320a7b909f8476027938346f5f1f21d2184cc2ead5ce6115d43",
+  "cache_storage": "branch contrasts encoded fp16 then converted to fp32 for readout",
+  "paths": {
+    "decoder_probe.py": "a71ea67cdaf80f3973b9ea9a2c326afc6bec139e781f1c37e4181fd1dfbcec15",
+    "decoder_partial.py": "826cf082eb20ece1ce18001f89795a385cb4e1e4a5cce060ebe6dce0dc4f46ae",
+    "decoder_condition.py": "96f988c315078c8c4e59701eb38274966833e799cd59309fa1147b3b29c95315",
+    "decoder_eval.py": "39e4a55fc8afd4f2d09e98d1c1082b8292cc2a2e04bc63451c4f6b3129256271",
+    "decoder_batch_check.py": "63941d42d1b1f2e3875fbff01a1aa63f9b42b7266f4ce61c82f5d9215d2ad28f",
+    "DECODER_PROTOCOL.md": "a2986a88b2715c3d18f74858214a3372d49e1d5f64463bf4312ef563a88fc804"
+  },
+  "data": {
+    "fit": {
+      "state": "0c867817c3cb8bae0dbff026b3ffe6c258595132bf8fb8bba69f526214996c5f",
+      "direct": "23550fd1638f3a56003086185722936078c4d3e1cd7d0edbcf8ba0797b4821cb",
+      "split": "f75a06ae06a20830d0bfde2945dd3895a719de5e105262225d8ac7efce52af93"
+    },
+    "source_selection": {
+      "state": "614dea6d5652038659c35397bea83747e0961bfbac12365a043b5fc960d62ae9",
+      "direct": "8429cf241469bfec29d326fb47c1296244ffc322b53d8f9d8e663cf0c6d3280e",
+      "split": "175e097bc9db7c228db7b7d841e9c22f095edcbcc92e35b385c3ca2523a453b5"
+    }
+  },
+  "native": {
+    "files": {
+      "current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+      "protocol.json": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+      "single_window_condition_transport_flow_current_0.pt": "9441a6c60655033a9798858b8a7dfcb141fd71b126a8c9881e98df92695e1f75",
+      "single_window_residual_simple_42.pt": "e9d125423839905af7dce2b80604d3663e250d08905aa095095085bc8c7d804c",
+      "single_window_stage_linear_linear_decoder_0.pt": "389aa4e232d1faf15fbcfa0c2aa789b5ae0c9dc9b6a715d067966dbb9ba883cc"
+    },
+    "normalization": {
+      "mean": [
+        0.1733045130968094,
+        -0.00037393238744698465
+      ],
+      "std": [
+        0.11372903734445572,
+        0.01720684953033924
+      ]
+    },
+    "sampler": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "sign": 0
+  },
+  "contrast_normalizers": "Stored as mean_c and sd_c in each neural head, fitted only on file-weighted source training.",
+  "frozen_q": "1b796d85bd133568f757aa30dbcce77405a97a09dbbabd46228a10b88a6ef0c0",
+  "frozen_S": "c18eb41fb8422a8ccbe1ce93d4b0f38bf3e2958d83524c74537b0afb623a2fba"
+}

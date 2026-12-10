@@ -1,0 +1,17 @@
+{
+  "neighbors": [
+    {
+      "name": "Seeing the Arrow of Time",
+      "paper": "https://people.csail.mit.edu/yichangshih/toa_web/",
+      "version": "CVPR 2014",
+      "use": "The original method reports asymmetry of reverse and forward autoregressive residuals as a cue to classify direction in video. This experiment compares the absolute 20-frame physical prediction error when such two-sided error representations inform a fixed issued flow.",
+      "external_code_imported": false
+    },
+    {
+      "name": "Learning Temporal Dynamics from Cycles in Narrated Video",
+      "paper": "https://arxiv.org/abs/2101.02337",
+      "use": "A nearby example of learned forward/backward temporal functions. Our auxiliary forecasts share matching interval geometry and are independently supervised on actual observed velocities, with no cycle-consistency objective.",
+      "external_code_imported": false
+    }
+  ]
+}

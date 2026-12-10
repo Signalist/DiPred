@@ -1,0 +1,12 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "audit_boundary.py", line 185, in <module>
+    main()
+  File "audit_boundary.py", line 173, in main
+    summary = report(frame)
+  File "audit_boundary.py", line 152, in report
+    window = packed_windows.assign(best_positive=coeff * packed_windows.alignment - coeff.square() * energy,
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'Series' object has no attribute 'square'

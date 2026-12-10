@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "screen.py", line 162, in <module>
+    run(name)
+  File "screen.py", line 142, in run
+    checks[role] = dict(proof,adjoint=derivative_check(features,table))
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/forecast/transport_directions.py", line 126, in derivative_check
+    dt = z.new_tensor(row.dt)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/accessor.py", line 182, in __get__
+    accessor_obj = self._accessor(obj)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/accessors.py", line 512, in __new__
+    raise AttributeError("Can only use .dt accessor with datetimelike values")
+AttributeError: Can only use .dt accessor with datetimelike values

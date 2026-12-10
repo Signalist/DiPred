@@ -1,0 +1,19 @@
+{
+  "neighbors": [
+    {
+      "name": "Dynamic Filter Networks",
+      "paper": "https://arxiv.org/abs/1605.09673v2",
+      "version": "arXiv v2, 2016-06-06",
+      "use": "Input-conditioned local combining. The available vectors here are derived separately from each observed window, and the test fixes the original patch correction energy.",
+      "external_code_imported": false
+    },
+    {
+      "name": "K-SVD: An Algorithm for Designing Overcomplete Dictionaries for Sparse Representation",
+      "paper": "https://doi.org/10.1109/TSP.2006.881199",
+      "author_copy": "https://elad.cs.technion.ac.il/wp-content/uploads/2018/02/31_KSVD_SPARSE.pdf",
+      "version": "IEEE Transactions on Signal Processing 54(11), 2006",
+      "use": "Linear dictionaries and conditioning as related observations. Here the direction vectors come from causal retrospective forecasts in a single observation window, with neural coefficients trained by physical MSE.",
+      "external_code_imported": false
+    }
+  ]
+}

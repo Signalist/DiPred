@@ -1,0 +1,63 @@
+{
+  "weights": {
+    "objective_joint_42.pt": "94e9aebea2fdd5fa96a98c4ac5ed3d182ac83f5878bb08ee5c889d0eb27ac859",
+    "objective_local_42.pt": "cb3573cc39b1801f6f5dd478379691d73ed021dcf18cebfbe608334b320e6e22",
+    "temporal.pt": "6c8bf79a3fd778d3ca14a67a24b98c2140751571b1f2a50c9842ea5282827e2d",
+    "budget_correlated_72_full_4800.pt": "ac765d8a56897ec5f6561165dca2ed090942d38a273cd221ea5fa6aeff55669e",
+    "coupled_haarscore_42_best.pt": "bfd8678a30e8e7c85fb2a6f6393a6acaad8e0fc76a2450c8783a1cc656df77ee",
+    "coupled_pixelscore_42_best.pt": "3568bf7ffe7a5a3b11b118ddc975eac89fe956a188b315153ce30cdbbe6e2bdd",
+    "../residual_joint_law/law_all.pt": "41afc8c5132cdfa561b7cffc2c4662a156fdde471e0c67440699bc6cb144f7f1",
+    "../residual_joint_law/difference.pt": "ea41766c83de99fb9bf6723ab9dd23f7163ab9bc0d0d6672dbca834b1e3f2c70",
+    "../conditional_residual_transport/flow_correlated_best.pt": "20b2b7e56b46c2b7c2c20ed2aca19b8b6304c69cd6be51fbf40558359b650db2",
+    "../conditional_residual_transport/audit_scalar.pt": "dff9e5f6d0baa2b08a43cfdc7708dfa8ecf9de04528c5bc9982428ee364fbdab",
+    "fine_fine_42_long.pt": "be15e2e44d1b666513144a36d1c47f934ec826461ddbacd570a6f5d5c49cabf9",
+    "fine_fine_42.pt": "cd5458c873258be23b1ab5baa72f04a2595e491f2606c4f6ffcd6938c22006b3",
+    "fine_coarse_42.pt": "9d33a0c8282459da60c4f2d9890a5bed476604392cd30a5e79f1a7049c6b7a1c",
+    "fine_physical_42.pt": "d02a171ee776e0643211d26d9d4f745acfe14873fc05eda4cf6e1b8f49053ba1"
+  },
+  "panel": "8785a9405f85abb1b44301fb6d2bdaad22401ae71a370a8264cc4078a238b056",
+  "fine": [
+    [
+      "fine",
+      42,
+      "_long"
+    ],
+    [
+      "fine",
+      42,
+      ""
+    ],
+    [
+      "coarse",
+      42,
+      ""
+    ],
+    [
+      "physical",
+      42,
+      ""
+    ]
+  ],
+  "code": {
+    "transfer.py": "cccb9584396faf4c450e68849cd0297c2f8f5de1ab1300143ac1d454cf84135a",
+    "budget_lib.py": "9787f0c5fde78a9bf1587cda76623ff20fbc11b12cf07360cc34f5c73a1be5c5",
+    "coupled_model.py": "1851749a3b62054b24a2928a075f291c95e7524a5411dad71006d8cc09b61e5a",
+    "fine_point.py": "30a34fff08752a12e3d8907894804f27136a4830d5feb8a63d367300ddc87c3d",
+    "temporal_control.py": "fd57d8b84023a2cdefefe8ed73f17d87a75670a6b2d843c370b2e10354da81d8",
+    "objectives.py": "da50a904498af96444feb5f3192194b4c60c36d2d7a4aecd45998f8c6021ec3e"
+  },
+  "external": {
+    "current.pt": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "protocol.json": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "direct_long_42_best.pt": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+    "normalization.pt": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+    "single_window_residual_simple_42.pt": "e9d125423839905af7dce2b80604d3663e250d08905aa095095085bc8c7d804c",
+    "single_window_stage_linear_linear_decoder_0.pt": "389aa4e232d1faf15fbcfa0c2aa789b5ae0c9dc9b6a715d067966dbb9ba883cc",
+    "single_window_condition_transport_flow_current_0.pt": "9441a6c60655033a9798858b8a7dfcb141fd71b126a8c9881e98df92695e1f75",
+    "sim_real_fno.pth": "d1ec935243fa57f9521099e26e1fb3eafd07c2d3778a2e332cd44dbb47224dc5",
+    "mean_std_real.pt": "bae5235f73431ac7d76e6bdcea480b8ca9fda0ac01e57ab26af66bad20dc3b40"
+  },
+  "sample_seed": "30014 + deterministic file index",
+  "arms": "Fixed in transfer.py. Matched fine/coarse/physical are 1200 steps; strong promoted fine uses 2400 steps.",
+  "calibration": "All trained on original fit files; transferred as-is."
+}

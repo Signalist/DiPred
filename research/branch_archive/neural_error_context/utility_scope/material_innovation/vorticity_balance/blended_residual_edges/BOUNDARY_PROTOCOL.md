@@ -1,0 +1,7 @@
+# Use observed velocity across the issuance boundary
+
+The main matched run found a small numerical whole-window change and a consistent numerical first-lead cost. In the forecast query its two lagged velocity features had clamped the first generated field when they ran out of forecast leads. This supplies zero velocity change at the first lead, even though the last observations are present elsewhere in the input.
+
+Change only the explicitly ordered lag1 and lag4 cues for the common forecast query. For those physical lead pairs that cross time zero, prepend the actual corresponding past observed velocity to construct the differences. Keep the current forecast, the number of channels, all diffusion and support features, the frozen add-back, optimizer, source order, checkpoints, and objective identical. No observed residual is supplied. All twenty leads retain their capacity to update. Network training can change any lead, while input replacement affects only leads 1–4. Compare separately with the original clamp for the latent and physically matched arms and report both first-lead and full-window effects.
+
+Use seed 42 and the original folds at 120 and 240 steps. A sign reversal in first-lead benefit with non-negative full-window effects provides a reason for a larger validation. If the effect is small or does not distinguish physical versus hidden pathways, report the projection and learnability results and move to a different state construction. The development archive is unchanged and no confirmation is opened.

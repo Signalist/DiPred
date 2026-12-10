@@ -1,0 +1,8 @@
+source 2199 372 22403579392
+stage_42_900 0 0.0 0.48
+Traceback (most recent call last):
+  File "train_stage.py", line 129, in <module>
+    train(a.arms,a.seed,a.steps,a.batch)
+  File "train_stage.py", line 97, in train
+    assert min(grad,fgrad)>0,(grad,fgrad)
+AssertionError: (0.0, 2.5007334443216678e-06)

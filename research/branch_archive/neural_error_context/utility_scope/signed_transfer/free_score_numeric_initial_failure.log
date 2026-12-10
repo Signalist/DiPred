@@ -1,0 +1,11 @@
+sim_validation 240
+source_selection 60
+valid 72
+Traceback (most recent call last):
+  File "score_signed.py", line 116, in <module>
+    run(a.out,a.seeds,a.steps,a.arms)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_signed.py", line 90, in run
+    assert len(x)==len(given)==len(score) and np.allclose(x.given,x.score,atol=2.e-8,rtol=2e-5),(a,seed)
+AssertionError: ('free', 42)

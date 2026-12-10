@@ -1,0 +1,22 @@
+{
+  "weights": {
+    "mean/standard_42_selected.pt": "15dbdb799065d9d24fc3c82453cf9b32bedf3fcc54dde81e142c292cfa41d344",
+    "mean/standard_43_2250.pt": "04a61c37ab5aac1e70e267eb25f6e697a579f6e8e3306587b174f979612a0034",
+    "mean/standard_44_2250.pt": "93990481869163238eb31598de6a5fb66069202b8b3d15574290528013beec4b",
+    "mean/physical_42_selected.pt": "4069f700b16ca75b7927e29d530d2af0b3b19a94cc029852903e1e0ab33420c0",
+    "mean/standard_noscale_42_2250.pt": "c2015ae783519ad1d81b25422270bb07028655edf4e7f2e043260ab50e8e5767",
+    "mean/weight_shuffled_42_2250.pt": "e4109bdd3d77465c6b74ec6c919b03461b3c9397fa503fcbc009e15b6f7e7b3d",
+    "mean/weight_site_42_2250.pt": "0ab39b5cfa18023310b5fd82e347a890a61ead1eb4f7e6363f7d32c72cb5f6f4",
+    "mean/weight_window_42_2250.pt": "277e298dae350777e99c9c685e876daf017e9677a867c2978df2e29ff8a46c09",
+    "../residual_campaign/budget_correlated_72_full_4800.pt": "ac765d8a56897ec5f6561165dca2ed090942d38a273cd221ea5fa6aeff55669e",
+    "../residual_campaign/budget_correlated_72_full_seed43_4800.pt": "f140fbceebf19bec4addcf5cfbb36722581b481d1ee5a1f4a88b38015cd95c4f",
+    "../residual_campaign/wide_confirmation/budget_correlated_72_full_seed44_4800.pt": "1d5eae85a9dc05e5f89aa5ef03a2fac74e64bef773adbb8e15fb3d793b8f0fa9",
+    "../residual_joint_law/difference.pt": "ea41766c83de99fb9bf6723ab9dd23f7163ab9bc0d0d6672dbca834b1e3f2c70",
+    "../residual_joint_law/law_all.pt": "41afc8c5132cdfa561b7cffc2c4662a156fdde471e0c67440699bc6cb144f7f1"
+  },
+  "reservation_sha256": "6a661280cb034e9e15a4093bd5e0654ce81f8ceb2255a4c8969a1d20031fad20",
+  "primary": "Complete 20-frame physical MSE of v+d. Fixed training seed 42 and 2250 updates for all three confirmatory optimizer seeds. Compare matched wide paired K8 and K32, SimpleRes, strong, spatial difference, physical-MSE training, and frozen linear. Secondary single-member and field CRPS separate. DiPred-direct primary, native-centred DiPred/FNO stress. Per-geometry equal original files plus Reynolds clusters, no test-side model change.",
+  "frozen_before_fields": true,
+  "source_only": true,
+  "held_for_later": "reserve wave remains closed"
+}

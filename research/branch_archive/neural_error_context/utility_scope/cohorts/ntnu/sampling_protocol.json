@@ -1,0 +1,19 @@
+{
+  "ntnu": {
+    "axes": "The published first component U is streamwise along increasing X; V is vertical along increasing Y (physical z). Keep these directions and native m/s.",
+    "roi": [[0.04, -0.30], [0.47, -0.08]],
+    "roi_units": "m",
+    "shape_yx": [32, 64],
+    "projection": "Intersect native PIV sample control areas with uniform output rectangle cells using the published X,Y axes. The fixed region lies at least 8 cm below the mean free surface and away from imaging boundaries. Use each frame's actually measured area in its velocity average; U,V must both be finite. All 32x64 cells in all 40 frames must contain at least 50% measured area. If any cell fails, exclude the complete paired window for all arms and list the rejection. Do not substitute numerical values for unsupported target cells.",
+    "time": "Native measured 15 Hz. No resampling. Use registered 0 and 710; first window samples wave onset history and last window samples established waves. Report the two epochs separately and jointly. Neither reference selection nor source normalization is fitted on target values.",
+    "replication": "Eight original acquisitions in four turbulence/wave conditions, one facility; group paired uncertainty by condition and retain acquisition-level scores. The two windows are nested within each acquisition."
+  },
+  "meshgraphnets": {
+    "axes": "Keep released x/y coordinates and x/y velocity components in native simulation units.",
+    "roi": "Fixed mesh-only common downstream rectangle from mesh_geometry.json. x starts at the largest downstream obstacle x across the eight selected trajectories, all other boundaries are the common channel intersection. All 32768 integration points are interior to the released fluid triangles for each mesh.",
+    "shape_yx": [32, 64],
+    "projection": "Area-average the released piecewise-linear finite-element velocity from 4x4 physical midpoint quadrature in each output cell. Both components share the same sparse, geometry-only operator. Abort if any quadrature point is unsupported or a score window contains nonfinite velocity.",
+    "time": "600 saved times with dt=0.01. Retain native cadence and score window origins 0 and 560.",
+    "replication": "Eight trajectory members of one official test TFRecord container and one simulation facility. Verify geometric identity, repeated content and differences between original members before generalization claims."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "batch": 1,
+  "repeats": 15,
+  "overlap": "shared A100, excludes initial frozen DiPred issue and direct head activation",
+  "times": {
+    "native1_issued_x_b_v": {
+      "median_ms": 354.99451868236065,
+      "p90_ms": 432.5390435755253
+    },
+    "center_and_complete_bank": {
+      "median_ms": 432.37915076315403,
+      "p90_ms": 758.9938249439001
+    },
+    "local_geometry_and_features": {
+      "median_ms": 36.20227053761482,
+      "p90_ms": 45.00659629702568
+    },
+    "increment_readout_only": {
+      "median_ms": 4.744259640574455,
+      "p90_ms": 9.115900471806526
+    },
+    "extra_history_only_from_x": {
+      "median_ms": 250.6577931344509,
+      "p90_ms": 262.3505484312773
+    }
+  }
+}

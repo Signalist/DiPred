@@ -1,0 +1,5 @@
+# Matched physical targets across the 1× and 2× observation cadence
+
+For every outer held original and common last observed boundary, verify that the two sampled windows share the last observed velocity and that the first ten slow-cadence future fields equal the even-indexed fast-cadence future fields. The shared target frames are compared at the same physical time, retaining separate risks by cadence. This diagnoses whether a change at model frame 1 persists at the same physical target when the endpoint advance is halved. The two forecast histories span different durations, and their comparison can reflect both the cadence and available prior observations.
+
+Report file-paired complete common-target risk, first shared target, first five shared targets and last five shared targets. Use the stored released heads with no refitting and the original three seeds. Highlight when absolute physical time metadata are unavailable and rely on the verified common target frames. The primary study remains the actual full 20-frame risk for each cadence.

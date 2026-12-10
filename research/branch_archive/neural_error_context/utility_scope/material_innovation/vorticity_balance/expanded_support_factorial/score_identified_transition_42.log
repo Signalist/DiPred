@@ -1,0 +1,137 @@
+             scope        arm            reference  effect_pct   file_lo   file_hi  group_lo  group_hi
+ broader_endpoints  recurrent               native   74.970312 69.941729 80.042869 70.387178 81.701995
+ broader_endpoints  recurrent        full_ensemble    2.117606  0.108575  4.144941 -0.296966  5.367814
+ broader_endpoints  recurrent strict_full_ensemble    3.515751 -0.169613  7.789850  1.984669  7.016767
+ broader_endpoints  recurrent       expanded_blank   -0.593886 -1.577761  0.079524 -1.000463 -0.402452
+ broader_endpoints  recurrent       source_history   -2.346212 -6.342321  0.335287 -5.245090  0.420157
+ broader_endpoints  recurrent  expanded_source_two   -0.630285 -2.803357  1.334389 -2.715270  2.352401
+ broader_endpoints   parallel               native   75.035096 69.977755 80.091179 70.484759 81.710130
+ broader_endpoints   parallel        full_ensemble    2.370948  0.471246  4.406142  0.028327  5.299127
+ broader_endpoints   parallel strict_full_ensemble    3.765475  0.107202  7.849080  2.298946  6.984207
+ broader_endpoints   parallel       expanded_blank   -0.333526 -1.065069  0.073698 -0.678993 -0.123056
+ broader_endpoints   parallel       source_history   -2.081318 -5.826910  0.320761 -4.895840  0.353434
+ broader_endpoints   parallel  expanded_source_two   -0.369830 -2.365541  1.494612 -2.392494  2.281473
+ broader_endpoints misaligned               native   74.961805 69.901314 80.046587 70.354399 81.699984
+ broader_endpoints misaligned        full_ensemble    2.078037  0.089994  4.124159 -0.202989  5.273787
+ broader_endpoints misaligned strict_full_ensemble    3.476863 -0.326842  7.804389  1.869255  6.934214
+ broader_endpoints misaligned       expanded_blank   -0.634326 -1.556725  0.070014 -0.879819 -0.531533
+ broader_endpoints misaligned       source_history   -2.388640 -6.325410  0.304312 -5.102381  0.300968
+ broader_endpoints misaligned  expanded_source_two   -0.670509 -2.817906  1.331364 -2.583473  2.255725
+ broader_endpoints   unsigned               native   74.956472 69.937573 80.027497 70.377324 81.712447
+ broader_endpoints   unsigned        full_ensemble    2.059441  0.131223  4.059145 -0.318379  5.329082
+ broader_endpoints   unsigned strict_full_ensemble    3.458491 -0.152250  7.681384  1.940961  7.011546
+ broader_endpoints   unsigned       expanded_blank   -0.653518 -1.575806 -0.010673 -1.018484 -0.479569
+ broader_endpoints   unsigned       source_history   -2.407706 -6.362057  0.286284 -5.279970  0.355462
+ broader_endpoints   unsigned  expanded_source_two   -0.689790 -2.787063  1.230009 -2.757382  2.312600
+ broader_endpoints      blank               native   74.992283 69.964402 80.037039 70.432688 81.694596
+ broader_endpoints      blank        full_ensemble    2.206125  0.206868  4.210407 -0.275896  5.328630
+ broader_endpoints      blank strict_full_ensemble    3.602958 -0.096683  7.780495  2.154206  6.963235
+ broader_endpoints      blank       expanded_blank   -0.503008 -1.431211  0.083188 -0.979081 -0.271116
+ broader_endpoints      blank       source_history   -2.253221 -6.267884  0.360277 -5.203813  0.365053
+ broader_endpoints      blank  expanded_source_two   -0.539469 -2.722395  1.409038 -2.674567  2.311999
+ broader_endpoints  recurrent             parallel   -0.259495 -0.521108  0.042304 -0.359343  0.065397
+ broader_endpoints  recurrent           misaligned    0.039882 -0.100369  0.161671 -0.136181  0.135339
+ broader_endpoints  recurrent             unsigned    0.059066 -0.051593  0.143760 -0.072266  0.086054
+ broader_endpoints  recurrent                blank   -0.090339 -0.214694  0.069040 -0.158683  0.056265
+    broader_middle  recurrent               native   75.119875 71.682056 79.130615 71.530546 80.087966
+    broader_middle  recurrent        full_ensemble    1.329982 -0.408947  2.950694 -0.588295  2.520538
+    broader_middle  recurrent strict_full_ensemble    4.681156  3.298743  6.416433  4.270547  6.810852
+    broader_middle  recurrent       expanded_blank   -1.212170 -1.769580 -0.755127 -1.727530 -0.799047
+    broader_middle  recurrent       source_history   -3.547904 -4.763067 -2.673019 -4.692166 -2.616529
+    broader_middle  recurrent  expanded_source_two   -0.817988 -2.190165  0.449976 -2.263219  0.068112
+    broader_middle   parallel               native   75.147625 71.700208 79.152028 71.562359 80.135177
+    broader_middle   parallel        full_ensemble    1.452260 -0.356846  3.124231 -0.380458  2.612844
+    broader_middle   parallel strict_full_ensemble    4.799037  3.348906  6.585286  4.378960  6.946891
+    broader_middle   parallel       expanded_blank   -1.086121 -1.704406 -0.547517 -1.543631 -0.680873
+    broader_middle   parallel       source_history   -3.417934 -4.657816 -2.528415 -4.528110 -2.485846
+    broader_middle   parallel  expanded_source_two   -0.693035 -2.154290  0.632125 -2.042408  0.168069
+    broader_middle misaligned               native   75.104862 71.620301 79.137580 71.478912 80.125372
+    broader_middle misaligned        full_ensemble    1.258043 -0.493303  2.929979 -0.411228  2.369431
+    broader_middle misaligned strict_full_ensemble    4.611906  3.112706  6.421538  4.140753  6.782521
+    broader_middle misaligned       expanded_blank   -1.286593 -1.863267 -0.753366 -1.761057 -0.961046
+    broader_middle misaligned       source_history   -3.625071 -4.811316 -2.815385 -4.750014 -2.727536
+    broader_middle misaligned  expanded_source_two   -0.891507 -2.311483  0.419684 -2.083527 -0.086913
+    broader_middle   unsigned               native   75.070374 71.597813 79.112807 71.452776 80.084859
+    broader_middle   unsigned        full_ensemble    1.136117 -0.628373  2.807374 -0.599573  2.397594
+    broader_middle   unsigned strict_full_ensemble    4.493826  3.047545  6.299445  4.012233  6.754614
+    broader_middle   unsigned       expanded_blank   -1.410905 -1.964021 -0.935163 -1.779063 -1.081062
+    broader_middle   unsigned       source_history   -3.751024 -4.902423 -2.930417 -4.777394 -2.864986
+    broader_middle   unsigned  expanded_source_two   -1.016071 -2.433312  0.290724 -2.275499 -0.057612
+    broader_middle      blank               native   75.148089 71.703992 79.168388 71.554569 80.132787
+    broader_middle      blank        full_ensemble    1.451900 -0.239449  3.025222 -0.372564  2.547247
+    broader_middle      blank strict_full_ensemble    4.798734  3.455511  6.465892  4.386682  6.862513
+    broader_middle      blank       expanded_blank   -1.086601 -1.597138 -0.653133 -1.580030 -0.691889
+    broader_middle      blank       source_history   -3.418608 -4.658585 -2.554941 -4.535164 -2.504888
+    broader_middle      blank  expanded_source_two   -0.693405 -2.001995  0.512496 -2.043845  0.095497
+    broader_middle  recurrent             parallel   -0.124357 -0.266505 -0.004301 -0.217664 -0.085989
+    broader_middle  recurrent           misaligned    0.072944 -0.152260  0.244865 -0.178605  0.203772
+    broader_middle  recurrent             unsigned    0.196053  0.008777  0.301412  0.010286  0.286415
+    broader_middle  recurrent                blank   -0.123927 -0.216105 -0.039190 -0.223775 -0.031819
+original_endpoints  recurrent               native   78.672073 75.002529 82.994459 76.233625 82.367744
+original_endpoints  recurrent        full_ensemble   -3.024913 -6.205871 -0.568208 -7.503672  1.778113
+original_endpoints  recurrent strict_full_ensemble    7.476851  5.598415  9.140935  6.529838 10.317540
+original_endpoints  recurrent       expanded_blank   -1.680233 -2.668925 -0.809970 -2.946592 -0.012898
+original_endpoints  recurrent       source_history   -3.151790 -4.923039 -1.534286 -5.861490  0.781654
+original_endpoints  recurrent  expanded_source_two   -3.700627 -5.972920 -1.816797 -6.771310  0.277789
+original_endpoints   parallel               native   78.673377 75.012322 82.993116 76.196561 82.456999
+original_endpoints   parallel        full_ensemble   -2.983049 -6.295395 -0.407668 -7.665314  2.461567
+original_endpoints   parallel strict_full_ensemble    7.508920  5.561468  9.242401  6.395443 10.744645
+original_endpoints   parallel       expanded_blank   -1.639831 -2.754762 -0.633855 -3.098830  0.535522
+original_endpoints   parallel       source_history   -3.111381 -4.977857 -1.362742 -5.999211  1.254441
+original_endpoints   parallel  expanded_source_two   -3.659057 -6.073109 -1.648719 -6.931796  0.908516
+original_endpoints misaligned               native   78.654655 74.994977 82.965744 76.206283 82.416443
+original_endpoints misaligned        full_ensemble   -3.097923 -6.414579 -0.603139 -7.626443  2.239993
+original_endpoints misaligned strict_full_ensemble    7.409554  5.571257  9.043267  6.448718 10.500866
+original_endpoints misaligned       expanded_blank   -1.752576 -2.771974 -0.890639 -3.061133  0.320324
+original_endpoints misaligned       source_history   -3.225361 -5.055622 -1.474562 -5.981444  1.030325
+original_endpoints misaligned  expanded_source_two   -3.774294 -6.122539 -1.896507 -6.892492  0.683548
+original_endpoints   unsigned               native   78.616862 74.945511 82.957346 76.159825 82.386831
+original_endpoints   unsigned        full_ensemble   -3.276167 -6.504680 -0.835115 -7.775292  1.814771
+original_endpoints   unsigned strict_full_ensemble    7.248809  5.345558  8.973816  6.280639 10.398886
+original_endpoints   unsigned       expanded_blank   -1.928605 -2.913507 -1.085894 -3.202028 -0.038723
+original_endpoints   unsigned       source_history   -3.404007 -5.185162 -1.706548 -6.131793  0.718522
+original_endpoints   unsigned  expanded_source_two   -3.953775 -6.236093 -2.126483 -7.039360  0.315633
+original_endpoints      blank               native   78.681565 75.016963 83.005930 76.217855 82.362568
+original_endpoints      blank        full_ensemble   -2.965898 -6.260745 -0.464912 -7.538913  1.504502
+original_endpoints      blank strict_full_ensemble    7.527805  5.619753  9.209515  6.467657 10.252828
+original_endpoints      blank       expanded_blank   -1.622327 -2.679056 -0.756797 -2.979879 -0.271472
+original_endpoints      blank       source_history   -3.093260 -4.943445 -1.417223 -5.894875  0.513736
+original_endpoints      blank  expanded_source_two   -3.641436 -6.037642 -1.767851 -6.807069  0.006517
+original_endpoints  recurrent             parallel   -0.039802 -0.232967  0.153493 -0.726805  0.178766
+original_endpoints  recurrent           misaligned    0.071135 -0.168933  0.308028 -0.450350  0.140752
+original_endpoints  recurrent             unsigned    0.243711  0.101668  0.392667 -0.161892  0.284248
+original_endpoints  recurrent                blank   -0.056942 -0.298432  0.178397 -0.233995  0.250900
+   original_middle  recurrent               native   76.170930 74.817778 77.636550 74.959444 80.705112
+   original_middle  recurrent        full_ensemble   -1.370563 -3.454326  0.126329 -3.950397  0.462100
+   original_middle  recurrent strict_full_ensemble    3.913614  2.434117  5.666959  3.256720  7.472306
+   original_middle  recurrent       expanded_blank   -1.602813 -2.261437 -1.051803 -2.464641 -1.014090
+   original_middle  recurrent       source_history   -3.123078 -4.657483 -1.878114 -4.809054 -2.158627
+   original_middle  recurrent  expanded_source_two   -3.166828 -4.636461 -1.999621 -5.108158 -1.172903
+   original_middle   parallel               native   76.142365 74.787289 77.623574 74.930300 80.744703
+   original_middle   parallel        full_ensemble   -1.465437 -3.439805 -0.044190 -4.044941  0.645920
+   original_middle   parallel strict_full_ensemble    3.821177  2.240528  5.748486  3.136415  7.573526
+   original_middle   parallel       expanded_blank   -1.698000 -2.395178 -1.108977 -2.570541 -0.866582
+   original_middle   parallel       source_history   -3.219196 -4.699778 -2.062751 -4.909402 -2.091000
+   original_middle   parallel  expanded_source_two   -3.263565 -4.704391 -2.166222 -5.202171 -1.102355
+   original_middle misaligned               native   76.126779 74.752180 77.624715 74.914316 80.703777
+   original_middle misaligned        full_ensemble   -1.548508 -3.656689 -0.099419 -4.169832  0.278800
+   original_middle misaligned strict_full_ensemble    3.744015  2.297071  5.466810  3.032452  7.226179
+   original_middle misaligned       expanded_blank   -1.781201 -2.400230 -1.304304 -2.674989 -1.169253
+   original_middle misaligned       source_history   -3.303952 -4.771371 -2.149561 -5.026523 -2.318138
+   original_middle misaligned  expanded_source_two   -3.347993 -4.835634 -2.221328 -5.328454 -1.359804
+   original_middle   unsigned               native   76.094882 74.735498 77.582297 74.886762 80.721884
+   original_middle   unsigned        full_ensemble   -1.687037 -3.689308 -0.238684 -4.322893  0.410613
+   original_middle   unsigned strict_full_ensemble    3.612975  2.069730  5.490289  2.880176  7.372962
+   original_middle   unsigned       expanded_blank   -1.920037 -2.617717 -1.336820 -2.830528 -1.061568
+   original_middle   unsigned       source_history   -3.444918 -4.912190 -2.272013 -5.180868 -2.263361
+   original_middle   unsigned  expanded_source_two   -3.488957 -4.954935 -2.385403 -5.483112 -1.231439
+   original_middle      blank               native   76.186239 74.819762 77.663564 74.995774 80.716375
+   original_middle      blank        full_ensemble   -1.289113 -3.479446  0.214895 -3.998771  0.395452
+   original_middle      blank strict_full_ensemble    3.989281  2.548901  5.703112  3.194303  7.304322
+   original_middle      blank       expanded_blank   -1.521235 -2.193200 -1.001685 -2.511951 -0.938095
+   original_middle      blank       source_history   -3.039977 -4.570058 -1.844094 -4.854165 -2.043480
+   original_middle      blank  expanded_source_two   -3.084045 -4.631546 -1.923300 -5.156063 -1.321779
+   original_middle  recurrent             parallel    0.093736 -0.149792  0.300499 -0.311397  0.138953
+   original_middle  recurrent           misaligned    0.175359 -0.048791  0.329024 -0.018780  0.282531
+   original_middle  recurrent             unsigned    0.311318  0.089390  0.501524 -0.127117  0.379019
+   original_middle  recurrent                blank   -0.080229 -0.265786  0.093323 -0.195393  0.130900

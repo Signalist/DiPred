@@ -1,0 +1,42 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "batch": 1,
+  "scope": "physical inputs ready, shared GPU wall-clock, native/strong direct excluded",
+  "times": {
+    "seven_fields": {
+      "median_ms": 100.00673774629831,
+      "p90_ms": 121.88267558813095,
+      "repetitions": 30
+    },
+    "seven_global": {
+      "median_ms": 0.3146752715110779,
+      "p90_ms": 0.32518170773983,
+      "repetitions": 30
+    },
+    "activity": {
+      "median_ms": 0.8722273632884026,
+      "p90_ms": 1.4517571777105334,
+      "repetitions": 30
+    },
+    "spatial": {
+      "median_ms": 0.6233919411897659,
+      "p90_ms": 0.9997203946113596,
+      "repetitions": 30
+    },
+    "band": {
+      "median_ms": 9.40532423555851,
+      "p90_ms": 10.421525500714779,
+      "repetitions": 30
+    },
+    "full_suite_including_bank": {
+      "median_ms": 108.1409314647317,
+      "p90_ms": 113.67067582905293,
+      "repetitions": 30
+    }
+  },
+  "counts": {
+    "activity": 3703,
+    "spatial": 19854,
+    "band": 4039
+  }
+}

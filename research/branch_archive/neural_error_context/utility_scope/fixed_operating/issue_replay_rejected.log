@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "audit_fixed_operating.py", line 42, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "audit_fixed_operating.py", line 34, in main
+    assert torch.allclose(cache,pred,rtol=3e-3,atol=tolerance)
+AssertionError

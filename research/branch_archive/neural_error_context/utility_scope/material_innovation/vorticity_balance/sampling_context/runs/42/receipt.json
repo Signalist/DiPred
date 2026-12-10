@@ -1,0 +1,83 @@
+{
+  "arms": {
+    "history_recurrent": {
+      "artifacts": {
+        "physical_leads.csv.gz": "6bfa0a0322e5b29bc876d45d7fda0868144177b4128ebfe875c327fbbe114562",
+        "step120.pt": "20cf657b00fb4e4ee1645f564339f2b53af4e6c8cae1f5f229dc0ec1d805035f",
+        "step360.pt": "557c4f71b22c4c3d1a880561296e812434676f5dabffeeb309e43f34f1209f93",
+        "training.csv": "b696bc34688277ecec7aadea7bd0196b1eb197a6caec771e554a224f021cf5eb",
+        "validation.csv": "53efc9d1003e1c6e5f9878bb44b858e2253b52fd378add2b12d848cf4e8315a1"
+      },
+      "code_sha256": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+      "elapsed_seconds": 11.911442503333092,
+      "first_delta_zero": true,
+      "parameters": 24618,
+      "physical_leads": 13440,
+      "seed": 42,
+      "step4_gradients": {
+        "initial_gradient": 1.949496436282061e-06,
+        "observed_gradient": 0.00029122698470018804,
+        "state_gradient": 3.32982926920522e-05
+      },
+      "training_steps": 360,
+      "weights": {
+        "120": "20cf657b00fb4e4ee1645f564339f2b53af4e6c8cae1f5f229dc0ec1d805035f",
+        "360": "557c4f71b22c4c3d1a880561296e812434676f5dabffeeb309e43f34f1209f93"
+      }
+    },
+    "native_parallel": {
+      "artifacts": {
+        "physical_leads.csv.gz": "d764b78220100db26fb9f219d76f13faaaa4245a7ed1f48ee0229bd5c0e337c7",
+        "step120.pt": "7e9bae65b165a88510919e4994cb5aaecd01edbc05e837a577cf3d760e771a0b",
+        "step360.pt": "ff037c822fd17af2b183d472154427ec917cff12d067a350ee2ead06baabec8c",
+        "training.csv": "37872bf7f267e2ee681258e90ed2835eedac2a1855d4f04f7bba2b7af59d4006",
+        "validation.csv": "f6b1f6574672f8722fd206685b50870d08ccbd0db9b3485ca3003115432800ad"
+      },
+      "code_sha256": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+      "elapsed_seconds": 4.14106541313231,
+      "first_delta_zero": true,
+      "parameters": 24618,
+      "physical_leads": 13440,
+      "seed": 42,
+      "step4_gradients": {
+        "initial_gradient": 2.135278919013217e-05,
+        "observed_gradient": 0.00029532701591961086,
+        "state_gradient": 2.5173458197969012e-05
+      },
+      "training_steps": 360,
+      "weights": {
+        "120": "7e9bae65b165a88510919e4994cb5aaecd01edbc05e837a577cf3d760e771a0b",
+        "360": "ff037c822fd17af2b183d472154427ec917cff12d067a350ee2ead06baabec8c"
+      }
+    },
+    "native_recurrent": {
+      "artifacts": {
+        "physical_leads.csv.gz": "18cf3131463fb5c36357862776cadd774fee4384ffffa5a99aa76255d2344587",
+        "step120.pt": "6cc30f9f154bac73149b7e531c70933c498aed7277785d0fa7c2db9ba4006c48",
+        "step360.pt": "873b97a65d3b0fb77a1437010e1425b56f5752a264bdf5d1ad0b3d0875aff491",
+        "training.csv": "eaa5542f35a53e50b577dbca8c9c56334ca42837b6c3908ff4e685c0865deec4",
+        "validation.csv": "206b91f4ad2cce82becbb5ccd32426f364ce617e2407b3c08191646e2c080b34"
+      },
+      "code_sha256": "da83dfa8e5166a4e32f006e3f40b860a7b19eaed051e4e1e7c639589cb655e31",
+      "elapsed_seconds": 13.766497464850545,
+      "first_delta_zero": true,
+      "parameters": 24618,
+      "physical_leads": 13440,
+      "seed": 42,
+      "step4_gradients": {
+        "initial_gradient": 1.7858562841865933e-06,
+        "observed_gradient": 0.0003047328209504485,
+        "state_gradient": 2.565521572250873e-05
+      },
+      "training_steps": 360,
+      "weights": {
+        "120": "6cc30f9f154bac73149b7e531c70933c498aed7277785d0fa7c2db9ba4006c48",
+        "360": "873b97a65d3b0fb77a1437010e1425b56f5752a264bdf5d1ad0b3d0875aff491"
+      }
+    }
+  },
+  "confirmation_files_opened": 0,
+  "frozen": "0761862847b2403e6f7385380f591bd63714e27aea8f441000679f5549be869f",
+  "new_native_denoises": 0,
+  "references": "1e5b72a174395cd4a5be1737b3c8801d8f63adbe96be3ce9ac2730bcdbf5f51e"
+}

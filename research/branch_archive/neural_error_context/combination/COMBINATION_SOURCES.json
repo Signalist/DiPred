@@ -1,0 +1,20 @@
+{
+  "FFORMA": {
+    "article": "https://doi.org/10.1016/j.ijforecast.2019.02.011",
+    "author_page": "https://robjhyndman.com/publications/fforma/",
+    "official_repository": "https://github.com/pmontman/fforma",
+    "commit": "b90d6185527a0a8b31d48e43dc9facb274fb3da1",
+    "license": "GPL-3.0",
+    "files_read": ["R/ensemble_classifier.R", "R/training_meta.R"],
+    "adaptation": "Source-only softmax forecast weights with per-expert physical MSE and spatial/history features. Keeps the original weighted-individual-loss objective and diagonal curvature prescription, not the competition OWA or its univariate features. The alternative true-MSE stack includes forecast error covariance. No external code imported."
+  },
+  "Synapse": {
+    "article": "https://openreview.net/forum?id=j3HqbsCwt1",
+    "publisher_pdf": "https://openreview.net/pdf/5b78ca62f89c69e951d970df71703426c30cf5e1.pdf",
+    "preprint": "https://arxiv.org/abs/2511.05460",
+    "author_publication_site": "https://yiwen-song.github.io/",
+    "official_repository": null,
+    "verification": "Publisher PDF, arXiv manuscript and co-author publication entry checked. No author-linked implementation identified for this work; other projects on the same author page do have Code links.",
+    "adaptation": "Initialize local inverse absolute-error weights from two observed hindcasts. Absolute error equals CRPS for point masses. Compute finite-mixture medians exactly; use them as the only simulated observation for each next rolling update. Deterministic fixed fields, 7x7 spatial averaging, localized support and source calibration of unavailable prefix skills distinguish this from the TSFM quantile experiment."
+  }
+}

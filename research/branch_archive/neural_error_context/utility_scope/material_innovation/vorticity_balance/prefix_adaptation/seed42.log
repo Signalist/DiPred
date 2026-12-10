@@ -1,0 +1,20 @@
+prefix 42 120 MSE 0.0071391 elapsed 2.1s
+prefix 42 240 MSE 0.0146938 elapsed 3.6s
+prefix 42 480 MSE 0.0099514 elapsed 4.9s
+prefix 42 600 MSE 0.0042985 elapsed 5.8s
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+no_step 42 240 MSE 0.0014825 elapsed 1.3s
+no_step 42 480 MSE 0.0010826 elapsed 2.5s
+no_step 42 600 MSE 0.0009386 elapsed 3.1s
+one_step 42 240 MSE 0.0014765 elapsed 1.1s
+one_step 42 480 MSE 0.0010826 elapsed 2.3s
+one_step 42 600 MSE 0.0009425 elapsed 2.9s
+ridge 42 240 MSE 0.0014733 elapsed 1.2s
+ridge 42 480 MSE 0.0010816 elapsed 2.4s
+ridge 42 600 MSE 0.0009385 elapsed 3.0s
+mispaired 42 240 MSE 0.0014787 elapsed 1.2s
+mispaired 42 480 MSE 0.0010849 elapsed 2.4s
+mispaired 42 600 MSE 0.0009385 elapsed 3.0s

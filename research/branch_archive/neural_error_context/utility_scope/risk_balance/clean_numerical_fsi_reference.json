@@ -1,0 +1,50 @@
+{
+  "route": "clean",
+  "fold": "numerical_fsi",
+  "active": [
+    "source",
+    "numerical_cylinder",
+    "numerical_controlled_cylinder",
+    "numerical_foil",
+    "shear_flow",
+    "rayleigh_benard"
+  ],
+  "history_coefficients": [
+    2.1611101343685242e-17,
+    2.4209519306616126e-17,
+    0.0,
+    0.17262010449368362,
+    0.26219026619769437,
+    0.565189629308622
+  ],
+  "units": {
+    "source": 0.00027138611387759874,
+    "numerical_cylinder": 0.0027485647914697133,
+    "numerical_controlled_cylinder": 0.005480409325952808,
+    "numerical_foil": 0.00039601539105862883,
+    "shear_flow": 0.0025665045889949143,
+    "rayleigh_benard": 0.01934023972757864
+  },
+  "validation_history_mse": {
+    "source": 0.00022336507290674488,
+    "numerical_cylinder": 0.0027978565299235925,
+    "numerical_controlled_cylinder": 0.006658227091368946,
+    "numerical_foil": 0.00040991894031776614,
+    "shear_flow": 0.0020443733439314826,
+    "rayleigh_benard": 0.017914128228355964
+  },
+  "source": {
+    "fit_source.pt": "ef3c5d6f09d9afb4469e6885980bdd2fe4384c6b5ff337a83833187df1dd9fb2",
+    "val_source.pt": "053a69d50d2ee4003b37fb06efca60263f8165d952d929df8db4b8c9b49de968",
+    "fit_numerical_cylinder.pt": "1fcb8058d3a62ce2f26919a0205ee2d91ec1e8d30560f3b789cdd945864a11ef",
+    "val_numerical_cylinder.pt": "04b127e263605363bedd4772a3d429af3f7ed4e0ce8f7f14890662c026dc9141",
+    "fit_numerical_controlled_cylinder.pt": "f410f2c672a4d2bcdf7d734f455de27a3be9f161bd2c2c3a65a2404fa0d8aaf9",
+    "val_numerical_controlled_cylinder.pt": "ae2ccfa80ee1b9b1d9260d4a99dff76cf55169fba97079fd396ef8e6b62581d6",
+    "fit_numerical_foil.pt": "f5574231a01dadbcc9f7791c0112101b4c1a7d1ca4f332b5badd16e762b528ca",
+    "val_numerical_foil.pt": "0f6f5e991f8f17e0190ce801426e9024dcd1d4523f3ae9970eed2b52b43b3cbf",
+    "fit_shear_flow.pt": "7515c0f2a0331a384a594f72883755a83ca0313b49bf7593fa58812bd8b8bdba",
+    "val_shear_flow.pt": "52086ef494e5f079d9f30b73704d1b3d542cd71418d9724b873fbb5b731b959e",
+    "fit_rayleigh_benard.pt": "c82095c35aabdcc1ee92ad148e738595a25e6219f836ac8dade0b46a41092696",
+    "val_rayleigh_benard.pt": "5df597dc4d063be3000bb666b12e05f93823a7ab83ca92d00f5aebc595b7fa94"
+  }
+}

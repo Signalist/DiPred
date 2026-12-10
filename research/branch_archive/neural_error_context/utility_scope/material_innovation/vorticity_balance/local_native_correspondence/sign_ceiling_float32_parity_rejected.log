@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "sign_ceiling.py", line 88, in <module>
+    run(args.role)
+  File "sign_ceiling.py", line 58, in run
+    np.testing.assert_allclose(oracle,check,rtol=1e-5,atol=2e-9)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-05, atol=2e-09
+
+Mismatched elements: 1 / 62080 (0.00161%)
+Max absolute difference: 4.65661288e-08
+Max relative difference: 3.00715745e-05
+ x: array([2.202074e-06, 9.028088e-07, 1.084127e-06, ..., 7.643859e-04,
+       1.265179e-03, 3.180570e-03])
+ y: array([2.202073e-06, 9.028092e-07, 1.084128e-06, ..., 7.643859e-04,
+       1.265180e-03, 3.180569e-03])

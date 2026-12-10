@@ -1,0 +1,30 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+free rotation fold 0 scored
+free rotation fold 1 scored
+free rotation fold 2 scored
+   domain  scope  metric    reference  effect_pct    file_lo   file_hi
+ measured    all     mse free_history    0.147469  -0.006073  0.290570
+ measured    all     mse  free_radial   -0.771982  -1.252976 -0.349887
+ measured    all     mse  frozen_base   -0.667252  -1.134560 -0.259455
+ measured    all     mse native_phase   -0.478233  -0.891516 -0.105942
+ measured    all dynamic free_history    0.221060  -0.009174  0.432831
+ measured    all dynamic  free_radial   -1.162568  -1.864898 -0.541056
+ measured    all dynamic  frozen_base   -1.004321  -1.679741 -0.404464
+ measured    all dynamic native_phase   -0.719135  -1.326897 -0.163417
+numerical    all     mse free_history   -2.607571  -5.834330  0.463567
+numerical    all     mse  free_radial   -7.196083 -13.756884 -2.298753
+numerical    all     mse  frozen_base  -10.588656 -19.232327 -3.377256
+numerical    all     mse native_phase   -6.186858 -12.855262 -0.921922
+numerical    all dynamic free_history   -3.296734  -7.221543  0.606505
+numerical    all dynamic  free_radial   -9.206774 -17.389631 -3.019965
+numerical    all dynamic  frozen_base  -13.668149 -24.663221 -4.431458
+numerical    all dynamic native_phase   -7.894789 -16.246216 -1.208919
+ measured shared     mse free_history    0.134587   0.004277  0.253623
+ measured shared     mse  free_radial   -1.009861  -1.642047 -0.456566
+ measured shared     mse  frozen_base   -0.735948  -1.379956 -0.154382
+ measured shared     mse native_phase   -0.481468  -1.091123  0.046241
+numerical shared     mse free_history   -3.602550  -7.079867  0.265207
+numerical shared     mse  free_radial   -8.358345 -15.625233 -2.472340
+numerical shared     mse  frozen_base  -13.993971 -23.588953 -5.223440
+numerical shared     mse native_phase   -5.888868 -11.264938 -0.642618

@@ -1,0 +1,528 @@
+{
+  "code": "b190e3da00b87bb9b9635c4b2b1046391fe44157604d1c3a5bfda19ef5abb94b",
+  "architecture": "67 channels, 24 hidden, local dilation 1/2/3",
+  "provenance": [
+    {
+      "identity": {
+        "part": "canonical_fit",
+        "files": {
+          "observed_data.py": "7685d932a5381c3a876eeaa3c7c0451963a1696ca3c0793729474d69c057aa48",
+          "evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+          "shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+          "history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+          "transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+          "kinematics_data.py": "a556daae50382e2e6d6a002910ea1cd9e64f01442457df941575cb0e53c3e65f",
+          "combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+          "history.py": "97d1b60d3e457b00757251b1c43c58ce92b022e72714cf45f0697dc57bacf486"
+        },
+        "cuts": [
+          8,
+          12,
+          16
+        ],
+        "families": [
+          "trend",
+          "recurrent",
+          "fforma",
+          "transport"
+        ],
+        "prior": [
+          [
+            "sim_fit_b72ac83867f6e8b5.pt",
+            "cf08ed8d83237e0c0fe4c34dec8af38f9335a2c39f4ff82d4a149961063df1c2",
+            "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+            "sim_fit"
+          ],
+          [
+            "fit_285b606e9b0664d8.pt",
+            "6213b562e4b8c87d6855b74d8c80862faf3502f99579df3dab876a9d7ad06192",
+            "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+            "fit"
+          ],
+          [
+            "train_7c83fe8abb16a6ff.pt",
+            "eead4477deff32648821ea153ca7de1e86c509323894f3fe143147d222044c9b",
+            "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+            "train"
+          ]
+        ]
+      },
+      "cache": "canonical_fit_21349531a1a5e08328.pt",
+      "sha256": "5b1b9f915bc42a0ef024c84ec59bfb4505bb0d72a0482de48882e7b62692ae5a",
+      "windows": 2199,
+      "observed_target_ranges": [
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "reads_original_future": false,
+      "native_calls": 0,
+      "independent_confirmation_opened": 0
+    },
+    {
+      "identity": {
+        "part": "activity_fit",
+        "files": {
+          "observed_data.py": "7685d932a5381c3a876eeaa3c7c0451963a1696ca3c0793729474d69c057aa48",
+          "evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+          "shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+          "history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+          "transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+          "kinematics_data.py": "a556daae50382e2e6d6a002910ea1cd9e64f01442457df941575cb0e53c3e65f",
+          "combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+          "history.py": "97d1b60d3e457b00757251b1c43c58ce92b022e72714cf45f0697dc57bacf486"
+        },
+        "cuts": [
+          8,
+          12,
+          16
+        ],
+        "families": [
+          "trend",
+          "recurrent",
+          "fforma",
+          "transport"
+        ],
+        "prior": [
+          [
+            "issue_81df329650f4dc8f25bc.pt",
+            "4ef1f057e8654e2f3753374d8d97c70ddc6e94c92eb50a2a15eb9e422a8fe558",
+            "68883d21725504ee8f8a31216b07e54604857770da15b54529ef8774233da660",
+            null
+          ]
+        ]
+      },
+      "cache": "activity_fit_49625f53461e65dfbb.pt",
+      "sha256": "d5aef09f26e2307f2e497401205c78c3d37c766a60afc839eb764d1d12cfbc55",
+      "windows": 90,
+      "observed_target_ranges": [
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "reads_original_future": false,
+      "native_calls": 0,
+      "independent_confirmation_opened": 0
+    },
+    {
+      "identity": {
+        "part": "canonical_development",
+        "files": {
+          "observed_data.py": "7685d932a5381c3a876eeaa3c7c0451963a1696ca3c0793729474d69c057aa48",
+          "evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+          "shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+          "history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+          "transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+          "kinematics_data.py": "a556daae50382e2e6d6a002910ea1cd9e64f01442457df941575cb0e53c3e65f",
+          "combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+          "history.py": "97d1b60d3e457b00757251b1c43c58ce92b022e72714cf45f0697dc57bacf486"
+        },
+        "cuts": [
+          8,
+          12,
+          16
+        ],
+        "families": [
+          "trend",
+          "recurrent",
+          "fforma",
+          "transport"
+        ],
+        "prior": [
+          [
+            "sim_validation_7b9a699255f1f684.pt",
+            "589cddd00f24af3450f939ad2ed1677853bc6c01461d08e9aefdee1a87db64f3",
+            "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+            "sim_validation"
+          ],
+          [
+            "source_selection_285b606e9b0664d8.pt",
+            "beab311a66a4f76d80e9499dedc465102d9d3c176ce73e2f0770c050a4b1c9fe",
+            "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+            "source_selection"
+          ],
+          [
+            "valid_7c83fe8abb16a6ff.pt",
+            "4723e7aa743cf1cc8b5e5135df7cfa58ef3b76a38b7601ba83708c72f6d6a9a0",
+            "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+            "valid"
+          ]
+        ]
+      },
+      "cache": "canonical_development_436bdd6e4f31cec8c2.pt",
+      "sha256": "462d11ba67418066b327208725421b15b4854d6021975f447ba28063ade000aa",
+      "windows": 372,
+      "observed_target_ranges": [
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "reads_original_future": false,
+      "native_calls": 0,
+      "independent_confirmation_opened": 0
+    },
+    {
+      "identity": {
+        "part": "activity_development",
+        "files": {
+          "observed_data.py": "7685d932a5381c3a876eeaa3c7c0451963a1696ca3c0793729474d69c057aa48",
+          "evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+          "shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+          "history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+          "transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+          "kinematics_data.py": "a556daae50382e2e6d6a002910ea1cd9e64f01442457df941575cb0e53c3e65f",
+          "combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+          "history.py": "97d1b60d3e457b00757251b1c43c58ce92b022e72714cf45f0697dc57bacf486"
+        },
+        "cuts": [
+          8,
+          12,
+          16
+        ],
+        "families": [
+          "trend",
+          "recurrent",
+          "fforma",
+          "transport"
+        ],
+        "prior": [
+          [
+            "issue_81df329650f4dc8f25bc.pt",
+            "4ef1f057e8654e2f3753374d8d97c70ddc6e94c92eb50a2a15eb9e422a8fe558",
+            "68883d21725504ee8f8a31216b07e54604857770da15b54529ef8774233da660",
+            null
+          ]
+        ]
+      },
+      "cache": "activity_development_9eabaabebaf1ee1db7.pt",
+      "sha256": "7baa5bc23656ecf2bced4a05cfadd7ec64df9cb9b77c189d357cb00f9d5a29dc",
+      "windows": 42,
+      "observed_target_ranges": [
+        [
+          8,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "reads_original_future": false,
+      "native_calls": 0,
+      "independent_confirmation_opened": 0
+    }
+  ],
+  "train_original_files": 187,
+  "development_original_files": 63,
+  "audit": {
+    "windows": 4,
+    "changed_suffix_max_prediction_drift": {
+      "8": 0.0,
+      "12": 0.0,
+      "16": 0.0
+    },
+    "readout_withheld_suffix_invariance": [
+      "signed",
+      "unsigned",
+      "shuffled",
+      "disagreement",
+      "motion",
+      "history"
+    ],
+    "shuffled_keeps_each_block_value": true,
+    "all_train_fold_ids_exclude_held": true
+  },
+  "training": {
+    "trend": {
+      "signed": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.006698912475258112,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "c9234c26ec1721e68af2187514ce455071e4602a9b860b2b1e414abf0fd1ea67",
+          "240": "d87fd1578c399119b60e6efd1efe87fc966e69e31fd287338b663ffe6c329c04",
+          "400": "364fecf33848c1b2526d1e4f4865b922d7b57c1be5b88e3923b248992d97d0f3"
+        }
+      },
+      "unsigned": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.007199051324278116,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "fe50171d483015d568196ac96b5205449f1b4647b592195c1a3dfd3bd525538a",
+          "240": "e3664b95e9b5a751307c26a85200a4d0b9dc2913d81fc801968091a3b7105fe3",
+          "400": "22b8759bf0fe8ef8709516dd8b2ad3be1c82a9cc801fbb108ea74a4abbfd1f20"
+        }
+      },
+      "shuffled": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.006967499386519194,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "665f3335fab0c9966e721319b8012edce6ab8723605fa978cf39504c581ef4a4",
+          "240": "0e091abf99fc258e5ae958fbe4ddff90aa1a6ecc0d9f9bee69b1b9c93b6fe918",
+          "400": "74f361de945995e49e790aaea45bff09b096328944bfbc4a43dabb477de7def8"
+        }
+      },
+      "disagreement": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.007207507733255625,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "7e2fe8b5d038714391825d26fe44b276f2d01db2f821ebdd1bcf801b07a37c32",
+          "240": "381b3933cea0063b71e7164df1369ee0edb405df097898457cdc55160a1e6234",
+          "400": "dd5e5204dafb7480b30fa3a7aef7fa998c444b400dc6d3b493e40b086cf89107"
+        }
+      },
+      "motion": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.007472835946828127,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "c081d58b8174bfbb5168f1b8f481a0449981a6f78ca82ce15993915907eb69de",
+          "240": "e53f58c2e2b398216f109f8ce9655342cee30231c9e49be9657645b87f6d508a",
+          "400": "e12512effd5a5b529f7c96a50571f6437f2fec4e3c435c5b4231d27a1868a52d"
+        }
+      }
+    },
+    "recurrent": {
+      "signed": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.044941287487745285,
+        "training_schedule_sha256": "d1cb8ea1ec5f9afd26b4af72cf2148b9c0d30ba88d2661956cb64c3ed6de2461",
+        "weights": {
+          "120": "c8dcc543b938662ce98901eac5819665cfcbe37407df59607ad48431731d6859",
+          "240": "81c29f815bfaf8c652c054d4cdea450e002df546d908c2544af14cd60bcde42a",
+          "400": "cd9cac796652dc68490ad14c856c2bff650a976e95507441731dc7372033b8ba"
+        }
+      },
+      "unsigned": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.04350757226347923,
+        "training_schedule_sha256": "d1cb8ea1ec5f9afd26b4af72cf2148b9c0d30ba88d2661956cb64c3ed6de2461",
+        "weights": {
+          "120": "56f458b55f25cc55bf04c76437f3db94c4c5f07f6a3f87a81a768d97f38266ee",
+          "240": "e91747486c3e8685a5fe5edc0b5a9df718b1cc628689419d90d4717bcfa96e66",
+          "400": "34d86df93286077cdd8327da0b1161bde58ffec68982404e17c6695907bc22a6"
+        }
+      },
+      "shuffled": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.044585634022951126,
+        "training_schedule_sha256": "d1cb8ea1ec5f9afd26b4af72cf2148b9c0d30ba88d2661956cb64c3ed6de2461",
+        "weights": {
+          "120": "7c66011eca0f9d8325418c6f44d0feeda2acfd774b8b5e69e325d9650e29e8ca",
+          "240": "1d2fe2b6979b5291cc51a3cb525cc1111000cdcf37b41618b6973a29dd72c76a",
+          "400": "5aa4f52233bb6ee6f48ae2b99bcbf02fe5ada1422b300221d7d61f5f42a29070"
+        }
+      },
+      "disagreement": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.04628045856952667,
+        "training_schedule_sha256": "d1cb8ea1ec5f9afd26b4af72cf2148b9c0d30ba88d2661956cb64c3ed6de2461",
+        "weights": {
+          "120": "1c322f9d3f6e793ae6dc8741145d576c3b70a1fb0ada61ce6070ec65c557f849",
+          "240": "87b448c3161ed9d8df8232819d70b776470afcf0f71b97e3389a4a4e72c43bfe",
+          "400": "c7b8805ddf674db9e679adaabb84025b3a12b315fdf1fe6b8dbec70442a31be0"
+        }
+      },
+      "motion": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.042495936155319214,
+        "training_schedule_sha256": "d1cb8ea1ec5f9afd26b4af72cf2148b9c0d30ba88d2661956cb64c3ed6de2461",
+        "weights": {
+          "120": "fc1fe86dfb4d83e2ea0dd6265fcd9f4d75ab442bfba1d98290d4845581aa30f2",
+          "240": "4d3b57d8a8cc019b82b2da23c991a1127b4ee747bd278d1464b0716b86186c72",
+          "400": "a82a9c5ee64aaffaba0dde37014d425985f958c7affbfa112aadd2656ecaa16d"
+        }
+      }
+    },
+    "fforma": {
+      "signed": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.0453728586435318,
+        "training_schedule_sha256": "a470abd345d680c8ad18e322cb0f3feeef676955f752af276c439c97fdb9c5de",
+        "weights": {
+          "120": "35dd5474011156b8bb33090c54d93bfd0b06a0f9828f8a9731f209ec574c5108",
+          "240": "0368d78f6af047138b5e82604b4607472e42d17deea4cd9902f852da757c8946",
+          "400": "ccf3652dbbaea8cba788f7c03303c6f2aca0f28bb5308c5094ecc912cc68407d"
+        }
+      },
+      "unsigned": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.0449664480984211,
+        "training_schedule_sha256": "a470abd345d680c8ad18e322cb0f3feeef676955f752af276c439c97fdb9c5de",
+        "weights": {
+          "120": "a5a8a6a9ebb023df9e093cb559c07f36bf330911f448f3a8ce4e12708beb12c8",
+          "240": "a3c0db4b0abb02b91b3506c3dbdf25593b3755553849be8763d2229e39614a44",
+          "400": "95831f4356f1953b87dec299deaecdb77b2df88fa2d2019afb0dfbd73d53611d"
+        }
+      },
+      "shuffled": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.044904064387083054,
+        "training_schedule_sha256": "a470abd345d680c8ad18e322cb0f3feeef676955f752af276c439c97fdb9c5de",
+        "weights": {
+          "120": "9d74ec0f7a8e83be5148e1d6cf5799df41b8b0f78cd5e1018c56eac8aabe4cae",
+          "240": "dccf746413dc65e0e280b336d186b08a2b0e5cb3cf416cd8579f55ad35074869",
+          "400": "cd186f5245196fb8137c0f78d79d6dd85772b50c46e76dd0c9f2599afb6e53bf"
+        }
+      },
+      "disagreement": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.044685982167720795,
+        "training_schedule_sha256": "a470abd345d680c8ad18e322cb0f3feeef676955f752af276c439c97fdb9c5de",
+        "weights": {
+          "120": "8b175f6bad13b7696ad9610e65a4dddb50a455c912f478ec66da51589977f122",
+          "240": "2bcb99f2cffaff009e7cecc16cef38bc9e17e9182ac108696ed443b77758730b",
+          "400": "63b23cb0c11d70c4928f45c0a484e971aee692386ac7e96b02acca7f55d12f8b"
+        }
+      },
+      "motion": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.04518190026283264,
+        "training_schedule_sha256": "a470abd345d680c8ad18e322cb0f3feeef676955f752af276c439c97fdb9c5de",
+        "weights": {
+          "120": "6de7ad018d11ab148b4a82dcf8220eab9412d4833cb589c6887bc18e20b8229d",
+          "240": "fae18a0733997607e4db329eec2c186f40231b7802f7ad8aff054bebaf2a580e",
+          "400": "3e72a97bb781856cb69ec7f9a1e4dd76511d845bb7af2657ef48814f39067491"
+        }
+      }
+    },
+    "transport": {
+      "signed": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.03768761456012726,
+        "training_schedule_sha256": "9001d41f4f1c8f63bd7875e5626db290ee0e682f38e06b582752b9c991ec3fd6",
+        "weights": {
+          "120": "9bd13e65e586ddf83490e2eed3878c7b6f6ded585e28ba96abdcfad3ab710441",
+          "240": "18d746a7d8b70039495b5e333661a152c088760bfdb4a651bf7cc3d0ecceec35",
+          "400": "138381255e8b2f814202c438e12afbda5a31e7bd5ff6e6d0cf992bdb0fbb87a2"
+        }
+      },
+      "unsigned": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.0355692021548748,
+        "training_schedule_sha256": "9001d41f4f1c8f63bd7875e5626db290ee0e682f38e06b582752b9c991ec3fd6",
+        "weights": {
+          "120": "f82b2fd7f53235e477721b2c5f580b5b09dba42f4b4973a8e0ad9d9a6fad2da2",
+          "240": "ef2532740e52992cdc9c1a4fe2b6cc3f7dceed1774e32af8357ce8ec9334bf1f",
+          "400": "6977f74eb3b58c793773a1ce9999ac2844e53fecc9d1f275e39b8db0824c6d56"
+        }
+      },
+      "shuffled": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.035285379737615585,
+        "training_schedule_sha256": "9001d41f4f1c8f63bd7875e5626db290ee0e682f38e06b582752b9c991ec3fd6",
+        "weights": {
+          "120": "51b10cb52add518a752980522e6f6130373f9a9cfad48f62b4f08d02e8c0d9ab",
+          "240": "1084f57f71bd98f14ac8d06f3473fa2c1b1bb426add326ffaa2d41c6b8f2db3d",
+          "400": "7c9a1c1c6905533ce3d4f4df658a1c7274a76c3463aba0405d64f30da20e0d8f"
+        }
+      },
+      "disagreement": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.03940299525856972,
+        "training_schedule_sha256": "9001d41f4f1c8f63bd7875e5626db290ee0e682f38e06b582752b9c991ec3fd6",
+        "weights": {
+          "120": "188739ccfab57e3b1b631c591479820cea938008e5ae76599169d1a6e1e5fc84",
+          "240": "7395194c5618df8dfd7eb4d4fe78aa712af6fa16310e3e1fd94d361081183265",
+          "400": "fa30d44a93d6a5f44d451eed2058f62d6f0cc948edc85356b2544e6f68134d3d"
+        }
+      },
+      "motion": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.03535616025328636,
+        "training_schedule_sha256": "9001d41f4f1c8f63bd7875e5626db290ee0e682f38e06b582752b9c991ec3fd6",
+        "weights": {
+          "120": "f1eb948e2f52492d10ab25959f1b25ea65a94e9b97d3ae7af64c7d241023baab",
+          "240": "c58362534a668d2cea06f8761a5da178ddaca0ab3e6f36c3dcc8f9ef005d2143",
+          "400": "344191556af2c7f7a20a172d661574410639be370c49283679cb09fcc9b4fa40"
+        }
+      }
+    },
+    "history": {
+      "history": {
+        "parameters": 25112,
+        "updates": 400,
+        "third_update_stem_gradient": 0.03193097189068794,
+        "training_schedule_sha256": "53ae2c5f98d8dfd1ca48c12deed6bf73e3a0cee0e998c702725f907b0f6284e1",
+        "weights": {
+          "120": "6f58f7a1c26f9a822b3a4f82053fc6d5766d9aefb2b5b8f2088a31f90428ee4d",
+          "240": "172e6e496b59a90a824c8aa2b1da94d2f54d7f805fe2039ad4ffcbd14a806f95",
+          "400": "75104f92d212108921f875aa7b3007892164b996148a9212eda862a1411ba520"
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "steps": 400,
+  "physical_scales": {
+    "numerical_controlled_cylinder": 0.010246909223496914,
+    "numerical_cylinder": 0.008830108679831028,
+    "numerical_foil": 0.0007077658083289862,
+    "numerical_fsi": 0.0005911475163884461,
+    "rayleigh_benard": 0.013705710880458355,
+    "shear_flow": 0.0007566860294900835,
+    "source": 0.00035278909490443766
+  },
+  "checks": [
+    120,
+    240,
+    400
+  ],
+  "no_original_future_targets": true,
+  "native_calls": 0,
+  "confirmation_files_opened": 0
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/projected_hindcast_phase/learned_lookup.py", line 199, in audit_invariance
+    assert drift<3e-6, drift
+AssertionError: 7.4482522904872894e-06

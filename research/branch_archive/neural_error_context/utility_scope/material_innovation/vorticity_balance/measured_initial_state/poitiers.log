@@ -1,0 +1,27 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+metric         arm                    reference  effect_pct   file_lo  file_hi
+   mse seed_signed               ordinary_ridge    -5.73641 -18.35350 12.04517
+   mse seed_signed                       native    38.08821  23.49084 44.00179
+   mse seed_signed                 simple_refit    38.32022  23.47530 44.40743
+   mse seed_signed                 fixed_motion     0.22852   0.11173  0.39223
+   mse seed_signed           frame_coefficients    -3.59992  -4.75289 -1.07887
+   mse seed_signed frame_coefficients_zero_mean    -1.65640  -3.35524  1.19645
+   mse seed_signed                  seed_motion    -0.01464  -0.02608  0.00122
+   mse seed_signed               seed_mispaired     0.00791  -0.00028  0.01405
+ first seed_signed               ordinary_ridge     6.63566  -8.86556 33.11804
+ first seed_signed                       native    70.02590  64.16401 74.73897
+ first seed_signed                 simple_refit    69.58944  63.67185 74.37214
+ first seed_signed                 fixed_motion    16.29891   6.82562 34.79528
+ first seed_signed           frame_coefficients    19.31228  11.23562 35.85105
+ first seed_signed frame_coefficients_zero_mean    17.67328   9.06103 34.65067
+ first seed_signed                  seed_motion    -1.26010  -1.72853  0.15000
+ first seed_signed               seed_mispaired     0.66843  -0.03465  0.89981

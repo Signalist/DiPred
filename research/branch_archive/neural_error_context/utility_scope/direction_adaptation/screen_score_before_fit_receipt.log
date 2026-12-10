@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "score_adaptation.py", line 143, in <module>
+    run(a.out, a.seeds, a.steps, a.arms)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_adaptation.py", line 71, in run
+    models, identity = checkpoints(root, seeds, steps, arms)
+  File "score_adaptation.py", line 27, in checkpoints
+    assert data["checkpoint_sha"] == hashes[path.name] and data["center"] == file_hash(ANCHOR)
+KeyError: 'center'

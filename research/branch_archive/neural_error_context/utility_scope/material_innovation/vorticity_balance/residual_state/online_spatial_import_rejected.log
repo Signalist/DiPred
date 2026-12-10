@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "issue_cylinder_state.py", line 109, in <module>
+    audit(a.seed)
+  File "issue_cylinder_state.py", line 70, in audit
+    engine = Issue(arm,seed)
+  File "issue_cylinder_state.py", line 33, in __init__
+    self.spatial = SpatialIssue("history_endpoint" if arm=="history_only" else "midpoint")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/reverse_observer/issue_spatial.py", line 18, in __init__
+    saved = torch.load(HERE / f'spatial_{arm}_{seed}_{steps}.pt', map_location='cpu')
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 786, in load
+    with _open_file_like(f, 'rb') as opened_file:
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 270, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 251, in __init__
+    super().__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: '/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/reverse_observer/spatial_midpoint_42_1200.pt'

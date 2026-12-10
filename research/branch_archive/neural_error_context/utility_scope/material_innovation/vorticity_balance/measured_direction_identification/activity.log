@@ -1,0 +1,65 @@
+0 scale_signed physical activity test trained
+0 scale_motion physical activity test trained
+0 input_only_signed physical activity test trained
+1 scale_signed physical activity test trained
+1 scale_motion physical activity test trained
+1 input_only_signed physical activity test trained
+2 scale_signed physical activity test trained
+2 scale_motion physical activity test trained
+2 input_only_signed physical activity test trained
+3 scale_signed physical activity test trained
+3 scale_motion physical activity test trained
+3 input_only_signed physical activity test trained
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            scope               arm         reference  effect_pct  file_lo  file_hi  group_lo  group_hi
+measured_expanded      scale_signed   expanded_signed      0.0546  -1.1287   1.1951   -0.4837    1.1565
+measured_expanded      scale_signed   expanded_motion     -0.3136  -0.7574   0.0024   -0.9379   -0.0441
+measured_expanded      scale_signed     measured_mean      6.0906   3.9857   9.6651    4.9300    8.6816
+measured_expanded      scale_motion   expanded_signed     -0.9138  -2.0422   0.7163   -1.9335    1.1300
+measured_expanded      scale_motion   expanded_motion     -1.2848  -1.8579  -0.5219   -1.7107   -0.3266
+measured_expanded      scale_motion     measured_mean      5.1830   3.0456   9.3146    3.3997    8.6835
+measured_expanded input_only_signed   expanded_signed     -0.7703  -2.5500   0.8676   -2.4261    0.6913
+measured_expanded input_only_signed   expanded_motion     -1.1414  -2.2752  -0.4903   -3.4022   -0.6112
+measured_expanded input_only_signed     measured_mean      5.3159   2.5497   9.3760    3.9576    7.9630
+measured_expanded      scale_signed      scale_motion      0.9567   0.0391   1.5447   -0.0014    1.5778
+measured_expanded      scale_signed input_only_signed      0.8194   0.1709   1.7893    0.4712    2.3772
+measured_original      scale_signed   expanded_signed      0.1686  -0.7788   1.0338   -0.5051    0.7332
+measured_original      scale_signed   expanded_motion     -0.4014  -1.2935   0.3837   -1.0889    0.3459
+measured_original      scale_signed     measured_mean      4.5659   1.5747   7.8341    2.0700    8.0592
+measured_original      scale_motion   expanded_signed     -0.6267  -1.6441   0.4581   -1.3086    0.2976
+measured_original      scale_motion   expanded_motion     -1.2008  -1.9719  -0.3576   -1.7363   -0.4934
+measured_original      scale_motion     measured_mean      3.7905   0.6737   7.3033    1.3187    7.3802
+measured_original input_only_signed   expanded_signed     -0.6197  -3.1052   1.3816   -7.9017    0.9372
+measured_original input_only_signed   expanded_motion     -1.1951  -3.4866   0.5742   -8.7442   -0.1293
+measured_original input_only_signed     measured_mean      3.8368   1.2091   6.4647   -1.6543    7.1044
+measured_original      scale_signed      scale_motion      0.7940   0.0369   1.6583    0.1645    0.8910
+measured_original      scale_signed input_only_signed      0.7721  -0.5788   2.5926   -0.3517    7.2554

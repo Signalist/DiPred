@@ -1,0 +1,27 @@
+{
+  "inherits": "../../../../SOURCES.lock.json",
+  "nearby": [
+    {
+      "title": "Neural CDEs as Correctors for Learned Time Series Models",
+      "version": "arXiv:2512.12116v3",
+      "paper": "https://arxiv.org/html/2512.12116v3",
+      "repository": "https://github.com/mbelalsh/ncde_corr",
+      "commit": "fd9574f5f365c9e799b2d8d5d34664396f920b48",
+      "inspected_file": "models/neural_cde_corrector/diffrax_neural_cde.py",
+      "git_blob": "86c68931f7c2e3891e3bfb3d49a1c2c9175888df",
+      "license": null,
+      "use": "Mechanism comparison from the paper. No external source code used. The local experiments use discrete spatial increments at original issued leads and matched driver and recurrence controls."
+    },
+    {
+      "title": "Temporal horizons in forecasting: a performance-learnability trade-off",
+      "version": "arXiv:2506.03889v3",
+      "paper": "https://arxiv.org/abs/2506.03889v3",
+      "use": "Motivation to measure separate early and late training effects. Their changing autoregressive horizon differs from this study's fixed 20-frame evaluation and localized early-loss perturbation."
+    },
+    {
+      "title": "Solver-in-the-Loop: Learning from Differentiable Physics to Interact with Iterative PDE-Solvers",
+      "paper": "https://papers.nips.cc/paper_files/paper/2020/hash/43e4e6a6f341e00671e123714de019a8-Abstract.html",
+      "use": "Distinguish corrections that change subsequent PDE solver calls from postprocessing one fixed DiPred trajectory."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "anchor_cache": "dipred-measured-training-anchor-b3cb8d9a0035778a41ef.pt",
+  "anchor_sha256": "ff2eba3e8afb2baf47f70bcd5de4de6dc74be5ddde7696a2df7d6fc6e3c1b331",
+  "audit": {
+    "archives": {
+      "expanded_forecast": "a2643df9030fbb3cee16ebc921f39fd2cee7d15ab445cd94f0917430e4b47f72",
+      "expanded_observed": "8886cb1ef2f83d9f9b18961c4047b93c19a07711a3f7b2a7d92cca823a48ed8e",
+      "measured_reference": "ad9f3aec763fcd4e655de19d5415e6c19812dd4a9b8cf4277cbcab59095f0a2f",
+      "old": "e2ff66a0c56aa5ea9c3d2be11fb79ca1a3ebc3ab3f29f2bb930e6e87df375dd4"
+    },
+    "replayed": "7a5dcb54fb274241fddfe865b1043046f31049483238f34bd0155f729f97fe8a"
+  },
+  "identity": {
+    "code": "512734bb5d376c2d4e0511ef831cf1d3fb72734dacb21e2e40034cd053a9290f",
+    "definition": "a385ae87c21bc1a5331d70f9db3549ca3ce0fc13dd26f598c1201eed217b07c7",
+    "epsilon": 0.005,
+    "folds": [
+      [
+        1781,
+        9000
+      ],
+      [
+        3562,
+        8062
+      ],
+      [
+        4406,
+        6281
+      ]
+    ],
+    "issuance": "d968220d0da9f0c5c34f6b390032027644265e3b5f6e510a3c4f0f7cbe368a51",
+    "native_checkpoints_used": 0,
+    "old_anchor": {
+      "code": "68f2824b7b98d3d378bb6ffa07741e74536770ef4ade8f612495800ef4b68abc",
+      "folds": [
+        [
+          1781,
+          9000
+        ],
+        [
+          3562,
+          8062
+        ],
+        [
+          4406,
+          6281
+        ]
+      ],
+      "history_mean": "f30c82abf877720cf91eec686c69ef9a493d825d59bfb68be91bdd0f492e628a",
+      "mean": "c3e6de1a5dca7bc328b41b54a45360d2c49527ff71d903b70a6b18c685f416cf",
+      "mean_seed": 42,
+      "measured": "045ad34b809ca0aaba006fc8cdd6a20667e3d907dfdb7db152dbfb02b186f9a2",
+      "measured_response": "15febe9dd2e5bf142cec8bfe4ef4bf953f3a2d253b5c805cd357f02efabc2d0a",
+      "new_target_reads": 0,
+      "numerical": "ff52d1f9f37a70c31e3dfd20125b70407143df31f11d58e3b760ca5ee1c19d3f",
+      "protocol": "5440ecbd437e0df2cb1b5926980a0abd6c2c4acae46ea2f77789119b31a7f016"
+    },
+    "target_values_read": 0
+  },
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "products": {
+    "anchor_parity.csv": "54c760c380451a6d1b311533e12a9eff3875c9957671437e45e59368df6b3680"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "arm": "final",
+  "seed": 42,
+  "budget": 900,
+  "batch": 12,
+  "windows": 2199,
+  "validation": 372,
+  "files": 63,
+  "params": 39888,
+  "selected": {
+    "step": 900,
+    "criterion": -0.06208185851573944,
+    "sha": "30acec6cca02505b2d14890e2db1f866af7f4994dacedf85beafe21a6d0afa58"
+  },
+  "time": 20.226782083511353,
+  "first_adapter_grad_step": 1,
+  "amp_scale": 4096,
+  "code": {
+    "stage_data.py": "196ffa87616f4f6adc7c2380f27b245b3843ea0ffb7e5fb9f5ba94b7e80612c7",
+    "stage_model.py": "459a451ae6cdf284a3e01f5a16574a7050899c621e666eec298a939f3c8176f5",
+    "train_stage.py": "5566f89f54ca57221fc384688cb9f793bc58fcf8fdb424c58fb8c72f8cbdf36f"
+  },
+  "roles": {
+    "fit": "443c25dabeda33c28ee9cb8166c288e6fe1b36392e8a43eef2e3ebdb12dd6a5c",
+    "sim_fit": "5e1d0a897a362f5256c4e2180b58a4e4c4666db38e9f46c5493168780aff8e78",
+    "train": "a99dc8aa305687e9e8ed0dcc7c0e9e1d5359a0d7c651263b167455440b9f19e9",
+    "source_selection": "0d238dca5bdb50a4acaae2264c208ae6940d4b36b693408cf08007bd7329eb41",
+    "sim_validation": "fc4efcdb3cad168b7fb278f15560b4b8350007b2c3ae6a81d75efdc2ce20d5a1",
+    "valid": "33509c472e4529612a61f26b6de3bad9bf78a7a2bd2bd60d0208ab37e87402ba"
+  }
+}

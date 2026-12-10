@@ -1,0 +1,121 @@
+             scope                reference  effect_pct  file_lo  file_hi  group_lo  group_hi
+ broader_endpoints                   native    75.93777 70.52173 81.46207  70.94347  82.51251
+ broader_endpoints             simple_refit    76.22826 70.86524 81.64255  71.43473  82.52121
+ broader_endpoints                seed_only     0.26668 -0.88853  1.40062  -1.35672   1.78640
+ broader_endpoints             strong_fixed     0.36779 -0.77827  1.49387  -1.25115   1.89583
+ broader_endpoints          joint_ref_mixed     0.10974 -1.12099  1.38864  -1.53866   1.88069
+ broader_endpoints       joint_ref_measured     2.57731  0.50776  5.46393  -0.17530   6.65743
+ broader_endpoints     mixed_recurrent_seed     0.59579 -0.13228  1.46454  -0.21675   1.73428
+ broader_endpoints  measured_recurrent_seed    28.34350 22.78696 35.60175  22.76678  37.65474
+ broader_endpoints    mixed_immediate_query     0.50995 -0.73316  2.15404  -0.43478   1.97487
+ broader_endpoints       mixed_high_history    -0.91309 -2.21900  0.18562  -2.63660   0.33211
+ broader_endpoints        complement_native    -1.17929 -2.53148 -0.06101  -2.93637   0.04932
+ broader_endpoints       empirical_replayed    78.36136 71.41201 84.99467  71.07319  87.44817
+ broader_endpoints    published_combination     5.85633  2.92415  9.81358   2.84848  11.36999
+ broader_endpoints published_strict_history     7.20188  2.49747 12.25922   3.38939  12.92073
+ broader_endpoints           ordinary_ridge    56.90037 48.35144 66.91749  47.21584  69.19913
+ broader_endpoints        published_fforma6    69.07934 59.77980 78.73714  58.70270  82.75460
+ broader_endpoints       past_mean_replayed    81.37688 76.73321 87.20393  75.70986  90.02581
+ broader_endpoints      last_frame_replayed    88.69612 86.22676 91.50672  85.95300  92.12733
+ broader_endpoints        level_ar_replayed    76.08142 68.10932 84.50236  66.76317  88.09004
+ broader_endpoints        spectral_replayed    75.22429 68.42714 83.20713  66.91463  86.32336
+ broader_endpoints             final_fields     1.82109  0.69070  2.55207  -0.06357   2.83293
+ broader_endpoints             clean_fields     2.48282  0.17156  3.89034  -2.40967   4.44454
+ broader_endpoints          hidden_mismatch     2.92560  1.61241  3.46676  -0.09396   3.46693
+ broader_endpoints          hidden_parallel     0.60660 -0.39809  1.20123  -0.59776   1.13842
+ broader_endpoints            hidden_erased     2.62617  1.48932  4.48296   1.04947   5.35075
+    broader_middle                   native    76.00238 72.33825 79.98739  72.18835  80.58278
+    broader_middle             simple_refit    76.30410 72.74415 80.06910  72.73842  80.69454
+    broader_middle                seed_only    -0.61580 -2.06649  0.61484  -2.52999   0.81984
+    broader_middle             strong_fixed    -0.52049 -1.98239  0.72196  -2.42115   0.92017
+    broader_middle          joint_ref_mixed    -1.02687 -2.68563  0.38782  -2.80350   0.55503
+    broader_middle       joint_ref_measured     1.63153 -0.82908  3.94503  -0.50700   3.55642
+    broader_middle     mixed_recurrent_seed    -0.34585 -1.31728  0.73908  -1.16607   0.09503
+    broader_middle  measured_recurrent_seed    26.51324 19.90860 33.59979  20.98893  33.76882
+    broader_middle    mixed_immediate_query    -1.00932 -1.88257  0.09170  -1.49277  -0.22118
+    broader_middle       mixed_high_history    -1.88452 -3.39146 -0.70744  -4.07128  -0.72105
+    broader_middle        complement_native    -2.16781 -3.68092 -0.98752  -4.38954  -1.00828
+    broader_middle       empirical_replayed    78.29186 73.82145 83.79471  73.10320  86.08946
+    broader_middle    published_combination     4.96426  2.60400  7.43898   2.11270   8.03160
+    broader_middle published_strict_history     8.18933  5.98598 10.88308   6.37314  10.79786
+    broader_middle       past_mean_replayed    80.94155 76.96593 86.16641  76.17166  88.57509
+    broader_middle      last_frame_replayed    88.57634 86.49652 90.78630  86.33543  91.38619
+    broader_middle        level_ar_replayed    76.19704 70.69117 83.20593  69.47352  86.26678
+    broader_middle        spectral_replayed    73.99121 68.75286 81.01464  67.21351  84.29166
+    broader_middle             final_fields     0.29986 -1.13671  1.68749  -1.26300   0.75279
+    broader_middle             clean_fields     1.35394 -0.06104  2.22021  -1.07001   1.97022
+    broader_middle          hidden_mismatch     1.68882 -0.08610  2.76608  -0.84124   2.57598
+    broader_middle          hidden_parallel     0.34640 -0.84695  1.58200  -0.61357   0.65505
+    broader_middle            hidden_erased     0.95550 -0.76300  2.42741  -0.09947   2.39338
+ measured_original                   native    45.52132 40.91241 49.84150  40.95614  49.76837
+ measured_original             simple_refit    45.32202 40.61765 49.67943  40.64630  49.39067
+ measured_original                seed_only     3.41011 -0.61101  6.27855   1.50820   4.76266
+ measured_original             strong_fixed     3.66399 -0.33336  6.53107   1.77605   5.02925
+ measured_original          joint_ref_mixed     2.67501 -1.17673  5.63441   1.17901   3.81778
+ measured_original       joint_ref_measured     1.35379 -2.35361  4.53583   0.85027   3.10848
+ measured_original     mixed_recurrent_seed     2.79938 -0.35485  5.37447   0.13812   4.75132
+ measured_original  measured_recurrent_seed    -2.99299 -5.36752 -0.86880  -3.87855   1.77123
+ measured_original    mixed_immediate_query     2.42070 -0.84463  5.23539   0.54922   3.85610
+ measured_original       mixed_high_history     3.09793 -0.98834  6.00093   1.13576   4.46160
+ measured_original        complement_native     3.02296 -1.06735  5.92971   1.02593   4.38475
+ measured_original       empirical_replayed    57.17183 53.18263 61.49644  54.65396  62.74920
+ measured_original    published_combination    35.60440 31.32263 39.31936  28.57578  37.89614
+ measured_original published_strict_history    39.41125 35.80045 42.98716  33.55554  41.44357
+ measured_original           ordinary_ridge    25.92966 20.63181 30.89660  17.98031  30.30254
+ measured_original       past_mean_replayed    59.57664 55.89753 63.85367  57.28571  68.89998
+ measured_original      last_frame_replayed    71.25441 68.58108 73.74279  67.56287  73.79152
+ measured_original        level_ar_replayed    53.73190 49.28190 58.66997  50.96095  64.95258
+ measured_original        spectral_replayed    48.06372 42.78778 53.23034  45.50886  58.19334
+ measured_original             final_fields     1.63544 -0.36149  3.64387  -0.39223   2.86811
+ measured_original             clean_fields     2.58895 -0.41986  4.85816  -0.33815   4.82063
+ measured_original          hidden_mismatch     3.49335 -0.68970  6.70757  -0.91554   6.85911
+ measured_original          hidden_parallel     1.60531 -0.70580  3.46530  -0.27539   2.95337
+ measured_original            hidden_erased     3.62683 -0.23165  6.74121   1.70253   5.08151
+original_endpoints                   native    79.38027 76.11854 83.32741  77.68231  82.36967
+original_endpoints             simple_refit    79.59409 76.30734 83.48489  77.71508  82.43429
+original_endpoints                seed_only    -1.42635 -3.31799 -0.06949  -3.20363  -0.65585
+original_endpoints             strong_fixed    -1.32591 -3.20011  0.01601  -3.10177  -0.56262
+original_endpoints          joint_ref_mixed    -1.67802 -3.81618 -0.00047  -3.65405  -0.26527
+original_endpoints       joint_ref_measured     2.22746  0.22471  4.17125  -0.66512   4.08777
+original_endpoints     mixed_recurrent_seed     0.39358 -1.46299  1.87379  -0.29341   1.26448
+original_endpoints  measured_recurrent_seed    31.89901 27.81001 37.53019  30.21330  33.35155
+original_endpoints    mixed_immediate_query    -0.22073 -2.16398  1.47083  -0.93385   2.53596
+original_endpoints       mixed_high_history    -2.90299 -5.20362 -1.29485  -4.92812  -1.92828
+original_endpoints        complement_native    -3.25309 -5.65279 -1.57450  -5.23996  -2.20091
+original_endpoints       empirical_replayed    82.08927 78.93099 85.96183  80.27403  89.37544
+original_endpoints    published_combination     0.20730 -2.98698  2.79391  -2.31739   2.54876
+original_endpoints published_strict_history    10.40892  8.74548 11.82819   8.78871  12.12141
+original_endpoints           ordinary_ridge    60.11148 55.00170 66.18887  56.39410  65.83003
+original_endpoints        published_fforma6    72.23707 68.13617 77.60700  70.33462  82.80408
+original_endpoints       past_mean_replayed    84.40440 81.52523 87.85595  82.72824  91.39840
+original_endpoints      last_frame_replayed    90.74849 89.17276 92.69939  90.36816  93.02805
+original_endpoints        level_ar_replayed    79.59934 75.89489 84.14386  77.02652  89.11621
+original_endpoints        spectral_replayed    77.42856 73.92765 82.04958  75.95875  86.75029
+original_endpoints             final_fields    -0.14642 -1.75168  1.07070  -0.69032   0.80510
+original_endpoints             clean_fields     1.86505 -0.05825  3.47572  -0.41869   2.79146
+original_endpoints          hidden_mismatch     3.64818  2.13372  4.62971  -0.35854   4.59559
+original_endpoints          hidden_parallel     0.60291 -0.95964  2.16128  -0.27571   1.00059
+original_endpoints            hidden_erased     1.12117 -0.50739  2.46570   0.65775   2.04361
+   original_middle                   native    77.04291 75.57271 78.71821  75.72248  81.06141
+   original_middle             simple_refit    77.24065 75.82624 78.79777  76.05575  81.06473
+   original_middle                seed_only    -1.07497 -2.23057 -0.28054  -4.03422  -0.37844
+   original_middle             strong_fixed    -0.97588 -2.12904 -0.18237  -3.92898  -0.28103
+   original_middle          joint_ref_mixed    -1.62126 -2.64334 -0.60909  -4.11417  -1.32626
+   original_middle       joint_ref_measured     1.19176 -1.26002  3.55247  -0.67428   3.06053
+   original_middle     mixed_recurrent_seed    -1.10383 -1.97680 -0.17551  -1.56151  -0.05276
+   original_middle  measured_recurrent_seed    27.99012 24.30571 31.55396  25.64816  34.85309
+   original_middle    mixed_immediate_query    -1.31316 -1.92269 -0.60069  -1.68198   0.31220
+   original_middle       mixed_high_history    -2.40144 -3.64316 -1.55009  -6.02621  -1.63426
+   original_middle        complement_native    -2.70994 -3.95262 -1.84418  -6.35524  -1.95960
+   original_middle       empirical_replayed    79.67814 76.84847 83.04683  75.76721  88.39358
+   original_middle    published_combination     2.27277 -0.45379  4.12387  -0.72099   3.42757
+   original_middle published_strict_history     7.37326  5.83716  8.99757   6.45834   9.30473
+   original_middle       past_mean_replayed    82.65016 79.90770 85.82842  78.81350  91.05490
+   original_middle      last_frame_replayed    89.54103 88.62061 90.57459  88.56532  92.32483
+   original_middle        level_ar_replayed    77.62106 73.61114 82.19465  71.80671  89.27525
+   original_middle        spectral_replayed    76.09230 73.01357 79.97741  72.24321  86.86866
+   original_middle             final_fields     0.22844 -0.94917  1.23241  -2.60970   1.04865
+   original_middle             clean_fields     1.04295 -0.03950  1.90826  -1.75030   1.48613
+   original_middle          hidden_mismatch     3.14415  1.55167  4.29960  -0.31698   4.34023
+   original_middle          hidden_parallel     0.58037 -0.06567  1.10444  -0.72278   0.89511
+   original_middle            hidden_erased     1.13152  0.54751  1.78250   0.67870   2.86607

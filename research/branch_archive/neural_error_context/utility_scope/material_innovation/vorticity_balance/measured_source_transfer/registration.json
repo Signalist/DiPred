@@ -1,0 +1,1411 @@
+{
+  "binding": {
+    "anchor_model": "301d1506a66e0dc3af9c923c2eae7b1a25f934aa2c19c2cfe46b02cf1b9385e0",
+    "code": "66697fb8a49dd0268dc5d8d15308c64bddb7839365eaf16a52a536f94b0c9333",
+    "endpoints": [
+      38,
+      956
+    ],
+    "expanded": "8d0d1eff81530ac39d55923d398dfc8434e96a92e12e532c309ca76be358fcc7",
+    "inventory": "3adc483ddf9f2a0672a8e8d410d2a4d801908112e6e3e612e6d8e9d1eb1041eb",
+    "legacy_clocks": "09126561a2c0f8d3d04db7fa141c5fdbec8401a8642cc6b6ea11a568e5f59935",
+    "native_checkpoint": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "native_steps": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "new_confirmation_opened": 0,
+    "observe": "828e1f81ece028e0429cb136fde60d246ab1ea20cf744107fa394b0760bf12a9",
+    "protocol": "a9eb76460032780436a21bf46505512c9fa0d26eeddd50b2859de1c819263b00",
+    "reader": "e3e4a71b139fc8284a0fd40c72bcfad5cb6e8879e1ca99f61a7934e1a18777d5",
+    "reservations": {
+      "cohorts/realpde_remaining_reservation.json": "99a578971ec0c97b379e4601233388b23c8c05138b68cbd09b8dd54b1bc16c48",
+      "cohorts/reservation.json": "a96df23ef44e52772ff8995ca91a655de72ddffe2258a8b92e44a0b9339542db",
+      "neural_error_context/reservation.json": "a5926ca877fab5db8a2ebb70178baf0ca2dc8b31bbe36a9f67898511b4abb02d",
+      "transferable_residuals/confirm_cache.json": "47bb4222d3b175c503a05703f7fcb52c028f213df128cd8b8d6d6c08240ff505",
+      "transferable_residuals/reserve_cache.json": "59626aee0b321ecdebe923898a76f5a234e460bb3c331720411fb672bc29a3f6"
+    },
+    "sealed_alias_count": 41,
+    "selection_rule": "minimum, middle-lower, maximum frequency of each eligible group"
+  },
+  "cases": [
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json",
+        "prior/window_transfer/results/panels.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00000-of-00051.arrow",
+      "shard_size": 523306536,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_0.7.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_0.7.h5",
+      "frequency": 0.7,
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00001-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_1.2.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_1.2.h5",
+      "frequency": 1.2,
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "legacy"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00003-of-00051.arrow",
+      "shard_size": 523306048,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "2625_0.6.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "2625_0.6.h5",
+      "frequency": 0.6,
+      "geometry": "controlled_cylinder",
+      "group": "2625",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00005-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "2625_0.9.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "2625_0.9.h5",
+      "frequency": 0.9,
+      "geometry": "controlled_cylinder",
+      "group": "2625",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00006-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "2625_1.3.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "2625_1.3.h5",
+      "frequency": 1.3,
+      "geometry": "controlled_cylinder",
+      "group": "2625",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00008-of-00051.arrow",
+      "shard_size": 523306528,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "3562_0.6.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_0.6.h5",
+      "frequency": 0.6,
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "paired"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00010-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "3562_0.7.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_0.7.h5",
+      "frequency": 0.7,
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "settings"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00010-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "3562_1.3.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_1.3.h5",
+      "frequency": 1.3,
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00013-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "4406_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00014-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "4406_1.0.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_1.0.h5",
+      "frequency": 1.0,
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00017-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "4406_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json",
+        "prior/window_transfer/results/panels.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00019-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "5343_0.6.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_0.6.h5",
+      "frequency": 0.6,
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "paired"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00020-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "5343_0.9.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_0.9.h5",
+      "frequency": 0.9,
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00021-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "5343_1.3.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "5343_1.3.h5",
+      "frequency": 1.3,
+      "geometry": "controlled_cylinder",
+      "group": "5343",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "legacy"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00023-of-00051.arrow",
+      "shard_size": 523306024,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "6281_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "6281_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "6281",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "legacy"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00024-of-00051.arrow",
+      "shard_size": 523306528,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "6281_1.0.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "6281_1.0.h5",
+      "frequency": 1.0,
+      "geometry": "controlled_cylinder",
+      "group": "6281",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00026-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "6281_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "6281_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "6281",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json",
+        "prior/window_transfer/results/panels.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00028-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "7125_0.8.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_0.8.h5",
+      "frequency": 0.8,
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00030-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "7125_0.9.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_0.9.h5",
+      "frequency": 0.9,
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00031-of-00051.arrow",
+      "shard_size": 523306024,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "7125_1.3.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "7125_1.3.h5",
+      "frequency": 1.3,
+      "geometry": "controlled_cylinder",
+      "group": "7125",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00032-of-00051.arrow",
+      "shard_size": 523306528,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_0.5.h5",
+        "h": 64,
+        "raw_dx": 0.0023372836509998156,
+        "raw_dy": 0.002515550998468248,
+        "w": 128,
+        "x_sha": "a27b036e154682d4920ef53516b6445ba8b673208bf3db370cb4b7f8c446bdb7",
+        "y_sha": "1b8ff6e45bdaeaa83873be02a50d2bfbd1fcdc91d852946e2b2e4f7bfbd702da"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_0.5.h5",
+      "frequency": 0.5,
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/output_calibration/results/register.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00033-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_0.8.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_0.8.h5",
+      "frequency": 0.8,
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00035-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json",
+        "prior/window_transfer/results/panels.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00038-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_0.6.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_0.6.h5",
+      "frequency": 0.6,
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00039-of-00051.arrow",
+      "shard_size": 523306024,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_0.7.h5",
+        "h": 64,
+        "raw_dx": 0.0023414971193254698,
+        "raw_dy": 0.0025200857485215816,
+        "w": 128,
+        "x_sha": "b618fdd90d58019c2628dd9e67a8c028a03190072f6b396ab09a411c41078b2b",
+        "y_sha": "79f8a9938f374285586fdffe8b1ab9b27ebf410dbc08051bdc696a514f5f7a47"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_0.7.h5",
+      "frequency": 0.7,
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 1,
+      "shard": "data-00039-of-00051.arrow",
+      "shard_size": 523306024,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_1.4.h5",
+        "h": 64,
+        "raw_dx": 0.0023367950219778328,
+        "raw_dy": 0.002515025059914305,
+        "w": 128,
+        "x_sha": "156b755145dd7a6c378d9bc01fa25bfb4326d33cf03d85ac7030a343d6263457",
+        "y_sha": "19f585e9f0417f22f7c557054c98a1b93802f24b9c4bbf1478ac85b175070180"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_1.4.h5",
+      "frequency": 1.4,
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/feedback_components/results/registry.json",
+        "prior/identified_state/results/registry.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00043-of-00051.arrow",
+      "shard_size": 523306080,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9843_0.8.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_0.8.h5",
+      "frequency": 0.8,
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "settings"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00045-of-00051.arrow",
+      "shard_size": 261654376,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9843_0.9.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_0.9.h5",
+      "frequency": 0.9,
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "legacy"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00046-of-00051.arrow",
+      "shard_size": 261654368,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9843_1.0.h5",
+        "h": 64,
+        "raw_dx": 0.0023325992286146627,
+        "raw_dy": 0.002510509505454037,
+        "w": 128,
+        "x_sha": "ffca6ca1b37f772a8b2670f90864d1c53dfff06d180c2dd8912301016d98b8c0",
+        "y_sha": "c673d7296891377e55b639615f6546cd707b1e1206e77afbc1b03f5842f19533"
+      },
+      "dims": [
+        3990,
+        64,
+        128
+      ],
+      "domain": "real_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9843_1.0.h5",
+      "frequency": 1.0,
+      "geometry": "controlled_cylinder",
+      "group": "9843",
+      "modality": "real",
+      "panel": "measured_train_expansion",
+      "previous_use": [
+        "prior/output_calibration/results/register.json"
+      ],
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00047-of-00051.arrow",
+      "shard_size": 261654360,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "3263ba713fc4d0b03a89546d420fdaae0c6c16186bef4388704057f9093d50fd"
+    }
+  ],
+  "counts": [
+    {
+      "eligible": 3,
+      "group": 1781,
+      "selected": [
+        "1781_0.5.h5",
+        "1781_0.7.h5",
+        "1781_1.2.h5"
+      ]
+    },
+    {
+      "eligible": 6,
+      "group": 2625,
+      "selected": [
+        "2625_0.6.h5",
+        "2625_0.9.h5",
+        "2625_1.3.h5"
+      ]
+    },
+    {
+      "eligible": 4,
+      "group": 3562,
+      "selected": [
+        "3562_0.6.h5",
+        "3562_0.7.h5",
+        "3562_1.3.h5"
+      ]
+    },
+    {
+      "eligible": 6,
+      "group": 4406,
+      "selected": [
+        "4406_0.5.h5",
+        "4406_1.0.h5",
+        "4406_1.4.h5"
+      ]
+    },
+    {
+      "eligible": 5,
+      "group": 5343,
+      "selected": [
+        "5343_0.6.h5",
+        "5343_0.9.h5",
+        "5343_1.3.h5"
+      ]
+    },
+    {
+      "eligible": 5,
+      "group": 6281,
+      "selected": [
+        "6281_0.5.h5",
+        "6281_1.0.h5",
+        "6281_1.4.h5"
+      ]
+    },
+    {
+      "eligible": 4,
+      "group": 7125,
+      "selected": [
+        "7125_0.8.h5",
+        "7125_0.9.h5",
+        "7125_1.3.h5"
+      ]
+    },
+    {
+      "eligible": 5,
+      "group": 8062,
+      "selected": [
+        "8062_0.5.h5",
+        "8062_0.8.h5",
+        "8062_1.4.h5"
+      ]
+    },
+    {
+      "eligible": 4,
+      "group": 9000,
+      "selected": [
+        "9000_0.6.h5",
+        "9000_0.7.h5",
+        "9000_1.4.h5"
+      ]
+    },
+    {
+      "eligible": 3,
+      "group": 9843,
+      "selected": [
+        "9843_0.8.h5",
+        "9843_0.9.h5",
+        "9843_1.0.h5"
+      ]
+    }
+  ],
+  "eligible": 45,
+  "raw_source_groups": 10,
+  "target_values_read": 0,
+  "velocity_values_read": 0
+}

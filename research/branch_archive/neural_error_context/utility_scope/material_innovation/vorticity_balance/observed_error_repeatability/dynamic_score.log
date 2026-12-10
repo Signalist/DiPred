@@ -1,0 +1,36 @@
+causal mean              scope             arm           reference     metric  effect_pct   file_lo  file_hi  group_lo  group_hi
+ broader_endpoints mean_excitation          mean_first mean_field    0.115394 -0.197506 0.497211 -0.186086  0.505748
+ broader_endpoints mean_excitation mean_initialization mean_field    0.137497 -0.141726 0.356159  0.006841  0.381772
+    broader_middle mean_excitation          mean_first mean_field    0.046983 -0.137051 0.288711 -0.188467  0.296426
+    broader_middle mean_excitation mean_initialization mean_field   -0.214517 -0.412844 0.063913 -0.456611  0.065567
+original_endpoints mean_excitation          mean_first mean_field    0.162377 -0.128455 0.475374  0.074710  0.205282
+original_endpoints mean_excitation mean_initialization mean_field    0.282972 -0.005488 0.626339  0.178835  0.329525
+   original_middle mean_excitation          mean_first mean_field   -0.029798 -0.208622 0.185031 -0.141465  0.317502
+   original_middle mean_excitation mean_initialization mean_field   -0.099862 -0.275516 0.103725 -0.207061  0.108364
+causal dynamics              scope                 arm               reference  metric  effect_pct   file_lo   file_hi  group_lo  group_hi
+ broader_endpoints dynamics_excitation          dynamics_first dynamic    0.035493 -0.411653  0.541947 -0.311900  0.241306
+ broader_endpoints dynamics_excitation dynamics_initialization dynamic   -0.244066 -0.874063  0.356833 -0.645336 -0.097452
+    broader_middle dynamics_excitation          dynamics_first dynamic   -0.385108 -0.541167 -0.177603 -0.521054 -0.171476
+    broader_middle dynamics_excitation dynamics_initialization dynamic   -0.643262 -0.905530 -0.308492 -0.804729 -0.349905
+original_endpoints dynamics_excitation          dynamics_first dynamic   -0.203109 -0.817607  0.360563 -0.267912 -0.084791
+original_endpoints dynamics_excitation dynamics_initialization dynamic   -0.177248 -0.714974  0.273832 -0.316453  0.038941
+   original_middle dynamics_excitation          dynamics_first dynamic   -0.270854 -0.469768 -0.081462 -0.358376 -0.091339
+   original_middle dynamics_excitation dynamics_initialization dynamic   -0.263344 -0.469555 -0.066690 -0.511888 -0.022879
+truth_only mean              scope             arm           reference     metric  effect_pct   file_lo   file_hi  group_lo  group_hi
+ broader_endpoints mean_excitation          mean_first mean_field   16.406915 13.908157 18.517034 13.049391 17.765823
+ broader_endpoints mean_excitation mean_initialization mean_field    1.887995  0.106289  3.652293  0.547007  2.932920
+    broader_middle mean_excitation          mean_first mean_field   16.007040 14.418523 17.166934 13.267833 16.879133
+    broader_middle mean_excitation mean_initialization mean_field    1.847925  0.708659  2.693678  0.996215  2.289722
+original_endpoints mean_excitation          mean_first mean_field   15.805170 15.179474 16.305188 13.748194 16.147012
+original_endpoints mean_excitation mean_initialization mean_field    1.242692  0.207644  2.345141  0.907204  2.391772
+   original_middle mean_excitation          mean_first mean_field   16.991425 15.812822 17.807200 13.020082 17.872544
+   original_middle mean_excitation mean_initialization mean_field    2.083438  1.147890  2.937538 -0.338440  2.474819
+truth_only dynamics              scope                 arm               reference  metric  effect_pct   file_lo  file_hi  group_lo  group_hi
+ broader_endpoints dynamics_excitation          dynamics_first dynamic    6.611337  5.022396 7.470967  4.914395  7.709039
+ broader_endpoints dynamics_excitation dynamics_initialization dynamic    1.620036  0.378760 2.270723  0.134095  2.444929
+    broader_middle dynamics_excitation          dynamics_first dynamic    7.002184  5.022228 8.207595  5.012822  8.505703
+    broader_middle dynamics_excitation dynamics_initialization dynamic    2.012021 -0.084561 3.255702  0.089674  3.572308
+original_endpoints dynamics_excitation          dynamics_first dynamic    7.639831  5.685585 9.008394  5.181972  9.314973
+original_endpoints dynamics_excitation dynamics_initialization dynamic    2.663298  0.768765 4.114399  0.045364  4.505842
+   original_middle dynamics_excitation          dynamics_first dynamic    7.692817  6.273281 8.843142  5.458210  8.958441
+   original_middle dynamics_excitation dynamics_initialization dynamic    2.860840  1.119766 4.211992  0.174044  4.427297

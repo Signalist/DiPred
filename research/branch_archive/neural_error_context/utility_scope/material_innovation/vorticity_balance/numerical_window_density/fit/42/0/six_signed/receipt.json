@@ -1,0 +1,28 @@
+{
+  "definition": "14c0d0f3df26bd94b82c88caa7186e5125d1c185c53fcb6ce65281f76ad37b3f",
+  "model": {
+    "heads": {
+      "native_k4": {
+        "params": 29918,
+        "step4_gradient": {
+          "initial_grad": 6.930185350029205e-07,
+          "input_grad": 0.001187592395581305,
+          "state_grad": 4.5142842282075435e-06
+        },
+        "train_seconds": 10.113729054108262,
+        "weights": {
+          "360": "970baf1f31bd984deffa9de321a297f8854958b86c46a0f5dbf50b7ae2439336",
+          "600": "3b0ca497b3813f47c1d81ba2e12e76502b4c551ce8e0f72ad48a8915da16a6e6"
+        },
+        "zero_start": true
+      }
+    }
+  },
+  "products": {
+    "native_k4_360.pt": "970baf1f31bd984deffa9de321a297f8854958b86c46a0f5dbf50b7ae2439336",
+    "native_k4_600.pt": "3b0ca497b3813f47c1d81ba2e12e76502b4c551ce8e0f72ad48a8915da16a6e6",
+    "native_k4_training.csv": "4a058e77e4aec4f376b6ed42a41fcee0dd3fa2a532e37386bc60cd52cbac2094",
+    "order.json": "e0217ffeb2146a5607e973e5bdfb46c7d3b2995fcf868a8d5316f1f927be752c"
+  },
+  "updates": 600
+}

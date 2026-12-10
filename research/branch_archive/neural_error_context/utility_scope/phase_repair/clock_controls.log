@@ -1,0 +1,14 @@
+global_time_42_900 0 -0.397013
+global_time_42_900 150 -0.398532
+global_time_42_900 300 -0.402978
+global_time_42_900 450 -0.40367
+global_time_42_900 600 -0.409979
+global_time_42_900 750 -0.415436
+global_time_42_900 900 -0.416937
+symmetric_time_42_900 0 -0.397013
+Traceback (most recent call last):
+  File "clock_controls.py", line 34, in <module>
+    velocity=pair(low)*(1-frac)+pair(low+1)*frac
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/phase_repair/train_phase.py", line 79, in train
+    assert min(row[k] for k in ('head_add_grad','head_path_grad','encoder_grad'))>0
+AssertionError

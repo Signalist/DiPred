@@ -1,0 +1,19 @@
+{
+  "arm": "smoothed",
+  "parameters": 14176,
+  "physical_leads": 2880,
+  "products": {
+    "physical_leads.csv.gz": "f68420c966d85a256052d0b6e272f4487362097dbf63dd056995dd442ed3212d",
+    "step240.pt": "c7bf59806df41715c70db20ffc39e9753c499610492505d39d24ec1fffef7025",
+    "step480.pt": "5137cd489083788e7a48c71959c5950e7929b8f6791f26d64d4786bf0f0e6881",
+    "step600.pt": "de53878ad2c90cbad9967dfa146d0dc636170b84cbbbda330232a20984139000",
+    "train.csv": "d9ad8370ea279881765cbb8ae80b8d713ed7a193c1ac12844e5d3b54632cf4ff"
+  },
+  "seed": 42,
+  "step4_gradients": {
+    "query_gradient": 0.0001489072310505435,
+    "support_gradient": 0.00012071017408743501
+  },
+  "updates": 600,
+  "zero_readout_at_initialization": true
+}

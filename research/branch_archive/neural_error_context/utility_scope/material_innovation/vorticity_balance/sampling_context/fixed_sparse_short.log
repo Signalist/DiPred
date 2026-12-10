@@ -1,0 +1,10 @@
+Verified exact shared physical observation sequences and target times on all panels
+native_recurrent seed 42 update 120 training MSE 0.00103626 elapsed 4.4 s
+native_recurrent seed 42 update 240 training MSE 0.00199298 elapsed 9.2 s
+native_recurrent seed 42 update 360 training MSE 0.00204033 elapsed 12.8 s
+native_parallel seed 42 update 120 training MSE 0.00103944 elapsed 1.3 s
+native_parallel seed 42 update 240 training MSE 0.00199067 elapsed 2.5 s
+native_parallel seed 42 update 360 training MSE 0.00223529 elapsed 3.8 s
+history_recurrent seed 42 update 120 training MSE 0.00104264 elapsed 3.6 s
+history_recurrent seed 42 update 240 training MSE 0.00199875 elapsed 7.3 s
+history_recurrent seed 42 update 360 training MSE 0.00218724 elapsed 11.0 s

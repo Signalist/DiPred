@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "audit_issue.py", line 35, in <module>
+    if __name__=='__main__':main()
+  File "audit_issue.py", line 32, in main
+    pred=np.load(path/'p.npy');expect=nets['vjp'].predict(x).cpu().numpy();assert np.array_equal(pred,expect)
+AssertionError

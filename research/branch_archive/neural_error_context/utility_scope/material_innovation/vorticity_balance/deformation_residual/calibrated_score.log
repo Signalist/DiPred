@@ -1,0 +1,35 @@
+          role            arm              reference  effect_pct   file_lo   file_hi
+   new_forcing    native_warp             calibrated    3.538836  1.848724  4.604005
+   new_forcing    native_warp calibrated_three_seeds    4.601635  1.732867  6.822870
+   new_forcing    native_warp          history_query    0.546432  0.157808  0.779236
+   new_forcing    native_warp         linear_tangent    0.475618 -0.138949  1.026790
+   new_forcing    native_warp             free_field   -5.276121 -7.582244 -3.333442
+   new_forcing    native_warp         strict_history   27.997411 21.717046 36.466464
+   new_forcing    native_warp                fixed_H   32.525256 26.238401 40.934616
+   new_forcing    native_warp            prior_final   30.783462 25.452937 38.391659
+   new_forcing    native_warp         ordinary_logit   35.960444 29.225707 45.010736
+   new_forcing    native_warp                 native   62.653964 57.998667 68.813571
+   new_forcing    native_warp           simple_refit   63.028047 58.295574 69.237538
+   new_forcing    native_warp                 linear   62.765939 58.146931 68.894918
+   new_forcing    native_warp              empirical   66.445126 59.418505 75.023190
+   new_forcing  history_query             calibrated    3.006134  1.346641  4.075480
+   new_forcing linear_tangent             calibrated    3.073563  1.063189  4.367427
+   new_forcing     free_field             calibrated    8.370447  5.310669 10.949431
+   new_forcing strict_history                fixed_H    6.347011  5.454272  7.540542
+sim_validation    native_warp             calibrated    2.437175 -0.625540  4.542833
+sim_validation    native_warp calibrated_three_seeds    3.974804  0.140435  7.226166
+sim_validation    native_warp          history_query   -0.298559 -0.779502  0.109694
+sim_validation    native_warp         linear_tangent   -0.026958 -0.589819  0.441819
+sim_validation    native_warp             free_field   -5.923615 -8.939442 -1.454304
+sim_validation    native_warp         strict_history   34.117082 27.359354 39.388557
+sim_validation    native_warp                fixed_H   38.692934 31.949454 44.007906
+sim_validation    native_warp            prior_final   35.473934 29.016417 40.427405
+sim_validation    native_warp         ordinary_logit   41.162540 34.842166 45.875103
+sim_validation    native_warp                 native   69.498029 62.429594 73.151321
+sim_validation    native_warp           simple_refit   69.705520 62.263388 73.495032
+sim_validation    native_warp                 linear   69.611881 62.341232 73.413297
+sim_validation    native_warp              empirical   70.665473 66.643989 74.511282
+sim_validation  history_query             calibrated    2.727922  0.309328  4.450084
+sim_validation linear_tangent             calibrated    2.463811 -0.912960  5.084039
+sim_validation     free_field             calibrated    7.891935  0.547309 12.026027
+sim_validation strict_history                fixed_H    6.964807  5.535097  8.147483

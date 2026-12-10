@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "fit_orthogonal_confidence.py", line 228, in <module>
+    run(a.parse_args().seed)
+  File "fit_orthogonal_confidence.py", line 149, in run
+    end_panel=panel(dict(x=endpoints["x"],y=endpoints["y"],refs=endpoints["refs"],rows=endpoints["rows"].to_dict("records")),Support())
+KeyError: 'x'

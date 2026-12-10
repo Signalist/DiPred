@@ -1,0 +1,11 @@
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/decompose_mixed.py", line 85, in <module>
+    run()
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/observed_gradient_frame/decompose_mixed.py", line 56, in run
+    torch.testing.assert_close(torch.from_numpy(reproduced.mse_x.to_numpy()),
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: The values for attribute 'dtype' do not match: torch.float32 != torch.float64.

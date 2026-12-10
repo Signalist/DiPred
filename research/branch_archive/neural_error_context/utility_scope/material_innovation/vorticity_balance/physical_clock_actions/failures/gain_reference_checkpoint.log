@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "score_clock_actions.py", line 83, in <module>
+    run(a.kind,a.seeds)
+  File "score_clock_actions.py", line 46, in run
+    anchor_parity(frame,fixed,"issued","expert_aligned")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/actual_predictor_transfer/score_actual_transfer.py", line 39, in anchor_parity
+    np.testing.assert_allclose(a,b,rtol=3e-5,atol=1e-8)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=3e-05, atol=1e-08
+
+Mismatched elements: 7698 / 7760 (99.2%)
+Max absolute difference: 0.00026588
+Max relative difference: 0.05368204
+ x: array([4.653013e-06, 1.688821e-05, 2.012978e-05, ..., 8.632393e-03,
+       8.713328e-03, 9.339178e-03])
+ y: array([4.601577e-06, 1.666838e-05, 2.002511e-05, ..., 8.439672e-03,
+       8.547944e-03, 9.119982e-03])

@@ -1,0 +1,76 @@
+{
+  "checkpoint_updates": [
+    128,
+    384
+  ],
+  "folds": [
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 1781,
+      "held_windows": 8,
+      "old": 28,
+      "old_group_window_exclusions": 0
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 3562,
+      "held_windows": 8,
+      "old": 24,
+      "old_group_window_exclusions": 32
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 4406,
+      "held_windows": 8,
+      "old": 24,
+      "old_group_window_exclusions": 32
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 6281,
+      "held_windows": 8,
+      "old": 24,
+      "old_group_window_exclusions": 32
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 8062,
+      "held_windows": 8,
+      "old": 28,
+      "old_group_window_exclusions": 0
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 11,
+      "held_group": 9000,
+      "held_windows": 8,
+      "old": 28,
+      "old_group_window_exclusions": 0
+    },
+    {
+      "cross_frame_exclusions": 0,
+      "current": 12,
+      "held_group": 9843,
+      "held_windows": 4,
+      "old": 24,
+      "old_group_window_exclusions": 32
+    }
+  ],
+  "held_windows": 52,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "optimizer_updates": 13440,
+  "scripts": {
+    "assess_coverage.py": "59739e6e93bf39d41f06bdfaf3d8c7afd4b0ce733667eb3e28ac4a47b0243734",
+    "coverage_data.py": "5c364354b1e14b946acc43c8d8758989af3d8581b7ab4bc83d6e20ed1def38f0",
+    "train_coverage.py": "f2a177b3d9a649035a36c2f09c2815ec4a43f7bd05a6ffa658eb6bdb8d79ed45",
+    "verify_coverage.py": "748c52b84e233eae6023ee025b56fc6bdd54574537e383b2d302af3bcd0ab9a5"
+  },
+  "seed": 42,
+  "trained_heads": 35
+}

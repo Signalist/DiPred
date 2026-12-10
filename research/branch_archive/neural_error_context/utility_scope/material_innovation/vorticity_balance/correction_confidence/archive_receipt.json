@@ -1,0 +1,815 @@
+{
+  "code": "20aba203cf96c80b2a5f46f9f72edd236036c1aafcac62d9c3b6254afa808c35",
+  "source_archive": "69b1c3e8edcf133568a96f2d0d40ca563919a8a1788455c700cdec13f63edd5d",
+  "source_motion": "fc997b029149156f9949791cbef92b0a157d7fed463fa1b7e69f88c4d23fa261",
+  "full_motion": {
+    "42": "9edd715b1befa4ecfa419924025a5be1ebda96f1ebc1b5dce2594f49c715e69b",
+    "7": "9223803e519c2a473e9928042761be35eeaddde56c3dd67c6ac9891b99924ec2",
+    "109": "574ce7db292c79cfe3e00b769e0d77abd9cbfc3faf7c9793a2aa323e4b90b029"
+  },
+  "group_registry": "bfe716f50f0141037c63c80d26ae1a92c1577840f8e0f1b2633c26e282570fd7",
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "folds": {
+    "support": {
+      "42": {
+        "1": {
+          "weights": {
+            "360": "d15858968f7b62ae9477bc24bf48c3f04efb97065c46638896a2ea1afd1055a8",
+            "600": "a20d607754f868a48035cd46665ade274c60ce39d01eef5b89fc8f65d63646ae"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 3.32308845827356e-05,
+            "initial_grad": 8.310852535942104e-06,
+            "input_grad": 0.006104171741753817
+          },
+          "train_seconds": 10.494056575000286,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "6a83802f53835cd082c9187b2ae626cd282ea12c8d46349de0b43c9f43a55730",
+          "motion_scale": {}
+        },
+        "2": {
+          "weights": {
+            "360": "13134e56bc305f41581ccea91da2e67f477269b3ee0c62ad4659070e1f917729",
+            "600": "d835a70c9ef2076f3f2c4792a2cbbdad4b19cb76e81b3f03b1836fad999d84e6"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 2.234645580756478e-05,
+            "initial_grad": 4.512399300438119e-06,
+            "input_grad": 0.0027383030392229557
+          },
+          "train_seconds": 8.84142423979938,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "5047e067182cfa3aa2b1879bd846fb12a114c3ad35b13d0e72e96ecac316040c",
+          "motion_scale": {}
+        },
+        "3": {
+          "weights": {
+            "360": "0cc0804e8f26d0efbb1d83c6c879911a28b33379be5580f0cd9159acc2f86215",
+            "600": "b9b83e90c2f6c8e65c35df9934e3b7d3b32489199c8c569736ec26149598f3bc"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.4734120668435935e-05,
+            "initial_grad": 4.2746537474158686e-06,
+            "input_grad": 0.002072898205369711
+          },
+          "train_seconds": 8.85666441731155,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "f3e8559ca95c0a0880fde96e960d09beb809c08cfd51d240a8ba7db67dd48e34",
+          "motion_scale": {}
+        },
+        "4": {
+          "weights": {
+            "360": "e65e3e0d606fe6c0a0b7e5604a756d385fc71477d34de0360fd93193b6f24ff1",
+            "600": "c85b10145e151c76158b49aae5f72c330fdeaf6073a7a910298a84d95fb73b35"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 9.426368706044741e-06,
+            "initial_grad": 2.1324854060367215e-06,
+            "input_grad": 0.00363753829151392
+          },
+          "train_seconds": 10.169749272987247,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "f43fe6105be17f2a253855811f51492cef83ac43e1195708c33d09c76cfc9697",
+          "motion_scale": {}
+        }
+      },
+      "7": {
+        "1": {
+          "weights": {
+            "360": "0288e656423032830231c821e5c6a55aec5617afc39f5b0317e4006c866088be",
+            "600": "5d1dbf596be21acf073aa2c19e921fa8b4efdf5da6d577b8ee1edd017d97eb51"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.1708721103786957e-05,
+            "initial_grad": 2.9812517823302187e-06,
+            "input_grad": 0.001219657831825316
+          },
+          "train_seconds": 8.868066139519215,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "87ed9f5946be27770a2657facf001e8f09edc2e238bb0a8831e056fdac520ee6",
+          "motion_scale": {}
+        },
+        "2": {
+          "weights": {
+            "360": "3d662700d7c63ca7e22b1960e9ca3b36f30029110983c1fc7785a743f1e0e2f6",
+            "600": "b1604b1566a34f37c442e5e952b4041083356c29152ed5b5a65f1fec035df70f"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.0571878192422446e-05,
+            "initial_grad": 2.960375240945723e-06,
+            "input_grad": 0.001659930101595819
+          },
+          "train_seconds": 8.907565234228969,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "60c5fb137cc0195fc31131faaa59b768deee80710cc9692a52e9d810038d554a",
+          "motion_scale": {}
+        },
+        "3": {
+          "weights": {
+            "360": "9096d741e6fd1a377d44ffa29d64589a82f275ee4d77a74561e2551aa31b4192",
+            "600": "652c52bb59de8255d35135278cc60bdb43f76005a53ebc3bbde67c3fbab03092"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.4636192645411938e-05,
+            "initial_grad": 2.5817710138653638e-06,
+            "input_grad": 0.00286372983828187
+          },
+          "train_seconds": 9.272736378014088,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "64c2556df357d308a6fc6b5bedbd9e01158601e7f005ec8106c4eac3b48a9f5d",
+          "motion_scale": {}
+        },
+        "4": {
+          "weights": {
+            "360": "5dff4abda67f52d3950029516f71b63d5911a780a3774528fa743dff128e7bbd",
+            "600": "6c25df638f6ac66f94a1b2ab3f8f27ef2ec40e92d5c45bf7ff9226a5dd1ecae9"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 9.120663889916614e-06,
+            "initial_grad": 2.6955099201586563e-06,
+            "input_grad": 0.0014978150138631463
+          },
+          "train_seconds": 9.71750825457275,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "1963be11db82442549ce763bab166952f1e0b4e309010f0383d573a170a4a135",
+          "motion_scale": {}
+        }
+      },
+      "109": {
+        "1": {
+          "weights": {
+            "360": "c888a5abb21bf515621b04633ae644c09a1a565ebcc197b224478e59e12600f6",
+            "600": "a880898c7b6c4e955cdbcba9c3f88707a43a178a79384b16186c37782f3af106"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.6050511476350948e-05,
+            "initial_grad": 4.135204108024482e-06,
+            "input_grad": 0.002055318793281913
+          },
+          "train_seconds": 8.895543662831187,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "1a51c5cbb09898107d7fb724673f8313673271133f3a867f6cdf7cb4e2048c2b",
+          "motion_scale": {}
+        },
+        "2": {
+          "weights": {
+            "360": "f6b4f3d013ddfcd01bc70b2bb675d74a0ca203a7455a17429014e9c38ef6638d",
+            "600": "f2619e33dc1cc06d4da87097394a1b7fbc054c633154c0d7afbd4296dc168d4a"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.769372283888515e-05,
+            "initial_grad": 3.298483534308616e-06,
+            "input_grad": 0.002399398246780038
+          },
+          "train_seconds": 9.178559111431241,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "1f6c192b397282b47e44ef015dee92bb232eca64abd1f77a997a18f0316b9a93",
+          "motion_scale": {}
+        },
+        "3": {
+          "weights": {
+            "360": "965159583b95f8e0cf42f05844a4fa430e699e81dd898a88d627527aedae6ee4",
+            "600": "4193e29159dba678ca3d54b35b864a5f179ec76c77fff5b3e18ff73441a6d6f7"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.1339315278746653e-05,
+            "initial_grad": 4.2130163819820154e-06,
+            "input_grad": 0.0014918126398697495
+          },
+          "train_seconds": 10.430138541385531,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "aa4292f265efd7686c93d4af9503db05d788c81f94074762dd11c7694a675f48",
+          "motion_scale": {}
+        },
+        "4": {
+          "weights": {
+            "360": "728f67b6acb85fab81bfdbf4a54ef17e038e2ec1cbe170a9f077f5d06e2816d4",
+            "600": "b5680698b1300b42cd5a36cda09968bfd22d97f2f6c01cd4bd19db58906b7cfb"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.4581612958863843e-05,
+            "initial_grad": 2.179968078053207e-06,
+            "input_grad": 0.002001953311264515
+          },
+          "train_seconds": 8.859538841992617,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "fafe88329afc2df81a6815f157f1deb721baca429532ea518cf759edb38e6add",
+          "motion_scale": {}
+        }
+      }
+    },
+    "pure_motion": {
+      "42": {
+        "1": {
+          "weights": {
+            "360": "6f413fb288045eb9ffab7bcf784b57308998bf50a5ab01d2b02a0f1c9c5af09b",
+            "600": "66642473dc59c6013a6ecddc12766df775f516e45a3bc1c0910e315321e2ffd7"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 3.330298204673454e-05,
+            "initial_grad": 8.18815351522062e-06,
+            "input_grad": 0.006133482325822115
+          },
+          "train_seconds": 8.865754520520568,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "6a83802f53835cd082c9187b2ae626cd282ea12c8d46349de0b43c9f43a55730",
+          "motion_scale": {
+            "1": 1.3759570121765137,
+            "2": 1.2610653638839722
+          }
+        },
+        "2": {
+          "weights": {
+            "360": "711f3b9ffd3ab8f610ae737ce96d5447507d5717e0aac6a9a1576c0d63548ebc",
+            "600": "78513584548dfce70a02f29bc40792d75dbd7b064548a5edf4fdf761f642a796"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 2.203586518589873e-05,
+            "initial_grad": 4.538384928309824e-06,
+            "input_grad": 0.0024090330116450787
+          },
+          "train_seconds": 10.242253620177507,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "5047e067182cfa3aa2b1879bd846fb12a114c3ad35b13d0e72e96ecac316040c",
+          "motion_scale": {
+            "1": 1.3632389307022095,
+            "2": 1.25171959400177
+          }
+        },
+        "3": {
+          "weights": {
+            "360": "262f5d78abc65aa2846d134e722900b682b09b613fffa6836d6d526414151bda",
+            "600": "279a49538d982f4bfecd4121fab76eb68ca8c636dde5d5054043fff259e3e8ad"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.4736803677806165e-05,
+            "initial_grad": 3.0346943731274223e-06,
+            "input_grad": 0.0022697553504258394
+          },
+          "train_seconds": 8.830929856747389,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "f3e8559ca95c0a0880fde96e960d09beb809c08cfd51d240a8ba7db67dd48e34",
+          "motion_scale": {
+            "1": 1.4914946556091309,
+            "2": 1.307312250137329
+          }
+        },
+        "4": {
+          "weights": {
+            "360": "8deb9567eaa700061657d57b034c546e0d1dba184c3e8b105aabcd33d5ef7c7e",
+            "600": "98212cbfe6faaf6e7c0a73421ceb4df5286eb3ca173184c5c3ba66ea59d95c64"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 9.342542398371734e-06,
+            "initial_grad": 2.1147832285350887e-06,
+            "input_grad": 0.003702982794493437
+          },
+          "train_seconds": 8.888082770630717,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "f43fe6105be17f2a253855811f51492cef83ac43e1195708c33d09c76cfc9697",
+          "motion_scale": {
+            "1": 1.3746562004089355,
+            "2": 1.2602938413619995
+          }
+        }
+      },
+      "7": {
+        "1": {
+          "weights": {
+            "360": "bf98ee678770aac3707d07b41d8884c155832c0cf12d332a8acc1a2764e14161",
+            "600": "3bd7593dc585338e26730e49b521d253151d625503fef7924f0f81a88149951a"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.2083879482815973e-05,
+            "initial_grad": 2.9074205940560205e-06,
+            "input_grad": 0.0012459984282031655
+          },
+          "train_seconds": 10.189762027934194,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "87ed9f5946be27770a2657facf001e8f09edc2e238bb0a8831e056fdac520ee6",
+          "motion_scale": {
+            "1": 1.3759570121765137,
+            "2": 1.2610653638839722
+          }
+        },
+        "2": {
+          "weights": {
+            "360": "917313ed5899c529a17cf8b1c213ea043d9bca124c55f60f1cbbd7bcafad4752",
+            "600": "f23391c69178abb03b1378067cb00998b5a2ca296462410d656063f32fb8c09f"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.065674405253958e-05,
+            "initial_grad": 2.8188283067720477e-06,
+            "input_grad": 0.0016406513750553131
+          },
+          "train_seconds": 9.065653845667839,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "60c5fb137cc0195fc31131faaa59b768deee80710cc9692a52e9d810038d554a",
+          "motion_scale": {
+            "1": 1.3632389307022095,
+            "2": 1.25171959400177
+          }
+        },
+        "3": {
+          "weights": {
+            "360": "de3c379273597281676cf4fbe8a259de8997e3b8bbfb33f54bc8cf01fefa0e82",
+            "600": "f770a6e77ff0132cc2dcc0e5654e1e81cd6c28aa341c8effe5165d9a953083a5"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.3860134458809625e-05,
+            "initial_grad": 2.433493818898569e-06,
+            "input_grad": 0.0026870816946029663
+          },
+          "train_seconds": 8.955227313563228,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "64c2556df357d308a6fc6b5bedbd9e01158601e7f005ec8106c4eac3b48a9f5d",
+          "motion_scale": {
+            "1": 1.4914946556091309,
+            "2": 1.307312250137329
+          }
+        },
+        "4": {
+          "weights": {
+            "360": "692666d793c8943c974a1257d59553727149ddde86dc9098350518007e8f2360",
+            "600": "c6b4375e8e5d4483bfe8271c18acc8b954350d11d596a1d11d3407322e727263"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 9.365682672068942e-06,
+            "initial_grad": 2.912589707193547e-06,
+            "input_grad": 0.0015896973200142384
+          },
+          "train_seconds": 10.210335992276669,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "1963be11db82442549ce763bab166952f1e0b4e309010f0383d573a170a4a135",
+          "motion_scale": {
+            "1": 1.3746562004089355,
+            "2": 1.2602938413619995
+          }
+        }
+      },
+      "109": {
+        "1": {
+          "weights": {
+            "360": "0b57f92cb5b76f604140f23573d61b0d6c77a6d0ff3e8a4fe0e65ceda06a539f",
+            "600": "116513c2f66514467b4d2b53004f6e0295522791ac15f4f5e7491a9e59296e55"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.6883324860827997e-05,
+            "initial_grad": 4.009604708699044e-06,
+            "input_grad": 0.0019956922624260187
+          },
+          "train_seconds": 8.91981646232307,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            3562,
+            4406,
+            5343,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            2625,
+            6281
+          ],
+          "draws": "1a51c5cbb09898107d7fb724673f8313673271133f3a867f6cdf7cb4e2048c2b",
+          "motion_scale": {
+            "1": 1.3759570121765137,
+            "2": 1.2610653638839722
+          }
+        },
+        "2": {
+          "weights": {
+            "360": "ba58dc9a560bbd73deeed28f9173dc127929e42a7ac9b9b998554b2b0b3eaa08",
+            "600": "53bb576ecf74ca5d057eaf988439fce56016b0dc2d4b176070653dbcf349e636"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.7832990124588832e-05,
+            "initial_grad": 3.684270041048876e-06,
+            "input_grad": 0.002298106672242284
+          },
+          "train_seconds": 8.987424017861485,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            4406,
+            5343,
+            6281,
+            9843
+          ],
+          "held_groups": [
+            3562,
+            7125
+          ],
+          "draws": "1f6c192b397282b47e44ef015dee92bb232eca64abd1f77a997a18f0316b9a93",
+          "motion_scale": {
+            "1": 1.3632389307022095,
+            "2": 1.25171959400177
+          }
+        },
+        "3": {
+          "weights": {
+            "360": "bc44b3e04c0aacfc6ee1615cb0328854a184b0e2fca0a8db8cbbd87cc5a77839",
+            "600": "69a6d9df81ebcafdb0645944b8a81b2778d0b53001854d1f6f6ca2f4c285e794"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.163998695119517e-05,
+            "initial_grad": 4.308790266804863e-06,
+            "input_grad": 0.001512253424152732
+          },
+          "train_seconds": 10.419950207695365,
+          "fit_files": 20,
+          "held_files": 8,
+          "fit_groups": [
+            2625,
+            3562,
+            5343,
+            6281,
+            7125
+          ],
+          "held_groups": [
+            4406,
+            9843
+          ],
+          "draws": "aa4292f265efd7686c93d4af9503db05d788c81f94074762dd11c7694a675f48",
+          "motion_scale": {
+            "1": 1.4914946556091309,
+            "2": 1.307312250137329
+          }
+        },
+        "4": {
+          "weights": {
+            "360": "60ec88ba0477dbc928c954d482d482cad649a5ad3255c2abc0d0a3fa385d62e8",
+            "600": "3c9dc6f5bcaa051e9a483eb7679075967b5f6d124d2e99edae22f0d2ee78fcce"
+          },
+          "params": 29918,
+          "zero_start": true,
+          "step4_gradient": {
+            "state_grad": 1.435395097360015e-05,
+            "initial_grad": 2.1113316961418604e-06,
+            "input_grad": 0.0020030299201607704
+          },
+          "train_seconds": 9.027357384562492,
+          "fit_files": 24,
+          "held_files": 4,
+          "fit_groups": [
+            2625,
+            3562,
+            4406,
+            6281,
+            7125,
+            9843
+          ],
+          "held_groups": [
+            5343
+          ],
+          "draws": "fafe88329afc2df81a6815f157f1deb721baca429532ea518cf759edb38e6add",
+          "motion_scale": {
+            "1": 1.3746562004089355,
+            "2": 1.2602938413619995
+          }
+        }
+      }
+    }
+  },
+  "caches": {
+    "fit": {
+      "windows": 224,
+      "files": 28,
+      "tensors": [
+        "support_42",
+        "support_42_oof",
+        "support_7",
+        "support_7_oof",
+        "support_109",
+        "support_109_oof",
+        "pure_motion_42",
+        "pure_motion_42_oof",
+        "pure_motion_7",
+        "pure_motion_7_oof",
+        "pure_motion_109",
+        "pure_motion_109_oof"
+      ],
+      "sha256": "173df97a9cce5b5572f871deb4a24bc0e05cc0246c244c2822f8602209f0a190"
+    },
+    "source_held": {
+      "windows": 48,
+      "files": 6,
+      "tensors": [
+        "support_42",
+        "support_7",
+        "support_109",
+        "pure_motion_42",
+        "pure_motion_7",
+        "pure_motion_109"
+      ],
+      "sha256": "6223d98edfd3d54ac316a1676d3ad4aae60736ba793130820e9139a5ad99fed4"
+    },
+    "registered_replay": {
+      "windows": 36,
+      "files": 9,
+      "tensors": [
+        "support_42",
+        "support_7",
+        "support_109",
+        "pure_motion_42",
+        "pure_motion_7",
+        "pure_motion_109"
+      ],
+      "sha256": "3ca86e28d4c34a2cf06b38dd481a0dae3a6725783f4b87e906f0f2aaae79411b"
+    }
+  },
+  "new_native_calls": 0,
+  "independent_confirmation_opened": 0
+}

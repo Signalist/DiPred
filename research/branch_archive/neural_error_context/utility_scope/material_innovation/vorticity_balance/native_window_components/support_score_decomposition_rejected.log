@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "observed_support_control.py", line 153, in <module>
+    score(opt.seeds)
+  File "observed_support_control.py", line 121, in score
+    checks[str(seed)] = exact(p,s)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/piv_signed_utility/score_signed_state.py", line 33, in exact
+    assert not p.isna().any().any()
+AssertionError

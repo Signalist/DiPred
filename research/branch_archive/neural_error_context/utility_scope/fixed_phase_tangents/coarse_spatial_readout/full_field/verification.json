@@ -1,0 +1,46 @@
+{
+  "figures": 24,
+  "lineage": {
+    "current_hold_files": 13,
+    "current_hold_windows": 52,
+    "exact_full_input_overlap": 0,
+    "exact_full_target_overlap": 0,
+    "source_files": 28,
+    "source_windows": 224
+  },
+  "matched_heads": 27,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "optimizer_updates": 10368,
+  "scripts": {
+    "compare_full_field.py": "794b5ef9a75ed26d22c00f9322c2351152aaa5eccedcc4a74653885b6eb21548",
+    "decompose_field_gain.py": "6ca637edaccb61b947f4c79cbbd622b1e17009708b27f215c8042839c3a8d79a",
+    "field_data.py": "3e0b693a0dc3c0c3221c0109e7206eb9d65f6d2b2311f25896b2d43523c61c54",
+    "issue_full_field.py": "cde3e7703a260ad251b80d67e9b1cb479ba0ba02a40c00c24d619f7d7cb57f0e",
+    "native_access.py": "c07635ceeab0c46f5120567f4b1cf690463d43107176e432a6ee520c6a3d5d40",
+    "spatial_model.py": "103fdf464f6d853ce99a83e3bbfdad7bcb88bb55dbce04753dd0b24875c7cc3a",
+    "state_credit.py": "6424d083f9a684c29465262692b8e59a62a07279663a14bf3f9a7b32fdc392c7",
+    "train_full_field.py": "ab32984e59a7771044d7618dc7acdaed0a5f573b1ce5917bed9ebae924309ed6",
+    "verify_full_field.py": "be19d6334e4cb632c99b07c7b74d75f33e63170007ed73b5e4e96c5cc125e92d"
+  },
+  "seeds": [
+    42,
+    7,
+    109
+  ],
+  "target_free_issue": [
+    {
+      "arm": "signed_recurrent",
+      "cached_field_single_window_ms": 47.63721115887165,
+      "lead_parity_max_mse_error": 5.103997899238294e-12,
+      "native_input_provided": true
+    },
+    {
+      "arm": "history_nonrecurrent",
+      "cached_field_single_window_ms": 41.39667935669422,
+      "lead_parity_max_mse_error": 3.5308665035814132e-12,
+      "native_input_provided": false
+    }
+  ],
+  "trainable_parameters": 23080
+}

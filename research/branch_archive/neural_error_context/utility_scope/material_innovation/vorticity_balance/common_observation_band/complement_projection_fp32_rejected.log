@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Traceback (most recent call last):
+  File "fit_complement.py", line 200, in <module>
+    run(args.seed,args.roles,args.arms,args.smoke)
+  File "fit_complement.py", line 160, in run
+    fit(out,source,base,truth,order[:5],arm,cutoff,seed,None,held,True)
+  File "fit_complement.py", line 83, in fit
+    assert ratio < 5e-6, ratio
+AssertionError: 9.234216850018129e-05

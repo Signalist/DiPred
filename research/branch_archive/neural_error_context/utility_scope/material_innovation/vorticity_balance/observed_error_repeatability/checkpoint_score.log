@@ -1,0 +1,20 @@
+causal              scope  checkpoint              arm        reference  effect_pct    file_lo   file_hi
+original_endpoints         160 learned_unscaled    full_ensemble   -1.773848  -4.085479  0.300035
+original_endpoints         160   source_rescale    full_ensemble   -3.545247  -6.610731 -0.927366
+original_endpoints         160   source_rescale learned_unscaled   -1.742745  -2.487465 -1.155039
+original_endpoints         480 learned_unscaled    full_ensemble   -7.983148 -13.296448 -4.269001
+original_endpoints         480   source_rescale    full_ensemble   -8.345447 -13.853603 -4.393442
+original_endpoints         480   source_rescale learned_unscaled   -0.333777  -0.596883 -0.076883
+truth_only              scope  checkpoint                     arm        reference  effect_pct   file_lo   file_hi
+original_endpoints         160 true_positive_amplitude    full_ensemble    6.918361  4.885042  8.844152
+original_endpoints         160 true_positive_amplitude learned_unscaled    8.541995  7.819078  9.417022
+original_endpoints         160  true_sign_fixed_energy    full_ensemble    7.319807  6.524350  7.950969
+original_endpoints         160  true_sign_fixed_energy learned_unscaled    8.934531  7.475699 10.530802
+original_endpoints         160 true_sign_and_amplitude    full_ensemble   12.094932 10.912790 13.051822
+original_endpoints         160 true_sign_and_amplitude learned_unscaled   13.626723 12.406615 15.030703
+original_endpoints         480 true_positive_amplitude    full_ensemble    9.109335  6.179344 11.740512
+original_endpoints         480 true_positive_amplitude learned_unscaled   15.829372 13.437020 18.483191
+original_endpoints         480  true_sign_fixed_energy    full_ensemble    7.669286  5.384065  9.124301
+original_endpoints         480  true_sign_fixed_energy learned_unscaled   14.494323 11.775858 17.538775
+original_endpoints         480 true_sign_and_amplitude    full_ensemble   14.883100 12.585100 16.622648
+original_endpoints         480 true_sign_and_amplitude learned_unscaled   21.175319 18.421875 24.250930

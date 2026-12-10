@@ -1,0 +1,5 @@
+# Frozen source heads for independent evaluation
+
+Add this directory to the Python import path and load FrozenHeads from frozen_heads.py. Given physical X, the seven predicted fields from reverse_observer.issued.Library, and both previously computed affine centers, call heads.from_centers(x,fields,affine,hist_affine). It returns time, direct, time_history and warp. These four heads make no backbone calls and have 28,660 parameters each. Three read expanded_affine_42_1200. The independent X-only head exclusively reads the first four x-generated library fields and expanded_hist_affine_42_1200. Standalone issue_phase.py issues one native trajectory for each full forecast, while its X-only mode can forecast from observed velocities alone.
+
+freeze_900.json identifies code, source role manifests, four selected weights and centers. freeze_900_audit.json checks both components and all 20 framewise physical MSEs against the training receipts for the first two original validation windows, using an independent restoration and shared center computation.

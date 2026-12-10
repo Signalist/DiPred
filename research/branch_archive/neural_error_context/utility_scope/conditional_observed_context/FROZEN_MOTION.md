@@ -1,0 +1,5 @@
+# Follow-up with an identical frozen motion point
+
+At 480 jointly fitted updates, matching and removing the odd response give different answers across the two heat-convection panels. Joint training allows the base heads to end at different point forecasts. Freeze the same existing strict motion point for all arms. Fit only the sign response against the physical 20-frame residual at that point. Keep the actual, spatially displaced and parity-matched support arms. The frozen reference is evaluated with no response.
+
+Use the existing seed 42 and 240 matched source draws from the corresponding point fit. Preserve the same source risk normalization and the same response width as the earlier three-seed comparison. Score all registered development groups and the historical shear transfer, by original file. Compare both whole-window and zero-mean dynamic error. Proceed to additional seeds or budget if both matched controls and the frozen motion point are exceeded, with no deterioration versus the preceding strong forecast on the activity panel. This first pass isolates the incremental signal at a frozen receiver.

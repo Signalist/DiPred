@@ -1,0 +1,63 @@
+{
+  "smoothmax_gradient_max": 1.3877787807814457e-17,
+  "initial_weight_max_error": 0.0,
+  "families": {
+    "clean_shear_flow_reference.json": {
+      "active": [
+        "source",
+        "numerical_cylinder",
+        "numerical_controlled_cylinder",
+        "numerical_foil",
+        "numerical_fsi",
+        "rayleigh_benard"
+      ],
+      "group_scales_positive": true
+    },
+    "clean_rayleigh_benard_reference.json": {
+      "active": [
+        "source",
+        "numerical_cylinder",
+        "numerical_controlled_cylinder",
+        "numerical_foil",
+        "numerical_fsi",
+        "shear_flow"
+      ],
+      "group_scales_positive": true
+    },
+    "clean_numerical_fsi_reference.json": {
+      "active": [
+        "source",
+        "numerical_cylinder",
+        "numerical_controlled_cylinder",
+        "numerical_foil",
+        "shear_flow",
+        "rayleigh_benard"
+      ],
+      "group_scales_positive": true
+    },
+    "clean_all_reference.json": {
+      "active": [
+        "source",
+        "numerical_cylinder",
+        "numerical_controlled_cylinder",
+        "numerical_foil",
+        "numerical_fsi",
+        "shear_flow",
+        "rayleigh_benard"
+      ],
+      "group_scales_positive": true
+    },
+    "issued_all_reference.json": {
+      "active": [
+        "source",
+        "numerical_cylinder",
+        "numerical_controlled_cylinder",
+        "numerical_foil",
+        "numerical_fsi",
+        "shear_flow",
+        "rayleigh_benard"
+      ],
+      "group_scales_positive": true
+    }
+  }
+}

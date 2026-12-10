@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "operating_data.py", line 220, in <module>
+    extract(role)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "operating_data.py", line 200, in extract
+    run = net.record(*[t.cuda() for t in tensors], diagnostics=role in VALID)
+  File "operating_data.py", line 151, in record
+    dims[tag] = torch.cat((actions, proportions.flatten(1,-2).mean(1)[...,None]),-1)
+RuntimeError: Tensors must have same number of dimensions: got 4 and 3

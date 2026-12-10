@@ -1,0 +1,7 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+          arm        file  rate  fold  denoises  elapsed_ms  history_rms_m_s  native_rms_m_s  forecast_rms_m_s
+ local_native 1781_0.6.h5     1     0         4  659.036079         0.000004        0.000002          0.000004
+ local_native 1781_0.6.h5     2     0         4  145.393329         0.000004        0.000002          0.000004
+local_history 1781_0.6.h5     1     0         0  141.475126         0.000004             NaN          0.000004
+local_history 1781_0.6.h5     2     0         0  158.427453         0.000004             NaN          0.000004

@@ -1,0 +1,3 @@
+# Match the training-budget sensitivity of the stage screen
+
+For the 900-step seed-42 source screen, the stage correction is 1.29% worse than the final-only correction and close to the last-stage and displaced-stage models. Both training curves continue to change late. Repeat all five fixed-history arms at 1,800 steps with the original seed, identical fit data and unchanged selection metric. This separates budget effects from evidence for the intermediate maps. The additive experiment is separate and still starts at the preregistered 900-step final-only endpoint. No new source or prospective labels are used.

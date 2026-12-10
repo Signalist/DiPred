@@ -1,0 +1,40 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "fit_forecast_stress.py", line 286, in <module>
+    run(args.role, args.seed, args.smoke, args.steps)
+  File "fit_forecast_stress.py", line 218, in run
+    batches = registered_batches((order + order)[:limit], metadata, 7907 + seed + fold)
+  File "fit_forecast_stress.py", line 101, in registered_batches
+    front, back = pairs(meta.iloc[ids])
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/issued_forecast_stress/forecast_stress.py", line 26, in pairs
+    lookup = meta.assign(row=np.arange(len(meta))).pivot(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/util/_decorators.py", line 331, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 8564, in pivot
+    return pivot(self, index=index, columns=columns, values=values)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/util/_decorators.py", line 331, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/pivot.py", line 540, in pivot
+    return indexed.unstack(columns_listlike)  # type: ignore[arg-type]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/series.py", line 4455, in unstack
+    return unstack(self, level, fill_value)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/reshape.py", line 489, in unstack
+    unstacker = _Unstacker(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/reshape.py", line 137, in __init__
+    self._make_selectors()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/reshape.py", line 189, in _make_selectors
+    raise ValueError("Index contains duplicate entries, cannot reshape")
+ValueError: Index contains duplicate entries, cannot reshape

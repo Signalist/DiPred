@@ -1,0 +1,30 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+strong numerical centre fold 0
+strong numerical centre fold 1
+strong numerical centre fold 2
+   domain  metric           arm      reference    effect_pct       file_lo       file_hi
+ measured     mse bidirectional         causal -7.581951e-01 -1.599211e+00  1.125254e-01
+ measured     mse bidirectional       parallel -1.640888e+00 -1.947077e+00 -1.230928e+00
+ measured     mse bidirectional    zero_native -5.605793e-01 -1.330546e+00  3.218358e-01
+ measured     mse bidirectional    frozen_mean -4.544727e+00 -5.763524e+00 -2.986307e+00
+ measured     mse bidirectional           full  2.554613e+01  2.082974e+01  2.995792e+01
+ measured     mse   frozen_mean frozen_history  9.714241e-01  6.978785e-01  1.257179e+00
+ measured dynamic bidirectional         causal -1.120701e+00 -2.343663e+00  1.694791e-01
+ measured dynamic bidirectional       parallel -2.435625e+00 -2.821130e+00 -1.871179e+00
+ measured dynamic bidirectional    zero_native -8.278254e-01 -1.985189e+00  4.726237e-01
+ measured dynamic bidirectional    frozen_mean -6.840546e+00 -8.561401e+00 -4.612711e+00
+ measured dynamic bidirectional           full  2.265492e+01  1.749199e+01  2.729668e+01
+ measured dynamic   frozen_mean frozen_history  1.550277e-08 -1.757907e-08  5.002146e-08
+numerical     mse bidirectional         causal -6.091507e-01 -1.292474e+00  2.108681e-01
+numerical     mse bidirectional       parallel -9.455074e-01 -1.657467e+00 -2.761479e-01
+numerical     mse bidirectional    zero_native -2.304548e-02 -9.037925e-01  1.066520e+00
+numerical     mse bidirectional    frozen_mean -7.150275e+00 -1.230011e+01 -2.262017e+00
+numerical     mse bidirectional           full -1.184048e+02 -1.622111e+02 -9.268467e+01
+numerical     mse   frozen_mean frozen_history  4.915501e+01  4.320460e+01  5.387054e+01
+numerical dynamic bidirectional         causal -1.343982e+00 -2.641587e+00  5.309939e-01
+numerical dynamic bidirectional       parallel -2.094540e+00 -4.074084e+00 -5.683039e-01
+numerical dynamic bidirectional    zero_native -5.049066e-02 -2.198066e+00  2.094876e+00
+numerical dynamic bidirectional    frozen_mean -1.711839e+01 -3.022397e+01 -5.713498e+00
+numerical dynamic bidirectional           full -2.739855e+01 -4.182199e+01 -1.549064e+01
+numerical dynamic   frozen_mean frozen_history  6.978786e+01  6.454781e+01  7.520449e+01

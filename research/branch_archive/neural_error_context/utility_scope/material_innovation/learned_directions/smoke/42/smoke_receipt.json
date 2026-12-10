@@ -1,0 +1,82 @@
+[
+  {
+    "exact_initial": true,
+    "step3_history_grad": 0.012173481285572052,
+    "step3_basis_grad": 0.00857528205960989,
+    "arm": "native_basis",
+    "params": 19958,
+    "weights": {
+      "56": "f8806576eb30f993bf5315f36b1a03d6f62088d50b31bd00bb829dea1e410ede"
+    },
+    "updates": 56,
+    "draws_sha256": "c9f897b489b32e896bbbfaeb01fea3b669cedd7f3c6b8c9bf25881f9fb66625f",
+    "presentations": 224,
+    "seconds": 0.9340986106544733,
+    "truth_and_anchor_nan_invariant_inputs": true,
+    "native_nan_invariant": false
+  },
+  {
+    "exact_initial": true,
+    "step3_history_grad": 0.011761467903852463,
+    "step3_basis_grad": 0.005443399306386709,
+    "arm": "history_basis",
+    "params": 19958,
+    "weights": {
+      "56": "47b47a8b011cc5d45572255082a08efe8d5d6522204a3c5cabd6ba699887ae70"
+    },
+    "updates": 56,
+    "draws_sha256": "c9f897b489b32e896bbbfaeb01fea3b669cedd7f3c6b8c9bf25881f9fb66625f",
+    "presentations": 224,
+    "seconds": 0.7176351696252823,
+    "truth_and_anchor_nan_invariant_inputs": true,
+    "native_nan_invariant": true
+  },
+  {
+    "exact_initial": true,
+    "step3_history_grad": 0.011628116481006145,
+    "step3_basis_grad": 0.004254503175616264,
+    "arm": "displaced_basis",
+    "params": 19958,
+    "weights": {
+      "56": "aa3c18ae46cac06a35d4058d80c4799246e651831a982b3f8485929bcfc919fb"
+    },
+    "updates": 56,
+    "draws_sha256": "c9f897b489b32e896bbbfaeb01fea3b669cedd7f3c6b8c9bf25881f9fb66625f",
+    "presentations": 224,
+    "seconds": 0.7254886273294687,
+    "truth_and_anchor_nan_invariant_inputs": true,
+    "native_nan_invariant": false
+  },
+  {
+    "exact_initial": true,
+    "step3_history_grad": 0.012873013503849506,
+    "step3_basis_grad": 0.009020104072988033,
+    "arm": "direct_field",
+    "params": 19958,
+    "weights": {
+      "56": "0ac14272c17962c453e1868487f04cb45988caad0a7b68e9086ec62362f8c660"
+    },
+    "updates": 56,
+    "draws_sha256": "c9f897b489b32e896bbbfaeb01fea3b669cedd7f3c6b8c9bf25881f9fb66625f",
+    "presentations": 224,
+    "seconds": 0.736730694770813,
+    "truth_and_anchor_nan_invariant_inputs": true,
+    "native_nan_invariant": false
+  },
+  {
+    "exact_initial": true,
+    "step3_history_grad": 0.0017588669434189796,
+    "step3_basis_grad": 0.0006145508377812803,
+    "arm": "native_point",
+    "params": 19958,
+    "weights": {
+      "56": "7be537068a1498ef285bcd238c084941a22decf79d3ea85d33a95be13b597ad8"
+    },
+    "updates": 56,
+    "draws_sha256": "c9f897b489b32e896bbbfaeb01fea3b669cedd7f3c6b8c9bf25881f9fb66625f",
+    "presentations": 224,
+    "seconds": 0.6956117674708366,
+    "truth_and_anchor_nan_invariant_inputs": true,
+    "native_nan_invariant": false
+  }
+]

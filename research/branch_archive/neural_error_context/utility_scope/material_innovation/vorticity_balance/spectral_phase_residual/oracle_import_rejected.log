@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "phase_oracle.py", line 9, in <module>
+    from issue_centres import OUTPUT as ARCHIVE
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/residual_smoothing/issue_centres.py", line 10, in <module>
+    from acquire import fingerprint,save
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/controlled_transfer/acquire.py", line 17, in <module>
+    from fit_material import base_key, inputs, model_from, output, set_device
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/fit_material.py", line 15, in <module>
+    from fit_modal import schedule
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/activity_transitions/fit_modal.py", line 12, in <module>
+    from dense_hindcast import sample_scale, support_error
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/signed_residual_estimability/dense_hindcast.py", line 16, in <module>
+    from estimability_data import CENTRES, HERE, Support, role_identity
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/signed_residual_estimability/estimability_data.py", line 9, in <module>
+    from history_basis import HISTORY_LIBRARY, geometry
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/true_history_control/history_basis.py", line 17, in <module>
+    from lead_data import local_tokens
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/lead_conditioned/lead_data.py", line 13, in <module>
+    from phase_data import identity as phase_identity, reports
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/spectral_phase_residual/phase_data.py", line 6, in <module>
+    from acquire import fingerprint
+ImportError: cannot import name 'fingerprint' from partially initialized module 'acquire' (most likely due to a circular import) (/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/controlled_transfer/acquire.py)

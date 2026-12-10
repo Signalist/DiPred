@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "verify_package.py", line 108, in <module>
+    main()
+  File "verify_package.py", line 91, in main
+    raw = check_run(obs,"screen",{**{v:set(main_arms) for v in FAMILIES},"history":{"history"}},
+  File "verify_package.py", line 49, in check_run
+    assert np.allclose(original[values],subjects[values],rtol=1e-8,atol=1e-12)
+AssertionError

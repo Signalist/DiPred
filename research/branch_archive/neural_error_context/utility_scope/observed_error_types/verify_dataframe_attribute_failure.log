@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "verify_error_types.py", line 92, in <module>
+    risk(a.output)
+  File "verify_error_types.py", line 55, in risk
+    delta = joined.mse - joined.fixed + 2*joined.dot - joined.energy
+TypeError: unsupported operand type(s) for *: 'int' and 'method'

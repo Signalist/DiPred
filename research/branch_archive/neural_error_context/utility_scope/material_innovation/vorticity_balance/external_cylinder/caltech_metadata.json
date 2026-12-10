@@ -1,0 +1,133 @@
+{
+  "catalog": "https://data.caltech.edu/records/g2z1f-nex65",
+  "inspection_code_sha256": "fe78c942108f6aa15b3ca69c11ef68106812a1d55bea192d335564a419001f45",
+  "manifest_sha256": "c6782d059a793811a491893d07cdf63de3f952b409a713cec6e95e9899a278ba",
+  "publisher_files": {
+    "Re_1280.h5": {
+      "checksum": "md5:b85adeafbcc488126f01c5199d87377a",
+      "key": "Re_1280.h5",
+      "size": 9034000448
+    },
+    "Re_1890.h5": {
+      "checksum": "md5:3c2f99085be4e5995adc1d6e9360680b",
+      "key": "Re_1890.h5",
+      "size": 8939304448
+    },
+    "Re_240.h5": {
+      "checksum": "md5:0bc8a660b3eba498222adae51046bc58",
+      "key": "Re_240.h5",
+      "size": 10738528448
+    },
+    "Re_2520.h5": {
+      "checksum": "md5:929d12a30d93730d9aa88253c4e88b8c",
+      "key": "Re_2520.h5",
+      "size": 9280210048
+    },
+    "Re_650.h5": {
+      "checksum": "md5:68e5000aa830307a761372e41f0fcdee",
+      "key": "Re_650.h5",
+      "size": 17689214848
+    },
+    "Re_910.h5": {
+      "checksum": "md5:64ca1260c7d18ec01150f7571eb7ef61",
+      "key": "Re_910.h5",
+      "size": 9109757248
+    },
+    "load_and_process_data.ipynb": {
+      "checksum": "md5:d36d882b1f60c345f94cda2b14fe0884",
+      "key": "load_and_process_data.ipynb",
+      "size": 8749
+    }
+  },
+  "readouts": {
+    "Re_1890.h5": {
+      "checksum": "md5:3c2f99085be4e5995adc1d6e9360680b",
+      "dataset_fields": {
+        "u_x": {
+          "attributes": [],
+          "chunks": null,
+          "compression": null,
+          "dtype": "float64",
+          "shape": [
+            472,
+            100,
+            89,
+            133
+          ]
+        },
+        "u_y": {
+          "attributes": [],
+          "chunks": null,
+          "compression": null,
+          "dtype": "float64",
+          "shape": [
+            472,
+            100,
+            89,
+            133
+          ]
+        }
+      },
+      "hdf5_schema_verified": true,
+      "header_bytes": 4096,
+      "header_ranges": [
+        {
+          "byte_range": [
+            0,
+            4095
+          ],
+          "sha256": "e2903c3bdd397f8427e8ff359414b89225c7a151742bbcef51a168e4d4a2a1c7"
+        }
+      ],
+      "key": "Re_1890.h5",
+      "public_url": "https://data.caltech.edu/records/g2z1f-nex65/files/Re_1890.h5",
+      "root_attributes": [],
+      "size": 8939304448
+    },
+    "Re_2520.h5": {
+      "checksum": "md5:929d12a30d93730d9aa88253c4e88b8c",
+      "dataset_fields": {
+        "u_x": {
+          "attributes": [],
+          "chunks": null,
+          "compression": null,
+          "dtype": "float64",
+          "shape": [
+            490,
+            100,
+            89,
+            133
+          ]
+        },
+        "u_y": {
+          "attributes": [],
+          "chunks": null,
+          "compression": null,
+          "dtype": "float64",
+          "shape": [
+            490,
+            100,
+            89,
+            133
+          ]
+        }
+      },
+      "hdf5_schema_verified": true,
+      "header_bytes": 4096,
+      "header_ranges": [
+        {
+          "byte_range": [
+            0,
+            4095
+          ],
+          "sha256": "4d4f9fc21106c8ffdac5b02c6a263d193e40f9d27d335b43cf24db9134881338"
+        }
+      ],
+      "key": "Re_2520.h5",
+      "public_url": "https://data.caltech.edu/records/g2z1f-nex65/files/Re_2520.h5",
+      "root_attributes": [],
+      "size": 9280210048
+    }
+  },
+  "velocity_array_elements_requested": 0
+}

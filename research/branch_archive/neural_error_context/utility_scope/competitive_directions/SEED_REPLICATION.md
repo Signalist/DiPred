@@ -1,0 +1,3 @@
+# Replication of the source numerical-cylinder signal
+
+The seed-42 readout initialized at the frozen retained-state centre reduces ordinary numerical-cylinder MSE by 3.79% and the equally ranked shifted-direction control by 1.90%. The original measured source do not show the same signal. Run seeds 7 and 109 for this prespecified centre, all four output-direction controls, the existing source optimization/selection split, and the existing high-Reynolds downstream exclusion. No prior development facility or reserved dataset is used for this choice. Preserve the existing seed-42 scores and count original files, not windows, in the numerical-cylinder comparison. Do not promote from a numerical source result alone.

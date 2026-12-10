@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "extract.py", line 160, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "extract.py", line 150, in main
+    ids[n]=make(records,name)
+  File "extract.py", line 128, in make
+    assert torch.allclose(actual,computed,rtol=2e-9,atol=2e-12)
+AssertionError

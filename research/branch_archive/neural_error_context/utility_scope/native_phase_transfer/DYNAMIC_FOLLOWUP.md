@@ -1,0 +1,5 @@
+# Keep the learned window mean fixed while testing phase dynamics
+
+Most source-protocol heat-convection improvement remains when retaining only the mean correction. Freeze that mean from the seed 42 aligned head, evaluated from legal inputs. Fit two otherwise identical new heads that predict only zero-temporal-mean corrections. The rest of the fixed strong point, its explicit query fields and the actual observed error packet are shared. Only the supplied Native phase changes. Compare the original aligned issue, fixed learned mean, new aligned dynamic head and new shifted dynamic head on the same already registered files.
+
+Use the first 240 draws of the original schedule, reused physical MSE units and full true 20-frame velocity MSE. Because the mean is fixed, only the dynamic components of this loss produce gradients. The output still includes every frame, and its initial increment is exactly zero. This is a one-seed test of objective interference. Only the already used source and development data enter the run.

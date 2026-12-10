@@ -1,0 +1,35 @@
+{
+  "source_training_windows": 2199,
+  "source_validation_windows": 372,
+  "old_development_windows": 52,
+  "native_extra_calls": 0,
+  "ridge_alpha": 0.03,
+  "tree_rounds": 48,
+  "tree_max_leaves": 7,
+  "fits": [
+    {
+      "pair": "reverse_refit",
+      "ridge_or_constant_fits": 96,
+      "tree_models_two_objectives": 0,
+      "predictions": 19104
+    },
+    {
+      "pair": "band",
+      "ridge_or_constant_fits": 96,
+      "tree_models_two_objectives": 128,
+      "predictions": 31840
+    },
+    {
+      "pair": "matched_A",
+      "ridge_or_constant_fits": 96,
+      "tree_models_two_objectives": 0,
+      "predictions": 19104
+    },
+    {
+      "pair": "reverse_replace",
+      "ridge_or_constant_fits": 96,
+      "tree_models_two_objectives": 16,
+      "predictions": 25888
+    }
+  ]
+}

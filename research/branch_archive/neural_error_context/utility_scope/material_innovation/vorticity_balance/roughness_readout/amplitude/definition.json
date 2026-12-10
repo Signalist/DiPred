@@ -1,0 +1,115 @@
+{
+  "arms": [
+    "aligned",
+    "shifted",
+    "history_query",
+    "strict_history"
+  ],
+  "code": "044dc65eeacd40fa5d2a566fc0e3a793d05fa6182824c986550d93d8f82d7f96",
+  "data": {
+    "diagnostic": "0385ea0eed487c6ca4dd015e0eaf44639ebe341a8a055d6d39808ac8a11f38b0",
+    "inputs": {
+      "measured": {
+        "originals": 16,
+        "target_receipt": "b963462f653fffdbc52b66fe15ddbed37ea0c2df578bf41afcfcc0323ec02288",
+        "windows": 64
+      },
+      "numerical": {
+        "originals": 16,
+        "target_receipt": "88cd7f11aa01c64964c3c3d99b60b2d9b35bbbb85390a4c2ba86b1a4c659469d",
+        "windows": 64
+      }
+    },
+    "numerical_issue": "d55ab889d13502a19af992c7046835c29df8eddea87b66c9d495a27809cf144a",
+    "older_score": "136ac492b113e565f26d8ab375059d0fbdfaf4106d235ebfeb0deeffefd92d8f"
+  },
+  "model": "7ff17fd3d4638cf2b479700270d45c62282de3b2904d9877077768e1752214d0",
+  "outer": "d8e9d77e294fc86cf63e41c2ffa1316808069e11d563827b0c056cfce11ff7e6",
+  "protocol": "eb4f7288fd507ddd53b67d2bbf326f197df832844c8e591d4115c9ada66460b1",
+  "pseudo_replicates": 2,
+  "splits": [
+    {
+      "calibration": 8062,
+      "fold": 0,
+      "held": [
+        1781,
+        9000
+      ],
+      "train": [
+        3562,
+        4406,
+        6281
+      ]
+    },
+    {
+      "calibration": 3562,
+      "fold": 0,
+      "held": [
+        1781,
+        9000
+      ],
+      "train": [
+        4406,
+        6281,
+        8062
+      ]
+    },
+    {
+      "calibration": 9000,
+      "fold": 1,
+      "held": [
+        3562,
+        8062
+      ],
+      "train": [
+        1781,
+        4406,
+        6281
+      ]
+    },
+    {
+      "calibration": 1781,
+      "fold": 1,
+      "held": [
+        3562,
+        8062
+      ],
+      "train": [
+        4406,
+        6281,
+        9000
+      ]
+    },
+    {
+      "calibration": 8062,
+      "fold": 2,
+      "held": [
+        4406,
+        6281
+      ],
+      "train": [
+        1781,
+        3562,
+        9000
+      ]
+    },
+    {
+      "calibration": 9000,
+      "fold": 2,
+      "held": [
+        4406,
+        6281
+      ],
+      "train": [
+        1781,
+        3562,
+        8062
+      ]
+    }
+  ],
+  "steps": [
+    320,
+    640
+  ],
+  "training": "0fcf20226273ba5b294999a50da2a82d1c17a59c2ab70ffc22b7885e732da5e5"
+}

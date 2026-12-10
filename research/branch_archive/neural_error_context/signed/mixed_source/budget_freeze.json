@@ -1,0 +1,43 @@
+{
+  "candidate": "mixed_signed_42_3000",
+  "models": {
+    "mixed_signed_42_3000": {
+      "tag": "mixed_signed_42_3000",
+      "arm": "signed",
+      "update": 3000,
+      "filename": "budget3000/mixed_signed_42_3000.pt",
+      "sha256": "f900555a857af7cfcf7a7a6aed98225c90e517627e60e2859514e93d50002c0d",
+      "training_budget": 3000,
+      "selected_scores": {
+        "source_selection": 0.00013925627819541357,
+        "sim_validation": 0.0013963545236890696
+      }
+    },
+    "mixed_xonly_42_3000": {
+      "tag": "mixed_xonly_42_3000",
+      "arm": "xonly",
+      "update": 3000,
+      "filename": "budget3000/mixed_xonly_42_3000.pt",
+      "sha256": "202e22c8dc5d917783f6b8c59c947665dcf1d6f4b841728d09fd63b6dc9a3fbe",
+      "training_budget": 3000,
+      "selected_scores": {
+        "source_selection": 0.00018028670632096088,
+        "sim_validation": 0.0015131791277241291
+      }
+    },
+    "mixed_generic_42_3000": {
+      "tag": "mixed_generic_42_3000",
+      "arm": "generic",
+      "update": 3000,
+      "filename": "budget3000/mixed_generic_42_3000.pt",
+      "sha256": "2d5a422c58a137483488c1e836fb58d13d7378965e4f0c2909d1b1e2f4977983",
+      "training_budget": 3000,
+      "selected_scores": {
+        "source_selection": 0.00013601050914076044,
+        "sim_validation": 0.001415582978878168
+      }
+    }
+  },
+  "allowed_panels": [],
+  "status": "source-only budget check"
+}

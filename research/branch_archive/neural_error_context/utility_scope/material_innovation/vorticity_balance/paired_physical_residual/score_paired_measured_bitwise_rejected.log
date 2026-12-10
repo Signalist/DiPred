@@ -1,0 +1,77 @@
+             scope                 reference  effect_pct   file_lo  file_hi
+ broader_endpoints         complement_native    -86.3001 -111.8039 -66.0991
+ broader_endpoints        empirical_replayed     61.4434   53.7120  70.6067
+ broader_endpoints  measured_clock_reference     -4.2637   -9.4176   2.7798
+ broader_endpoints measured_hidden_reference     -5.5398  -12.4516   5.1793
+ broader_endpoints                    native     55.9431   50.3637  63.5691
+ broader_endpoints            ordinary_ridge     21.9292   11.8221  34.6767
+ broader_endpoints             paired_anchor     -7.5266  -10.7596  -2.5683
+ broader_endpoints        paired_independent     -1.5888   -2.6425  -0.1426
+ broader_endpoints      paired_spatial_shift     -2.1268   -3.4141  -0.3578
+ broader_endpoints    previous_row_transport    -84.2630 -109.4981 -64.1132
+ broader_endpoints     published_combination    -73.4457  -91.5452 -58.9323
+ broader_endpoints         published_fforma6     44.7369   33.9043  58.2904
+ broader_endpoints  published_strict_history    -70.9471  -86.6797 -59.6331
+ broader_endpoints              simple_refit     56.4714   50.9833  63.9163
+ broader_endpoints              strong_fixed    -83.3959 -107.9677 -63.7033
+    broader_middle         complement_native    -90.2605 -107.4064 -76.2511
+    broader_middle        empirical_replayed     61.3860   55.4660  69.6528
+    broader_middle  measured_clock_reference     -5.2537  -11.7601   3.4316
+    broader_middle measured_hidden_reference     -6.2677  -15.0341   5.0817
+    broader_middle                    native     55.9436   50.9623  61.8603
+    broader_middle             paired_anchor     -7.9059  -10.8368  -4.0627
+    broader_middle        paired_independent     -1.7836   -2.8543  -0.2693
+    broader_middle      paired_spatial_shift     -2.2044   -3.4451  -0.5897
+    broader_middle    previous_row_transport    -89.6207 -104.8976 -76.7608
+    broader_middle     published_combination    -76.7547  -93.5180 -63.6822
+    broader_middle  published_strict_history    -70.7111  -86.1262 -58.1273
+    broader_middle              simple_refit     56.4823   51.8098  62.0637
+    broader_middle              strong_fixed    -87.0951 -103.8700 -73.3407
+ measured_original         complement_native     13.9714    9.9022  17.6012
+ measured_original        empirical_replayed     61.7635   58.2767  66.1480
+ measured_original  measured_clock_reference      3.3650    1.7889   5.0506
+ measured_original measured_hidden_reference      5.3678    3.8124   6.9733
+ measured_original                    native     51.4432   47.3540  55.8422
+ measured_original            ordinary_ridge     34.0231   29.0358  39.1442
+ measured_original             paired_anchor      0.8654   -0.7919   2.5592
+ measured_original        paired_independent     -0.6522   -0.9542  -0.3038
+ measured_original      paired_spatial_shift     -0.3871   -1.0361   0.2713
+ measured_original    previous_row_transport     12.3617    8.1483  16.0102
+ measured_original     published_combination     42.8839   38.9991  46.9637
+ measured_original  published_strict_history     46.3159   42.8692  50.2926
+ measured_original              simple_refit     51.2855   47.1539  55.6456
+ measured_original              strong_fixed     14.5364   10.5165  18.1728
+original_endpoints         complement_native   -112.9347 -150.8706 -85.1021
+original_endpoints        empirical_replayed     65.4004   60.3853  70.6919
+original_endpoints  measured_clock_reference     -8.5119  -13.0281  -2.7124
+original_endpoints measured_hidden_reference    -12.4093  -19.0896  -3.8442
+original_endpoints                    native     58.6163   54.9853  62.5038
+original_endpoints            ordinary_ridge     20.3069   14.7088  26.6751
+original_endpoints             paired_anchor     -9.3264  -11.4979  -6.2703
+original_endpoints        paired_independent     -1.3747   -2.2181  -0.3419
+original_endpoints      paired_spatial_shift     -2.0935   -2.9540  -1.0062
+original_endpoints    previous_row_transport   -110.9569 -147.4658 -83.9904
+original_endpoints     published_combination   -105.8811 -140.6965 -81.1346
+original_endpoints         published_fforma6     45.9311   39.7136  53.4277
+original_endpoints  published_strict_history    -83.9660 -114.9264 -60.0551
+original_endpoints              simple_refit     59.0333   55.5810  62.7046
+original_endpoints              strong_fixed   -108.8014 -144.6831 -82.1368
+   original_middle         complement_native   -103.1900 -114.2930 -89.5467
+   original_middle        empirical_replayed     62.3732   57.3383  68.4819
+   original_middle  measured_clock_reference     -9.6874  -13.7792  -3.7184
+   original_middle measured_hidden_reference    -11.4041  -17.1254  -3.2983
+   original_middle                    native     55.7772   52.4554  59.6846
+   original_middle             paired_anchor     -8.7785  -10.5386  -6.3102
+   original_middle        paired_independent     -1.0972   -1.8406  -0.1057
+   original_middle      paired_spatial_shift     -1.9678   -2.7636  -0.8994
+   original_middle    previous_row_transport   -101.1439 -111.3249 -88.3965
+   original_middle     published_combination    -93.1771 -101.5431 -83.0671
+   original_middle  published_strict_history    -82.6318  -93.4786 -68.7371
+   original_middle              simple_refit     56.1439   52.9128  59.8346
+   original_middle              strong_fixed    -99.6252 -110.2494 -86.4857
+Traceback (most recent call last):
+  File "score_pairs.py", line 63, in <module>
+    main(args.family,args.role,args.seeds)
+  File "score_pairs.py", line 46, in main
+    assert difference<2e-8,difference
+AssertionError: 6.015417317994237e-07

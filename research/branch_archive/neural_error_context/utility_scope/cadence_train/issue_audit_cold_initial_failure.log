@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "audit_cadence.py", line 58, in <module>
+    assert not torch.equal(reference[1],independent[1])
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "audit_cadence.py", line 45, in run
+    report=[]
+AssertionError: ('erm', 0.0002923309803009033)

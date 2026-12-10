@@ -1,0 +1,55 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+                      arm reference metric  effect_pct  file_lo  file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+           amplitude_only    frozen    mse     -0.6558  -2.0124   1.8125      -1.9751       1.6829      5       5         0.0008         0.0008
+             free_tangent    frozen    mse     -0.8111  -2.2301   1.7118      -2.1814       1.5936      5       5         0.0008         0.0008
+                   issued    frozen    mse     -0.6986  -2.0960   1.8238      -2.0567       1.7031      5       5         0.0008         0.0008
+        motion_dictionary    frozen    mse     -0.7008  -2.1008   1.7994      -2.0580       1.6898      5       5         0.0008         0.0008
+                   native    frozen    mse    -63.4127 -87.5277 -46.8283     -87.5277     -46.8283      5       5         0.0013         0.0008
+      oracle_free_tangent    frozen    mse     14.7460  14.3423  15.5624      14.3428      15.5624      5       5         0.0007         0.0008
+        oracle_full_patch    frozen    mse     22.8835  20.9096  23.5145      20.9096      23.5145      5       5         0.0006         0.0008
+ oracle_motion_dictionary    frozen    mse     12.4460  12.0705  13.1274      12.0705      13.1274      5       5         0.0007         0.0008
+oracle_shifted_dictionary    frozen    mse     12.3402  11.9756  13.0256      11.9756      13.0256      5       5         0.0007         0.0008
+ oracle_signed_dictionary    frozen    mse     12.4119  12.0331  13.1005      12.0331      13.1005      5       5         0.0007         0.0008
+       shifted_dictionary    frozen    mse     -0.6637  -2.0340   1.8033      -1.9985       1.6990      5       5         0.0008         0.0008
+        signed_dictionary    frozen    mse     -0.7161  -2.0986   1.7422      -2.0508       1.6292      5       5         0.0008         0.0008
+           amplitude_only    issued    mse      0.0425  -0.0216   0.0792      -0.0216       0.0792      5       5         0.0008         0.0008
+             free_tangent    issued    mse     -0.1117  -0.1292  -0.0624      -0.1292      -0.0624      5       5         0.0008         0.0008
+                   frozen    issued    mse      0.6938  -1.8576   2.0530      -1.7326       2.0152      5       5         0.0008         0.0008
+        motion_dictionary    issued    mse     -0.0021  -0.0218   0.0206      -0.0207       0.0206      5       5         0.0008         0.0008
+                   native    issued    mse    -62.2790 -90.7389 -45.2499     -90.7389     -46.3839      5       5         0.0013         0.0008
+      oracle_free_tangent    issued    mse     15.3375  13.7702  16.2632      13.7702      16.2208      5       5         0.0007         0.0008
+        oracle_full_patch    issued    mse     23.4185  20.3455  24.9390      20.4568      24.8358      5       5         0.0006         0.0008
+ oracle_motion_dictionary    issued    mse     13.0534  11.4131  14.0754      11.4131      14.0156      5       5         0.0007         0.0008
+oracle_shifted_dictionary    issued    mse     12.9484  11.3202  13.9665      11.3202      13.9031      5       5         0.0007         0.0008
+ oracle_signed_dictionary    issued    mse     13.0195  11.3740  14.0374      11.3740      13.9777      5       5         0.0007         0.0008
+       shifted_dictionary    issued    mse      0.0347  -0.0196   0.0608      -0.0196       0.0608      5       5         0.0008         0.0008
+        signed_dictionary    issued    mse     -0.0174  -0.0831   0.0055      -0.0752       0.0055      5       5         0.0008         0.0008

@@ -1,0 +1,97 @@
+             scope                               arm          reference  effect_pct  group_lo  group_hi
+ broader_endpoints                    lag_supervised             issued     0.21846   0.15563   0.28158
+ broader_endpoints                current_supervised             issued     0.21842   0.15583   0.28136
+ broader_endpoints                   lag_points_only             issued     0.25745   0.20954   0.32185
+ broader_endpoints                lag_shifted_labels             issued     0.13598   0.07832   0.24558
+ broader_endpoints                    lag_supervised current_supervised     0.00003  -0.00059   0.00026
+ broader_endpoints                    lag_supervised    lag_points_only    -0.03911  -0.12242   0.03135
+ broader_endpoints                    lag_supervised lag_shifted_labels     0.08258  -0.00977   0.16347
+ broader_endpoints     probe_previous_lag_supervised             issued     0.06773   0.05042   0.09980
+ broader_endpoints probe_previous_current_supervised             issued     0.06767   0.05045   0.09991
+ broader_endpoints    probe_previous_lag_points_only             issued    -0.72697  -2.12243  -0.35312
+ broader_endpoints probe_previous_lag_shifted_labels             issued    -0.03709  -0.06511   0.09653
+ broader_endpoints      probe_current_lag_supervised             issued     0.08866   0.07267   0.11750
+ broader_endpoints  probe_current_current_supervised             issued     0.08859   0.07269   0.11762
+ broader_endpoints     probe_current_lag_points_only             issued    -0.85471  -2.48501  -0.39566
+ broader_endpoints  probe_current_lag_shifted_labels             issued    -0.04508  -0.08169   0.09933
+    broader_middle                    lag_supervised             issued     0.25763   0.05334   0.32093
+    broader_middle                current_supervised             issued     0.25738   0.05372   0.32024
+    broader_middle                   lag_points_only             issued     0.31737   0.08762   0.38093
+    broader_middle                lag_shifted_labels             issued     0.20018   0.07943   0.29372
+    broader_middle                    lag_supervised current_supervised     0.00026  -0.00041   0.00086
+    broader_middle                    lag_supervised    lag_points_only    -0.05993  -0.08261  -0.01995
+    broader_middle                    lag_supervised lag_shifted_labels     0.05756  -0.02699   0.13516
+    broader_middle     probe_previous_lag_supervised             issued     0.06504   0.03700   0.08714
+    broader_middle probe_previous_current_supervised             issued     0.06494   0.03700   0.08711
+    broader_middle    probe_previous_lag_points_only             issued    -0.64437  -1.70485  -0.33029
+    broader_middle probe_previous_lag_shifted_labels             issued    -0.03564  -0.08644   0.07921
+    broader_middle      probe_current_lag_supervised             issued     0.08759   0.04570   0.11350
+    broader_middle  probe_current_current_supervised             issued     0.08748   0.04572   0.11349
+    broader_middle     probe_current_lag_points_only             issued    -0.69424  -1.92037  -0.30491
+    broader_middle  probe_current_lag_shifted_labels             issued    -0.05291  -0.12991   0.10433
+ measured_original                    lag_supervised             issued     0.04160   0.02546   0.08029
+ measured_original                current_supervised             issued     0.04137   0.02535   0.08027
+ measured_original                   lag_points_only             issued     0.01835   0.00248   0.10630
+ measured_original                lag_shifted_labels             issued     0.01748   0.00225   0.06482
+ measured_original                    lag_supervised current_supervised     0.00024  -0.00001   0.00036
+ measured_original                    lag_supervised    lag_points_only     0.02326  -0.02602   0.04498
+ measured_original                    lag_supervised lag_shifted_labels     0.02413  -0.00620   0.04800
+ measured_original     probe_previous_lag_supervised             issued     0.00497  -0.00534   0.06122
+ measured_original probe_previous_current_supervised             issued     0.00496  -0.00532   0.06126
+ measured_original    probe_previous_lag_points_only             issued    -1.06862  -1.34796  -0.67968
+ measured_original probe_previous_lag_shifted_labels             issued    -0.00523  -0.02851   0.03622
+ measured_original      probe_current_lag_supervised             issued     0.00641  -0.00983   0.06881
+ measured_original  probe_current_current_supervised             issued     0.00640  -0.00980   0.06886
+ measured_original     probe_current_lag_points_only             issued    -1.08725  -1.36972  -0.66673
+ measured_original  probe_current_lag_shifted_labels             issued    -0.01400  -0.03871   0.03743
+original_endpoints                    lag_supervised             issued     0.42436   0.25729   0.48826
+original_endpoints                current_supervised             issued     0.42404   0.25705   0.48806
+original_endpoints                   lag_points_only             issued     0.49844   0.20910   0.56378
+original_endpoints                lag_shifted_labels             issued     0.38011   0.21976   0.39826
+original_endpoints                    lag_supervised current_supervised     0.00033   0.00010   0.00055
+original_endpoints                    lag_supervised    lag_points_only    -0.07444  -0.08842   0.05344
+original_endpoints                    lag_supervised lag_shifted_labels     0.04435  -0.02519   0.09941
+original_endpoints     probe_previous_lag_supervised             issued     0.10303   0.08874   0.12793
+original_endpoints probe_previous_current_supervised             issued     0.10292   0.08875   0.12796
+original_endpoints    probe_previous_lag_points_only             issued    -0.65284  -1.78939  -0.21394
+original_endpoints probe_previous_lag_shifted_labels             issued     0.05105  -0.05718   0.21055
+original_endpoints      probe_current_lag_supervised             issued     0.13837   0.11596   0.16279
+original_endpoints  probe_current_current_supervised             issued     0.13825   0.11611   0.16264
+original_endpoints     probe_current_lag_points_only             issued    -0.75522  -2.00471  -0.26080
+original_endpoints  probe_current_lag_shifted_labels             issued     0.08358  -0.07629   0.31076
+   original_middle                    lag_supervised             issued     0.34625   0.23194   0.35792
+   original_middle                current_supervised             issued     0.34616   0.23192   0.35787
+   original_middle                   lag_points_only             issued     0.40114   0.22747   0.42427
+   original_middle                lag_shifted_labels             issued     0.29594   0.21294   0.36261
+   original_middle                    lag_supervised current_supervised     0.00008  -0.00009   0.00038
+   original_middle                    lag_supervised    lag_points_only    -0.05511  -0.06814   0.00778
+   original_middle                    lag_supervised lag_shifted_labels     0.05040  -0.01492   0.09680
+   original_middle     probe_previous_lag_supervised             issued     0.08742   0.06769   0.11783
+   original_middle probe_previous_current_supervised             issued     0.08735   0.06763   0.11771
+   original_middle    probe_previous_lag_points_only             issued    -0.58630  -2.22826  -0.37167
+   original_middle probe_previous_lag_shifted_labels             issued     0.03164  -0.06704   0.19182
+   original_middle      probe_current_lag_supervised             issued     0.11564   0.09472   0.14960
+   original_middle  probe_current_current_supervised             issued     0.11557   0.09469   0.14944
+   original_middle     probe_current_lag_points_only             issued    -0.68909  -2.51624  -0.44037
+   original_middle  probe_current_lag_shifted_labels             issued     0.05252  -0.08610   0.26518
+             scope                arm  effect_pct   group_lo  group_hi
+ broader_endpoints     lag_supervised     1.30724    0.84190   1.79883
+ broader_endpoints current_supervised     1.30590    0.84263   1.79698
+ broader_endpoints    lag_points_only  -114.11062 -265.64844 -71.29842
+ broader_endpoints lag_shifted_labels    -4.64726   -5.70284  -1.95027
+    broader_middle     lag_supervised     1.25567    0.31524   1.70810
+    broader_middle current_supervised     1.25359    0.31472   1.70678
+    broader_middle    lag_points_only  -108.19163 -246.24138 -69.75766
+    broader_middle lag_shifted_labels    -4.57938   -6.45057  -1.69146
+ measured_original     lag_supervised    -0.18551   -0.32385   0.32423
+ measured_original current_supervised    -0.18577   -0.32372   0.32412
+ measured_original    lag_points_only  -168.05240 -344.07446 -98.16847
+ measured_original lag_shifted_labels    -0.94337   -1.16635  -0.41028
+original_endpoints     lag_supervised     2.21557    1.64234   2.32405
+original_endpoints current_supervised     2.21360    1.64417   2.32271
+original_endpoints    lag_points_only  -103.75877 -305.57225 -82.43620
+original_endpoints lag_shifted_labels    -2.09512   -5.64697   1.86268
+   original_middle     lag_supervised     1.82304    1.56201   2.18211
+   original_middle current_supervised     1.82185    1.56154   2.17959
+   original_middle    lag_points_only  -100.43632 -329.48543 -70.30698
+   original_middle lag_shifted_labels    -2.54005   -5.49633   1.36050

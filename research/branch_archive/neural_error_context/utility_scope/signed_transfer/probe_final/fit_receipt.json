@@ -1,0 +1,17 @@
+{
+  "fold_count": 4,
+  "cap": 2.0,
+  "ridge": 0.035,
+  "fixed_energy_amplitude": 0.35,
+  "fit": [
+    "sim_fit",
+    "fit",
+    "train"
+  ],
+  "validation": [
+    "sim_validation",
+    "source_selection",
+    "valid"
+  ],
+  "all_models_on_real_windows": true
+}

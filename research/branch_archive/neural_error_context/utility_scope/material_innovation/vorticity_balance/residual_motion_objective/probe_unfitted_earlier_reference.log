@@ -1,0 +1,27 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel  lag                 arm     mse  zero_mse  energy     dot  cosine        gain
+registered_replay    1             aligned 0.00213   0.00217 0.00002 0.00003 0.19598    1.875360
+registered_replay    1 earlier_true_oracle 0.00675   0.00217 0.00615 0.00078 0.04287 -211.121201
+registered_replay    1       instantaneous 0.00217   0.00217 0.00000 0.00000 0.03514    0.132080
+registered_replay    1         wrong_space 0.00217   0.00217 0.00000 0.00000 0.03641    0.136660
+registered_replay    1          wrong_time 0.00217   0.00217 0.00001 0.00000 0.03114    0.149980
+registered_replay    4             aligned 0.01108   0.01108 0.00008 0.00004 0.06434   -0.027980
+registered_replay    4 earlier_true_oracle 0.00767   0.01108 0.00535 0.00438 0.35482   30.785000
+registered_replay    4       instantaneous 0.01107   0.01108 0.00005 0.00003 0.03901    0.060240
+registered_replay    4         wrong_space 0.01107   0.01108 0.00006 0.00003 0.03899    0.070180
+registered_replay    4          wrong_time 0.01108   0.01108 0.00007 0.00003 0.03476   -0.020420
+      source_held    1             aligned 0.00240   0.00245 0.00002 0.00003 0.20143    1.751210
+      source_held    1 earlier_true_oracle 0.00767   0.00245 0.00698 0.00088 0.03141 -213.416260
+      source_held    1       instantaneous 0.00244   0.00245 0.00000 0.00000 0.02941    0.118700
+      source_held    1         wrong_space 0.00244   0.00245 0.00000 0.00000 0.03283    0.140610
+      source_held    1          wrong_time 0.00245   0.00245 0.00001 0.00000 0.02933    0.103740
+      source_held    4             aligned 0.01240   0.01240 0.00008 0.00004 0.04539   -0.055360
+      source_held    4 earlier_true_oracle 0.00867   0.01240 0.00607 0.00490 0.32446   30.066250
+      source_held    4       instantaneous 0.01241   0.01240 0.00005 0.00002 0.02102   -0.121900
+      source_held    4         wrong_space 0.01240   0.01240 0.00006 0.00003 0.02505   -0.056800
+      source_held    4          wrong_time 0.01240   0.01240 0.00007 0.00003 0.02263   -0.067450

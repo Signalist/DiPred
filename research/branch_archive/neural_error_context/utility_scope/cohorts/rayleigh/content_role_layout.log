@@ -1,0 +1,7 @@
+Index the original study and subsequent development windows
+Traceback (most recent call last):
+  File "rayleigh/content.py", line 102, in <module>
+    if __name__=='__main__':run()
+  File "rayleigh/content.py", line 85, in run
+    check(('shear/'+phase,'numerical_shear_flow',r['file']+'#'+str(r['member'])),frames)
+TypeError: string indices must be integers

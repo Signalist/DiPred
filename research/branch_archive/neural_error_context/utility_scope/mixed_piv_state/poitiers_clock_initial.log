@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "stress_poitiers.py", line 152, in <module>
+    globals()[a.parse_args().stage]()
+  File "stress_poitiers.py", line 44, in export
+    assert specs.actual_dt_s.eq(.1).all() and specs.file.nunique()==5
+AssertionError

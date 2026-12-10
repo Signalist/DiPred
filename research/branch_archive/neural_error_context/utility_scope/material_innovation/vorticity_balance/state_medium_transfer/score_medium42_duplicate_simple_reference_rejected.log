@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "score_medium.py", line 159, in <module>
+    run(o.seeds)
+  File "score_medium.py", line 130, in run
+    assert not raw.duplicated(k+["lead"]).any() and raw.groupby(k).lead.nunique().eq(20).all()
+AssertionError

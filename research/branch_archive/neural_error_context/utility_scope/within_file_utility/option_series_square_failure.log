@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "option_cost.py", line 73, in <module>
+    calculate()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "option_cost.py", line 42, in calculate
+    z["oracle_file_convex"] = z.history+fixed.square()*z.energy-2*fixed*z.cross
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'Series' object has no attribute 'square'

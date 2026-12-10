@@ -1,0 +1,98 @@
+             scope            arm             reference  effect_pct  group_lo  group_hi
+ broader_endpoints expert_aligned                frozen    10.16702   9.45556  10.80035
+ broader_endpoints  expert_motion                frozen    10.14043   9.46152  10.76438
+ broader_endpoints   expert_clock                frozen     9.81863   9.13263  10.31098
+ broader_endpoints  expert_frozen                frozen     9.78392   9.04842  10.47025
+ broader_endpoints expert_aligned         expert_motion     0.02962  -0.09790   0.08259
+ broader_endpoints expert_aligned          expert_clock     0.38798   0.12175   0.64567
+ broader_endpoints expert_aligned         expert_frozen     0.42672   0.30983   0.47058
+ broader_endpoints expert_aligned                native    58.66853  55.79594  62.90902
+ broader_endpoints expert_aligned          simple_refit    59.16272  56.45705  62.94551
+ broader_endpoints expert_aligned         native_neural     9.15091   3.29757  13.42081
+ broader_endpoints expert_aligned        history_neural    42.95862  42.29686  43.77671
+ broader_endpoints expert_aligned     source_lead_blend     6.75302   3.59280   9.33988
+ broader_endpoints expert_aligned     published_fforma6    48.66415  39.13558  63.91474
+ broader_endpoints expert_aligned           conditioned     1.16626   0.93032   1.46138
+ broader_endpoints expert_aligned            clock_only     1.57395   1.26495   2.52981
+ broader_endpoints expert_aligned    motion_fingerprint     1.12473   1.04651   1.47166
+ broader_endpoints expert_aligned within_medium_shuffle     1.25148   1.04985   1.55451
+ broader_endpoints expert_aligned       source_measured    12.63901  11.23917  13.20189
+ broader_endpoints expert_aligned          source_mixed     1.60677   1.23015   2.56873
+ broader_endpoints expert_aligned      source_numerical     0.42931   0.23747   0.47377
+    broader_middle expert_aligned                frozen     9.97085   9.36925  10.93747
+    broader_middle  expert_motion                frozen     9.96787   9.34977  10.96767
+    broader_middle   expert_clock                frozen     9.60522   8.98797  10.54421
+    broader_middle  expert_frozen                frozen     9.55007   8.87910  10.64495
+    broader_middle expert_aligned         expert_motion     0.00350  -0.08346   0.03215
+    broader_middle expert_aligned          expert_clock     0.40880   0.30430   0.65675
+    broader_middle expert_aligned         expert_frozen     0.46834   0.31259   0.61171
+    broader_middle expert_aligned                native    59.19252  56.04152  63.33534
+    broader_middle expert_aligned          simple_refit    59.68634  56.84705  63.46669
+    broader_middle expert_aligned         native_neural    10.53760   6.39634  13.60017
+    broader_middle expert_aligned        history_neural    42.45703  41.53241  44.22345
+    broader_middle expert_aligned     source_lead_blend     7.45162   5.02654   9.02201
+    broader_middle expert_aligned           conditioned     0.98672   0.87688   1.23552
+    broader_middle expert_aligned            clock_only     1.43874   1.20382   2.32484
+    broader_middle expert_aligned    motion_fingerprint     0.95699   0.82745   1.44977
+    broader_middle expert_aligned within_medium_shuffle     0.93606   0.77807   1.47337
+    broader_middle expert_aligned       source_measured    12.55966  11.28630  14.41195
+    broader_middle expert_aligned          source_mixed     1.53276   1.30526   2.40480
+    broader_middle expert_aligned      source_numerical     0.51300   0.28518   0.63996
+ measured_original expert_aligned                frozen     1.69138   1.38963   2.23740
+ measured_original  expert_motion                frozen     1.73803   1.43342   2.15617
+ measured_original   expert_clock                frozen    -2.00356  -3.09137  -1.24953
+ measured_original  expert_frozen                frozen     1.75052   1.26164   2.22259
+ measured_original expert_aligned         expert_motion    -0.04751  -0.07714   0.08412
+ measured_original expert_aligned          expert_clock     3.61971   2.80878   4.58512
+ measured_original expert_aligned         expert_frozen    -0.06090  -0.25599   0.24982
+ measured_original expert_aligned                native    56.13472  51.26778  60.50871
+ measured_original expert_aligned          simple_refit    56.00159  50.91482  60.08451
+ measured_original expert_aligned         native_neural     7.84329   5.20146   8.37676
+ measured_original expert_aligned        history_neural    21.52147  19.36749  22.84660
+ measured_original expert_aligned     source_lead_blend     3.44078   1.96595   4.13037
+ measured_original expert_aligned           conditioned     1.56390   1.15529   2.31693
+ measured_original expert_aligned            clock_only     3.23455   2.49508   4.18309
+ measured_original expert_aligned    motion_fingerprint     1.55002   1.05601   2.35225
+ measured_original expert_aligned within_medium_shuffle     1.54476   1.10435   2.49057
+ measured_original expert_aligned       source_measured     0.04517  -0.07635   0.25768
+ measured_original expert_aligned          source_mixed     3.21347   2.48903   4.15252
+ measured_original expert_aligned      source_numerical     8.10638   6.82059   9.67865
+original_endpoints expert_aligned                frozen    10.16479   8.40668  11.26332
+original_endpoints  expert_motion                frozen    10.13878   8.41472  11.22210
+original_endpoints   expert_clock                frozen     9.81341   8.55378  10.59698
+original_endpoints  expert_frozen                frozen     9.89827   8.44892  10.80869
+original_endpoints expert_aligned         expert_motion     0.02877  -0.07477   0.05594
+original_endpoints expert_aligned          expert_clock     0.39385  -0.16501   0.76480
+original_endpoints expert_aligned         expert_frozen     0.29783  -0.04518   0.51854
+original_endpoints expert_aligned                native    63.41103  62.45696  64.55501
+original_endpoints expert_aligned          simple_refit    63.77707  62.89520  64.68344
+original_endpoints expert_aligned         native_neural    14.54035   9.08705  16.36438
+original_endpoints expert_aligned        history_neural    40.97204  36.00572  43.93163
+original_endpoints expert_aligned     source_lead_blend     9.69917   6.86716  11.18798
+original_endpoints expert_aligned     published_fforma6    52.56112  48.16114  65.59759
+original_endpoints expert_aligned           conditioned     1.16829   0.97688   1.36110
+original_endpoints expert_aligned            clock_only     1.61543   1.15547   2.25444
+original_endpoints expert_aligned    motion_fingerprint     1.27134   1.16596   1.50819
+original_endpoints expert_aligned within_medium_shuffle     1.58191   1.15271   1.88582
+original_endpoints expert_aligned       source_measured    12.61221   9.80264  13.52576
+original_endpoints expert_aligned          source_mixed     1.66311   1.14806   2.30926
+original_endpoints expert_aligned      source_numerical     0.37235   0.03493   0.59492
+   original_middle expert_aligned                frozen    10.46962   9.97891  10.83894
+   original_middle  expert_motion                frozen    10.41907  10.05920  10.85011
+   original_middle   expert_clock                frozen    10.00529   9.46993  10.24536
+   original_middle  expert_frozen                frozen    10.14240   9.77761  10.60479
+   original_middle expert_aligned         expert_motion     0.05584  -0.14348   0.09826
+   original_middle expert_aligned          expert_clock     0.52395   0.39631   0.80229
+   original_middle expert_aligned         expert_frozen     0.37029   0.05803   0.57996
+   original_middle expert_aligned                native    61.50456  59.52600  63.86580
+   original_middle expert_aligned          simple_refit    61.82264  60.06721  63.91834
+   original_middle expert_aligned         native_neural    16.01197   8.74092  17.75776
+   original_middle expert_aligned        history_neural    39.44362  36.19780  41.87564
+   original_middle expert_aligned     source_lead_blend    11.04850   6.77909  12.07925
+   original_middle expert_aligned           conditioned     1.03739   0.78348   1.58849
+   original_middle expert_aligned            clock_only     1.69904   1.49014   2.84894
+   original_middle expert_aligned    motion_fingerprint     1.19685   0.99810   1.95274
+   original_middle expert_aligned within_medium_shuffle     1.49780   1.34186   1.87925
+   original_middle expert_aligned       source_measured    12.65524  11.05886  13.04523
+   original_middle expert_aligned          source_mixed     1.72221   1.52387   2.93095
+   original_middle expert_aligned      source_numerical     0.42288   0.02940   0.67581

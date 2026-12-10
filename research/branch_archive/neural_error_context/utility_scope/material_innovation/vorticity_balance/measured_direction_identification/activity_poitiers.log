@@ -1,0 +1,38 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+              arm         reference  effect_pct   file_lo  file_hi
+     scale_signed            native    39.48660  24.13055 44.94635
+     scale_signed      simple_refit    39.71337  24.11514 45.34515
+     scale_signed    ordinary_ridge    -3.34816 -14.09424 11.64855
+     scale_signed     measured_mean     3.95118  -0.86165  6.45725
+     scale_signed   expanded_signed     2.13277  -0.92420  4.57430
+     scale_signed    expanded_blank     1.56905   0.32067  2.20681
+     scale_signed   expanded_motion     0.72435  -0.50229  2.06004
+     scale_signed      scale_motion     0.41905  -0.05652  1.11616
+     scale_signed input_only_signed     2.27827   0.94445  3.30357
+     scale_motion            native    39.23195  23.78185 44.69305
+     scale_motion      simple_refit    39.45968  23.76637 45.09368
+     scale_motion    ordinary_ridge    -3.78306 -14.02979 10.78746
+     scale_motion     measured_mean     3.54699  -1.32522  5.77276
+     scale_motion   expanded_signed     1.72094  -2.01008  4.57976
+     scale_motion    expanded_blank     1.15484  -0.61710  2.04439
+     scale_motion   expanded_motion     0.30659  -1.66710  1.44420
+     scale_motion      scale_signed    -0.42081  -1.12876  0.05649
+     scale_motion input_only_signed     1.86704   0.09526  3.35986
+input_only_signed            native    38.07580  22.89355 43.26265
+input_only_signed      simple_refit    38.30786  22.87788 43.67364
+input_only_signed    ordinary_ridge    -5.75760 -17.64255  9.58386
+input_only_signed     measured_mean     1.71191  -2.50614  4.29254
+input_only_signed   expanded_signed    -0.14889  -3.68840  1.67628
+input_only_signed    expanded_blank    -0.72575  -2.31256  0.81271
+input_only_signed   expanded_motion    -1.59014  -3.31981  0.98301
+input_only_signed      scale_signed    -2.33138  -3.41643 -0.95345
+input_only_signed      scale_motion    -1.90256  -3.47667 -0.09535

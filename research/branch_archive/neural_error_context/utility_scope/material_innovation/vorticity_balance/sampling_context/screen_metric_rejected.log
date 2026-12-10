@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "score_context.py", line 158, in <module>
+    score([RESULT/v for v in a.runs],a.out)
+  File "score_context.py", line 128, in score
+    p = load(paths)
+  File "score_context.py", line 59, in load
+    return add_metrics(consolidated)
+  File "score_context.py", line 30, in add_metrics
+    late5=frame.mse.where(frame.lead.ge(16)),utility=2*frame.dot-frame.energy)
+TypeError: unsupported operand type(s) for *: 'int' and 'method'

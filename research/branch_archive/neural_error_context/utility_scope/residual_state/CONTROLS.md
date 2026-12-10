@@ -1,0 +1,5 @@
+# Check whether source gains require adaptive retention
+
+The fixed-H seed-42 screen shows an approximately 2% reduction in one-frame increment MSE for causal carry compared with the matched pointwise decoder. It still trails the previously refitted stronger H-only and Native-conditioned forecasts. Its sample includes gains in some cylinder conditions and losses in other regimes.
+
+Repeat the original four fits at the same 1,800-step budget for seeds 7 and 109. The earlier seed-42 fits remain fixed. For all three seeds compare a separately trained model with constant half retention. That model uses the identical gate parameters to modulate the proposal amplitude before the same physical norm bound. The transition carries exactly half of the previous correction. The purpose is to compare learned allocation of memory with simple low-pass carry, with an equal number of trained parameters and live proposal capacity. Exclude test facilities from model selection. Report full-window point error, physical dynamics and the learned-gate minus fixed-retention effect under matched sampling and optimizer.

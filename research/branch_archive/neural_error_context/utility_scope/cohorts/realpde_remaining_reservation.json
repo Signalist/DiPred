@@ -1,0 +1,537 @@
+{
+  "panels": {
+    "extension_a": [
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "6281_0.5.h5",
+        "group": "6281",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 169 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "1781_1.2.h5",
+        "group": "1781",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "8062_0.5.h5",
+        "group": "8062",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 180 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "7125_0.7.h5",
+        "group": "7125",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "9843_1.1.h5",
+        "group": "9843",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_cylinder",
+        "modality": "numerical",
+        "geometry": "cylinder",
+        "file": "4031.h5",
+        "group": "4031",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 193 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": false
+      },
+      {
+        "domain": "numerical_cylinder",
+        "modality": "numerical",
+        "geometry": "cylinder",
+        "file": "7781.h5",
+        "group": "7781",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": false
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "13125_20.0.h5",
+        "group": "13125",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 180 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "7656_10.0.h5",
+        "group": "7656",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "17812_5.0.h5",
+        "group": "17812",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_fsi",
+        "modality": "numerical",
+        "geometry": "fsi",
+        "file": "6682_18.2_0.8_2.h5",
+        "group": "6682",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 195 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 1.0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "origins": [
+          0,
+          4306
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_fsi",
+        "modality": "numerical",
+        "geometry": "fsi",
+        "file": "5318_18.2_0.8_3.h5",
+        "group": "5318",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 214 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 1.0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "origins": [
+          0,
+          4306
+        ],
+        "previous_nominal_Re": true
+      }
+    ],
+    "extension_b": [
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "3562_0.7.h5",
+        "group": "3562",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "4406_0.5.h5",
+        "group": "4406",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 193 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "9000_1.0.h5",
+        "group": "9000",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 193 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_controlled_cylinder",
+        "modality": "numerical",
+        "geometry": "controlled_cylinder",
+        "file": "5343_0.5.h5",
+        "group": "5343",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 180 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_cylinder",
+        "modality": "numerical",
+        "geometry": "cylinder",
+        "file": "10687.h5",
+        "group": "10687",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 167 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": false
+      },
+      {
+        "domain": "numerical_cylinder",
+        "modality": "numerical",
+        "geometry": "cylinder",
+        "file": "3468.h5",
+        "group": "3468",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": false
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "13906_0.0.h5",
+        "group": "13906",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 193 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "6875_0.0.h5",
+        "group": "6875",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 193 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_foil",
+        "modality": "numerical",
+        "geometry": "foil",
+        "file": "6093_0.0.h5",
+        "group": "6093",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 206 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 0.02,
+        "dims": [
+          3990,
+          128,
+          256
+        ],
+        "origins": [
+          0,
+          958
+        ],
+        "previous_nominal_Re": true
+      },
+      {
+        "domain": "numerical_fsi",
+        "modality": "numerical",
+        "geometry": "fsi",
+        "file": "3955_18.2_0.8_3.h5",
+        "group": "3955",
+        "old_corrector": "",
+        "other_evaluation": "",
+        "other_training": "TransPDE train: 214 windows",
+        "status": "adjacent_fit_pool",
+        "dt": 1.0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "origins": [
+          0,
+          4306
+        ],
+        "previous_nominal_Re": true
+      }
+    ]
+  },
+  "scope": "Optional extra transfer on previously unused Corrector file IDs after conservative registry exclusions; every numerical object belongs to a prior adjacent TransPDE optimization pool. Not an independent facility or blind project replication. Two disjoint original-file panels and disjoint Re within each geometry. Registered and not opened.",
+  "counts": [
+    {
+      "domain": "numerical_controlled_cylinder",
+      "status": "adjacent_fit_pool",
+      "files": 42
+    },
+    {
+      "domain": "numerical_controlled_cylinder",
+      "status": "old_corrector",
+      "files": 15
+    },
+    {
+      "domain": "numerical_cylinder",
+      "status": "adjacent_fit_pool",
+      "files": 4
+    },
+    {
+      "domain": "numerical_cylinder",
+      "status": "old_corrector",
+      "files": 1
+    },
+    {
+      "domain": "numerical_foil",
+      "status": "adjacent_fit_pool",
+      "files": 6
+    },
+    {
+      "domain": "numerical_fsi",
+      "status": "adjacent_fit_pool",
+      "files": 3
+    },
+    {
+      "domain": "real_foil",
+      "status": "old_corrector",
+      "files": 1
+    },
+    {
+      "domain": "real_foil",
+      "status": "other_evaluation",
+      "files": 2
+    }
+  ],
+  "typed_catalog_sha": "3adc483ddf9f2a0672a8e8d410d2a4d801908112e6e3e612e6d8e9d1eb1041eb",
+  "earlier_score_hash": "f1fcc8466ec419161c057b0ef1982811b25a3a204b63f793618f372cb70a911c"
+}

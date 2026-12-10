@@ -1,0 +1,19 @@
+               arm           reference  effect_pct  group_lo  group_hi
+      inverse_span              frozen    0.556664 -0.041045  0.744799
+       native_span              frozen    0.487181 -0.113718  0.756066
+native_span_motion              frozen    0.468257 -0.134823  0.721727
+ native_span_shift              frozen   -0.991381 -1.114232 -0.308493
+  native_pool_free              frozen   -2.452709 -2.724239 -0.982658
+       native_span        inverse_span   -0.069681 -0.182727  0.020663
+       native_span  native_span_motion    0.018980 -0.010148  0.043871
+       native_span   native_span_shift    1.463927  0.328220  1.801523
+       native_span    native_pool_free    2.869747  1.207010  3.288615
+       native_span              native   55.617082 50.448483 59.823706
+       native_span       native_neural    6.716995  3.469215  7.446287
+       native_span      history_neural   20.554871 17.982098 21.686474
+       native_span   source_lead_blend    2.259750  0.269711  3.137523
+       native_span        simple_refit   55.481128 50.089229 59.527935
+       native_span  empirical_replayed   65.023975 62.065123 69.567464
+       native_span        joint_signed    2.329287 -0.049112  3.366892
+       native_span calibrated_observed    0.042335 -0.899228  0.474303
+       native_span  calibrated_shifted    0.056858 -0.833414  0.480552

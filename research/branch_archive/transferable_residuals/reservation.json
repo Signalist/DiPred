@@ -1,0 +1,817 @@
+{
+  "identities": {
+    "campaign_panel": "8785a9405f85abb1b44301fb6d2bdaad22401ae71a370a8264cc4078a238b056",
+    "feedback_components/results/registry.json": "993f2a44196496bd3db286b8c0dfbec823f800abc8ae718fbff1354f5c7c061a",
+    "identified_state/results/registry.json": "73c823b8cc76c2a4c39335c62f73b8b7b0cd47cbd6b7ad0db2f23306974c4922",
+    "output_calibration/results/register.json": "1b3f3ceaa3b9aca242237946980b4931e61175ecaf15d0ca442347499e20a2cd",
+    "window_transfer/results/panels.json": "1b7ee8237df4acd8dd9e8e30f7b7db15330681334cac99e056eb5c2c3db75c52",
+    "other_scene_file_list": "d890aa2f9ac97d32857124dec0d05e2bf29d6170ea669f2f24e74150a29094b0"
+  },
+  "origins": [
+    0,
+    400
+  ],
+  "pools": {
+    "cylinder": {
+      "files": 23,
+      "groups": 23
+    },
+    "controlled_cylinder": {
+      "files": 32,
+      "groups": 10
+    },
+    "fsi": {
+      "files": 43,
+      "groups": 9
+    }
+  },
+  "panels": {
+    "confirm": [
+      {
+        "domain": "cylinder",
+        "file": "8906.h5",
+        "shard": "data-00062-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "8906"
+      },
+      {
+        "domain": "cylinder",
+        "file": "3281.h5",
+        "shard": "data-00017-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3281"
+      },
+      {
+        "domain": "cylinder",
+        "file": "9000.h5",
+        "shard": "data-00063-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9000"
+      },
+      {
+        "domain": "cylinder",
+        "file": "10687.h5",
+        "shard": "data-00003-of-00073.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "10687"
+      },
+      {
+        "domain": "cylinder",
+        "file": "6843.h5",
+        "shard": "data-00045-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "6843"
+      },
+      {
+        "domain": "cylinder",
+        "file": "6093.h5",
+        "shard": "data-00041-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "6093"
+      },
+      {
+        "domain": "cylinder",
+        "file": "4125.h5",
+        "shard": "data-00022-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "4125"
+      },
+      {
+        "domain": "cylinder",
+        "file": "3093.h5",
+        "shard": "data-00016-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3093"
+      },
+      {
+        "domain": "cylinder",
+        "file": "4781.h5",
+        "shard": "data-00029-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "4781"
+      },
+      {
+        "domain": "cylinder",
+        "file": "5062.h5",
+        "shard": "data-00032-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "5062"
+      },
+      {
+        "domain": "cylinder",
+        "file": "7125.h5",
+        "shard": "data-00047-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "7125"
+      },
+      {
+        "domain": "cylinder",
+        "file": "11250.h5",
+        "shard": "data-00006-of-00073.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "11250"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "1781_0.9.h5",
+        "shard": "data-00002-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "1781"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "1781_1.0.h5",
+        "shard": "data-00002-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "1781"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "2625_1.0.h5",
+        "shard": "data-00007-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "2625"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "2625_0.7.h5",
+        "shard": "data-00005-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "2625"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "7125_1.2.h5",
+        "shard": "data-00032-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "7125"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "7125_0.6.h5",
+        "shard": "data-00029-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "7125"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "5343_0.8.h5",
+        "shard": "data-00021-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "5343"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "5343_1.2.h5",
+        "shard": "data-00022-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "5343"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "3562_0.8.h5",
+        "shard": "data-00011-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3562"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "3562_1.4.h5",
+        "shard": "data-00014-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3562"
+      },
+      {
+        "domain": "fsi",
+        "file": "3955_20.8_0.8_3.h5",
+        "shard": "data-00017-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "3955"
+      },
+      {
+        "domain": "fsi",
+        "file": "9068_18.2_0.8_3.h5",
+        "shard": "data-00047-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "9068"
+      },
+      {
+        "domain": "fsi",
+        "file": "5318_20.8_0.8_1.h5",
+        "shard": "data-00036-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "5318"
+      },
+      {
+        "domain": "fsi",
+        "file": "5045_20.8_0.8_3.h5",
+        "shard": "data-00032-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "5045"
+      },
+      {
+        "domain": "fsi",
+        "file": "3545_18.2_0.8_1.h5",
+        "shard": "data-00006-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "3545"
+      }
+    ],
+    "reserve": [
+      {
+        "domain": "cylinder",
+        "file": "9843.h5",
+        "shard": "data-00071-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9843"
+      },
+      {
+        "domain": "cylinder",
+        "file": "3000.h5",
+        "shard": "data-00015-of-00073.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3000"
+      },
+      {
+        "domain": "cylinder",
+        "file": "9093.h5",
+        "shard": "data-00064-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9093"
+      },
+      {
+        "domain": "cylinder",
+        "file": "7875.h5",
+        "shard": "data-00052-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "7875"
+      },
+      {
+        "domain": "cylinder",
+        "file": "2437.h5",
+        "shard": "data-00013-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "2437"
+      },
+      {
+        "domain": "cylinder",
+        "file": "2343.h5",
+        "shard": "data-00012-of-00073.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "2343"
+      },
+      {
+        "domain": "cylinder",
+        "file": "7218.h5",
+        "shard": "data-00048-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "7218"
+      },
+      {
+        "domain": "cylinder",
+        "file": "5531.h5",
+        "shard": "data-00036-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "5531"
+      },
+      {
+        "domain": "cylinder",
+        "file": "3656.h5",
+        "shard": "data-00018-of-00073.arrow",
+        "batch": 1,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "3656"
+      },
+      {
+        "domain": "cylinder",
+        "file": "2531.h5",
+        "shard": "data-00013-of-00073.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "2531"
+      },
+      {
+        "domain": "cylinder",
+        "file": "4312.h5",
+        "shard": "data-00024-of-00073.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "4312"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "9000_0.9.h5",
+        "shard": "data-00040-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9000"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "9000_1.0.h5",
+        "shard": "data-00041-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9000"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "9843_0.7.h5",
+        "shard": "data-00044-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9843"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "9843_0.5.h5",
+        "shard": "data-00043-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "9843"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "8062_0.9.h5",
+        "shard": "data-00035-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "8062"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "8062_1.1.h5",
+        "shard": "data-00036-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "8062"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "4406_1.3.h5",
+        "shard": "data-00018-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "4406"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "4406_0.6.h5",
+        "shard": "data-00015-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "4406"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "6281_1.1.h5",
+        "shard": "data-00027-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "6281"
+      },
+      {
+        "domain": "controlled_cylinder",
+        "file": "6281_0.8.h5",
+        "shard": "data-00025-of-00051.arrow",
+        "batch": 0,
+        "row": 1,
+        "dims": [
+          3990,
+          64,
+          128
+        ],
+        "stride": 4,
+        "dt": 0.02,
+        "group": "6281"
+      },
+      {
+        "domain": "fsi",
+        "file": "6682_18.2_0.8_2.h5",
+        "shard": "data-00040-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "6682"
+      },
+      {
+        "domain": "fsi",
+        "file": "3272_18.2_0.8_3.h5",
+        "shard": "data-00002-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "3272"
+      },
+      {
+        "domain": "fsi",
+        "file": "4636_18.2_0.8_2.h5",
+        "shard": "data-00025-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "4636"
+      },
+      {
+        "domain": "fsi",
+        "file": "4091_20.8_0.8_3.h5",
+        "shard": "data-00023-of-00051.arrow",
+        "batch": 0,
+        "row": 0,
+        "dims": [
+          4346,
+          128,
+          128
+        ],
+        "stride": 1,
+        "dt": 1.0,
+        "group": "4091"
+      }
+    ]
+  },
+  "selection": "Alternating SHA256-sorted Reynolds groups, first twelve groups on each side, up to two actuation settings in controlled cylinder. No velocity or future labels read.",
+  "use_history": "New to these candidate fits. Repository and named scored manifests excluded. Data have been catalogued; global blindness and pretraining exclusion are unverified.",
+  "time": "Cylinder strata dt=.02; FSI stored t advances by one acquisition index. Keep FSI as separate frame-based mechanical/cadence stress test, without asserting physical seconds."
+}

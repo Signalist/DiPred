@@ -1,0 +1,5 @@
+# Transfer the mixed fitted readers to previously opened different original files
+
+Use the registered older source-held six-file, 48-window panel only. Its three Reynolds groups have existing leave-group-out mixed checkpoints at seeds 42, 7 and 109. Issue those checkpoints unchanged on the old panel's actual fixed spatial forecasts with their original 20-frame Native and history fields. Verify no source file, Reynolds group or exact velocity frame from either training pool enters the evaluated cohort. This is a re-evaluation on already used development data and a shift of the reference field family. It does not open independent confirmation.
+
+Compare both direct and mean-tendency readers with the fixed spatial forecast and the source-trained numerical neural competitor already scored on the same files. Preserve exact paired original targets and both physical cadences, all 20 lead scores, first and last segments, and actual file/group clustering. No new fits and zero additional native denoising.

@@ -1,0 +1,42 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+reynolds fold 0 scored
+reynolds fold 1 scored
+reynolds fold 2 scored
+ scope    domain  metric   reference  effect_pct    file_lo    file_hi
+   all  measured     mse       frame   -0.046562  -0.108089   0.027435
+   all  measured     mse    mistimed   -0.004572  -0.012654   0.002162
+   all  measured     mse      motion    0.043751  -0.095380   0.207091
+   all  measured     mse zero_native   -0.170104  -0.660007   0.278459
+   all  measured     mse frozen_base   -2.748745  -3.679781  -1.572236
+   all  measured     mse        full   26.825177  22.037179  31.113697
+   all  measured dynamic       frame   -0.069165  -0.161972   0.041009
+   all  measured dynamic    mistimed   -0.006790  -0.018834   0.003240
+   all  measured dynamic      motion    0.064961  -0.144176   0.317421
+   all  measured dynamic zero_native   -0.252828  -0.990691   0.421544
+   all  measured dynamic frozen_base   -4.137303  -5.462261  -2.422395
+   all  measured dynamic        full   24.611882  19.525773  29.086249
+   all numerical     mse       frame    0.274650  -0.000073   0.484195
+   all numerical     mse    mistimed   -0.000460  -0.047650   0.037713
+   all numerical     mse      motion    0.243319   0.056954   0.372428
+   all numerical     mse zero_native    0.204798  -0.407548   0.916730
+   all numerical     mse frozen_base   -8.027153 -15.606220  -1.850627
+   all numerical     mse        full  -18.721828 -28.492671 -11.301094
+   all numerical dynamic       frame    0.346776  -0.000098   0.595677
+   all numerical dynamic    mistimed   -0.000581  -0.059947   0.047070
+   all numerical dynamic      motion    0.307242   0.072587   0.480292
+   all numerical dynamic zero_native    0.258628  -0.499068   1.214873
+   all numerical dynamic frozen_base  -10.361685 -20.077756  -2.482750
+   all numerical dynamic        full  -20.048764 -32.142879 -10.983501
+shared  measured     mse       frame   -0.058949  -0.143437   0.044363
+shared  measured     mse    mistimed   -0.001308  -0.007645   0.006009
+shared  measured     mse      motion   -0.085357  -0.205878   0.059021
+shared  measured     mse zero_native   -0.310429  -0.863459   0.202105
+shared  measured     mse frozen_base   -2.902777  -3.600040  -2.008234
+shared  measured     mse        full   25.443861  19.441879  30.829499
+shared numerical     mse       frame    0.482723   0.096274   0.709199
+shared numerical     mse    mistimed   -0.022405  -0.068277   0.017083
+shared numerical     mse      motion    0.618963   0.244427   0.865437
+shared numerical     mse zero_native    0.761044  -0.181272   1.459808
+shared numerical     mse frozen_base  -11.247595 -18.054877  -4.353942
+shared numerical     mse        full  -19.027974 -29.104311  -9.629322

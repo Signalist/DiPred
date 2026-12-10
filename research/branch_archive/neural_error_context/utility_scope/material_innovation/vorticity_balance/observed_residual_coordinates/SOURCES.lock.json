@@ -1,0 +1,17 @@
+{
+  "workflow": "../../../../SOURCES.lock.json",
+  "sources": [
+    {
+      "title": "Gauge Equivariant Convolutional Networks and the Icosahedral CNN",
+      "version": "Cohen, Weiler, Kicanaoglu and Welling, ICML 2019",
+      "source": "https://proceedings.mlr.press/v97/cohen19d.html",
+      "adoption": "Physical vector transformation between spatially varying frames before interpolation. The Cartesian local convolution in the current method is a tested feature organization, with no formal claim for arbitrary local gauge equivariance. No source code or figures reused."
+    },
+    {
+      "title": "Frame Averaging for Invariant and Equivariant Network Design",
+      "version": "Puny et al., ICLR 2022",
+      "source": "https://openreview.net/forum?id=zIUyj55nXR",
+      "adoption": "Average the re-expressed physical velocity corrections after a shared neural readout over four local component frames. The experiment does not rotate the spatial grid or add backbone draws. No source code or figures reused."
+    }
+  ]
+}

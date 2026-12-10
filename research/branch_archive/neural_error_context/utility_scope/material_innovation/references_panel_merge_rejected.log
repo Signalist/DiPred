@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "references.py", line 123, in <module>
+    main()
+  File "references.py", line 106, in main
+    wide,identity=historical_wide(first)
+  File "references.py", line 56, in historical_wide
+    assert len(joint)==len(keep)==len(w)
+AssertionError

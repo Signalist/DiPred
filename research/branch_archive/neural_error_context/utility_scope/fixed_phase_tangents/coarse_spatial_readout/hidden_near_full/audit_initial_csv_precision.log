@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "audit_near_full.py", line 81, in <module>
+    run()
+  File "audit_near_full.py", line 27, in run
+    np.testing.assert_allclose(base.mse_x,base.mse_y,rtol=0,atol=0)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=0
+
+Mismatched elements: 1040 / 1280 (81.2%)
+Max absolute difference: 1.752853e-10
+Max relative difference: 5.4687915e-08
+ x: array([5.146038e-06, 2.009477e-05, 2.727229e-05, ..., 1.422449e-03,
+       1.402179e-03, 1.395787e-03])
+ y: array([5.146038e-06, 2.009477e-05, 2.727229e-05, ..., 1.422449e-03,
+       1.402179e-03, 1.395787e-03])

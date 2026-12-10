@@ -1,0 +1,24 @@
+{
+  "tag": "clean_numerical_fsi_full_robust_7_900",
+  "route": "clean",
+  "fold": "numerical_fsi",
+  "arm": "full_robust",
+  "seed": 7,
+  "budget": 900,
+  "selected": 900,
+  "source_only": true,
+  "active": [
+    "source",
+    "numerical_cylinder",
+    "numerical_controlled_cylinder",
+    "numerical_foil",
+    "shear_flow",
+    "rayleigh_benard"
+  ],
+  "order_sha": "e0c78606080d60e16ccaa9982543a999e4ab4fb9d6fdb83841f8961c4bb73df0",
+  "weight_sha": "3166a7a115266d1418dfd487f2d02b5274314d3736b61c4f4e9ec63ed015325f",
+  "reference_sha": "b4908aa23df35678bc893bb28721df028ceba12a3701b00a90ace5be69469e1a",
+  "params": 19854,
+  "sample_presentations": 10800,
+  "seconds": 24.68448369950056
+}

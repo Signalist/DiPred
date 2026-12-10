@@ -1,0 +1,37 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 other_originals fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 0 same_originals fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 other_originals fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 1 same_originals fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 other_originals fitted and scored
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 2 same_originals fitted and scored
+ checkpoint  rate             arm       reference  effect_pct   file_lo   file_hi
+        160     1  same_originals other_originals     2.86036   0.20213   6.14789
+        160     2  same_originals other_originals     7.31987   2.95180  11.67843
+        160     0  same_originals other_originals     5.09012   2.96096   7.11863
+        160     1  same_originals   full_ensemble     0.68517  -1.26854   3.30804
+        160     2  same_originals   full_ensemble    -0.47180  -2.21198   0.86004
+        160     0  same_originals   full_ensemble     0.10669  -1.21501   1.59250
+        160     1 other_originals   full_ensemble    -2.23923  -4.20236  -0.97147
+        160     2 other_originals   full_ensemble    -8.40705 -13.54645  -3.36712
+        160     0 other_originals   full_ensemble    -5.32314  -8.12826  -2.70651
+        480     1  same_originals other_originals     8.41557   4.87048  11.66045
+        480     2  same_originals other_originals    17.79992   9.22586  25.30958
+        480     0  same_originals other_originals    13.10774   8.22382  17.18254
+        480     1  same_originals   full_ensemble    -2.06985  -7.86486   4.34305
+        480     2  same_originals   full_ensemble    -4.43178 -11.85032   0.75663
+        480     0  same_originals   full_ensemble    -3.25081  -8.72775   1.92879
+        480     1 other_originals   full_ensemble   -11.44891 -18.11613  -5.17477
+        480     2 other_originals   full_ensemble   -27.04583 -42.04660 -13.65614
+        480     0 other_originals   full_ensemble   -19.24737 -29.60956  -9.51708

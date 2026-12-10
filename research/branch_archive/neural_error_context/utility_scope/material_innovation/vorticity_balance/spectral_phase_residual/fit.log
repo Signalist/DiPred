@@ -1,0 +1,42 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 phase fit scored
+1 phase fit scored
+2 phase fit scored
+   domain  scope  metric     reference  effect_pct    file_lo    file_hi
+ measured    all     mse        radial   -0.472030  -0.701647  -0.239713
+ measured    all     mse shifted_phase    0.051844  -0.112561   0.249101
+ measured    all     mse   zero_native   -0.012584  -0.206288   0.177425
+ measured    all     mse   frozen_base   -0.188119  -0.319747  -0.037536
+ measured    all     mse          full   28.648784  24.112722  32.532496
+ measured    all     mse  source_phase    0.042140  -0.244380   0.345928
+ measured    all dynamic        radial   -0.711500  -1.040807  -0.367644
+ measured    all dynamic shifted_phase    0.077939  -0.169201   0.370880
+ measured    all dynamic   zero_native   -0.018924  -0.304022   0.269552
+ measured    all dynamic   frozen_base   -0.283150  -0.476185  -0.056981
+ measured    all dynamic          full   27.402019  22.704268  31.201235
+ measured    all dynamic  source_phase    0.063354  -0.374973   0.516959
+numerical    all     mse        radial   -2.795470  -5.073372   0.047536
+numerical    all     mse shifted_phase    1.244195  -0.047285   2.398249
+numerical    all     mse   zero_native    0.069482  -1.725598   1.715988
+numerical    all     mse   frozen_base   -4.145332  -6.886750  -1.006541
+numerical    all     mse          full  -14.455708 -18.636071 -10.429623
+numerical    all     mse  source_phase   -4.145332  -6.886750  -1.006541
+numerical    all dynamic        radial   -3.594924  -6.433419   0.063837
+numerical    all dynamic shifted_phase    1.582230  -0.061121   3.011496
+numerical    all dynamic   zero_native    0.088646  -2.180998   2.207647
+numerical    all dynamic   frozen_base   -5.350917  -8.674635  -1.313629
+numerical    all dynamic          full  -14.598172 -19.106435 -10.029487
+numerical    all dynamic  source_phase   -5.350917  -8.674635  -1.313629
+ measured shared     mse        radial   -0.512955  -0.818308  -0.197888
+ measured shared     mse shifted_phase   -0.113019  -0.228089   0.007504
+ measured shared     mse   zero_native    0.031226  -0.149337   0.195696
+ measured shared     mse   frozen_base   -0.253261  -0.345848  -0.129310
+ measured shared     mse          full   27.363515  21.472988  32.483854
+ measured shared     mse  source_phase    0.119355  -0.251897   0.530056
+numerical shared     mse        radial   -5.080551  -9.046918  -0.405758
+numerical shared     mse shifted_phase   -0.432782  -1.778406   1.065555
+numerical shared     mse   zero_native   -1.801632  -4.456767   1.293326
+numerical shared     mse   frozen_base   -7.654349 -11.734744  -2.486410
+numerical shared     mse          full  -15.183425 -21.881039  -7.812818
+numerical shared     mse  source_phase   -7.654349 -11.734744  -2.486410

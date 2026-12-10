@@ -1,0 +1,79 @@
+            domain           arm        reference  effect_pct    file_lo    file_hi
+numerical_cylinder   cold/signed    cold/shuffled   -1.436255  -1.576813  -1.212598
+             macro   cold/signed    cold/shuffled   -0.317218  -0.360271  -0.250961
+numerical_cylinder   cold/signed         cold/raw   -4.072742  -4.434412  -3.218046
+             macro   cold/signed         cold/raw   -1.073896  -1.169290  -0.895810
+numerical_cylinder   cold/signed cold/no_hindcast   -2.997987  -3.646826  -2.136377
+             macro   cold/signed cold/no_hindcast   -0.737334  -0.865663  -0.563686
+numerical_cylinder   cold/signed    cold/parallel   -3.005426  -4.195093  -1.544507
+             macro   cold/signed    cold/parallel   -0.669021  -0.915775  -0.378831
+numerical_cylinder   wide/signed    wide/shuffled   -0.004722  -0.011984  -0.000260
+             macro   wide/signed    wide/shuffled    0.007248   0.004999   0.010015
+numerical_cylinder   wide/signed         wide/raw   -0.064330  -0.321356   0.404896
+             macro   wide/signed         wide/raw    0.270566   0.177374   0.411035
+numerical_cylinder   wide/signed wide/no_hindcast    0.084158  -0.040423   0.294485
+             macro   wide/signed wide/no_hindcast    0.144820   0.102132   0.211601
+numerical_cylinder   wide/signed    wide/parallel   -1.351320  -1.731676  -0.755094
+             macro   wide/signed    wide/parallel   -0.137600  -0.226457  -0.014428
+numerical_cylinder   cold/signed           native   80.715927  78.224733  82.595192
+             macro   cold/signed           native   57.494416  55.279137  59.526330
+numerical_cylinder   cold/signed     simple_refit   80.864816  78.283648  82.813617
+             macro   cold/signed     simple_refit   57.479628  55.229114  59.497584
+numerical_cylinder   cold/signed    strong_direct   80.773760  77.940244  82.873556
+             macro   cold/signed    strong_direct   57.117672  54.826221  59.246813
+numerical_cylinder   cold/signed      prior_final  -35.444897 -49.832977 -19.998553
+             macro   cold/signed      prior_final   -7.756639 -10.648075  -4.600882
+numerical_cylinder   cold/signed          fixed_H  -45.248456 -65.253858 -29.548249
+             macro   cold/signed          fixed_H   -5.059978  -9.335397  -1.800714
+numerical_cylinder   cold/signed        empirical   80.809058  77.198525  86.118482
+             macro   cold/signed        empirical   53.500161  51.478549  55.298265
+numerical_cylinder   cold/signed          fforma6   62.106625  57.509541  69.874039
+             macro   cold/signed          fforma6   42.346723  40.159851  44.747050
+numerical_cylinder   cold/signed   ordinary_logit   15.131132   6.207422  24.793951
+             macro   cold/signed   ordinary_logit    4.979326   2.878955   7.096049
+numerical_cylinder   cold/signed   ordinary_ridge   13.793996   5.249883  22.887238
+             macro   cold/signed   ordinary_ridge    4.482436   2.396398   6.592398
+numerical_cylinder   cold/signed history_balanced  -53.950201 -71.566921 -36.763887
+             macro   cold/signed history_balanced   -7.557644 -11.368610  -4.288307
+numerical_cylinder   cold/signed   prior_balanced  -43.963188 -57.713369 -27.328685
+             macro   cold/signed   prior_balanced  -10.136132 -12.940231  -6.821241
+numerical_cylinder   cold/signed      prior_plain  -24.527421 -34.702658 -13.990482
+             macro   cold/signed      prior_plain   -6.074776  -8.187277  -4.111567
+numerical_cylinder   cold/signed    cold_retained  -12.651320 -15.178564  -7.542696
+             macro   cold/signed    cold_retained   -3.586238  -4.152031  -2.583492
+numerical_cylinder   wide/signed           native   84.423551  81.614550  86.720999
+             macro   wide/signed           native   58.776006  56.476595  60.898267
+numerical_cylinder   wide/signed     simple_refit   84.553111  81.660048  86.930654
+             macro   wide/signed     simple_refit   58.757451  56.384659  60.858841
+numerical_cylinder   wide/signed    strong_direct   84.480132  81.368460  86.987363
+             macro   wide/signed    strong_direct   58.401068  55.983184  60.539281
+numerical_cylinder   wide/signed      prior_final   -7.058671  -9.873687  -2.055287
+             macro   wide/signed      prior_final   -0.945017  -1.612453   0.117325
+numerical_cylinder   wide/signed          fixed_H  -14.722724 -20.272229  -9.646716
+             macro   wide/signed          fixed_H    2.111411   0.508288   3.434382
+numerical_cylinder   wide/signed        empirical   85.264637  83.585150  88.113182
+             macro   wide/signed        empirical   54.898723  52.975169  56.496482
+numerical_cylinder   wide/signed          fforma6   70.146302  67.611273  74.805840
+             macro   wide/signed          fforma6   44.591681  42.511286  46.535518
+numerical_cylinder   wide/signed   ordinary_logit   32.572866  30.365638  35.957637
+             macro   wide/signed   ordinary_logit    9.537665   8.349873  10.583217
+numerical_cylinder   wide/signed   ordinary_ridge   31.577161  29.537674  34.707685
+             macro   wide/signed   ordinary_ridge    9.110398   7.940443  10.275579
+numerical_cylinder   wide/signed history_balanced  -21.757679 -25.066480 -18.089288
+             macro   wide/signed history_balanced   -0.029255  -1.263585   1.014517
+numerical_cylinder   wide/signed   prior_balanced  -13.785266 -15.255944  -9.945715
+             macro   wide/signed   prior_balanced   -2.948585  -3.292325  -2.165468
+numerical_cylinder   wide/signed      prior_plain    0.861433   0.513451   1.103779
+             macro   wide/signed      prior_plain    0.152655   0.038857   0.275740
+numerical_cylinder   wide/signed    cold_retained   10.538196   6.582076  16.111642
+             macro   wide/signed    cold_retained    2.194959   1.316279   3.339619
+numerical_cylinder   cold/signed      wide/signed  -25.836490 -36.395680 -15.206645
+             macro   cold/signed      wide/signed   -6.316301  -8.509465  -4.298705
+numerical_cylinder cold/parallel    wide/parallel  -23.888066 -33.089510 -14.179308
+             macro cold/parallel    wide/parallel   -5.721229  -7.632506  -3.880032
+numerical_cylinder cold/parallel         cold/raw   -1.031521  -1.825123  -0.147266
+             macro cold/parallel         cold/raw   -0.397592  -0.574177  -0.211254
+numerical_cylinder cold/parallel      prior_final  -31.386240 -43.608976 -17.968301
+             macro cold/parallel      prior_final   -6.877183  -9.378719  -4.152838
+numerical_cylinder wide/parallel      prior_final   -5.564697  -8.309083  -0.859554
+             macro wide/parallel      prior_final   -0.777350  -1.473602   0.238825

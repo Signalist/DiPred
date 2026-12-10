@@ -1,0 +1,33 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel  lag                     arm     mse  zero_mse  energy     dot  cosine      gain
+registered_replay    1                 aligned 0.00213   0.00217 0.00002 0.00003 0.19598  1.875360
+registered_replay    1 earlier_true_diagnostic 0.00198   0.00217 0.00025 0.00022 0.18532  8.660300
+registered_replay    1           instantaneous 0.00217   0.00217 0.00000 0.00000 0.03514  0.132080
+registered_replay    1             wrong_space 0.00217   0.00217 0.00000 0.00000 0.03641  0.136660
+registered_replay    1              wrong_time 0.00217   0.00217 0.00001 0.00000 0.03114  0.149980
+registered_replay    4                 aligned 0.01108   0.01108 0.00008 0.00004 0.06434 -0.027980
+registered_replay    4 earlier_true_diagnostic 0.00706   0.01108 0.00417 0.00409 0.37704 36.225010
+registered_replay    4           instantaneous 0.01107   0.01108 0.00005 0.00003 0.03901  0.060240
+registered_replay    4             wrong_space 0.01107   0.01108 0.00006 0.00003 0.03899  0.070180
+registered_replay    4              wrong_time 0.01108   0.01108 0.00007 0.00003 0.03476 -0.020420
+      source_held    1                 aligned 0.00240   0.00245 0.00002 0.00003 0.20143  1.751210
+      source_held    1 earlier_true_diagnostic 0.00225   0.00245 0.00029 0.00024 0.17615  7.984020
+      source_held    1           instantaneous 0.00244   0.00245 0.00000 0.00000 0.02941  0.118700
+      source_held    1             wrong_space 0.00244   0.00245 0.00000 0.00000 0.03283  0.140610
+      source_held    1              wrong_time 0.00245   0.00245 0.00001 0.00000 0.02933  0.103740
+      source_held    4                 aligned 0.01240   0.01240 0.00008 0.00004 0.04539 -0.055360
+      source_held    4 earlier_true_diagnostic 0.00798   0.01240 0.00471 0.00456 0.34336 35.640442
+      source_held    4           instantaneous 0.01241   0.01240 0.00005 0.00002 0.02102 -0.121900
+      source_held    4             wrong_space 0.01240   0.01240 0.00006 0.00003 0.02505 -0.056800
+      source_held    4              wrong_time 0.01240   0.01240 0.00007 0.00003 0.02263 -0.067450
+                         whole      low   detail  detail_fraction
+panel             lag                                            
+registered_replay 1    0.00062  0.00054  0.00008          0.12818
+                  4    0.00307  0.00277  0.00030          0.09709
+source_held       1    0.00071  0.00061  0.00009          0.13281
+                  4    0.00344  0.00310  0.00034          0.10013

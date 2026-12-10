@@ -1,0 +1,28 @@
+{
+  "definition": "14c0d0f3df26bd94b82c88caa7186e5125d1c185c53fcb6ce65281f76ad37b3f",
+  "model": {
+    "heads": {
+      "motion_support": {
+        "params": 29918,
+        "step4_gradient": {
+          "initial_grad": 1.260919702872343e-06,
+          "input_grad": 0.000647148524876684,
+          "state_grad": 2.5668648504506564e-06
+        },
+        "train_seconds": 10.110272558405995,
+        "weights": {
+          "360": "5abb0edd4dabfffd217f1afc5b8b4f171c567a4862002c9f4237de16c8d3cd32",
+          "600": "2fd4be45629c7eada393680d623259df4e19b6d6827928519fdc6a88e9f4ff36"
+        },
+        "zero_start": true
+      }
+    }
+  },
+  "products": {
+    "motion_support_360.pt": "5abb0edd4dabfffd217f1afc5b8b4f171c567a4862002c9f4237de16c8d3cd32",
+    "motion_support_600.pt": "2fd4be45629c7eada393680d623259df4e19b6d6827928519fdc6a88e9f4ff36",
+    "motion_support_training.csv": "311617a9164336bfacc4394347bf120d12c4ff3c103b74370f1c0f93c09052cb",
+    "order.json": "add23cb5e6a8f1495fd3cf2a1b7ac2c6db37ab9899ac42904cc56b4ada49a5f6"
+  },
+  "updates": 600
+}

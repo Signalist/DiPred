@@ -1,0 +1,41 @@
+{
+  "candidate": "mixed_tenblend_42_1500",
+  "models": {
+    "mixed_tenblend_42_1500": {
+      "tag": "mixed_tenblend_42_1500",
+      "filename": "mixed_tenblend_42_1500.pt",
+      "sha256": "ad2f3cfd6408bca7781a41828eefd75e5a9ea0a6d4f5c6a0698d0c7cdadb6b9b",
+      "arm": "tenblend",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00013587419601511402,
+        "sim_validation": 0.0019505455777050428
+      }
+    },
+    "mixed_tenfield_42_1500": {
+      "tag": "mixed_tenfield_42_1500",
+      "filename": "mixed_tenfield_42_1500.pt",
+      "sha256": "1f55fed02c18eb5db2aa8c1ec1a0bf4d4cba704dab66bc8abfe4f6aa816057ab",
+      "arm": "tenfield",
+      "mixture": "mixed",
+      "seed": 42,
+      "update": 1500,
+      "training_budget": 1500,
+      "selected_scores": {
+        "source_selection": 0.00015219504002743632,
+        "sim_validation": 0.001606391931941668
+      }
+    }
+  },
+  "allowed_panels": [
+    "confirm",
+    "reserve",
+    "foil",
+    "settings",
+    "paired"
+  ],
+  "status": "source-frozen priority comparison"
+}

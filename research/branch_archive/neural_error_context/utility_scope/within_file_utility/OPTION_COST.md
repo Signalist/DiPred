@@ -1,0 +1,3 @@
+# Quantify the physical value of within-file preference reversals
+
+Direction ranking does not determine the physical cost of a mistaken choice. On the same held canonical issues, compare a hindsight selector shared across all starts in an original file against a hindsight selector that can change by start. Compare these also with exact convex-combination optima with one coefficient by file or by start. Measure Native–H and ordinary–H separately, keeping the true future only for held scoring and clearly labeling the hindsight diagnostics. Use recorded legal activity and issued-disagreement readouts as ordinary selection comparisons under the identical target and report their realized risk. No learned method or external file is added by this diagnosis.

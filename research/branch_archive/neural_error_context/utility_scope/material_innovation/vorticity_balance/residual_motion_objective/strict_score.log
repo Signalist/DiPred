@@ -1,0 +1,36 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel        scope     metric  effect_pct  file_lo  file_hi
+forcing_extension        whole        mse       2.266    0.241    5.108
+forcing_extension        whole      first      13.111    7.237   24.151
+forcing_extension        whole     early5       0.864   -1.630    4.484
+forcing_extension        whole      late5       2.047   -0.050    4.990
+forcing_extension        whole    dynamic       1.904   -0.297    4.943
+forcing_extension        whole mean_field       3.596    1.562    6.577
+forcing_extension        whole       lag1      -0.577   -1.379    1.268
+forcing_extension        whole       lag4       0.311   -1.533    3.531
+forcing_extension common_clock        mse       2.911    0.331    5.941
+registered_replay        whole        mse       6.699    1.602   11.993
+registered_replay        whole      first      17.197   10.748   29.631
+registered_replay        whole     early5       1.570   -2.092    7.301
+registered_replay        whole      late5       7.046    0.623   13.050
+registered_replay        whole    dynamic       6.060    1.229   11.086
+registered_replay        whole mean_field       8.872    2.759   15.277
+registered_replay        whole       lag1       3.887    0.261    8.224
+registered_replay        whole       lag4       6.115    1.198   11.654
+registered_replay common_clock        mse       6.424    1.182   12.301
+      source_held        whole        mse       9.561    8.782   10.785
+      source_held        whole      first      18.732   14.828   26.738
+      source_held        whole     early5       3.463    2.133    5.913
+      source_held        whole      late5      11.208    9.849   13.264
+      source_held        whole    dynamic       8.812    7.882   10.064
+      source_held        whole mean_field      12.086    9.953   15.590
+      source_held        whole       lag1       5.743    4.279    7.229
+      source_held        whole       lag4       7.895    6.112    9.783
+      source_held common_clock        mse       7.428    6.099    8.736

@@ -1,0 +1,12 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "fit_directions.py", line 196, in <module>
+    main()
+  File "fit_directions.py", line 156, in main
+    clock=clock_grid(index,center,ref["models"][str(seed)]["clock"]["fit_clock"])
+  File "fit_directions.py", line 49, in clock_grid
+    return center.new_tensor([learned[int(r)] for r in index.rate])[:,None,:,None,None]
+  File "fit_directions.py", line 49, in <listcomp>
+    return center.new_tensor([learned[int(r)] for r in index.rate])[:,None,:,None,None]
+KeyError: 1

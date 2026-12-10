@@ -1,0 +1,49 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Fold 0: left_integral scored after 480 source updates.
+Fold 0: right_integral scored after 480 source updates.
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+Fold 1: left_integral scored after 480 source updates.
+Fold 1: right_integral scored after 480 source updates.
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+Fold 2: left_integral scored after 480 source updates.
+Fold 2: right_integral scored after 480 source updates.
+           arm      reference  checkpoint metric  effect_pct  group_lo  group_hi
+ left_integral issued_experts         240    mse     0.41605  -0.08428   0.74682
+ left_integral issued_experts         240 early5    -2.15175  -3.11637  -0.98552
+ left_integral issued_experts         240  late5     1.41885   0.85297   2.30965
+right_integral issued_experts         240    mse     0.53415  -0.10707   0.83089
+right_integral issued_experts         240 early5    -5.73825  -8.61476  -1.82754
+right_integral issued_experts         240  late5     1.56685   0.58360   2.19941
+ native_signed issued_experts         240    mse     0.59382   0.07171   0.96795
+ native_signed issued_experts         240 early5    -2.93079  -3.96705  -1.68156
+ native_signed issued_experts         240  late5     1.52037   0.60707   2.13083
+ left_integral right_integral         240    mse    -0.11821  -0.28096   0.63983
+ left_integral right_integral         240 early5     3.38996   0.86553   5.15080
+ left_integral right_integral         240  late5    -0.15063  -0.54782   1.49025
+ left_integral  native_signed         240    mse    -0.17847  -0.25250   0.25881
+ left_integral  native_signed         240 early5     0.75668   0.63006   0.98498
+ left_integral  native_signed         240  late5    -0.10329  -0.47373   1.30989
+right_integral  native_signed         240    mse    -0.06023  -0.38844   0.10062
+right_integral  native_signed         240 early5    -2.72726  -4.62974  -0.14370
+right_integral  native_signed         240  late5     0.04727  -0.21680   0.08195
+ left_integral issued_experts         480    mse    -0.64215  -1.36005   0.41012
+ left_integral issued_experts         480 early5    -5.06369  -5.89167  -2.66871
+ left_integral issued_experts         480  late5    -0.21568  -0.92001   0.76043
+right_integral issued_experts         480    mse    -0.40173  -0.93120  -0.03154
+right_integral issued_experts         480 early5   -18.87358 -24.20484  -8.93897
+right_integral issued_experts         480  late5     3.06617   0.51555   4.03471
+ native_signed issued_experts         480    mse    -0.51188  -1.38947   0.40200
+ native_signed issued_experts         480 early5   -10.21625 -12.31264  -6.35870
+ native_signed issued_experts         480  late5     1.80432   0.90435   2.10790
+ left_integral right_integral         480    mse    -0.24154  -0.46888   0.67422
+ left_integral right_integral         480 early5    11.61744   5.75772  14.77898
+ left_integral right_integral         480  late5    -3.40363  -4.96030  -0.40955
+ left_integral  native_signed         480    mse    -0.13058  -0.38713   0.17040
+ left_integral  native_signed         480 early5     4.67507   2.98228   5.75597
+ left_integral  native_signed         480  late5    -2.06404  -2.85827  -0.73281
+right_integral  native_signed         480    mse     0.10993  -0.79631   0.56496
+right_integral  native_signed         480 early5    -7.85494 -10.72367  -2.42645
+right_integral  native_signed         480  late5     1.28875  -0.52534   2.00047

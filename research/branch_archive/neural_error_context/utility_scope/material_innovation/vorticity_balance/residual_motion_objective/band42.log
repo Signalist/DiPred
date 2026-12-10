@@ -1,0 +1,14 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+42 low_only 240 fit MSE 0.00115546 seconds 2.44
+42 low_only 480 fit MSE 0.00086760 seconds 5.68
+42 low_only 600 fit MSE 0.00068933 seconds 6.52
+42 full 240 fit MSE 0.00113320 seconds 1.6
+42 full 480 fit MSE 0.00082454 seconds 3.19
+42 full 600 fit MSE 0.00065250 seconds 4.02
+42 full_proxy 240 fit MSE 0.00114036 seconds 1.58
+42 full_proxy 480 fit MSE 0.00082819 seconds 3.28
+42 full_proxy 600 fit MSE 0.00065266 seconds 4.16
+42 full_shift 240 fit MSE 0.00114256 seconds 1.59
+42 full_shift 480 fit MSE 0.00082825 seconds 3.19
+42 full_shift 600 fit MSE 0.00065037 seconds 4.02

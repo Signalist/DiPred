@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "coefficient_coverage.py", line 140, in <module>
+    run()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "coefficient_coverage.py", line 127, in run
+    held = means[means.group.ge(8835.5)]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/__init__.py", line 197, in flex_wrapper
+    return op(self, other)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/common.py", line 72, in new_method
+    return method(self, other)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/arraylike.py", line 62, in __ge__
+    return self._cmp_method(other, operator.ge)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/series.py", line 6243, in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/array_ops.py", line 287, in comparison_op
+    res_values = comp_method_OBJECT_ARRAY(op, lvalues, rvalues)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/array_ops.py", line 75, in comp_method_OBJECT_ARRAY
+    result = libops.scalar_compare(x.ravel(), y, op)
+  File "pandas/_libs/ops.pyx", line 107, in pandas._libs.ops.scalar_compare
+TypeError: '>=' not supported between instances of 'str' and 'float'

@@ -1,0 +1,47 @@
+             scope                 arm           reference  effect_pct  group_lo  group_hi
+ broader_endpoints sparse_paired_error      issued_experts     0.64378   0.54391   0.81954
+ broader_endpoints       sparse_direct      issued_experts     0.59859   0.52379   0.78002
+ broader_endpoints  dense_paired_error      issued_experts     0.71398   0.58703   0.99281
+ broader_endpoints        dense_direct      issued_experts     0.68798   0.55695   0.98603
+ broader_endpoints  dense_paired_error sparse_paired_error     0.07060   0.00472   0.20850
+ broader_endpoints        dense_direct       sparse_direct     0.08993   0.00241   0.22906
+ broader_endpoints sparse_paired_error       sparse_direct     0.04548   0.00728   0.06513
+ broader_endpoints  dense_paired_error        dense_direct     0.02616  -0.00015   0.03402
+    broader_middle sparse_paired_error      issued_experts     0.73970   0.50304   1.10805
+    broader_middle       sparse_direct      issued_experts     0.69236   0.44249   1.10323
+    broader_middle  dense_paired_error      issued_experts     0.78028   0.56912   1.09429
+    broader_middle        dense_direct      issued_experts     0.76072   0.55607   1.07771
+    broader_middle  dense_paired_error sparse_paired_error     0.04080  -0.05895   0.26157
+    broader_middle        dense_direct       sparse_direct     0.06883  -0.07319   0.26968
+    broader_middle sparse_paired_error       sparse_direct     0.04770  -0.00049   0.08193
+    broader_middle  dense_paired_error        dense_direct     0.01967   0.00824   0.03385
+ measured_original sparse_paired_error      issued_experts    -0.06590  -0.16215   0.38300
+ measured_original       sparse_direct      issued_experts    -0.04734  -0.17727   0.32837
+ measured_original  dense_paired_error      issued_experts     0.07410  -0.15271   0.25447
+ measured_original        dense_direct      issued_experts     0.03886  -0.18396   0.22559
+ measured_original  dense_paired_error sparse_paired_error     0.13990  -0.25303   0.29477
+ measured_original        dense_direct       sparse_direct     0.08616  -0.19578   0.19457
+ measured_original sparse_paired_error       sparse_direct    -0.01855  -0.06116   0.05213
+ measured_original  dense_paired_error        dense_direct     0.03525  -0.01526   0.04397
+original_endpoints sparse_paired_error      issued_experts     1.01723   0.61657   1.15321
+original_endpoints       sparse_direct      issued_experts     0.97493   0.58202   1.12377
+original_endpoints  dense_paired_error      issued_experts     1.08436   0.75609   1.21138
+original_endpoints        dense_direct      issued_experts     1.04424   0.75142   1.17047
+original_endpoints  dense_paired_error sparse_paired_error     0.06779  -0.00680   0.22080
+original_endpoints        dense_direct       sparse_direct     0.06996   0.01261   0.23474
+original_endpoints sparse_paired_error       sparse_direct     0.04269   0.02546   0.05858
+original_endpoints  dense_paired_error        dense_direct     0.04053  -0.00432   0.04596
+   original_middle sparse_paired_error      issued_experts     1.00776   0.82865   1.24124
+   original_middle       sparse_direct      issued_experts     0.95417   0.76548   1.21254
+   original_middle  dense_paired_error      issued_experts     1.03576   0.88518   1.31375
+   original_middle        dense_direct      issued_experts     1.00795   0.85934   1.26635
+   original_middle  dense_paired_error sparse_paired_error     0.02827  -0.02386   0.31825
+   original_middle        dense_direct       sparse_direct     0.05430  -0.01559   0.30292
+   original_middle sparse_paired_error       sparse_direct     0.05409   0.02484   0.07300
+   original_middle  dense_paired_error        dense_direct     0.02805   0.02191   0.05256
+             scope  effect_pct  group_lo  group_hi
+ broader_endpoints    -0.01919  -0.04629   0.01928
+    broader_middle    -0.02779  -0.06940   0.02084
+ measured_original     0.05380  -0.05459   0.10220
+original_endpoints    -0.00218  -0.05339   0.01393
+   original_middle    -0.02578  -0.04552   0.01393

@@ -1,0 +1,65 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured 0 scored
+measured 1 scored
+measured 2 scored
+numerical 0 scored
+numerical 1 scored
+numerical 2 scored
+   domain  checkpoint  metric         reference  effect_pct    file_lo   file_hi
+ measured          64     mse       frozen_base   -1.538070  -2.067728 -0.888553
+ measured          64     mse              zero   -0.236749  -0.306208 -0.143272
+ measured          64     mse      physical_aug    0.106318  -0.127426  0.394607
+ measured          64     mse deep_change_shift   -0.173474  -0.237741 -0.091428
+ measured          64     mse            native   38.839160  33.609914 43.831410
+ measured          64     mse      simple_refit   38.512032  33.361945 43.379376
+ measured          64     mse              full   27.687386  23.124060 31.754158
+ measured          64 dynamic       frozen_base   -2.315043  -3.074221 -1.358559
+ measured          64 dynamic              zero   -0.354053  -0.449970 -0.220805
+ measured          64 dynamic      physical_aug    0.158727  -0.188978  0.596038
+ measured          64 dynamic deep_change_shift   -0.259346  -0.353088 -0.139249
+ measured          64 dynamic            native   35.474846  31.646084 38.775477
+ measured          64 dynamic      simple_refit   35.938478  32.081342 39.230921
+ measured          64 dynamic              full   25.931071  21.217134 30.010839
+ measured         160     mse       frozen_base   -2.527891  -3.394199 -1.375092
+ measured         160     mse              zero   -1.353270  -1.786363 -0.860086
+ measured         160     mse      physical_aug   -0.011930  -0.457250  0.478695
+ measured         160     mse deep_change_shift   -0.486099  -1.270628  0.157615
+ measured         160     mse            native   38.242948  32.821745 43.378170
+ measured         160     mse      simple_refit   37.912631  32.626389 42.906452
+ measured         160     mse              full   26.982463  22.282009 31.223054
+ measured         160 dynamic       frozen_base   -3.804883  -5.126145 -2.106990
+ measured         160 dynamic              zero   -2.025169  -2.635300 -1.313954
+ measured         160 dynamic      physical_aug   -0.017737  -0.674682  0.714907
+ measured         160 dynamic deep_change_shift   -0.724370  -1.920520  0.235903
+ measured         160 dynamic            native   34.535276  30.641672 37.954442
+ measured         160 dynamic      simple_refit   35.005660  31.029838 38.497248
+ measured         160 dynamic              full   24.852531  19.728498 29.245212
+numerical          64     mse       frozen_base   -0.833394  -3.030424  0.780238
+numerical          64     mse              zero    0.081746  -0.039581  0.215385
+numerical          64     mse      physical_aug    0.155833  -0.179675  0.517577
+numerical          64     mse deep_change_shift    0.245702  -0.002127  0.510026
+numerical          64     mse            native   76.162992  72.034560 81.017470
+numerical          64     mse      simple_refit   76.408584  72.326909 81.192669
+numerical          64     mse              full  -10.815888 -15.988795 -6.180329
+numerical          64 dynamic       frozen_base   -1.075770  -3.911753  1.024469
+numerical          64 dynamic              zero    0.105243  -0.052027  0.274417
+numerical          64 dynamic      physical_aug    0.200582  -0.228827  0.661006
+numerical          64 dynamic deep_change_shift    0.316176  -0.003074  0.648973
+numerical          64 dynamic            native   74.814386  70.408654 79.657604
+numerical          64 dynamic      simple_refit   75.014222  70.565037 79.796677
+numerical          64 dynamic              full   -9.947770 -15.674032 -4.822725
+numerical         160     mse       frozen_base   -4.461927 -10.532342 -0.154684
+numerical         160     mse              zero   -1.208590  -3.238701  0.530997
+numerical         160     mse      physical_aug   -1.723301  -2.759048 -0.668893
+numerical         160     mse deep_change_shift   -0.158925  -0.781235  0.499543
+numerical         160     mse            native   75.305207  71.187991 80.182273
+numerical         160     mse      simple_refit   75.559637  71.496944 80.342235
+numerical         160     mse              full  -14.803646 -23.113792 -8.421341
+numerical         160 dynamic       frozen_base   -5.759587 -13.454939 -0.205700
+numerical         160 dynamic              zero   -1.546079  -4.121894  0.676857
+numerical         160 dynamic      physical_aug   -2.207655  -3.479315 -0.864874
+numerical         160 dynamic deep_change_shift   -0.202716  -1.030075  0.623535
+numerical         160 dynamic            native   73.647293  69.408929 78.673377
+numerical         160 dynamic      simple_refit   73.856390  69.664173 78.733295
+numerical         160 dynamic              full  -15.042713 -25.330264 -7.379998

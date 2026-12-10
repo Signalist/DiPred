@@ -1,0 +1,3 @@
+# Does observed one-step fitting conflict with the forecast update?
+
+At fixed trained weights, compare the gradients of the two registered squared losses in the shared measurement encoder, innovation encoder and transition. Use six reproducibly chosen and file-distinct windows per available domain from the already registered training and development roles. Also split the forecast gradient by first and final five leads. This diagnostic performs no optimizer step and uses no extra native issue. The ratios use the registered 0.15 auxiliary loss multiplier. Classify apparent conflict or dominance at these checkpoints separately from any causal assertion about why the fitted model succeeds or fails.

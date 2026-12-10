@@ -1,0 +1,264 @@
+{
+  "code": "6277fc4efcd4c0c473b7b0d0d7cd99da867e574131432af73663778e3ed0bf04",
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "sources": [
+    {
+      "sim_fit": {
+        "source": {
+          "role": "sim_fit",
+          "issue": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/sim_fit_identity.json": "46dfdcf8516cff8d601176fa20c088ce963f3b52f29bc4b7f172e599a8932a15",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "fit": {
+        "source": {
+          "role": "fit",
+          "issue": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/fit_identity.json": "cf4ae918f37d3a97468bebcdb52bf5650511c7de26764633c63c7c05a173e4cf",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "train": {
+        "source": {
+          "role": "train",
+          "issue": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/train_identity.json": "e08097e32b82e7dacb55d4c4c681f30df1a5921e59a793ed3473ca366cbcae18",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      }
+    },
+    "4ef1f057e8654e2f3753374d8d97c70ddc6e94c92eb50a2a15eb9e422a8fe558",
+    {
+      "sim_validation": {
+        "source": {
+          "role": "sim_validation",
+          "issue": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/sim_validation_identity.json": "433b499879f85c8c12912d96cfa795ecc6ff1bf3cfe042a0343adaa612921661",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "source_selection": {
+        "source": {
+          "role": "source_selection",
+          "issue": "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/source_selection_identity.json": "33f9022a9a14b4e9ed63e7fc3fed3437f30f2209d02e8248140a3ce77d135984",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      },
+      "valid": {
+        "source": {
+          "role": "valid",
+          "issue": "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+          "allowed_support": {
+            "utility_scope/direction_adaptation/episode_data.py": "6686ccb45f8edecf55132560c6fa41119697fdbae1bbbf9b542859928aea8c9b",
+            "utility_scope/cadence_train/valid_identity.json": "30dedc8766ca2b47b85dc16cb7f92273fa8e963c4a73b9cf5486c87f532845f4",
+            "utility_scope/cadence_train/pair_lineage.json": "6284751010c340c695a578656f5e6c08e78ad14b82d4aff956b626920dddcb00",
+            "utility_scope/support_match/evidence.py": "848c9f7dec4f0631a0e92b86a8d4a574bff8419c5af63a5ca558c848f507ab00",
+            "utility_scope/history_state/history.pt": "7cbc21f13e413b1063c8a37f19cd287fb71205d8bfad697050f26999b9a6dd75",
+            "utility_scope/history_state/transition.py": "03b9797e253d4a7eee41c1d8705eb06651b57a822da5cdb954ad46f3dc254d1a",
+            "utility_scope/shadow_operator/shadow_data.py": "5d35e797dac6f73a7ae38a82b6b09c134b6ba3ba93624153c9803a809c927d56",
+            "combination/multi/combine_fforma6.json": "e8ce9e21f3105525722ea5da333101f21e7c2f255306cdafc12706b88ea60246",
+            "utility_scope/cadence_train/history_42_1800.pt": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c"
+          },
+          "history_anchor": "3dcb22ff9e927a948c2c2b8696d215654e9f570eb55e3edb40fbc5b5cd1f252c",
+          "history_state": "d991299a4e932a43c1eeb00beafc3fc9649a4bd0461d438b7b694a417b8ad989",
+          "cut_code": "ae3e588e655fda2d5927c79e9c35c6e2999f1c2277d0deaf637e21e606755941",
+          "new_native_evaluations": 0,
+          "native_query_source": "registered_native_issue",
+          "history_query_source": "independent_history_forecast"
+        },
+        "code": "6cc4af8526374d2100cebc833560831b272d60673602f83a627b6b3f738f6655",
+        "observed_hindcast": "fd7f5b86728eb85914fd0e5b2f14bd843c605772a6ca866a8e17f758421183c3",
+        "previous_train_constant": "bfd8546dd3a51ad43c76063eebedb3cad4eb39193b2631957868b8ba07dad013",
+        "new_native_calls": 0
+      }
+    },
+    "4ef1f057e8654e2f3753374d8d97c70ddc6e94c92eb50a2a15eb9e422a8fe558"
+  ],
+  "seed": 42,
+  "steps": 720,
+  "checkpoints": [
+    360,
+    720
+  ],
+  "fit_windows": 961,
+  "fit_files": 31,
+  "held_windows": 90,
+  "held_files": 15,
+  "training_risk_scale": 0.00017124439182225615,
+  "frozen_center": "simple_refit",
+  "training": {
+    "signed_native": {
+      "weights": {
+        "360": "6ea523070efc70647f1f5db4411cf00feafada26f671a45d0c1c9375474b9bca",
+        "720": "fba1dcc0aa2daf88cf86daa986a2991cd7b29f0f5aff5d60a82aff71b8af14dc"
+      },
+      "samples_drawn": 8640,
+      "draws_sha256": "2b4dfe753f96f0b4bc7f4f9653f4b00652b90a53d891b4c79d8f3f4af2fe5972",
+      "parameters": 55168,
+      "exact_zero_initial_prediction": true,
+      "step3_support_and_state_gradient": [
+        7.94135939941043e-06,
+        2.754765228019096e-05
+      ]
+    },
+    "motion_native": {
+      "weights": {
+        "360": "9c54f42e483ae69f1ebfe69920370c72c8bbce08821a413111ae13ce5c272179",
+        "720": "c705b61d6da75b6f0787f2bc850d45a8b8a2c001d7aa37e3e0319ef1afd2ea5a"
+      },
+      "samples_drawn": 8640,
+      "draws_sha256": "2b4dfe753f96f0b4bc7f4f9653f4b00652b90a53d891b4c79d8f3f4af2fe5972",
+      "parameters": 55168,
+      "exact_zero_initial_prediction": true,
+      "step3_support_and_state_gradient": [
+        1.321466697845608e-05,
+        2.917869460361544e-05
+      ]
+    },
+    "mispaired_native": {
+      "weights": {
+        "360": "d9e8f2d5ac2d42d5f2e1a78fb5cfe0da8af202e35ced87e5a66f260681b0babc",
+        "720": "ddcba59580c91251624fa1956ea6657bc646cfedb5688be03639e96ebf81cd83"
+      },
+      "samples_drawn": 8640,
+      "draws_sha256": "2b4dfe753f96f0b4bc7f4f9653f4b00652b90a53d891b4c79d8f3f4af2fe5972",
+      "parameters": 55168,
+      "exact_zero_initial_prediction": true,
+      "step3_support_and_state_gradient": [
+        6.8302274485176895e-06,
+        2.7741805752157234e-05
+      ]
+    },
+    "signed_parallel": {
+      "weights": {
+        "360": "40632ac9ce40ca42fd678994dfba9cf3d705677cab483fad233ef8cfab1e5544",
+        "720": "166d4d03c4e9117fa8a8435d803f18fb87645d7d484df1b55bbdc99c5af12e11"
+      },
+      "samples_drawn": 8640,
+      "draws_sha256": "2b4dfe753f96f0b4bc7f4f9653f4b00652b90a53d891b4c79d8f3f4af2fe5972",
+      "parameters": 55168,
+      "exact_zero_initial_prediction": true,
+      "step3_support_and_state_gradient": [
+        8.902211448003072e-06,
+        4.873848592978902e-05
+      ]
+    },
+    "signed_history": {
+      "weights": {
+        "360": "e80fb03e1fa434915bce8719b4f32d5160174053902c5ffa94d26b2584579cd5",
+        "720": "29be0eba8b75f1a656d4d794dfc81207585d481c708991439c348d374c716d18"
+      },
+      "samples_drawn": 8640,
+      "draws_sha256": "2b4dfe753f96f0b4bc7f4f9653f4b00652b90a53d891b4c79d8f3f4af2fe5972",
+      "parameters": 55168,
+      "exact_zero_initial_prediction": true,
+      "step3_support_and_state_gradient": [
+        1.1112927495560143e-05,
+        2.7467598556540906e-05
+      ]
+    }
+  },
+  "raw_files_disjoint": true,
+  "past_labels_only_in_features": true,
+  "future_target_poison_invariance": true,
+  "history_native_poison_invariance": true,
+  "confirmation_files_opened": 0,
+  "native_calls_for_train_or_score": 0
+}

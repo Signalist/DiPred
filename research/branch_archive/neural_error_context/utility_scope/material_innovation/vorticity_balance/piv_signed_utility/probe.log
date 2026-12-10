@@ -1,0 +1,37 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+          ideal_choice  native_aware_window  native_aware_tile  strict_history_window  strict_history_tile  shifted_direction_window  shifted_direction_tile
+cohort                                                                                                                                                      
+expanded       3.29294              0.23173            4.66819                0.50478              6.54211                   0.10626                 3.67333
+old            1.36665              0.40268            4.73274                0.67591              6.78296                   0.17443                 3.45258
+   panel                     arm                reference  effect_pct  group_lo  group_hi
+expanded     native_aware_motion           ordinary_ridge    0.032314 -0.054350  0.136120
+expanded  native_aware_magnitude           ordinary_ridge    0.035827 -0.050810  0.138435
+expanded     native_aware_signed           ordinary_ridge    0.077661 -0.001674  0.142874
+expanded native_aware_misaligned           ordinary_ridge    0.032080 -0.056107  0.125513
+expanded     native_aware_signed      native_aware_motion    0.045364 -0.005786  0.065494
+expanded     native_aware_signed   native_aware_magnitude    0.041851 -0.007569  0.061185
+expanded     native_aware_signed  native_aware_misaligned    0.045598  0.006721  0.060681
+expanded     native_aware_signed    strict_history_signed   -0.151252 -0.235227  0.192838
+expanded     native_aware_signed shifted_direction_signed    0.025331 -0.049314  0.149243
+expanded     native_aware_signed                     full   10.658857  7.002083 20.379433
+expanded     native_aware_signed     strong_state_history   -0.124884 -3.478223  2.390169
+expanded     native_aware_signed             simple_refit   21.737771 20.659838 23.298516
+expanded     native_aware_signed                   native   22.995045 22.324854 24.066644
+expanded     native_aware_signed            strong_direct   22.031330 21.338989 23.117060
+expanded     native_aware_signed                empirical   35.341944 34.175445 36.904698
+     old     native_aware_motion           ordinary_ridge    0.052118 -0.166215  0.089233
+     old  native_aware_magnitude           ordinary_ridge    0.045721 -0.180065  0.085200
+     old     native_aware_signed           ordinary_ridge    0.079467 -0.152019  0.111387
+     old native_aware_misaligned           ordinary_ridge    0.046864 -0.190538  0.086500
+     old     native_aware_signed      native_aware_motion    0.027406 -0.013817  0.073696
+     old     native_aware_signed   native_aware_magnitude    0.033805 -0.008383  0.084089
+     old     native_aware_signed  native_aware_misaligned    0.032661 -0.008849  0.090804
+     old     native_aware_signed    strict_history_signed   -0.080477 -0.137590  0.121988
+     old     native_aware_signed shifted_direction_signed    0.032383 -0.059157  0.060321
+     old     native_aware_signed                     full   16.198191 12.884542 17.889187
+     old     native_aware_signed     strong_state_history    1.667888  0.306037  3.265577
+     old     native_aware_signed             simple_refit   26.303063 24.892991 30.163730
+     old     native_aware_signed                   native   26.685383 25.399627 30.767167
+     old     native_aware_signed            strong_direct   27.001015 25.527628 30.850925
+     old     native_aware_signed                empirical   42.729506 40.941183 49.474225

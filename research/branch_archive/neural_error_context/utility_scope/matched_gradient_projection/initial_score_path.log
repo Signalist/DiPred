@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "score_projected_gradient.py", line 53, in <module>
+    compare(scope,folds)
+  File "score_projected_gradient.py", line 25, in compare
+    original=read(previous,"physical_leads.csv.gz")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/staged_blend_state/score_blend.py", line 28, in read
+    trusted(root,name)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/native_phase_transfer/fit_phase.py", line 25, in trusted
+    m = json.loads((folder/"receipt.json").read_text())
+  File "/usr/lib/python3.8/pathlib.py", line 1236, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib/python3.8/pathlib.py", line 1078, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/mixed_risk_scale/scores/0/source_released/receipt.json'

@@ -1,0 +1,10 @@
+--- run_transfer.py
++++ run_transfer.py
+@@ -186,2 +186 @@
+-    # This byte-verified local archive includes floating-point clock metadata.
+-    observed = torch.load(acquired, map_location="cpu", weights_only=False)
++    observed = torch.load(acquired, map_location="cpu", weights_only=True)
+@@ -198,2 +197 @@
+-          target_sha256=digest(path), target_code_sha256=digest(Path(__file__)),
+-          ledger_sha256=digest(HERE/"target_ledger.csv"),
++          target_sha256=digest(path), ledger_sha256=digest(HERE/"target_ledger.csv"),

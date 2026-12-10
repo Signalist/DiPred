@@ -1,0 +1,66 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+fold 0 scored
+fold 1 scored
+fold 2 scored
+   domain  scope  metric        arm       reference  effect_pct    file_lo   file_hi
+ measured    all     mse transverse          direct    0.039605  -0.326831  0.349458
+ measured    all     mse transverse        gradient   -2.519613  -3.167384 -1.854149
+ measured    all     mse transverse         rotated   -1.419522  -2.047715 -0.757868
+ measured    all     mse transverse zero_transverse    0.559335  -0.123845  1.323542
+ measured    all     mse transverse     frozen_base   -2.708028  -3.394491 -1.817583
+ measured    all     mse   gradient          direct    2.496320   1.585791  3.335892
+ measured    all     mse   gradient         rotated    1.073055   0.147835  2.178684
+ measured    all     mse   gradient zero_transverse    3.003277   2.112416  3.905510
+ measured    all     mse   gradient     frozen_base   -0.183784  -0.657064  0.266019
+ measured    all     mse     direct     frozen_base   -2.748722  -3.679749 -1.572218
+ measured    all dynamic transverse          direct    0.058817  -0.495992  0.515340
+ measured    all dynamic transverse        gradient   -3.788912  -4.691387 -2.868723
+ measured    all dynamic transverse         rotated   -2.123153  -3.078136 -1.125398
+ measured    all dynamic transverse zero_transverse    0.828573  -0.183062  1.961222
+ measured    all dynamic transverse     frozen_base   -4.076018  -5.032134 -2.798592
+ measured    all dynamic   gradient          direct    3.707264   2.421873  4.861310
+ measured    all dynamic   gradient         rotated    1.604949   0.224862  3.208217
+ measured    all dynamic   gradient zero_transverse    4.448919   3.208954  5.721316
+ measured    all dynamic   gradient     frozen_base   -0.276625  -0.987846  0.401694
+ measured    all dynamic     direct     frozen_base   -4.137269  -5.462157 -2.422279
+numerical    all     mse transverse          direct    2.373555  -0.604698  5.848137
+numerical    all     mse transverse        gradient   -1.253223  -2.570108  0.409178
+numerical    all     mse transverse         rotated    0.319845  -0.899244  1.849426
+numerical    all     mse transverse zero_transverse    0.537010   0.155196  1.023560
+numerical    all     mse transverse     frozen_base   -5.462739  -8.996174 -2.338042
+numerical    all     mse   gradient          direct    3.581889   1.332582  5.736579
+numerical    all     mse   gradient         rotated    1.553598   0.555924  2.226379
+numerical    all     mse   gradient zero_transverse    1.768074   0.365057  2.842053
+numerical    all     mse   gradient     frozen_base   -4.157414  -9.268707 -0.318983
+numerical    all     mse     direct     frozen_base   -8.026815 -15.605263 -1.851178
+numerical    all dynamic transverse          direct    2.999046  -0.795736  7.223024
+numerical    all dynamic transverse        gradient   -1.599133  -3.295092  0.532393
+numerical    all dynamic transverse         rotated    0.406386  -1.161311  2.335776
+numerical    all dynamic transverse zero_transverse    0.681906   0.193025  1.329772
+numerical    all dynamic transverse     frozen_base   -7.051464 -11.456858 -3.118960
+numerical    all dynamic   gradient          direct    4.525806   1.759015  7.033079
+numerical    all dynamic   gradient         rotated    1.973953   0.719113  2.795392
+numerical    all dynamic   gradient zero_transverse    2.245136   0.466488  3.647706
+numerical    all dynamic   gradient     frozen_base   -5.366513 -11.820724 -0.431073
+numerical    all dynamic     direct     frozen_base  -10.361249 -20.076817 -2.483253
+ measured shared     mse transverse          direct   -0.289459  -0.930611  0.269394
+ measured shared     mse transverse        gradient   -2.847414  -3.997740 -1.806987
+ measured shared     mse transverse         rotated   -1.754193  -2.618222 -0.731506
+ measured shared     mse transverse zero_transverse    0.439056  -0.304506  1.311114
+ measured shared     mse transverse     frozen_base   -3.200616  -4.216761 -2.110049
+ measured shared     mse   gradient          direct    2.487136   1.668921  3.362682
+ measured shared     mse   gradient         rotated    1.062955   0.135472  2.084897
+ measured shared     mse   gradient zero_transverse    3.195482   1.971987  4.614920
+ measured shared     mse   gradient     frozen_base   -0.343423  -0.866524  0.151175
+ measured shared     mse     direct     frozen_base   -2.902754  -3.600006 -2.008167
+numerical shared     mse transverse          direct    4.454576   1.154143  7.558707
+numerical shared     mse transverse        gradient    1.917061  -0.086768  3.986140
+numerical shared     mse transverse         rotated    1.921058   0.392392  3.409008
+numerical shared     mse transverse zero_transverse    1.018851   0.517517  1.529530
+numerical shared     mse transverse     frozen_base   -6.291426  -9.276505 -3.245053
+numerical shared     mse   gradient          direct    2.587111   0.805806  4.035960
+numerical shared     mse   gradient         rotated    0.004076  -1.381526  0.998839
+numerical shared     mse   gradient zero_transverse   -0.915766  -2.885408  1.050987
+numerical shared     mse   gradient     frozen_base   -8.368924 -13.549476 -3.432133
+numerical shared     mse     direct     frozen_base  -11.247008 -18.053945 -4.353929

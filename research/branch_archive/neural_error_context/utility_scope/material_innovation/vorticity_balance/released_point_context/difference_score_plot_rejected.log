@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "score_operator.py", line 92, in <module>
+    main(args.seed,args.difference)
+  File "score_operator.py", line 74, in main
+    render(values,NAMES,dest/f"point_rate{rate}")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/support_match/plot_support.py", line 16, in render
+    assert t[list(labels)].notna().all().all()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 3811, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6113, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6176, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['solve_blank'] not in index"

@@ -1,0 +1,13 @@
+{
+  "parent": "6fd33c75f5ce25884dcd56cda006f89232936035",
+  "window": [20, 20], "native_stages": [99, 66, 33, 0],
+  "training_files": 31, "source_selection_files": 15,
+  "exploratory_development_files": 12, "exploratory_historical_files": 12,
+  "folds": 3, "file_partition_seed": 421, "k1_fir_seeds": [42, 7], "k4_seeds": [42],
+  "state_updates": 1200, "state_batch": 12, "state_selection_interval": 100,
+  "ridge_grid": [0.001, 0.03, 1.0], "ridge_primary_leads": [2, 20],
+  "side_width": 16, "full_four_side_width": 64, "beta_diagnostic_bounds": [0, 2],
+  "deployment_head_updates": 800, "deployment_learning_rate": 0.0003,
+  "deployment_batch": 12, "deployment_selection_interval": 50, "deployment_leads": [1, 20],
+  "bootstrap_draws": 5000, "bootstrap_seed": 431, "bootstrap_unit": "original trajectory"
+}

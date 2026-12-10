@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "verify_leads.py", line 99, in <module>
+    run()
+  File "verify_leads.py", line 87, in run
+    n, size = cohort(HERE / root / f"{scope}_42", scope, arms, steps)
+  File "verify_leads.py", line 68, in cohort
+    np.testing.assert_allclose(paired.carry, paired.mse, rtol=2e-4, atol=2e-9)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0.0002, atol=2e-09
+
+Mismatched elements: 1 / 14880 (0.00672%)
+Max absolute difference: 8.01e-07
+Max relative difference: 0.00021196
+ x: array([0.000376, 0.000683, 0.001198, ..., 0.025081, 0.025434, 0.026916])
+ y: array([0.000376, 0.000683, 0.001198, ..., 0.025081, 0.025434, 0.026916])

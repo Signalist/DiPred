@@ -1,0 +1,5 @@
+# Check source activity at similar late motion energy
+
+The fixed-start member-swap contrast can change late energy along with activity. Reuse the existing fourteen observational stable/transition pairs in eight source Rayleigh–Bénard originals. Each pair is from exactly the same original member, with matched late motion energy and disjoint observed intervals. Start origins differ according to the earlier registration. No new windows are opened or issued.
+
+Each update presents four identical measured windows and four thermal pairs drawn from distinct original files. One side receives the transition windows and the other their stable counterparts. The signed, strict equal-energy motion and low-capacity blend see the same source presentation order, budget and frozen ridge receiver. Reuse the same held stable and transition windows, all canonical development points and the old shear cohort. This experiment tests whether the source activity result survives better amplitude matching. Interpret it jointly with the fixed-start contrast because it trades exact start matching for exact member matching and closer late energy.

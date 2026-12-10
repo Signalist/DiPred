@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "fit_spectral_state.py", line 191, in <module>
+    run()
+  File "fit_spectral_state.py", line 149, in run
+    assert batch["rows"][keys].to_dict("records") == oof[fold]["index"]
+AssertionError

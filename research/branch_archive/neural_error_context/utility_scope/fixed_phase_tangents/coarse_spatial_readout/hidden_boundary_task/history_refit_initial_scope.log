@@ -1,0 +1,10 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "run_history_refit.py", line 79, in <module>
+    run()
+  File "run_history_refit.py", line 47, in run
+    a,b=(detailed(data(cases[k],mode)) for k in ("fitting","held"))
+  File "run_history_refit.py", line 47, in <genexpr>
+    a,b=(detailed(data(cases[k],mode)) for k in ("fitting","held"))
+NameError: free variable 'data' referenced before assignment in enclosing scope

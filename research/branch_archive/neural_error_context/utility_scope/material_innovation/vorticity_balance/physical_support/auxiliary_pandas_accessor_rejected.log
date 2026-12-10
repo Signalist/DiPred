@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "auxiliary_quality.py", line 70, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "auxiliary_quality.py", line 49, in main
+    assert (slow.dense-slow.sparse).abs().max()<1e-8
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/accessor.py", line 182, in __get__
+    accessor_obj = self._accessor(obj)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/arrays/sparse/accessor.py", line 31, in __init__
+    self._validate(data)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/arrays/sparse/accessor.py", line 237, in _validate
+    raise AttributeError(self._validation_msg)
+AttributeError: Can only use the '.sparse' accessor with Sparse data.

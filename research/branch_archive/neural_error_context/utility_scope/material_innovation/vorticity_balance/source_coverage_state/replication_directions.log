@@ -1,0 +1,19 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+         role                        domain  actual_pct  twice_alignment_pct  energy_pct  fit_constant_pct  oracle_positive_pct  oracle_signed_pct
+         held numerical_controlled_cylinder    3.432500             5.752875    2.320374          3.432501             3.530238           3.530238
+         held            numerical_cylinder    6.904229            14.429301    7.525073          6.904228             7.393204           7.393204
+         held                numerical_foil   -0.330542             0.115773    0.446315         -0.330542             0.104911           0.164053
+         held                 numerical_fsi    0.467198             2.252851    1.785651          0.467200             0.946425           0.947681
+         held                        source    0.484771             1.185823    0.701051          0.484772             0.669846           0.682273
+meshgraphnets  numerical_meshgraphnets_wake   -5.326373            -3.407977    1.918395         -5.326372             0.013672           1.893518
+         ntnu        real_ntnu_wave_channel   -6.845767             4.599688   11.445454         -6.845766             1.035896           1.041963
+        train numerical_controlled_cylinder    5.396460             8.074735    2.678275          5.396460             5.458230           5.458230
+        train            numerical_cylinder    7.352315            16.505787    9.153472          7.352316             7.991420           7.991443
+        train                numerical_foil   -0.301456             0.143127    0.444583         -0.301456             0.096580           0.145775
+        train                 numerical_fsi    1.195057             2.962572    1.767516          1.195056             1.502934           1.502952
+        train                        source    0.951501             1.528518    0.577017          0.951501             1.069942           1.076712
+        valid               rayleigh_benard    0.058424             0.217904    0.159482          0.058422             0.172177           0.203176
+        valid                    shear_flow   -0.500178             0.117647    0.617820         -0.500173             0.060472           0.071441

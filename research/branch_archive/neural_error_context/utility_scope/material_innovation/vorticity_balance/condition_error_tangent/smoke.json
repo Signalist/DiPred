@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "arm": "aligned",
+      "batch_ms": 204.68468219041824,
+      "max_abs": 9.281933307647705e-05,
+      "rmse": 1.1893275768670719e-05,
+      "steps": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "windows": 2
+    },
+    {
+      "arm": "mistimed",
+      "batch_ms": 48.97621087729931,
+      "max_abs": 9.281933307647705e-05,
+      "rmse": 1.1893275768670719e-05,
+      "steps": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "windows": 2
+    },
+    {
+      "arm": "motion",
+      "batch_ms": 47.393493354320526,
+      "max_abs": 9.281933307647705e-05,
+      "rmse": 1.1893275768670719e-05,
+      "steps": [
+        99,
+        66,
+        33,
+        0
+      ],
+      "windows": 2
+    }
+  ],
+  "definition": "bf56da9db5a7c8188b805a534120e816c15ab952d1d2c80b15db44e5b7b22ad0",
+  "finite_difference": {
+    "additional_denoises": 16,
+    "eps": 0.005,
+    "relative_l2": 0.006130350288003683,
+    "tangent_rms": 0.20894375443458557,
+    "windows": 2
+  },
+  "windows": 2
+}

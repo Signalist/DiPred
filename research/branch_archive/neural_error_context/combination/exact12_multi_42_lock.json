@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "budget": 1500,
+  "selected": 1500,
+  "score": 0.0010374990513999666,
+  "data_per_step": {
+    "fit": 4,
+    "sim_fit": 4
+  },
+  "sha256": "f82340b7e71b7c01cfe6a8c7c754ad5dc02f20b5a6f0e4938617fc060f1ece6e",
+  "seconds": 42.999966168776155,
+  "source_weights": "each domain/file/window equal, same .5/.5 across real original and simulation",
+  "original_data": {
+    "fit": {
+      "sha256": "25fe86189596e371b7e0268eade25f73d48f430d5cfe4feff3094378ecb807b7",
+      "windows": 899,
+      "source_files": 31,
+      "features": 88,
+      "physical_grid": [
+        2,
+        20,
+        32,
+        64
+      ]
+    },
+    "source_selection": {
+      "sha256": "503fb228e1f65b1aee839c5c9b41ac6239b9f88ab9f1b52c398215a2a5e7b998",
+      "windows": 60,
+      "source_files": 15,
+      "features": 88,
+      "physical_grid": [
+        2,
+        20,
+        32,
+        64
+      ]
+    }
+  },
+  "simulation": {
+    "sim_fit_cache": "828bcb6b34f33c952de3cb05fdbd33d662993c22b301f8e3e84d723ee425fe77",
+    "sim_fit_lineage": "56add34fc2aba650f8f5b45901d8f6ce5c71553c64e3ba51afb147824929064e",
+    "sim_validation_cache": "9b212346752da5f94ac21c9776d9936c77112dd385d723b6db7a14d52a0feeca",
+    "sim_validation_lineage": "38bf00d914d4e8bb11b28b7e89effa222b85297c1db696267064aad503646fe3"
+  },
+  "source_implementation": "c6841b8154d08592b674df0f7c3545b3c8b31b6ec536284a255e03b3963d86de",
+  "code": "9c87e1cdf36f3c936c88cad847f3bd5c2a5fa24832fe2f8d0406a58818565b7a"
+}

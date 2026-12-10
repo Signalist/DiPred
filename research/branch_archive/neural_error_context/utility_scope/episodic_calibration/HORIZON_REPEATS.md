@@ -1,0 +1,3 @@
+# Repeat the high-tail horizon-context contrast
+
+Seed 42's long paired support leads the equally sized activity-only arm by 1.13% MSE on the two high-Reynolds held validation files. It still trails the fixed centre by 1.57%. Check whether that reduction in damage reproduces at seeds 7 and 109, with all four controls and the same held-condition split, registered selection rule, data and step limit. Continue to count two original held files. A reproducible contrast here can establish conditional use of longer observed errors. It cannot on its own advance a forecast that still loses to the fixed centre.

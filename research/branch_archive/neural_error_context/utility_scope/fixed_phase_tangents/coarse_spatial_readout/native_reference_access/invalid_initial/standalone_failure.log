@@ -1,0 +1,29 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "native_reference_access/plot_and_verify.py", line 153, in <module>
+    run()
+  File "native_reference_access/plot_and_verify.py", line 145, in run
+    standalone_mse_max_difference=verify_issuance(access,credit),physical_leads=20,
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "native_reference_access/plot_and_verify.py", line 120, in verify_issuance
+    np.testing.assert_allclose(values[j],v.mse,rtol=7e-6,atol=1e-9)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=7e-06, atol=1e-09
+
+Mismatched elements: 20 / 20 (100%)
+Max absolute difference: 0.00020018
+Max relative difference: 15.61290645
+ x: array([6.741712e-05, 1.873408e-04, 1.927069e-04, 1.871859e-04,
+       1.847745e-04, 1.840778e-04, 1.925424e-04, 1.947024e-04,
+       1.974053e-04, 2.105792e-04, 2.105233e-04, 2.112795e-04,...
+ y: array([6.168182e-06, 1.127682e-05, 1.232481e-05, 1.609475e-05,
+       1.819365e-05, 2.335207e-05, 2.911357e-05, 3.431132e-05,
+       3.850109e-05, 4.385435e-05, 4.905683e-05, 5.218909e-05,...

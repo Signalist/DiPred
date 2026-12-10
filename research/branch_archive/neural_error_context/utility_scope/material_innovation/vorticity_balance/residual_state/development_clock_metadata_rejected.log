@@ -1,0 +1,26 @@
+native_k1 360 physical MSE 0.001833988 seconds 5.9
+native_k1 600 physical MSE 0.001621427 seconds 9.6
+native_k4 360 physical MSE 0.001779311 seconds 5.6
+native_k4 600 physical MSE 0.001494638 seconds 9.3
+parallel 360 physical MSE 0.001917923 seconds 2.0
+parallel 600 physical MSE 0.001656415 seconds 3.3
+shifted_hindcast 360 physical MSE 0.001746911 seconds 6.9
+shifted_hindcast 600 physical MSE 0.001494745 seconds 10.5
+motion_support 360 physical MSE 0.001772286 seconds 5.4
+motion_support 600 physical MSE 0.001479625 seconds 9.1
+history_query 360 physical MSE 0.001841193 seconds 5.4
+history_query 600 physical MSE 0.001498149 seconds 8.9
+history_only 360 physical MSE 0.00193008 seconds 6.8
+history_only 600 physical MSE 0.001579879 seconds 10.6
+Traceback (most recent call last):
+  File "fit_cylinder_state.py", line 202, in <module>
+    main(p.parse_args().seed)
+  File "fit_cylinder_state.py", line 190, in main
+    real_clock(idx,test)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/residual_analogues/neural/balance_leads.py", line 60, in real_clock
+    a,b,true=align(controlled,inputs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/error_transition/state_age.py", line 39, in align
+    assert np.allclose(first.time_observed,second.time_observed,atol=1e-7)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/generic.py", line 5902, in __getattr__
+    return object.__getattribute__(self, name)
+AttributeError: 'DataFrame' object has no attribute 'time_observed'

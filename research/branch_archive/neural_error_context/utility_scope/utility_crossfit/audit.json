@@ -1,0 +1,90 @@
+{
+  "models": {
+    "reverse_expanded.pt": "162b37b211aecff19cdb12ed9d7319ba6a3642e1b2c33271b56db562ff7dee24",
+    "expanded_signed_42_1200.pt": "39ff1fa941d6874b904d3b4d81f5921389444359c839e31daa1ebe58015e1d77",
+    "expanded_history_42_1200.pt": "f31fc2dd3b6fa7188df3e92d02dc2ea10cc87590ced5b31a1a6e74242f79deb8"
+  },
+  "source_roles": [
+    {
+      "role": "fit",
+      "windows": 899,
+      "files": 31,
+      "domains": 1,
+      "identity": "9522383fd81213d126b2e236021f3eb6b74ed9a801b1d806f644d68461b48fd0"
+    },
+    {
+      "role": "sim_fit",
+      "windows": 1104,
+      "files": 138,
+      "domains": 4,
+      "identity": "a6d98c6823d2fbe646250fb54e5988a007d7732936d46a3b03bd421eb8fc342d"
+    },
+    {
+      "role": "train",
+      "windows": 196,
+      "files": 18,
+      "domains": 2,
+      "identity": "8fa0421899d94c68d09ae1c7f628cfbe4714ad96a1af22fd9c60b29c95feaae0"
+    },
+    {
+      "role": "source_selection",
+      "windows": 60,
+      "files": 15,
+      "domains": 1,
+      "identity": "5e455111f1576892eee388104f06f17eb7b7456b35e7b984add986cda17e5c0b"
+    },
+    {
+      "role": "sim_validation",
+      "windows": 240,
+      "files": 30,
+      "domains": 4,
+      "identity": "cd406e65005fe26843c410c7026f51708cfa9ff91a81427d1bee3456d9780f43"
+    },
+    {
+      "role": "valid",
+      "windows": 72,
+      "files": 18,
+      "domains": 2,
+      "identity": "e8b839e6122b52da218dce628496a21b813314af795ce090f7f72c62c222ea93"
+    },
+    {
+      "role": "well_confirmation",
+      "windows": 12,
+      "files": 6,
+      "domains": 1,
+      "identity": "e9ac6d9783c397b7f6e222261cb69109fe979faccdf04b2deb1f25f7b86cfcf8"
+    },
+    {
+      "role": "well_replication",
+      "windows": 12,
+      "files": 6,
+      "domains": 1,
+      "identity": "972ccc9321dbd7c2e2cdf84ed1c37b7bde2a08167d4f3e5845991820996a82da"
+    },
+    {
+      "role": "convection",
+      "windows": 20,
+      "files": 10,
+      "domains": 1,
+      "identity": "0b92aa7c2b03889f7c5ec677cb0df36c97c892eb3cdb4853398fc7a915f1c1d0"
+    },
+    {
+      "role": "seoul",
+      "windows": 8,
+      "files": 1,
+      "domains": 1,
+      "identity": "ab6cc3e65fb595bc0a03f1bd8e17f63909470f4f455b4e47fc23af23c5a38de5"
+    }
+  ],
+  "forbidden_files_loaded": [],
+  "shared_fit_validation_domain_file_per_role": 0,
+  "source_group_overlap": {
+    "source": 0,
+    "numerical_controlled_cylinder": 0,
+    "numerical_cylinder": 0,
+    "numerical_foil": 0,
+    "numerical_fsi": 0,
+    "rayleigh_benard": 5,
+    "shear_flow": 4
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "source_log_sha256": "25667d2ff865ca4a0a16185bd0592798886e444c82daf38ec072c577ff30702a",
+  "status": "PARTIAL_PAST_ONLY_TIMING_CONTRAST",
+  "observations": [
+    {
+      "file": "Re_1890.h5",
+      "sequence": 0,
+      "frames_requested": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "observed_reynolds_rounded": 1895.0,
+      "advective_interval_rounded": 0.1741,
+      "source_equivalent_seconds_rounded": 0.08267
+    },
+    {
+      "file": "Re_1890.h5",
+      "sequence": 471,
+      "frames_requested": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "observed_reynolds_rounded": 1869.3,
+      "advective_interval_rounded": 0.1717,
+      "source_equivalent_seconds_rounded": 0.08267
+    }
+  ],
+  "remaining_file": "Re_2520.h5",
+  "remaining_status": "metadata_verified_observed_values_unavailable_after_tls_retries",
+  "analytical_source_equivalent_seconds_2520": 0.06200012400024799,
+  "publisher_notebook_sha256": "98674b96fa7c1a404b110192e66d7e862d8106e531d7dee7f0d9c2f12ebd137e",
+  "project_confirmation_files_opened": 0,
+  "external_future_frame_values_inspected": 0,
+  "external_forecasts_issued": 0,
+  "notes": "Two successful past-only summaries were retained at log precision. The analytical 2520 clock uses documented frame rate and diameters, without using velocity observations."
+}

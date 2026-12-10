@@ -1,0 +1,31 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/lead_transition/decompose_leads.py:64: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:250.)
+  d=ref.new_tensor([v.loc[r].to_numpy() for r in idx.rate])[:,None,:,None,None]
+ rate    original representation  denoise_step  hidden_channels  height  width      rms  stage_difference_rms  native_cache_difference_rms
+    1 1781_0.6.h5     pre_output            99               48      32     64 0.928533              0.000000                     0.000002
+    1 1781_0.6.h5     pre_output            66               48      32     64 0.904372              0.437749                     0.000002
+    1 1781_0.6.h5     pre_output            33               48      32     64 0.870131              0.191243                     0.000002
+    1 1781_0.6.h5     pre_output             0               48      32     64 0.854914              0.140309                     0.000002
+    1 1781_0.6.h5         middle            99              176       8     16 0.956992              0.000000                     0.000002
+    1 1781_0.6.h5         middle            66              176       8     16 0.797307              0.646269                     0.000002
+    1 1781_0.6.h5         middle            33              176       8     16 0.804283              0.301911                     0.000002
+    1 1781_0.6.h5         middle             0              176       8     16 0.859584              0.290773                     0.000002
+    2 1781_0.6.h5     pre_output            99               48      32     64 0.960945              0.000000                     0.000002
+    2 1781_0.6.h5     pre_output            66               48      32     64 0.934888              0.451110                     0.000002
+    2 1781_0.6.h5     pre_output            33               48      32     64 0.901924              0.194319                     0.000002
+    2 1781_0.6.h5     pre_output             0               48      32     64 0.886860              0.141591                     0.000002
+    2 1781_0.6.h5         middle            99              176       8     16 1.010041              0.000000                     0.000002
+    2 1781_0.6.h5         middle            66              176       8     16 0.819706              0.670807                     0.000002
+    2 1781_0.6.h5         middle            33              176       8     16 0.830188              0.313619                     0.000002
+    2 1781_0.6.h5         middle             0              176       8     16 0.889299              0.294259                     0.000002

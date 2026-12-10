@@ -1,0 +1,14 @@
+prepare cache
+ready 899 60
+Traceback (most recent call last):
+  File "adapt_train.py", line 108, in <module>
+    for arm in a.arms:fit(arm,seed,a.steps,tr,va,a.tag)
+  File "adapt_train.py", line 95, in fit
+    z,g,d=m(p);ft=(z-y).square().mean((0,1,3,4));loss=ft.mean()/.02**2
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1480, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/adapt/adapt_model.py", line 106, in forward
+    zz=F.interpolate(self.decoder(small.contiguous(memory_format=torch.channels_last)),size=(hh,w),mode="bilinear",align_corners=False)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/functional.py", line 3952, in interpolate
+    return torch._C._nn.upsample_bilinear2d(input, output_size, align_corners, scale_factors)
+RuntimeError: "upsample_bilinear2d_out_frame" not implemented for 'BFloat16'

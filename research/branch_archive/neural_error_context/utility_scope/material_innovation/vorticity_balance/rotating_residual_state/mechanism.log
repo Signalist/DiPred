@@ -1,0 +1,21 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain          arm                reference  effect_pct    file_lo   file_hi
+ measured      nominal                   frozen   -5.306797  -7.264813 -3.015396
+ measured      nominal              no_rotation   -1.197797  -2.490854  0.136983
+ measured      nominal no_rotation_equal_energy    0.091411  -1.053674  1.178673
+ measured      nominal    opposite_equal_energy    1.424431   0.292452  2.653450
+ measured      nominal  unit_clock_equal_energy    0.066966  -1.364902  1.206489
+ measured      nominal                    reset   -1.128336  -2.442870  0.214686
+ measured      nominal       scrambled_backcast    0.131288  -0.044358  0.279778
+ measured oracle_scale                   frozen    1.185391   0.673257  1.867304
+ measured        reset                   frozen   -4.131840  -5.279771 -2.440953
+numerical      nominal                   frozen   -8.151977 -16.404990 -1.170536
+numerical      nominal              no_rotation   -1.052420  -2.988401  1.101656
+numerical      nominal no_rotation_equal_energy    0.903158  -1.027981  2.705632
+numerical      nominal    opposite_equal_energy    1.886893  -0.295960  4.212236
+numerical      nominal  unit_clock_equal_energy    0.198555  -1.218977  1.305668
+numerical      nominal                    reset   -3.975917  -7.150566 -1.019578
+numerical      nominal       scrambled_backcast    0.352572  -0.056719  0.812493
+numerical oracle_scale                   frozen    3.151683   1.302096  5.287180
+numerical        reset                   frozen   -4.016373  -8.963476  0.233145

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "fit_contiguous.py", line 107, in <module>
+    run()
+  File "fit_contiguous.py", line 74, in run
+    hashed, blocks = corresponding_assignment(a[1])
+  File "fit_contiguous.py", line 27, in corresponding_assignment
+    assert set(meta.loc[cylinder & (changed == fold), "file"]) == set(names)
+AssertionError

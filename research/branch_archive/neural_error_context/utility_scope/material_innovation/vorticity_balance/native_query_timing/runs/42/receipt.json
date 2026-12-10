@@ -1,0 +1,41 @@
+{
+  "independent_confirmation_opened": 0,
+  "lock": "17a2d79ae29948981ec776b7421da666c9c21cf8b3e627fd661473e0675bde05",
+  "models": {
+    "first_direction": {
+      "params": 29918,
+      "step4_gradient": {
+        "initial_grad": 3.6629535316023976e-06,
+        "input_grad": 0.002996384631842375,
+        "state_grad": 1.5479592548217624e-05
+      },
+      "train_seconds": 8.660808028653264,
+      "weights": {
+        "360": "6216f0fb403b464daecd36c444ea61d95ac46cbc824545e74b57c9872282ddb3",
+        "600": "f7b1fe487b2a6a8f616b95b477c95ad7eafda6e9fbfe920f0ebae4ee9bda763a"
+      },
+      "zero_start": true
+    },
+    "reversed": {
+      "params": 29918,
+      "step4_gradient": {
+        "initial_grad": 3.914920853276271e-06,
+        "input_grad": 0.0031249027233570814,
+        "state_grad": 1.394027094647754e-05
+      },
+      "train_seconds": 9.05153176933527,
+      "weights": {
+        "360": "935ebfec4248279488e40616906e6bed009655adbc5c178e494110892d9398e3",
+        "600": "514947a9ceef9eda58d0051c0611eafd048a03a175d6c88cffd200db5f22d2c0"
+      },
+      "zero_start": true
+    }
+  },
+  "new_native_denoises": 0,
+  "products": {
+    "draws.csv": "2743b217e130d1bc83ccd5387f7a046670516ef463bad3d86591384e50dec6fe",
+    "matched_query.csv": "3182491953e2d980c69969899ecab2a3eaa2928124844551bdab16f46b950cdd",
+    "paired.csv": "ee4a346485beacce8d860a73111593bfca26d3b975758458f9019b5ca8372f5a",
+    "physical_leads.csv.gz": "964b2e48172d8bb36e7ede1b54b66092eb9ac2f4f43a0c9cd447452cc27a053d"
+  }
+}

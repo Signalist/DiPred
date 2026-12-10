@@ -1,0 +1,122 @@
+{
+  "code": "20a493ba68509d9beb1d8bc3785cb2a00a76b481e0745a479e9e20c8969decee",
+  "model": "1b729a26706157b678a9063d39832d4d810d193326aeba5bdd75fdf0e3ebd720",
+  "archive": "69b1c3e8edcf133568a96f2d0d40ca563919a8a1788455c700cdec13f63edd5d",
+  "seed": 42,
+  "fit_windows": 224,
+  "fit_files": 28,
+  "batches_sha": "57797dd4ac6cf6fdadf203133c4e9a82308fa913b2095399d51740f5092bb679",
+  "batch_size": 8,
+  "scale": {
+    "1": 0.0015560515457764268,
+    "2": 0.002290354808792472
+  },
+  "snapshots": [
+    360,
+    600
+  ],
+  "heads": {
+    "native_k1": {
+      "weights": {
+        "360": "4f2dd03d554fe4f6e62cda733fa77b5ddd86e9758997016ff9c712578b4ae4a5",
+        "600": "1b9d827afdb32d1a89cd7a6a27688e9b2afefdc0484e754a6f88e77ea3cdb765"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.21647917694645e-05,
+        "initial_grad": 2.3569559743918944e-06,
+        "input_grad": 0.0031406495254486
+      },
+      "reused_checkpoint": true
+    },
+    "native_k4": {
+      "weights": {
+        "360": "45c9dbba577bc5e9f35eb6d3953ba86535ab8845b3e662cb58f18f28a117bfa2",
+        "600": "8af9cb61eb7beb79a3d997139cf54d4b17f6bc06f0e3ff090d99edc606aac503"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.2593309293151831e-05,
+        "initial_grad": 3.4100446555385133e-06,
+        "input_grad": 0.0031487913802266
+      },
+      "reused_checkpoint": true
+    },
+    "parallel": {
+      "weights": {
+        "360": "aa477dd02649bcbb8acc752f6eb5cd057d2827a47ef8a4b35f4d472381679457",
+        "600": "192bafb84fd8214099af0d6988d1f1d87199e9acfdbd66468ff59416975ceead"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.597785740159452e-05,
+        "initial_grad": 6.877799751237035e-05,
+        "input_grad": 0.0030809526797384
+      },
+      "reused_checkpoint": true
+    },
+    "shifted_hindcast": {
+      "weights": {
+        "360": "b4acaeebe37be6889cf882e7242b341e963263d74a1cff5b230b50955f064f01",
+        "600": "53b712f7576a0efae9858816ba600e5bdab98e623e9cb57d24a270721053590f"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.4628876670030875e-05,
+        "initial_grad": 4.186139904049924e-06,
+        "input_grad": 0.0031806607730686
+      },
+      "reused_checkpoint": true
+    },
+    "motion_support": {
+      "weights": {
+        "360": "14d35281617e7c739a2059f6e0237afbcbddc8c1210e361d420ac3fbe6c326eb",
+        "600": "b00478c51d14948f68cac4115227857dbdbf1872bd3eea939f0b81a2faadf5ac"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.2479456017899793e-05,
+        "initial_grad": 3.2643165468471125e-06,
+        "input_grad": 0.0031085037626326
+      },
+      "reused_checkpoint": true
+    },
+    "history_query": {
+      "weights": {
+        "360": "14e4a482f9207828dfcf8c4efaf79b77b84537edb3a6789e69546e3447d708c1",
+        "600": "0fedde5bf9e642bd1e44ac64fb0a96310e6797be39f2e26776617af8194636ba"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.3988975297252182e-05,
+        "initial_grad": 3.969896170019638e-06,
+        "input_grad": 0.0032174678053706
+      },
+      "reused_checkpoint": true
+    },
+    "history_only": {
+      "weights": {
+        "360": "7ca6f7df1d261066f6e3818dc08fe3c7ddb634191c62ed677332266ac1ea2d07",
+        "600": "7b80f25f1a80636df476636417c4e793169789b65d53c940c576506007d20ccc"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.0546275007072836e-05,
+        "initial_grad": 4.683432962337975e-06,
+        "input_grad": 0.0028715746011584
+      },
+      "reused_checkpoint": true
+    }
+  },
+  "native_calls_fit_or_eval": 0,
+  "independent_confirmation_opened": 0,
+  "physical_leads": 70560,
+  "clock_leads": 35280
+}

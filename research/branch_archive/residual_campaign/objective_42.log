@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "objectives.py", line 14, in <module>
+    from fit_transport import prepare
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/conditional_residual_transport/fit_transport.py", line 12, in <module>
+    from transport import ROOT, ResidualVelocity, draw
+ImportError: cannot import name 'ResidualVelocity' from 'transport' (/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/transport.py)
+objective_local_42 0 0.6938303895294665
+objective_local_42 150 0.6883801365892094
+objective_local_42 300 0.6946885898709296
+objective_local_42 450 0.6910298960904281
+objective_local_42 600 0.694185464580854
+objective_local_42 750 0.6726807363331319
+objective_local_42 900 0.6805059388279916
+objective_joint_42 0 0.6938303895294665
+objective_joint_42 150 0.6807526531318824
+objective_joint_42 300 0.7170271071294944
+objective_joint_42 450 0.713121976951758
+objective_joint_42 600 0.6967093544701735
+objective_joint_42 750 0.703097844372193
+objective_joint_42 900 0.7070824404557545

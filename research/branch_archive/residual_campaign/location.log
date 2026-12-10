@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "location.py", line 126, in <module>
+    train();evaluate(False);evaluate(True)
+  File "location.py", line 68, in train
+    score=float(file_weight@(gaussian(target-query(loc)[:,:3],sd)/unit).mean(-1))
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+Traceback (most recent call last):
+  File "location.py", line 126, in <module>
+    train();evaluate(False);evaluate(True)
+  File "location.py", line 68, in train
+    score=float(file_weight@(gaussian(target-query(loc)[:,:3],sd)/unit).mean(-1))
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+42 pixel 0.6882259845733643
+42 regions 0.6913460493087769
+7 pixel 0.6920849680900574
+7 regions 0.6914780735969543
+109 pixel 0.6905261278152466
+109 regions 0.6916961669921875

@@ -1,0 +1,82 @@
+             scope                         arm                     reference  effect_pct  group_lo  group_hi
+ broader_endpoints   terminal_aligned_previous                        issued     0.21517   0.18212   0.31401
+ broader_endpoints    terminal_aligned_current                        issued     0.28010   0.24299   0.37342
+ broader_endpoints terminal_mispaired_previous                        issued     0.14239   0.09468   0.22293
+ broader_endpoints  terminal_mispaired_current                        issued     0.17979   0.11792   0.26973
+ broader_endpoints  terminal_physical_previous                        issued     0.14161   0.11485   0.24058
+ broader_endpoints   terminal_physical_current                        issued     0.18314   0.15484   0.27988
+ broader_endpoints   terminal_aligned_previous   terminal_mispaired_previous     0.07289   0.04076   0.10580
+ broader_endpoints    terminal_aligned_current    terminal_mispaired_current     0.10049   0.05934   0.13173
+ broader_endpoints   terminal_aligned_previous    terminal_physical_previous     0.07367   0.06298   0.09236
+ broader_endpoints    terminal_aligned_current     terminal_physical_current     0.09714   0.08143   0.12250
+ broader_endpoints   terminal_aligned_previous probe_previous_lag_supervised     0.14755   0.11432   0.22717
+    broader_middle   terminal_aligned_previous                        issued     0.22787   0.20470   0.29302
+    broader_middle    terminal_aligned_current                        issued     0.28651   0.25488   0.34907
+    broader_middle terminal_mispaired_previous                        issued     0.16133   0.12803   0.22227
+    broader_middle  terminal_mispaired_current                        issued     0.20151   0.15401   0.27746
+    broader_middle  terminal_physical_previous                        issued     0.15851   0.14139   0.24616
+    broader_middle   terminal_physical_current                        issued     0.19801   0.18096   0.27675
+    broader_middle   terminal_aligned_previous   terminal_mispaired_previous     0.06665   0.04082   0.09307
+    broader_middle    terminal_aligned_current    terminal_mispaired_current     0.08518   0.04635   0.11921
+    broader_middle   terminal_aligned_previous    terminal_physical_previous     0.06947   0.03803   0.09463
+    broader_middle    terminal_aligned_current     terminal_physical_current     0.08868   0.04901   0.11789
+    broader_middle   terminal_aligned_previous probe_previous_lag_supervised     0.16294   0.14435   0.22033
+ measured_original   terminal_aligned_previous                        issued     0.03512   0.00297   0.12120
+ measured_original    terminal_aligned_current                        issued     0.04215   0.01528   0.12843
+ measured_original terminal_mispaired_previous                        issued     0.04937   0.03116   0.10872
+ measured_original  terminal_mispaired_current                        issued     0.05612   0.03503   0.12031
+ measured_original  terminal_physical_previous                        issued     0.03002   0.00743   0.08853
+ measured_original   terminal_physical_current                        issued     0.03408   0.02006   0.09622
+ measured_original   terminal_aligned_previous   terminal_mispaired_previous    -0.01426  -0.03568   0.01655
+ measured_original    terminal_aligned_current    terminal_mispaired_current    -0.01399  -0.03374   0.01448
+ measured_original   terminal_aligned_previous    terminal_physical_previous     0.00511  -0.01266   0.03863
+ measured_original    terminal_aligned_current     terminal_physical_current     0.00807  -0.01328   0.03787
+ measured_original   terminal_aligned_previous probe_previous_lag_supervised     0.03016  -0.00741   0.06522
+original_endpoints   terminal_aligned_previous                        issued     0.26741   0.25464   0.31695
+original_endpoints    terminal_aligned_current                        issued     0.34447   0.31735   0.36650
+original_endpoints terminal_mispaired_previous                        issued     0.20771   0.17701   0.26133
+original_endpoints  terminal_mispaired_current                        issued     0.26142   0.22412   0.31675
+original_endpoints  terminal_physical_previous                        issued     0.19048   0.17409   0.30283
+original_endpoints   terminal_physical_current                        issued     0.24480   0.22580   0.33578
+original_endpoints   terminal_aligned_previous   terminal_mispaired_previous     0.05984   0.01614   0.09241
+original_endpoints    terminal_aligned_current    terminal_mispaired_current     0.08329   0.02545   0.12825
+original_endpoints   terminal_aligned_previous    terminal_physical_previous     0.07709   0.00104   0.08556
+original_endpoints    terminal_aligned_current     terminal_physical_current     0.09993   0.00245   0.11102
+original_endpoints   terminal_aligned_previous probe_previous_lag_supervised     0.16457   0.13315   0.20670
+   original_middle   terminal_aligned_previous                        issued     0.22859   0.21446   0.32844
+   original_middle    terminal_aligned_current                        issued     0.29008   0.28031   0.37408
+   original_middle terminal_mispaired_previous                        issued     0.18271   0.15237   0.23505
+   original_middle  terminal_mispaired_current                        issued     0.22908   0.19449   0.28044
+   original_middle  terminal_physical_previous                        issued     0.16912   0.15615   0.27640
+   original_middle   terminal_physical_current                        issued     0.21387   0.19763   0.31550
+   original_middle   terminal_aligned_previous   terminal_mispaired_previous     0.04598   0.01035   0.09821
+   original_middle    terminal_aligned_current    terminal_mispaired_current     0.06115   0.01100   0.11135
+   original_middle   terminal_aligned_previous    terminal_physical_previous     0.05958   0.04179   0.07471
+   original_middle    terminal_aligned_current     terminal_physical_current     0.07638   0.05092   0.09098
+   original_middle   terminal_aligned_previous probe_previous_lag_supervised     0.14130   0.11744   0.22494
+             scope                arm          reference  effect_pct  group_lo  group_hi
+ broader_endpoints   terminal_aligned               zero     3.86886   3.34237   5.24084
+ broader_endpoints terminal_mispaired               zero     2.26441   1.41244   3.52964
+ broader_endpoints  terminal_physical               zero     2.57988   2.22402   3.76714
+ broader_endpoints   terminal_aligned terminal_mispaired     1.64076   1.01186   2.24970
+ broader_endpoints   terminal_aligned  terminal_physical     1.32364   1.07452   1.58148
+    broader_middle   terminal_aligned               zero     3.87172   3.00818   5.04673
+    broader_middle terminal_mispaired               zero     2.66151   1.86436   3.99568
+    broader_middle  terminal_physical               zero     2.79025   2.29618   3.81764
+    broader_middle   terminal_aligned terminal_mispaired     1.24531   0.76120   1.73070
+    broader_middle   terminal_aligned  terminal_physical     1.11391   0.58702   1.60423
+ measured_original   terminal_aligned               zero    -0.34643  -0.66904   0.30374
+ measured_original terminal_mispaired               zero    -0.12432  -0.50504   0.35962
+ measured_original  terminal_physical               zero    -0.17639  -0.29734   0.37273
+ measured_original   terminal_aligned terminal_mispaired    -0.22263  -0.27439   0.03934
+ measured_original   terminal_aligned  terminal_physical    -0.16974  -0.49814   0.12047
+original_endpoints   terminal_aligned               zero     4.73085   3.65722   5.64276
+original_endpoints terminal_mispaired               zero     3.66819   3.00401   4.02127
+original_endpoints  terminal_physical               zero     3.65813   2.92393   4.73042
+original_endpoints   terminal_aligned terminal_mispaired     1.10758   0.18697   1.97282
+original_endpoints   terminal_aligned  terminal_physical     1.11779  -0.41145   1.53580
+   original_middle   terminal_aligned               zero     3.89856   3.32020   5.20294
+   original_middle terminal_mispaired               zero     3.19037   2.95682   3.57618
+   original_middle  terminal_physical               zero     3.15884   2.70337   4.48136
+   original_middle   terminal_aligned terminal_mispaired     0.73471  -0.01905   1.93097
+   original_middle   terminal_aligned  terminal_physical     0.76572   0.60189   0.93284

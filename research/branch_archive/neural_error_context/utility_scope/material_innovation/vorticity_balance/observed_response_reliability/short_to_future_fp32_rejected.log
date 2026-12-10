@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "analyze_short_to_future.py", line 49, in <module>
+    run()
+  File "analyze_short_to_future.py", line 26, in run
+    np.testing.assert_allclose(a.reference_mse,b.reference_mse,atol=0,rtol=0)
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 1530, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/usr/local/lib/python3.8/dist-packages/numpy/testing/_private/utils.py", line 844, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=0
+
+Mismatched elements: 28 / 388 (7.22%)
+Max absolute difference: 4.656613e-10
+Max relative difference: 2.28636593e-07
+ x: array([6.707256e-05, 9.892111e-05, 8.734082e-05, 1.175137e-04,
+       7.114474e-05, 1.368077e-04, 8.369207e-05, 1.475744e-04,
+       2.848800e-04, 7.731569e-04, 3.123556e-04, 5.996536e-04,...
+ y: array([6.707256e-05, 9.892111e-05, 8.734082e-05, 1.175137e-04,
+       7.114474e-05, 1.368077e-04, 8.369207e-05, 1.475744e-04,
+       2.848800e-04, 7.731569e-04, 3.123556e-04, 5.996536e-04,...

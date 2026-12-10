@@ -1,0 +1,272 @@
+{
+  "dataset": "MeshGraphNets cylinder_flow, official release",
+  "object_identity": {
+    "kind": "storage#object",
+    "id": "dm-meshgraphnets/cylinder_flow/test.tfrecord/1622065371731707",
+    "selfLink": "https://www.googleapis.com/storage/v1/b/dm-meshgraphnets/o/cylinder_flow%2Ftest.tfrecord",
+    "mediaLink": "https://www.googleapis.com/download/storage/v1/b/dm-meshgraphnets/o/cylinder_flow%2Ftest.tfrecord?generation=1622065371731707&alt=media",
+    "name": "cylinder_flow/test.tfrecord",
+    "bucket": "dm-meshgraphnets",
+    "generation": "1622065371731707",
+    "metageneration": "1",
+    "contentType": "application/octet-stream",
+    "storageClass": "STANDARD",
+    "size": "1355376404",
+    "md5Hash": "Z2Hn+Ncp4ZXXvqvN/vHWnw==",
+    "crc32c": "7ILKWw==",
+    "etag": "CPuto7Ko6PACEAE=",
+    "timeCreated": "2021-05-26T21:42:51.771Z",
+    "updated": "2021-05-26T21:42:51.771Z",
+    "timeStorageClassUpdated": "2021-05-26T21:42:51.771Z",
+    "timeFinalized": "2021-05-26T21:42:51.771Z"
+  },
+  "feature_schema": {
+    "simulator": "comsol",
+    "dt": 0.01,
+    "collision_radius": null,
+    "features": {
+      "cells": {
+        "type": "static",
+        "shape": [
+          1,
+          -1,
+          3
+        ],
+        "dtype": "int32"
+      },
+      "mesh_pos": {
+        "type": "static",
+        "shape": [
+          1,
+          -1,
+          2
+        ],
+        "dtype": "float32"
+      },
+      "node_type": {
+        "type": "static",
+        "shape": [
+          1,
+          -1,
+          1
+        ],
+        "dtype": "int32"
+      },
+      "velocity": {
+        "type": "dynamic",
+        "shape": [
+          600,
+          -1,
+          2
+        ],
+        "dtype": "float32"
+      },
+      "pressure": {
+        "type": "dynamic",
+        "shape": [
+          600,
+          -1,
+          1
+        ],
+        "dtype": "float32"
+      }
+    },
+    "field_names": [
+      "cells",
+      "mesh_pos",
+      "node_type",
+      "velocity",
+      "pressure"
+    ],
+    "trajectory_length": 600
+  },
+  "source": "https://github.com/google-deepmind/deepmind-research/tree/master/meshgraphnets",
+  "record_count": 100,
+  "selection": "First eight record indices under ascending SHA256 of fixed namespace and native integer ID. One file container carries 100 independent test trajectory records; never count it as 100 released files. Reynolds/velocity distribution across records unknown until later issue and source metadata.",
+  "selected": [
+    {
+      "record": 1,
+      "header_offset": 13912169,
+      "payload_offset": 13912181,
+      "payload_bytes": 12710929,
+      "publisher_payload_crc32c_masked": 2710524492,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 17,
+      "header_offset": 226875685,
+      "payload_offset": 226875697,
+      "payload_bytes": 14324593,
+      "publisher_payload_crc32c_masked": 3977975790,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 18,
+      "header_offset": 241200294,
+      "payload_offset": 241200306,
+      "payload_bytes": 12833941,
+      "publisher_payload_crc32c_masked": 120000529,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 22,
+      "header_offset": 292500038,
+      "payload_offset": 292500050,
+      "payload_bytes": 12732685,
+      "publisher_payload_crc32c_masked": 913202687,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 51,
+      "header_offset": 691596747,
+      "payload_offset": 691596759,
+      "payload_bytes": 13376689,
+      "publisher_payload_crc32c_masked": 2456014365,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 77,
+      "header_offset": 1044731065,
+      "payload_offset": 1044731077,
+      "payload_bytes": 14071345,
+      "publisher_payload_crc32c_masked": 3353351044,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 78,
+      "header_offset": 1058802426,
+      "payload_offset": 1058802438,
+      "payload_bytes": 13803613,
+      "publisher_payload_crc32c_masked": 245148771,
+      "origins": [
+        0,
+        560
+      ]
+    },
+    {
+      "record": 81,
+      "header_offset": 1098686517,
+      "payload_offset": 1098686529,
+      "payload_bytes": 14635753,
+      "publisher_payload_crc32c_masked": 3276882984,
+      "origins": [
+        0,
+        560
+      ]
+    }
+  ],
+  "reserved_record_indices": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    79,
+    80,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "fares": "One original native four-denoise forecast per observation window, compare at original 0.01 step; verify mesh geometry and conservative projection before scoring. No velocity, pressure, or mesh payload read for registration.",
+  "license": "Publisher explicitly offers download for the benchmark and example evaluation. Dataset-specific license absent in download metadata and official dataset README, repository code license Apache-2.0. No redistribution of upstream fields."
+}

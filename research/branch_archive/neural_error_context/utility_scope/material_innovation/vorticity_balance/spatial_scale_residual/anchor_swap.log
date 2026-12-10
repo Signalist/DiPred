@@ -1,0 +1,18 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Fold 0: same learned action replayed at both original issued anchors.
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+Fold 1: same learned action replayed at both original issued anchors.
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+Fold 2: same learned action replayed at both original issued anchors.
+              arm          reference  checkpoint  effect_pct  group_lo  group_hi
+at_inverse_anchor frozen_inverse_mse         240    0.280139 -0.340319  0.711922
+at_inverse_anchor     issued_experts         240   -1.435993 -2.172364 -0.937557
+at_learned_anchor     issued_experts         240    0.155857 -0.819532  0.830885
+at_inverse_anchor  at_learned_anchor         240   -1.592875 -2.279563 -1.051407
+at_inverse_anchor frozen_inverse_mse         480   -0.186034 -0.476347  0.637801
+at_inverse_anchor     issued_experts         480   -1.909852 -2.233744 -1.167826
+at_learned_anchor     issued_experts         480   -0.275987 -0.935041  0.645635
+at_inverse_anchor  at_learned_anchor         480   -1.627919 -2.271092 -1.074559

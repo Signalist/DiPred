@@ -1,0 +1,11 @@
+Issued 42 histories with six offline perturbations and a separate zero check.
+Traceback (most recent call last):
+  File "noise_span_probe.py", line 187, in <module>
+    main()
+  File "noise_span_probe.py", line 171, in main
+    t,energy,prior,drift=evaluate(rec)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "noise_span_probe.py", line 110, in evaluate
+    assert torch.allclose(zeros,raw,atol=2e-5,rtol=2e-5),drift
+AssertionError: 0.0003292560577392578

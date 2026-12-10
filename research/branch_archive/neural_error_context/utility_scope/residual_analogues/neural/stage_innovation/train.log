@@ -1,0 +1,17 @@
+fit canonical real windows 899
+source_selection canonical real windows 60
+ordered 240 training physical MSE 0.000146031
+ordered 480 training physical MSE 8.9056e-05
+time_wrong 240 training physical MSE 0.000145905
+time_wrong 480 training physical MSE 8.9498e-05
+space_wrong 240 training physical MSE 0.000145997
+space_wrong 480 training physical MSE 8.8985e-05
+physical 240 training physical MSE 0.000146561
+physical 480 training physical MSE 8.8374e-05
+parallel_ordered 240 training physical MSE 0.000146098
+parallel_ordered 480 training physical MSE 8.9329e-05
+Verified 48000 held lead errors on canonical and nested bound issues
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)

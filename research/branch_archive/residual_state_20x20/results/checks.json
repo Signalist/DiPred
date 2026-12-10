@@ -1,0 +1,203 @@
+{
+  "backbone": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+  "code": {
+    "audit_cli.py": "a7c2c81d56f322ccc4fe75ac3d5515d38cdcb8292d481924f1501f7ddda262e3",
+    "evaluate.py": "5abe918152c2dcd9e3272344fe05a48e6019a912c7af0e7dddb32e287ab491cb",
+    "fit_state.py": "78e97328c65629c6dea37a92403f9c14e40a11995181b488768f1c629011b8ae",
+    "optimization_audit.py": "f5211449013384907e3957c6c519436382d76fd3699725a098bb39c90bac56be",
+    "probe.py": "ad8682e4f379884bfb6b509bdf19d9bb600de1a237340d332a97f8e02ca23854",
+    "release_audit.py": "a1c159e865cbaee922ef1e99d6e0635af253b4a4e39f038ec72d897d27231912",
+    "spatial_state.py": "7e0d6d37d2b758d5dd462c778e0831296dd1ec21b7caf6f81f1f6fab1d671e58",
+    "state_data.py": "a728a2d29b474d8bd9a425ea7168b63033516dd1c8f14fc04232fea4cf287721",
+    "state_forecast.py": "2dcaa7b2f420368eab25093b58adf38e0b4d7f3b11ef0423700e7e846572372c",
+    "verify.py": "cb8e769ccb7a7233b66ab08b1dfde555c99275a0233059591c22d79c467dc9cc"
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "protocol": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+  "python": "3.8.10",
+  "replays": [
+    {
+      "arm": "direct",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "fir",
+      "encoder_grad_step3": 0.0029107546433806,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.74407909475849e-06,
+      "real_feature_zero_state_first_mse": 4.072926913067931e-06,
+      "trained_zero_feature_and_state_rms": 0.010947804898023605,
+      "transition_grad_step3": 0.0005609957734122
+    },
+    {
+      "arm": "fir",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "k1",
+      "encoder_grad_step3": 0.0027088792994618,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.916391051461687e-06,
+      "real_feature_zero_state_first_mse": 4.175239155301824e-06,
+      "trained_zero_feature_and_state_rms": 0.01805742084980011,
+      "transition_grad_step3": 0.0004400138859637
+    },
+    {
+      "arm": "k1",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "k4",
+      "encoder_grad_step3": 0.0026522693224251,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.855506292893551e-06,
+      "real_feature_zero_state_first_mse": 3.987315722042695e-06,
+      "trained_zero_feature_and_state_rms": 0.011568491347134113,
+      "transition_grad_step3": 0.0004295139806345
+    },
+    {
+      "arm": "k4",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "removed",
+      "encoder_grad_step3": 0.0029690372757613,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.9426290641131345e-06,
+      "real_feature_zero_state_first_mse": 4.049565632158192e-06,
+      "trained_zero_feature_and_state_rms": 0.012830924242734909,
+      "transition_grad_step3": 0.0005161638837307
+    },
+    {
+      "arm": "removed",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "k1_detach",
+      "encoder_grad_step3": 0.0026422629598528,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.766869667742867e-06,
+      "real_feature_zero_state_first_mse": 3.8987386687949765e-06,
+      "trained_zero_feature_and_state_rms": 0.006899002008140087,
+      "transition_grad_step3": 0.0003366375167388
+    },
+    {
+      "arm": "k1_detach",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "k4_detach",
+      "encoder_grad_step3": 0.0027128153014928,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.799365458689863e-06,
+      "real_feature_zero_state_first_mse": 4.089550657226937e-06,
+      "trained_zero_feature_and_state_rms": 0.007153218612074852,
+      "transition_grad_step3": 0.000365793966921
+    },
+    {
+      "arm": "k4_detach",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "fir_center",
+      "encoder_grad_step3": 0.0022667883895337,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.8021719319658587e-06,
+      "real_feature_zero_state_first_mse": 3.9043661672621965e-06,
+      "trained_zero_feature_and_state_rms": 0.010493935085833073,
+      "transition_grad_step3": 0.0003151963755954
+    },
+    {
+      "arm": "fir_center",
+      "calls": 16,
+      "replay_linf": 0.0
+    },
+    {
+      "arm": "k1_center",
+      "encoder_grad_step3": 0.0023671935778111,
+      "frozen_direct_first_mse": 3.874918547808193e-06,
+      "initial_absmax": 0.0,
+      "real_feature_real_state_first_mse": 3.7608217553497525e-06,
+      "real_feature_zero_state_first_mse": 3.854017450066749e-06,
+      "trained_zero_feature_and_state_rms": 0.015325774438679218,
+      "transition_grad_step3": 0.0004919054917991
+    },
+    {
+      "arm": "k1_center",
+      "calls": 16,
+      "replay_linf": 0.0
+    }
+  ],
+  "torch": "1.14.0a0+44dac51",
+  "weights": {
+    "direct_42_best.pt": "0d386ed0857ddf58ef431f9305a2a4fcc9c4c05dbe33f50fd954b5a08d5f5fa4",
+    "direct_42_last.pt": "324be1bae64a1abfb6dfbc169f49a3efea492cb2dda8443b6a2a108bd838845f",
+    "direct_long_42_best.pt": "fa6b3b661a4e45677f238f50bec53816696941b48ba1511541c06e9a9b2d4e4d",
+    "direct_long_42_last.pt": "9aecf615c7eafd75de362b99c3d4d51f75872f336fd7693d07315072b059ee8b",
+    "fir_109_best.pt": "f90c12c60198f5c817cbdd921fa905ce9410f965b1c346f3e81c32bcc97d6ad5",
+    "fir_109_last.pt": "2fa1b8d8a9743e52c14658a2134ff3e09d1031e83af0b475e01019cb015715d5",
+    "fir_42_best.pt": "b80c55ef833fcbb6862ce2d20ff3d982cf9e5ae19c2a5f424bb8950e276fd80a",
+    "fir_42_last.pt": "b30cd31150da53d9c1ea3948e5590460ac552f06a872c2b7994e0351ea24e644",
+    "fir_7_best.pt": "c955beeec615b13a3e65feb9611a10b3ba7a246be58f670423415f8a523b4111",
+    "fir_7_last.pt": "c635b8ee42dd1deb907e03d141562805c969853d784196fec54a514947090112",
+    "fir_center_109_best.pt": "2a9317efba6d3215ffc810c42d46564138031bbd913a7a7dbcf42e498b35fba0",
+    "fir_center_109_last.pt": "fabb53ae67d0493c0b47a2eacf0150db12bcb64304629625c8c4186dc0a441e8",
+    "fir_center_42_best.pt": "45e68ec6567a44ff142913e620d6aa0339512a15c7254cf32ebf2543fb6c50ab",
+    "fir_center_42_last.pt": "45712a7ecdaee4e0095dc25eed223818d5dd421b7a961e03a72aa9cffaec0758",
+    "fir_center_7_best.pt": "51365258a017b801614289ae8f522cefc7e685e23e2a8f69c06223d2c3e04067",
+    "fir_center_7_last.pt": "e6f2217a9cb0aafc01d3d215401a2edd9da7238162e5ea083c71deee07829e69",
+    "k1_109_best.pt": "de01b303c74ea75e1b13bf1e5523b35b5880c81e9fb5498c28bc1e5d5c0cbf7d",
+    "k1_109_last.pt": "4e016f29f7eefd96ea13ef16abe77ddbe0c474f4ebcdbdaa01cb84adc5c167fa",
+    "k1_42_best.pt": "6597045e5a47ae99606517275864318529a44f7ebe3dd445790b795265f9bb56",
+    "k1_42_last.pt": "e880ac7d204d86109ffc9ff396e8ff11f7e3530b24bcf64d18005f0a12c78ced",
+    "k1_7_best.pt": "2f9e32dee3b6a474b84814e11c5b7fa1846b5601e5ccaf53006e4d3a92a1202e",
+    "k1_7_last.pt": "703c533f064df539558310b31f3d0a66cb0ac98b7c950d8bf079626442487f9c",
+    "k1_center_109_best.pt": "ba440ba8bf55e0bc023c4e81cc80dc28879b0917ebb360a63c9c67b227535169",
+    "k1_center_109_last.pt": "844573509575c61988da02bb675c27034ba73862fdb4884239c657f757d4f3fd",
+    "k1_center_42_best.pt": "4421951dfab9217628c8597976f27c132c3aa2a095eb4525b04431055973ffa9",
+    "k1_center_42_last.pt": "c8879caff78c721c68cd73af135cb5bd4296cd4136979beb8892355aad06da98",
+    "k1_center_7_best.pt": "00fc7c4efe8d36e62925e2d895cfad808549f8f87f89d9e6fd3b34ea4989e119",
+    "k1_center_7_last.pt": "177530c75a619a2384f867320f9d7630a127e297ae6db24102e27c72659ecc4a",
+    "k1_detach_109_best.pt": "07c43a03726536719a82ce802abb04ca656d23680ab8c695a6bf2f03cea321e5",
+    "k1_detach_109_last.pt": "c5e8c199cb5ad4c9fb51a49357ca880b0bc45920da3b9d6113b167ca1fb18b19",
+    "k1_detach_42_best.pt": "093a98037192b9fabfd436741a582a8d033f397bf23ee7ebf8237687faa363b5",
+    "k1_detach_42_last.pt": "a533aa17c1860fb3244cc0fd1c769616f9859b89495c0394b1fe1406a1f6118e",
+    "k1_detach_7_best.pt": "a21158a1a58ad7375fc1a23066235dcbdda390d4106ef5bd65dcfa8f18856cc3",
+    "k1_detach_7_last.pt": "be225966c7acaa5c296cf13855e4a6327e3c67047e47a3bc98c23190af399ea1",
+    "k4_109_best.pt": "d3b330e199ef0ca34d72db2a2bb26f8d937ba42d63d4576f2794cf3fa956da62",
+    "k4_109_last.pt": "e6affff5728c0f55048bc3aec1c227a12fdb48c00f8d78925bb96748dc7af6dc",
+    "k4_42_best.pt": "1dd93858a5f4fbc9b751a8f84aee42a67b83fbf595e84dc30b9656ead50d5274",
+    "k4_42_last.pt": "eb3bbeff3a0cf046e7bc780d79ac0175e1cba1fd65e8ca43d09c3e17e3f0d7f9",
+    "k4_7_best.pt": "114b7abf275ccb07aff07962bc7d0f7e2d5ac7b52a3ef5a92da56274b4290c1f",
+    "k4_7_last.pt": "238adcb32352472d7e54ee437113b8393343f2e08638949af0e192748a13bdd2",
+    "k4_detach_109_best.pt": "d986e34fa76787c3f7c11e225a3db8b36f4ae6bf2867fb3b1e58f188a7275809",
+    "k4_detach_109_last.pt": "88acf481747266ef28ce3e62670af114b5f61548b5d936bd0b85164e01b724ea",
+    "k4_detach_42_best.pt": "98b1c588a70e0fc5d4988baeccc2548c486a2bb3ef391f08b9db276e91e2223a",
+    "k4_detach_42_last.pt": "2e1ccaced3adafa1b777fa3c7d00919158c2a2a83bf45ddacca3b16ff3a4aca2",
+    "k4_detach_7_best.pt": "1c9e052c5deeae9d9b93d24be49f5b6e9b1ca545f3c96ffc769a935a662f8a06",
+    "k4_detach_7_last.pt": "c0936b1b4dd5f630181525ea4ba9ac5235aa03c0c2767b6f6c69ad186a17ad7a",
+    "normalization.pt": "82c194a911ed2c3ba50fe169b4cdd4f191bca607281d5e475cccc90820f8eb29",
+    "removed_109_best.pt": "85b025d8215b038b34d8fa6a91ab01231b8d182245d66ee80c03f97c516f5269",
+    "removed_109_last.pt": "5e88ddb8690887d08d78d2b518430b3e0b479a1f030ecad491143b84a336c6f9",
+    "removed_42_best.pt": "82dc1dafc598567e1580b21df460e0593d1ae629ba82f49cc64be97eb5a18d21",
+    "removed_42_last.pt": "415e19c1f079911a69181cb5428ba5340c38b3634af98e24b19f92fb003c2cbc",
+    "removed_7_best.pt": "000325ad06b3be9a6f75ddd9d205c3e20a2f968e82ac2580762310825f482042",
+    "removed_7_last.pt": "f4017a29d275c9824ed7adeda0a3d2c6aaffb4f1ee2133a625a50f4498e6a5b7",
+    "simple_fit_42_best.pt": "50339c38029c3c1f873a54360303bab606ae4060086b12ebe87c610e0ebbdee4",
+    "simple_fit_42_last.pt": "a6fa770154aeb2c47ce45010a40acaabe4612fb50dcba407d937d0576e43a767"
+  }
+}

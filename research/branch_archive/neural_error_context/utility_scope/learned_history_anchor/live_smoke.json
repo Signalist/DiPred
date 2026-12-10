@@ -1,0 +1,32 @@
+{
+  "code": "86dba82c1d57a4a8e5ebb157db29dfce800eb2e33a4a3a40f40cd3d3c527b14b",
+  "configurations": {
+    "native_free": {
+      "arm": "native_free",
+      "native_denoises": 4,
+      "parameter_count": 20400,
+      "rate": 2,
+      "seconds_prepare": 2.3245145697146654,
+      "seconds_readout": 0.005291562527418137,
+      "seed": 42,
+      "weights": "1da71c55a7bd74e9fcb85b224de47c99f4e44a136da9b80cbf42f357d0d8c6b3"
+    },
+    "observation_only": {
+      "arm": "observation_only",
+      "native_denoises": 0,
+      "parameter_count": 20400,
+      "previous_signed": null,
+      "rate": 2,
+      "seconds_prepare": 0.26463838666677475,
+      "seconds_readout": 0.0056174397468566895,
+      "seed": 42,
+      "weights": "1f910358ca3e3a2373a6f6a5c8bcfbbea14f54c2f4eaa5be0cf8952ce3e1529e"
+    }
+  },
+  "input_sha256": "de4662611157ae4e9b4ae69fd0c444f5a63c88739684f5d3ca8a9e1959e1efb9",
+  "live_cache_rms": 2.385679545113817e-05,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 4,
+  "prior_development_stamp": "2f049da8d89aa85b30c83bd4bcbbdd6e180708c7a070774825f3611452b2ecf0",
+  "true_future_used": false
+}

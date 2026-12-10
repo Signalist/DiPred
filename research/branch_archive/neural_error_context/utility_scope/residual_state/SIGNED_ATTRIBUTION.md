@@ -1,0 +1,5 @@
+# Factorial test of signed cues and retained state over the stronger center
+
+The three-seed stronger-center fits show a reproducible improvement over the older full-input source forecast and a positive comparison to the matched history-only residual readout. A history-only control changes more than signed information. Test the specific sign contribution with two new fits at each of the already registered seeds. The magnitude-only direct and retained heads receive the same absolute direction and observed correlation features in both fit and issue, using the same fixed stronger center. All predictor weights, causal receptive fields, constraints, optimizer steps and registered source windows match the signed comparison.
+
+Compare the full twenty-frame physical error and common physical targets. Pair each direct and retained model with its magnitude version. Measure the signed-by-retention interaction in paired file log-risk. Check lag-one and lag-four to see whether the signed cue or the carry explains dynamic improvement. This attribution uses only source data. Existing development replays are evaluated separately and no new velocities are read.

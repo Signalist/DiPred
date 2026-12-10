@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "verify_issue.py", line 69, in <module>
+    run(a.out,a.arms,a.steps)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "verify_issue.py", line 28, in run
+    engine=SignedIssue(out/f"{a}_42_{steps}.pt")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/signed/issue_signed.py", line 38, in __init__
+    self.fields=SignedFields(tag,registry)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/signed/issue_signed.py", line 26, in __init__
+    self.net=load_net(tag,registry);self.history=restore_parts('learned_risk',42)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/signed/issue_signed.py", line 18, in load_net
+    lock=json.loads((HERE/registry).read_text());rec=lock['models'][tag];p=HERE/rec['file']
+KeyError: PosixPath('/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/signed_transfer/neural/signed_42_900.pt')

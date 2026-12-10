@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "score_operating.py", line 195, in <module>
+    run()
+  File "score_operating.py", line 166, in run
+    registered = exact_registered_controls(tab,fs)
+  File "score_operating.py", line 114, in exact_registered_controls
+    assert np.allclose(actual.mse,fs[name][ind,0,lead],rtol=4e-4,atol=4e-8),name
+AssertionError: ridge

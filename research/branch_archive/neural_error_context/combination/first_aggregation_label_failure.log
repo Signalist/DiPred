@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "review_confirmation.py", line 108, in <module>
+    device();cfg,raw,ck=read();comparisons(cfg,raw);ck.update(replay(cfg,raw));ck['primary']=cfg['primary']
+  File "review_confirmation.py", line 53, in comparisons
+    out.append(dict(domain=dom,rate=rate,reference=ref,**vals))
+TypeError: type object got multiple values for keyword argument 'rate'

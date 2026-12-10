@@ -1,0 +1,49 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/lead_transition/decompose_leads.py:64: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:250.)
+  d=ref.new_tensor([v.loc[r].to_numpy() for r in idx.rate])[:,None,:,None,None]
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+           arm metric      reference  effect_pct  file_lo  file_hi
+ free_boundary    mse           wide       2.876    2.231    3.674
+ free_boundary    mse       old_free       0.376   -0.082    0.699
+ free_boundary    mse      fit_blend      -0.273   -0.690   -0.034
+ free_boundary    mse           free       0.314   -0.081    0.585
+ free_boundary    mse          joint       0.593    0.023    0.995
+ free_boundary    mse fit_scale_free       0.344   -0.105    0.651
+joint_boundary    mse           wide       2.646    2.023    3.641
+joint_boundary    mse       old_free       0.140   -0.123    0.398
+joint_boundary    mse      fit_blend      -0.511   -0.739   -0.300
+joint_boundary    mse           free       0.078   -0.108    0.293
+joint_boundary    mse          joint       0.357   -0.011    0.693
+joint_boundary    mse fit_scale_free       0.108   -0.107    0.338
+fit_scale_free    mse           wide       2.540    1.997    3.524
+fit_scale_free    mse       old_free       0.032   -0.083    0.133
+fit_scale_free    mse      fit_blend      -0.620   -0.920   -0.317
+fit_scale_free    mse           free      -0.030   -0.072    0.028
+fit_scale_free    mse          joint       0.250   -0.214    0.727
+ free_boundary  first           wide      31.860   29.393   35.538
+ free_boundary  first       old_free      20.331   18.572   22.408
+ free_boundary  first      fit_blend      16.811   15.011   18.406
+ free_boundary  first           free      20.276   18.190   22.597
+ free_boundary  first          joint      18.568   16.393   20.479
+ free_boundary  first fit_scale_free      20.134   18.091   22.488
+joint_boundary  first           wide      32.586   30.042   36.500
+joint_boundary  first       old_free      21.179   19.017   23.880
+joint_boundary  first      fit_blend      17.697   15.316   19.999
+joint_boundary  first           free      21.125   18.587   23.962
+joint_boundary  first          joint      19.435   16.451   21.896
+joint_boundary  first fit_scale_free      20.985   18.496   23.867
+fit_scale_free  first           wide      14.683   13.070   17.099
+fit_scale_free  first       old_free       0.246   -0.191    0.707
+fit_scale_free  first      fit_blend      -4.161   -5.496   -3.462
+fit_scale_free  first           free       0.177    0.012    0.334
+fit_scale_free  first          joint      -1.961   -4.101   -0.470

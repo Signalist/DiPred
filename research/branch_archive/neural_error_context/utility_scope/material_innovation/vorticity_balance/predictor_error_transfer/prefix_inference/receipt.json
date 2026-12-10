@@ -1,0 +1,22 @@
+{
+  "code": {
+    "predict_prefix.py": "87dbe10af8210614acb08fc5a40ba45a08665dae09466a5a182017e38d191adc",
+    "verify_prefix_inference.py": "1aaf09c0e734098258edb7802637cb4ba084cd78de26a499b1b80b2b7c1c595c"
+  },
+  "device": "NVIDIA A100-SXM4-80GB",
+  "dtype": "float32",
+  "frozen": {
+    "dynamics": "b157d6e510f24ac25d1329011143ad4d79cdcff7e76e1831910c3f5b32ba7a1e",
+    "prefix": "8d9c4dc05d171a6a0d99583c32a00190e85c8325d02b6c9712778ff1d52728f6",
+    "span": "c4de4ed3f856c86df6930107bd9cdcda773920a4190e27ef3e735a4ed9da93e1"
+  },
+  "native_cache": "b965dd8c0d75549aeb86d6e810c1be2df28815c02e7a15b69347a5ae3d690ecd",
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "products": {
+    "inference.csv": "6d08c2659c7f0591d00abfa6be3328ea42b866d35a35eb5851bdab54e640e4b4",
+    "latency.csv": "08d87bf1468074c6c58229aabb836f347f3537b58981da8b47d44debf67253bb"
+  },
+  "timed_scope": "resident input packing and correction only",
+  "weights": "8a494b5f64d735bd05098a652c2bcbcc261be29dd6971a48a09106bb1945cb3c"
+}

@@ -1,0 +1,27 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            scope             arm  rate  batch_size  parameters  median_ms  p10_ms  p90_ms  n
+measured_expanded  recurrent_seed     1           1       16790    1.86105 1.85421 1.87135 32
+measured_expanded   parallel_seed     1           1       16790    0.79115 0.78463 0.79621 32
+measured_expanded immediate_query     1           1       16790    0.66533 0.65590 0.67613 32
+measured_expanded  detail_aligned     1           1       14886    0.67153 0.66378 0.67563 32
+measured_expanded  recurrent_seed     1           8       16790    1.87688 1.86767 1.88682 32
+measured_expanded   parallel_seed     1           8       16790    0.82014 0.81484 0.82377 32
+measured_expanded immediate_query     1           8       16790    0.70810 0.70076 0.71806 32
+measured_expanded  detail_aligned     1           8       14886    0.66496 0.65675 0.66833 32
+measured_expanded  recurrent_seed     2           1       16790    1.85984 1.85383 2.01345 32
+measured_expanded   parallel_seed     2           1       16790    0.84373 0.83681 0.85462 32
+measured_expanded immediate_query     2           1       16790    0.71143 0.70465 0.72072 32
+measured_expanded  detail_aligned     2           1       14886    0.71752 0.70829 0.72294 32
+measured_expanded  recurrent_seed     2           8       16790    2.00459 1.99848 2.01235 32
+measured_expanded   parallel_seed     2           8       16790    0.88273 0.87576 0.89121 32
+measured_expanded immediate_query     2           8       16790    0.75932 0.75014 0.76851 32
+measured_expanded  detail_aligned     2           8       14886    0.71574 0.70637 0.72354 32

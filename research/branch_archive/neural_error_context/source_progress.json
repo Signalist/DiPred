@@ -1,0 +1,35 @@
+{
+  "track": "multi",
+  "primary": "neural/mixed/signed/42",
+  "secondary": [
+    "project/multi/signed/42"
+  ],
+  "candidates": [
+    "neural/mixed/signed/42",
+    "project/multi/signed/42",
+    "anchor/multi/signed/42"
+  ],
+  "report_baselines": [
+    "native",
+    "simple_refit",
+    "strong",
+    "BIV",
+    "H",
+    "empirical",
+    "spectral_history",
+    "stack12",
+    "fforma12",
+    "weighted12_42",
+    "history_direct",
+    "difference",
+    "wide_antithetic32",
+    "project/multi/signed/42"
+  ],
+  "probability_centres": [
+    "BIV",
+    "spectral_history",
+    "stack12",
+    "weighted12_42",
+    "neural/mixed/signed/42"
+  ]
+}

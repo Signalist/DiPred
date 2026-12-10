@@ -1,0 +1,101 @@
+             scope                         arm  metric  effect_pct  group_lo  group_hi
+ broader_endpoints        local_pair_recurrent     mse     0.16328   0.12731   0.20245
+ broader_endpoints        local_pair_recurrent   first    -0.76426  -1.37796   0.83345
+ broader_endpoints        local_pair_recurrent dynamic     0.23716   0.19097   0.29435
+ broader_endpoints        local_pair_recurrent    lag1    -0.67954  -0.86590  -0.47014
+ broader_endpoints        local_pair_recurrent    lag4     0.42415   0.37051   0.46836
+ broader_endpoints         local_pair_parallel     mse     0.16352   0.12747   0.20257
+ broader_endpoints         local_pair_parallel   first    -0.76812  -1.38701   0.83896
+ broader_endpoints         local_pair_parallel dynamic     0.23751   0.19126   0.29454
+ broader_endpoints         local_pair_parallel    lag1    -0.68108  -0.86943  -0.46887
+ broader_endpoints         local_pair_parallel    lag4     0.42450   0.37066   0.46890
+ broader_endpoints        local_pair_mispaired     mse     0.16344   0.12437   0.20764
+ broader_endpoints        local_pair_mispaired   first    -0.93447  -1.65430   0.71681
+ broader_endpoints        local_pair_mispaired dynamic     0.23739   0.18635   0.30171
+ broader_endpoints        local_pair_mispaired    lag1    -0.68743  -0.87877  -0.46527
+ broader_endpoints        local_pair_mispaired    lag4     0.42466   0.36674   0.47673
+ broader_endpoints global_difference_recurrent     mse     0.43357   0.38219   0.49487
+ broader_endpoints global_difference_recurrent   first    -7.60631 -10.06794  -0.44844
+ broader_endpoints global_difference_recurrent dynamic     0.61835   0.54984   0.75720
+ broader_endpoints global_difference_recurrent    lag1     0.35983   0.21905   0.61904
+ broader_endpoints global_difference_recurrent    lag4     0.95517   0.84808   1.04180
+    broader_middle        local_pair_recurrent     mse     0.18050   0.11244   0.19663
+    broader_middle        local_pair_recurrent   first    -0.76768  -1.42132   0.99590
+    broader_middle        local_pair_recurrent dynamic     0.26103   0.17702   0.27868
+    broader_middle        local_pair_recurrent    lag1    -0.60457  -0.80909  -0.58114
+    broader_middle        local_pair_recurrent    lag4     0.45243   0.30295   0.49471
+    broader_middle         local_pair_parallel     mse     0.18059   0.11283   0.19659
+    broader_middle         local_pair_parallel   first    -0.77570  -1.44024   1.00215
+    broader_middle         local_pair_parallel dynamic     0.26117   0.17761   0.27867
+    broader_middle         local_pair_parallel    lag1    -0.60694  -0.80942  -0.58218
+    broader_middle         local_pair_parallel    lag4     0.45254   0.30410   0.49452
+    broader_middle        local_pair_mispaired     mse     0.18326   0.11450   0.19962
+    broader_middle        local_pair_mispaired   first    -0.97558  -1.76081   0.95295
+    broader_middle        local_pair_mispaired dynamic     0.26496   0.18165   0.28294
+    broader_middle        local_pair_mispaired    lag1    -0.60158  -0.77138  -0.57139
+    broader_middle        local_pair_mispaired    lag4     0.45595   0.30241   0.49800
+    broader_middle global_difference_recurrent     mse     0.46226   0.06958   0.60002
+    broader_middle global_difference_recurrent   first    -6.80272  -8.46218  -0.22904
+    broader_middle global_difference_recurrent dynamic     0.66706   0.11112   0.84600
+    broader_middle global_difference_recurrent    lag1     0.49008  -0.05597   0.68560
+    broader_middle global_difference_recurrent    lag4     0.97938   0.17934   1.28870
+ measured_original        local_pair_recurrent     mse    -0.03597  -0.04640  -0.01643
+ measured_original        local_pair_recurrent   first    -0.37559  -0.62687  -0.26291
+ measured_original        local_pair_recurrent dynamic    -0.05270  -0.06552  -0.02672
+ measured_original        local_pair_recurrent    lag1    -0.52889  -0.82961  -0.47886
+ measured_original        local_pair_recurrent    lag4    -0.05157  -0.06900  -0.02822
+ measured_original         local_pair_parallel     mse    -0.03602  -0.04639  -0.01660
+ measured_original         local_pair_parallel   first    -0.37161  -0.62757  -0.25857
+ measured_original         local_pair_parallel dynamic    -0.05276  -0.06562  -0.02700
+ measured_original         local_pair_parallel    lag1    -0.52992  -0.83759  -0.48089
+ measured_original         local_pair_parallel    lag4    -0.05162  -0.06930  -0.02836
+ measured_original        local_pair_mispaired     mse    -0.03612  -0.04692  -0.01765
+ measured_original        local_pair_mispaired   first    -0.38139  -0.74794  -0.30119
+ measured_original        local_pair_mispaired dynamic    -0.05251  -0.06548  -0.02754
+ measured_original        local_pair_mispaired    lag1    -0.53591  -0.80178  -0.48696
+ measured_original        local_pair_mispaired    lag4    -0.05135  -0.06784  -0.02811
+ measured_original global_difference_recurrent     mse    -0.10689  -0.16910   0.07634
+ measured_original global_difference_recurrent   first    -2.64013  -4.78770  -2.28284
+ measured_original global_difference_recurrent dynamic    -0.15790  -0.25467   0.11654
+ measured_original global_difference_recurrent    lag1    -0.29505  -0.56840  -0.16909
+ measured_original global_difference_recurrent    lag4    -0.10286  -0.13489   0.14257
+original_endpoints        local_pair_recurrent     mse     0.22363   0.10612   0.25350
+original_endpoints        local_pair_recurrent   first    -1.07231  -1.68066   0.81570
+original_endpoints        local_pair_recurrent dynamic     0.32015   0.17612   0.35487
+original_endpoints        local_pair_recurrent    lag1    -0.72306  -1.27286  -0.64051
+original_endpoints        local_pair_recurrent    lag4     0.52016   0.26980   0.58554
+original_endpoints         local_pair_parallel     mse     0.22322   0.10585   0.25301
+original_endpoints         local_pair_parallel   first    -1.07920  -1.69844   0.82141
+original_endpoints         local_pair_parallel dynamic     0.31955   0.17565   0.35418
+original_endpoints         local_pair_parallel    lag1    -0.72817  -1.27923  -0.63932
+original_endpoints         local_pair_parallel    lag4     0.51916   0.26950   0.58431
+original_endpoints        local_pair_mispaired     mse     0.22604   0.10728   0.25788
+original_endpoints        local_pair_mispaired   first    -1.19572  -1.90976   0.77515
+original_endpoints        local_pair_mispaired dynamic     0.32422   0.17840   0.36229
+original_endpoints        local_pair_mispaired    lag1    -0.72315  -1.23067  -0.64253
+original_endpoints        local_pair_mispaired    lag4     0.52708   0.27264   0.59711
+original_endpoints global_difference_recurrent     mse     0.70309   0.49614   0.78022
+original_endpoints global_difference_recurrent   first    -8.27255  -9.22032  -3.32624
+original_endpoints global_difference_recurrent dynamic     1.00420   0.82777   1.08094
+original_endpoints global_difference_recurrent    lag1     0.78071   0.59603   0.85568
+original_endpoints global_difference_recurrent    lag4     1.31422   0.93663   1.52576
+   original_middle        local_pair_recurrent     mse     0.18771   0.08726   0.20168
+   original_middle        local_pair_recurrent   first    -0.79880  -0.96685   0.41482
+   original_middle        local_pair_recurrent dynamic     0.27403   0.14940   0.29578
+   original_middle        local_pair_recurrent    lag1    -0.78632  -1.24899  -0.62137
+   original_middle        local_pair_recurrent    lag4     0.47227   0.21809   0.49233
+   original_middle         local_pair_parallel     mse     0.18790   0.08713   0.20151
+   original_middle         local_pair_parallel   first    -0.80218  -0.97807   0.41692
+   original_middle         local_pair_parallel dynamic     0.27428   0.14915   0.29556
+   original_middle         local_pair_parallel    lag1    -0.78977  -1.25375  -0.62120
+   original_middle         local_pair_parallel    lag4     0.47260   0.21807   0.49277
+   original_middle        local_pair_mispaired     mse     0.19045   0.08946   0.20346
+   original_middle        local_pair_mispaired   first    -0.98247  -1.26585   0.33866
+   original_middle        local_pair_mispaired dynamic     0.27842   0.15330   0.29869
+   original_middle        local_pair_mispaired    lag1    -0.79382  -1.21427  -0.63334
+   original_middle        local_pair_mispaired    lag4     0.48119   0.22120   0.50365
+   original_middle global_difference_recurrent     mse     0.64551   0.34189   0.75530
+   original_middle global_difference_recurrent   first    -6.28036  -6.69996  -2.48202
+   original_middle global_difference_recurrent dynamic     0.93420   0.58299   1.05393
+   original_middle global_difference_recurrent    lag1     0.61213   0.31053   0.70073
+   original_middle global_difference_recurrent    lag4     1.25842   0.71038   1.51611

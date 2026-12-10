@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "score_calibrator.py", line 170, in <module>
+    score(scope,seed,a.arms,not a.skip_plots)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_calibrator.py", line 152, in score
+    summaries(pd.concat((phys,ref),ignore_index=True),root,scope,pictures)
+  File "score_calibrator.py", line 72, in summaries
+    files=files.reset_index().merge(params,on=["role","domain","file"],validate="many_to_one")
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 10090, in merge
+    return merge(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 110, in merge
+    op = _MergeOperation(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 713, in __init__
+    self._validate(validate)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 1531, in _validate
+    raise MergeError(
+pandas.errors.MergeError: Merge keys are not unique in right dataset; not a many-to-one merge

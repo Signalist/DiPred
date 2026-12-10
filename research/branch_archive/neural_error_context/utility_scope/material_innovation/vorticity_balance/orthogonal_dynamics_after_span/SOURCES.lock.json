@@ -1,0 +1,18 @@
+{
+  "neighbors": [
+    {
+      "name": "Guaranteeing Conservation Laws with Projection in Physics-Informed Neural Networks",
+      "paper": "https://arxiv.org/abs/2410.17445v1",
+      "version": "2024-10-22",
+      "use": "Prior example of projecting learned outputs onto an exact constraint. Here the constraints concern a fixed predictor's velocity increment, its window mean, and its local orthogonality to issued-forecast differences.",
+      "external_code_imported": false
+    },
+    {
+      "name": "Learning Under Laws: A Constraint-Projected Neural PDE Solver that Eliminates Hallucinations",
+      "paper": "https://arxiv.org/abs/2511.03578v1",
+      "version": "2025-11-05",
+      "use": "Prior example of differentiable projection onto intersecting constraints. Our two linear constraints are defined at a frozen forecast, and no physical conservation law is imposed by them.",
+      "external_code_imported": false
+    }
+  ]
+}

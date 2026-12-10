@@ -1,0 +1,31 @@
+weights dict_keys(['a_adapt_42.pt', 'a_convex_42.pt', 'a_credit_42_biv.pt', 'a_credit_shared_42_biv.pt', 'a_credit_source_42_biv.pt', 'a_direct_y_42.pt', 'a_fixed_42.pt', 'a_h_only_42.pt', 'a_no_adapt_42.pt', 'a_process_109.pt', 'a_process_42.pt', 'a_process_42_biv.pt', 'a_process_42_biv_long.pt', 'a_process_7.pt', 'a_process_h_42.pt', 'a_process_level_42.pt', 'a_process_noadapt_109.pt', 'a_process_noadapt_42.pt', 'a_process_noadapt_42_biv.pt', 'a_process_noadapt_42_biv_long.pt', 'a_process_noadapt_7.pt', 'a_process_q_42.pt', 'a_process_q_42_biv.pt', 'a_q_only_42.pt', 'a_radius_42_biv.pt', 'a_radius_blind_42_biv.pt', 'a_radius_h_42_biv.pt', 'a_radius_noadapt_42_biv.pt'])
+source_selection 2700
+development 2160
+historical 2160
+confirm 2430
+reserve 2250
+foil 1710
+settings 3150
+paired 5040
+arm                                               adapt      biv  empirical    fixed   h_only  history  inverse_transition  no_adapt   q_only  simple_reg   strong
+phase            split                                                                                                                                            
+confirm          controlled_cylinder             830.18   903.43    1259.03   858.06   828.52   973.29              837.30    816.23  1018.02      836.99   983.41
+                 cylinder                       1178.83  1597.71    2176.17  1180.21  1107.81  1123.91             1073.46   1165.52  1521.56     1062.09  1673.98
+                 fsi                             536.08  2655.50     237.92   543.41   354.98   387.62              450.63    568.69  2068.64      438.28  2852.35
+development      development                     152.14   144.64     224.18   152.29   175.12   190.76              159.16    151.62   154.76      159.39   150.72
+foil             foil                             20.74   563.64      18.05    20.37    19.32    18.09               17.80     21.00   474.11       17.52   670.87
+historical       historical                      117.17   111.25     214.09   117.44   151.57   169.14              133.05    117.28   119.33      133.51   116.52
+paired           numerical_controlled_cylinder  2302.66  2265.78    4161.96  2415.68  2604.76  2842.88             2280.57   2235.44  2718.69     2261.57  2436.27
+                 numerical_cylinder             3878.72  4052.94    7596.22  3753.27  3422.01  3307.62             3563.53   3740.44  4740.21     3504.94  4350.83
+                 numerical_foil                  988.55  1743.02     782.24   942.00   678.10   656.02              751.96    965.21  1441.67      753.93  1927.37
+                 numerical_fsi                  1001.83  2859.15     601.29  1046.26   802.02   972.88             1033.12   1002.79  2505.20     1017.69  3015.22
+                 real_controlled_cylinder        781.29   853.89    1123.01   800.22   782.04   921.72              787.19    767.28   941.04      787.03   941.17
+                 real_foil                        25.80   560.97      23.67    25.35    27.12    23.41               22.73     26.78   452.83       22.56   678.58
+                 real_fsi                        446.51  2134.95     205.69   452.25   299.68   339.83              373.25    461.92  1683.26      362.99  2270.95
+reserve          controlled_cylinder            2485.57  2722.02    3434.86  2557.72  2491.40  2837.91             2597.54   2457.17  2945.68     2595.36  2869.30
+                 cylinder                        912.80  1255.13    1686.53   911.34   809.87   807.61              801.55    907.04  1210.83      789.69  1339.06
+                 fsi                             252.44  1442.80     120.86   256.62   172.24   188.48              210.89    265.84  1116.22      204.01  1554.21
+settings         controlled_cylinder            1596.22  1736.74    2485.67  1624.58  1588.26  1745.05             1607.73   1585.32  1862.91     1607.07  1826.94
+                 foil                             25.90   583.66      25.55    26.14    25.51    24.37               23.86     25.92   474.92       23.45   696.38
+                 fsi                             328.43  1680.38     162.33   333.99   224.30   242.89              273.57    348.02  1301.26      266.01  1807.89
+source_selection source_selection                133.42   123.02     250.34   134.28   176.10   197.98              150.56    133.19   134.54      151.24   128.47

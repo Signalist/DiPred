@@ -1,0 +1,19 @@
+Processed real fit windows 2199
+Processed real fit windows 90
+Scored all twenty leads activity 42
+Traceback (most recent call last):
+  File "projected_phase.py", line 302, in <module>
+    main(parser.parse_args().output)
+  File "projected_phase.py", line 292, in main
+    report(raw.assign(anchor="ordinary"),folder,panel)
+  File "projected_phase.py", line 259, in report
+    render(t,LABELS,path/f"{domain}_{stratum}_r{rate}")
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/support_match/plot_support.py", line 16, in render
+    assert t[list(labels)].notna().all().all()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 3811, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6113, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/indexes/base.py", line 6176, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['prior_final'] not in index"

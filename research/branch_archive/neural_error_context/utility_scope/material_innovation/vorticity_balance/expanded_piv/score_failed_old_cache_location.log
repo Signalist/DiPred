@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "bench_piv.py", line 157, in <module>
+    (issue if parser.parse_args().stage == "issue" else score)()
+  File "bench_piv.py", line 115, in score
+    y = target(packet, obs["x"])
+  File "bench_piv.py", line 81, in target
+    assert sha_file(path) == reference["tensor"]
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/material_innovation/vorticity_balance/independent_cylinder/acquire_poitiers.py", line 28, in sha_file
+    with Path(path).open("rb") as handle:
+  File "/usr/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib/python3.8/pathlib.py", line 1078, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/dipred-controlled-transfer-v1/modality-828e1f81ece028e0429c-target.pt'

@@ -1,0 +1,14 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "diagnose_covariance.py", line 162, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "diagnose_covariance.py", line 143, in main
+    modes={k:ref+oracle(v,c) for k,(v,_) in fits.items()}
+  File "diagnose_covariance.py", line 143, in <dictcomp>
+    modes={k:ref+oracle(v,c) for k,(v,_) in fits.items()}
+  File "diagnose_covariance.py", line 60, in oracle
+    return spatial(back((v.transpose(-2,-1)@(v@e)).squeeze(-1))).float().cpu()
+RuntimeError: expected scalar type Float but found Double

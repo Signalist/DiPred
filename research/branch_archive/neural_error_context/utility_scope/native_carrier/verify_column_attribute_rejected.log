@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "verify_scores.py", line 90, in <module>
+    main()
+  File "verify_scores.py", line 63, in main
+    assert ((data.mse-data.energy+2*data.dot)[data.arm.eq("zero")]>=0).all()
+TypeError: unsupported operand type(s) for *: 'int' and 'method'

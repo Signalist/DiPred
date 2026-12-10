@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "score_release_refs.py", line 53, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_release_refs.py", line 37, in main
+    assert len(overlap) == 30 and (overlap.mse_x - overlap.mse_y).abs().max() < 1e-10
+AssertionError

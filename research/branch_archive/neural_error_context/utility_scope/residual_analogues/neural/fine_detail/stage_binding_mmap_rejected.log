@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "bind_stage_archive.py", line 68, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "bind_stage_archive.py", line 33, in main
+    saved=torch.load(path,map_location="cpu",mmap=True,weights_only=True)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 801, in load
+    return _load(opened_zipfile, map_location, _weights_only_unpickler, **pickle_load_args)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 1149, in _load
+    unpickler = UnpicklerWrapper(data_file, **pickle_load_args)
+TypeError: __init__() got an unexpected keyword argument 'mmap'

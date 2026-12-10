@@ -1,0 +1,42 @@
+{
+  "backbone": {
+    "frozen_weights": {
+      "native_free": "1da71c55a7bd74e9fcb85b224de47c99f4e44a136da9b80cbf42f357d0d8c6b3",
+      "observation_only": "1f910358ca3e3a2373a6f6a5c8bcfbbea14f54c2f4eaa5be0cf8952ce3e1529e",
+      "scalar_mix": "ae5f47d9b7e1b53d29f8cd1010928b3d9f59462881d650fa36a5469572aa89c4"
+    },
+    "native_denoises": 4,
+    "rate": 2,
+    "seconds_prepare": 2.4275164920836687
+  },
+  "code": "0e843b0e4337ce8adb29d4364b5372ad4b4196cd32c42b886a35022a2030314e",
+  "frozen_split_rms": 9.438686902285554e-06,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 4,
+  "observed_hash": "63b8ebb465a3e1d9fa9305e949aeb24de98eb140e7e05f1d35253c1919440be8",
+  "raw_data": "04103cf43cac01898dfe5f0e6dc1892ada023c99bb4ebee33055bcb35815110c",
+  "trained_heads": {
+    "four_native": {
+      "arm": "four_native",
+      "live_cached_rms": 9.446982403460424e-06,
+      "seconds_readout": 0.007624858990311623,
+      "seed": 42,
+      "weights": "7da60edf6bd04bcf055f7c5a748869d84a600010f6961dff49992eb5e329ff7c"
+    },
+    "one_native": {
+      "arm": "one_native",
+      "live_cached_rms": 9.448444870940875e-06,
+      "seconds_readout": 0.008756028488278389,
+      "seed": 42,
+      "weights": "92e077047cd1b86f30f2d5eebc210d8b37614ede9acf836645e745760df0ae6c"
+    },
+    "parallel_native": {
+      "arm": "parallel_native",
+      "live_cached_rms": 9.452409358345903e-06,
+      "seconds_readout": 0.018627231940627098,
+      "seed": 42,
+      "weights": "59c627ebb3b887f9588ac32db9093250e31f92091f3264313e90b736fa14860d"
+    }
+  },
+  "true_future_used": false
+}

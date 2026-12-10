@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "score_innovation.py", line 67, in <module>
+    run()
+  File "score_innovation.py", line 53, in run
+    l = recovered.base_mse - recovered.dot + recovered.energy
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/common.py", line 72, in new_method
+    return method(self, other)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/arraylike.py", line 110, in __sub__
+    return self._arith_method(other, operator.sub)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/series.py", line 6259, in _arith_method
+    return base.IndexOpsMixin._arith_method(self, other, op)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/base.py", line 1325, in _arith_method
+    result = ops.arithmetic_op(lvalues, rvalues, op)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/array_ops.py", line 226, in arithmetic_op
+    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/ops/array_ops.py", line 165, in _na_arithmetic_op
+    result = func(left, right)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expressions.py", line 241, in evaluate
+    return _evaluate(op, op_str, a, b)  # type: ignore[misc]
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expressions.py", line 70, in _evaluate_standard
+    return op(a, b)
+TypeError: unsupported operand type(s) for -: 'float' and 'method'

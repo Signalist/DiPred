@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "evaluate_history.py", line 59, in <module>
+    if __name__=='__main__':device();torch.set_num_threads(1);evaluate()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "evaluate_history.py", line 33, in evaluate
+    assert err<8e-6 and reissue<8e-6,(err,reissue)
+AssertionError: (0.00042745471000671387, 0.00021773995831608772)

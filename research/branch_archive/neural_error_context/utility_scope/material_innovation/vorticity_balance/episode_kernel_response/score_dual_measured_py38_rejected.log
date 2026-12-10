@@ -1,0 +1,77 @@
+             scope                 reference  effect_pct   file_lo  file_hi
+ broader_endpoints         complement_native    -85.1006 -109.4286 -65.7882
+ broader_endpoints               dual_anchor     -6.7955   -9.3580  -2.3998
+ broader_endpoints            dual_mispaired     -0.4951   -1.0276   0.0358
+ broader_endpoints               dual_moment     -0.1254   -0.5136   0.2345
+ broader_endpoints        empirical_replayed     61.7629   54.1935  70.6864
+ broader_endpoints  measured_clock_reference     -3.5709   -7.9339   2.9555
+ broader_endpoints measured_hidden_reference     -4.8439  -10.9581   5.3104
+ broader_endpoints                    native     56.2406   50.7793  63.5900
+ broader_endpoints            ordinary_ridge     22.5033   12.8002  34.8062
+ broader_endpoints    previous_row_transport    -83.0767 -107.0433 -63.9808
+ broader_endpoints     published_combination    -72.3345  -89.0638 -58.8070
+ broader_endpoints         published_fforma6     45.1854   34.5134  58.3568
+ broader_endpoints  published_strict_history    -69.8509  -84.0394 -59.5747
+ broader_endpoints              simple_refit     56.7651   51.3876  63.9170
+ broader_endpoints              strong_fixed    -82.2120 -105.5615 -63.5193
+    broader_middle         complement_native    -87.9997 -104.5827 -74.7494
+    broader_middle               dual_anchor     -6.6197   -8.8862  -3.3718
+    broader_middle            dual_mispaired     -0.3874   -0.5510  -0.1585
+    broader_middle               dual_moment      0.6550   -0.0539   1.0849
+    broader_middle        empirical_replayed     61.8522   56.1444  69.8039
+    broader_middle  measured_clock_reference     -3.9994   -9.7644   3.9183
+    broader_middle measured_hidden_reference     -5.0011  -13.0564   5.6660
+    broader_middle                    native     56.4696   51.7984  62.1021
+    broader_middle    previous_row_transport    -87.3680 -101.8680 -75.3327
+    broader_middle     published_combination    -74.6535  -90.8878 -62.2561
+    broader_middle  published_strict_history    -68.6815  -83.1668 -56.8743
+    broader_middle              simple_refit     57.0019   52.5894  62.2725
+    broader_middle              strong_fixed    -84.8715 -101.0000 -71.8564
+ measured_original         complement_native     14.1631   10.0687  17.8678
+ measured_original               dual_anchor      1.0770   -0.4247   2.6404
+ measured_original            dual_mispaired     -0.0325   -0.1685   0.1247
+ measured_original               dual_moment     -0.0587   -0.1999   0.1203
+ measured_original        empirical_replayed     61.8652   58.3922  66.2029
+ measured_original  measured_clock_reference      3.5692    2.0425   5.2875
+ measured_original measured_hidden_reference      5.5712    3.8882   7.3391
+ measured_original                    native     51.5669   47.5161  55.9849
+ measured_original            ordinary_ridge     34.1883   29.3401  39.3500
+ measured_original    previous_row_transport     12.5556    8.2419  16.3286
+ measured_original     published_combination     43.0105   39.1701  47.2175
+ measured_original  published_strict_history     46.4312   42.9147  50.5122
+ measured_original              simple_refit     51.4082   47.3708  55.8305
+ measured_original              strong_fixed     14.7271   10.6964  18.4001
+original_endpoints         complement_native   -111.9783 -148.6305 -84.9324
+original_endpoints               dual_anchor     -8.8544  -10.6330  -6.2389
+original_endpoints            dual_mispaired     -0.4258   -0.7857   0.0704
+original_endpoints               dual_moment      0.0558   -0.2197   0.4003
+original_endpoints        empirical_replayed     65.5297   60.5708  70.8119
+original_endpoints  measured_clock_reference     -8.0409  -12.2419  -2.5940
+original_endpoints measured_hidden_reference    -11.9171  -18.3066  -3.8148
+original_endpoints                    native     58.7895   55.1317  62.7593
+original_endpoints            ordinary_ridge     20.6361   14.9521  26.8812
+original_endpoints    previous_row_transport   -110.0093 -144.7480 -83.9995
+original_endpoints     published_combination   -104.9555 -138.4237 -81.0494
+original_endpoints         published_fforma6     46.1383   39.9274  53.5772
+original_endpoints  published_strict_history    -83.1486 -113.0664 -60.1187
+original_endpoints              simple_refit     59.2049   55.7098  63.0258
+original_endpoints              strong_fixed   -107.8653 -142.4011 -82.0197
+   original_middle         complement_native   -102.2731 -113.0989 -89.2466
+   original_middle               dual_anchor     -8.2655   -9.7461  -6.0278
+   original_middle            dual_mispaired     -0.2765   -0.6229   0.0902
+   original_middle               dual_moment      0.3353   -0.0517   0.6187
+   original_middle        empirical_replayed     62.5719   57.6069  68.6108
+   original_middle  measured_clock_reference     -9.1747  -13.0819  -3.4044
+   original_middle measured_hidden_reference    -10.8856  -16.4867  -2.9820
+   original_middle                    native     55.9901   52.6668  59.8175
+   original_middle    previous_row_transport   -100.2356 -110.0051 -87.9241
+   original_middle     published_combination    -92.3036 -100.3509 -82.2151
+   original_middle  published_strict_history    -81.8008  -92.1612 -68.2073
+   original_middle              simple_refit     56.3550   53.1385  59.9528
+   original_middle              strong_fixed    -98.7229 -109.1260 -86.1245
+Traceback (most recent call last):
+  File "score_followup.py", line 65, in <module>
+    run(args.family, args.role)
+  File "score_followup.py", line 46, in run
+    pairs = [(a, b) for a, b in zip((primary, *controls),
+TypeError: zip() takes no keyword arguments

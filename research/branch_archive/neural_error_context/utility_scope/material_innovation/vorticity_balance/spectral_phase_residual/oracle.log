@@ -1,0 +1,31 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+measured oracle scored
+numerical oracle scored
+   domain                  arm            reference  effect_pct     file_lo     file_hi
+ measured         oracle_phase     oracle_magnitude    0.073029   -2.067840    1.961243
+ measured          native_sign         history_sign    0.375320   -0.235452    0.971572
+ measured          native_sign         shifted_sign    0.069451   -0.363330    0.481377
+ measured          native_sign        reversed_sign    0.409126    0.079773    0.720844
+ measured  direct_native_phase direct_history_phase  -22.868180  -26.636456  -18.221917
+ measured  direct_native_phase          frozen_base  -29.565748  -34.749163  -23.615460
+ measured direct_history_phase          frozen_base   -5.451019   -7.185474   -3.661419
+ measured         oracle_phase          frozen_base    6.105407    4.906426    7.399962
+ measured     oracle_magnitude          frozen_base    6.036787    5.120042    7.241531
+ measured          native_sign          frozen_base    4.200887    3.412150    5.070959
+ measured         history_sign          frozen_base    3.839979    3.190944    4.526801
+ measured         shifted_sign          frozen_base    4.134308    3.053861    5.292574
+ measured        reversed_sign          frozen_base    3.807338    3.009985    4.704553
+numerical         oracle_phase     oracle_magnitude    4.997346    1.209058    8.057375
+numerical          native_sign         history_sign   -0.630686   -1.579851    0.171100
+numerical          native_sign         shifted_sign   -0.899891   -1.429190   -0.134739
+numerical          native_sign        reversed_sign    1.735091    0.718125    2.709839
+numerical  direct_native_phase direct_history_phase -113.575968 -150.041144  -84.943394
+numerical  direct_native_phase          frozen_base -211.815887 -286.461631 -163.172541
+numerical direct_history_phase          frozen_base  -45.997647  -64.531567  -32.307938
+numerical         oracle_phase          frozen_base   12.797176   10.085825   15.354427
+numerical     oracle_magnitude          frozen_base    8.210119    7.184024    9.591018
+numerical          native_sign          frozen_base    6.763023    5.140636    8.115608
+numerical         history_sign          frozen_base    7.347370    5.699704    8.706170
+numerical         shifted_sign          frozen_base    7.594571    5.715178    8.956508
+numerical        reversed_sign          frozen_base    5.116711    3.924036    6.022766

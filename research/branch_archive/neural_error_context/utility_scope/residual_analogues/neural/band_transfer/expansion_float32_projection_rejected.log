@@ -1,0 +1,17 @@
+canonical 2199 registered X-only descriptors
+activity 90 registered X-only descriptors
+canonical 372 registered X-only descriptors
+activity 42 registered X-only descriptors
+Fitted three_starts 93 actual training windows
+Traceback (most recent call last):
+  File "replicate_bands.py", line 181, in <module>
+    main()
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "replicate_bands.py", line 165, in main
+    raw,accounting=score(eval_bank,eval_set,fitted,bench)
+  File "replicate_bands.py", line 104, in score
+    par,perp = projection(whole,data["ordinary_logit"]-p)
+  File "replicate_bands.py", line 88, in projection
+    assert float(dot(z,u-z).sum(1).abs().max()) < 5e-8
+AssertionError

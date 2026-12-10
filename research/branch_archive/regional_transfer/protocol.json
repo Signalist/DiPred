@@ -1,0 +1,80 @@
+{
+  "parent": "3a26fa7b40dd250e32920b6a90ae5fed27d60062",
+  "shape": [
+    2,
+    20,
+    32,
+    64
+  ],
+  "rectangles": {
+    "L": [
+      12,
+      20,
+      4,
+      12
+    ],
+    "M": [
+      12,
+      20,
+      28,
+      36
+    ],
+    "R": [
+      12,
+      20,
+      52,
+      60
+    ]
+  },
+  "periods": {
+    "early": [
+      0,
+      5
+    ],
+    "late": [
+      15,
+      20
+    ]
+  },
+  "contrasts": {
+    "Rlate-Llate": [
+      -1,
+      1
+    ],
+    "Mlate-Mearly": [
+      -1,
+      1
+    ]
+  },
+  "new_queries": {
+    "shift_late": [
+      8,
+      16,
+      16,
+      24,
+      15,
+      20
+    ],
+    "rect_early": [
+      14,
+      18,
+      24,
+      40,
+      0,
+      5
+    ]
+  },
+  "primary": "six equally weighted signed u means; equal starts per file then equal files; mean CRPS",
+  "secondary": "v, both contrasts, both new weights fixed by geometry; no subsequent cropping",
+  "fit_calibration_re": [
+    11420,
+    24204
+  ],
+  "training": "all remaining original fit Re train the new scale and center; store fixed final scale at 1800 steps, risk Lwide seed 42; center per channel and lead ridge=0.01 in normalized coordinates",
+  "model_selection": "source_selection only. Select center if matched centered separable six-u CRPS improves with non-worse whole-field MSE. Then select in-fit vs held scale calibration on six-u CRPS, shared by independent, separable, joint and direct. Report both. M3 covariance recalculated on held files from residual after chosen center; one final 0.05 independence mixture for each field or six-dimensional direct correlation.",
+  "arms": "P1 independent, P2 separable, P3 paired factors; P4 common coefficient, P5 per-query coefficients and diagonal six-law, P6 standardized six-dimensional covariance. P4/P5 assume zero cross-task correlations in differences. Six leave-one-out shared scales; new queries use all six training tasks. Compare previous 5%-per-factor and same 5%-global control, including P4/5/6 at matched center/scale.",
+  "point": "42; same released Local nets, unrestricted vs difference on frozen direct and SimpleRes, 1500 matched steps; promote only >1% source over own base, SimpleRes and strongest reference, with support in both previously used cohorts; no extra seeds otherwise.",
+  "shape_gate": "Add one fixed standardized Student t(5) only if both center and scale controls leave abs(mean per-file excess kurtosis)>1 and imbalance >0.05 of same sign on both fit calibration group and source, and balanced shape control has source signal. Report evidence before deciding; a symmetric t cannot repair a systematic one-sided location error.",
+  "statistics": "5000 paired complete-file resamples fixed seed 2026, per task and six-task primary, by Re and trajectory; 4/32/128 common Gaussian draws, native 4/32 replay original seeds. Point estimates analytic. No online adaptation.",
+  "additional_outer": "All ten files in the two existing measured Re groups 5028 and 19090 absent from the four original panels. Four equally spaced nonoverlapping origins per file spanning the valid 20+20 interval, integer-rounded. Historically used by other work and possibly checkpoint selection; separate transfer cohort, no new acquisition. No fit/selection."
+}

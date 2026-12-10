@@ -1,0 +1,17 @@
+            scope  metric            arm          reference  effect_pct   file_lo   file_hi  group_lo  group_hi
+measured_expanded     mse recurrent_seed     recurrent_stop   -0.349460 -1.322824  0.720516 -0.804567  0.864506
+measured_expanded dynamic recurrent_seed     recurrent_stop   -0.458041 -0.730974 -0.064861 -0.689314  0.018145
+measured_expanded     mse recurrent_stop      parallel_seed    0.091004 -0.145512  0.509566 -0.228032  0.668464
+measured_expanded dynamic recurrent_stop      parallel_seed    0.046142 -0.071664  0.208361 -0.107105  0.273650
+measured_expanded     mse recurrent_stop joint_by_rate_lead    1.339598 -0.044915  2.287644 -0.000126  1.893776
+measured_expanded dynamic recurrent_stop joint_by_rate_lead    0.458384 -0.454125  1.199307 -0.705520  0.726284
+measured_expanded     mse recurrent_seed      parallel_seed   -0.258037 -1.228186  0.991808 -0.936541  1.518696
+measured_expanded dynamic recurrent_seed      parallel_seed   -0.411742 -0.787473  0.118341 -0.728713  0.268984
+measured_original     mse recurrent_seed     recurrent_stop    0.335930  0.005033  0.683471  0.187062  0.521057
+measured_original dynamic recurrent_seed     recurrent_stop    0.177452 -0.098921  0.496875 -0.020263  0.417123
+measured_original     mse recurrent_stop      parallel_seed    0.064075 -0.094069  0.207868 -0.131398  0.181030
+measured_original dynamic recurrent_stop      parallel_seed    0.090492 -0.014491  0.196314 -0.121032  0.130305
+measured_original     mse recurrent_stop joint_by_rate_lead   -0.020994 -0.828228  0.845264 -0.783199  0.680902
+measured_original dynamic recurrent_stop joint_by_rate_lead    0.690008 -0.012291  1.459852  0.260739  1.315067
+measured_original     mse recurrent_seed      parallel_seed    0.399802  0.103184  0.684771  0.267694  0.446240
+measured_original dynamic recurrent_seed      parallel_seed    0.267808  0.042184  0.518630  0.043099  0.498756

@@ -1,0 +1,134 @@
+{
+  "fold": 1,
+  "half_ref": "f1d2f94d32de2eadd1f9943336d2ce85d0ae03d4a143ea1ce1cb266881c2a597",
+  "new_reference": "near-full-hidden-source-1-041f386d4eb9.pt",
+  "new_reference_sha256": "af076332501c6598b78bec7f80b2b4b77c5ad8658413423f2217edea240ee7ec",
+  "no_training_target_in_new_issue": true,
+  "products": {
+    "source_risks.csv": "2bc3fe9108ad897a684f6d3178633a8a81148fb31bd1f91dc53e009768169c28"
+  },
+  "train_partitions": [
+    {
+      "fit_groups": [
+        2625,
+        4406,
+        5343,
+        6281,
+        7125,
+        9000,
+        9843
+      ],
+      "fitting_size": 176,
+      "held_group": 1781,
+      "issued_size": 20,
+      "weight": "9306b5f7d80278ae1a8ac7c4686455ad40192ae81d7314b4005eae793121bc73"
+    },
+    {
+      "fit_groups": [
+        1781,
+        4406,
+        5343,
+        6281,
+        7125,
+        9000,
+        9843
+      ],
+      "fitting_size": 172,
+      "held_group": 2625,
+      "issued_size": 24,
+      "weight": "593a1957f10847c9ef0aa732955c139c87de3c9e12e9d962ad3c63ab761a41a8"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        5343,
+        6281,
+        7125,
+        9000,
+        9843
+      ],
+      "fitting_size": 164,
+      "held_group": 4406,
+      "issued_size": 32,
+      "weight": "0c8b6e9035d79b8d65597ec46df3641cd7f270a7c4287a8f06dd6cd607a00e14"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        4406,
+        6281,
+        7125,
+        9000,
+        9843
+      ],
+      "fitting_size": 172,
+      "held_group": 5343,
+      "issued_size": 24,
+      "weight": "8a4a89ce3ce95e00b52a49d157fdd22eaa1b4090777b3d92381f8ee4a868eb9f"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        4406,
+        5343,
+        7125,
+        9000,
+        9843
+      ],
+      "fitting_size": 168,
+      "held_group": 6281,
+      "issued_size": 28,
+      "weight": "87a5227411247ce1ea9565330f514241f4cbfcc79d24dd60fc7e166e0939fb9f"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        4406,
+        5343,
+        6281,
+        9000,
+        9843
+      ],
+      "fitting_size": 172,
+      "held_group": 7125,
+      "issued_size": 24,
+      "weight": "5902b300a23fdf7b2b18d89db2bb2a2b1c5d5a939cc5d9a2ebb39bed8bc64413"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        4406,
+        5343,
+        6281,
+        7125,
+        9843
+      ],
+      "fitting_size": 176,
+      "held_group": 9000,
+      "issued_size": 20,
+      "weight": "d051568ab2a34c473e8fe24ea4b82afdeb930e760bc3ee91a869c5b1c444187a"
+    },
+    {
+      "fit_groups": [
+        1781,
+        2625,
+        4406,
+        5343,
+        6281,
+        7125,
+        9000
+      ],
+      "fitting_size": 172,
+      "held_group": 9843,
+      "issued_size": 24,
+      "weight": "9748fc928e75d8cc7a5525cd21b8e6716b1622e0471b28975528abd511d650b5"
+    }
+  ],
+  "updates": 7680,
+  "windows": 196
+}

@@ -1,0 +1,18 @@
+                                                  mse     prior    energy  alignment  neighbour_distance   gain_pct
+rate pool                     features                                                                             
+1    all_source               issued_leads   0.000556  0.000621  0.000063   0.000063            0.311327  10.364443
+                              observed_only  0.000556  0.000621  0.000062   0.000063            0.234132  10.399956
+     exclude_high             issued_leads   0.000739  0.000621  0.000144   0.000013            1.154887 -19.028008
+                              observed_only  0.000770  0.000621  0.000196   0.000023            1.041908 -24.006832
+     frozen                   reference      0.000621  0.000621  0.000000   0.000000                 NaN   0.000000
+     include_high_equal_count issued_leads   0.000556  0.000621  0.000062   0.000063            0.313868  10.361272
+                              observed_only  0.000556  0.000621  0.000062   0.000063            0.239096  10.381079
+     truth_knot_oracle        reference      0.000550  0.000621  0.000068   0.000070                 NaN  11.466015
+2    all_source               issued_leads   0.000502  0.000547  0.000044   0.000044            0.246080   8.174408
+                              observed_only  0.000502  0.000547  0.000044   0.000044            0.163846   8.162111
+     exclude_high             issued_leads   0.000610  0.000547  0.000094   0.000016            1.126524 -11.493933
+                              observed_only  0.000621  0.000547  0.000117   0.000021            0.979590 -13.568174
+     frozen                   reference      0.000547  0.000547  0.000000   0.000000                 NaN   0.000000
+     include_high_equal_count issued_leads   0.000502  0.000547  0.000044   0.000044            0.244878   8.174276
+                              observed_only  0.000502  0.000547  0.000044   0.000044            0.166600   8.162123
+     truth_knot_oracle        reference      0.000499  0.000547  0.000048   0.000048                 NaN   8.731121

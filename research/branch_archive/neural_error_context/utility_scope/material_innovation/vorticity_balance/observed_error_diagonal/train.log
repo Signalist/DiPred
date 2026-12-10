@@ -1,0 +1,51 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+             scope  rate  auxiliary_lead  auxiliary_mse  persistence_mse  common_mse  spread_energy  relative_pct
+ broader_endpoints     1               1       0.000329         0.001737    0.001076       0.000663     81.076668
+ broader_endpoints     1               2       0.001113         0.005752    0.001076       0.000663     80.649773
+ broader_endpoints     1               4       0.003775         0.014230    0.001076       0.000663     73.473480
+ broader_endpoints     2               1       0.000329         0.001737    0.001076       0.000663     81.076668
+ broader_endpoints     2               2       0.001113         0.005752    0.001076       0.000663     80.649773
+ broader_endpoints     2               4       0.003775         0.014230    0.001076       0.000663     73.473480
+    broader_middle     1               1       0.000324         0.001672    0.001033       0.000635     80.620224
+    broader_middle     1               2       0.001064         0.005599    0.001033       0.000635     80.989502
+    broader_middle     1               4       0.003615         0.013937    0.001033       0.000635     74.059586
+    broader_middle     2               1       0.000324         0.001672    0.001033       0.000635     80.620224
+    broader_middle     2               2       0.001064         0.005599    0.001033       0.000635     80.989502
+    broader_middle     2               4       0.003615         0.013937    0.001033       0.000635     74.059586
+ measured_original     1               1       0.000136         0.000288    0.000303       0.000136     52.623386
+ measured_original     1               2       0.000372         0.000921    0.000303       0.000136     59.594311
+ measured_original     1               4       0.000809         0.002457    0.000303       0.000136     67.061890
+ measured_original     2               1       0.000136         0.000288    0.000303       0.000136     52.623386
+ measured_original     2               2       0.000372         0.000921    0.000303       0.000136     59.594311
+ measured_original     2               4       0.000809         0.002457    0.000303       0.000136     67.061890
+original_endpoints     1               1       0.000329         0.001651    0.001117       0.000691     80.089302
+original_endpoints     1               2       0.001112         0.005652    0.001117       0.000691     80.332687
+original_endpoints     1               4       0.003984         0.014862    0.001117       0.000691     73.194527
+original_endpoints     2               1       0.000329         0.001651    0.001117       0.000691     80.089302
+original_endpoints     2               2       0.001112         0.005652    0.001117       0.000691     80.332687
+original_endpoints     2               4       0.003984         0.014862    0.001117       0.000691     73.194527
+   original_middle     1               1       0.000337         0.001678    0.001112       0.000679     79.942940
+   original_middle     1               2       0.001118         0.005705    0.001112       0.000679     80.406311
+   original_middle     1               4       0.003918         0.014846    0.001112       0.000679     73.611855
+   original_middle     2               1       0.000337         0.001678    0.001112       0.000679     79.942940
+   original_middle     2               2       0.001118         0.005705    0.001112       0.000679     80.406311
+   original_middle     2               4       0.003918         0.014846    0.001112       0.000679     73.611855

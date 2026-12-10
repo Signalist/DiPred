@@ -1,0 +1,41 @@
+{
+  "file": "2625_1.1.h5",
+  "sha256": "330c8684921cc39b11e8975a2b16117a1b754d9bfb0d5c08f934337a9c068083",
+  "calls": {
+    "strong": {
+      "single_denoise": 4,
+      "batch2_max_abs": 0.0,
+      "single_vs_cached_batch_mse": 4.28353966880346e-12
+    },
+    "history": {
+      "single_denoise": 4,
+      "batch2_max_abs": 0.0,
+      "single_vs_cached_batch_mse": 0.0
+    },
+    "ortho": {
+      "single_denoise": 4,
+      "batch2_max_abs": 0.0,
+      "single_vs_cached_batch_mse": 1.632832064002443e-11
+    },
+    "global": {
+      "single_denoise": 4,
+      "batch2_max_abs": 0.0,
+      "single_vs_cached_batch_mse": 4.298614849490567e-12
+    }
+  },
+  "params": {
+    "history": 41296,
+    "global_head": 3512,
+    "ortho_head": 1764
+  },
+  "abs_gram_mse_error": 0.0,
+  "x_only_change_under_q_replacement": 0.0,
+  "direction_masked_risk_invariance": 0.0,
+  "median_ms": {
+    "global": 69.11003682762384,
+    "history": 29.057628475129604,
+    "ortho": 89.05139472335577,
+    "strong": 9.977265261113644
+  },
+  "timing_scope": "Same shared GPU session, batch 1, loaded models, three warm-ups, twenty interleaved timed repeats. History entry deliberately includes the frozen execution to match project budget; historical readout itself is X-only."
+}

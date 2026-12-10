@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+   domain  rate  attention_l1       energy  effect_pct   file_lo  file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+ measured     0      0.062090 2.649116e-09    0.007151  0.001218 0.014390     0.001891     0.022706     16       6       0.000891       0.000891
+ measured     1      0.043969 1.023990e-09    0.008712 -0.004798 0.024640    -0.009382     0.030613     16       6       0.000670       0.000670
+ measured     2      0.080212 4.274242e-09    0.006210 -0.009717 0.021628    -0.015055     0.037581     16       6       0.001111       0.001111
+numerical     0      0.061660 8.916680e-09   -0.010803 -0.023918 0.005839    -0.024034     0.008938     16       6       0.001441       0.001441
+numerical     1      0.043688 3.608461e-09   -0.003798 -0.015783 0.012469    -0.014243     0.010245     16       6       0.000803       0.000803
+numerical     2      0.079632 1.422490e-08   -0.013509 -0.027677 0.004302    -0.027744     0.008843     16       6       0.002079       0.002078
+   domain      arm   cosine  effect_pct   file_lo  file_hi
+ measured    frame 0.359075    0.410940 -0.208607 0.971314
+ measured mistimed 0.369432    0.434473 -0.149573 0.958111
+ measured   motion 0.333083    0.307855 -0.420104 0.927712
+ measured physical 0.374780    0.433370 -0.151984 0.956021
+numerical    frame 0.407095    2.523019  1.593350 3.358884
+numerical mistimed 0.407066    2.522135  1.676663 3.242927
+numerical   motion 0.406316    2.539873  1.706774 3.269712
+numerical physical 0.412703    2.514160  1.660350 3.246534

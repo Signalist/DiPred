@@ -1,0 +1,10 @@
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+Traceback (most recent call last):
+  File "fit_integral_readout.py", line 189, in <module>
+    run()
+  File "fit_integral_readout.py", line 151, in run
+    fit(path,training,y,draws,arm,held,panel.data['y'],r,sha_file(book))
+  File "fit_integral_readout.py", line 103, in fit
+    assert np.isfinite(traces).all() and logs.mean_defect.max()<2e-7
+AssertionError

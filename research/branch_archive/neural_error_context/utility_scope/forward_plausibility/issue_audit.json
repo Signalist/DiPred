@@ -1,0 +1,62 @@
+{
+  "mixed": {
+    "stages": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "live_vs_cached_max": 9.772367775440216e-06,
+    "nested_inference_difference": 0.0,
+    "cached_vs_triplet_max": 8.528586477041245e-06,
+    "critic_vjp": 1
+  },
+  "local": {
+    "stages": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "live_vs_cached_max": 9.773299098014832e-06,
+    "nested_inference_difference": 0.0,
+    "cached_vs_triplet_max": 8.603674359619617e-06,
+    "critic_vjp": 1
+  },
+  "direct_plain": {
+    "stages": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "live_vs_cached_max": 9.80868935585022e-06,
+    "nested_inference_difference": 0.0,
+    "cached_vs_triplet_max": 8.608214557170868e-06,
+    "critic_vjp": 0
+  },
+  "temporal": {
+    "stages": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "live_vs_cached_max": 1.0428018867969513e-05,
+    "nested_inference_difference": 0.0,
+    "cached_vs_triplet_max": 9.290874004364014e-06,
+    "critic_vjp": 0
+  },
+  "confidence": {
+    "stages": [
+      99,
+      66,
+      33,
+      0
+    ],
+    "live_vs_cached_max": 1.0164454579353333e-05,
+    "nested_inference_difference": 0.0,
+    "cached_vs_triplet_max": 8.70006624609232e-06,
+    "critic_vjp": 1
+  }
+}

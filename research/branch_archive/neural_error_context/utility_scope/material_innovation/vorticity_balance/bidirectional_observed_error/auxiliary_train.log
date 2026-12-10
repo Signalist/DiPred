@@ -1,0 +1,54 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+fold 0: matched two-sided support and all 24 strict-cutoff checks passed
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+fold 1: matched two-sided support and all 24 strict-cutoff checks passed
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+fold 2: matched two-sided support and all 24 strict-cutoff checks passed
+             scope  rate  lag  forward_mse  backward_mse  forward_persistence  backward_persistence  even_energy  odd_energy  even_odd_alignment  forward_gain_pct  backward_gain_pct
+ broader_endpoints     1    1     0.000132      0.000213             0.000469              0.000469     0.000079    0.000094           -0.000020         71.757828          54.697495
+ broader_endpoints     1    2     0.000251      0.000287             0.001763              0.001764     0.000169    0.000100           -0.000009         85.761108          83.714355
+ broader_endpoints     1    4     0.001207      0.001347             0.005840              0.005830     0.000785    0.000492           -0.000035         79.334488          76.892502
+ broader_endpoints     2    1     0.000278      0.000329             0.001640              0.001694     0.000175    0.000128           -0.000013         83.081070          80.565697
+ broader_endpoints     2    2     0.001042      0.001223             0.005473              0.005735     0.000629    0.000503           -0.000045         80.958199          78.673447
+ broader_endpoints     2    4     0.004056      0.004224             0.013776              0.014615     0.002708    0.001432           -0.000042         70.558029          71.095253
+    broader_middle     1    1     0.000129      0.000204             0.000445              0.000454     0.000077    0.000090           -0.000019         70.975716          55.042984
+    broader_middle     1    2     0.000247      0.000290             0.001668              0.001724     0.000160    0.000109           -0.000011         85.165619          83.201302
+    broader_middle     1    4     0.001129      0.001332             0.005478              0.005727     0.000726    0.000505           -0.000051         79.385735          76.744530
+    broader_middle     2    1     0.000287      0.000329             0.001695              0.001697     0.000179    0.000129           -0.000011         83.055496          80.590584
+    broader_middle     2    2     0.001041      0.001264             0.005606              0.005609     0.000645    0.000508           -0.000056         81.434235          77.468575
+    broader_middle     2    4     0.004022      0.004145             0.013840              0.013766     0.002726    0.001357           -0.000031         70.935722          69.889061
+ measured_original     1    1     0.000052      0.000055             0.000078              0.000078     0.000024    0.000029           -0.000001         33.737461          29.527641
+ measured_original     1    2     0.000130      0.000131             0.000276              0.000278     0.000067    0.000064           -0.000000         52.853249          52.701580
+ measured_original     1    4     0.000345      0.000358             0.000896              0.000904     0.000196    0.000155           -0.000003         61.540997          60.400764
+ measured_original     2    1     0.000129      0.000130             0.000285              0.000283     0.000057    0.000073           -0.000000         54.706226          54.209953
+ measured_original     2    2     0.000354      0.000372             0.000924              0.000917     0.000175    0.000188           -0.000005         61.748386          59.416313
+ measured_original     2    4     0.000894      0.000940             0.002431              0.002450     0.000493    0.000424           -0.000011         63.206638          61.644375
+original_endpoints     1    1     0.000131      0.000213             0.000459              0.000459     0.000082    0.000090           -0.000021         71.555283          53.582645
+original_endpoints     1    2     0.000251      0.000292             0.001753              0.001748     0.000164    0.000108           -0.000010         85.680237          83.299988
+original_endpoints     1    4     0.001316      0.001386             0.005960              0.005890     0.000787    0.000564           -0.000017         77.918457          76.469879
+original_endpoints     2    1     0.000309      0.000355             0.001795              0.001770     0.000200    0.000132           -0.000012         82.778404          79.921722
+original_endpoints     2    2     0.001203      0.001382             0.006105              0.005971     0.000737    0.000556           -0.000045         80.287132          76.851456
+original_endpoints     2    4     0.004841      0.005119             0.015670              0.015413     0.003451    0.001529           -0.000070         69.109383          66.786484
+   original_middle     1    1     0.000130      0.000212             0.000458              0.000452     0.000080    0.000090           -0.000020         71.614471          53.191723
+   original_middle     1    2     0.000257      0.000299             0.001748              0.001707     0.000170    0.000108           -0.000010         85.270882          82.499931
+   original_middle     1    4     0.001322      0.001393             0.005959              0.005747     0.000812    0.000545           -0.000018         77.819153          75.765610
+   original_middle     2    1     0.000281      0.000331             0.001711              0.001720     0.000186    0.000120           -0.000012         83.552261          80.774185
+   original_middle     2    2     0.001127      0.001326             0.005829              0.005869     0.000708    0.000518           -0.000050         80.670639          77.412827
+   original_middle     2    4     0.004588      0.004856             0.015143              0.015367     0.003264    0.001458           -0.000067         69.704269          68.396912

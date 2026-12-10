@@ -1,0 +1,51 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            scope                       arm                 reference  metric  effect_pct  file_lo  file_hi  group_lo  group_hi
+measured_expanded   fitted_seed_persistence                 seed_only     mse     0.38175  0.21337  0.56292   0.28120   0.63287
+measured_expanded   fitted_seed_persistence                 seed_only   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_expanded   fitted_seed_persistence                 seed_only  early5     3.86290  2.93051  5.13688   3.37705   4.93230
+measured_expanded   fitted_seed_persistence                 seed_only   late5    -0.08825 -0.22730  0.03765  -0.12368  -0.04412
+measured_expanded   fitted_seed_persistence                 seed_only dynamic     0.58536  0.12174  1.03989   0.18165   0.86308
+measured_expanded   fitted_seed_persistence                 seed_only    lag1     0.83461  0.75750  0.97861   0.78108   0.95855
+measured_expanded   fitted_seed_persistence                 seed_only    lag4     0.27349  0.10179  0.52201   0.14897   0.36754
+measured_expanded fitted_motion_persistence                 seed_only     mse     0.01210 -0.01021  0.03868  -0.00189   0.02146
+measured_expanded fitted_motion_persistence                 seed_only   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_expanded fitted_motion_persistence                 seed_only  early5     0.04354  0.00643  0.08683   0.00590   0.06458
+measured_expanded fitted_motion_persistence                 seed_only   late5     0.01052 -0.01728  0.03910  -0.01201   0.02565
+measured_expanded fitted_motion_persistence                 seed_only dynamic     0.00574 -0.00782  0.02099   0.00165   0.00923
+measured_expanded fitted_motion_persistence                 seed_only    lag1     0.01377 -0.01399  0.04913   0.00504   0.05269
+measured_expanded fitted_motion_persistence                 seed_only    lag4     0.00492 -0.01505  0.02624   0.00226   0.01045
+measured_expanded   fitted_seed_persistence fitted_motion_persistence     mse     0.36973  0.17755  0.56397   0.26034   0.61738
+measured_expanded   fitted_seed_persistence fitted_motion_persistence   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_expanded   fitted_seed_persistence fitted_motion_persistence  early5     3.82219  2.86636  5.09694   3.31926   4.92686
+measured_expanded   fitted_seed_persistence fitted_motion_persistence   late5    -0.09878 -0.21618  0.02195  -0.11829  -0.04190
+measured_expanded   fitted_seed_persistence fitted_motion_persistence dynamic     0.57968  0.11721  1.01997   0.18000   0.85555
+measured_expanded   fitted_seed_persistence fitted_motion_persistence    lag1     0.82100  0.72461  0.97452   0.76851   0.94193
+measured_expanded   fitted_seed_persistence fitted_motion_persistence    lag4     0.26860  0.10088  0.49960   0.14078   0.36513
+measured_original   fitted_seed_persistence                 seed_only     mse     0.72417  0.60832  0.84616   0.55633   1.04108
+measured_original   fitted_seed_persistence                 seed_only   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_original   fitted_seed_persistence                 seed_only  early5     5.90101  5.43478  6.73172   5.43242  10.33321
+measured_original   fitted_seed_persistence                 seed_only   late5     0.22574 -0.00294  0.43169  -0.02985   0.40345
+measured_original   fitted_seed_persistence                 seed_only dynamic     0.59601  0.44179  0.77093   0.53776   0.94775
+measured_original   fitted_seed_persistence                 seed_only    lag1     1.29469  1.17947  1.48250   1.18741   2.36071
+measured_original   fitted_seed_persistence                 seed_only    lag4     0.35288  0.22647  0.48693   0.29198   0.73389
+measured_original fitted_motion_persistence                 seed_only     mse     0.00786 -0.01138  0.03694  -0.00877   0.07057
+measured_original fitted_motion_persistence                 seed_only   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_original fitted_motion_persistence                 seed_only  early5     0.06269 -0.04337  0.20001  -0.08381   0.31634
+measured_original fitted_motion_persistence                 seed_only   late5     0.00109 -0.00795  0.01670  -0.00707   0.04706
+measured_original fitted_motion_persistence                 seed_only dynamic     0.03204  0.00366  0.05604   0.01358   0.05215
+measured_original fitted_motion_persistence                 seed_only    lag1     0.02080 -0.01249  0.04915  -0.02498   0.05018
+measured_original fitted_motion_persistence                 seed_only    lag4     0.02023 -0.00191  0.04126   0.00336   0.06866
+measured_original   fitted_seed_persistence fitted_motion_persistence     mse     0.71636  0.58063  0.84324   0.52899   0.98811
+measured_original   fitted_seed_persistence fitted_motion_persistence   first     0.00000  0.00000  0.00000   0.00000   0.00000
+measured_original   fitted_seed_persistence fitted_motion_persistence  early5     5.84485  5.38075  6.64898   5.32219  10.22187
+measured_original   fitted_seed_persistence fitted_motion_persistence   late5     0.22465 -0.01064  0.43569  -0.04014   0.40561
+measured_original   fitted_seed_persistence fitted_motion_persistence dynamic     0.56425  0.40247  0.74846   0.51031   0.92297
+measured_original   fitted_seed_persistence fitted_motion_persistence    lag1     1.27430  1.13932  1.48556   1.14672   2.36651
+measured_original   fitted_seed_persistence fitted_motion_persistence    lag4     0.33275  0.20452  0.46984   0.28046   0.67386

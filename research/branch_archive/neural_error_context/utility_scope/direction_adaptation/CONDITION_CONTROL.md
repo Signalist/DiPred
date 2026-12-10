@@ -1,0 +1,3 @@
+# Separate geometry transfer from within-cylinder operating conditions
+
+The count-matched screen retains the cylinder gain after removing the same number of other trajectories. Test whether the downstream local matrix can bridge operating conditions when the geometry remains represented. Use only the Reynolds metadata of the registered cylinder validation files. Exclude the lower quartile and upper quartile bands separately from every downstream fitting and checkpoint-selection role. Preserve all cylinder files outside the excluded band. Train the same seed-42 matrix readout for 1,800 steps and score the same 20-frame source windows. Each entire trajectory and both cadences share their exclusion. Frozen upstream models keep their prior training history.

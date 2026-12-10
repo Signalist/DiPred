@@ -1,0 +1,68 @@
+      seed           role  step     reference  effect_pct  group_lo  group_hi  candidate_mse  reference_mse
+        42       measured   320 local_history   -0.268988 -4.679455  0.845266       0.001385       0.001381
+        42    new_forcing   320 local_history    0.939859  0.502838  1.407771       0.003406       0.003439
+        42 sim_validation   320 local_history    1.454373 -5.249249  1.867668       0.003481       0.003536
+        42       measured   640 local_history    1.798974 -1.299650  3.647349       0.001385       0.001411
+        42    new_forcing   640 local_history    0.982580  0.106705  1.859369       0.003148       0.003181
+        42 sim_validation   640 local_history    1.972792 -0.414791  2.601624       0.003138       0.003204
+         7       measured   320 local_history   -3.505292 -5.971778 -0.278241       0.001431       0.001384
+         7    new_forcing   320 local_history   -0.369881 -1.220862  0.614443       0.003449       0.003440
+         7 sim_validation   320 local_history   -0.109081 -6.547645  0.239928       0.003517       0.003517
+         7       measured   640 local_history   -3.476576 -5.953479 -0.320771       0.001421       0.001380
+         7    new_forcing   640 local_history   -1.757507 -2.105869 -1.112143       0.003205       0.003151
+         7 sim_validation   640 local_history   -0.583259 -8.449608 -0.486632       0.003197       0.003182
+       109       measured   320 local_history   -0.856870 -2.402754  1.929704       0.001386       0.001375
+       109    new_forcing   320 local_history    0.617518 -0.167030  1.713509       0.003430       0.003452
+       109 sim_validation   320 local_history    0.277405  0.106930  5.591895       0.003499       0.003506
+       109       measured   640 local_history   -0.476773 -1.971053  2.492294       0.001363       0.001358
+       109    new_forcing   640 local_history    1.427560  0.602522  2.370657       0.003151       0.003196
+       109 sim_validation   640 local_history    1.096118 -4.746933  1.541251       0.003169       0.003208
+three_seed       measured   320 local_history   -1.533630 -2.483461 -0.165795       0.001401       0.001380
+three_seed    new_forcing   320 local_history    0.396762 -0.148203  0.899309       0.003429       0.003444
+three_seed sim_validation   320 local_history    0.545578 -1.830683  0.615726       0.003499       0.003520
+three_seed       measured   640 local_history   -0.670893 -1.443859  0.597354       0.001390       0.001383
+three_seed    new_forcing   640 local_history    0.226589 -0.425496  0.916067       0.003168       0.003176
+three_seed sim_validation   640 local_history    0.832034 -4.330698  1.227295       0.003168       0.003198
+      seed           role  step            reference  effect_pct   group_lo   group_hi  candidate_mse  reference_mse
+three_seed       measured   640               native   34.961488  27.881123  38.570162       0.001390       0.002137
+three_seed       measured   640         simple_refit   34.668575  27.359089  38.038741       0.001390       0.002126
+three_seed       measured   640        strong_direct   35.267222  27.957438  38.781804       0.001390       0.002146
+three_seed       measured   640       frozen_history   10.371105   0.693770  12.202911       0.001390       0.001548
+three_seed       measured   640         motion_point   23.947210  11.465709  25.770128       0.001390       0.001836
+three_seed       measured   640       ordinary_logit   16.120602   4.007835  19.090102       0.001390       0.001655
+three_seed       measured   640       ordinary_ridge   11.456435  -1.576337  13.740572       0.001390       0.001568
+three_seed       measured   640            empirical   49.046352  45.849941  54.337879       0.001390       0.002746
+three_seed       measured   640          persistence   65.480665  59.798913  67.142949       0.001390       0.004029
+three_seed       measured   640            past_mean   52.440590  50.559923  61.283895       0.001390       0.003128
+three_seed       measured   640   released_full_band   25.284860  15.109682  26.508077       0.001390       0.001879
+three_seed       measured   640       published_free   30.932138  17.683301  32.815599       0.001390       0.002028
+three_seed       measured   640 strong_state_history   12.993975   2.200992  14.594197       0.001390       0.001595
+three_seed       measured   640        local_history   -0.670893  -1.443859   0.597354       0.001390       0.001383
+three_seed    new_forcing   640               native   54.842317  51.670990  60.180388       0.003168       0.007124
+three_seed    new_forcing   640         simple_refit   55.296338  52.096314  60.452929       0.003168       0.007195
+three_seed    new_forcing   640        strong_direct   55.301037  52.178217  60.222750       0.003168       0.007207
+three_seed    new_forcing   640       frozen_history   19.121644  13.712527  26.031671       0.003168       0.003894
+three_seed    new_forcing   640         motion_point  -16.723076 -24.742896 -10.588955       0.003168       0.002764
+three_seed    new_forcing   640       ordinary_logit   23.231048  17.659621  31.101734       0.003168       0.004103
+three_seed    new_forcing   640       ordinary_ridge   22.068570  16.495891  29.809725       0.003168       0.004039
+three_seed    new_forcing   640            empirical   60.353243  53.344516  70.436413       0.003168       0.008197
+three_seed    new_forcing   640          persistence   78.892224  76.306236  82.269360       0.003168       0.014933
+three_seed    new_forcing   640            past_mean   65.474947  59.150129  74.838621       0.003168       0.009437
+three_seed    new_forcing   640               linear   55.027447  51.867463  60.109823       0.003168       0.007123
+three_seed    new_forcing   640              fforma6   43.212026  33.514114  57.429255       0.003168       0.005660
+three_seed    new_forcing   640       published_free  -27.438811 -37.330227 -21.595654       0.003168       0.002522
+three_seed    new_forcing   640        local_history    0.226589  -0.425496   0.916067       0.003168       0.003176
+three_seed sim_validation   640               native   61.295845  56.108684  69.163044       0.003168       0.008228
+three_seed sim_validation   640         simple_refit   61.573641  56.042006  69.834417       0.003168       0.008275
+three_seed sim_validation   640        strong_direct   61.712327  55.780526  68.851849       0.003168       0.008318
+three_seed sim_validation   640       frozen_history   22.709412 -33.809409  23.332243       0.003168       0.004058
+three_seed sim_validation   640         motion_point  -24.164924 -24.801863   2.475281       0.003168       0.002600
+three_seed sim_validation   640       ordinary_logit   25.866593 -17.984748  26.361036       0.003168       0.004229
+three_seed sim_validation   640       ordinary_ridge   25.932958 -23.642028  26.785561       0.003168       0.004233
+three_seed sim_validation   640            empirical   63.637269  62.151391  74.958030       0.003168       0.009183
+three_seed sim_validation   640          persistence   82.462584  80.188172  86.253044       0.003168       0.017995
+three_seed sim_validation   640            past_mean   70.517126  69.191813  92.732684       0.003168       0.010965
+three_seed sim_validation   640               linear   61.496978  56.039409  68.452871       0.003168       0.008228
+three_seed sim_validation   640              fforma6   47.186625  43.736226  72.100042       0.003168       0.006034
+three_seed sim_validation   640       published_free  -35.013783 -40.015778   5.173627       0.003168       0.002388
+three_seed sim_validation   640        local_history    0.832034  -4.330698   1.227295       0.003168       0.003198

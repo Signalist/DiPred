@@ -1,0 +1,41 @@
+{
+  "causality_and_sample_isolation": {
+    "four_native": {
+      "early_preserved_max": 0.0,
+      "reordered_max": 0.0
+    },
+    "one_native": {
+      "early_preserved_max": 0.0,
+      "reordered_max": 0.0
+    },
+    "parallel_native": {
+      "early_preserved_max": 0.0,
+      "reordered_max": 0.0
+    }
+  },
+  "code_and_weights": {
+    "four_native": "7da60edf6bd04bcf055f7c5a748869d84a600010f6961dff49992eb5e329ff7c",
+    "one_native": "92e077047cd1b86f30f2d5eebc210d8b37614ede9acf836645e745760df0ae6c",
+    "parallel_native": "59c627ebb3b887f9588ac32db9093250e31f92091f3264313e90b736fa14860d"
+  },
+  "device": "NVIDIA A100-SXM4-80GB",
+  "examples": [
+    "63b8ebb465a3e1d9fa9305e949aeb24de98eb140e7e05f1d35253c1919440be8",
+    "32db0d9250c6808d4214253e68dead79745f805eff66d2736b29ca01e8a1e1ff",
+    "b08561188e4507409a541260723c12e6538f37617705400b622e3a08ad3fc12a",
+    "21ecb009280d3afe18c0813a04f32b8be56608336af4257ca8f66490e1fbe242",
+    "728cf473d3b5dd1ebe40cfae89bfe834bb194199bdd301625d9b3516577554b1",
+    "ce01e961914892c281eaf5e42fe9fb7a3374e255b93527fac9da5e95e4253e57",
+    "3cd1301cd353828255bb03d1bc9d52a19176247438df94614f09ae571ab7a984",
+    "5ec957c80e6686c596197473af9777ae8a40583e793da2bd329ea75d34bac1b7"
+  ],
+  "includes_head_weight_loading": false,
+  "new_confirmation_opened": 0,
+  "new_native_denoises": 0,
+  "products": {
+    "summary.csv": "bfafe68e40e82bb1f7ab04c13b4533ddb9755a15517db34b456bf31d4279a692",
+    "warm_readout.csv": "d990a87f93a009187370cefd341fa9b785a0e7215fb22cb495fc167907b40841"
+  },
+  "source": "04103cf43cac01898dfe5f0e6dc1892ada023c99bb4ebee33055bcb35815110c",
+  "timing": "0e30fba1c5204c211c571af90975c1ce8ae6703ec18af64b23b33bb5a1a2b73d"
+}

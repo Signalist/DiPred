@@ -1,0 +1,12 @@
+{
+  "calls_per_sample": 4,
+  "runs_use_only_X_and_same_native_output": true,
+  "later_stage_slot_change_preserves_earlier_decoder_outputs": true,
+  "time_mismatch_preserves_marginals_within_each_four_lead_band": true,
+  "cold_issue_returns_physical_shape": [
+    2,
+    20,
+    32,
+    64
+  ]
+}

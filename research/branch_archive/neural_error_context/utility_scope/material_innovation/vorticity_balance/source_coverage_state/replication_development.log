@@ -1,0 +1,56 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+valid scored
+meshgraphnets scored
+ntnu scored
+                      domain           reference  effect_pct     file_lo    file_hi  files  clusters
+numerical_meshgraphnets_wake              native   89.439069   85.316645  95.712957      8         8
+numerical_meshgraphnets_wake        simple_refit   90.230958   86.321046  96.068114      8         8
+numerical_meshgraphnets_wake       strong_direct   89.748433   85.774392  95.798635      8         8
+numerical_meshgraphnets_wake      ordinary_logit   33.128270  -14.520625  38.495548      8         8
+numerical_meshgraphnets_wake      ordinary_ridge   62.214266   56.625519  74.919053      8         8
+numerical_meshgraphnets_wake         prior_final   -5.326372   -5.953289  -2.610002      8         8
+numerical_meshgraphnets_wake             fixed_H  -27.593580  -47.344502 -20.650007      8         8
+numerical_meshgraphnets_wake           empirical   42.393959  -27.163977  51.483205      8         8
+numerical_meshgraphnets_wake             fforma6   20.194465  -46.221285  29.983243      8         8
+numerical_meshgraphnets_wake         prior_plain   -0.454841   -0.567009  -0.072295      8         8
+numerical_meshgraphnets_wake prior_history_query   -1.815110   -2.161222  -1.088595      8         8
+numerical_meshgraphnets_wake    history_balanced  -14.125864  -32.716650  -8.643467      8         8
+      real_ntnu_wave_channel              native   84.806257   82.787002  87.465037      8         4
+      real_ntnu_wave_channel        simple_refit   84.723418   82.629133  87.457561      8         4
+      real_ntnu_wave_channel       strong_direct   84.614986   82.604846  87.273971      8         4
+      real_ntnu_wave_channel      ordinary_logit   51.354482   39.381803  57.014429      8         4
+      real_ntnu_wave_channel      ordinary_ridge   57.487112   49.916449  60.269014      8         4
+      real_ntnu_wave_channel         prior_final   -6.845766  -11.518351  -4.425883      8         4
+      real_ntnu_wave_channel             fixed_H   -3.774406  -11.066442   0.998252      8         4
+      real_ntnu_wave_channel           empirical  -70.595413 -104.518477 -37.218590      8         4
+      real_ntnu_wave_channel             fforma6  -75.329086 -117.277024 -39.472954      8         4
+      real_ntnu_wave_channel         prior_plain   -6.602584   -8.583255  -5.537869      8         4
+      real_ntnu_wave_channel prior_history_query   -2.279106   -2.553011  -1.889602      8         4
+      real_ntnu_wave_channel    history_balanced   -3.754577   -9.386560   0.832767      8         4
+             rayleigh_benard              native   24.445259   19.350497  30.516378     10        10
+             rayleigh_benard        simple_refit   24.037921   18.688378  30.385851     10        10
+             rayleigh_benard       strong_direct   24.727014   19.524189  30.846595     10        10
+             rayleigh_benard      ordinary_logit    0.259746   -1.486361   3.177595     10        10
+             rayleigh_benard      ordinary_ridge    0.400285   -1.571930   2.907147     10        10
+             rayleigh_benard         prior_final    0.058422   -0.054829   0.301655     10        10
+             rayleigh_benard             fixed_H    0.047346   -0.658632   0.615747     10        10
+             rayleigh_benard           empirical   17.681969   13.776627  23.376908     10        10
+             rayleigh_benard             fforma6   14.416268    8.411613  23.892952     10        10
+             rayleigh_benard         prior_plain   -0.038633   -0.078345  -0.001270     10        10
+             rayleigh_benard prior_history_query   -0.014571   -0.074452   0.046807     10        10
+             rayleigh_benard    history_balanced   -0.133275   -0.963964   0.429598     10        10
+                  shear_flow              native   75.083280   65.994586  88.978213      8         8
+                  shear_flow        simple_refit   75.381815   66.387064  89.123562      8         8
+                  shear_flow       strong_direct   77.097508   68.279305  90.076724      8         8
+                  shear_flow      ordinary_logit   13.085084   -9.418416  22.468534      8         8
+                  shear_flow      ordinary_ridge   16.385211   11.552536  23.653161      8         8
+                  shear_flow         prior_final   -0.500173   -1.719117  -0.241638      8         8
+                  shear_flow             fixed_H  -16.871707  -31.805771  -2.616279      8         8
+                  shear_flow           empirical   19.906523   -0.022231  29.198254      8         8
+                  shear_flow             fforma6   24.471481   17.997249  27.989662      8         8
+                  shear_flow         prior_plain   -0.242087   -0.839841  -0.094104      8         8
+                  shear_flow prior_history_query   -0.054062   -0.323986   0.026744      8         8
+                  shear_flow    history_balanced  -16.247466  -30.048389  -2.475087      8         8

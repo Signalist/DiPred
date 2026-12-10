@@ -1,0 +1,24 @@
+{
+  "tag": "clean_numerical_fsi_hist_robust_42_900",
+  "route": "clean",
+  "fold": "numerical_fsi",
+  "arm": "hist_robust",
+  "seed": 42,
+  "budget": 900,
+  "selected": 900,
+  "source_only": true,
+  "active": [
+    "source",
+    "numerical_cylinder",
+    "numerical_controlled_cylinder",
+    "numerical_foil",
+    "shear_flow",
+    "rayleigh_benard"
+  ],
+  "order_sha": "b7a534784422cdfa844c2c3b8bb6773ba9ef2c4ec41a97e58fa09ec664e98d63",
+  "weight_sha": "43458b624c756bb84f53842993fb299b4e8c2206cfa6d7d49cbc1158e7ab2074",
+  "reference_sha": "b4908aa23df35678bc893bb28721df028ceba12a3701b00a90ace5be69469e1a",
+  "params": 19854,
+  "sample_presentations": 10800,
+  "seconds": 7.099462939426303
+}

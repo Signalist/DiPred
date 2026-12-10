@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "score_projected_gradient.py", line 54, in <module>
+    compare(scope,folds)
+  File "score_projected_gradient.py", line 45, in compare
+    save(path,scope=scope,seed=SEED,score_inputs=hashes,code=digest(__file__),
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/observed_kinematics/kinematics_data.py", line 18, in digest
+    with path.open("rb") as stream:
+AttributeError: 'str' object has no attribute 'open'

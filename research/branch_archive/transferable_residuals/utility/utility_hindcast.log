@@ -1,0 +1,11 @@
+frozen 42
+frozen 43
+frozen 44
+Traceback (most recent call last):
+  File "hindcast_gate.py", line 179, in <module>
+    p=argparse.ArgumentParser();p.add_argument('seeds',nargs='*',type=int);a=p.parse_args();main(a.seeds or [42,43,44])
+  File "hindcast_gate.py", line 175, in main
+    summarize()
+  File "hindcast_gate.py", line 154, in summarize
+    r.append(dict(role=role,arm=arm,seed=seed,spearman=spearmanr(a,y).statistic if np.std(y)>0 else np.nan,
+AttributeError: 'SpearmanrResult' object has no attribute 'statistic'

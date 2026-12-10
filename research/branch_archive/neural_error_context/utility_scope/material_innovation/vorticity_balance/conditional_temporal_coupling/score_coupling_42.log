@@ -1,0 +1,11 @@
+            scope          arm         reference metric  effect_pct  file_lo  file_hi  group_lo  group_hi
+measured_expanded graph_signed      fixed_direct    mse     0.39811 -0.70950  1.79279  -0.73095   0.98416
+measured_expanded graph_signed      graph_motion    mse    -0.25250 -1.77770  0.70096  -0.60997   0.24814
+measured_expanded graph_signed   graph_mispaired    mse     0.56075  0.06835  1.30951   0.03312   0.84266
+measured_expanded graph_signed       node_signed    mse    -0.03999 -0.26764  0.24511  -0.18303  -0.00405
+measured_expanded graph_signed stationary_signed    mse    -0.01407 -0.03137  0.00469  -0.02517  -0.00711
+measured_original graph_signed      fixed_direct    mse    -1.63242 -2.39684 -0.59262  -2.23542  -0.77694
+measured_original graph_signed      graph_motion    mse    -0.54817 -1.49023  0.42811  -0.73780  -0.22036
+measured_original graph_signed   graph_mispaired    mse    -0.03888 -0.49538  0.35493  -0.23975   0.11209
+measured_original graph_signed       node_signed    mse    -0.55051 -0.98125 -0.00283  -0.85267  -0.05583
+measured_original graph_signed stationary_signed    mse     0.00354 -0.04892  0.05503  -0.02992   0.05253

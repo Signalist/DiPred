@@ -1,0 +1,23 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+decompose_leads.py:64: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:250.)
+  d=ref.new_tensor([v.loc[r].to_numpy() for r in idx.rate])[:,None,:,None,None]
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            panel                  arm      gain   energy    inner   cosine  oracle_gain
+forcing_extension fit_clock_from_stack  6.245030 0.000017 0.000016 0.292114     6.995840
+forcing_extension    stack_from_anchor -3.617910 0.000033 0.000012 0.184946     2.680252
+forcing_extension     wide_from_anchor -6.562919 0.000061 0.000023 0.232278     4.440947
+forcing_extension      wide_from_stack -2.842181 0.000074 0.000034 0.292114     6.995840
+registered_replay fit_clock_from_stack  5.618159 0.000012 0.000012 0.278147     6.377899
+registered_replay    stack_from_anchor -3.347017 0.000026 0.000010 0.175431     2.436307
+registered_replay     wide_from_anchor -6.166386 0.000045 0.000017 0.224875     4.142003
+registered_replay      wide_from_stack -2.728060 0.000053 0.000024 0.278147     6.377899
+      source_held fit_clock_from_stack  5.668070 0.000015 0.000014 0.295101     6.651618
+      source_held    stack_from_anchor -1.502566 0.000028 0.000012 0.190719     3.040657
+      source_held     wide_from_anchor -4.400366 0.000055 0.000023 0.223648     4.927292
+      source_held      wide_from_stack -2.854904 0.000066 0.000029 0.295101     6.651727

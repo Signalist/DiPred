@@ -1,0 +1,3 @@
+# Match record count in the numerical cylinder holdout
+
+The downstream cylinder-family holdout removes both physical regimes of whole trajectories and 384 fitting windows. A worse score on that family could reflect reduced data volume. Add one seed-42 matrix refit with exactly the same number of fitting and checkpoint-selection windows removed from other numerical families, keeping every original cylinder file. Remove candidate files by a deterministic hash order while preserving minimum representation in each numerical family. The target window count, optimizer and update budget match the original family holdout. Neither predictor nor file selection uses future values. Score the same registered validation windows after selection.

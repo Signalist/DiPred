@@ -1,0 +1,27 @@
+      reference     metric  effect_pct  group_lo  group_hi
+ issued_experts        mse     0.36047   0.11313   0.53650
+ issued_experts      first     0.03144   0.00359   0.08233
+ issued_experts     early5    -0.05748  -0.12368  -0.02592
+ issued_experts      late5     0.73268   0.20354   1.02260
+ issued_experts    dynamic     0.45886   0.18381   0.70505
+ issued_experts mean_field    -0.00000  -0.00000   0.00000
+ issued_experts       lag1     0.03931  -0.05901   0.16897
+ issued_experts       lag4     0.31031   0.16722   0.47203
+         offset        mse     0.03881  -0.03126   0.09142
+         offset      first     2.02268   0.58810   2.54914
+         offset      late5    -0.00645  -0.06566   0.07778
+  anchored_damp        mse     0.35035   0.14019   0.44364
+  anchored_damp      first     0.01989   0.00432   0.17213
+  anchored_damp      late5     0.86464   0.12385   1.01437
+anchored_motion        mse    -0.00312  -0.00887   0.00182
+anchored_motion      first    -0.00075  -0.00141   0.00102
+anchored_motion      late5    -0.01176  -0.02207   0.00448
+ anchored_fixed        mse     0.03416  -0.05121   0.14282
+ anchored_fixed      first     0.02983   0.01890   0.10188
+ anchored_fixed      late5     0.19171  -0.04659   0.47394
+  fixed_dynamic        mse     0.03603  -0.02409   0.10650
+  fixed_dynamic      first     1.30778   0.87984   1.90949
+  fixed_dynamic      late5     0.13858  -0.10996   0.35156
+     oscillator        mse     0.04785  -0.02167   0.10042
+     oscillator      first     2.92345   0.96980   3.63556
+     oscillator      late5     0.01409  -0.03979   0.07809

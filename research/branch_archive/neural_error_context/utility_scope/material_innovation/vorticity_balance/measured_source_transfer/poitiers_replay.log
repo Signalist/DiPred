@@ -1,0 +1,20 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+            arm            reference metric  effect_pct    file_lo   file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+expanded_signed               native    mse   37.233771  24.509190 42.943072    24.509190    42.943072      5       5       0.000815       0.001299
+expanded_signed         simple_refit    mse   37.468983  24.493855 43.511301    24.493855    43.511301      5       5       0.000815       0.001304
+expanded_signed       ordinary_ridge    mse   -7.195667 -21.561815 11.536363   -21.561815    11.536363      5       5       0.000815       0.000761
+expanded_signed strong_state_history    mse   -0.500507 -12.890444 16.499775   -12.890444    16.311215      5       5       0.000815       0.000811
+expanded_signed        full_ensemble    mse   20.105799  10.471501 33.752968    10.471501    33.752968      5       5       0.000815       0.001020
+expanded_signed strict_full_ensemble    mse   25.108128  14.919794 39.009800    14.919794    39.009800      5       5       0.000815       0.001089
+expanded_signed        measured_mean    mse    0.375412  -2.164342  5.691864    -2.164342     5.337761      5       5       0.000815       0.000818
+expanded_signed   measured_zero_mean    mse    1.013068  -1.480167  6.087349    -1.480167     5.803912      5       5       0.000815       0.000824
+expanded_signed       expanded_blank    mse   -1.567324  -3.993663  2.153968    -3.710145     2.153968      5       5       0.000815       0.000803
+expanded_signed      expanded_motion    mse   -2.489446  -5.014553  1.340032    -4.761517     1.340032      5       5       0.000815       0.000795
+expanded_signed   expanded_mispaired    mse    0.207172  -0.637673  2.160302    -0.637673     2.160302      5       5       0.000815       0.000817

@@ -1,0 +1,112 @@
+Metadata for 01_cylinder_wake_2D_PIV
+
+Dataset name:
+Cylinder wake 2D PIV velocity field
+
+Related manuscript:
+The optimal way to determine the Integral Time Scale with the particle image velocimetry
+
+Related manuscript section:
+Section 5. Estimation of Integral Time Scale via Spectral Refinement
+
+Data file:
+cylinder_wake_velocity_case_D2Q1.mat
+
+Source:
+This dataset contains the processed two-dimensional PIV velocity field obtained from the cylinder wake experiment reported in Ree and Hwang (2025). The data were processed using PIVlab in MATLAB.
+
+Experimental case:
+Case name: D2Q1
+Cylinder diameter: D = 2 cm
+Flow rate: Q = 25 L/min
+Spatially averaged streamwise velocity: U0 = 0.0282 m/s
+Reynolds number: Re = 563
+
+Measurement information:
+Number of image pairs: 1500
+Sampling frequency: 15 Hz
+Total measurement duration: 100 s
+
+Description:
+The MAT file contains the full set of variables exported from the PIVlab graphical user interface. The first dimension of the cell-array variables corresponds to the frame number. If a quantity was not calculated for a given frame, the corresponding cell is empty.
+
+Coordinate system:
+The cylinder was installed in the transverse direction of the water channel, and the PIV measurement was conducted in the streamwise–vertical plane. Therefore, the physical measurement plane corresponds to the x–z plane in the manuscript.
+
+PIVlab exports the velocity field using the variables x, y, u, and v. In this dataset, the PIVlab variable y corresponds to the vertical coordinate z in the manuscript, and the PIVlab velocity component v corresponds to the vertical velocity component w in the manuscript.
+
+Coordinate variables:
+x: streamwise coordinate
+y: vertical coordinate exported by PIVlab; this corresponds to z in the manuscript
+
+Velocity components:
+u: streamwise velocity component
+v: vertical velocity component exported by PIVlab; this corresponds to w in the manuscript
+
+Units:
+Spatial coordinates: m
+Velocity components: m/s
+
+Main variables:
+x:
+Cell array containing the streamwise coordinate grid for each frame.
+
+y:
+Cell array containing the vertical coordinate grid for each frame. This variable corresponds to z in the manuscript.
+
+u_original:
+Cell array containing the original streamwise velocity component obtained directly from the PIV cross-correlation before validation.
+
+v_original:
+Cell array containing the original vertical velocity component obtained directly from the PIV cross-correlation before validation. This variable corresponds to w_original in the manuscript coordinate notation.
+
+u_filtered:
+Cell array containing the streamwise velocity component after validation filtering.
+
+v_filtered:
+Cell array containing the vertical velocity component after validation filtering. This variable corresponds to w_filtered in the manuscript coordinate notation.
+
+u_smoothed:
+Cell array containing the streamwise velocity component after smoothing.
+
+v_smoothed:
+Cell array containing the vertical velocity component after smoothing. This variable corresponds to w_smoothed in the manuscript coordinate notation.
+
+typevector_original:
+Cell array indicating the vector type before validation.
+
+typevector_filtered:
+Cell array indicating the vector type after validation. The typevector values follow the PIVlab convention:
+0 = masked vector
+1 = regular vector
+2 = filtered vector
+
+velocity_magnitude:
+Cell array containing the velocity magnitude calculated by PIVlab.
+
+vorticity:
+Cell array containing the vorticity calculated by PIVlab.
+
+divergence:
+Cell array containing the divergence calculated by PIVlab.
+
+shear_rate:
+Cell array containing the shear-rate field calculated by PIVlab.
+
+strain_rate:
+Cell array containing the strain-rate field calculated by PIVlab.
+
+correlation_map:
+Cell array containing the PIV correlation maps.
+
+calxy:
+Spatial calibration factor used in PIVlab.
+
+calu, calv:
+Velocity calibration factors used in PIVlab.
+
+Notes:
+Raw PIV image files are not included in this dataset due to their large file size. The uploaded MAT file contains the processed PIV velocity fields and related variables used for the spectral analysis in the manuscript.
+
+Reference:
+Ree, K., and Hwang, J.H. (2025). Kinetic energy budgets of triple-components in a cylinder wake. Journal of Hydro-environment Research, 58, 19–35.

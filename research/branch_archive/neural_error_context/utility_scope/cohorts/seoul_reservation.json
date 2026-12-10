@@ -1,0 +1,15 @@
+{
+  "phase": "third_facility",
+  "doi": "10.17632/jfjz6zfxwg.1",
+  "scene": "stationary cylinder in a laboratory water channel, streamwise–vertical laser sheet",
+  "condition": "D2Q1, Re 563, D 0.02 m, 25 L/min, publisher reference U0 0.0282 m/s",
+  "records": 1,
+  "origins": [0, 200, 400, 600, 800, 1000, 1200, 1400],
+  "time_sampling": "15 Hz; raw consecutive 20 observations plus 20 future snapshots; no selection of representative intervals",
+  "component_order": ["u along publisher x", "w along publisher z encoded as v in PIVlab"],
+  "units": "publisher-exported m/s and m, no gain fitting, no change to native or direct normalization",
+  "geometry": "Use publisher's x and y=z grids to place streamwise x left-to-right and increasing physical vertical coordinate along the image row. Reverse array indices as necessary but retain physical velocity component signs. Conservative area averages from rectilinear cell boundaries to 32x64, only measured finite components. Carry coverage and use complete shared physical output support.",
+  "velocity": "Use u_filtered/v_filtered; if both filtered fields are absent on the first observed frame, use smoothed then original in that order. Fix the extractor using the first past frame and apply it everywhere. Require all scored output cells have measured support. If unsupported, report a missing/full-field endpoint rather than impute future ground truth.",
+  "statistics": "Eight disjoint windows constitute one laboratory run and one file. Descriptive full-field/lead results only. No resampling of windows as independent files.",
+  "references": "All learned candidate code, weights and primary full-window endpoints frozen for both independent shear panels before any source velocity is decoded."
+}

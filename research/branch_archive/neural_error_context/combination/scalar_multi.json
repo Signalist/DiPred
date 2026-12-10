@@ -1,0 +1,178 @@
+{
+  "features": [
+    "history_step",
+    "q_s_disagreement",
+    "q_continuity",
+    "q_variation",
+    "s_variation",
+    "q_s_increment_corr",
+    "mean_disagreement_fraction",
+    "direction_vs_last"
+  ],
+  "arms": {
+    "constant": {
+      "theta": [
+        -1.0388864278793335
+      ],
+      "mu": [],
+      "std": [],
+      "step": 30,
+      "criterion": 0.13877652586959602,
+      "source": {
+        "source_selection/original": {
+          "mse": 0.00015270446601789445,
+          "ratio": 1.241283655166626
+        },
+        "sim_validation/numerical_controlled_cylinder": {
+          "mse": 0.006139378994703293,
+          "ratio": 0.9684355854988098
+        },
+        "sim_validation/numerical_cylinder": {
+          "mse": 0.0023838358465582132,
+          "ratio": 0.995101809501648
+        },
+        "sim_validation/numerical_foil": {
+          "mse": 0.0004191094485577196,
+          "ratio": 1.1012738943099976
+        },
+        "sim_validation/numerical_fsi": {
+          "mse": 0.0011340859346091747,
+          "ratio": 1.1885149478912354
+        }
+      }
+    },
+    "activity": {
+      "theta": [
+        -1.2655773162841797,
+        0.3817000687122345
+      ],
+      "mu": [
+        -1.7511930465698242
+      ],
+      "std": [
+        0.8584059476852417
+      ],
+      "step": 400,
+      "criterion": 0.1410366008850894,
+      "source": {
+        "source_selection/original": {
+          "mse": 0.00015525701746810228,
+          "ratio": 1.2620325088500977
+        },
+        "sim_validation/numerical_controlled_cylinder": {
+          "mse": 0.0061855618841946125,
+          "ratio": 0.9757205247879028
+        },
+        "sim_validation/numerical_cylinder": {
+          "mse": 0.002419371623545885,
+          "ratio": 1.009935736656189
+        },
+        "sim_validation/numerical_foil": {
+          "mse": 0.0004420270270202309,
+          "ratio": 1.1614933013916016
+        },
+        "sim_validation/numerical_fsi": {
+          "mse": 0.0010068771662190557,
+          "ratio": 1.0552009344100952
+        }
+      }
+    },
+    "disagreement": {
+      "theta": [
+        0.3755740225315094,
+        -0.0891832560300827,
+        -2.1025333404541016
+      ],
+      "mu": [
+        -1.7511930465698242,
+        -0.3394574820995331
+      ],
+      "std": [
+        0.8584059476852417,
+        1.0876706838607788
+      ],
+      "step": 200,
+      "criterion": 0.05155697307755386,
+      "source": {
+        "source_selection/original": {
+          "mse": 0.00012583142961375415,
+          "ratio": 1.0228416919708252
+        },
+        "sim_validation/numerical_controlled_cylinder": {
+          "mse": 0.006724158767610788,
+          "ratio": 1.0606796741485596
+        },
+        "sim_validation/numerical_cylinder": {
+          "mse": 0.003010442713275552,
+          "ratio": 1.2566708326339722
+        },
+        "sim_validation/numerical_foil": {
+          "mse": 0.00038342014886438847,
+          "ratio": 1.0074948072433472
+        },
+        "sim_validation/numerical_fsi": {
+          "mse": 0.0009643157827667892,
+          "ratio": 1.0105968713760376
+        }
+      }
+    },
+    "full": {
+      "theta": [
+        0.5092352032661438,
+        1.5425243377685547,
+        -0.6288542747497559,
+        -1.8259141445159912,
+        -0.007375681307166815,
+        -0.3955058455467224,
+        1.077925443649292,
+        -0.07744988799095154,
+        0.4516403377056122
+      ],
+      "mu": [
+        -1.7511930465698242,
+        -0.3394574820995331,
+        -1.739389419555664,
+        -0.7656262516975403,
+        -1.1270020008087158,
+        0.5117403268814087,
+        0.5566995143890381,
+        -0.16775229573249817
+      ],
+      "std": [
+        0.8584059476852417,
+        1.0876706838607788,
+        0.6517038345336914,
+        0.6630958914756775,
+        0.5166801810264587,
+        0.21967527270317078,
+        0.14596955478191376,
+        0.16871151328086853
+      ],
+      "step": 400,
+      "criterion": 0.005234450814314171,
+      "source": {
+        "source_selection/original": {
+          "mse": 0.00012314441846683621,
+          "ratio": 1.000999927520752
+        },
+        "sim_validation/numerical_controlled_cylinder": {
+          "mse": 0.00628481013700366,
+          "ratio": 0.9913761019706726
+        },
+        "sim_validation/numerical_cylinder": {
+          "mse": 0.0025017925072461367,
+          "ratio": 1.0443413257598877
+        },
+        "sim_validation/numerical_foil": {
+          "mse": 0.00038067527930252254,
+          "ratio": 1.0002822875976562
+        },
+        "sim_validation/numerical_fsi": {
+          "mse": 0.0009561681072227657,
+          "ratio": 1.0020581483840942
+        }
+      }
+    }
+  },
+  "training": "Full-batch file/domain-equal physical MSE divided by observed X temporal variance, equal source masses."
+}

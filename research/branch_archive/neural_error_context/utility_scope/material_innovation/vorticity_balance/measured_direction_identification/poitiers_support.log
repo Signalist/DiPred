@@ -1,0 +1,53 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+           region             arm       reference  effect_pct  delta_total_mse  mean_area
+         interior   measured_mean  ordinary_ridge   -9.089550         0.000059   0.744748
+         interior   measured_mean  expanded_blank   -2.843005         0.000019   0.744748
+         interior expanded_signed  ordinary_ridge   -8.326866         0.000054   0.744748
+         interior expanded_signed  expanded_blank   -2.123993         0.000015   0.744748
+         interior  expanded_blank  ordinary_ridge   -6.073865         0.000040   0.744748
+         interior expanded_motion  ordinary_ridge   -5.167589         0.000034   0.744748
+         interior expanded_motion  expanded_blank    0.854382        -0.000006   0.744748
+         interior  visible_signed expanded_signed    0.009483        -0.000000   0.744748
+         interior  visible_signed  shifted_signed   -0.000008        -0.000000   0.744748
+         interior  visible_signed  uniform_signed   -0.124630         0.000001   0.744748
+         interior  visible_signed  ordinary_ridge   -8.316594         0.000054   0.744748
+mask_neighborhood   measured_mean  ordinary_ridge   -8.407527         0.000002   0.070593
+mask_neighborhood   measured_mean  expanded_blank    2.210998        -0.000002   0.070593
+mask_neighborhood expanded_signed  ordinary_ridge   -7.847481         0.000002   0.070593
+mask_neighborhood expanded_signed  expanded_blank    2.716188        -0.000003   0.070593
+mask_neighborhood  expanded_blank  ordinary_ridge  -10.858609         0.000004   0.070593
+mask_neighborhood expanded_motion  ordinary_ridge   -8.085683         0.000002   0.070593
+mask_neighborhood expanded_motion  expanded_blank    2.501317        -0.000002   0.070593
+mask_neighborhood  visible_signed expanded_signed   -0.417110         0.000000   0.070593
+mask_neighborhood  visible_signed  shifted_signed   -0.417110         0.000000   0.070593
+mask_neighborhood  visible_signed  uniform_signed   -0.412454         0.000000   0.070593
+mask_neighborhood  visible_signed  ordinary_ridge   -8.297323         0.000002   0.070593
+     outer_border   measured_mean  ordinary_ridge    6.146583        -0.000003   0.184659
+     outer_border   measured_mean  expanded_blank    1.963507        -0.000001   0.184659
+     outer_border expanded_signed  ordinary_ridge    2.581874        -0.000001   0.184659
+     outer_border expanded_signed  expanded_blank   -1.760083         0.000001   0.184659
+     outer_border  expanded_blank  ordinary_ridge    4.266857        -0.000002   0.184659
+     outer_border expanded_motion  ordinary_ridge    2.762375        -0.000001   0.184659
+     outer_border expanded_motion  expanded_blank   -1.571537         0.000001   0.184659
+     outer_border  visible_signed expanded_signed    0.031088        -0.000000   0.184659
+     outer_border  visible_signed  shifted_signed   -0.331800         0.000000   0.184659
+     outer_border  visible_signed  uniform_signed   -0.063787         0.000000   0.184659
+     outer_border  visible_signed  ordinary_ridge    2.612159        -0.000001   0.184659
+             full   measured_mean  ordinary_ridge   -7.599609         0.000058   1.000000
+             full   measured_mean  expanded_blank   -1.950056         0.000016   1.000000
+             full expanded_signed  ordinary_ridge   -7.195667         0.000055   1.000000
+             full expanded_signed  expanded_blank   -1.567323         0.000013   1.000000
+             full  expanded_blank  ordinary_ridge   -5.541491         0.000042   1.000000
+             full expanded_motion  ordinary_ridge   -4.591908         0.000035   1.000000
+             full expanded_motion  expanded_blank    0.899725        -0.000007   1.000000
+             full  visible_signed expanded_signed   -0.043043         0.000000   1.000000
+             full  visible_signed  shifted_signed   -0.070439         0.000001   1.000000
+             full  visible_signed  uniform_signed   -0.161135         0.000001   1.000000
+             full  visible_signed  ordinary_ridge   -7.241808         0.000055   1.000000

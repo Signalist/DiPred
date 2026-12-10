@@ -1,0 +1,113 @@
+             scope  checkpoint               reference  effect_pct   file_lo   file_hi  group_lo  group_hi
+ broader_endpoints         160              expert_oof   -0.145648 -0.283082  0.098803 -0.292470  0.090531
+ broader_endpoints         160         expert_lead_oof   -0.103067 -0.258724  0.168651 -0.275164  0.194829
+ broader_endpoints         160            expert_equal   -0.208521 -0.317074 -0.032597 -0.336024 -0.031404
+ broader_endpoints         160 expert_convex_attention   -0.074351 -0.201833  0.140337 -0.202538  0.158172
+ broader_endpoints         160            expert_blank    0.036873 -0.016872  0.094211 -0.018145  0.124710
+ broader_endpoints         160         expert_absolute   -0.001047 -0.052550  0.049947 -0.077262  0.072811
+ broader_endpoints         160         expert_mismatch   -0.004310 -0.022387  0.007929 -0.022415  0.002649
+ broader_endpoints         160           full_ensemble    5.312662  2.284013  9.624229  3.364464  9.872671
+ broader_endpoints         160    strict_full_ensemble    6.665875  1.760294 12.004129  3.502499 11.353478
+ broader_endpoints         160          source_history    0.988088 -0.031118  3.258221 -0.202220  4.934884
+ broader_endpoints         160                  native   75.797199 70.339261 81.352993 70.836865 82.476044
+ broader_endpoints         160            simple_refit   76.089409 70.697371 81.482265 71.342054 82.484772
+ broader_endpoints         160               empirical   78.228683 71.247854 84.954043 70.790033 87.615753
+ broader_endpoints         160            mixed_signed    1.093667  0.199776  1.927026  0.692167  1.907044
+ broader_endpoints         480              expert_oof   -0.259253 -0.631898  0.400520 -0.628783  0.292707
+ broader_endpoints         480         expert_lead_oof   -0.216585 -0.593273  0.462760 -0.612162  0.325804
+ broader_endpoints         480            expert_equal   -0.322215 -0.664162  0.268043 -0.673243  0.313172
+ broader_endpoints         480 expert_convex_attention   -0.033967 -0.417175  0.595167 -0.445569  0.557239
+ broader_endpoints         480            expert_blank    0.053916 -0.088170  0.204028 -0.027123  0.219385
+ broader_endpoints         480         expert_absolute   -0.004166 -0.126170  0.163464 -0.096941  0.229276
+ broader_endpoints         480         expert_mismatch    0.020157 -0.034896  0.053520 -0.030850  0.049194
+ broader_endpoints         480           full_ensemble    5.206709  2.218698  9.491972  3.062055 10.222491
+ broader_endpoints         480    strict_full_ensemble    6.561247  1.642248 11.916461  3.177468 11.635943
+ broader_endpoints         480          source_history    0.879034 -0.290495  3.292908 -0.452957  5.203880
+ broader_endpoints         480                  native   75.767463 70.279756 81.355346 70.745297 82.498326
+ broader_endpoints         480            simple_refit   76.060068 70.625400 81.478766 71.252337 82.507018
+ broader_endpoints         480               empirical   78.191651 71.112128 84.983356 70.675177 87.632510
+ broader_endpoints         480            mixed_signed    0.981872  0.043014  1.873267  0.375534  1.973172
+    broader_middle         160              expert_oof   -0.079882 -0.302103  0.125029 -0.262486 -0.030075
+    broader_middle         160         expert_lead_oof   -0.064860 -0.284059  0.133176 -0.256275 -0.003309
+    broader_middle         160            expert_equal   -0.178406 -0.456327  0.072818 -0.384703 -0.046748
+    broader_middle         160 expert_convex_attention   -0.047582 -0.273518  0.160877 -0.262439  0.012587
+    broader_middle         160            expert_blank   -0.005863 -0.045897  0.047081 -0.031724  0.062467
+    broader_middle         160         expert_absolute   -0.002814 -0.045771  0.028346 -0.062564  0.024683
+    broader_middle         160         expert_mismatch    0.019076 -0.003188  0.033108 -0.010926  0.032955
+    broader_middle         160           full_ensemble    5.291555  4.272239  6.690808  4.162177  6.966461
+    broader_middle         160    strict_full_ensemble    8.506853  7.410161 10.426940  7.446490 10.674706
+    broader_middle         160          source_history    0.618506 -0.624637  1.736223  0.241192  1.024010
+    broader_middle         160                  native   76.101977 72.723700 80.182488 72.445951 81.020550
+    broader_middle         160            simple_refit   76.402001 73.162445 80.242184 72.953874 81.087263
+    broader_middle         160               empirical   78.418426 74.170365 83.993404 73.264777 86.243483
+    broader_middle         160            mixed_signed    1.161323  0.803636  1.532806  0.898733  1.480575
+    broader_middle         480              expert_oof   -0.239800 -0.500362  0.049132 -0.369128  0.014026
+    broader_middle         480         expert_lead_oof   -0.224757 -0.487974  0.082743 -0.335920  0.023923
+    broader_middle         480            expert_equal   -0.338490 -0.710945  0.001093 -0.592262 -0.097062
+    broader_middle         480 expert_convex_attention   -0.194495 -0.440984  0.056225 -0.321890 -0.064297
+    broader_middle         480            expert_blank   -0.075487 -0.154843  0.041363 -0.135193  0.113576
+    broader_middle         480         expert_absolute   -0.073646 -0.167750  0.024476 -0.110664  0.034401
+    broader_middle         480         expert_mismatch    0.015772 -0.056915  0.088266  0.001870  0.051172
+    broader_middle         480           full_ensemble    5.139995  4.148989  6.645399  3.923942  7.177174
+    broader_middle         480    strict_full_ensemble    8.360363  7.255340 10.306433  7.265763 10.765190
+    broader_middle         480          source_history    0.459976 -0.785558  1.627420  0.175853  0.872964
+    broader_middle         480                  native   76.062783 72.676273 80.175371 72.403525 80.996425
+    broader_middle         480            simple_refit   76.363323 73.095753 80.254638 72.914028 81.101538
+    broader_middle         480               empirical   78.380984 74.111481 83.983560 73.194545 86.264167
+    broader_middle         480            mixed_signed    1.003357  0.686495  1.323149  0.794894  1.424724
+original_endpoints         160              expert_oof   -0.149055 -0.411365  0.195490 -0.246364 -0.029945
+original_endpoints         160         expert_lead_oof   -0.124893 -0.411797  0.249858 -0.210046  0.077387
+original_endpoints         160            expert_equal    0.001608 -0.351003  0.359195 -0.223202  0.212844
+original_endpoints         160 expert_convex_attention   -0.084193 -0.317144  0.235461 -0.239501  0.010318
+original_endpoints         160            expert_blank    0.045374  0.006942  0.086546 -0.001865  0.105921
+original_endpoints         160         expert_absolute    0.040207 -0.029398  0.090738 -0.043503  0.086410
+original_endpoints         160         expert_mismatch    0.004574 -0.032621  0.050630 -0.023323  0.007956
+original_endpoints         160           full_ensemble    1.522300 -1.145254  3.723892 -0.311952  3.947696
+original_endpoints         160    strict_full_ensemble   11.562041 10.396339 13.027625 10.483213 13.032011
+original_endpoints         160          source_history    1.401430 -0.407981  3.484920  0.674975  2.797467
+original_endpoints         160                  native   79.615414 76.140248 83.828488 77.894736 82.764413
+original_endpoints         160            simple_refit   79.827180 76.363088 83.955661 77.927581 82.808038
+original_endpoints         160               empirical   82.250929 78.940779 86.391812 80.495281 89.521890
+original_endpoints         160            mixed_signed    0.391293 -0.228478  1.035535 -0.286015  1.461598
+original_endpoints         480              expert_oof   -0.354705 -0.786438  0.159753 -0.554059 -0.255371
+original_endpoints         480         expert_lead_oof   -0.330495 -0.789466  0.218372 -0.482481 -0.161627
+original_endpoints         480            expert_equal   -0.203604 -0.698596  0.315915 -0.541793  0.064773
+original_endpoints         480 expert_convex_attention   -0.300838 -0.728814  0.197436 -0.566093 -0.166665
+original_endpoints         480            expert_blank   -0.012153 -0.134271  0.110525 -0.162386  0.093728
+original_endpoints         480         expert_absolute    0.037059 -0.066586  0.141765 -0.160520  0.164591
+original_endpoints         480         expert_mismatch    0.009235 -0.034885  0.051260 -0.128677  0.035155
+original_endpoints         480           full_ensemble    1.319355 -1.412062  3.507347 -0.614749  3.706315
+original_endpoints         480    strict_full_ensemble   11.382886 10.176582 12.842231 10.269141 12.885043
+original_endpoints         480          source_history    1.199080 -0.721583  3.325275  0.405564  2.655574
+original_endpoints         480                  native   79.577535 76.112384 83.814252 77.863957 82.697947
+original_endpoints         480            simple_refit   79.789651 76.340689 83.924159 77.896853 82.741752
+original_endpoints         480               empirical   82.222749 78.920519 86.384134 80.461630 89.481317
+original_endpoints         480            mixed_signed    0.186500 -0.532671  0.944276 -0.461180  1.236561
+   original_middle         160              expert_oof   -0.145817 -0.303459 -0.014358 -0.223917 -0.007240
+   original_middle         160         expert_lead_oof   -0.134622 -0.273454 -0.022209 -0.193133  0.007769
+   original_middle         160            expert_equal   -0.054566 -0.216078  0.082211 -0.272624  0.049304
+   original_middle         160 expert_convex_attention   -0.094920 -0.211984  0.020117 -0.207195  0.004669
+   original_middle         160            expert_blank    0.056566  0.025558  0.086482  0.044457  0.101262
+   original_middle         160         expert_absolute    0.063480  0.017903  0.106661  0.025058  0.080716
+   original_middle         160         expert_mismatch   -0.004106 -0.019742  0.011046 -0.034158  0.011051
+   original_middle         160           full_ensemble    3.163646  1.440661  4.672115  2.338693  4.499539
+   original_middle         160    strict_full_ensemble    8.203238  6.626263  9.955474  7.184263 11.457654
+   original_middle         160          source_history    1.490822  0.530161  2.653923  0.733916  2.283827
+   original_middle         160                  native   77.216237 75.668102 78.906706 75.793431 81.477629
+   original_middle         160            simple_refit   77.412922 75.916298 78.997347 76.124549 81.515015
+   original_middle         160               empirical   79.784315 76.911512 83.231447 75.746570 88.743795
+   original_middle         160            mixed_signed    0.226717 -0.396353  0.974327  0.083556  1.410747
+   original_middle         480              expert_oof   -0.304947 -0.571500 -0.045058 -0.402999  0.153518
+   original_middle         480         expert_lead_oof   -0.293733 -0.540518 -0.058915 -0.390031  0.165033
+   original_middle         480            expert_equal   -0.213597 -0.452327 -0.013862 -0.376846  0.001424
+   original_middle         480 expert_convex_attention   -0.232268 -0.478867  0.027960 -0.354629 -0.033050
+   original_middle         480            expert_blank   -0.010433 -0.082690  0.062913 -0.022156  0.025247
+   original_middle         480         expert_absolute    0.029019 -0.042846  0.098702 -0.042747  0.073748
+   original_middle         480         expert_mismatch    0.021857 -0.030781  0.061400 -0.064310  0.041603
+   original_middle         480           full_ensemble    3.009652  1.213409  4.662242  2.197761  4.625553
+   original_middle         480    strict_full_ensemble    8.055839  6.461983  9.879521  6.979077 11.599748
+   original_middle         480          source_history    1.334391  0.292191  2.643853  0.684302  2.326765
+   original_middle         480                  native   77.176461 75.632890 78.875788 75.745284 81.486959
+   original_middle         480            simple_refit   77.373533 75.882717 78.952191 76.080915 81.524374
+   original_middle         480               empirical   79.744374 76.861111 83.173602 75.694411 88.734631
+   original_middle         480            mixed_signed    0.068242 -0.645902  0.914826 -0.126422  1.539649

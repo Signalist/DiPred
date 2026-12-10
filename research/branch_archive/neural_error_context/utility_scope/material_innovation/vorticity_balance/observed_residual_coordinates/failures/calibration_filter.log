@@ -1,0 +1,98 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/scope.py", line 194, in resolve
+    return self.scope[key]
+  File "/usr/lib/python3.8/collections/__init__.py", line 898, in __getitem__
+    return self.__missing__(key)            # support subclasses that define __missing__
+  File "/usr/lib/python3.8/collections/__init__.py", line 890, in __missing__
+    raise KeyError(key)
+KeyError: 'fold'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/scope.py", line 209, in resolve
+    return self.temps[key]
+KeyError: 'fold'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "fit_calibration_controls.py", line 108, in <module>
+    run()
+  File "fit_calibration_controls.py", line 74, in run
+    "observed_coords": {
+  File "fit_calibration_controls.py", line 75, in <dictcomp>
+    r: src.anchor.new_tensor(registered.query("fold==@fold and rate==@r").value.to_numpy())
+  File "/usr/local/lib/python3.8/dist-packages/pandas/util/_decorators.py", line 331, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 4471, in query
+    res = self.eval(expr, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/util/_decorators.py", line 331, in wrapper
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 4609, in eval
+    return _eval(expr, inplace=inplace, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/eval.py", line 353, in eval
+    parsed_expr = Expr(expr, engine=engine, parser=parser, env=env)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 813, in __init__
+    self.terms = self.parse()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 832, in parse
+    return self._visitor.visit(self.expr)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 421, in visit_Module
+    return self.visit(expr, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 424, in visit_Expr
+    return self.visit(node.value, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 750, in visit_BoolOp
+    return reduce(visitor, operands)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 743, in visitor
+    lhs = self._try_visit_binop(x)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 739, in _try_visit_binop
+    return self.visit(bop)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 723, in visit_Compare
+    return self.visit(binop)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 536, in visit_BinOp
+    op, op_class, left, right = self._maybe_transform_eq_ne(node)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 458, in _maybe_transform_eq_ne
+    right = self.visit(node.right, side="right")
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 415, in visit
+    return visitor(node, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/expr.py", line 549, in visit_Name
+    return self.term_type(node.id, self.env, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/ops.py", line 85, in __init__
+    self._value = self._resolve_name()
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/ops.py", line 109, in _resolve_name
+    res = self.env.resolve(local_name, is_local=is_local)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/computation/scope.py", line 211, in resolve
+    raise UndefinedVariableError(key, is_local) from err
+pandas.errors.UndefinedVariableError: local variable 'fold' is not defined

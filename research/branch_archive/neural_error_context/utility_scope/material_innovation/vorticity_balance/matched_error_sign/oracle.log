@@ -1,0 +1,12 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+ rate          arm      action   reference  effect_pct  file_lo  file_hi  reynolds_lo  reynolds_hi  files  groups  candidate_mse  reference_mse
+    0      aligned  exact_lead        base    5.943370 5.501831 6.305256     4.545603     6.113557     16       6       0.001223       0.001300
+    0      aligned exact_block        base    4.455955 4.116577 4.842391     3.690896     4.643282     16       6       0.001242       0.001300
+    0      aligned  exact_lead exact_block    1.556784 1.363969 1.674880     0.898270     1.724333     16       6       0.001223       0.001242
+    0 point_change  exact_lead        base    5.552368 5.168821 5.860842     4.214068     5.756037     16       6       0.001228       0.001300
+    0 point_change exact_block        base    3.990189 3.724302 4.212560     3.193884     4.089038     16       6       0.001248       0.001300
+    0 point_change  exact_lead exact_block    1.627104 1.449281 1.747702     1.017249     1.750112     16       6       0.001228       0.001248
+    0  zero_native  exact_lead        base    6.672017 6.081665 7.121617     5.033883     7.061822     16       6       0.001213       0.001300
+    0  zero_native exact_block        base    4.780579 4.347347 5.148422     3.822061     5.035248     16       6       0.001238       0.001300
+    0  zero_native  exact_lead exact_block    1.986400 1.771919 2.158030     1.206390     2.151488     16       6       0.001213       0.001238

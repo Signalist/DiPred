@@ -1,0 +1,36 @@
+            arm       reference  effect_pct  group_lo  group_hi
+        outside   raw_input_mse    0.690542  0.134654  0.816018
+        outside    input_anchor    0.032620 -0.121096  0.523271
+        outside    pair_aligned    0.173823 -0.275603  0.557546
+        outside          native   43.749284 39.701399 48.865816
+        outside    simple_refit   43.551970 39.495078 48.478275
+ inside_matched   raw_input_mse    0.678623  0.240783  0.933572
+ inside_matched    input_anchor    0.022337 -0.207873  0.670322
+ inside_matched    pair_aligned    0.162181 -0.139365  0.432431
+ inside_matched          native   43.752371 39.819152 48.949126
+ inside_matched    simple_refit   43.554295 39.534164 48.562807
+shifted_outside   raw_input_mse    0.606755  0.355886  0.929703
+shifted_outside    input_anchor   -0.054246 -0.317648  0.868146
+shifted_outside    pair_aligned    0.089100 -0.172742  0.481693
+shifted_outside          native   43.687348 39.766371 48.950404
+shifted_outside    simple_refit   43.490952 39.487087 48.563987
+   full_matched   raw_input_mse    0.704664  0.222994  0.910627
+   full_matched    input_anchor    0.048802 -0.148635  0.627296
+   full_matched    pair_aligned    0.188407 -0.143368  0.467404
+   full_matched          native   43.768565 39.818471 48.950448
+   full_matched    simple_refit   43.570434 39.564856 48.563905
+      mean_only   raw_input_mse    0.620339  0.310172  0.808497
+      mean_only    input_anchor   -0.041676 -0.171496  0.739462
+      mean_only    pair_aligned    0.102536 -0.366535  0.447793
+      mean_only          native   43.688706 39.646723 48.859022
+      mean_only    simple_refit   43.492811 39.487547 48.472080
+   history_only   raw_input_mse    0.525799  0.200649  1.085383
+   history_only    input_anchor   -0.141181 -0.359843  0.654446
+   history_only    pair_aligned    0.006646 -0.372270  0.602106
+   history_only          native   43.610266 39.606223 48.957657
+   history_only    simple_refit   43.416048 39.333804 48.571920
+        outside  inside_matched    0.012002 -0.271812  0.194483
+        outside shifted_outside    0.083840 -0.401179  0.278784
+        outside    full_matched   -0.014242 -0.237715  0.134547
+        outside       mean_only    0.069810 -0.255286  0.122871
+        outside    history_only    0.162319 -0.524541  0.361047

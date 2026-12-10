@@ -1,0 +1,56 @@
+           arm              reference  metric  effect_pct  group_lo  group_hi
+  coarse_phase wide_dose_paired_error     mse    -0.06411  -0.29570   0.23830
+  coarse_phase wide_dose_paired_error   first     1.85354   1.61450   3.24880
+  coarse_phase wide_dose_paired_error dynamic    -0.02334  -0.20099   0.13858
+  coarse_phase wide_dose_paired_error    lag1    -0.15552  -0.47555   0.04498
+  coarse_phase wide_dose_paired_error    lag4     0.03461  -0.33360   0.21620
+  coarse_phase         issued_experts     mse    -0.01258  -0.05831   0.28583
+  coarse_phase         issued_experts   first     0.29300   0.04986   1.27472
+  coarse_phase         issued_experts dynamic     0.02551  -0.06245   0.21852
+  coarse_phase         issued_experts    lag1    -0.22582  -0.41999  -0.17251
+  coarse_phase         issued_experts    lag4    -0.01648  -0.05902   0.00996
+    fine_phase wide_dose_paired_error     mse    -0.02787  -0.36271   0.24252
+    fine_phase wide_dose_paired_error   first     1.17909   0.84552   2.02550
+    fine_phase wide_dose_paired_error dynamic    -0.02790  -0.33300   0.14891
+    fine_phase wide_dose_paired_error    lag1    -0.14581  -0.37801   0.04635
+    fine_phase wide_dose_paired_error    lag4     0.01172  -0.27561   0.17863
+    fine_phase         issued_experts     mse     0.02368  -0.03210   0.10848
+    fine_phase         issued_experts   first    -0.39603  -0.69760   0.33468
+    fine_phase         issued_experts dynamic     0.02086  -0.04354   0.08127
+    fine_phase         issued_experts    lag1    -0.21615  -0.32774  -0.17523
+    fine_phase         issued_experts    lag4    -0.03948  -0.07822   0.00763
+coarse_rotated wide_dose_paired_error     mse    -0.05103  -0.48913   0.28236
+coarse_rotated wide_dose_paired_error   first     1.21024   0.91116   2.00649
+coarse_rotated wide_dose_paired_error dynamic    -0.06443  -0.46122   0.17529
+coarse_rotated wide_dose_paired_error    lag1    -0.00030  -0.24308   0.25736
+coarse_rotated wide_dose_paired_error    lag4     0.02073  -0.37126   0.21731
+coarse_rotated         issued_experts     mse     0.00050  -0.01623   0.01364
+coarse_rotated         issued_experts   first    -0.36471  -0.43513  -0.09444
+coarse_rotated         issued_experts dynamic    -0.01561  -0.06971  -0.00360
+coarse_rotated         issued_experts    lag1    -0.07049  -0.18792  -0.05091
+coarse_rotated         issued_experts    lag4    -0.03040  -0.09674  -0.01542
+ coarse_direct wide_dose_paired_error     mse    -0.06510  -0.32915   0.27867
+ coarse_direct wide_dose_paired_error   first     1.74201   1.56079   3.25531
+ coarse_direct wide_dose_paired_error dynamic    -0.02736  -0.19916   0.16612
+ coarse_direct wide_dose_paired_error    lag1    -0.15616  -0.42297   0.07695
+ coarse_direct wide_dose_paired_error    lag4     0.02488  -0.30937   0.23870
+ coarse_direct         issued_experts     mse    -0.01356  -0.07990   0.30574
+ coarse_direct         issued_experts   first     0.17965  -0.00499   1.27242
+ coarse_direct         issued_experts dynamic     0.02148  -0.03130   0.23543
+ coarse_direct         issued_experts    lag1    -0.22647  -0.36748  -0.19803
+ coarse_direct         issued_experts    lag4    -0.02622  -0.05553   0.02191
+  coarse_phase             fine_phase     mse    -0.03633  -0.08957   0.19638
+  coarse_phase             fine_phase   first     0.68601   0.16359   1.33395
+  coarse_phase             fine_phase dynamic     0.00458  -0.02829   0.16034
+  coarse_phase             fine_phase    lag1    -0.00975  -0.09076   0.01237
+  coarse_phase             fine_phase    lag4     0.02281  -0.05775   0.06215
+  coarse_phase         coarse_rotated     mse    -0.01308  -0.06167   0.29873
+  coarse_phase         coarse_rotated   first     0.65464   0.35585   1.42807
+  coarse_phase         coarse_rotated dynamic     0.04110  -0.04326   0.27132
+  coarse_phase         coarse_rotated    lag1    -0.15523  -0.23587  -0.10219
+  coarse_phase         coarse_rotated    lag4     0.01390  -0.00872   0.05542
+  coarse_phase          coarse_direct     mse     0.00098  -0.04161   0.03356
+  coarse_phase          coarse_direct   first     0.11358  -0.04073   0.18178
+  coarse_phase          coarse_direct dynamic     0.00404  -0.03478   0.03243
+  coarse_phase          coarse_direct    lag1     0.00064  -0.05152   0.02864
+  coarse_phase          coarse_direct    lag4     0.00974  -0.02792   0.03552

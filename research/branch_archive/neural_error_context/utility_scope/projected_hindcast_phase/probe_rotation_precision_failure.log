@@ -1,0 +1,14 @@
+Processed real fit windows 2199
+Processed real fit windows 90
+Traceback (most recent call last):
+  File "projected_phase.py", line 297, in <module>
+    main(parser.parse_args().output)
+  File "projected_phase.py", line 282, in main
+    raw,diagnostic,drift = evaluate(index,pool,coefs,helper)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "projected_phase.py", line 211, in evaluate
+    rotation_drift = audit(x,h,c,q,support,order,basis,readout,fields,helper)
+  File "projected_phase.py", line 185, in audit
+    assert error < 2e-6, (a,error)
+AssertionError: ('aligned', 0.00010020285844802856)

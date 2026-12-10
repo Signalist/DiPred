@@ -1,0 +1,3 @@
+# Repeat the held-band motion-clock contrast
+
+For the prespecified seed, the combined motion-clock model has 4.90% lower high-tail error than the equally expressive frame-based knot model, but 4.17% higher error than the fixed centre and no improvement over the original constant-coefficient correction. Repeat both source and high-band fit for seeds 7 and 109 with all four preselected controls, identical optimization and the same selection split. The two validation files remain the original evidence units. The aim is to separate a reproducing effect against a flexible control from an uncompetitive deployment comparison.

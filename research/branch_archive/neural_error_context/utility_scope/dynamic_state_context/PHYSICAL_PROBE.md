@@ -1,0 +1,3 @@
+# Test the same frozen linear readout on the actual physical grid
+
+The first state probe fitted coarse averaged velocity residuals, then evaluated the interpolated result on the full grid. Use the same frozen seed-42 features and training samples in every arm. For this follow-up, form the regression matrix after bilinear interpolation of each feature channel, which commutes with its constant linear readout. Fit the same ridge objective directly against the centered full-resolution physical target. This changes the fit grid without changing the feature map, capacity, frozen point, or deployment computation. Report it as a diagnostic for the coarse-target mismatch.

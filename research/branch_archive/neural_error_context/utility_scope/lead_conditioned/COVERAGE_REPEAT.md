@@ -1,0 +1,5 @@
+# Repeat the matched neural coverage contrast
+
+Holding out two high-band validation files and choosing weights without either, the non-recurrent prefix head substantially improves both rates when training retains nearby high-band source conditions at the same file count. The exact same architecture trained without that band loses to the fixed centre. Four retained states do not improve on the prefix head in the coverage-positive fit.
+
+Repeat the two sampling policies with seeds 7 and 109, the non-recurrent head, the identical source file lists, the same 356 allowable validation windows, and 1,200 updates. Score all twenty leads. Average risk over seeds by file before paired intervals, retain individual seed values and state that the same two development test trajectories enter every seed. Keep native, SimpleRes, the ordinary combination, the fixed strong centre, and a centre-phase node predictor trained on the complete source as references. This is a repeat of a within-band, disjoint-record result, with no new confirmation data.

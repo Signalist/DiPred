@@ -1,0 +1,7 @@
+# Replace the true donor with a lawful signed prediction
+
+The lag 4 relation is above chance in the marginal-matched experiment, with modest effect on retrospective increment transport. Test whether legal earlier signed estimates can supply the direction that the same relation would need. Use lag 4 for the disjoint-increment test and keep the receiver scale fixed across donors.
+
+Compare the earlier change in the direct learned correction, the earlier change in the frozen issued forecast, and the earlier true residual change in an isolated diagnostic. Use the same aligned lag 4 correlation and equal nominal amplitude for each. Also compare the source lag table in place of the aligned correlation, using the same direct or true donor. The earlier direct estimate is the archived seed 42 head fitted with actual issued prefixes and real point MSE in the corresponding source fold. It requires no additional backbone issue.
+
+Read out the proposed increments and their cumulative effect separately. Fit a single signed multiplier per medium, cadence and arm on the source fold for each quantity, and use the same values in held scoring. A zero increment at unsupported early pair positions follows from the lag's defined domain. The cumulative readout is a retrospective transport diagnostic. It is scored on the full physical target to locate loss in the conversion from an increment to a point. Any arm supplied with earlier future truth is offline. No held labels pick multipliers, axes, checkpoints or methods.

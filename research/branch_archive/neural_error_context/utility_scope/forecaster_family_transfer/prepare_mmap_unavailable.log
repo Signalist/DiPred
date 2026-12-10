@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/forecaster_family_transfer/observed_data.py", line 112, in build
+    source = existing(path, sha)
+  File "/cpfs01/projects-HDD/cfff-3469a2cbe57f_HDD/wangxiyun/DiPred+ResCrct/Corrector-no-gt/DiPred-observed-wake-modes/research/neural_error_context/utility_scope/forecaster_family_transfer/observed_data.py", line 83, in existing
+    return torch.load(path, map_location="cpu", mmap=True, weights_only=False)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 804, in load
+    return _load(opened_zipfile, map_location, pickle_module, **pickle_load_args)
+  File "/usr/local/lib/python3.8/dist-packages/torch/serialization.py", line 1149, in _load
+    unpickler = UnpicklerWrapper(data_file, **pickle_load_args)
+TypeError: 'mmap' is an invalid keyword argument for Unpickler()

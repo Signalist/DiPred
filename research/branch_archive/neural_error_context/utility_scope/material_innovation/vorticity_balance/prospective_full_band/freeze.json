@@ -1,0 +1,883 @@
+{
+  "adjacent_project_training_documented": true,
+  "archive_root_exists": true,
+  "code": "c158f0fddb0f3abf84e2a148073f442c0be4f42a705d0529baf86725bb74c173",
+  "dx": 0.0050556862745098,
+  "dy": 0.0054204724409448,
+  "excluded": [
+    {
+      "file": "1781_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "1781_0.7.h5",
+      "reason": "earlier_metadata_reservation_retained"
+    },
+    {
+      "file": "1781_1.2.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "1781_1.3.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "2625_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "2625_0.6.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "2625_0.9.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "2625_1.1.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "2625_1.3.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "3562_0.7.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "3562_0.8.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "3562_1.1.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "4406_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "4406_0.6.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "4406_1.0.h5",
+      "reason": "earlier_metadata_reservation_retained"
+    },
+    {
+      "file": "4406_1.3.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "5343_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "5343_0.7.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "5343_0.9.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "5343_1.0.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "6281_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "6281_0.8.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "6281_1.4.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "7125_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "7125_0.6.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "7125_0.7.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "7125_0.9.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "7125_1.4.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "8062_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "8062_0.6.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "8062_1.2.h5",
+      "reason": "earlier_metadata_reservation_retained"
+    },
+    {
+      "file": "8062_1.4.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9000_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9000_0.8.h5",
+      "reason": "earlier_metadata_reservation_retained"
+    },
+    {
+      "file": "9000_1.0.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9000_1.4.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9843_0.5.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9843_0.7.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9843_0.8.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9843_0.9.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    },
+    {
+      "file": "9843_1.1.h5",
+      "reason": "used_corrector_or_other_evaluation",
+      "registry_roles": []
+    }
+  ],
+  "expected_clock": [
+    0.02,
+    0.04
+  ],
+  "identities": {
+    "earlier_extension": "3373289683fd9465c27be1480cdbe330eeeced36372a0a9847b084e7fcd7bef2",
+    "old_geometry": "4d85efca0c87964a4503cf565a4ce5e4fa7575b1822f98c74833e563a2180a8b",
+    "path": "8495bb5fffe624d32aecd061aadab124f1278dc0cfa58e205852e72a34228a5c",
+    "registry": "02ce14dc3c1d6b40c163c6c37a34273b09079b75562253f952d26dac836819ef",
+    "reserved": "a96df23ef44e52772ff8995ca91a655de72ddffe2258a8b92e44a0b9339542db"
+  },
+  "independent_confirmation_opened": 0,
+  "native_denoising_steps": [
+    99,
+    66,
+    33,
+    0
+  ],
+  "old_ledgers": {
+    "cache.json:results": "cca9df15060f7ec101376d3989a42a3e6fe5d4180570f16d7642cb9f757514d8",
+    "confirm_cache.json:transferable_residuals": "47bb4222d3b175c503a05703f7fcb52c028f213df128cd8b8d6d6c08240ff505",
+    "confirmation_cache.json:neural_error_context": "1598bc9ea3bd9814d7e9ea21a9763fc9ad4855f5c4c6f3e3a41c78a60d417fd1",
+    "foil_cache.json:transferable_residuals": "3bafbbf2dccb67a4bae0eee3cb8f9d1b1b38d84b562467dfd907caed84250e40",
+    "paired_cache.json:transferable_residuals": "694166d22fb95c4de1dd37412aaa3f62662c686529f387f7999e87beb7764462",
+    "panel.json:residual_campaign": "8785a9405f85abb1b44301fb6d2bdaad22401ae71a370a8264cc4078a238b056",
+    "panels.json:results": "1b7ee8237df4acd8dd9e8e30f7b7db15330681334cac99e056eb5c2c3db75c52",
+    "register.json:results": "1b3f3ceaa3b9aca242237946980b4931e61175ecaf15d0ca442347499e20a2cd",
+    "registry.json:results": "73c823b8cc76c2a4c39335c62f73b8b7b0cd47cbd6b7ad0db2f23306974c4922",
+    "replication_cache.json:neural_error_context": "b667d1eef225ce8c9595aeceaff909c0e4fd3c16a186b32b980d80c8bcf33fc9",
+    "research/realpde_six_routes_20261117/runs/recoverability_20261118/cross_scene_trajectories.csv": "d890aa2f9ac97d32857124dec0d05e2bf29d6170ea669f2f24e74150a29094b0",
+    "reserve_cache.json:transferable_residuals": "59626aee0b321ecdebe923898a76f5a234e460bb3c331720411fb672bc29a3f6",
+    "settings_cache.json:transferable_residuals": "5f5a6d2e4dc9bd88dd831064a6c86c8b0c3fd3baf77b072fab96f9669316959d",
+    "sim_fit_cache.json:neural_error_context": "828bcb6b34f33c952de3cb05fdbd33d662993c22b301f8e3e84d723ee425fe77",
+    "sim_validation_cache.json:neural_error_context": "9b212346752da5f94ac21c9776d9936c77112dd385d723b6db7a14d52a0feeca"
+  },
+  "pretraining_membership": "unknown",
+  "protocol": "faa5a5506ef32c9ed8f6b3400224183471f8b1e1f93f95e15610d8e7ed3c1430",
+  "reynolds_groups": [
+    "1781",
+    "3562",
+    "4406",
+    "6281",
+    "8062",
+    "9000"
+  ],
+  "source_data": [
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_0.6.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_0.6.h5",
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00001-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_0.9.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_0.9.h5",
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 193 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00004-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "1781_1.0.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "1781_1.0.h5",
+      "geometry": "controlled_cylinder",
+      "group": "1781",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 195 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00005-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "3562_0.9.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_0.9.h5",
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 193 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00023-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "3562_1.0.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "3562_1.0.h5",
+      "geometry": "controlled_cylinder",
+      "group": "3562",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00024-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "4406_0.7.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_0.7.h5",
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00031-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "4406_0.8.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "4406_0.8.h5",
+      "geometry": "controlled_cylinder",
+      "group": "4406",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00032-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "6281_0.9.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "6281_0.9.h5",
+      "geometry": "controlled_cylinder",
+      "group": "6281",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00052-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_0.7.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_0.7.h5",
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00069-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_0.9.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_0.9.h5",
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 193 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00071-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_1.0.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_1.0.h5",
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00072-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "8062_1.3.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "8062_1.3.h5",
+      "geometry": "controlled_cylinder",
+      "group": "8062",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 193 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00075-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_0.9.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_0.9.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 193 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00081-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_1.1.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_1.1.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00083-of-00096.arrow",
+      "shard_size": 1569490896,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_1.2.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_1.2.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 206 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00084-of-00096.arrow",
+      "shard_size": 1569491008,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    },
+    {
+      "available_frames": 998,
+      "batch": 0,
+      "coordinate_audit": {
+        "file": "9000_1.3.h5",
+        "h": 128,
+        "raw_dx": 0.0012639215686274508,
+        "raw_dy": 0.0013551181102362205,
+        "w": 256,
+        "x_sha": "9ee39d52972169c6209eebe805e1fcd8a8e202a708bad307d170e705557ed3ec",
+        "y_sha": "9467b1f5dd9b65a75b786d7988af0e3f5013a477342c02867ebb18c13b61bd1d"
+      },
+      "dims": [
+        3990,
+        128,
+        256
+      ],
+      "domain": "numerical_controlled_cylinder",
+      "dt": 0.02,
+      "ends": [
+        38,
+        956
+      ],
+      "file": "9000_1.3.h5",
+      "geometry": "controlled_cylinder",
+      "group": "9000",
+      "modality": "numerical",
+      "panel": "prospective_same_facility",
+      "previous_adjacent_training": "TransPDE train: 195 windows",
+      "raw_dt": 0.005,
+      "regular": true,
+      "row": 0,
+      "shard": "data-00085-of-00096.arrow",
+      "shard_size": 1569490936,
+      "stride": 4,
+      "t0": 0.05,
+      "t_last": 19.995,
+      "time_sha256": "229697cea20570d61948ddc182b6335ba703a0bc88340fd970c7e54b2a80dc25"
+    }
+  ],
+  "source_files": 16,
+  "velocity_read_during_registration": false
+}

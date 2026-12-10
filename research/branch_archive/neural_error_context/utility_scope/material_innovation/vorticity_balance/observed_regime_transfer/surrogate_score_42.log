@@ -1,0 +1,56 @@
+seed_set  checkpoint  rate              arm        reference  effect_pct   file_lo   file_hi  candidate_mse  reference_mse
+      42         160     1   learned_signed    learned_power   -0.084350 -0.206274  0.026604       0.000963       0.000962
+      42         160     2   learned_signed    learned_power   -0.069435 -0.183268  0.038192       0.002098       0.002097
+      42         160     0   learned_signed    learned_power   -0.076892 -0.152165 -0.005800       0.001530       0.001529
+      42         160     1   learned_signed matched_old_sign   -0.135443 -0.326249  0.015601       0.000963       0.000961
+      42         160     2   learned_signed matched_old_sign    0.068474 -0.072279  0.200835       0.002098       0.002100
+      42         160     0   learned_signed matched_old_sign   -0.033485 -0.162129  0.055237       0.001530       0.001531
+      42         160     1    learned_power    full_ensemble   -0.490549 -1.607346  0.829503       0.000962       0.000957
+      42         160     2    learned_power    full_ensemble    0.616831 -0.564251  1.530635       0.002097       0.002110
+      42         160     0    learned_power    full_ensemble    0.063141 -0.835045  0.881129       0.001529       0.001534
+      42         160     1    learned_power     prior_signed    0.000268 -0.187441  0.189763       0.000962       0.000962
+      42         160     2    learned_power     prior_signed    0.656104  0.374033  0.926492       0.002097       0.002111
+      42         160     0    learned_power     prior_signed    0.328186  0.110263  0.533116       0.001529       0.001536
+      42         160     1   learned_signed    full_ensemble   -0.575312 -1.662958  0.674179       0.000963       0.000957
+      42         160     2   learned_signed    full_ensemble    0.547824 -0.688632  1.488608       0.002098       0.002110
+      42         160     0   learned_signed    full_ensemble   -0.013744 -0.930378  0.826864       0.001530       0.001534
+      42         160     1   learned_signed     prior_signed   -0.084082 -0.310382  0.118491       0.000963       0.000962
+      42         160     2   learned_signed     prior_signed    0.587125  0.376045  0.782310       0.002098       0.002111
+      42         160     0   learned_signed     prior_signed    0.251521  0.067408  0.411996       0.001530       0.001536
+      42         160     1 matched_old_sign    full_ensemble   -0.439274 -1.453675  0.737274       0.000961       0.000957
+      42         160     2 matched_old_sign    full_ensemble    0.479679 -0.741673  1.429441       0.002100       0.002110
+      42         160     0 matched_old_sign    full_ensemble    0.020203 -0.849581  0.803073       0.001531       0.001534
+      42         160     1 matched_old_sign     prior_signed    0.051292 -0.239403  0.385123       0.000961       0.000962
+      42         160     2 matched_old_sign     prior_signed    0.519006  0.231197  0.779247       0.002100       0.002111
+      42         160     0 matched_old_sign     prior_signed    0.285149  0.038103  0.542412       0.001531       0.001536
+      42         480     1   learned_signed    learned_power   -0.982106 -1.548255 -0.290693       0.000985       0.000975
+      42         480     2   learned_signed    learned_power   -0.762856 -1.408578 -0.072792       0.002126       0.002110
+      42         480     0   learned_signed    learned_power   -0.872481 -1.441001 -0.231097       0.001555       0.001543
+      42         480     1   learned_signed matched_old_sign   -0.754979 -1.346565 -0.053663       0.000985       0.000977
+      42         480     2   learned_signed matched_old_sign   -0.194513 -0.753751  0.435403       0.002126       0.002122
+      42         480     0   learned_signed matched_old_sign   -0.474746 -1.035072  0.104906       0.001555       0.001550
+      42         480     1    learned_power    full_ensemble   -1.883597 -3.173458 -0.615994       0.000975       0.000957
+      42         480     2    learned_power    full_ensemble   -0.006395 -1.320551  1.137788       0.002110       0.002110
+      42         480     0    learned_power    full_ensemble   -0.944996 -2.142751  0.102581       0.001543       0.001534
+      42         480     1    learned_power     prior_signed    0.575029  0.264595  0.959440       0.000975       0.000981
+      42         480     2    learned_power     prior_signed    1.525797  0.719735  2.245156       0.002110       0.002143
+      42         480     0    learned_power     prior_signed    1.050413  0.571947  1.530573       0.001543       0.001562
+      42         480     1   learned_signed    full_ensemble   -2.884201 -4.476809 -1.246878       0.000985       0.000957
+      42         480     2   learned_signed    full_ensemble   -0.769300 -2.218220  0.462712       0.002126       0.002110
+      42         480     0   learned_signed    full_ensemble   -1.826750 -3.211075 -0.507918       0.001555       0.001534
+      42         480     1   learned_signed     prior_signed   -0.401429 -1.039736  0.293206       0.000985       0.000981
+      42         480     2   learned_signed     prior_signed    0.774581  0.258096  1.451586       0.002126       0.002143
+      42         480     0   learned_signed     prior_signed    0.186576 -0.310932  0.746865       0.001555       0.001562
+      42         480     1 matched_old_sign    full_ensemble   -2.113267 -3.669852 -0.770586       0.000977       0.000957
+      42         480     2 matched_old_sign    full_ensemble   -0.573671 -2.142751  0.666970       0.002122       0.002110
+      42         480     0 matched_old_sign    full_ensemble   -1.343469 -2.756568 -0.191760       0.001550       0.001534
+      42         480     1 matched_old_sign     prior_signed    0.350901  0.059493  0.622823       0.000977       0.000981
+      42         480     2 matched_old_sign     prior_signed    0.967212  0.495040  1.342280       0.002122       0.002143
+      42         480     0 matched_old_sign     prior_signed    0.659057  0.362205  0.913210       0.001550       0.001562
+seed_set  checkpoint  rate  effect_pct   file_lo   file_hi  candidate_mse  reference_mse
+      42         160     1   47.709658 45.068275 49.650121       0.000649       0.001241
+      42         160     2   46.359893 41.479729 52.260470       0.001995       0.003719
+      42         160     0   47.034775 44.284668 49.842560       0.001322       0.002480
+      42         320     1   52.244470 47.395044 55.297144       0.000593       0.001241
+      42         320     2   49.576066 43.928520 56.435643       0.001875       0.003719
+      42         320     0   50.910268 47.621205 53.903133       0.001234       0.002480

@@ -1,0 +1,100 @@
+      seed            arm      reference  metric  effect_pct      file_lo     file_hi
+        42             k4 ordinary_logit     mse    1.973170     1.068611    2.638080
+        42       parallel ordinary_logit     mse    2.094566     1.277439    2.744319
+        42             k4       parallel     mse   -0.112850    -0.244361   -0.014110
+        42       parallel    prior_final     mse  -12.180533   -13.637983  -10.785288
+        42       parallel        fixed_H     mse   -9.912089   -12.694685   -8.030261
+        42 logit_isolated       parallel     mse   -0.066730    -0.182672    0.128553
+        42 logit_isolated ordinary_logit     mse    2.059386     1.362765    2.680473
+        42 logit_isolated    prior_final     mse  -12.334189   -13.659716  -10.887427
+        42 logit_isolated        fixed_H     mse  -10.083656   -12.693261   -8.158743
+        42  prior_regular    prior_final     mse   -1.376451    -2.194211   -0.375644
+        42  prior_regular        fixed_H     mse    1.701974    -0.125263    3.040474
+        42  prior_regular       parallel     mse    7.521012     6.547962    8.383952
+        42  prior_regular   simple_refit     mse   58.607496    56.237266   60.685474
+        42 prior_isolated    prior_final     mse   -1.150280    -1.903583    0.010875
+        42 prior_isolated        fixed_H     mse    1.892795     0.241801    3.303960
+        42 prior_isolated       parallel     mse    7.834113     6.898665    8.765851
+        42 prior_isolated   simple_refit     mse   58.720612    56.359999   60.809234
+        42 prior_isolated  prior_regular     mse    0.243522     0.068193    0.567746
+        42             k4 ordinary_logit   first -809.620097 -1064.386623 -695.102177
+        42       parallel ordinary_logit   first -747.965847  -962.909481 -634.169523
+        42             k4       parallel   first   -6.756166   -10.641470   -4.681433
+        42       parallel    prior_final   first  -35.782781   -49.615233  -29.008721
+        42       parallel        fixed_H   first  -40.690256   -56.729730  -33.234724
+        42 logit_isolated       parallel   first   16.348707    13.758853   20.951480
+        42 logit_isolated ordinary_logit   first -517.655417  -650.119240 -434.375317
+        42 logit_isolated    prior_final   first   -7.028110   -13.846382   -2.967679
+        42 logit_isolated        fixed_H   first  -10.244406   -18.193200   -5.885048
+        42  prior_regular    prior_final   first  -46.290604   -56.292620  -41.973014
+        42  prior_regular        fixed_H   first  -49.942941   -61.308946  -45.314660
+        42  prior_regular       parallel   first  -12.730585   -16.714816   -8.917312
+        42  prior_regular   simple_refit   first   31.566153    24.368171   35.488879
+        42 prior_isolated    prior_final   first  -12.227275   -16.834231  -10.340543
+        42 prior_isolated        fixed_H   first  -14.729487   -19.875735  -12.536758
+        42 prior_isolated       parallel   first   10.315264     6.946346   14.287808
+        42 prior_isolated   simple_refit   first   46.566904    42.364871   48.960300
+        42 prior_isolated  prior_regular   first   21.016411    18.646014   24.312323
+        42             k4 ordinary_logit dynamic    2.329339     1.052771    3.255899
+        42       parallel ordinary_logit dynamic    2.525159     1.395678    3.401705
+        42             k4       parallel dynamic   -0.175964    -0.372119   -0.009287
+        42       parallel    prior_final dynamic  -11.966228   -13.800725   -9.956272
+        42       parallel        fixed_H dynamic  -10.954304   -14.144588   -8.644553
+        42 logit_isolated       parallel dynamic    0.070249    -0.130548    0.415211
+        42 logit_isolated ordinary_logit dynamic    2.673243     1.759662    3.468324
+        42 logit_isolated    prior_final dynamic  -11.935411   -13.541066   -9.976553
+        42 logit_isolated        fixed_H dynamic  -10.951031   -13.973179   -8.606997
+        42  prior_regular    prior_final dynamic   -1.948466    -3.076279   -0.758545
+        42  prior_regular        fixed_H dynamic   -0.070506    -2.177275    1.405385
+        42  prior_regular       parallel dynamic    7.245683     6.296405    7.957840
+        42  prior_regular   simple_refit dynamic   53.304178    50.397288   56.217342
+        42 prior_isolated    prior_final dynamic   -1.296690    -2.203624    0.006566
+        42 prior_isolated        fixed_H dynamic    0.535213    -1.317516    2.143996
+        42 prior_isolated       parallel dynamic    7.925724     7.003342    8.794969
+        42 prior_isolated   simple_refit dynamic   53.589576    50.683803   56.550263
+        42 prior_isolated  prior_regular dynamic    0.641402     0.377842    1.106423
+         7             k4 ordinary_logit     mse    3.622198     2.402815    4.347700
+         7       parallel ordinary_logit     mse    3.883134     2.800708    4.504932
+         7             k4       parallel     mse   -0.285091    -0.462316   -0.109852
+         7       parallel    prior_final     mse   -9.504790   -11.405647   -8.080737
+         7       parallel        fixed_H     mse   -7.086081   -10.368203   -5.041198
+         7             k4 ordinary_logit   first -867.513755 -1121.203617 -741.312773
+         7       parallel ordinary_logit   first -860.928509 -1097.984701 -711.060324
+         7             k4       parallel   first   -5.058272    -8.067600   -3.103520
+         7       parallel    prior_final   first  -44.029398   -60.171794  -36.695947
+         7       parallel        fixed_H   first  -49.451368   -67.683859  -41.056818
+         7             k4 ordinary_logit dynamic    4.554218     2.987687    5.551615
+         7       parallel ordinary_logit dynamic    4.883905     3.493939    5.719713
+         7             k4       parallel dynamic   -0.351053    -0.595135   -0.098319
+         7       parallel    prior_final dynamic   -8.497957   -10.674176   -6.721323
+         7       parallel        fixed_H dynamic   -7.267836   -11.060314   -4.983678
+       109             k4 ordinary_logit     mse    3.306890     2.303982    3.935661
+       109       parallel ordinary_logit     mse    3.670999     2.579031    4.372506
+       109             k4       parallel     mse   -0.414320    -0.636162   -0.177848
+       109       parallel    prior_final     mse   -9.731812   -11.555716   -8.256602
+       109       parallel        fixed_H     mse   -7.318830   -10.549371   -5.335029
+       109             k4 ordinary_logit   first -969.262441 -1181.966451 -863.517114
+       109       parallel ordinary_logit   first -889.450899 -1108.569918 -773.053286
+       109             k4       parallel   first   -6.951568    -9.535194   -5.093066
+       109       parallel    prior_final   first  -50.110521   -66.983591  -42.174862
+       109       parallel        fixed_H   first  -55.426999   -73.663061  -47.146661
+       109             k4 ordinary_logit dynamic    4.091517     2.752862    4.982277
+       109       parallel ordinary_logit dynamic    4.490117     3.089665    5.433249
+       109             k4       parallel dynamic   -0.470870    -0.780956   -0.130259
+       109       parallel    prior_final dynamic   -8.924733   -11.160471   -7.161706
+       109       parallel        fixed_H dynamic   -7.699490   -11.416193   -5.472999
+three_seed             k4 ordinary_logit     mse    2.967419     1.982129    3.586971
+three_seed       parallel ordinary_logit     mse    3.216233     2.273231    3.835416
+three_seed             k4       parallel     mse   -0.264100    -0.367458   -0.156790
+three_seed       parallel    prior_final     mse  -10.472378   -12.180176   -9.071596
+three_seed       parallel        fixed_H     mse   -8.105667   -11.189152   -6.141903
+three_seed             k4 ordinary_logit   first -882.132097 -1112.285724 -771.796026
+three_seed       parallel ordinary_logit   first -832.781752 -1052.332461 -711.668324
+three_seed             k4       parallel   first   -6.057211    -8.330646   -4.736538
+three_seed       parallel    prior_final   first  -43.307567   -58.662642  -36.665275
+three_seed       parallel        fixed_H   first  -48.522874   -65.782368  -40.971870
+three_seed             k4 ordinary_logit dynamic    3.658358     2.296342    4.530524
+three_seed       parallel ordinary_logit dynamic    3.966394     2.676266    4.785549
+three_seed             k4       parallel dynamic   -0.322685    -0.473597   -0.163033
+three_seed       parallel    prior_final dynamic   -9.796306   -11.872274   -7.965136
+three_seed       parallel        fixed_H dynamic   -8.640544   -12.193229   -6.451758

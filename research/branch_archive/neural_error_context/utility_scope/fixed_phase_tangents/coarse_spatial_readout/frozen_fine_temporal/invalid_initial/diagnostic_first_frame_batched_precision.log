@@ -1,0 +1,18 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Traceback (most recent call last):
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/residual_availability.py", line 190, in <module>
+    run()
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/residual_availability.py", line 162, in run
+    candidates=estimates(q,target,modes[fold])
+  File "research/neural_error_context/utility_scope/fixed_phase_tangents/coarse_spatial_readout/frozen_fine_temporal/residual_availability.py", line 130, in estimates
+    torch.testing.assert_close(head[0],comparison,rtol=4e-6,atol=8e-8)
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    assert_equal(
+  File "/usr/local/lib/python3.8/dist-packages/torch/testing/_comparison.py", line 1270, in assert_equal
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 4797 / 114688 (4.2%)
+Greatest absolute difference: 8.121132850646973e-07 at index (17, 1, 0, 16, 22) (up to 8e-08 allowed)
+Greatest relative difference: 0.1115383958023552 at index (25, 1, 0, 14, 60) (up to 4e-06 allowed)

@@ -1,0 +1,65 @@
+{
+  "arms": [
+    "physical",
+    "frame",
+    "mistimed",
+    "motion",
+    "zero_native"
+  ],
+  "checks": {
+    "measured": {
+      "exact_common_pairs": 32,
+      "max_support_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nominal_support_fast_residual_difference": 0.2914467453956604
+    },
+    "numerical": {
+      "exact_common_pairs": 32,
+      "max_support_difference": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nominal_support_fast_residual_difference": 0.5460997223854065
+    }
+  },
+  "code": "331237ffdcbf3081862bf1e89a5c902b18b1ad862d1996bd30fdcab7257b5c2c",
+  "data": "0f93969cfd247d3b7ed88e02497ceaf353fb2d78312b40962b87a94e2d1ada6c",
+  "folds": [
+    [
+      1781,
+      9000
+    ],
+    [
+      3562,
+      8062
+    ],
+    [
+      4406,
+      6281
+    ]
+  ],
+  "input_issue": "92145c500bb361da8f194f86939d3d61e38983681e5b5627cffbbe0fd4dc51fd",
+  "model": "3bdf5dae5b1a179cd7b5a97dba1b2606ac7799531af3c13eae739e948982f35e",
+  "protocol": "ad35763a6cc63b0feb49e007d6886f33f2f5ccaade7cc212b73400e5268b82bb",
+  "references": {
+    "measured": {
+      "label_receipt": "b963462f653fffdbc52b66fe15ddbed37ea0c2df578bf41afcfcc0323ec02288",
+      "originals": 16,
+      "windows": 64
+    },
+    "numerical": {
+      "label_receipt": "88cd7f11aa01c64964c3c3d99b60b2d9b35bbbb85390a4c2ba86b1a4c659469d",
+      "originals": 16,
+      "windows": 64
+    }
+  },
+  "representation": "d30d503922eb091c1b888215985364bb55a537a217707a6181580c3d9df2f86a",
+  "steps": [
+    160,
+    320
+  ]
+}

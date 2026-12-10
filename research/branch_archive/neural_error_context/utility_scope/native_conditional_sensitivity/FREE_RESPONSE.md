@@ -1,0 +1,5 @@
+# Use sensitivity as context for an unconstrained learned vector correction
+
+Local coefficients can adjust only a preselected direction in each tile. If those coefficients fail, the issue could be the one-vector action family even when the response carries contextual information. Train a smaller spatial-temporal corrector that reads the same response and emits a free two-component zero-window-mean field. It starts at the complete frozen signed receiver. Each arm has the same backbone-independent capacity, the same source schedules, the same single Native trajectory, and the complete twenty-frame MSE target. No teacher, matching labels or true-future information enter any input.
+
+Use the full cached source and registered panels at seed 42 with 120- and 240-update reports. The aligned, scrambled, motion, first-stage and clean-revision inputs hold the legal issued context fixed. Report both source optimization and held physical error. The purpose is to decide whether the response is useful to a general learned decoder independently of the tilewise action family.

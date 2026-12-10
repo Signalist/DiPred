@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "fit_cylinder_state.py", line 233, in <module>
+    main(a.seed,a.score_only)
+  File "fit_cylinder_state.py", line 208, in main
+    all_heads = (finished_training(folder) if score_only else
+  File "fit_cylinder_state.py", line 147, in finished_training
+    assert trace.update.tolist()==list(range(1,SNAPSHOTS[-1]+1))
+AttributeError: 'function' object has no attribute 'tolist'

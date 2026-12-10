@@ -1,0 +1,175 @@
+{
+  "code": "f0bbb411ae2e11213b88da5cd122e585ff36fa573dd6f2ed0c753709f2cfdcdf",
+  "calibration": "767a480235687457db50133cf6b4168f30cfc7b7d3aad42810999299e8ce3cb1",
+  "archive": "e0a774e5a9e034c0f6986643ff18be026b71ac584b1dc00a655e2bfb2cb5c42a",
+  "model": "b1802998f13530ad15d19a52bdcd2e79bcf3c2c3fba72d5e084c345769ef50ad",
+  "heads": {
+    "42": {
+      "heads": {
+        "rotate_aligned": {
+          "weights": {
+            "240": "08bc48a2990a4c8db4056a07e91f2eec0ceda4816ba0a748bdd2b0e9b681dc96",
+            "480": "4801c04238029385bc3c24cd3312e2b9efa993f9ec7b2c296c766769cb1ab198"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0009655604953877628,
+            0.0027767736464738846
+          ]
+        },
+        "rotate_observed": {
+          "weights": {
+            "240": "f212f1f1c1ca4744f660064db2222da7b0a1587a362a220cc5d13856b5621d54",
+            "480": "d67e9cece3e561dedb0a6f5f1334b719f145032ee000df74f5d87ccbe6dceb22"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0007223857101053,
+            0.0013746643671765924
+          ]
+        },
+        "redistribute_aligned": {
+          "weights": {
+            "240": "44e0ced48a6d191890a4f128be67f159dfb08400af422131351829d897ccceb1",
+            "480": "e25dce2aa54026dce31e8d891c66f638517d5b4f5b364fcdb671f4967d0d348e"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0001837570744100958,
+            0.00047945239930413663
+          ]
+        },
+        "redistribute_observed": {
+          "weights": {
+            "240": "39721e419e48d494ee1746af462b9c7221d6e5c5debc948bdb0b7e4f4bf74548",
+            "480": "db05acdb8bee56f697fe97578d13885918273be656541a5dbc171b3f958978a0"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.00023673893883824348,
+            0.0005786651163361967
+          ]
+        }
+      },
+      "order": "047621e20b3c41610ea01c078ceea79097a8bf5fc615a7cf2bf47e940d95fc11"
+    },
+    "7": {
+      "heads": {
+        "rotate_aligned": {
+          "weights": {
+            "240": "f301a8eefa32a22366c8814ea3c6e480aeb6c7a4fffe519a0e1e15df35a81c98",
+            "480": "9b5cd5c910876b68faa46d4925d470f22e85290b8e4ce75ea8c45305ccdfa441"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.000906228378880769,
+            0.0010065027745440602
+          ]
+        },
+        "rotate_observed": {
+          "weights": {
+            "240": "9b074012de64cb2927a26f859dcd589bf96b2bdfc42b97b63b642436d79b381e",
+            "480": "30ec64619d4ba7e9b6b068498c6a3451fb600dc5ed660ecd48bab1b14fdd1e96"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0009299401426687837,
+            0.0009970064274966717
+          ]
+        },
+        "redistribute_aligned": {
+          "weights": {
+            "240": "58013e0a34dd15e6457a9dbff0027daebf99c438edc4cc6d5b80fc07ad36fab2",
+            "480": "5b6ac52f17ab5a05de1ad930833024b8c63cff682a229b0638c09eeed1530dd9"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0002647924411576241,
+            0.0008743355865590274
+          ]
+        },
+        "redistribute_observed": {
+          "weights": {
+            "240": "d64c6a42a38f82c2c027b4cde0cd8f89682647a87bacc49e34c0bc1136625816",
+            "480": "38b7d4b2380289ab0cc4daa8230f39b5936a5c21495e5a1f935d932c807228dc"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.00026612679357640445,
+            0.0009937537834048271
+          ]
+        }
+      },
+      "order": "8412dbe07df68af9e7f62d292f9069dda39273058bb7caf671febcc6be884f9f"
+    },
+    "109": {
+      "heads": {
+        "rotate_aligned": {
+          "weights": {
+            "240": "4362abd6580383eee6d96d8f0ab21d26abad4c74f03afc619e39175a43d6fe84",
+            "480": "6319455828d9ba6d2fd79a306a4f81e2862e2a697053a5b239a48c20d69bc4be"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0008338422048836946,
+            0.001311731175519526
+          ]
+        },
+        "rotate_observed": {
+          "weights": {
+            "240": "4af9771cad4dea1f2d3e89c80c2cf381152a53c46b54e21a568c4a94781a0289",
+            "480": "188e8b9e93e1db40b1d586f256f01c62cd3b240dac5420dd80822f66106256c4"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0008359376806765795,
+            0.0010343152098357677
+          ]
+        },
+        "redistribute_aligned": {
+          "weights": {
+            "240": "af0e8017beb71077f493407c2d8b034bb2fc140051d9d79692f548b04632d6ce",
+            "480": "017f297e3374f6c552c780bf0121567e41f454f38a742eeff8911b081d8e6f3c"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.000448147882707417,
+            0.0006715955678373575
+          ]
+        },
+        "redistribute_observed": {
+          "weights": {
+            "240": "ace7970dfd1685d0e2af2bccf6d88af8a03769f761f1ea29a062e2f1393eca90",
+            "480": "5d9a1a8f420b0e9ad8caf3e488fee5522b51e9e483e9f71a8a9dbf7e75729f38"
+          },
+          "parameters": 14711,
+          "zero_offset_init": true,
+          "step4_gradient": [
+            0.0005982673610560596,
+            0.0007268622284755111
+          ]
+        }
+      },
+      "order": "b7486414bd6cfcd4d3e84e7e21b0d84c589bc23f43f5fb8f0058acaeb1cb87b6"
+    }
+  },
+  "steps": [
+    240,
+    480
+  ],
+  "physical_leads": 90720,
+  "maximum_absolute_frame_energy_error": 2.86102294921875e-06,
+  "new_native_calls": 0,
+  "independent_confirmation_opened": 0
+}

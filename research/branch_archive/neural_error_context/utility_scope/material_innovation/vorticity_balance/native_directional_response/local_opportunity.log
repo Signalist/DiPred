@@ -1,0 +1,89 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+0 measured input and nested seed checked
+0 legal numerical and measured cases assembled
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Fold 0: compared truth-assisted direction spaces on 28 measured windows
+1 measured input and nested seed checked
+1 legal numerical and measured cases assembled
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Fold 1: compared truth-assisted direction spaces on 24 measured windows
+2 measured input and nested seed checked
+2 legal numerical and measured cases assembled
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Fold 2: compared truth-assisted direction spaces on 12 measured windows
+                       arm                 reference  effect_pct  group_lo  group_hi
+   cross_block_nonnegative            issued_experts     0.47304   0.39681   0.64903
+        cross_block_signed            issued_experts     0.93163   0.86016   1.20241
+ full_response_nonnegative            issued_experts     0.76661   0.68409   1.15291
+      full_response_signed            issued_experts     1.51173   1.39695   2.14490
+motion_history_nonnegative            issued_experts     1.24886   1.05062   2.30849
+     motion_history_signed            issued_experts     2.74136   2.56399   3.60149
+         probe_nonnegative            issued_experts     1.03007   0.94998   1.30381
+    probe_plus_cross_block            issued_experts     2.76012   2.61559   3.64114
+  probe_plus_full_response            issued_experts     2.84821   2.66938   3.76322
+ probe_plus_motion_history            issued_experts     4.41308   4.12496   5.72842
+ probe_plus_signed_history            issued_experts     4.00229   3.73991   5.18017
+    probe_plus_space_shift            issued_experts     2.88514   2.69165   3.76613
+   probe_plus_stage_change            issued_experts     3.47964   3.37500   4.18188
+              probe_signed            issued_experts     1.94348   1.78671   2.63303
+ shift_history_nonnegative            issued_experts     0.96120   0.89369   1.18109
+      shift_history_signed            issued_experts     2.09302   1.96949   2.81088
+signed_history_nonnegative            issued_experts     1.01277   0.93898   1.55589
+     signed_history_signed            issued_experts     2.33308   2.08555   2.87211
+   space_shift_nonnegative            issued_experts     0.47761   0.44367   0.58249
+        space_shift_signed            issued_experts     1.06275   0.97937   1.25237
+  stage_change_nonnegative            issued_experts     0.63044   0.58976   0.65960
+       stage_change_signed            issued_experts     1.68060   1.46674   1.83291
+  within_block_nonnegative            issued_experts     1.06092   0.86540   1.37656
+       within_block_signed            issued_experts     2.09870   1.81195   2.83227
+        cross_block_signed              probe_signed    -1.03198  -1.48281  -0.84388
+      full_response_signed              probe_signed    -0.44035  -0.55628  -0.37863
+     motion_history_signed              probe_signed     0.81357   0.69467   1.09555
+      shift_history_signed              probe_signed     0.15239  -0.00592   0.37741
+     signed_history_signed              probe_signed     0.39727   0.12024   0.51985
+        space_shift_signed              probe_signed    -0.89821  -1.51750  -0.76490
+       stage_change_signed              probe_signed    -0.26804  -1.15837   0.01557
+       within_block_signed              probe_signed     0.15827  -0.02131   0.28439
+  probe_plus_full_response   probe_plus_stage_change    -0.65481  -0.82278  -0.29369
+  probe_plus_full_response    probe_plus_space_shift    -0.03810  -0.14166   0.18251
+  probe_plus_full_response probe_plus_motion_history    -1.63711  -2.11071  -1.51102
+    probe_plus_cross_block   probe_plus_stage_change    -0.74602  -0.86316  -0.44095
+    probe_plus_cross_block    probe_plus_space_shift    -0.12878  -0.26314   0.04182
+    probe_plus_cross_block probe_plus_motion_history    -1.72927  -2.25485  -1.54999
+ probe_plus_signed_history   probe_plus_stage_change     0.54082   0.31008   1.06122
+ probe_plus_signed_history    probe_plus_space_shift     1.15024   1.06830   1.49078
+ probe_plus_signed_history probe_plus_motion_history    -0.42975  -0.75241  -0.34256

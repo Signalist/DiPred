@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "score_vorticity.py", line 141, in <module>
+    score(args.output, args.scopes, args.seeds)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "score_vorticity.py", line 126, in score
+    summarize(pd.concat((raw, previous, old.assign(seed=seed)), ignore_index=True), folder, scope)
+  File "score_vorticity.py", line 73, in summarize
+    files = files.reset_index().merge(group_ids, on=keys, validate="many_to_one")
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/frame.py", line 10090, in merge
+    return merge(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 110, in merge
+    op = _MergeOperation(
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 713, in __init__
+    self._validate(validate)
+  File "/usr/local/lib/python3.8/dist-packages/pandas/core/reshape/merge.py", line 1531, in _validate
+    raise MergeError(
+pandas.errors.MergeError: Merge keys are not unique in right dataset; not a many-to-one merge

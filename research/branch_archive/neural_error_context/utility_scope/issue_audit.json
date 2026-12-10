@@ -1,0 +1,66 @@
+{
+  "joint": {
+    "warmup": 2,
+    "timing_runs": 6,
+    "ms": [
+      105.90158961713314,
+      88.2605891674757,
+      87.05389685928822,
+      86.84905245900154,
+      86.62915602326393,
+      86.58299595117569
+    ],
+    "median_ms": 86.95147465914488,
+    "archive_batch_peak_difference": 5.882233381271362e-06,
+    "archive_batch_rms_difference": 7.47354704344616e-07,
+    "fixed_same_singleton_batch_peak_difference": null,
+    "native_denoises_per_window": 4,
+    "head_params": 14287
+  },
+  "history": {
+    "warmup": 2,
+    "timing_runs": 6,
+    "ms": [
+      64.0656016767025,
+      74.87637549638748,
+      62.3284075409174,
+      55.65532296895981,
+      56.136198341846466,
+      57.36122652888298
+    ],
+    "median_ms": 59.84481703490019,
+    "archive_batch_peak_difference": 0.0,
+    "archive_batch_rms_difference": 0.0,
+    "fixed_same_singleton_batch_peak_difference": null,
+    "native_denoises_per_window": 0,
+    "head_params": 14287
+  },
+  "fixed": {
+    "warmup": 2,
+    "timing_runs": 6,
+    "ms": [
+      89.8805744946003,
+      100.83607397973537,
+      96.59669920802116,
+      128.09836491942406,
+      136.8461586534977,
+      140.11269249022007
+    ],
+    "median_ms": 114.46721944957972,
+    "archive_batch_peak_difference": 1.2565404176712036e-05,
+    "archive_batch_rms_difference": 8.127195769702666e-07,
+    "fixed_same_singleton_batch_peak_difference": 0.0,
+    "native_denoises_per_window": 4,
+    "head_params": 13832
+  },
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "history_sha": "1c4fa47893f37c8a8a2b5441e8d73cf8a2e02ec0c5395e930267babf2e43fe6f",
+  "source": {
+    "file": "10125_0.h5",
+    "origin": 0,
+    "group": "10142.0",
+    "domain": "source",
+    "modality": "real",
+    "rate": 1
+  }
+}

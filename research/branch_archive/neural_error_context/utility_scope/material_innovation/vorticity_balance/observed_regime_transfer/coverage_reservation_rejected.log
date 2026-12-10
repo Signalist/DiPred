@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "issue_broader_settings.py", line 127, in <module>
+    cases=register()
+  File "issue_broader_settings.py", line 43, in register
+    assert canon(r["file"]) not in known and r["domain"]==DOMAIN and r["modality"]=="numerical"
+AssertionError

@@ -1,0 +1,5 @@
+# Matched unconstrained field follow-up
+
+In the first source screen, the free vector head improves the numerical-cylinder strata by about 5% relative to the fixed H. The constrained signed head is strongest on the original measured source, where the magnitude and correspondence controls are near it. A history-only constrained direction cannot determine whether the free head uses a useful native cue.
+
+Add three equal-parameter free-vector refits. The first uses the projected last observed displacement and its X-only covariates. The second uses magnitude features of that native direction in both training and issue. The third scrambles signed context at the file level during training. For the magnitude arm, the neural readout receives the actual magnitude-only representation in both phases. Use the recorded zero initialization, source sampler and supervised physical loss. Repeat the four free-vector comparisons at 1,800 updates for seeds 42, 7 and 109. Keep the previous 900-update readouts and 1,800-step historical competitors as fixed reference results. Promote only after beating the deployed strong competitors with independently useful native information.

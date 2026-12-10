@@ -1,0 +1,33 @@
+                  arm             reference  checkpoint  effect_pct  group_lo  group_hi
+        native_signed        issued_experts         240    0.155857 -0.819532  0.830885
+        motion_signed        issued_experts         240   -0.030257 -0.767465  0.482130
+    mismatched_native        issued_experts         240   -0.160612 -1.085161  0.488658
+native_motion_support        issued_experts         240    0.152347 -0.825485  0.829697
+       amplitude_only        issued_experts         240    0.093936 -0.106450  0.232174
+        native_signed         motion_signed         240    0.186141 -0.133038  0.382948
+        native_signed     mismatched_native         240    0.316052  0.129169  0.370010
+        native_signed native_motion_support         240    0.003514 -0.003924  0.006721
+        native_signed        amplitude_only         240    0.061909 -0.708040  0.604727
+        native_signed                native         240   56.217345 51.417730 60.423133
+        native_signed          simple_refit         240   56.083444 51.065100 60.133993
+        native_signed         strong_direct         240   56.458368 51.466470 60.506550
+        native_signed  strong_state_history         240   41.738325 34.029222 45.311127
+        native_signed        ordinary_ridge         240   40.527557 31.506211 44.602884
+        native_signed             empirical         240   65.496327 62.798990 69.811432
+        native_signed    frozen_inverse_mse         240    1.840568  0.725140  2.716982
+        native_signed        issued_experts         480   -0.275987 -0.935041  0.645635
+        motion_signed        issued_experts         480   -0.578756 -1.052032  0.574461
+    mismatched_native        issued_experts         480   -0.716763 -1.381859  0.317448
+native_motion_support        issued_experts         480   -0.171532 -0.735412  0.655862
+       amplitude_only        issued_experts         480   -0.241882 -0.414096  0.262437
+        native_signed         motion_signed         480    0.301129  0.024716  0.448433
+        native_signed     mismatched_native         480    0.437754  0.295491  0.608503
+        native_signed native_motion_support         480   -0.104531 -0.197976  0.010991
+        native_signed        amplitude_only         480   -0.033935 -0.543373  0.499599
+        native_signed                native         480   56.029709 51.601646 60.396768
+        native_signed          simple_refit         480   55.895127 51.249441 60.106886
+        native_signed         strong_direct         480   56.271705 51.647686 60.478335
+        native_signed  strong_state_history         480   41.488114 34.194782 45.298340
+        native_signed        ordinary_ridge         480   40.272455 31.701639 44.627598
+        native_signed             empirical         480   65.348801 62.598361 69.830762
+        native_signed    frozen_inverse_mse         480    1.416136  0.620214  2.820606

@@ -1,0 +1,52 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+Fold 0 completed fixed
+Fold 0 completed cross_residual
+Fold 0 completed cross_common
+Fold 0 completed seen_residual
+Fold 0 completed seen_common
+Fold 1 completed fixed
+Fold 1 completed cross_residual
+Fold 1 completed cross_common
+Fold 1 completed seen_residual
+Fold 1 completed seen_common
+Fold 2 completed fixed
+Fold 2 completed cross_residual
+Fold 2 completed cross_common
+Fold 2 completed seen_residual
+Fold 2 completed seen_common
+   panel            arm        replacement  relative_movement  head_anchor_projection  replacement_gain_pct  center_gain_pct
+expanded   cross_common      measured_mean                NaN                     NaN              0.000000        -6.065480
+expanded   cross_common measured_zero_mean            0.09826                -0.03721             -0.026380        -6.093170
+expanded   cross_common        strict_full            0.17518                -0.11965             -5.179250       -11.564530
+expanded cross_residual      measured_mean                NaN                     NaN              0.000000        -7.307830
+expanded cross_residual measured_zero_mean            0.90436                -0.19679             -0.251320        -7.569690
+expanded cross_residual        strict_full            0.64370                -0.59749            -13.261330       -21.531651
+expanded          fixed      measured_mean                NaN                     NaN              0.000000        -8.240960
+expanded          fixed measured_zero_mean            0.08150                 0.00196             -0.080530        -8.327980
+expanded          fixed        strict_full            0.15097                 0.01083              0.973850        -7.189060
+expanded    seen_common      measured_mean                NaN                     NaN              0.000000        -9.531490
+expanded    seen_common measured_zero_mean            0.11668                 0.02815             -0.044700        -9.580490
+expanded    seen_common        strict_full            0.22732                 0.10180              2.333280        -6.955800
+expanded  seen_residual      measured_mean                NaN                     NaN              0.000000        -7.659150
+expanded  seen_residual measured_zero_mean            0.98503                -0.01758             -0.448850        -8.131930
+expanded  seen_residual        strict_full            0.95932                -0.04886            -22.992620       -32.212669
+     old   cross_common      measured_mean                NaN                     NaN              0.000000        -0.625800
+     old   cross_common measured_zero_mean            0.10875                -0.04465              0.016080        -0.610580
+     old   cross_common        strict_full            0.18838                -0.13053             -4.887090        -5.536170
+     old cross_residual      measured_mean                NaN                     NaN              0.000000        -1.859780
+     old cross_residual measured_zero_mean            0.88602                -0.20900             -0.513040        -2.383730
+     old cross_residual        strict_full            0.65692                -0.63250            -18.090170       -20.350031
+     old          fixed      measured_mean                NaN                     NaN              0.000000        -1.966980
+     old          fixed measured_zero_mean            0.07506                -0.00771             -0.053300        -2.020950
+     old          fixed        strict_full            0.13366                -0.00177             -0.328970        -2.302500
+     old    seen_common      measured_mean                NaN                     NaN              0.000000        -1.837680
+     old    seen_common measured_zero_mean            0.11044                 0.02784             -0.060210        -1.898330
+     old    seen_common        strict_full            0.22611                 0.10698             -0.568310        -2.436270
+     old  seen_residual      measured_mean                NaN                     NaN              0.000000        -2.322290
+     old  seen_residual measured_zero_mean            0.97761                -0.02634             -0.889620        -3.230950
+     old  seen_residual        strict_full            0.94086                -0.06915            -41.784851       -45.305698

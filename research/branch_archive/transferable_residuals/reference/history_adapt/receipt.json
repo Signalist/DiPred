@@ -1,0 +1,53 @@
+{
+  "runs": 28,
+  "optimizer_updates": 46600,
+  "training_windows": 899,
+  "source_validation_windows": 60,
+  "training_files": 31,
+  "source_validation_files": 15,
+  "backbone_calls_per_history_forecast": 0,
+  "targets_at_issue": 0,
+  "datasets_queried": [
+    "fit",
+    "source_selection",
+    "development",
+    "historical",
+    "confirm (used)",
+    "reserve (used)",
+    "foil (used)"
+  ],
+  "file_counts_by_domain": {
+    "development": 12,
+    "historical": 12,
+    "source_selection": 15,
+    "controlled_cylinder": 20,
+    "cylinder": 23,
+    "foil": 19,
+    "fsi": 9
+  },
+  "outputs": {
+    "source_freeze.json": "c8a5698b2c1ada31e28a204c402f8c8b472c1f690edcb814de0993956d7ec959",
+    "micro.json": "d02795d0c2b9006c1eaa065c90ca3db554bbffefdb5e6cc6f502fc1f05d07b86",
+    "verify.json": "319e32d035dcbe854392c817ebe1c08296493450e67481419710c7f45813752c",
+    "source_pairs.csv": "4024a47e91e99de95ca7c9527a26fa3842738b8bcc1cc86c1007276f42c0021d",
+    "used_pairs.csv": "324c938091a5d5e1378d9f162f2fa74659da6a45fb6f395c7893b8ce7bc18dd9",
+    "runs.csv": "e628527a7c0e620e683abda019dcb5021a10ec1601b32318d37a4e0c8184f0f5",
+    "timings.csv": "f903c0406d17ff57dfa3b65b7c1754ce1fc4ae630bbdca6a6b978aba6890a5b9",
+    "reliability_by_domain.csv": "1fc3cbc3f694816cbdcfe2607afb673ce341d8fd5d092ff560db5b55205fbd46",
+    "curves.csv": "4c688577f0631f12a42db8f521b51679739aea2fc87b8506dcd44ef944f74752",
+    "source_windows.csv.gz": "3db7d6c1b35ae6e40f765eb3422e455e3aef9919603a9b28963a834d56a0d55a",
+    "used_windows.csv.gz": "8c94ca44bea5610b624537830e627b2001f654af67b89874f526d4cb69be6ae0",
+    "source_leads.csv.gz": "645fbdea5f13fbec13030e27121687b42f69c8bef04cb13ae7e2afcaf3c34d66",
+    "used_leads.csv.gz": "97ecf06c3c58c7f652f33636d35ec7f39552dffdf4da76464a6db3b24c3e7e17",
+    "parts_freeze.json": "4074020f85c0727268e7abbb1274883ea3f8060331974b848a1c0649e250dcff",
+    "parts_source_pairs.csv": "4c4950860bed22f8c22579562dc753322a2c66ed3626c9a79f8637231726082f",
+    "parts_used_pairs.csv": "57a5f7abf663ad99f94d1e7d551022526c20074e1ac895e2a5b7723e08768a9d",
+    "parts_used_windows.csv.gz": "2259d3fa6e7744cd6d0a9790667ea1edf6f9c3254db6a1a199dfdbf54c99fcfd",
+    "parts_used_leads.csv.gz": "1c8b08644e00c9f04e9a4f1ab2b7a393c1975adc5d90ff585c5d6afe0ce59154",
+    "parts_source_windows.csv.gz": "d012719f8cef3c5c5a885f86888bb831f54e69283ec652c65eac2809da664a49",
+    "parts_source_leads.csv.gz": "d232bd6bd0e5ec28adf87350e133f79daeceb8dcc00fec2e811588e771485a7a",
+    "infer.py": "d39299be5b18ac496311da46d7ba07d28405297e862d7e7b2ec8f2bacd9e7c2b",
+    "readout_parts.py": "63b724943d7a74eb8726732a3c504054211796b4da9771e04986545b65d08ae1",
+    "score_parts.py": "2cd3b4570f55b6fe52d7c2d1698300911d6177138b00e9579f633ce530d7031b"
+  }
+}

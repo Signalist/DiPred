@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "competence_probe.py", line 164, in <module>
+    main()
+  File "competence_probe.py", line 146, in main
+    model, initial = train(H)
+  File "/usr/local/lib/python3.8/dist-packages/torch/autograd/grad_mode.py", line 34, in decorate_context
+    return func(*args, **kwargs)
+  File "competence_probe.py", line 79, in train
+    A, b = (F.T @ (F * dx)).double(), (F.T @ dy).double().squeeze(-1)
+RuntimeError: expected scalar type Float but found Double

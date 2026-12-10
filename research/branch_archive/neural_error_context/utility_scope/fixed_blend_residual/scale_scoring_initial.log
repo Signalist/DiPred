@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "calibrate_refinement_action.py", line 130, in <module>
+    score(tuple(opts.seeds))
+  File "calibrate_refinement_action.py", line 100, in score
+    batch.append(ordinary[ordinary.checkpoint.eq(144)&ordinary.arm.isin((BASE,COMPARISON_BASE))])
+NameError: name 'COMPARISON_BASE' is not defined

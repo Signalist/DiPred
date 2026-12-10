@@ -1,0 +1,33 @@
+{
+  "model_binding": "348d8f7a400c69de7c5717994f4edcf6a882c86020bed89ca5b323561f1d64fb",
+  "originals_registered": 10,
+  "unique_after_rule": 10,
+  "whole_frames_checked": 2000,
+  "complete_pair_distances": 45,
+  "max_pair_shared_distinct_projected": 1,
+  "max_shared_older_file": 0,
+  "min_pair_relative_rms_full": 1.0171483939894668,
+  "other_phase_distinct_frames": {
+    "source/fit": 26908,
+    "source/source_selection": 2400,
+    "source/development": 1920,
+    "source/historical": 1920,
+    "legacy": 1920,
+    "confirm": 2160,
+    "reserve": 2000,
+    "foil": 1520,
+    "settings": 2800,
+    "paired": 4480,
+    "v5/sim_fit": 33120,
+    "v5/sim_validation": 7200,
+    "v5/confirmation": 10620,
+    "v5/replication": 9000,
+    "shear/confirmation": 1200,
+    "shear/replication": 1162,
+    "seoul": 320
+  },
+  "distinct_prior_frames": 110418,
+  "rule": "At least five distinct equal two-component complete projected velocity fields shared with an earlier file; give priority to parent registration order. Distances over all times reported descriptively, independently of scores.",
+  "unopened_test_files": 25,
+  "unopened_other_members_per_selected": 4
+}

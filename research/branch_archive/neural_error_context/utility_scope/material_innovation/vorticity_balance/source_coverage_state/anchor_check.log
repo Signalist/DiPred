@@ -1,0 +1,39 @@
+/usr/local/lib/python3.8/dist-packages/torch/storage.py:315: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.
+  warnings.warn(message, UserWarning)
+       anchor split                        domain      reference  step  rate      mse
+native_direct  held numerical_controlled_cylinder  native_direct   450     1 0.005138
+native_direct  held numerical_controlled_cylinder  native_direct   450     2 0.008750
+native_direct  held numerical_controlled_cylinder  native_direct   900     1 0.004139
+native_direct  held numerical_controlled_cylinder  native_direct   900     2 0.006949
+native_direct  held numerical_controlled_cylinder ordinary_logit   450     1 0.003719
+native_direct  held numerical_controlled_cylinder ordinary_logit   450     2 0.004739
+native_direct  held numerical_controlled_cylinder ordinary_logit   900     1 0.003719
+native_direct  held numerical_controlled_cylinder ordinary_logit   900     2 0.004739
+native_direct  held            numerical_cylinder  native_direct   450     1 0.002248
+native_direct  held            numerical_cylinder  native_direct   450     2 0.003933
+native_direct  held            numerical_cylinder  native_direct   900     1 0.001319
+native_direct  held            numerical_cylinder  native_direct   900     2 0.002703
+native_direct  held            numerical_cylinder ordinary_logit   450     1 0.000856
+native_direct  held            numerical_cylinder ordinary_logit   450     2 0.000954
+native_direct  held            numerical_cylinder ordinary_logit   900     1 0.000856
+native_direct  held            numerical_cylinder ordinary_logit   900     2 0.000954
+native_direct  held                numerical_foil  native_direct   450     1 0.000608
+native_direct  held                numerical_foil  native_direct   450     2 0.000676
+native_direct  held                numerical_foil  native_direct   900     1 0.000549
+native_direct  held                numerical_foil  native_direct   900     2 0.000631
+native_direct  held                numerical_foil ordinary_logit   450     1 0.000347
+native_direct  held                numerical_foil ordinary_logit   450     2 0.000409
+native_direct  held                numerical_foil ordinary_logit   900     1 0.000347
+native_direct  held                numerical_foil ordinary_logit   900     2 0.000409
+native_direct  held                 numerical_fsi  native_direct   450     1 0.000823
+native_direct  held                 numerical_fsi  native_direct   450     2 0.001462
+native_direct  held                 numerical_fsi  native_direct   900     1 0.000586
+native_direct  held                 numerical_fsi  native_direct   900     2 0.001150
+native_direct  held                 numerical_fsi ordinary_logit   450     1 0.000178
+native_direct  held                 numerical_fsi ordinary_logit   450     2 0.000801
+native_direct  held                 numerical_fsi ordinary_logit   900     1 0.000178
+native_direct  held                 numerical_fsi ordinary_logit   900     2 0.000801
+native_direct  held                        source  native_direct   450     1 0.000149
+native_direct  held                        source  native_direct   900     1 0.000147
+native_direct  held                        source ordinary_logit   450     1 0.000124
+native_direct  held                        source ordinary_logit   900     1 0.000124

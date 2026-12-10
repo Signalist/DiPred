@@ -1,0 +1,306 @@
+{
+  "code": "a0ba3c25c9a20422d963528edebd77ac64b54370e9dadf6026b188c9dcc1f60b",
+  "ledger": "1f526e2c2b10d3ca38b0a9fc18adb3d5b14d0afea579d93bbcb7caccc227e555",
+  "scopes": [
+    {
+      "inner_held_group": 3562,
+      "inner_training_files": [
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "6281_0.9.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "inner_training_windows": 28,
+      "out_of_fit_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5"
+      ],
+      "out_of_fit_windows": 8,
+      "outer_fold": 0,
+      "outer_held_groups": [
+        1781,
+        9000
+      ]
+    },
+    {
+      "inner_held_group": 4406,
+      "inner_training_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "6281_0.9.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "inner_training_windows": 28,
+      "out_of_fit_files": [
+        "4406_0.7.h5",
+        "4406_0.8.h5"
+      ],
+      "out_of_fit_windows": 8,
+      "outer_fold": 0,
+      "outer_held_groups": [
+        1781,
+        9000
+      ]
+    },
+    {
+      "inner_held_group": 6281,
+      "inner_training_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "inner_training_windows": 32,
+      "out_of_fit_files": [
+        "6281_0.9.h5"
+      ],
+      "out_of_fit_windows": 4,
+      "outer_fold": 0,
+      "outer_held_groups": [
+        1781,
+        9000
+      ]
+    },
+    {
+      "inner_held_group": 8062,
+      "inner_training_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "6281_0.9.h5"
+      ],
+      "inner_training_windows": 20,
+      "out_of_fit_files": [
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "out_of_fit_windows": 16,
+      "outer_fold": 0,
+      "outer_held_groups": [
+        1781,
+        9000
+      ]
+    },
+    {
+      "inner_held_group": 1781,
+      "inner_training_files": [
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "6281_0.9.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 28,
+      "out_of_fit_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5"
+      ],
+      "out_of_fit_windows": 12,
+      "outer_fold": 1,
+      "outer_held_groups": [
+        3562,
+        8062
+      ]
+    },
+    {
+      "inner_held_group": 4406,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "6281_0.9.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 32,
+      "out_of_fit_files": [
+        "4406_0.7.h5",
+        "4406_0.8.h5"
+      ],
+      "out_of_fit_windows": 8,
+      "outer_fold": 1,
+      "outer_held_groups": [
+        3562,
+        8062
+      ]
+    },
+    {
+      "inner_held_group": 6281,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 36,
+      "out_of_fit_files": [
+        "6281_0.9.h5"
+      ],
+      "out_of_fit_windows": 4,
+      "outer_fold": 1,
+      "outer_held_groups": [
+        3562,
+        8062
+      ]
+    },
+    {
+      "inner_held_group": 9000,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "4406_0.7.h5",
+        "4406_0.8.h5",
+        "6281_0.9.h5"
+      ],
+      "inner_training_windows": 24,
+      "out_of_fit_files": [
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "out_of_fit_windows": 16,
+      "outer_fold": 1,
+      "outer_held_groups": [
+        3562,
+        8062
+      ]
+    },
+    {
+      "inner_held_group": 1781,
+      "inner_training_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 40,
+      "out_of_fit_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5"
+      ],
+      "out_of_fit_windows": 12,
+      "outer_fold": 2,
+      "outer_held_groups": [
+        4406,
+        6281
+      ]
+    },
+    {
+      "inner_held_group": 3562,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 44,
+      "out_of_fit_files": [
+        "3562_0.9.h5",
+        "3562_1.0.h5"
+      ],
+      "out_of_fit_windows": 8,
+      "outer_fold": 2,
+      "outer_held_groups": [
+        4406,
+        6281
+      ]
+    },
+    {
+      "inner_held_group": 8062,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "inner_training_windows": 36,
+      "out_of_fit_files": [
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "out_of_fit_windows": 16,
+      "outer_fold": 2,
+      "outer_held_groups": [
+        4406,
+        6281
+      ]
+    },
+    {
+      "inner_held_group": 9000,
+      "inner_training_files": [
+        "1781_0.6.h5",
+        "1781_0.9.h5",
+        "1781_1.0.h5",
+        "3562_0.9.h5",
+        "3562_1.0.h5",
+        "8062_0.7.h5",
+        "8062_0.9.h5",
+        "8062_1.0.h5",
+        "8062_1.3.h5"
+      ],
+      "inner_training_windows": 36,
+      "out_of_fit_files": [
+        "9000_0.9.h5",
+        "9000_1.1.h5",
+        "9000_1.2.h5",
+        "9000_1.3.h5"
+      ],
+      "out_of_fit_windows": 16,
+      "outer_fold": 2,
+      "outer_held_groups": [
+        4406,
+        6281
+      ]
+    }
+  ],
+  "source": "045ad34b809ca0aaba006fc8cdd6a20667e3d907dfdb7db152dbfb02b186f9a2",
+  "stage": "registered before inner anchor fitting",
+  "target_reads": 0,
+  "test_signals": "all previously used, no independent reserve"
+}

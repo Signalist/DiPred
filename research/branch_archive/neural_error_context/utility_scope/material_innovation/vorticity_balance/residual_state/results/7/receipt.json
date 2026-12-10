@@ -1,0 +1,122 @@
+{
+  "code": "20a493ba68509d9beb1d8bc3785cb2a00a76b481e0745a479e9e20c8969decee",
+  "model": "1b729a26706157b678a9063d39832d4d810d193326aeba5bdd75fdf0e3ebd720",
+  "archive": "69b1c3e8edcf133568a96f2d0d40ca563919a8a1788455c700cdec13f63edd5d",
+  "seed": 7,
+  "fit_windows": 224,
+  "fit_files": 28,
+  "batches_sha": "f26b32d951c44e35dc3ef2ad1caab931fead26dce857a0cb810c316757a59ccd",
+  "batch_size": 8,
+  "scale": {
+    "1": 0.0015560515457764268,
+    "2": 0.002290354808792472
+  },
+  "snapshots": [
+    360,
+    600
+  ],
+  "heads": {
+    "native_k1": {
+      "weights": {
+        "360": "3a1d4cb158e20f7a7c38b279fb462bdf2fae4dc133884e44a49c368b648ba8f0",
+        "600": "d77c1d956b8122ba72740dc763c03ee39859105405666e1365cbf08cce8ce4d1"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 7.036490387690719e-06,
+        "initial_grad": 7.871888669797045e-07,
+        "input_grad": 0.0017808818956837058
+      },
+      "train_seconds": 9.63417711481452
+    },
+    "native_k4": {
+      "weights": {
+        "360": "cb94870e927ff649fa193630911475bd3fa05a4e33b68aa9c1752b314d3f0f44",
+        "600": "72a1b488c68f63b6d6715c563e3b608fd98726e4b7c6dea07c69d8428b58bc32"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 7.019162694632541e-06,
+        "initial_grad": 1.6522766372872866e-06,
+        "input_grad": 0.0017779598711058497
+      },
+      "train_seconds": 8.999701362103224
+    },
+    "parallel": {
+      "weights": {
+        "360": "2ab5697a5e8cc6559ba0831151a863b05e095bd960a825edfa0071b71302ba77",
+        "600": "f5a6048fc56f9b266c28b931f289aa4e8c933ae1f269331e09013f315722cc87"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 6.539263722515898e-06,
+        "initial_grad": 2.471947118465323e-05,
+        "input_grad": 0.001888104248791933
+      },
+      "train_seconds": 6.5776538252830505
+    },
+    "shifted_hindcast": {
+      "weights": {
+        "360": "6cf3705d6d9141de0945d8e59978589ff2ff69f7789d511dfa71ea45294b49c3",
+        "600": "cb080fa7e54b68e80a12202e4f9d1ff5eaf8683aed64befd4e7a5b3515440f62"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 8.701796105015092e-06,
+        "initial_grad": 1.7140447425845196e-06,
+        "input_grad": 0.0023886782582849264
+      },
+      "train_seconds": 10.318267421796918
+    },
+    "motion_support": {
+      "weights": {
+        "360": "b00535993061dd9427dcea96c0be7fa365524ae7bd482ee8e2194bfdac44ef24",
+        "600": "28bb34ddbeda0bf94ccad75a0eed80cdaa2795e917d5bd4180762052ac000684"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 7.529235062975204e-06,
+        "initial_grad": 1.4225222457753262e-06,
+        "input_grad": 0.0017271805554628372
+      },
+      "train_seconds": 8.83630158379674
+    },
+    "history_query": {
+      "weights": {
+        "360": "d0623ddf19c3f55e9259a9f29f1ab63ce4cd9d7cc062b48d923a3215d989f6e2",
+        "600": "d8707895777d6d8495ae347aeca26b76579e003c5daae4ecd8300f8de5b4e5b7"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 8.188714673451614e-06,
+        "initial_grad": 1.3580798849943676e-06,
+        "input_grad": 0.0016961941728368402
+      },
+      "train_seconds": 10.378404444083571
+    },
+    "history_only": {
+      "weights": {
+        "360": "5664c2e97016d595df947f6262b549d1404d4f60906032852c5099012c2ef2dd",
+        "600": "ee52dbea3e61f9ea23b0086433fc08c3f909915fa8719df158f66813f4c57855"
+      },
+      "params": 29918,
+      "zero_start": true,
+      "step4_gradient": {
+        "state_grad": 1.071077713277191e-05,
+        "initial_grad": 1.1911104138562223e-06,
+        "input_grad": 0.002145907375961542
+      },
+      "train_seconds": 8.901680557057261
+    }
+  },
+  "native_calls_fit_or_eval": 0,
+  "independent_confirmation_opened": 0,
+  "physical_leads": 70560,
+  "clock_leads": 35280
+}
