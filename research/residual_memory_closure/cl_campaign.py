@@ -162,7 +162,7 @@ def combination(checkpoints, steps):
     print("Combination receipt",evidence,flush=True)
     if arm is not None:
         for seed in SEEDS:
-            fit=torch.load(CACHE/f"fit-B-{seed}.pt",map_location="cpu")
+            fit=torch.load(CACHE/f"shared-fit-B-{seed}.pt",map_location="cpu")
             checkpoints.append(train(arm,seed,"closed",steps,fit))
     return checkpoints
 
@@ -171,7 +171,9 @@ def history_scores(checkpoints):
     selection = json.loads(LOCK.read_text())
     selected = [Arm(**v) for v in selection["selected"].values()]
     # Mechanism checks always include the priority conditional and cross-window hypotheses.
-    diagnosed = [a for a in selected if a.method in ("conditional","cross-window")]
+    diagnosed = [a for a in selected if a.method in ("conditional","cross-window") or
+                 any(r["arm"]==asdict(a) and min(r["per_seed"])>0
+                     for r in selection["calibration_ranking"][a.method])]
     all_configs = {path:torch.load(path,map_location="cpu")["config"] for path in checkpoints}
     for seed in SEEDS:
         for baseline in BASELINES:
@@ -195,7 +197,7 @@ def infinite_horizon(checkpoints, lock):
     selected = json.loads(lock.read_text())["selected"]
     valid = [Arm(**a) for a in selected.values()]
     valid.extend(Arm("no-cl",a.features,0) for a in tuple(valid))
-    valid.extend(Arm(**{**a,"random":True}) for a in (Arm(**v) for v in selected.values()))
+    valid.extend(Arm(**{**config,"random":True}) for config in selected.values())
     primary = set(valid+fixed_controls())
     for seed in SEEDS:
         for baseline in ("Backbone","SimpleRes"):
@@ -227,7 +229,7 @@ def regime_holdout(steps, selected=False):
     else:
         winner=Arm("regime")
     for seed in SEEDS:
-        data=torch.load(wait_for(CACHE/f"fit-B-{seed}.pt"),map_location="cpu")
+        data=torch.load(wait_for(CACHE/f"shared-fit-B-{seed}.pt"),map_location="cpu")
         # Both Re groups are chosen by the count of eligible fit trajectories, before scoring.
         groups={}
         for r in data["meta"]:
@@ -243,8 +245,8 @@ def regime_holdout(steps, selected=False):
 def diffusion_controls(steps):
     checkpoints=[]
     for seed in SEEDS:
-        data=torch.load(wait_for(CACHE/f"fit-B-{seed}.pt"),map_location="cpu")
-        for f in ("XPFcontrol","XPF"):
+        data=torch.load(wait_for(CACHE/f"shared-fit-B-{seed}.pt"),map_location="cpu")
+        for f in ("X","XP","XPFcontrol","XPF"):
             for a in (Arm("no-cl",f,0),Arm("diffusion",f)):
                 checkpoints.append(train(a,seed,"closed",steps,data))
     wait_for(LOCK)

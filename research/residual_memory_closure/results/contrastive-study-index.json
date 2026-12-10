@@ -1,0 +1,1869 @@
+{
+  "format": "ordered independently readable XZ-compressed CSV shards",
+  "rows": 71234510,
+  "parts": [
+    {
+      "file": "contrastive-study.part-001.csv.xz",
+      "rows": 2000000,
+      "bytes": 23748312,
+      "sha256": "e4a6d7bc114ec892e7ded3b18c4e4f90214ff94d199b1bfc7f5390c366dee12f",
+      "contains": {
+        "stage": [
+          "baseline",
+          "closed",
+          "legacy-feature",
+          "reproduction",
+          "scale-diagnostic",
+          "screen",
+          "shared-screen",
+          "source-cache",
+          "st-coarse",
+          "superseded"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "fit",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "source_calibration_coarse",
+          "source_calibration_screen",
+          "test",
+          "training",
+          "validation"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "Backbone-109",
+          "Backbone-42",
+          "Backbone-7",
+          "closed-10125-no-cl-XP-default-0-000-109",
+          "closed-10125-no-cl-XP-default-0-000-42",
+          "closed-10125-no-cl-XP-default-0-000-7",
+          "closed-10125-regime-XP-default-0.05-000-109",
+          "closed-10125-regime-XP-default-0.05-000-42",
+          "closed-10125-regime-XP-default-0.05-000-7",
+          "closed-10125-regime-XP-default-0.05-001-109",
+          "closed-10125-regime-XP-default-0.05-001-42",
+          "closed-10125-regime-XP-default-0.05-001-7",
+          "closed-10125-regime-XP-split-0.05-000-109",
+          "closed-10125-regime-XP-split-0.05-000-42",
+          "closed-10125-regime-XP-split-0.05-000-7",
+          "closed-10125-regime-XP-split-0.05-001-109",
+          "closed-10125-regime-XP-split-0.05-001-42",
+          "closed-10125-regime-XP-split-0.05-001-7",
+          "closed-8850-no-cl-XP-default-0-000-109",
+          "closed-8850-no-cl-XP-default-0-000-42",
+          "closed-8850-no-cl-XP-default-0-000-7",
+          "closed-8850-regime-XP-default-0.05-000-109",
+          "closed-8850-regime-XP-default-0.05-000-42",
+          "closed-8850-regime-XP-default-0.05-000-7",
+          "closed-8850-regime-XP-default-0.05-001-109",
+          "closed-8850-regime-XP-default-0.05-001-42",
+          "closed-8850-regime-XP-default-0.05-001-7",
+          "closed-8850-regime-XP-split-0.05-000-109",
+          "closed-8850-regime-XP-split-0.05-000-42",
+          "closed-8850-regime-XP-split-0.05-000-7",
+          "closed-8850-regime-XP-split-0.05-001-109",
+          "closed-8850-regime-XP-split-0.05-001-42",
+          "closed-8850-regime-XP-split-0.05-001-7",
+          "closed-fit-conditional-XP-continuous-0.05-000-109",
+          "closed-fit-conditional-XP-continuous-0.05-000-42",
+          "closed-fit-conditional-XP-continuous-0.05-000-7",
+          "closed-fit-conditional-XP-continuous-0.05-001-109",
+          "closed-fit-conditional-XP-continuous-0.05-001-42",
+          "closed-fit-conditional-XP-continuous-0.05-001-7",
+          "closed-fit-conditional-XP-supcon-0.05-000-42",
+          "closed-fit-conditional-XP-supcon-0.05-001-42",
+          "closed-fit-cross-window-XP-default-0.05-010-109",
+          "closed-fit-cross-window-XP-default-0.05-010-42",
+          "closed-fit-cross-window-XP-default-0.05-010-7",
+          "closed-fit-cross-window-XP-default-0.05-100-109",
+          "closed-fit-cross-window-XP-default-0.05-100-42",
+          "closed-fit-cross-window-XP-default-0.05-100-7",
+          "closed-fit-cross-window-XP-default-0.05-101-109",
+          "closed-fit-cross-window-XP-default-0.05-101-42",
+          "closed-fit-cross-window-XP-default-0.05-101-7",
+          "closed-fit-cross-window-XP-default-0.05-110-109",
+          "closed-fit-cross-window-XP-default-0.05-110-42",
+          "closed-fit-cross-window-XP-default-0.05-110-7",
+          "closed-fit-diffusion-X-default-0.05-000-109",
+          "closed-fit-diffusion-X-default-0.05-000-42",
+          "closed-fit-diffusion-X-default-0.05-000-7",
+          "closed-fit-diffusion-XP-default-0.05-000-109",
+          "closed-fit-diffusion-XP-default-0.05-000-42",
+          "closed-fit-diffusion-XP-default-0.05-000-7",
+          "closed-fit-diffusion-XPF-default-0.05-000-109",
+          "closed-fit-diffusion-XPF-default-0.05-000-42",
+          "closed-fit-diffusion-XPF-default-0.05-000-7",
+          "closed-fit-diffusion-XPF2-default-0.05-000-109",
+          "closed-fit-diffusion-XPF2-default-0.05-000-42",
+          "closed-fit-diffusion-XPF2-default-0.05-000-7",
+          "closed-fit-diffusion-XPF2-default-0.05-001-109",
+          "closed-fit-diffusion-XPF2-default-0.05-001-42",
+          "closed-fit-diffusion-XPF2-default-0.05-001-7",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-109",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-42",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-7",
+          "closed-fit-gram-XP-default-0.005-000-109",
+          "closed-fit-gram-XP-default-0.005-000-42",
+          "closed-fit-gram-XP-default-0.005-000-7",
+          "closed-fit-gram-XP-default-0.2-000-42",
+          "closed-fit-gram-XP-default-0.2-001-42",
+          "closed-fit-gram-XP-default-0.5-000-109",
+          "closed-fit-gram-XP-default-0.5-000-42",
+          "closed-fit-gram-XP-default-0.5-000-7",
+          "closed-fit-gram-XP-default-5-000-109",
+          "closed-fit-gram-XP-default-5-000-42",
+          "closed-fit-gram-XP-default-5-000-7",
+          "closed-fit-gram-XP-default-50-000-109",
+          "closed-fit-gram-XP-default-50-000-42",
+          "closed-fit-gram-XP-default-50-000-7",
+          "closed-fit-gram-XP-dynamic-0.05-000-109",
+          "closed-fit-gram-XP-dynamic-0.05-000-42",
+          "closed-fit-gram-XP-dynamic-0.05-000-7",
+          "closed-fit-gram-XP-dynamic-0.05-001-109",
+          "closed-fit-gram-XP-dynamic-0.05-001-42",
+          "closed-fit-gram-XP-dynamic-0.05-001-7",
+          "closed-fit-no-cl-X-default-0-000-109",
+          "closed-fit-no-cl-X-default-0-000-42",
+          "closed-fit-no-cl-X-default-0-000-7",
+          "closed-fit-no-cl-XP-default-0-000-109",
+          "closed-fit-no-cl-XP-default-0-000-42",
+          "closed-fit-no-cl-XP-default-0-000-7",
+          "closed-fit-no-cl-XPF-default-0-000-109",
+          "closed-fit-no-cl-XPF-default-0-000-42",
+          "closed-fit-no-cl-XPF-default-0-000-7",
+          "closed-fit-no-cl-XPF2-default-0-000-109",
+          "closed-fit-no-cl-XPF2-default-0-000-42",
+          "closed-fit-no-cl-XPF2-default-0-000-7",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-109",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-42",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-7",
+          "closed-fit-regime-XP-split-0.05-000-109",
+          "closed-fit-regime-XP-split-0.05-000-42",
+          "closed-fit-regime-XP-split-0.05-000-7",
+          "closed-fit-regime-XP-split-0.05-001-109",
+          "closed-fit-regime-XP-split-0.05-001-42",
+          "closed-fit-regime-XP-split-0.05-001-7",
+          "closed-fit-spacetime-XP-joint-0.05-000-109",
+          "closed-fit-spacetime-XP-joint-0.05-000-42",
+          "closed-fit-spacetime-XP-joint-0.05-000-7",
+          "closed-fit-spacetime-XP-spatial-0.05-000-109",
+          "closed-fit-spacetime-XP-spatial-0.05-000-42",
+          "closed-fit-spacetime-XP-spatial-0.05-000-7",
+          "closed-fit-spacetime-XP-temporal-0.05-000-109",
+          "closed-fit-spacetime-XP-temporal-0.05-000-42",
+          "closed-fit-spacetime-XP-temporal-0.05-000-7",
+          "gram-target-scale-0.002-109",
+          "gram-target-scale-0.002-42",
+          "gram-target-scale-0.002-7",
+          "gram-target-scale-0.02-109",
+          "gram-target-scale-0.02-42",
+          "gram-target-scale-0.02-7",
+          "gram-target-scale-0.2-109",
+          "gram-target-scale-0.2-42",
+          "gram-target-scale-0.2-7",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-109",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-42",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-7",
+          "legacy-feature-closed-fit-diffusion-XPF3-default-0.05-000-42",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-109",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-42",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF-default-0.05-000-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF-default-0.05-000-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF-default-0.05-001-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF-default-0.05-001-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF0-default-0.05-000-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF0-default-0.05-000-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF1-default-0.05-000-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF1-default-0.05-000-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF2-default-0.05-000-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF2-default-0.05-000-7",
+          "legacy-feature-shared-screen-fit-diffusion-XPF3-default-0.05-000-42",
+          "legacy-feature-shared-screen-fit-diffusion-XPF3-default-0.05-000-7",
+          "legacy-feature-shared-screen-fit-no-cl-XPF-default-0-000-109",
+          "legacy-feature-shared-screen-fit-no-cl-XPF-default-0-000-42",
+          "legacy-feature-shared-screen-fit-no-cl-XPF-default-0-000-7",
+          "legacy-feature-shared-screen-fit-no-cl-XPF0-default-0-000-109",
+          "legacy-feature-shared-screen-fit-no-cl-XPF0-default-0-000-42",
+          "legacy-feature-shared-screen-fit-no-cl-XPF0-default-0-000-7",
+          "legacy-feature-shared-screen-fit-no-cl-XPF1-default-0-000-109",
+          "legacy-feature-shared-screen-fit-no-cl-XPF1-default-0-000-42",
+          "legacy-feature-shared-screen-fit-no-cl-XPF1-default-0-000-7",
+          "legacy-feature-shared-screen-fit-no-cl-XPF2-default-0-000-109",
+          "legacy-feature-shared-screen-fit-no-cl-XPF2-default-0-000-42",
+          "legacy-feature-shared-screen-fit-no-cl-XPF2-default-0-000-7",
+          "legacy-feature-shared-screen-fit-no-cl-XPF3-default-0-000-109",
+          "legacy-feature-shared-screen-fit-no-cl-XPF3-default-0-000-42",
+          "legacy-feature-shared-screen-fit-no-cl-XPF3-default-0-000-7",
+          "reproduction-historical-local-0-0-109",
+          "reproduction-historical-local-0-0-42",
+          "reproduction-historical-local-0-0-7",
+          "reproduction-historical-local-0.005-0-109",
+          "reproduction-historical-local-0.005-0-42",
+          "reproduction-historical-local-0.005-0-7",
+          "reproduction-historical-local-0.05-0-109",
+          "reproduction-historical-local-0.05-0-42",
+          "reproduction-historical-local-0.05-0-7",
+          "reproduction-historical-local-0.05-1-109",
+          "reproduction-historical-local-0.05-1-42",
+          "reproduction-historical-local-0.05-1-7",
+          "reproduction-historical-local-0.2-0-109",
+          "reproduction-historical-local-0.2-0-42",
+          "reproduction-historical-local-0.2-0-7",
+          "reproduction-historical-state-0-0-109",
+          "reproduction-historical-state-0-0-42",
+          "reproduction-historical-state-0-0-7",
+          "reproduction-historical-state-0.05-0-109",
+          "reproduction-historical-state-0.05-0-42",
+          "reproduction-historical-state-0.05-0-7",
+          "screen-fit-conditional-XP-align-0.05-000-109",
+          "screen-fit-conditional-XP-align-0.05-000-42",
+          "screen-fit-conditional-XP-align-0.05-000-7",
+          "screen-fit-conditional-XP-continuous-0.05-000-109",
+          "screen-fit-conditional-XP-continuous-0.05-000-42",
+          "screen-fit-conditional-XP-continuous-0.05-000-7",
+          "screen-fit-conditional-XP-default-0.05-000-109",
+          "screen-fit-conditional-XP-default-0.05-000-42",
+          "screen-fit-conditional-XP-default-0.05-000-7",
+          "screen-fit-conditional-XP-default-0.05-001-109",
+          "screen-fit-conditional-XP-default-0.05-001-42",
+          "screen-fit-conditional-XP-default-0.05-001-7",
+          "screen-fit-conditional-XP-supcon-0.05-000-109",
+          "screen-fit-conditional-XP-supcon-0.05-000-42",
+          "screen-fit-conditional-XP-supcon-0.05-000-7",
+          "screen-fit-cross-window-XP-default-0.05-010-109",
+          "screen-fit-cross-window-XP-default-0.05-010-42",
+          "screen-fit-cross-window-XP-default-0.05-010-7",
+          "screen-fit-cross-window-XP-default-0.05-100-109",
+          "screen-fit-cross-window-XP-default-0.05-100-42",
+          "screen-fit-cross-window-XP-default-0.05-100-7",
+          "screen-fit-cross-window-XP-default-0.05-110-109",
+          "screen-fit-cross-window-XP-default-0.05-110-42",
+          "screen-fit-cross-window-XP-default-0.05-110-7",
+          "screen-fit-cross-window-XP-default-0.05-111-109",
+          "screen-fit-cross-window-XP-default-0.05-111-42",
+          "screen-fit-cross-window-XP-default-0.05-111-7",
+          "screen-fit-cross-window-XP-full-0.05-110-109",
+          "screen-fit-cross-window-XP-full-0.05-110-42",
+          "screen-fit-cross-window-XP-full-0.05-110-7",
+          "screen-fit-cross-window-XP-increment-0.05-110-109",
+          "screen-fit-cross-window-XP-increment-0.05-110-42",
+          "screen-fit-cross-window-XP-increment-0.05-110-7",
+          "screen-fit-cross-window-XP-multiscale-0.05-110-109",
+          "screen-fit-cross-window-XP-multiscale-0.05-110-42",
+          "screen-fit-cross-window-XP-multiscale-0.05-110-7",
+          "screen-fit-diffusion-X-default-0.05-000-109",
+          "screen-fit-diffusion-X-default-0.05-000-42",
+          "screen-fit-diffusion-X-default-0.05-000-7",
+          "screen-fit-diffusion-XP-default-0.05-000-109",
+          "screen-fit-diffusion-XP-default-0.05-000-42",
+          "screen-fit-diffusion-XP-default-0.05-000-7",
+          "screen-fit-diffusion-XPF-default-0.05-000-109",
+          "screen-fit-diffusion-XPF-default-0.05-000-42",
+          "screen-fit-diffusion-XPF-default-0.05-000-7",
+          "screen-fit-diffusion-XPF-default-0.05-001-109",
+          "screen-fit-diffusion-XPF-default-0.05-001-42",
+          "screen-fit-diffusion-XPF-default-0.05-001-7",
+          "screen-fit-diffusion-XPF0-default-0.05-000-109",
+          "screen-fit-diffusion-XPF0-default-0.05-000-42",
+          "screen-fit-diffusion-XPF0-default-0.05-000-7",
+          "screen-fit-diffusion-XPF1-default-0.05-000-109",
+          "screen-fit-diffusion-XPF1-default-0.05-000-42",
+          "screen-fit-diffusion-XPF1-default-0.05-000-7",
+          "screen-fit-diffusion-XPF2-default-0.05-000-109",
+          "screen-fit-diffusion-XPF2-default-0.05-000-42",
+          "screen-fit-diffusion-XPF2-default-0.05-000-7",
+          "screen-fit-diffusion-XPF3-default-0.05-000-109",
+          "screen-fit-diffusion-XPF3-default-0.05-000-42",
+          "screen-fit-diffusion-XPF3-default-0.05-000-7",
+          "screen-fit-gram-XP-default-0.005-000-109",
+          "screen-fit-gram-XP-default-0.005-000-42",
+          "screen-fit-gram-XP-default-0.005-000-7",
+          "screen-fit-gram-XP-default-0.05-000-109",
+          "screen-fit-gram-XP-default-0.05-000-42",
+          "screen-fit-gram-XP-default-0.05-000-7",
+          "screen-fit-gram-XP-default-0.05-001-109",
+          "screen-fit-gram-XP-default-0.05-001-42",
+          "screen-fit-gram-XP-default-0.05-001-7",
+          "screen-fit-gram-XP-default-0.2-000-109",
+          "screen-fit-gram-XP-default-0.2-000-42",
+          "screen-fit-gram-XP-default-0.2-000-7",
+          "screen-fit-gram-XP-direction-amplitude-0.05-000-109",
+          "screen-fit-gram-XP-direction-amplitude-0.05-000-42",
+          "screen-fit-gram-XP-direction-amplitude-0.05-000-7",
+          "screen-fit-gram-XP-distance-0.05-000-109",
+          "screen-fit-gram-XP-distance-0.05-000-42",
+          "screen-fit-gram-XP-distance-0.05-000-7",
+          "screen-fit-gram-XP-dynamic-0.05-000-109",
+          "screen-fit-gram-XP-dynamic-0.05-000-42",
+          "screen-fit-gram-XP-dynamic-0.05-000-7",
+          "screen-fit-gram-XP-off-diagonal-0.05-000-109",
+          "screen-fit-gram-XP-off-diagonal-0.05-000-42",
+          "screen-fit-gram-XP-off-diagonal-0.05-000-7",
+          "screen-fit-no-cl-X-default-0-000-109",
+          "screen-fit-no-cl-X-default-0-000-42",
+          "screen-fit-no-cl-X-default-0-000-7",
+          "screen-fit-no-cl-XP-default-0-000-109",
+          "screen-fit-no-cl-XP-default-0-000-42",
+          "screen-fit-no-cl-XP-default-0-000-7",
+          "screen-fit-no-cl-XPF-default-0-000-109",
+          "screen-fit-no-cl-XPF-default-0-000-42",
+          "screen-fit-no-cl-XPF-default-0-000-7",
+          "screen-fit-no-cl-XPF0-default-0-000-109",
+          "screen-fit-no-cl-XPF0-default-0-000-42",
+          "screen-fit-no-cl-XPF0-default-0-000-7",
+          "screen-fit-no-cl-XPF1-default-0-000-109",
+          "screen-fit-no-cl-XPF1-default-0-000-42",
+          "screen-fit-no-cl-XPF1-default-0-000-7",
+          "screen-fit-no-cl-XPF2-default-0-000-109",
+          "screen-fit-no-cl-XPF2-default-0-000-42",
+          "screen-fit-no-cl-XPF2-default-0-000-7",
+          "screen-fit-no-cl-XPF3-default-0-000-109",
+          "screen-fit-no-cl-XPF3-default-0-000-42",
+          "screen-fit-no-cl-XPF3-default-0-000-7",
+          "screen-fit-regime-XP-default-0.05-000-109",
+          "screen-fit-regime-XP-default-0.05-000-42",
+          "screen-fit-regime-XP-default-0.05-000-7",
+          "screen-fit-regime-XP-default-0.05-001-109",
+          "screen-fit-regime-XP-default-0.05-001-42",
+          "screen-fit-regime-XP-default-0.05-001-7",
+          "screen-fit-regime-XP-flow-0.05-000-109",
+          "screen-fit-regime-XP-flow-0.05-000-42",
+          "screen-fit-regime-XP-flow-0.05-000-7",
+          "screen-fit-regime-XP-shape-0.05-000-109",
+          "screen-fit-regime-XP-shape-0.05-000-42",
+          "screen-fit-regime-XP-shape-0.05-000-7",
+          "screen-fit-regime-XP-split-0.05-000-109",
+          "screen-fit-regime-XP-split-0.05-000-42",
+          "screen-fit-regime-XP-split-0.05-000-7",
+          "shared-screen-fit-conditional-XP-align-0.05-000-109",
+          "shared-screen-fit-conditional-XP-align-0.05-000-42",
+          "shared-screen-fit-conditional-XP-align-0.05-000-7",
+          "shared-screen-fit-conditional-XP-continuous-0.05-000-109",
+          "shared-screen-fit-conditional-XP-continuous-0.05-000-42",
+          "shared-screen-fit-conditional-XP-continuous-0.05-000-7",
+          "shared-screen-fit-conditional-XP-default-0.05-000-109",
+          "shared-screen-fit-conditional-XP-default-0.05-000-42",
+          "shared-screen-fit-conditional-XP-default-0.05-000-7",
+          "shared-screen-fit-conditional-XP-default-0.05-001-109",
+          "shared-screen-fit-conditional-XP-default-0.05-001-42",
+          "shared-screen-fit-conditional-XP-default-0.05-001-7",
+          "shared-screen-fit-conditional-XP-same-lead-0.05-000-109",
+          "shared-screen-fit-conditional-XP-same-lead-0.05-000-42",
+          "shared-screen-fit-conditional-XP-same-lead-0.05-000-7",
+          "shared-screen-fit-conditional-XP-supcon-0.05-000-109",
+          "shared-screen-fit-conditional-XP-supcon-0.05-000-42",
+          "shared-screen-fit-conditional-XP-supcon-0.05-000-7",
+          "shared-screen-fit-cross-window-XP-default-0.05-010-109",
+          "shared-screen-fit-cross-window-XP-default-0.05-010-42",
+          "shared-screen-fit-cross-window-XP-default-0.05-010-7",
+          "shared-screen-fit-cross-window-XP-default-0.05-100-109",
+          "shared-screen-fit-cross-window-XP-default-0.05-100-42",
+          "shared-screen-fit-cross-window-XP-default-0.05-100-7",
+          "shared-screen-fit-cross-window-XP-default-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-default-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-default-0.05-110-7",
+          "shared-screen-fit-cross-window-XP-default-0.05-111-109",
+          "shared-screen-fit-cross-window-XP-default-0.05-111-42",
+          "shared-screen-fit-cross-window-XP-default-0.05-111-7",
+          "shared-screen-fit-cross-window-XP-full-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-full-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-full-0.05-110-7",
+          "shared-screen-fit-cross-window-XP-increment-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-increment-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-increment-0.05-110-7",
+          "shared-screen-fit-cross-window-XP-multiscale-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-multiscale-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-multiscale-0.05-110-7",
+          "shared-screen-fit-cross-window-XP-state-propagation-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-state-propagation-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-state-propagation-0.05-110-7",
+          "shared-screen-fit-cross-window-XP-trajectory-scale-0.05-110-109",
+          "shared-screen-fit-cross-window-XP-trajectory-scale-0.05-110-42",
+          "shared-screen-fit-cross-window-XP-trajectory-scale-0.05-110-7",
+          "shared-screen-fit-diffusion-X-default-0.05-000-109",
+          "shared-screen-fit-diffusion-X-default-0.05-000-42",
+          "shared-screen-fit-diffusion-X-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XP-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XP-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XP-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XPF-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XPF-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XPF-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XPF-default-0.05-001-109",
+          "shared-screen-fit-diffusion-XPF-default-0.05-001-42",
+          "shared-screen-fit-diffusion-XPF-default-0.05-001-7",
+          "shared-screen-fit-diffusion-XPF0-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XPF0-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XPF0-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XPF1-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XPF1-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XPF1-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XPF2-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XPF2-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XPF2-default-0.05-000-7",
+          "shared-screen-fit-diffusion-XPF3-default-0.05-000-109",
+          "shared-screen-fit-diffusion-XPF3-default-0.05-000-42",
+          "shared-screen-fit-diffusion-XPF3-default-0.05-000-7",
+          "shared-screen-fit-gram-XP-default-0.005-000-109",
+          "shared-screen-fit-gram-XP-default-0.005-000-42",
+          "shared-screen-fit-gram-XP-default-0.005-000-7",
+          "shared-screen-fit-gram-XP-default-0.05-000-109",
+          "shared-screen-fit-gram-XP-default-0.05-000-42",
+          "shared-screen-fit-gram-XP-default-0.05-000-7",
+          "shared-screen-fit-gram-XP-default-0.05-001-109",
+          "shared-screen-fit-gram-XP-default-0.05-001-42",
+          "shared-screen-fit-gram-XP-default-0.05-001-7",
+          "shared-screen-fit-gram-XP-default-0.2-000-109",
+          "shared-screen-fit-gram-XP-default-0.2-000-42",
+          "shared-screen-fit-gram-XP-default-0.2-000-7",
+          "shared-screen-fit-gram-XP-direction-amplitude-0.05-000-109",
+          "shared-screen-fit-gram-XP-direction-amplitude-0.05-000-42",
+          "shared-screen-fit-gram-XP-direction-amplitude-0.05-000-7",
+          "shared-screen-fit-gram-XP-distance-0.05-000-109",
+          "shared-screen-fit-gram-XP-distance-0.05-000-42",
+          "shared-screen-fit-gram-XP-distance-0.05-000-7",
+          "shared-screen-fit-gram-XP-dynamic-0.05-000-109",
+          "shared-screen-fit-gram-XP-dynamic-0.05-000-42",
+          "shared-screen-fit-gram-XP-dynamic-0.05-000-7",
+          "shared-screen-fit-gram-XP-off-diagonal-0.05-000-109",
+          "shared-screen-fit-gram-XP-off-diagonal-0.05-000-42",
+          "shared-screen-fit-gram-XP-off-diagonal-0.05-000-7",
+          "shared-screen-fit-no-cl-X-default-0-000-109",
+          "shared-screen-fit-no-cl-X-default-0-000-42",
+          "shared-screen-fit-no-cl-X-default-0-000-7",
+          "shared-screen-fit-no-cl-XP-default-0-000-109",
+          "shared-screen-fit-no-cl-XP-default-0-000-42",
+          "shared-screen-fit-no-cl-XP-default-0-000-7",
+          "shared-screen-fit-no-cl-XPF-default-0-000-109",
+          "shared-screen-fit-no-cl-XPF-default-0-000-42",
+          "shared-screen-fit-no-cl-XPF-default-0-000-7",
+          "shared-screen-fit-no-cl-XPF0-default-0-000-109",
+          "shared-screen-fit-no-cl-XPF0-default-0-000-42",
+          "shared-screen-fit-no-cl-XPF0-default-0-000-7",
+          "shared-screen-fit-no-cl-XPF1-default-0-000-109",
+          "shared-screen-fit-no-cl-XPF1-default-0-000-42",
+          "shared-screen-fit-no-cl-XPF1-default-0-000-7",
+          "shared-screen-fit-no-cl-XPF2-default-0-000-109",
+          "shared-screen-fit-no-cl-XPF2-default-0-000-42",
+          "shared-screen-fit-no-cl-XPF2-default-0-000-7",
+          "shared-screen-fit-no-cl-XPF3-default-0-000-109",
+          "shared-screen-fit-no-cl-XPF3-default-0-000-42",
+          "shared-screen-fit-no-cl-XPF3-default-0-000-7",
+          "shared-screen-fit-regime-XP-default-0.05-000-109",
+          "shared-screen-fit-regime-XP-default-0.05-000-42",
+          "shared-screen-fit-regime-XP-default-0.05-000-7",
+          "shared-screen-fit-regime-XP-default-0.05-001-109",
+          "shared-screen-fit-regime-XP-default-0.05-001-42",
+          "shared-screen-fit-regime-XP-default-0.05-001-7",
+          "shared-screen-fit-regime-XP-flow-0.05-000-109",
+          "shared-screen-fit-regime-XP-flow-0.05-000-42",
+          "shared-screen-fit-regime-XP-flow-0.05-000-7",
+          "shared-screen-fit-regime-XP-phase-flow-0.05-000-109",
+          "shared-screen-fit-regime-XP-phase-flow-0.05-000-42",
+          "shared-screen-fit-regime-XP-phase-flow-0.05-000-7",
+          "shared-screen-fit-regime-XP-shape-0.05-000-109",
+          "shared-screen-fit-regime-XP-shape-0.05-000-42",
+          "shared-screen-fit-regime-XP-shape-0.05-000-7",
+          "shared-screen-fit-regime-XP-split-0.05-000-109",
+          "shared-screen-fit-regime-XP-split-0.05-000-42",
+          "shared-screen-fit-regime-XP-split-0.05-000-7",
+          "source-cache-calibration-B-109",
+          "source-cache-calibration-B-42",
+          "source-cache-calibration-B-7",
+          "source-cache-fit-B-109",
+          "source-cache-fit-B-42",
+          "source-cache-fit-B-7",
+          "source-cache-shared-calibration-B-109",
+          "source-cache-shared-calibration-B-42",
+          "source-cache-shared-calibration-B-7",
+          "source-cache-shared-fit-B-109",
+          "source-cache-shared-fit-B-42",
+          "source-cache-shared-fit-B-7",
+          "source-cache-validation-B-109",
+          "source-cache-validation-B-42",
+          "source-cache-validation-B-7",
+          "st-coarse-fit-no-cl-XP-default-0-000-109",
+          "st-coarse-fit-no-cl-XP-default-0-000-42",
+          "st-coarse-fit-no-cl-XP-default-0-000-7",
+          "st-coarse-fit-spacetime-XP-joint-0.005-000-109",
+          "st-coarse-fit-spacetime-XP-joint-0.005-000-42",
+          "st-coarse-fit-spacetime-XP-joint-0.005-000-7",
+          "st-coarse-fit-spacetime-XP-joint-0.05-000-109",
+          "st-coarse-fit-spacetime-XP-joint-0.05-000-42",
+          "st-coarse-fit-spacetime-XP-joint-0.05-000-7",
+          "st-coarse-fit-spacetime-XP-joint-0.5-000-109",
+          "st-coarse-fit-spacetime-XP-joint-0.5-000-42",
+          "st-coarse-fit-spacetime-XP-joint-0.5-000-7",
+          "st-coarse-fit-spacetime-XP-spatial-0.005-000-109",
+          "st-coarse-fit-spacetime-XP-spatial-0.005-000-42",
+          "st-coarse-fit-spacetime-XP-spatial-0.005-000-7",
+          "st-coarse-fit-spacetime-XP-spatial-0.05-000-109",
+          "st-coarse-fit-spacetime-XP-spatial-0.05-000-42",
+          "st-coarse-fit-spacetime-XP-spatial-0.05-000-7",
+          "st-coarse-fit-spacetime-XP-spatial-0.5-000-109",
+          "st-coarse-fit-spacetime-XP-spatial-0.5-000-42",
+          "st-coarse-fit-spacetime-XP-spatial-0.5-000-7",
+          "st-coarse-fit-spacetime-XP-temporal-0.005-000-109",
+          "st-coarse-fit-spacetime-XP-temporal-0.005-000-42",
+          "st-coarse-fit-spacetime-XP-temporal-0.005-000-7",
+          "st-coarse-fit-spacetime-XP-temporal-0.05-000-109",
+          "st-coarse-fit-spacetime-XP-temporal-0.05-000-42",
+          "st-coarse-fit-spacetime-XP-temporal-0.05-000-7",
+          "st-coarse-fit-spacetime-XP-temporal-0.5-000-109",
+          "st-coarse-fit-spacetime-XP-temporal-0.5-000-42",
+          "st-coarse-fit-spacetime-XP-temporal-0.5-000-7",
+          "superseded-screen-fit-regime-XP-shape-0.05-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-002.csv.xz",
+      "rows": 2000000,
+      "bytes": 23664248,
+      "sha256": "34f178f11eb836c0a543024c7f1e8d4ae2ac3766973d5e6e36309117c798ed1c",
+      "contains": {
+        "stage": [
+          "baseline"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "Backbone-7",
+          "SimpleRes-109",
+          "SimpleRes-42",
+          "SimpleRes-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-003.csv.xz",
+      "rows": 2000000,
+      "bytes": 25702440,
+      "sha256": "2698a92bbea9f7d694652ac4542829a63f5dbba9956cfb8685235c9a56477234",
+      "contains": {
+        "stage": [
+          "baseline",
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "fit",
+          "held_out_source_Re",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "SimpleRes-7",
+          "Strong-109",
+          "Strong-42",
+          "Strong-7",
+          "closed-10125-no-cl-XP-default-0-000-109",
+          "closed-10125-no-cl-XP-default-0-000-42",
+          "closed-10125-no-cl-XP-default-0-000-7",
+          "closed-10125-regime-XP-default-0.05-000-109",
+          "closed-10125-regime-XP-default-0.05-000-42",
+          "closed-10125-regime-XP-default-0.05-000-7",
+          "closed-10125-regime-XP-default-0.05-001-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-004.csv.xz",
+      "rows": 2000000,
+      "bytes": 26476580,
+      "sha256": "3f90c5c0bc36d12b34b4839d22e4565f419b2dedc2ab14a0d136e87dfb91f78d",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "fit",
+          "held_out_source_Re",
+          "source_calibration"
+        ],
+        "task": [
+          "A",
+          "B"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "closed-10125-regime-XP-default-0.05-001-109",
+          "closed-10125-regime-XP-default-0.05-001-42",
+          "closed-10125-regime-XP-default-0.05-001-7",
+          "closed-10125-regime-XP-split-0.05-000-109",
+          "closed-10125-regime-XP-split-0.05-000-42",
+          "closed-10125-regime-XP-split-0.05-000-7",
+          "closed-10125-regime-XP-split-0.05-001-109",
+          "closed-10125-regime-XP-split-0.05-001-42",
+          "closed-10125-regime-XP-split-0.05-001-7",
+          "closed-8850-no-cl-XP-default-0-000-109",
+          "closed-8850-no-cl-XP-default-0-000-42",
+          "closed-8850-no-cl-XP-default-0-000-7",
+          "closed-8850-regime-XP-default-0.05-000-109",
+          "closed-8850-regime-XP-default-0.05-000-42",
+          "closed-8850-regime-XP-default-0.05-000-7",
+          "closed-8850-regime-XP-default-0.05-001-109",
+          "closed-8850-regime-XP-default-0.05-001-42",
+          "closed-8850-regime-XP-default-0.05-001-7",
+          "closed-8850-regime-XP-split-0.05-000-109",
+          "closed-8850-regime-XP-split-0.05-000-42",
+          "closed-8850-regime-XP-split-0.05-000-7",
+          "closed-8850-regime-XP-split-0.05-001-109",
+          "closed-8850-regime-XP-split-0.05-001-42",
+          "closed-8850-regime-XP-split-0.05-001-7",
+          "closed-fit-conditional-XP-continuous-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-005.csv.xz",
+      "rows": 2000000,
+      "bytes": 26607620,
+      "sha256": "57c819057591d1ebfa2e44bc27ccfa056e4e1fb2c8c344b06be93b857f4c1fe1",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-conditional-XP-continuous-0.05-000-109",
+          "closed-fit-conditional-XP-continuous-0.05-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-006.csv.xz",
+      "rows": 2000000,
+      "bytes": 26649440,
+      "sha256": "c7f50ed10941b5a552c6c13f7d675a8908ec6f8a01e0362bf8f600390bff7fd2",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-conditional-XP-continuous-0.05-000-42",
+          "closed-fit-conditional-XP-continuous-0.05-000-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-007.csv.xz",
+      "rows": 2000000,
+      "bytes": 26543068,
+      "sha256": "62572a5f4c48d07568146e577031955005a3b0759d777fc3184e1929672cac8f",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-conditional-XP-continuous-0.05-000-7",
+          "closed-fit-conditional-XP-continuous-0.05-001-109",
+          "closed-fit-conditional-XP-continuous-0.05-001-42",
+          "closed-fit-conditional-XP-continuous-0.05-001-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-008.csv.xz",
+      "rows": 2000000,
+      "bytes": 26596192,
+      "sha256": "157063350bfb73771156d7602e385d09727fa6460e36cdcda2663d680a3835fc",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-conditional-XP-continuous-0.05-001-7",
+          "closed-fit-cross-window-XP-default-0.05-010-109",
+          "closed-fit-cross-window-XP-default-0.05-010-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-009.csv.xz",
+      "rows": 2000000,
+      "bytes": 26625464,
+      "sha256": "f71e9f079efe9295e34f14d4450eb59bc17caab608bb13c966a10a00315917fc",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-010-42",
+          "closed-fit-cross-window-XP-default-0.05-010-7",
+          "closed-fit-cross-window-XP-default-0.05-100-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-010.csv.xz",
+      "rows": 2000000,
+      "bytes": 26613784,
+      "sha256": "a595a80a62d37eade3fa91ba97a88e36b57bc56fa0b41275370e20490388a2f6",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-100-109",
+          "closed-fit-cross-window-XP-default-0.05-100-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-011.csv.xz",
+      "rows": 2000000,
+      "bytes": 26605512,
+      "sha256": "1a8f20f5529d3bf3c4023e34a9a9d4b978d3e03647f86736f7e0a2917a321141",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-100-42",
+          "closed-fit-cross-window-XP-default-0.05-100-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-012.csv.xz",
+      "rows": 2000000,
+      "bytes": 26687392,
+      "sha256": "dd1a25611ab74fc13ce15e54d707c754db561195388af3a89eecd9268e58884a",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-100-7",
+          "closed-fit-cross-window-XP-default-0.05-101-109",
+          "closed-fit-cross-window-XP-default-0.05-101-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-013.csv.xz",
+      "rows": 2000000,
+      "bytes": 26598980,
+      "sha256": "1a3fb5618cd442d19cd42ac415e4764ead5afd185b14e1c0d54f633dab92efe2",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-101-42",
+          "closed-fit-cross-window-XP-default-0.05-101-7",
+          "closed-fit-cross-window-XP-default-0.05-110-109",
+          "closed-fit-cross-window-XP-default-0.05-110-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-014.csv.xz",
+      "rows": 2000000,
+      "bytes": 26519580,
+      "sha256": "881e78b9a6e68b57b2f4fcddac1a23a849a48ef550b83d26721c4e4ef466596c",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-cross-window-XP-default-0.05-110-42",
+          "closed-fit-cross-window-XP-default-0.05-110-7",
+          "closed-fit-diffusion-X-default-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-015.csv.xz",
+      "rows": 2000000,
+      "bytes": 26600028,
+      "sha256": "4de7e5607619ec889e9d57775063b50168a22e3fd2b5fff9e1b468ca4751ae78",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "closed-fit-diffusion-X-default-0.05-000-109",
+          "closed-fit-diffusion-X-default-0.05-000-42",
+          "closed-fit-diffusion-X-default-0.05-000-7",
+          "closed-fit-diffusion-XP-default-0.05-000-109",
+          "closed-fit-diffusion-XP-default-0.05-000-42",
+          "closed-fit-diffusion-XP-default-0.05-000-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-016.csv.xz",
+      "rows": 2000000,
+      "bytes": 26613608,
+      "sha256": "2c1ae67976ff0ae09ff88e61fa9ce11c36e6dde5ed5b95e369ef6c9bb9dd9a9a",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-diffusion-XP-default-0.05-000-7",
+          "closed-fit-diffusion-XPF-default-0.05-000-109",
+          "closed-fit-diffusion-XPF-default-0.05-000-42",
+          "closed-fit-diffusion-XPF-default-0.05-000-7",
+          "closed-fit-diffusion-XPF2-default-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-017.csv.xz",
+      "rows": 2000000,
+      "bytes": 26513512,
+      "sha256": "aa57efde73fc5e7b2b3b0d2042487cd59dda06b2166b1c3e01e6c5f4cfec9e31",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-diffusion-XPF2-default-0.05-000-109",
+          "closed-fit-diffusion-XPF2-default-0.05-000-42",
+          "closed-fit-diffusion-XPF2-default-0.05-000-7",
+          "closed-fit-diffusion-XPF2-default-0.05-001-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-018.csv.xz",
+      "rows": 2000000,
+      "bytes": 26628952,
+      "sha256": "00826486cf654d85aeede6da76c26dd49063c9dcc7c12501c2a2a046ec7bb11b",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-diffusion-XPF2-default-0.05-001-109",
+          "closed-fit-diffusion-XPF2-default-0.05-001-42",
+          "closed-fit-diffusion-XPF2-default-0.05-001-7",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-019.csv.xz",
+      "rows": 2000000,
+      "bytes": 26578660,
+      "sha256": "b27137dbf99f910f6cfdc5d27295f9bf129719d1cd3e288515464f277c3c31a1",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-109",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-42",
+          "closed-fit-diffusion-XPFcontrol-default-0.05-000-7",
+          "closed-fit-gram-XP-default-0.005-000-109",
+          "closed-fit-gram-XP-default-0.005-000-42",
+          "closed-fit-gram-XP-default-0.005-000-7",
+          "closed-fit-gram-XP-default-0.5-000-109",
+          "closed-fit-gram-XP-default-0.5-000-42",
+          "closed-fit-gram-XP-default-0.5-000-7",
+          "closed-fit-gram-XP-default-5-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-020.csv.xz",
+      "rows": 2000000,
+      "bytes": 26710016,
+      "sha256": "7b1d394cd0823c8bcb355fc55cccad22b5ed928e0e0b64d6b31bff14a3fed83b",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-gram-XP-default-5-000-109",
+          "closed-fit-gram-XP-default-5-000-42",
+          "closed-fit-gram-XP-default-5-000-7",
+          "closed-fit-gram-XP-default-50-000-109",
+          "closed-fit-gram-XP-default-50-000-42",
+          "closed-fit-gram-XP-default-50-000-7",
+          "closed-fit-gram-XP-dynamic-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-021.csv.xz",
+      "rows": 2000000,
+      "bytes": 26602772,
+      "sha256": "72342f492038bfe82bc0789ec47f8a02a884f899035d55e24a4329c8d86b562b",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-gram-XP-dynamic-0.05-000-109",
+          "closed-fit-gram-XP-dynamic-0.05-000-42",
+          "closed-fit-gram-XP-dynamic-0.05-000-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-022.csv.xz",
+      "rows": 2000000,
+      "bytes": 26582188,
+      "sha256": "fee3960e55b5140e58dad6e3494484f9f3e832af86d3e5bdad1f73b08ddb80b8",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-gram-XP-dynamic-0.05-000-7",
+          "closed-fit-gram-XP-dynamic-0.05-001-109",
+          "closed-fit-gram-XP-dynamic-0.05-001-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-023.csv.xz",
+      "rows": 2000000,
+      "bytes": 26501276,
+      "sha256": "9cbd43ba99f595dd9bdb49f14ef6c85638f8efab785c86afdb1913251fcc483c",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-gram-XP-dynamic-0.05-001-42",
+          "closed-fit-gram-XP-dynamic-0.05-001-7",
+          "closed-fit-no-cl-X-default-0-000-109",
+          "closed-fit-no-cl-X-default-0-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-024.csv.xz",
+      "rows": 2000000,
+      "bytes": 26557344,
+      "sha256": "77de9bc8562a2c4335e495abadfdd51047d1b244e6670602d9e8f6580eb50770",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-no-cl-X-default-0-000-42",
+          "closed-fit-no-cl-X-default-0-000-7",
+          "closed-fit-no-cl-XP-default-0-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-025.csv.xz",
+      "rows": 2000000,
+      "bytes": 26491728,
+      "sha256": "f5e9ed267bbd5a0c0f9aa7768667b1987971791dbb9a5951610c9eedfb4e635f",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-no-cl-XP-default-0-000-109",
+          "closed-fit-no-cl-XP-default-0-000-42",
+          "closed-fit-no-cl-XP-default-0-000-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-026.csv.xz",
+      "rows": 2000000,
+      "bytes": 26568164,
+      "sha256": "2d68e5641531d2a40ee4038824456bbdf2c3ec89e84cb3ea4ef0269ab4ce2888",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-no-cl-XP-default-0-000-7",
+          "closed-fit-no-cl-XPF-default-0-000-109",
+          "closed-fit-no-cl-XPF-default-0-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-027.csv.xz",
+      "rows": 2000000,
+      "bytes": 26388704,
+      "sha256": "7c9fc6507e7e56d631e6221486b408ca98761445e6a4c517ad21e8a571b85f5c",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-no-cl-XPF-default-0-000-42",
+          "closed-fit-no-cl-XPF-default-0-000-7",
+          "closed-fit-no-cl-XPF2-default-0-000-109",
+          "closed-fit-no-cl-XPF2-default-0-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-028.csv.xz",
+      "rows": 2000000,
+      "bytes": 26504800,
+      "sha256": "074b115099d3fdedfb4616685a53c218343235a6000f8671a9d729844f2c338d",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-no-cl-XPF2-default-0-000-42",
+          "closed-fit-no-cl-XPF2-default-0-000-7",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-109",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-42",
+          "closed-fit-no-cl-XPFcontrol-default-0-000-7",
+          "closed-fit-regime-XP-split-0.05-000-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-029.csv.xz",
+      "rows": 2000000,
+      "bytes": 26459700,
+      "sha256": "fb4be52cde3e91e63542b03bba3a3eb8d5c29dc81ef04722e5c1cf883e73b9ae",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-regime-XP-split-0.05-000-109",
+          "closed-fit-regime-XP-split-0.05-000-42",
+          "closed-fit-regime-XP-split-0.05-000-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-030.csv.xz",
+      "rows": 2000000,
+      "bytes": 26528772,
+      "sha256": "710ea6198a5668ea10783be4c3e0e54cf750e6a2d5927c885263faf93a97b03a",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-regime-XP-split-0.05-000-7",
+          "closed-fit-regime-XP-split-0.05-001-109",
+          "closed-fit-regime-XP-split-0.05-001-42",
+          "closed-fit-regime-XP-split-0.05-001-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-031.csv.xz",
+      "rows": 2000000,
+      "bytes": 26562940,
+      "sha256": "882606214885e37f217fbf2221a05d9d34c39ee79598b79b71a817f72566e4ca",
+      "contains": {
+        "stage": [
+          "closed"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-regime-XP-split-0.05-001-7",
+          "closed-fit-spacetime-XP-joint-0.05-000-109",
+          "closed-fit-spacetime-XP-joint-0.05-000-42",
+          "closed-fit-spacetime-XP-joint-0.05-000-7",
+          "closed-fit-spacetime-XP-spatial-0.05-000-109",
+          "closed-fit-spacetime-XP-spatial-0.05-000-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-032.csv.xz",
+      "rows": 2000000,
+      "bytes": 26520316,
+      "sha256": "ce5700b78303f5e12197ca638b45b5bf6c3d158461551356d4d77313df028db4",
+      "contains": {
+        "stage": [
+          "closed",
+          "reproduction"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "closed-fit-spacetime-XP-spatial-0.05-000-42",
+          "closed-fit-spacetime-XP-spatial-0.05-000-7",
+          "closed-fit-spacetime-XP-temporal-0.05-000-109",
+          "closed-fit-spacetime-XP-temporal-0.05-000-42",
+          "closed-fit-spacetime-XP-temporal-0.05-000-7",
+          "reproduction-historical-local-0-0-109",
+          "reproduction-historical-local-0-0-42"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-033.csv.xz",
+      "rows": 2000000,
+      "bytes": 26468748,
+      "sha256": "782279a87e1d835e64cd387b8f7b24b6a5141b4bf5b14e7bf3d8e0c03181bbe2",
+      "contains": {
+        "stage": [
+          "reproduction"
+        ],
+        "split": [
+          "calibration",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "reproduction-historical-local-0-0-42",
+          "reproduction-historical-local-0-0-7",
+          "reproduction-historical-local-0.005-0-109",
+          "reproduction-historical-local-0.005-0-42",
+          "reproduction-historical-local-0.005-0-7",
+          "reproduction-historical-local-0.05-0-109",
+          "reproduction-historical-local-0.05-0-42",
+          "reproduction-historical-local-0.05-0-7",
+          "reproduction-historical-local-0.05-1-109"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-034.csv.xz",
+      "rows": 2000000,
+      "bytes": 26427460,
+      "sha256": "cd5feda1a516542e3d887f15118d902177d2097c6ab175b9e67217dded7e5f27",
+      "contains": {
+        "stage": [
+          "reproduction"
+        ],
+        "split": [
+          "calibration",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "reproduction-historical-local-0.05-1-109",
+          "reproduction-historical-local-0.05-1-42",
+          "reproduction-historical-local-0.05-1-7",
+          "reproduction-historical-local-0.2-0-109",
+          "reproduction-historical-local-0.2-0-42",
+          "reproduction-historical-local-0.2-0-7",
+          "reproduction-historical-state-0-0-109",
+          "reproduction-historical-state-0-0-42",
+          "reproduction-historical-state-0-0-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-035.csv.xz",
+      "rows": 2000000,
+      "bytes": 26643980,
+      "sha256": "26b1528087485f187d1c464005939f11df9fd48347d6ccdf60c3a4575b8d2c9d",
+      "contains": {
+        "stage": [
+          "legacy-feature",
+          "reproduction"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20"
+        ],
+        "experiment_id": [
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-109",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-42",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-7",
+          "reproduction-historical-state-0-0-7",
+          "reproduction-historical-state-0.05-0-109",
+          "reproduction-historical-state-0.05-0-42",
+          "reproduction-historical-state-0.05-0-7"
+        ]
+      }
+    },
+    {
+      "file": "contrastive-study.part-036.csv.xz",
+      "rows": 1234510,
+      "bytes": 16352560,
+      "sha256": "3a3ebb3d24f0a0101f89d5bb48609db925f0fa05af396537cde2b250fcdb3b43",
+      "contains": {
+        "stage": [
+          "closed",
+          "legacy-feature",
+          "reproduction"
+        ],
+        "split": [
+          "calibration",
+          "cylinder",
+          "fit",
+          "historical_cross_geometry",
+          "historical_test",
+          "source_calibration",
+          "test"
+        ],
+        "task": [
+          "A",
+          "B",
+          "C"
+        ],
+        "prediction_horizon": [
+          "180",
+          "20",
+          "360"
+        ],
+        "experiment_id": [
+          "bootstrap-closed-conditional-continuous-XP-0.05-000-None",
+          "bootstrap-closed-conditional-continuous-XP-0.05-001-None",
+          "bootstrap-closed-cross-window-default-XP-0.05-010-None",
+          "bootstrap-closed-cross-window-default-XP-0.05-100-None",
+          "bootstrap-closed-cross-window-default-XP-0.05-101-None",
+          "bootstrap-closed-cross-window-default-XP-0.05-110-None",
+          "bootstrap-closed-diffusion-default-X-0.05-000-None",
+          "bootstrap-closed-diffusion-default-XP-0.05-000-None",
+          "bootstrap-closed-diffusion-default-XPF-0.05-000-None",
+          "bootstrap-closed-diffusion-default-XPF2-0.05-000-None",
+          "bootstrap-closed-diffusion-default-XPF2-0.05-001-None",
+          "bootstrap-closed-diffusion-default-XPFcontrol-0.05-000-None",
+          "bootstrap-closed-gram-default-XP-0.005-000-None",
+          "bootstrap-closed-gram-default-XP-0.5-000-None",
+          "bootstrap-closed-gram-default-XP-5-000-None",
+          "bootstrap-closed-gram-default-XP-50-000-None",
+          "bootstrap-closed-gram-dynamic-XP-0.05-000-None",
+          "bootstrap-closed-gram-dynamic-XP-0.05-001-None",
+          "bootstrap-closed-regime-default-XP-0.05-000-10125",
+          "bootstrap-closed-regime-default-XP-0.05-000-8850",
+          "bootstrap-closed-regime-default-XP-0.05-001-10125",
+          "bootstrap-closed-regime-default-XP-0.05-001-8850",
+          "bootstrap-closed-regime-split-XP-0.05-000-10125",
+          "bootstrap-closed-regime-split-XP-0.05-000-8850",
+          "bootstrap-closed-regime-split-XP-0.05-000-None",
+          "bootstrap-closed-regime-split-XP-0.05-001-10125",
+          "bootstrap-closed-regime-split-XP-0.05-001-8850",
+          "bootstrap-closed-regime-split-XP-0.05-001-None",
+          "bootstrap-closed-spacetime-joint-XP-0.05-000-None",
+          "bootstrap-closed-spacetime-spatial-XP-0.05-000-None",
+          "bootstrap-closed-spacetime-temporal-XP-0.05-000-None",
+          "bootstrap-reproduction-gram-historical-local-XP-0.005-000-None",
+          "bootstrap-reproduction-gram-historical-local-XP-0.05-000-None",
+          "bootstrap-reproduction-gram-historical-local-XP-0.05-001-None",
+          "bootstrap-reproduction-gram-historical-local-XP-0.2-000-None",
+          "bootstrap-reproduction-gram-historical-state-XP-0.05-000-None",
+          "legacy-feature-closed-fit-diffusion-XPF-default-0.05-000-7",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-109",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-42",
+          "legacy-feature-closed-fit-no-cl-XPF-default-0-000-7"
+        ]
+      }
+    }
+  ],
+  "columns": [
+    "experiment_id",
+    "method",
+    "contrastive_type",
+    "input_features",
+    "cl_enabled",
+    "cl_weight",
+    "intra_cl_enabled",
+    "inter_cl_enabled",
+    "random_cl_enabled",
+    "seed",
+    "checkpoint",
+    "split",
+    "task",
+    "geometry",
+    "trajectory_id",
+    "reynolds_number",
+    "start_frame",
+    "window_id",
+    "lead",
+    "channel",
+    "metric",
+    "value",
+    "reference_method",
+    "parameter_count",
+    "training_time",
+    "inference_time",
+    "diagnostic",
+    "stage",
+    "fold",
+    "segment",
+    "matrix_row",
+    "matrix_col",
+    "training_step",
+    "field_x",
+    "field_y",
+    "field_type",
+    "prediction_horizon"
+  ],
+  "reader": "pandas.read_csv(path, compression='xz', chunksize=250000)"
+}

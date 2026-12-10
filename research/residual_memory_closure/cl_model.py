@@ -26,9 +26,10 @@ def encoder(channels):
 
 
 class CLHead(nn.Module):
-    def __init__(self, features):
+    def __init__(self, features, stage_grouped=True):
         super().__init__()
         self.features = features
+        self.stage_grouped = stage_grouped
         self.condition = encoder(6 + (0 if features in ("X", "XP") else 8))
         self.memory = nn.Linear(WIDTH, WIDTH)
         self.output = nn.Conv2d(WIDTH, 2, 3, padding=1)
@@ -51,7 +52,9 @@ class CLHead(nn.Module):
             stages = tape if self.features == "XPF" else tape[:, :, int(self.features[-1]):int(self.features[-1]) + 1].expand_as(tape)
             n = stages.flatten(1, 2)
             n = F.interpolate(n.flatten(1, 2), size=x.shape[-2:], mode="nearest").unflatten(1, (8, 20))
-            cols.append((n - anchor.repeat(1, 4, 1, 1, 1)) / SCALE)
+            # Flattening the tape keeps all four stages of u before those of v.
+            reference = anchor.repeat_interleave(4, dim=1) if self.stage_grouped else anchor.repeat(1, 4, 1, 1, 1)
+            cols.append((n - reference) / SCALE)
         inp = torch.cat(cols, dim=1).transpose(1, 2).flatten(0, 1)
         feature = self.condition(inp)
         if state is not None:
@@ -95,6 +98,11 @@ def pair_loss(z, teacher, arm):
     label = torch.arange(len(u), device=z.device)
     if arm.variant == "continuous":
         return F.mse_loss(sim, gram(v.detach()))
+    if arm.variant == "same-lead":
+        # Restrict the distractors to the same lead, so lead alone cannot solve retrieval.
+        same = label[:,None] % 20 == label[None,:] % 20
+        logits = (sim / .15).masked_fill(~same, torch.finfo(sim.dtype).min)
+        return .5 * (F.cross_entropy(logits,label) + F.cross_entropy(logits.T,label))
     if arm.variant == "supcon":
         # Same lead and nearest residual morphology are positive across distinct sampled episodes.
         physical = gram(v.detach())
@@ -168,10 +176,18 @@ def auxiliary(net, z, residuals, arm):
             amplitude.append(energy.flatten(1))
             e = e / energy
             curl = e[:,1,:,1:,1:] - e[:,1,:,1:,:-1] - e[:,0,:,1:,1:] + e[:,0,:,:-1,1:]
-            spectrum = torch.fft.rfft2(curl,norm="ortho").abs()
+            coef = torch.fft.rfft2(curl,norm="ortho")
+            spectrum = coef.abs()
             shapes.append(frames(e).flatten(1) if arm.variant=="shape" else
                           (e.square().mean(2).sqrt().flatten(1) if arm.variant=="split" else frames(e).mean(1)))
-            if arm.variant=="flow":
+            if arm.variant=="phase-flow":
+                prev,next_=coef[:,:-1],coef[:,1:]
+                phase=(next_*prev.conj())/(next_.abs()*prev.abs()).clamp_min(1e-8)
+                local=F.adaptive_avg_pool2d(e.transpose(1,2).flatten(0,1),(4,8)).view(len(e),20,-1)
+                magnitude=(spectrum.square().mean(1)+1e-8).log()
+                flow.append(torch.cat((local.square().mean(1).sqrt(),magnitude.flatten(1),
+                    phase.real.mean(1).flatten(1),phase.imag.mean(1).flatten(1)),dim=-1))
+            elif arm.variant=="flow":
                 flow.append(torch.cat((curl.flatten(2).mean(1),spectrum.flatten(2).mean(1),
                                        curl.diff(dim=1).abs().flatten(2).mean(1)),dim=-1))
             else:
@@ -219,6 +235,16 @@ def auxiliary(net, z, residuals, arm):
             if arm.variant == "multiscale":
                 terms.append(F.mse_loss(gram(z[j].mean(1, keepdim=True), z[j + 1].mean(1, keepdim=True)),
                                         gram(labels[j].mean(1, keepdim=True), labels[j + 1].mean(1, keepdim=True))))
+    if arm.variant=="trajectory-scale":
+        # Cross-episode geometry of pooled dynamics complements the intra/inter frame terms.
+        episode_code=torch.cat(z,dim=1).std(dim=1,unbiased=False)
+        episode_residual=torch.cat(labels,dim=1).std(dim=1,unbiased=False)
+        terms.append(F.mse_loss(gram(episode_code),gram(episode_residual)))
+    if arm.variant=="state-propagation":
+        carry=torch.stack([v.unflatten(-1,(WIDTH,8)).mean((1,3)) for v in z],dim=1)
+        target=torch.stack([e.mean(1) for e in labels],dim=1)
+        terms.extend((F.mse_loss(gram(carry),gram(target)),
+                      F.mse_loss(gram(carry.diff(dim=1)),gram(target.diff(dim=1)))))
     if not terms:
         raise ValueError(arm)
     return torch.stack(terms).mean()
