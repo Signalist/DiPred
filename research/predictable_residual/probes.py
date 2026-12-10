@@ -119,7 +119,17 @@ def screen(cache, output, spacing, device):
     design_flat = structured.reshape(-1, structured.shape[-1])
     structured_scale = design_flat.square().mean(0).sqrt().clamp_min(1e-8)
     probe_weights['structured'] = regress(design_flat/structured_scale, signed.reshape(-1, 1)).flatten()/structured_scale
+    for label, columns in {
+        'velocity': [9,10], 'gradient': [11,14,24], 'vorticity': [12,13],
+        'multiscale': [15,16,17,18], 'temporal': [19,20,21,22,23],
+    }.items():
+        kept = list(range(10)) + [i+1 for i in columns]
+        weight = regress(z[...,kept].flatten(0,-2), levels.reshape(-1,1))
+        expanded = z.new_zeros((z.shape[-1],1))
+        expanded[kept] = weight
+        probe_weights['loc_'+label] = expanded
     sample_rows = []
+    calibration_rows = []
     parameters = {}
     features = observable(hs, bs, spacing)
     selected_design = design(features, mean, std)
@@ -136,7 +146,7 @@ def screen(cache, output, spacing, device):
             indices = [i for i, row in enumerate(cases) if row['file'] == file]
             real = rs[indices]
             values = prediction[indices]
-            if name in ('location', 'observable'):
+            if name in ('location', 'observable') or name.startswith('loc_'):
                 true_energy = real.square().mean(1).flatten(-2)
                 score = values.squeeze(-1).flatten(-2)
                 sorted_idx = score.topk(score.shape[-1]//10, dim=-1).indices
@@ -158,6 +168,27 @@ def screen(cache, output, spacing, device):
         weighted = z * cx.square().sum(-1, keepdim=True).sqrt().clamp_min(1e-12)
         target = (cx*rx).sum(-1, keepdim=True) / cx.square().sum(-1, keepdim=True).sqrt().clamp_min(1e-12)
         coefficient = regress(weighted.flatten(0, -2), target.reshape(-1,1)).flatten()
+        actual_a = (cx*rx).sum(-1)
+        actual_q = cx.square().sum(-1)
+        local_alpha = (actual_a / actual_q.clamp_min(1e-12)).clamp(0,1)
+        label = torch.stack((actual_a*2-actual_q, local_alpha, (actual_a*2>actual_q).float()),-1)
+        fitted = regress(z.flatten(0,-2), label.reshape(-1,3))
+        observed_a = (cs*rs).sum(1)
+        observed_q = cs.square().sum(1)
+        target_alpha = (observed_a/observed_q.clamp_min(1e-12)).clamp(0,1)
+        actual = torch.stack((observed_a*2-observed_q,target_alpha,(observed_a*2>observed_q).float()),-1)
+        pred = selected_design @ fitted
+        for file in sorted(by_file):
+            idx = [i for i,row in enumerate(cases) if row['file']==file]
+            observed, estimate = [v[idx].reshape(-1,3) for v in (actual,pred)]
+            baseline = label.reshape(-1,3).mean(0)
+            err = (observed-estimate).square().mean(0)
+            const = (observed-baseline).square().mean(0)
+            co = ((observed-observed.mean(0))*(estimate-estimate.mean(0))).mean(0)
+            cor = co/(observed.std(0)*estimate.std(0)).clamp_min(1e-24)
+            for j, target_name in enumerate(('net_gain','bounded_alpha','helps')):
+                calibration_rows.append(dict(file=file,seed=seed,target=target_name,mse=float(err[j]),
+                                             constant_mse=float(const[j]),correlation=float(cor[j])))
         settings = {
             'lead': ratios(a, q, (0, 1, 3, 4)).tolist(),
             'variable': ratios(a, q, (0, 2, 3, 4)).tolist(),
@@ -180,6 +211,7 @@ def screen(cache, output, spacing, device):
             indices = [i for i, row in enumerate(cases) if row['file'] == file]
             sample_rows.append(dict(method='global', file=file, seed=seed,
                                     **correction_metrics(rs[indices], alpha*cs[indices])))
+    pd.DataFrame(calibration_rows).to_csv(output/'gate_target_probes.csv',index=False)
     pd.DataFrame(sample_rows).to_csv(output/'probe_selection.csv', index=False)
     (output/'probes.json').write_text(json.dumps({
         'fit_sha256': digest(cache/'fit.pt'), 'selection_sha256': digest(cache/'selection.pt'),

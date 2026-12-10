@@ -1,0 +1,14 @@
+{
+  "changes": [
+    {
+      "reason": "Rename the representative NPZ metadata key from file to case to avoid collision with numpy.savez argument. No score arithmetic or selection changed.",
+      "before": "a688650cec6936d2151bb634731f171ff1dc07760b73070d6b8d1386c2349e4b",
+      "after": "8f444e03dbcbbab8e88dc42b84fb359d1a615b41ec994210dc60072735425d74"
+    },
+    {
+      "reason": "Preserve bounded and unconstrained outputs for scalar Oracle groups instead of summing both. Checkpoints, model selection, and deployment scoring unchanged.",
+      "before": "deaa5e4e73260f75d1ace8d4649c89f3e8c5d10395dc5abd1bc5db9c3cb7c442",
+      "after": "e40d6ffa3e7ca9cb4a6f5baa955c97958a1bbcfaca6ade40ee70c1f77b4661d4"
+    }
+  ]
+}

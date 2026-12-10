@@ -9,8 +9,8 @@ PARTITIONS = ('global', 'trajectory', 'window', 'lead', 'variable', 'region', 'f
 def optimum(a, q):
     scale = torch.where(q > 0, a/q.clamp_min(1e-40), 0)
     bounded = scale.clamp(0, 1)
-    return torch.stack((2*bounded*a-bounded.square()*q, a*scale), dim=0).sum(
-        dim=tuple(range(1, a.ndim+1)))
+    gain = torch.stack((2*bounded*a-bounded.square()*q, a*scale), dim=0)
+    return gain if a.ndim == 0 else gain.flatten(1).sum(1)
 
 
 def moments(a, q, a_freq, q_freq):

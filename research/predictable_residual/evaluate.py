@@ -16,7 +16,7 @@ from research.structured_residual.core import Native, SOURCE_PROTOCOL, configure
 from .corpus import grid
 from .oracles import moments, optimum, summarize
 from .physics import bands, observable
-from .probes import design, regions
+from .probes import design, gate_apply, old_models, regions
 from .protocol import PRIOR, checksums, methods
 from .train import ARMS, SEEDS
 
@@ -26,8 +26,8 @@ FREQUENCIES = ('low', 'mid', 'high')
 
 
 def groups(fields, region, high):
-    ordered = fields.flatten(-2)
-    static = [ordered[..., region.flatten() == j].mean(-1) for j in range(16)]
+    gy, gx = (length//4 for length in region.shape)
+    static = fields.reshape(*fields.shape[:-2],4,gy,4,gx).mean((-3,-1)).flatten(-2)
     edge = torch.ones_like(region, dtype=torch.bool)
     edge[4:-4,4:-4] = False
     extras = [
@@ -35,7 +35,7 @@ def groups(fields, region, high):
         fields[..., edge].mean(-1),
         fields[..., ~edge].mean(-1),
     ]
-    return torch.stack(static + extras, -1)
+    return torch.cat((static,torch.stack(extras,-1)),dim=-1)
 
 
 def spectral(rf, cf, freqs):
@@ -131,11 +131,10 @@ def evaluate(raw, cache, run, output, batch):
     model_names = {f'M{i}': frozen[f'M{i}'] for i in (3,4,5)}
     trained = sorted(set(model_names.values()).intersection(ARMS) | {'transport','phase','amplitude'})
     candidates = methods(cache, run, trained, 'cuda')
-    from .probes import old_models
     old = old_models(cache, 'cuda')
     specs = []
     by_seed = {seed: [] for seed in SEEDS}
-    alignment, all_scores = [], []
+    alignment, all_scores, localization = [], [], []
     records = json.loads((PRIOR/'full_test_coverage.json').read_text())
     official = json.loads(SOURCE_PROTOCOL.read_text())['records']['test']
     if [row['file'] for row in records] != [row['file'] for row in official]:
@@ -147,14 +146,24 @@ def evaluate(raw, cache, run, output, batch):
         region = regions(fields.shape, fields.device)
         totals, rolling, window_results = {}, {}, {seed: [] for seed in SEEDS}
         representative = {}
+        coverage = {}
         for ids, b in zip(torch.from_numpy(starts).split(batch), bases.split(batch)):
             h, x = fields[:, ids.cuda()[:, None]+torch.arange(40, device='cuda')].transpose(0,1).split(20,dim=2)
             b = b.cuda()
             residual = x-b
             rf = torch.fft.fft2(residual, norm='ortho')
+            r2, x2 = residual.square(), x.square()
             features = observable(h, b, spacing)
             threshold = features[..., 11].flatten(-2).topk(freq.numel()//10,-1).values[..., -1,None,None]
             high = features[..., 11] >= threshold
+            z = design(features, b.new_tensor(probe['probe_mean']), b.new_tensor(probe['probe_std']))
+            e2 = r2.mean(1).flatten(-2)
+            for name in ('location','observable','loc_gradient','loc_temporal','loc_vorticity','loc_multiscale'):
+                model = b.new_tensor(probe['probe_weights'][name])
+                score = (z[...,:model.shape[0]]@model).squeeze(-1).flatten(-2)
+                points = score.topk(freq.numel()//10,dim=-1).indices
+                captured = (e2.gather(-1,points).sum(-1)/e2.sum(-1).clamp_min(1e-30)).sum(0,dtype=torch.float64)
+                coverage[name] = coverage.get(name,0.) + captured
             for seed in SEEDS:
                 chosen = candidates[seed]
                 ordered = {**{f'M{i}': chosen[f'M{i}'] for i in range(3)},
@@ -168,9 +177,14 @@ def evaluate(raw, cache, run, output, batch):
                     if canonical in computed:
                         c, a_band, q_band, measured = computed[canonical]
                     else:
-                        c = model(h,b)
+                        if canonical.startswith('gate_'):
+                            gate = canonical[5:]
+                            c = gate_apply(gate, probe['gates'][str(seed)][gate], h,b,
+                                           computed['M1'][0],spacing)
+                        else:
+                            c = model(h,b)
                         e = (residual-c).square()
-                        group_fields = torch.stack((e,residual.square(),2*residual*c,c.square(),x.square()))
+                        group_fields = torch.stack((e,r2,2*residual*c,c.square(),x2))
                         spec, a_band, q_band = spectral(rf, torch.fft.fft2(c,norm='ortho'), freq)
                         measured = {'field': group_fields.mean((-2,-1)),
                                     'region': groups(group_fields, region, high),
@@ -225,7 +239,7 @@ def evaluate(raw, cache, run, output, batch):
                 np.savez(output/'case.npz', **representative, h=h[0,:,-1].cpu().numpy(),
                          x=x[0,:,9].cpu().numpy(), b=b[0,:,9].cpu().numpy(),
                          features=features[0,9].cpu().numpy(), energy=(z@model)[0,9,...,0].cpu().numpy(),
-                         coordinates_x=coords_x, coordinates_y=coords_y, lead=10, file=record['file'])
+                         coordinates_x=coords_x, coordinates_y=coords_y, lead=10, case=record['file'])
         rows, relative = [], []
         for (seed,arm), result in totals.items():
             fs, rs = result['field'], result['frequency']
@@ -247,6 +261,10 @@ def evaluate(raw, cache, run, output, batch):
                                       negative_direction_q=vector[0], total_q=vector[1],
                                       local_shift_alignment_ceiling=vector[2], residual_after_raw_c0=vector[3]))
             by_seed[seed].append({k:v.cpu() for k,v in values.items()})
+        for name, values in coverage.items():
+            for lead, value in enumerate(values.tolist(),1):
+                localization.append(dict(file=record['file'],method=name,lead=lead,
+                                         captured_energy_top10=value/len(starts)))
         all_scores.append((rows,relative))
         print(record['file'], len(starts), flush=True)
     oracle = []
@@ -254,6 +272,7 @@ def evaluate(raw, cache, run, output, batch):
     for seed, vals in by_seed.items():
         for group, gains in summarize(vals, denominator).items():
             oracle.append(dict(seed=seed, partition=group, bounded_gain=gains[0], unconstrained_gain=gains[1]))
+    pd.DataFrame(localization).to_csv(output/'localization.csv',index=False)
     pd.DataFrame(oracle).to_csv(output/'oracle.csv',index=False)
     pd.DataFrame(alignment).to_csv(output/'direction.csv',index=False)
     pd.DataFrame(specs).to_csv(output/'compute.csv',index=False)
