@@ -1,0 +1,66 @@
+{
+  "native": {
+    "initial_corr_commit": "c8db0282a5e08ce7ee6b4537cc0650fb43cb0a65",
+    "run_git_head": "05b324e2c541afcc466e0ba1f00c59cb6c687a2e",
+    "checkpoint": "reliability/checkpoints/current.pt",
+    "checkpoint_sha256": "834260c9838b058d3e415b1efbd3fa19f7998884a36e46d14d62b10ed3ad8cfe",
+    "source_protocol_sha256": "1b34f048d744e9443fa08f0efa688bfadcbe546c7c128fde35507da4f698c253",
+    "native_code_sha256": {
+      "reliability/backbone.py": "dfe0fd69dcb0a34d75cb349cb3adadfd124a70424ae6d83a3342fa3b8e9191aa",
+      "reliability/networks.py": "60dce6348cac96ce12e60b850b4144dd7afe5c51a3e9f266fd9892b23364eadb"
+    },
+    "channel_mean": [
+      0.1733045130968094,
+      -0.00037393238744698465
+    ],
+    "channel_std": [
+      0.11372903734445572,
+      0.01720684953033924
+    ],
+    "dynamics_scale": [
+      0.07422704994678497,
+      0.24676494300365448
+    ],
+    "betas": [
+      0.15298783779144287,
+      0.4169580936431885,
+      0.7078587412834167,
+      1.0
+    ],
+    "initial_noise_multiplier": 0,
+    "sampler_seed": 500000,
+    "paths_per_window": 1,
+    "sampler_calls_per_window": 1,
+    "denoiser_calls_per_window": 4,
+    "torch": "1.14.0a0+44dac51",
+    "cuda": "12.0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  "fit": {
+    "origins": 123,
+    "residual_max_abs_error": 4.3064355850219727e-05,
+    "residual_relative_rms_error": 0.00020265646162442863
+  },
+  "selection": {
+    "origins": 10,
+    "residual_max_abs_error": 1.4729797840118408e-05,
+    "residual_relative_rms_error": 0.00018463128071743995
+  },
+  "assessment": {
+    "origins": 24,
+    "residual_max_abs_error": 4.431605339050293e-05,
+    "residual_relative_rms_error": 0.00020412589947227389,
+    "checkpoint_mse_max_abs_error": {
+      "Native": 0.0,
+      "7/C0": 2.537854015827179e-08,
+      "7/CS": 4.284083843231201e-08,
+      "7/CM": 4.493631422519684e-08,
+      "42/C0": 1.4784745872020721e-08,
+      "42/CS": 1.4668330550193787e-08,
+      "42/CM": 1.862645149230957e-08,
+      "109/C0": 1.1175870895385742e-08,
+      "109/CS": 1.30385160446167e-08,
+      "109/CM": 2.514570951461792e-08
+    }
+  }
+}

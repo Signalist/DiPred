@@ -1,0 +1,431 @@
+{
+  "fit_sha256": "5abfc5c5e2ae3a21c542dcb0fca901e425510e1911db127340814f984dac5f38",
+  "fit_case_ids": [
+    {
+      "file": "10125_0.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 0.0,
+      "frames": 607,
+      "sha256_first200": "d75ec5eaa34574d8499c35a80f8b493368de8b11796066d253bb79932df24957",
+      "start": 40,
+      "observed_sha256": "70046f9111d382ff756b94fb7cc86e1461122ef9ec9b6c168c32bd7ac799ee73",
+      "target_sha256": "ed9341661217d61241b12e9f26433828712b6bdeb9fa36dec437ea5f44b2e258"
+    },
+    {
+      "file": "10125_0.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 0.0,
+      "frames": 607,
+      "sha256_first200": "d75ec5eaa34574d8499c35a80f8b493368de8b11796066d253bb79932df24957",
+      "start": 200,
+      "observed_sha256": "577801118cba9707dc9794bf80d24c44831b58820fde80b9f313d43990d00b3b",
+      "target_sha256": "562f8e6cca5a8519d08edf20864387020c1b748843e394f7d5bb6782604e52d4"
+    },
+    {
+      "file": "10125_0.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 0.0,
+      "frames": 607,
+      "sha256_first200": "d75ec5eaa34574d8499c35a80f8b493368de8b11796066d253bb79932df24957",
+      "start": 400,
+      "observed_sha256": "ae3bae008bbb9fddf346ed1d77727db6ab7c16fb0dc3113d6235b7ef4bd8780a",
+      "target_sha256": "6ee0f258597fc2d6cd70dd0d6ea82dc86a8aea32485e50712aeeea4a1e896749"
+    },
+    {
+      "file": "10125_10.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 10.0,
+      "frames": 868,
+      "sha256_first200": "d65af0308a90468920573ac04dd38b9db68d9f21f10339b2559e0607fa5562af",
+      "start": 40,
+      "observed_sha256": "c9937f0523271871639e0af0071339c01adee6e0f465b85292865a1f1334bae0",
+      "target_sha256": "985614bcdac7b54f9362679f2a3cc959fc74a40dd07c8df4ceaa3b3f7e5457f9"
+    },
+    {
+      "file": "10125_10.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 10.0,
+      "frames": 868,
+      "sha256_first200": "d65af0308a90468920573ac04dd38b9db68d9f21f10339b2559e0607fa5562af",
+      "start": 200,
+      "observed_sha256": "73505a8098f7d4d5b9f6ddbdd29925aaf1e44b4f98c2d22cff4dd6b15f47feef",
+      "target_sha256": "168dc00aefb370a75dc9f18246aad2dc151b8b1ae170532ed56d5823b924a92b"
+    },
+    {
+      "file": "10125_10.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 10.0,
+      "frames": 868,
+      "sha256_first200": "d65af0308a90468920573ac04dd38b9db68d9f21f10339b2559e0607fa5562af",
+      "start": 400,
+      "observed_sha256": "04eb74d315eaf7abaa311c132fb4931f9b5c4c0a2126b7d4f88e0abdd7767f09",
+      "target_sha256": "94862f429a76065fcbd7f8c0d26f6c517a551291a12ecb19bf3b1abf29c8b337"
+    },
+    {
+      "file": "10125_15.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 15.0,
+      "frames": 868,
+      "sha256_first200": "8967bba5b99dadaa2cc5f11ac6d5ccc6f226a2137bc709ed03a3a8a9a4f2fdd7",
+      "start": 40,
+      "observed_sha256": "44c03279a09ac70f2206c5819955db3c044bce26d06f5f4bbd0bf1254e982852",
+      "target_sha256": "8bade20fa264289f3684214504965ee91f61dab976eb9a108b4c12d703344d3f"
+    },
+    {
+      "file": "10125_15.h5",
+      "group": "10125",
+      "re": 10142.0,
+      "aoa": 15.0,
+      "frames": 868,
+      "sha256_first200": "8967bba5b99dadaa2cc5f11ac6d5ccc6f226a2137bc709ed03a3a8a9a4f2fdd7",
+      "start": 200,
+      "observed_sha256": "e1b43385a7432a0636fc577bd794cbc2cd60923757699646446779fb83b21e69",
+      "target_sha256": "7610f4ed4bf5e5830e7df457db53de8b27b7d8dfdb1b997e76a43d65ad821d2f"
+    }
+  ],
+  "models": {
+    "7/C0": {
+      "parameter_count": 30304,
+      "lambda_archived": 0.0,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.00939379446208477,
+        "context.0.bias": 0.001179458457045257,
+        "context.2.weight": 0.01049890648573637,
+        "context.2.bias": 0.0008736404124647379,
+        "context.4.weight": 0.006923474371433258,
+        "context.4.bias": 0.0008133833762258291,
+        "head.0.weight": 0.0021550243254750967,
+        "head.0.bias": 0.00045674422290176153,
+        "head.2.weight": 0.0027718248311430216,
+        "head.2.bias": 0.0019664920400828123
+      },
+      "training_first": {
+        "data": 0.07715146988630295,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.056588076055049896
+      },
+      "training_last": {
+        "data": 0.06688601523637772,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.07974501699209213
+      }
+    },
+    "7/CS": {
+      "constraint_value": 0.015979820862412453,
+      "coverage": 0.8618420958518982,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 0.12237519770860672,
+        "context.0.bias": 0.013562845066189766,
+        "context.2.weight": 0.1304658204317093,
+        "context.2.bias": 0.011039366014301777,
+        "context.4.weight": 0.1433510184288025,
+        "context.4.bias": 0.010037816129624844,
+        "head.0.weight": 0.10610464960336685,
+        "head.0.bias": 0.014412415213882923,
+        "head.2.weight": 0.7772777080535889,
+        "head.2.bias": 0.46274781227111816
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 0.002031036247681602,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.009422481060028076,
+        "context.0.bias": 0.0011824097018688917,
+        "context.2.weight": 0.010596221312880516,
+        "context.2.bias": 0.0008828029967844486,
+        "context.4.weight": 0.006975588388741016,
+        "context.4.bias": 0.0008240548195317388,
+        "head.0.weight": 0.0021942369639873505,
+        "head.0.bias": 0.0004603101115208119,
+        "head.2.weight": 0.0033141563180834055,
+        "head.2.bias": 0.0022310237400233746
+      },
+      "training_first": {
+        "data": 0.07715711742639542,
+        "structure": 0.02390364557504654,
+        "valid": 0.7077193260192871,
+        "gradient": 0.056594159454107285
+      },
+      "training_last": {
+        "data": 0.06685468554496765,
+        "structure": 0.015361420810222626,
+        "valid": 0.8291226029396057,
+        "gradient": 0.07982706278562546
+      }
+    },
+    "7/CM": {
+      "constraint_value": 0.10912814736366272,
+      "coverage": 0.6776315569877625,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 0.9999963045120239,
+        "context.0.bias": 0.08139718323945999,
+        "context.2.weight": 1.037329077720642,
+        "context.2.bias": 0.07791385054588318,
+        "context.4.weight": 1.1599868535995483,
+        "context.4.bias": 0.0865902453660965,
+        "head.0.weight": 1.293745517730713,
+        "head.0.bias": 0.15179742872714996,
+        "head.2.weight": 17.430814743041992,
+        "head.2.bias": 14.745662689208984
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 0.00010535494727942684,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.009397473186254501,
+        "context.0.bias": 0.0011867617722600698,
+        "context.2.weight": 0.010538097470998764,
+        "context.2.bias": 0.0008793762535788119,
+        "context.4.weight": 0.006950369104743004,
+        "context.4.bias": 0.0008179052383638918,
+        "head.0.weight": 0.0021543384063988924,
+        "head.0.bias": 0.0004581942339427769,
+        "head.2.weight": 0.003347732126712799,
+        "head.2.bias": 0.002545542549341917
+      },
+      "training_first": {
+        "data": 0.07715209573507309,
+        "structure": 0.14827664196491241,
+        "valid": 0.48842117190361023,
+        "gradient": 0.05662798136472702
+      },
+      "training_last": {
+        "data": 0.06687409430742264,
+        "structure": 0.10691947489976883,
+        "valid": 0.6816008687019348,
+        "gradient": 0.0797145813703537
+      }
+    },
+    "42/C0": {
+      "parameter_count": 30304,
+      "lambda_archived": 0.0,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.011895512230694294,
+        "context.0.bias": 0.001112217316403985,
+        "context.2.weight": 0.01267287041991949,
+        "context.2.bias": 0.0009560995968058705,
+        "context.4.weight": 0.009672284126281738,
+        "context.4.bias": 0.0011433318722993135,
+        "head.0.weight": 0.0031031023245304823,
+        "head.0.bias": 0.0004760937881655991,
+        "head.2.weight": 0.003850455628708005,
+        "head.2.bias": 0.0013110059080645442
+      },
+      "training_first": {
+        "data": 0.077857606112957,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.06958796083927155
+      },
+      "training_last": {
+        "data": 0.06455878913402557,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.08730786293745041
+      }
+    },
+    "42/CS": {
+      "constraint_value": 0.017915155738592148,
+      "coverage": 0.9013158082962036,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 0.12352531403303146,
+        "context.0.bias": 0.017330916598439217,
+        "context.2.weight": 0.12298344820737839,
+        "context.2.bias": 0.013404903933405876,
+        "context.4.weight": 0.10811777412891388,
+        "context.4.bias": 0.009931117296218872,
+        "head.0.weight": 0.11563994735479355,
+        "head.0.bias": 0.018723906949162483,
+        "head.2.weight": 0.555189847946167,
+        "head.2.bias": 0.5075468420982361
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 0.0026710653642771994,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.011895996518433094,
+        "context.0.bias": 0.0010707414476200938,
+        "context.2.weight": 0.01261909306049347,
+        "context.2.bias": 0.0009275531629100442,
+        "context.4.weight": 0.009748258627951145,
+        "context.4.bias": 0.0011338002514094114,
+        "head.0.weight": 0.003072628751397133,
+        "head.0.bias": 0.0004720707074739039,
+        "head.2.weight": 0.004177573602646589,
+        "head.2.bias": 0.0019038895843550563
+      },
+      "training_first": {
+        "data": 0.07787411659955978,
+        "structure": 0.024532752111554146,
+        "valid": 0.7024120688438416,
+        "gradient": 0.06960894167423248
+      },
+      "training_last": {
+        "data": 0.06452269107103348,
+        "structure": 0.014162440784275532,
+        "valid": 0.8430481553077698,
+        "gradient": 0.08710132539272308
+      }
+    },
+    "42/CM": {
+      "constraint_value": 0.09766331315040588,
+      "coverage": 0.7763158082962036,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 0.6991608738899231,
+        "context.0.bias": 0.10445988923311234,
+        "context.2.weight": 0.8010950088500977,
+        "context.2.bias": 0.09095726907253265,
+        "context.4.weight": 0.9850812554359436,
+        "context.4.bias": 0.15430720150470734,
+        "head.0.weight": 0.984693706035614,
+        "head.0.bias": 0.20851317048072815,
+        "head.2.weight": 7.563110828399658,
+        "head.2.bias": 5.427244186401367
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 0.00010247571980209119,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.011987428180873394,
+        "context.0.bias": 0.001116477302275598,
+        "context.2.weight": 0.012754828669130802,
+        "context.2.bias": 0.0009599394397810102,
+        "context.4.weight": 0.009712574072182178,
+        "context.4.bias": 0.001141447457484901,
+        "head.0.weight": 0.00311477854847908,
+        "head.0.bias": 0.00047385907964780927,
+        "head.2.weight": 0.003999287728220224,
+        "head.2.bias": 0.0014679409796372056
+      },
+      "training_first": {
+        "data": 0.07785989344120026,
+        "structure": 0.15914487838745117,
+        "valid": 0.5480263233184814,
+        "gradient": 0.0695878267288208
+      },
+      "training_last": {
+        "data": 0.06453894823789597,
+        "structure": 0.1043911799788475,
+        "valid": 0.6871271133422852,
+        "gradient": 0.08713480085134506
+      }
+    },
+    "109/C0": {
+      "parameter_count": 30304,
+      "lambda_archived": 0.0,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.006177646107971668,
+        "context.0.bias": 0.0006640427163802087,
+        "context.2.weight": 0.007362281437963247,
+        "context.2.bias": 0.0006171838031150401,
+        "context.4.weight": 0.003991961479187012,
+        "context.4.bias": 0.000817036023363471,
+        "head.0.weight": 0.001983149442821741,
+        "head.0.bias": 0.0005170861259102821,
+        "head.2.weight": 0.0021116631105542183,
+        "head.2.bias": 0.0019459460163488984
+      },
+      "training_first": {
+        "data": 0.07858030498027802,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.050567250698804855
+      },
+      "training_last": {
+        "data": 0.06631425768136978,
+        "structure": 0.0,
+        "valid": 0.0,
+        "gradient": 0.07844232022762299
+      }
+    },
+    "109/CS": {
+      "constraint_value": 0.01425632182508707,
+      "coverage": 0.9276315569877625,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 0.10273037105798721,
+        "context.0.bias": 0.011471760459244251,
+        "context.2.weight": 0.09763024747371674,
+        "context.2.bias": 0.007672596722841263,
+        "context.4.weight": 0.0951026976108551,
+        "context.4.bias": 0.014433777891099453,
+        "head.0.weight": 0.11974120885133743,
+        "head.0.bias": 0.013710296712815762,
+        "head.2.weight": 0.3697626292705536,
+        "head.2.bias": 0.13785292208194733
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 0.0020171810749241284,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.006250240374356508,
+        "context.0.bias": 0.0006828103214502335,
+        "context.2.weight": 0.007421818561851978,
+        "context.2.bias": 0.0006325513240881264,
+        "context.4.weight": 0.004040734842419624,
+        "context.4.bias": 0.0008437544456683099,
+        "head.0.weight": 0.002056403085589409,
+        "head.0.bias": 0.0005445341230370104,
+        "head.2.weight": 0.0022916554007679224,
+        "head.2.bias": 0.0019798020366579294
+      },
+      "training_first": {
+        "data": 0.07860308140516281,
+        "structure": 0.023841405287384987,
+        "valid": 0.5899342894554138,
+        "gradient": 0.05050859972834587
+      },
+      "training_last": {
+        "data": 0.0662870854139328,
+        "structure": 0.01677379012107849,
+        "valid": 0.87296062707901,
+        "gradient": 0.07809595763683319
+      }
+    },
+    "109/CM": {
+      "constraint_value": 0.10748214274644852,
+      "coverage": 0.7763158082962036,
+      "constraint_grad_norm_by_parameter": {
+        "context.0.weight": 1.4564951658248901,
+        "context.0.bias": 0.16330331563949585,
+        "context.2.weight": 1.3683828115463257,
+        "context.2.bias": 0.13321040570735931,
+        "context.4.weight": 1.5200318098068237,
+        "context.4.bias": 0.20201116800308228,
+        "head.0.weight": 1.999622106552124,
+        "head.0.bias": 0.28986653685569763,
+        "head.2.weight": 14.448516845703125,
+        "head.2.bias": 5.094272136688232
+      },
+      "parameter_count": 30304,
+      "lambda_archived": 8.62996065518332e-05,
+      "total_grad_norm_by_parameter": {
+        "context.0.weight": 0.006198205053806305,
+        "context.0.bias": 0.0006688233697786927,
+        "context.2.weight": 0.007340364623814821,
+        "context.2.bias": 0.0006160448538139462,
+        "context.4.weight": 0.003982700873166323,
+        "context.4.bias": 0.0008134825620800257,
+        "head.0.weight": 0.0019922363571822643,
+        "head.0.bias": 0.0005224270280450583,
+        "head.2.weight": 0.002445489400997758,
+        "head.2.bias": 0.0019985761027783155
+      },
+      "training_first": {
+        "data": 0.07858119904994965,
+        "structure": 0.14728815853595734,
+        "valid": 0.46497806906700134,
+        "gradient": 0.05057498812675476
+      },
+      "training_last": {
+        "data": 0.06632491201162338,
+        "structure": 0.10664256662130356,
+        "valid": 0.6907894015312195,
+        "gradient": 0.07861235737800598
+      }
+    }
+  }
+}
