@@ -1,0 +1,56 @@
+{
+  "format": "Independent XZ-compressed CSV files, each with the same header",
+  "rows": 19094628,
+  "csv_body_sha256": "027e627983cb98bf643637eda71d354c4ab524a07d581210a702877d8e5f2945",
+  "parts": [
+    {
+      "file": "spacetime-gram-long.part-01.csv.xz",
+      "bytes": 32896656,
+      "sha256": "01cd180d501473ca8e29605fca271fb6ed5c49390ee74840725fbfa17f148681",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-02.csv.xz",
+      "bytes": 32920288,
+      "sha256": "8f06aa015f7026b9d41a4ed5167a778907bcf8c8f9cb601b1169fb243bba5b6d",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-03.csv.xz",
+      "bytes": 24701932,
+      "sha256": "12de339130def4cd2a8a13d4ee1871866b2b64f4eb1207a8717bc729dbc7779e",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-04.csv.xz",
+      "bytes": 18781272,
+      "sha256": "5184a2f6c62e6fbe840370c730e4efe06f911754479973ed844d5abbb97f30cd",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-05.csv.xz",
+      "bytes": 19032772,
+      "sha256": "0a0fb1bd129fa48759a5bd6fa5de88e7c73038aaae49b2a98b37287d751c0999",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-06.csv.xz",
+      "bytes": 19135496,
+      "sha256": "335eb7979186399777be6bde9e51f86a500a708634d7316229fc041d05a9c5f1",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-07.csv.xz",
+      "bytes": 19588352,
+      "sha256": "588158460018154fd75547ca420861cf5ed31874f8e9788abbb75846a7068b06",
+      "rows": 2500000
+    },
+    {
+      "file": "spacetime-gram-long.part-08.csv.xz",
+      "bytes": 13913796,
+      "sha256": "a0dbf2dc5f841e9f80e21bbf8b951fef45babc5ba0d1a322ca5d5139ebf26848",
+      "rows": 1594628
+    }
+  ],
+  "read": "Use pandas.read_csv(path, compression=\"xz\", chunksize=250000) for each part in index order."
+}
