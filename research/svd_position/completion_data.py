@@ -51,12 +51,12 @@ def write_table(path, rows, names=None):
         with path.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as archive:
             import io
             with io.TextIOWrapper(archive, encoding="utf-8", newline="") as out:
-                writer = csv.DictWriter(out, fieldnames=names or list(rows[0]))
+                writer = csv.DictWriter(out, fieldnames=names or list(rows[0]), lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(rows)
     else:
         with path.open("w", newline="") as out:
-            writer = csv.DictWriter(out, fieldnames=names or list(rows[0]))
+            writer = csv.DictWriter(out, fieldnames=names or list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
 
