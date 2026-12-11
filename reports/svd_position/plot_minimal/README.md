@@ -8,10 +8,10 @@ python -m research.svd_position.plot_minimal verify
 
 | 图表 | 数据来源 |
 | --- | --- |
-| A/B/C/D-1 | 从 `configs.csv` 按位置读取 `is_best=1` 的 `array_index`，再读两个 NPZ |
-| A/B/C/D-2～4 | 两个 NPZ 及 `configs.csv` 中对应的同目标 Seed 42 配置。按实际 λ 排序，SimpleRes 共用一次 |
-| E-1～3 | 两个 NPZ 及各位置验证集最佳配置 |
-| F-1 | `training.csv.gz` 中的原始目标 Loss，按 `config_id` 与 `configs.csv` 连接 |
+| A/B/C/D-1 | 从 `configs.csv` 按位置读取 `is_best=1` 的 `array_index`，再读`shared.json` 和 `correctors.json` |
+| A/B/C/D-2～4 | `shared.json` 和 `correctors.json` 及 `configs.csv` 中对应的同目标 Seed 42 配置。按实际 λ 排序，SimpleRes 共用一次 |
+| E-1～3 | `shared.json` 和 `correctors.json` 及各位置验证集最佳配置 |
+| F-1 | `training.csv` 中的原始目标 Loss，按 `config_id` 与 `configs.csv` 连接 |
 | F-2、F-3 | `mse_by_lead.csv`。修正率为 `100 * (1 - method / dipred)` |
 | F-4、F-5 | `lambda_sweep.csv` 与 `configs.csv`。F-4 按位置、目标和种子分组，F-5 使用四位置共有的八个目标 λ |
 
@@ -19,7 +19,7 @@ python -m research.svd_position.plot_minimal verify
 
 最佳配置沿用 Seed 42 的正式验证选择口径，在已完成的常规 SVD 训练中按第 600 步更新后的物理验证 MSE（联合 u/v）最小值选择。同一配置在测试集的 v 分量结果只用于评估与展示。测试 MSE 覆盖冻结 Foil 测试的 12 条轨迹和每条 829 个合法窗口，先对每个窗口的物理网格点求均值，再在同一 Lead 上对所有窗口求均值。
 
-`shared.npz` 使用既有 typical 窗口的 `truth_v`、`dipred_v` 和 `lead`。坐标为实际评估网格的坐标，按本数据集的浮点精度保存。测量有效区与物理边界掩码是不同的数据。该窗口的源记录无物理边界掩码。`correctors.npz` 的 `corrector_v[array_index]` 对应 `configs.csv`。空索引表示该行仅提供统计或运行状态。读入后可计算以下场。
+`shared.json` 使用既有 typical 窗口的 `truth_v`、`dipred_v` 和 `lead`。坐标为实际评估网格的坐标，按本数据集的浮点精度保存。测量有效区与物理边界掩码是不同的数据。该窗口的源记录无物理边界掩码。`correctors.json` 的 `corrector_v[array_index]` 对应 `configs.csv`。空索引表示该行仅提供统计或运行状态。JSON 中的流场数值可按清单转换回原始 float32。数组的维度与索引见清单。读入后可计算以下场。
 
 ```python
 res = truth_v - dipred_v

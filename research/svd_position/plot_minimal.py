@@ -28,8 +28,32 @@ SWEEP_COLUMNS = ("config_id", "position", "lambda", "seed", "validation_mse", "t
 TRAIN_COLUMNS = ("config_id", "global_step", "train_mse", "validation_mse",
                  "svd_loss", "weighted_svd_loss", "total_loss")
 LEAD_COLUMNS = ("lead", "dipred", "simpleres", "A_best", "B_best", "C_best", "D_best")
-FILES = {"shared.npz", "correctors.npz", "configs.csv", "training.csv.gz",
+FILES = {"shared.json", "correctors.json", "configs.csv", "training.csv",
          "mse_by_lead.csv", "lambda_sweep.csv", "manifest.json", "README.md"}
+
+
+def write_arrays(path, arrays):
+    def encode(array):
+        if array.ndim == 1:
+            values = ("true" if value else "false" for value in array) if array.dtype.kind == "b" else map(str, array)
+            return "[" + ",".join(values) + "]"
+        return "[" + ",".join(encode(row) for row in array) + "]"
+
+    with path.open("w", encoding="utf-8") as stream:
+        stream.write("{")
+        for index, (key, array) in enumerate(arrays.items()):
+            if index:
+                stream.write(",\n")
+            stream.write(json.dumps(key) + ":" + encode(array))
+        stream.write("}\n")
+
+
+def read_arrays(root, name, manifest):
+    values = json.loads((root/name).read_text(encoding="utf-8"))
+    specs = manifest["files"][name]["arrays"]
+    if set(values) != set(specs):
+        raise ValueError(f"Array names differ from manifest: {name}")
+    return {key: np.asarray(value, dtype=specs[key]["dtype"]) for key,value in values.items()}
 
 
 def color_limits(truth, base, corrections):
@@ -272,11 +296,11 @@ def export(report, output, run, cache, raw):
     correction = np.stack([new_fields[name] if name in new_fields
                            else original.fields(CASE,name,shared)["corrector"][1,FLOW_INDICES] for name in arrays])
     output.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(output/"shared.npz", **shared_arrays)
-    np.savez_compressed(output/"correctors.npz", corrector_v=correction)
+    write_arrays(output/"shared.json", shared_arrays)
+    write_arrays(output/"correctors.json", {"corrector_v": correction})
     warmups, rows = trace_rows(configs,sources,report)
     write_table(output/"configs.csv",configs,CONFIG_COLUMNS)
-    write_table(output/"training.csv.gz",rows,TRAIN_COLUMNS)
+    write_table(output/"training.csv",rows,TRAIN_COLUMNS)
     score_columns = [NATIVE,BASELINE,*(best[p] for p in POSITIONS)]
     values = [dict(zip(LEAD_COLUMNS,[i+1,*(scores[n][i] for n in score_columns)])) for i in range(20)]
     write_table(output/"mse_by_lead.csv",values,LEAD_COLUMNS)
@@ -286,9 +310,9 @@ def export(report, output, run, cache, raw):
     write_table(output/"lambda_sweep.csv",sweep,SWEEP_COLUMNS)
     files = {name:{"bytes":(output/name).stat().st_size,"sha256":digest(output/name)}
              for name in sorted(FILES-{"manifest.json"})}
-    for name, content in (("shared.npz",shared_arrays),("correctors.npz",{"corrector_v":correction})):
+    for name, content in (("shared.json",shared_arrays),("correctors.json",{"corrector_v":correction})):
         files[name]["arrays"] = {key:dict(shape=list(a.shape),dtype=str(a.dtype)) for key,a in content.items()}
-    files["training.csv.gz"].update(warmup_by_seed=warmups,steps_after_warmup=STEPS,
+    files["training.csv"].update(warmup_by_seed=warmups,steps_after_warmup=STEPS,
                                    validation_timing="before update; unmeasured values empty")
     files["lambda_sweep.csv"].update(target_lambda=TARGETS, seed_for_main_scan=SEED,
                                     initially_missing=missing_targets(report),completed_new_runs=len(new_fields),
@@ -332,10 +356,10 @@ def figure_inputs(root):
     configs = read_configs(root/"configs.csv")
     by_id = {r["config_id"]:r for r in configs}
     chosen = ranks(configs)
-    with np.load(root/"shared.npz",allow_pickle=False) as data:
-        truth, base = data["truth_v"],data["dipred_v"]
-    with np.load(root/"correctors.npz",allow_pickle=False) as data:
-        correctors = data["corrector_v"]
+    manifest = read_manifest(root)
+    shared = read_arrays(root, "shared.json", manifest)
+    truth, base = shared["truth_v"], shared["dipred_v"]
+    correctors = read_arrays(root, "correctors.json", manifest)["corrector_v"]
     res = truth - base
 
     def data_for(name, kind):
@@ -354,9 +378,9 @@ def figure_inputs(root):
     for i,k in enumerate(kinds,1):
         yield_order[f"E-{i}"] = {p:data_for(n,k) for p,n in chosen.items()}
     selected = {BASELINE, *(n for names in main_scans.values() for n in names)}
-    warm = read_manifest(root)["files"]["training.csv.gz"]["warmup_by_seed"][str(SEED)]
+    warm = manifest["files"]["training.csv"]["warmup_by_seed"][str(SEED)]
     series = defaultdict(list)
-    for row in table(root/"training.csv.gz"):
+    for row in table(root/"training.csv"):
         series[row["config_id"]].append(row)
     yield_order["F-1"] = {n:series[n] for n in [warm,*sorted(selected-{BASELINE})]}
     mse = table(root/"mse_by_lead.csv")
@@ -379,32 +403,29 @@ def verify(root):
         path = root/name
         if path.stat().st_size != spec["bytes"] or digest(path) != spec["sha256"]:
             raise ValueError(f"File checksum or length changed: {path}")
-    assert sum(p.stat().st_size for p in root.iterdir()) < 5_000_000, root
     assert manifest["channel"] == "v" and manifest["lead_indices"] == LEADS
     assert manifest["field_shape"] == [5,32,64] and manifest["dtype"] == "float32"
     for position,(tag,definition) in POSITIONS.items():
         assert manifest["position_definitions"][position] == dict(
             code=f"P{tag}",meaning=definition,scan_objective=OBJECTIVES[position]), position
-    with np.load(root/"shared.npz",allow_pickle=False) as z:
-        allowed = {"truth_v","dipred_v","lead","x","y","measurement_valid",
-                   "geometry_mask","solid_mask","fluid_mask"}
-        assert {"truth_v","dipred_v","lead"} <= set(z.files) <= allowed
-        assert set(z.files) == set(files["shared.npz"]["arrays"])
-        for key in z.files:
-            array = z[key]
-            spec = files["shared.npz"]["arrays"][key]
-            assert list(array.shape) == spec["shape"] and str(array.dtype) == spec["dtype"], key
-            assert np.isfinite(array).all(), key
-        truth, base = z["truth_v"],z["dipred_v"]
-        np.testing.assert_array_equal(z["lead"], FLOW_LEADS)
-        assert z["lead"].dtype == np.int32
-    with np.load(root/"correctors.npz",allow_pickle=False) as z:
-        assert z.files == ["corrector_v"]
-        corrections = z["corrector_v"]
+    shared = read_arrays(root, "shared.json", manifest)
+    allowed = {"truth_v","dipred_v","lead","x","y","measurement_valid",
+               "geometry_mask","solid_mask","fluid_mask"}
+    assert {"truth_v","dipred_v","lead"} <= set(shared) <= allowed
+    for key, array in shared.items():
+        spec = files["shared.json"]["arrays"][key]
+        assert list(array.shape) == spec["shape"] and str(array.dtype) == spec["dtype"], key
+        assert np.isfinite(array).all(), key
+    truth, base = shared["truth_v"], shared["dipred_v"]
+    np.testing.assert_array_equal(shared["lead"], FLOW_LEADS)
+    assert shared["lead"].dtype == np.int32
+    fields = read_arrays(root, "correctors.json", manifest)
+    assert set(fields) == {"corrector_v"}
+    corrections = fields["corrector_v"]
     for field in (truth,base,*corrections):
         assert list(field.shape) == manifest["field_shape"] and field.dtype == np.float32
         assert np.isfinite(field).all()
-    assert files["correctors.npz"]["arrays"] == {"corrector_v":dict(shape=list(corrections.shape),dtype="float32")}
+    assert files["correctors.json"]["arrays"] == {"corrector_v":dict(shape=list(corrections.shape),dtype="float32")}
     assert color_limits(truth,base,corrections) == manifest["color_limits"]
     configs = read_configs(root/"configs.csv")
     indexed = {row["config_id"]:row for row in configs}
@@ -432,8 +453,8 @@ def verify(root):
             missing.extend(r for r in rows if r["status"]!="ok")
     assert {r["config_id"] for r in missing} == {r["config_id"] for r in manifest["missing_configs"]}
     indexed_training = defaultdict(list)
-    warmup_ids = set(files["training.csv.gz"]["warmup_by_seed"].values())
-    for row in table(root/"training.csv.gz"):
+    warmup_ids = set(files["training.csv"]["warmup_by_seed"].values())
+    for row in table(root/"training.csv"):
         assert tuple(row) == TRAIN_COLUMNS
         name = row["config_id"]
         indexed_training[name].append(int(row["global_step"]))

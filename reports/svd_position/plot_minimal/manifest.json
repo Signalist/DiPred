@@ -74,27 +74,12 @@
   },
   "files": {
     "README.md": {
-      "bytes": 2985,
-      "sha256": "6d1f4ff640f962f09f5f37f4e09a11c779b43f3c076a357765181c096fa8b2d8"
+      "bytes": 3156,
+      "sha256": "b0b4dbb9c4ea66a63d1ac7a0ea613d22531056abd59381dc480724ce6736008a"
     },
     "configs.csv": {
       "bytes": 8299,
       "sha256": "c8ec1713427f7e62f50d878353567e8f1818f21b59957b5d5e7b8d920e15e697"
-    },
-    "correctors.npz": {
-      "bytes": 1908563,
-      "sha256": "fa3c8f660f3594d9e4fc3755c6f5cd34d7b1f59c5f6cc59c19396f3e023a6f07",
-      "arrays": {
-        "corrector_v": {
-          "shape": [
-            50,
-            5,
-            32,
-            64
-          ],
-          "dtype": "float32"
-        }
-      }
     },
     "lambda_sweep.csv": {
       "bytes": 7072,
@@ -250,9 +235,9 @@
       "bytes": 2787,
       "sha256": "5d7cb215b8a652d8e3e3958294197f452961b22b85c6253ffa7c16d06c879fd2"
     },
-    "shared.npz": {
-      "bytes": 73834,
-      "sha256": "8044bc077a91a78aaebb2cb194a432ce7ab844ae8aba568cea604a09222d53cd",
+    "shared.json": {
+      "bytes": 339525,
+      "sha256": "563b6d4cfd7cef2f77399f20b8804cfb9f7009ff68cf2b289bf648528c23cca4",
       "arrays": {
         "truth_v": {
           "shape": [
@@ -300,9 +285,24 @@
         }
       }
     },
-    "training.csv.gz": {
-      "bytes": 2171340,
-      "sha256": "f675f5d9a68183c5e10d9d9ce5804621b877d4e903164be232b54f3f8df3985d",
+    "correctors.json": {
+      "bytes": 7251415,
+      "sha256": "247548a006ebc6ebca0d1188019342a6d1be945c16ff1b80c1d3502ab3cebe0e",
+      "arrays": {
+        "corrector_v": {
+          "shape": [
+            50,
+            5,
+            32,
+            64
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "training.csv": {
+      "bytes": 5953576,
+      "sha256": "774dd6ba10012d2b7942d2043643b2a970ef762b3596f8b3612b4f1fe86f94a3",
       "warmup_by_seed": {
         "7": "warm.7",
         "42": "warm.42",
@@ -312,5 +312,6 @@
       "validation_timing": "before update; unmeasured values empty"
     }
   },
-  "missing_configs": []
+  "missing_configs": [],
+  "previous_dataset_commit": "08bd93f970f713665fcd910357436c7b66002edc"
 }
