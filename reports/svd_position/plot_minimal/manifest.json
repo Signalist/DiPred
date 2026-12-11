@@ -1,0 +1,316 @@
+{
+  "source_commit": "4284389ee09245773b6e00e2855f6819db6cab53",
+  "position_definitions": {
+    "A": {
+      "code": "P1",
+      "meaning": "Corrector 浅层特征",
+      "scan_objective": "P1-teacher"
+    },
+    "B": {
+      "code": "P2",
+      "meaning": "Corrector 深层 latent",
+      "scan_objective": "P2-sub"
+    },
+    "C": {
+      "code": "P3",
+      "meaning": "Corrector 输出残差",
+      "scan_objective": "P3-spectrum"
+    },
+    "D": {
+      "code": "P4",
+      "meaning": "最终预测场",
+      "scan_objective": "P4-spectrum"
+    }
+  },
+  "trajectory_id": "13950_0.h5",
+  "window_start": 635,
+  "sample_selection_rule": "Fixed P1-teacher rho=3 seed 42 vs Native on historical windows: 10th percentile of negative gains, 90th percentile of positive gains, median of remaining trajectories. Distinct tracks; descriptive only. Retain only its previously frozen typical window.",
+  "lead_indices": [
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "channel": "v",
+  "field_shape": [
+    5,
+    32,
+    64
+  ],
+  "dtype": "float32",
+  "physical_unit": "native PIV velocity; HDF5 source does not document a unit symbol",
+  "physical_scale": "source physical values on the 32×64 model evaluation grid; no rescaling",
+  "color_limits": {
+    "velocity": [
+      -0.04997725039720535,
+      0.0537910982966423
+    ],
+    "residual": [
+      -0.03863515704870224,
+      0.03863515704870224
+    ]
+  },
+  "warmup_end_step": 300,
+  "best_selection_rule": {
+    "metric": "final physical validation MSE (joint u/v), after step 600",
+    "seed": 42,
+    "tie_break": "config_id",
+    "eligibility": "completed original and new SVD runs with ordinary optimizer updates; controls and projected-gradient variants excluded",
+    "selected": {
+      "A": "full.42.P1-teacher.fixed.3",
+      "B": "full.42.P2-teacher.rho.3",
+      "C": "full.42.P3-spectrum.fixed.3",
+      "D": "full.42.P4-spectrum.fixed.0.0001"
+    }
+  },
+  "mse_definition": {
+    "channel": "v",
+    "unit": "physical velocity squared",
+    "tracks": 12,
+    "origins_per_track": 829,
+    "aggregation": "mean squared spatial error, pooled over all legal origins at the indicated lead",
+    "test_mse_v": "arithmetic mean of the 20 test lead values"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 2985,
+      "sha256": "6d1f4ff640f962f09f5f37f4e09a11c779b43f3c076a357765181c096fa8b2d8"
+    },
+    "configs.csv": {
+      "bytes": 8299,
+      "sha256": "c8ec1713427f7e62f50d878353567e8f1818f21b59957b5d5e7b8d920e15e697"
+    },
+    "correctors.npz": {
+      "bytes": 1908563,
+      "sha256": "fa3c8f660f3594d9e4fc3755c6f5cd34d7b1f59c5f6cc59c19396f3e023a6f07",
+      "arrays": {
+        "corrector_v": {
+          "shape": [
+            50,
+            5,
+            32,
+            64
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "lambda_sweep.csv": {
+      "bytes": 7072,
+      "sha256": "1d9b17a1c2cb4684ccd27d498693afbcbf833367e4eebc9cfc97f9b7102cc756",
+      "target_lambda": [
+        0.0001,
+        0.001,
+        0.003,
+        0.03,
+        0.3,
+        3.0,
+        30.0,
+        100.0
+      ],
+      "seed_for_main_scan": 42,
+      "initially_missing": [
+        [
+          "A",
+          0.0001
+        ],
+        [
+          "A",
+          0.001
+        ],
+        [
+          "A",
+          0.003
+        ],
+        [
+          "A",
+          0.03
+        ],
+        [
+          "A",
+          0.3
+        ],
+        [
+          "A",
+          3.0
+        ],
+        [
+          "A",
+          30.0
+        ],
+        [
+          "A",
+          100.0
+        ],
+        [
+          "B",
+          0.0001
+        ],
+        [
+          "B",
+          0.001
+        ],
+        [
+          "B",
+          0.003
+        ],
+        [
+          "B",
+          0.03
+        ],
+        [
+          "B",
+          0.3
+        ],
+        [
+          "B",
+          3.0
+        ],
+        [
+          "B",
+          30.0
+        ],
+        [
+          "B",
+          100.0
+        ],
+        [
+          "C",
+          0.0001
+        ],
+        [
+          "C",
+          0.001
+        ],
+        [
+          "C",
+          0.003
+        ],
+        [
+          "C",
+          0.03
+        ],
+        [
+          "C",
+          0.3
+        ],
+        [
+          "C",
+          3.0
+        ],
+        [
+          "C",
+          30.0
+        ],
+        [
+          "C",
+          100.0
+        ],
+        [
+          "D",
+          0.0001
+        ],
+        [
+          "D",
+          0.001
+        ],
+        [
+          "D",
+          0.003
+        ],
+        [
+          "D",
+          0.03
+        ],
+        [
+          "D",
+          0.3
+        ],
+        [
+          "D",
+          3.0
+        ],
+        [
+          "D",
+          30.0
+        ],
+        [
+          "D",
+          100.0
+        ]
+      ],
+      "completed_new_runs": 32,
+      "test_reference_only": [
+        "DiPred",
+        "SimpleRes"
+      ]
+    },
+    "mse_by_lead.csv": {
+      "bytes": 2787,
+      "sha256": "5d7cb215b8a652d8e3e3958294197f452961b22b85c6253ffa7c16d06c879fd2"
+    },
+    "shared.npz": {
+      "bytes": 73834,
+      "sha256": "8044bc077a91a78aaebb2cb194a432ce7ab844ae8aba568cea604a09222d53cd",
+      "arrays": {
+        "truth_v": {
+          "shape": [
+            5,
+            32,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "dipred_v": {
+          "shape": [
+            5,
+            32,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "lead": {
+          "shape": [
+            5
+          ],
+          "dtype": "int32"
+        },
+        "x": {
+          "shape": [
+            32,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "y": {
+          "shape": [
+            32,
+            64
+          ],
+          "dtype": "float32"
+        },
+        "measurement_valid": {
+          "shape": [
+            5,
+            32,
+            64
+          ],
+          "dtype": "bool"
+        }
+      }
+    },
+    "training.csv.gz": {
+      "bytes": 2171340,
+      "sha256": "f675f5d9a68183c5e10d9d9ce5804621b877d4e903164be232b54f3f8df3985d",
+      "warmup_by_seed": {
+        "7": "warm.7",
+        "42": "warm.42",
+        "109": "warm.109"
+      },
+      "steps_after_warmup": 600,
+      "validation_timing": "before update; unmeasured values empty"
+    }
+  },
+  "missing_configs": []
+}
