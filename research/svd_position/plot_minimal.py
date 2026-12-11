@@ -8,6 +8,7 @@ import subprocess
 import numpy as np
 
 from .completion_data import Data, PLAN, table, write_table
+from .field_text import LIMIT, read_field, write_fields
 from .minimal_runs import OBJECTIVES, TARGETS, missing_targets
 from .plot_data import LEADS, POSITIONS, read_manifest
 from .verify import digest
@@ -28,32 +29,94 @@ SWEEP_COLUMNS = ("config_id", "position", "lambda", "seed", "validation_mse", "t
 TRAIN_COLUMNS = ("config_id", "global_step", "train_mse", "validation_mse",
                  "svd_loss", "weighted_svd_loss", "total_loss")
 LEAD_COLUMNS = ("lead", "dipred", "simpleres", "A_best", "B_best", "C_best", "D_best")
-FILES = {"shared.json", "correctors.json", "configs.csv", "training.csv",
-         "mse_by_lead.csv", "lambda_sweep.csv", "manifest.json", "README.md"}
+FILES = {"shared.npz", "correctors.npz", "configs.csv", "mse_by_lead.csv",
+         "correction_rate.csv", "lambda_sweep.csv", "manifest.json", "README.md"}
 
 
-def write_arrays(path, arrays):
-    def encode(array):
-        if array.ndim == 1:
-            values = ("true" if value else "false" for value in array) if array.dtype.kind == "b" else map(str, array)
-            return "[" + ",".join(values) + "]"
-        return "[" + ",".join(encode(row) for row in array) + "]"
-
-    with path.open("w", encoding="utf-8") as stream:
-        stream.write("{")
-        for index, (key, array) in enumerate(arrays.items()):
-            if index:
-                stream.write(",\n")
-            stream.write(json.dumps(key) + ":" + encode(array))
-        stream.write("}\n")
+def correction_rates(mse):
+    return [{"lead": row["lead"], **{key: 100 * (1 - float(row[key])/float(row["dipred"]))
+                                   for key in LEAD_COLUMNS[2:]}} for row in mse]
 
 
-def read_arrays(root, name, manifest):
-    values = json.loads((root/name).read_text(encoding="utf-8"))
-    specs = manifest["files"][name]["arrays"]
-    if set(values) != set(specs):
-        raise ValueError(f"Array names differ from manifest: {name}")
-    return {key: np.asarray(value, dtype=specs[key]["dtype"]) for key,value in values.items()}
+def write_training(root, rows, configs):
+    by_config = defaultdict(list)
+    for row in rows:
+        by_config[row["config_id"]].append(row)
+    paths = {}
+    for config in configs:
+        name = config["config_id"]
+        if config["array_index"] not in ("", None) and name in by_config:
+            prefix = f"statistics/{config['position']}/lambda_{config['lambda']}/{name}"
+            paths[name] = f"{prefix}/training_loss.csv"
+    for seed in sorted({row["seed"] for row in configs if row["config_id"] in paths}):
+        name = f"warm.{seed}"
+        paths[name] = f"statistics/shared/{name}/training_loss.csv"
+    for name, path in paths.items():
+        write_table(root/path, by_config[name], TRAIN_COLUMNS)
+    return paths
+
+
+def read_training(root, manifest):
+    for config_id, path in manifest["training"]["paths"].items():
+        for row in table(root/path):
+            if row["config_id"] != config_id:
+                raise ValueError(f"Training config does not match manifest: {path}")
+            yield row
+
+
+def plotting_arrays(root, manifest, configs):
+    index = manifest["field_index"]
+    plotted = sorted((r for r in configs if r["array_index"] is not None), key=lambda r:r["array_index"])
+    shared_ids = index.keys() - {r["config_id"] for r in plotted}
+    shared = {name: read_field(root,index[name]) for name in shared_ids}
+    correctors = np.stack([read_field(root,index[r["config_id"]]) for r in plotted])
+    return shared, correctors
+
+
+def index_files(root):
+    return {path: {"bytes": (root/path).stat().st_size, "sha256": digest(root/path)}
+            for path in sorted(FILES - {"manifest.json"})}
+
+
+def write_manifest(root, manifest, configs, warmups, training_paths):
+    by_id = {row["config_id"]: row for row in configs}
+    manifest.update(
+        coordinates={"axes": ["row", "column"], "x": "increases with column",
+                     "y": "decreases with row", "grid": "fields/shared/x and fields/shared/y",
+                     "array_order": ["lead", "row", "column"],
+                     "chunk_rows": "zero-based, start inclusive, stop exclusive"},
+        normalization={"spatial_fields": "physical PIV scale; no normalization",
+                       "training_loss": "original optimization objectives, as logged",
+                       "evaluation": "physical velocity squared"},
+        training={"paths": training_paths,
+                  "warmup_by_seed": {seed:name for seed,name in warmups.items() if name in training_paths},
+                  "steps_after_warmup": STEPS,
+                  "validation_timing": "before update; unmeasured values empty",
+                  "columns": list(TRAIN_COLUMNS)},
+        figures={
+            "Fig1": ["dipred_v", "residual_v", "corrector_v", "prediction_v", "error_after_v", "truth_v"],
+            "Fig2": "corrector_v by position and lambda",
+            "Fig3": "prediction_v by position and lambda",
+            "Fig4": "error_after_v by position and lambda",
+            "Fig5": "cross-position comparison using selected validation configurations",
+            "statistics": ["training", "mse_by_lead.csv", "correction_rate.csv", "lambda_sweep.csv"]},
+        derived_fields={"residual_v": "truth_v - dipred_v",
+                        "prediction_v": "dipred_v + corrector_v",
+                        "error_after_v": "residual_v - corrector_v"},
+        best_lambda={p:by_id[name]["lambda"] for p,name in manifest["best_selection_rule"]["selected"].items()},
+        experiment_parameters={row["config_id"]: {
+            key: row[key] for key in ("position", "lambda", "objective", "seed", "array_index")}
+            for row in configs if row["array_index"] not in ("", None)},
+        binary_arrays={
+            "shared.npz": {name: {k: manifest["field_index"][name][k] for k in ("dtype","shape")}
+                           for name in manifest["field_index"] if name not in by_id},
+            "correctors.npz": {"corrector_v": {"dtype": "float32",
+                                                "shape": [sum(r["array_index"] not in ("",None) for r in configs),
+                                                          *manifest["field_shape"]]}}})
+    document = json.dumps(manifest, ensure_ascii=False, separators=(",",":")) + "\n"
+    if len(document.encode("utf-8")) > LIMIT:
+        raise ValueError("Manifest exceeds JSON size limit")
+    (root/"manifest.json").write_text(document, encoding="utf-8")
 
 
 def color_limits(truth, base, corrections):
@@ -296,24 +359,21 @@ def export(report, output, run, cache, raw):
     correction = np.stack([new_fields[name] if name in new_fields
                            else original.fields(CASE,name,shared)["corrector"][1,FLOW_INDICES] for name in arrays])
     output.mkdir(parents=True, exist_ok=True)
-    write_arrays(output/"shared.json", shared_arrays)
-    write_arrays(output/"correctors.json", {"corrector_v": correction})
+    np.savez_compressed(output/"shared.npz", **shared_arrays)
+    np.savez_compressed(output/"correctors.npz", corrector_v=correction)
     warmups, rows = trace_rows(configs,sources,report)
     write_table(output/"configs.csv",configs,CONFIG_COLUMNS)
-    write_table(output/"training.csv",rows,TRAIN_COLUMNS)
+    training_paths = write_training(output,rows,configs)
     score_columns = [NATIVE,BASELINE,*(best[p] for p in POSITIONS)]
     values = [dict(zip(LEAD_COLUMNS,[i+1,*(scores[n][i] for n in score_columns)])) for i in range(20)]
     write_table(output/"mse_by_lead.csv",values,LEAD_COLUMNS)
+    write_table(output/"correction_rate.csv",correction_rates(values))
     sweep = [dict(config_id=NATIVE,position=NATIVE,seed=0,validation_mse=None,
                   test_mse_v=float(scores[NATIVE].mean()),status="ok",**{"lambda":None})]
     sweep += [{key:row[key] for key in SWEEP_COLUMNS} for row in configs]
     write_table(output/"lambda_sweep.csv",sweep,SWEEP_COLUMNS)
-    files = {name:{"bytes":(output/name).stat().st_size,"sha256":digest(output/name)}
-             for name in sorted(FILES-{"manifest.json"})}
-    for name, content in (("shared.json",shared_arrays),("correctors.json",{"corrector_v":correction})):
-        files[name]["arrays"] = {key:dict(shape=list(a.shape),dtype=str(a.dtype)) for key,a in content.items()}
-    files["training.csv"].update(warmup_by_seed=warmups,steps_after_warmup=STEPS,
-                                   validation_timing="before update; unmeasured values empty")
+    field_index = write_fields(output, shared_arrays, correction, configs)
+    files = index_files(output)
     files["lambda_sweep.csv"].update(target_lambda=TARGETS, seed_for_main_scan=SEED,
                                     initially_missing=missing_targets(report),completed_new_runs=len(new_fields),
                                     test_reference_only=[NATIVE,BASELINE])
@@ -334,10 +394,10 @@ def export(report, output, run, cache, raw):
                     mse_definition=dict(channel="v", unit="physical velocity squared", tracks=12, origins_per_track=829,
                                         aggregation="mean squared spatial error, pooled over all legal origins at the indicated lead",
                                         test_mse_v="arithmetic mean of the 20 test lead values"),
-                    files=files, missing_configs=[r for r in configs if r["status"]!="ok"
+                    files=files, field_index=field_index, missing_configs=[r for r in configs if r["status"]!="ok"
                                                   and r["seed"]==SEED and r["objective"]==OBJECTIVES.get(r["position"])
                                                   and r["lambda"] in TARGETS])
-    (output/"manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
+    write_manifest(output, manifest, configs, warmups, training_paths)
     verify(output)
 
 
@@ -357,9 +417,8 @@ def figure_inputs(root):
     by_id = {r["config_id"]:r for r in configs}
     chosen = ranks(configs)
     manifest = read_manifest(root)
-    shared = read_arrays(root, "shared.json", manifest)
+    shared, correctors = plotting_arrays(root,manifest,configs)
     truth, base = shared["truth_v"], shared["dipred_v"]
-    correctors = read_arrays(root, "correctors.json", manifest)["corrector_v"]
     res = truth - base
 
     def data_for(name, kind):
@@ -378,15 +437,16 @@ def figure_inputs(root):
     for i,k in enumerate(kinds,1):
         yield_order[f"E-{i}"] = {p:data_for(n,k) for p,n in chosen.items()}
     selected = {BASELINE, *(n for names in main_scans.values() for n in names)}
-    warm = manifest["files"]["training.csv"]["warmup_by_seed"][str(SEED)]
+    warm = manifest["training"]["warmup_by_seed"][str(SEED)]
     series = defaultdict(list)
-    for row in table(root/"training.csv"):
+    for row in read_training(root,manifest):
         series[row["config_id"]].append(row)
     yield_order["F-1"] = {n:series[n] for n in [warm,*sorted(selected-{BASELINE})]}
     mse = table(root/"mse_by_lead.csv")
     curves = {col:np.array([float(row[col]) for row in mse]) for col in LEAD_COLUMNS[1:]}
     yield_order["F-2"] = curves
-    yield_order["F-3"] = {n:100*(1-x/curves["dipred"]) for n,x in curves.items() if n!="dipred"}
+    rates = table(root/"correction_rate.csv")
+    yield_order["F-3"] = {col:np.array([float(row[col]) for row in rates]) for col in LEAD_COLUMNS[2:]}
     sweep = {r["config_id"]:r for r in table(root/"lambda_sweep.csv")}
     yield_order["F-4"] = {p:[sweep[n] for n in [BASELINE,*names]] for p,names in main_scans.items()}
     yield_order["F-5"] = {p:[r for r in rows if float(r["lambda"]) in TARGETS]
@@ -396,9 +456,13 @@ def figure_inputs(root):
 
 def verify(root):
     manifest = read_manifest(root)
-    assert {p.name for p in root.iterdir()} == FILES, root
     files = manifest["files"]
+    field_paths = {chunk[0] for spec in manifest["field_index"].values()
+                   for chunks in spec["planes"].values() for chunk in chunks}
+    paths = FILES | field_paths | set(manifest["training"]["paths"].values())
+    assert paths == {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
     assert set(files) == FILES-{"manifest.json"}
+    assert (root/"manifest.json").stat().st_size <= LIMIT
     for name, spec in files.items():
         path = root/name
         if path.stat().st_size != spec["bytes"] or digest(path) != spec["sha256"]:
@@ -408,26 +472,22 @@ def verify(root):
     for position,(tag,definition) in POSITIONS.items():
         assert manifest["position_definitions"][position] == dict(
             code=f"P{tag}",meaning=definition,scan_objective=OBJECTIVES[position]), position
-    shared = read_arrays(root, "shared.json", manifest)
-    allowed = {"truth_v","dipred_v","lead","x","y","measurement_valid",
-               "geometry_mask","solid_mask","fluid_mask"}
-    assert {"truth_v","dipred_v","lead"} <= set(shared) <= allowed
-    for key, array in shared.items():
-        spec = files["shared.json"]["arrays"][key]
-        assert list(array.shape) == spec["shape"] and str(array.dtype) == spec["dtype"], key
-        assert np.isfinite(array).all(), key
+    configs = read_configs(root/"configs.csv")
+    shared, corrections = plotting_arrays(root,manifest,configs)
+    with np.load(root/"shared.npz",allow_pickle=False) as original:
+        for key, values in shared.items():
+            assert values.shape == original[key].shape and values.dtype == original[key].dtype, key
+            assert values.tobytes() == original[key].tobytes(), key
+    with np.load(root/"correctors.npz",allow_pickle=False) as original:
+        assert corrections.shape == original["corrector_v"].shape and corrections.dtype == original["corrector_v"].dtype
+        assert corrections.tobytes() == original["corrector_v"].tobytes(), "corrector_v"
     truth, base = shared["truth_v"], shared["dipred_v"]
     np.testing.assert_array_equal(shared["lead"], FLOW_LEADS)
-    assert shared["lead"].dtype == np.int32
-    fields = read_arrays(root, "correctors.json", manifest)
-    assert set(fields) == {"corrector_v"}
-    corrections = fields["corrector_v"]
+    assert all((root/path).stat().st_size <= LIMIT for path in field_paths)
     for field in (truth,base,*corrections):
         assert list(field.shape) == manifest["field_shape"] and field.dtype == np.float32
         assert np.isfinite(field).all()
-    assert files["correctors.json"]["arrays"] == {"corrector_v":dict(shape=list(corrections.shape),dtype="float32")}
     assert color_limits(truth,base,corrections) == manifest["color_limits"]
-    configs = read_configs(root/"configs.csv")
     indexed = {row["config_id"]:row for row in configs}
     assert len(indexed) == len(configs)
     assert indexed[BASELINE]["array_index"] == 0 and indexed[BASELINE]["lambda"] == 0
@@ -453,8 +513,8 @@ def verify(root):
             missing.extend(r for r in rows if r["status"]!="ok")
     assert {r["config_id"] for r in missing} == {r["config_id"] for r in manifest["missing_configs"]}
     indexed_training = defaultdict(list)
-    warmup_ids = set(files["training.csv"]["warmup_by_seed"].values())
-    for row in table(root/"training.csv"):
+    warmup_ids = set(manifest["training"]["warmup_by_seed"].values())
+    for row in read_training(root,manifest):
         assert tuple(row) == TRAIN_COLUMNS
         name = row["config_id"]
         indexed_training[name].append(int(row["global_step"]))
@@ -471,7 +531,7 @@ def verify(root):
             assert indexed[name]["status"] != "ok", name
     for row in configs:
         name = row["config_id"]
-        if name != BASELINE and row["status"] == "ok":
+        if name in fields_needed and name != BASELINE and row["status"] == "ok":
             assert indexed_training[name] == list(range(WARMUP+1,WARMUP+STEPS+1)), name
         elif name in indexed_training:
             steps = indexed_training[name]
@@ -481,6 +541,7 @@ def verify(root):
     mse = table(root/"mse_by_lead.csv")
     assert [int(r["lead"]) for r in mse] == list(range(1,21))
     assert tuple(mse[0]) == LEAD_COLUMNS
+    assert table(root/"correction_rate.csv") == [{k:str(v) for k,v in row.items()} for row in correction_rates(mse)]
     for column,name in zip(LEAD_COLUMNS[1:],[NATIVE,BASELINE,*expected_best.values()]):
         values = [float(r[column]) for r in mse]
         assert np.isfinite(values).all() and min(values)>0., name
