@@ -1,0 +1,314 @@
+{
+  "replay_source_sha256": "7f15e3b60d72bdcbb1b732e4ab51050964e45191277c8e42f67c21aa0889596a",
+  "runs": {
+    "full.42.B.rho.0": {
+      "source_trace_sha256": "036484aff993962c09e8aea1d065377b213b16385cf95f35e33f73785ac0eab1",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 6.407499313354492e-07,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 8.940696716308594e-08,
+      "validation_post_update": 0.00011607932538026944
+    },
+    "full.42.P1-teacher.rho.0.03": {
+      "source_trace_sha256": "a6360786a3fd6b255b9b0e68c78354fc22cbce012a66a98711e08723424f3c8a",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011619786528171971
+    },
+    "full.42.P1-teacher.rho.0.12": {
+      "source_trace_sha256": "abbf33daafaa49b66b79992c8c4e15296c8841eeeb0d783d4e5c7cebeefd85a0",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.0001160912579507567
+    },
+    "full.42.P1-teacher.rho.1": {
+      "source_trace_sha256": "1ee6e19509118e15d5b8cc60f5361667c3da2c890c6683b36a22f8700ace21f1",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011653373803710565
+    },
+    "full.42.P1-teacher.rho.3": {
+      "source_trace_sha256": "fe90d9c14f39668f891660e773cebf87b8cd950a96358f142d5313091b0b4ad0",
+      "steps": 600,
+      "trace_matches_reference": false,
+      "terminal_matches_reference": false,
+      "max_terminal_tensor_abs_difference": 0.0020595788955688477,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.03933513164520264,
+      "validation_post_update": 0.00011585175525397062
+    },
+    "full.42.P2-sub.rho.0.01": {
+      "source_trace_sha256": "1e25211bddb804ae7c34d083792ce746543fa44b10c854942e6ddc8584a29207",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011606249609030783
+    },
+    "full.42.P2-sub.rho.0.03": {
+      "source_trace_sha256": "71e36a927a471877cb3a1200a9bb2bc91484db041fd3f666a3dba8019ebc5571",
+      "steps": 600,
+      "trace_matches_reference": false,
+      "terminal_matches_reference": false,
+      "max_terminal_tensor_abs_difference": 3.8428232073783875e-05,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.004446297883987427,
+      "validation_post_update": 0.000116038674605079
+    },
+    "full.42.P2-sub.rho.0.12": {
+      "source_trace_sha256": "85ea8854eedb5333ed3200fd9c4535094fff40d4a7e10678101cd64db9729caf",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011598873970797285
+    },
+    "full.42.P2-sub.rho.0.48": {
+      "source_trace_sha256": "df2376ca890eed19475a5474da1306ea002d7c84e8b741cfcef560855730d820",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.000115601098514162
+    },
+    "full.42.P3-spectrum.rho.0.03": {
+      "source_trace_sha256": "f58cef176743e6bd5c134367652b341e94cfd732f53789cf20609ce0cff326e9",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011597884440561756
+    },
+    "full.42.P3-spectrum.rho.0.12": {
+      "source_trace_sha256": "a82e1ad9cef671212f3aca073cf0364dfbc39f170be347b1873652f6f036d1c8",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011587412882363424
+    },
+    "full.42.P3-spectrum.rho.0.48": {
+      "source_trace_sha256": "ffba9533bb3fa06b423d761656c761acc9176e3f05489de094e6c81659969ea7",
+      "steps": 600,
+      "trace_matches_reference": false,
+      "terminal_matches_reference": false,
+      "max_terminal_tensor_abs_difference": 2.995133399963379e-05,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0006946325302124023,
+      "validation_post_update": 0.00011557794641703367
+    },
+    "full.42.P3-spectrum.rho.1": {
+      "source_trace_sha256": "7e4568b07659702d1413d463f25a1d2faf0bf9ebf05d3623c318417587aedf21",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011657492723315954
+    },
+    "full.42.P4-spectrum.rho.0.01": {
+      "source_trace_sha256": "b4c18ec5e25339db460f87ff183ed68a7e17ed52c364f51975fc5a562ccca0e6",
+      "steps": 600,
+      "trace_matches_reference": false,
+      "terminal_matches_reference": false,
+      "max_terminal_tensor_abs_difference": 2.4974346160888672e-05,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 1.5124678611755371e-06,
+      "validation_post_update": 0.00011633315443759784
+    },
+    "full.42.P4-spectrum.rho.0.03": {
+      "source_trace_sha256": "2601f23e957a2a8ba1199d2e974530094ba2a5d49da3ad14d78b102591f8b668",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00011708177044056356
+    },
+    "full.42.P4-spectrum.rho.0.12": {
+      "source_trace_sha256": "01e0a493b6e01e35f857da015f1c1e265709b6a0fae6eaab3d59de1ec0e04bc8",
+      "steps": 600,
+      "trace_matches_reference": true,
+      "terminal_matches_reference": true,
+      "max_terminal_tensor_abs_difference": 0.0,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0,
+      "validation_post_update": 0.00012206049723317847
+    },
+    "full.42.P4-spectrum.rho.1": {
+      "source_trace_sha256": "13724b7812c619dcb22e54ab2d0a58841218b6142a8267691db765636b5b947e",
+      "steps": 600,
+      "trace_matches_reference": false,
+      "terminal_matches_reference": false,
+      "max_terminal_tensor_abs_difference": 0.004936683923006058,
+      "compared_columns": [
+        "training_mse",
+        "validation_mse_pre_update",
+        "total_loss",
+        "mse_grad_norm",
+        "svd_loss",
+        "svd_grad_norm",
+        "clip_before"
+      ],
+      "max_compared_trace_abs_difference": 0.0001657530665397644,
+      "validation_post_update": 0.00013733119703829288
+    }
+  },
+  "warm_sha256": "46358fff04d97da77ca974e51c0ed8fc08545502436d3c82d5424b2ea036daa2",
+  "terminal_tensor_rtol": 5e-05,
+  "terminal_tensor_atol": 5e-07,
+  "step_log_rtol": 3e-05,
+  "step_log_atol": 1e-09
+}
